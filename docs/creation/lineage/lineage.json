@@ -1,0 +1,3125 @@
+{
+ "preamble": "Every change this proposal makes to what exists today is a **mutation** with a stable ID. Each names its **parents**: a pinned line in Workwarrior, MobileOS/ZAKO or the research notes; an earlier entry; or an external source. The register is append-only. A superseded entry stays, with links in both directions, so the reasoning behind every change can be followed back to the line it changes. `python3 lineage/lineage.py check` verifies every pinned line at its commit, every supersession link, and every 'recorded in' anchor. Nothing here is ratified. Ratification happens through [issue #1](https://github.com/babbworks/ww-standard/issues/1).",
+ "pins": {
+  "workwarrior": {
+   "commit": "ce7379f488d01e5e3f9e351d3e014b4529e3892e",
+   "url": "https://github.com/babbworks/workwarrior"
+  },
+  "mobileos": {
+   "commit": "8c33c650e8090e810324d35d0ecf1c5f12319082",
+   "url": "https://github.com/babbworks/mobileos"
+  },
+  "ww-standard": {
+   "commit": "96cb9f84e70ef9d98a86bad6f2d57d95892dc253",
+   "url": "https://github.com/babbworks/ww-standard"
+  }
+ },
+ "statuses": {
+  "trialled": "In the reference code, with passing tests. Awaiting ratification.",
+  "agreed": "Agreed in the inquiry; not yet in code.",
+  "proposed": "In a draft; not yet discussed in detail.",
+  "open": "A question still to decide.",
+  "superseded": "Replaced by a later entry, and kept.",
+  "declined": "Considered and not adopted, and kept so the reasoning survives.",
+  "divergence": "A discrepancy in a source, to settle with its owner."
+ },
+ "lineage_order": [
+  "Pacioli",
+  "Hollerith",
+  "Burroughs",
+  "Baldwin",
+  "Bundy",
+  "Frick",
+  "Dey",
+  "Grant",
+  "Felt",
+  "Cooper",
+  "Babbage",
+  "Lovelace",
+  "ZAKO",
+  "Journal",
+  "Notation",
+  "Kernel",
+  "Relativity",
+  "Interface"
+ ],
+ "lineage_notes": {
+  "Pacioli": "Substrate in the archived plan: append-only, with state as a derivation. Also the conservation thesis in units-v1.",
+  "Hollerith": "Substrate in the archived plan: positional encoding and compact symbolic codes.",
+  "Burroughs": "Tier A, event accumulation. The adding machine's listing tape, and its governor.",
+  "Baldwin": "Tier A, state mutation differencing.",
+  "Bundy": "Tier B, interval segmentation. The punch clock and trusted time.",
+  "Frick": "Tier B, discrete transitions.",
+  "Dey": "Tier C, continuous signal.",
+  "Grant": "Tier C, derived metrics.",
+  "Felt": "Tier C, activity density.",
+  "Cooper": "Tier D, radial field.",
+  "Babbage": "The Engine mapping, the Difference Engine, and *On the Economy of Machinery and Manufactures*.",
+  "Lovelace": "Notes A–G: symbolic generality, no power of originating, successive approximation.",
+  "ZAKO": "The Codebook, Wire Conventions, Pictography and C0 grammar in MobileOS.",
+  "Journal": "Journal mechanics without a single lineage name.",
+  "Notation": "Encoding and the cascade.",
+  "Kernel": "The kernel, packs, and what is and is not an entry.",
+  "Relativity": "The relativity of data: postulates and the master formula.",
+  "Interface": "How the interface is composed from the log's primitives."
+ },
+ "entries": [
+  {
+   "id": "PAC-1",
+   "lineage": "Pacioli",
+   "title": "Ingest appends; time order becomes a view",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/stream.sh",
+     "has": "sort -n -k1 -o \"$STREAM_LOG\" \"$STREAM_LOG\"",
+     "line": 707
+    },
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "append-only file; no line is ever modified",
+     "line": 85
+    }
+   ],
+   "mutation": "Ingest appends in arrival order and never re-sorts the file. Occurrence order is computed by views.",
+   "why": "The in-place sort rewrites every line, which contradicts the plan's own append-only rule and breaks append position as an address.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 6.1 Append only"
+    }
+   ]
+  },
+  {
+   "id": "PAC-2",
+   "lineage": "Pacioli",
+   "title": "Reset seals the segment and starts an epoch",
+   "status": "proposed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/stream.sh",
+     "has": "destructive: truncates stream.log",
+     "line": 579
+    },
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "emits a `S reset` event before truncating",
+     "line": 86
+    }
+   ],
+   "mutation": "Reset no longer truncates. It seals the current segment and opens the next one as an epoch, and views start from the latest epoch by default.",
+   "why": "Truncation erases the history that Pacioli's principle says is the only truth.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "**Reset becomes an epoch.**"
+    }
+   ],
+   "note": "Specified, but not exercised by the trial."
+  },
+  {
+   "id": "PAC-3",
+   "lineage": "Pacioli",
+   "title": "Segments close with a seal in a hash chain",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "MUST NOT rewrite or delete existing lines",
+     "line": 239
+    },
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "append-only file; no line is ever modified",
+     "line": 85
+    }
+   ],
+   "mutation": "Each segment ends with an `S seal` record carrying a sha256 of the segment body and a chain hash linked to the previous seal.",
+   "why": "Append-only was a rule with nothing enforcing it. A seal makes a rewrite detectable.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 6.3 Seals"
+    }
+   ]
+  },
+  {
+   "id": "PAC-4",
+   "lineage": "Pacioli",
+   "title": "Ledger records carry balanced legs",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lib/adapters.sh",
+     "has": "c = json.dumps({'src':'ledger'",
+     "line": 293
+    },
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/units-v1.md",
+     "has": "double-entry is a conservation law",
+     "line": 18
+    }
+   ],
+   "mutation": "`L.post` carries its legs. Every posting balances on its own, per (book, unit), never per batch.",
+   "why": "The v1 ledger adapter records that a posting happened but omits its amount, so balances can't be rebuilt.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 8.2 Balance rule"
+    }
+   ]
+  },
+  {
+   "id": "PAC-5",
+   "lineage": "Pacioli",
+   "title": "The count-based Pacioli lens becomes a balance view",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/pacioli.sh",
+     "has": "CREDIT = {'add'",
+     "line": 11
+    },
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/pacioli.sh",
+     "has": "counts[obj] = counts.get(obj, 0) + 1",
+     "line": 36
+    },
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "Pacioli lens (`pacioli.sh`)",
+     "line": 88
+    }
+   ],
+   "mutation": "The current lens is retired. The Pacioli name passes to a view of real quantity balances, and activity counts per object move to Burroughs and Hollerith.",
+   "why": "A start followed by a stop gives a 'balance' of 2. A count of events is not a quantity.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "N12.4 Retire"
+    }
+   ]
+  },
+  {
+   "id": "PAC-6",
+   "lineage": "Pacioli",
+   "title": "A period close records the balances",
+   "status": "superseded",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "append-only file; no line is ever modified",
+     "line": 85
+    },
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Wire-Conventions-v1.md",
+     "has": "It locks the balance of the period",
+     "line": 160
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Refinement 2.**",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 404
+    }
+   ],
+   "mutation": "A period close (COMMIT or Tally) restates the balances in a record.",
+   "superseded_by": "PAC-7",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Refinement 2.**"
+    }
+   ]
+  },
+  {
+   "id": "PAC-7",
+   "lineage": "Pacioli",
+   "title": "A period close commits to the balances by hash",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "PAC-6"
+    },
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Wire-Conventions-v1.md",
+     "has": "It locks the balance of the period",
+     "line": 160
+    }
+   ],
+   "mutation": "The close record carries a hash of the full balance table, the period and a record count, not the balances themselves. Readers verify by replay. A hash tree is optional, for proving one account.",
+   "why": "Restating balances costs bytes that grow with the number of accounts. A hash is fixed size and verifiable.",
+   "cost": "one fixed-size record per period",
+   "supersedes": [
+    "PAC-6"
+   ],
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Balance rules"
+    }
+   ]
+  },
+  {
+   "id": "PAC-8",
+   "lineage": "Pacioli",
+   "title": "Records carry movements, never balances",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "All derived state (intervals, metrics, signals, fields) is reconstructed",
+     "line": 87
+    }
+   ],
+   "mutation": "No record states a running balance, remainder or rate. They are computed by views.",
+   "why": "This rules out the bank-statement pattern of writing a balance on every line.",
+   "cost": "saves bytes",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Records carry movements, never balances (PAC-8).**"
+    }
+   ]
+  },
+  {
+   "id": "PAC-9",
+   "lineage": "Pacioli",
+   "title": "A total is written only when it is independent evidence",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "PAC-8"
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "## N3. The atom: an act",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 62
+    }
+   ],
+   "mutation": "A parent's `use` appears only when something measured it separately, such as a host meter. Otherwise the view adds up the children.",
+   "why": "A recorded sum of recorded parts is a restated balance.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**A total is written only when it is independent evidence (PAC-9).**"
+    }
+   ]
+  },
+  {
+   "id": "PAC-10",
+   "lineage": "Pacioli",
+   "title": "Resource use is drawn from a declared pool",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/punch-posting-v1.md",
+     "has": "time flows FROM their capacity INTO",
+     "line": 14
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Refinement 1.**",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 403
+    }
+   ],
+   "mutation": "This generalises punch-posting-v1's capacity posting from actor-hours to every conserved quantity. The pool (host energy, token allowance, actor capacity) is declared in the run header, which makes consumption double-entry at no cost per record.",
+   "cost": "0 per record",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Refinement 1.**"
+    }
+   ]
+  },
+  {
+   "id": "PAC-11",
+   "lineage": "Pacioli",
+   "title": "Overlapping punches could consume an actor's hours twice",
+   "status": "open",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/punch-posting-v1.md",
+     "has": "produces exactly one journal transaction",
+     "line": 22
+    },
+    {
+     "entry": "BUN-1"
+    }
+   ],
+   "mutation": "Should an actor's capacity be split across overlapping intervals, or should overlap be reported as over-attribution (NOT-4)?",
+   "why": "punch-posting-v1 posts one transaction per interval. Once BUN-1 keeps overlapping intervals apart, an operator on two machines at once would debit their hours twice."
+  },
+  {
+   "id": "HOL-1",
+   "lineage": "Hollerith",
+   "title": "Objects are declared once; acts carry only the ID",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lib/adapters.sh",
+     "has": "'name':desc",
+     "line": 79
+    },
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lib/adapters.sh",
+     "has": "c    = json.dumps({'src':'timew'",
+     "line": 146
+    },
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "| 0x0C | CREATE |",
+     "line": 72
+    },
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "| 0x0D | BIND |",
+     "line": 73
+    }
+   ],
+   "mutation": "An object's attributes (name, project, tags, kind, class) move into one CREATE or BIND declaration. Acts carry only the object's ID. Renaming is one modification of the object.",
+   "why": "Adapters repeat object attributes in ctx on every line, and the Hollerith grid gets unreliable columns.",
+   "cost": "saves bytes",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "N12.1 Declare objects"
+    }
+   ]
+  },
+  {
+   "id": "HOL-2",
+   "lineage": "Hollerith",
+   "title": "Canonical lines keep the full ID; short references only in compact forms",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "Each line is self-contained and decodable",
+     "line": 112
+    }
+   ],
+   "mutation": "The canonical line stays self-contained, with the full stable ID. Dictionary indices appear only in the run form and binary.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "N12.1 Declare objects"
+    }
+   ]
+  },
+  {
+   "id": "HOL-3",
+   "lineage": "Hollerith",
+   "title": "Undeclared objects are accepted and flagged",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "HOL-1"
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 5.3 Historical consistency is reported, not enforced",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 132
+    }
+   ],
+   "mutation": "A reference to an undeclared object is accepted and reported by views, not rejected.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "N12.1 Declare objects"
+    }
+   ]
+  },
+  {
+   "id": "HOL-4",
+   "lineage": "Hollerith",
+   "title": "The record type fixes payload positions",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "positions ARE the schema",
+     "line": 91
+    },
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "## 3. `ctx` — the extension point",
+     "line": 89
+    }
+   ],
+   "mutation": "Each type's vocabulary entry defines the order and types of its payload values, so key names disappear from rows.",
+   "why": "This restores Hollerith's positional principle, which v1 had moved into named JSON keys (26% of journal bytes).",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "## N7. Run form"
+    }
+   ]
+  },
+  {
+   "id": "HOL-5",
+   "lineage": "Hollerith",
+   "title": "Time-sorted storage",
+   "status": "declined",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "Lines are sortable by `sort -n` on col 1 alone",
+     "line": 110
+    },
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "Log is **sorted by this**",
+     "line": 28
+    }
+   ],
+   "mutation": "Kept as a view only. Storage order is append order.",
+   "why": "It conflicts with PAC-1: append position is the address.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 6.1 Append only"
+    }
+   ]
+  },
+  {
+   "id": "BUR-1",
+   "lineage": "Burroughs",
+   "title": "Retry identity replaces 4-tuple dedup",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lib/adapters.sh",
+     "has": "seen[$1\" \"$2\" \"$3\" \"$4]=1",
+     "line": 6
+    },
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "**The identity of an event is the",
+     "line": 61
+    }
+   ],
+   "mutation": "A submission is a retry when it has the same (recorder, producer sequence or retry key). Two identical occurrences are two records.",
+   "why": "Dedup on (ts, OP, action, object) silently drops a distinct actor's punch. The trial reproduces this against the shipped code. This is the Burroughs governor: the result doesn't depend on how the handle was pulled.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 6.5 Receipts and retries"
+    }
+   ]
+  },
+  {
+   "id": "BUR-2",
+   "lineage": "Burroughs",
+   "title": "Rejections are journaled",
+   "status": "trialled",
+   "parents": [
+    {
+     "entry": "BUR-1"
+    }
+   ],
+   "mutation": "A rejected submission with a retry identity writes an `S reject` receipt, so a retry gets the same answer.",
+   "why": "Without it, the capture-gap view couldn't tell 'rejected' from 'never received'. The trial found this.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 6.5 Receipts and retries"
+    }
+   ]
+  },
+  {
+   "id": "BUR-3",
+   "lineage": "Burroughs",
+   "title": "Every figure carries its provenance",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "Burroughs  raw event log accumulation",
+     "line": 62
+    }
+   ],
+   "mutation": "Core views return the addresses each figure came from. A correction chain walks back to its original evidence. This is the listing tape.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 7.2 Provenance"
+    }
+   ]
+  },
+  {
+   "id": "BAL-1",
+   "lineage": "Baldwin",
+   "title": "Mutations of shared objects carry the version they were based on",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "Baldwin    state mutation diff",
+     "line": 63
+    },
+    {
+     "entry": "FRI-1"
+    }
+   ],
+   "mutation": "A mutation states its base version. The new version is base + 1. Two accepted changes on the same base are reported as a conflict. Frick's 'from' state is worked out from the version.",
+   "why": "A version covers every mutation, not just state transitions, and it exposes concurrent writers.",
+   "cost": "1–2 bytes, shared objects only",
+   "supersedes": [
+    "FRI-1"
+   ],
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "N13.1 Base version"
+    }
+   ]
+  },
+  {
+   "id": "BAL-2",
+   "lineage": "Baldwin",
+   "title": "Snapshots are caches, not records",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "All derived state (intervals, metrics, signals, fields) is reconstructed",
+     "line": 87
+    },
+    {
+     "entry": "PAC-7"
+    }
+   ],
+   "mutation": "Object-state and balance snapshots live outside the journal. Each is keyed to a journal address and checked against the period-close hash, and each can be dropped and rebuilt.",
+   "cost": "0 to the journal",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Snapshots are caches, not records (BAL-2).**"
+    }
+   ]
+  },
+  {
+   "id": "BUN-1",
+   "lineage": "Bundy",
+   "title": "Intervals pair on run, otherwise on (object, actor)",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/bundy.sh",
+     "has": "starts[obj] = (ts, proj, tags)",
+     "line": 36
+    },
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/board.sh",
+     "has": "starts[obj] = {\"ts\": ts, \"actor\": actor",
+     "line": 66
+    }
+   ],
+   "mutation": "An interval gets its identity when it begins, so overlapping intervals on one object stay separate.",
+   "why": "The shipped Bundy lens reports one 10-minute interval where 20 and 40 minutes of overlapping work happened. The trial reproduces this.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 4.4 Pairing"
+    }
+   ]
+  },
+  {
+   "id": "BUN-2",
+   "lineage": "Bundy",
+   "title": "Begin and end become the phase of a type",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "times-research/times-synthesis-one.md",
+     "has": "Willard Le Grand Bundy",
+     "line": 35
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "## N11. Type codes from ZAKO verbs",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 282
+    }
+   ],
+   "mutation": "Start and stop move out of the action word and into the 2-bit phase (begin, end), which applies to any verb.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### The type"
+    }
+   ]
+  },
+  {
+   "id": "BUN-3",
+   "lineage": "Bundy",
+   "title": "A punch is ATTEND, not START or FINISH",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "| 0x36 | ATTEND |",
+     "line": 151
+    },
+    {
+     "entry": "ZAK-6"
+    }
+   ],
+   "mutation": "Operator presence maps to ATTEND 0x36, begin and end. Completing a work item stays FINISH 0x23.",
+   "why": "With phase separated from the verb, ZAKO already has the verb for a punch clock.",
+   "supersedes": [
+    "ZAK-6"
+   ],
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "ATTEND 0x36, begin and end"
+    }
+   ]
+  },
+  {
+   "id": "BUN-4",
+   "lineage": "Bundy",
+   "title": "Each session declares its clock provenance and timezone",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| 1 | `unix_ts` | integer, seconds |",
+     "line": 28
+    },
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/cooper.sh",
+     "has": "date = datetime.fromtimestamp(s['ts'], tz=timezone.utc)",
+     "line": 81
+    }
+   ],
+   "mutation": "The session declares its clock source (synced device, free-running device, GPS, server receipt or person), precision, last known offset at sync, and an IANA timezone. 'Unknown' is allowed and flagged. Receipt time serves as a second clock.",
+   "why": "The worker supplies the act; the clock supplies the time. Today an offline phone, a server and a person typing a time all produce the same integer.",
+   "cost": "0 per record",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "N12.3 Clock provenance"
+    }
+   ]
+  },
+  {
+   "id": "BUN-5",
+   "lineage": "Bundy",
+   "title": "Times supplied by a person are claims",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "**Nothing may auto-close a punch silently.**",
+     "line": 180
+    }
+   ],
+   "mutation": "This generalises v1's `reconciled` marking from missing punch-outs to any time a person supplies.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "N12.3 Clock provenance"
+    }
+   ]
+  },
+  {
+   "id": "FRI-1",
+   "lineage": "Frick",
+   "title": "A transition names the state it leaves",
+   "status": "superseded",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/frick.sh",
+     "has": "chain = ' → '.join",
+     "line": 71
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Frick: a transition names the state it leaves",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 391
+    }
+   ],
+   "mutation": "A transition on a shared object carries its from-state.",
+   "superseded_by": "BAL-1",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Frick: a transition names the state it leaves"
+    }
+   ]
+  },
+  {
+   "id": "FRI-2",
+   "lineage": "Frick",
+   "title": "The vocabulary defines each object kind's state machine",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/frick.sh",
+     "has": "chain = ' → '.join",
+     "line": 71
+    },
+    {
+     "repo": "ww-standard",
+     "path": "times-research/times-synthesis-one.md",
+     "has": "Frederick W. Frick",
+     "line": 31
+    }
+   ],
+   "mutation": "Allowed transitions are part of the vocabulary. Views check them using BAL-1 versions, and violations are reported, not rejected.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "The vocabulary defines the state machine"
+    }
+   ]
+  },
+  {
+   "id": "DEY-1",
+   "lineage": "Dey",
+   "title": "A continuous signal is a declared series",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "times-research/times-synthesis-one.md",
+     "has": "Alexander Dey's dial-based",
+     "line": 27
+    },
+    {
+     "repo": "workwarrior",
+     "path": "docs/dev-notes/stream-dey-approximation.md",
+     "has": "periodic Dey samples emitted by the browser",
+     "line": 11
+    }
+   ],
+   "mutation": "A series is declared with cadence and context once, then values follow. Missing samples are marked as gaps. The sample phase is the type-byte form of this.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "## N7. Run form"
+    }
+   ],
+   "note": "Template runs are trialled. The sample phase in the type byte is agreed, not built."
+  },
+  {
+   "id": "DEY-2",
+   "lineage": "Dey",
+   "title": "Derived values are recorded as estimates with their method",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "docs/dev-notes/stream-dey-approximation.md",
+     "has": "The real Dey signal uses 11 weighted",
+     "line": 30
+    }
+   ],
+   "mutation": "A derived index is recorded as an estimate, with method@version and the window it covers.",
+   "why": "Dey samples come from 11 weighted signals with exponential smoothing, and the method isn't recorded, so the values can't be reproduced.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Dey: say how a value is known"
+    }
+   ]
+  },
+  {
+   "id": "DEY-3",
+   "lineage": "Dey",
+   "title": "Views label their approximations",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/dey.sh",
+     "has": "# --- If no D samples",
+     "line": 47
+    },
+    {
+     "repo": "workwarrior",
+     "path": "docs/dev-notes/stream-dey-approximation.md",
+     "has": "The fallback is unconditional",
+     "line": 68
+    }
+   ],
+   "mutation": "A view that substitutes approximate values must say so in its output.",
+   "why": "The fallback output looks like the real signal.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Dey: say how a value is known"
+    }
+   ]
+  },
+  {
+   "id": "DEY-4",
+   "lineage": "Dey",
+   "title": "Behavioural signals about a person are restricted by verb or domain",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "**JOURNAL invariant:**",
+     "line": 137
+    }
+   ],
+   "mutation": "The restriction follows from the type, as ZAKO's JOURNAL requires RESTRICT_FORWARD, rather than from a flag someone must remember.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Dey: say how a value is known"
+    }
+   ]
+  },
+  {
+   "id": "GRA-1",
+   "lineage": "Grant",
+   "title": "A published metric enters the journal only as an attributed act",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "Grant      derived metrics",
+     "line": 70
+    },
+    {
+     "repo": "ww-standard",
+     "path": "times-research/babbage-lovelace-framework.md",
+     "has": "Grant(t) = Δ²f(t)",
+     "line": 328
+    },
+    {
+     "entry": "LOV-1"
+    }
+   ],
+   "mutation": "Metrics stay derived. One that is published for a period is recorded as an ESTIMATE or COMMIT with method and basis.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Grant**"
+    }
+   ]
+  },
+  {
+   "id": "FEL-1",
+   "lineage": "Felt",
+   "title": "Density means rates of conserved quantities",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/felt.sh",
+     "has": "activity density — event-count heat map",
+     "line": 3
+    },
+    {
+     "repo": "ww-standard",
+     "path": "times-research/babbage-lovelace-framework.md",
+     "has": "Felt(t)  = Δf(t)",
+     "line": 327
+    }
+   ],
+   "mutation": "The primary measures are power, utilisation and tokens per second. Event-count density is secondary and labelled with its recording depth. Neither is stored.",
+   "why": "Event counts depend on how deep recording goes, so they aren't comparable across systems.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "N13.5 Felt as rates"
+    }
+   ]
+  },
+  {
+   "id": "COO-1",
+   "lineage": "Cooper",
+   "title": "The angle comes from local time",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/cooper.sh",
+     "has": "date = datetime.fromtimestamp(s['ts'], tz=timezone.utc)",
+     "line": 81
+    },
+    {
+     "entry": "BUN-4"
+    }
+   ],
+   "mutation": "The radial angle uses the session timezone, not UTC.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Cooper**"
+    }
+   ],
+   "note": "Separately, the CLI Cooper's clock labels are reversed relative to its projection. That is a lens defect, not a lineage change."
+  },
+  {
+   "id": "BAB-1",
+   "lineage": "Babbage",
+   "title": "Records say what class of resource performed the act",
+   "status": "agreed",
+   "parents": [
+    {
+     "external": "Babbage, On the Economy of Machinery and Manufactures (1832): divide work by the skill each part needs"
+    },
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/actors-v1.md",
+     "has": "kind: agent",
+     "line": 71
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/reference/test_conformance.py",
+     "has": "model=\"resolved-model-id\"",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 70
+    }
+   ],
+   "mutation": "The class (model, machine class, labour grade) is declared per actor. It is recorded per act only when the class that served the act differed from the declared one, such as a model fallback or work moved to another machine.",
+   "why": "Allotment analysis asks whether a cheaper class would have done the work, which is impossible without the class. The scenario already carried `model` per token reading.",
+   "cost": "0 normally",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "N13.2 Class of resource"
+    }
+   ]
+  },
+  {
+   "id": "BAB-2",
+   "lineage": "Babbage",
+   "title": "A series is encoded as a start value plus differences",
+   "status": "proposed",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "times-research/babbage-lovelace-framework.md",
+     "has": "### 5.1 Babbage's method",
+     "line": 301
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/reference/compact.py",
+     "has": "q = (base + raw) * 10^exp",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 20
+    }
+   ],
+   "mutation": "Compact forms may delta-code a series (base plus differences, or difference of differences). The canonical meaning is unchanged.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "Difference Engine"
+    }
+   ]
+  },
+  {
+   "id": "BAB-3",
+   "lineage": "Babbage",
+   "title": "Cumulative counters keep their reading and are delta-coded",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "BAB-2"
+    },
+    {
+     "entry": "PAC-8"
+    }
+   ],
+   "mutation": "A cumulative counter (for example RAPL `energy_uj`) keeps its reading in canonical form, so a lost sample loses nothing. Compact forms store the change.",
+   "why": "This is the one place where restating a running value is worth it, and the encoding removes its cost.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Exception: cumulative counters (BAB-3).**"
+    }
+   ]
+  },
+  {
+   "id": "LOV-1",
+   "lineage": "Lovelace",
+   "title": "A lens result enters the journal only as an attributed act",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "times-research/babbage-lovelace-framework.md",
+     "has": "no power of originating anything",
+     "line": 450
+    },
+    {
+     "entry": "DEY-2"
+    }
+   ],
+   "mutation": "Estimates, allocations, published metrics and tallies are recorded by a named recorder as ESTIMATE or COMMIT, with method, version and basis.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Lovelace**: \"no power of originating\""
+    }
+   ]
+  },
+  {
+   "id": "LOV-2",
+   "lineage": "Lovelace",
+   "title": "Every verb declares its replay behaviour",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 4.2 Claim kinds",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 82
+    },
+    {
+     "repo": "ww-standard",
+     "path": "times-research/babbage-lovelace-framework.md",
+     "has": "### 6.1 The engine operates on any symbolic system",
+     "line": 375
+    }
+   ],
+   "mutation": "Each verb has a replay behaviour from a closed set: instant observation, interval boundary, state transition, quantity movement, supersession, period close, declaration, annotation. That is 3 bits in the vocabulary.",
+   "why": "It lets a new verb work in existing lenses unchanged.",
+   "cost": "0 per record",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "N13.3 Replay behaviour"
+    }
+   ],
+   "note": "This replaces the Journal's seven claim kinds. 'system' dissolves into verbs (ZAK-5), and period close and declaration are added."
+  },
+  {
+   "id": "LOV-3",
+   "lineage": "Lovelace",
+   "title": "Supersession applies to every claim",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 8.3 Corrections",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 245
+    },
+    {
+     "repo": "ww-standard",
+     "path": "times-research/babbage-lovelace-framework.md",
+     "has": "successive approximation",
+     "line": 435
+    }
+   ],
+   "mutation": "Any claim can be superseded by one with the same behaviour, and only the latest version can be corrected. A superseded measurement keeps its original reading. Supplying a missing record is still reconciliation.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "N13.4 Supersession"
+    }
+   ]
+  },
+  {
+   "id": "ZAK-1",
+   "lineage": "ZAKO",
+   "title": "The type is built from a ZAKO verb and a phase",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| 2 | `OP` | single char |",
+     "line": 29
+    },
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "The task_code field is 6 bits",
+     "line": 45
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "## N11. Type codes from ZAKO verbs",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 282
+    }
+   ],
+   "mutation": "The type is the 6-bit task code plus a 2-bit phase, one byte in all. The domain is declared per run. The type implies the claim, payload, unit, epistemics and routing.",
+   "supersedes": [
+    "ZAK-12",
+    "NOT-7"
+   ],
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "## N11. Type codes from ZAKO verbs"
+    }
+   ],
+   "note": "Direction agreed. The trial code still uses the predecessor types.",
+   "why": "A universal verb in the type carries meaning that today rides in ctx on every record, and it makes acts comparable across people, machines and agents."
+  },
+  {
+   "id": "ZAK-2",
+   "lineage": "ZAKO",
+   "title": "Should phase be a separate 2-bit dimension?",
+   "status": "open",
+   "parents": [
+    {
+     "entry": "ZAK-1"
+    }
+   ],
+   "mutation": "Should phase be its own dimension, with ZAKO's paired verbs (START/FINISH, OPEN/CLOSE, SUSPEND/RESUME) kept as instant lifecycle claims? This is N11 decision 1.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Decisions still open"
+    }
+   ]
+  },
+  {
+   "id": "ZAK-3",
+   "lineage": "ZAKO",
+   "title": "Should Workwarrior op families become profiles mapped onto verbs?",
+   "status": "open",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "## 2. Op codes",
+     "line": 68
+    },
+    {
+     "entry": "ZAK-1"
+    }
+   ],
+   "mutation": "B would become ATTEND, D OBSERVE or ESTIMATE, and A NOTE, with the lineage names kept as lens names. This is N11 decision 2.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Decisions still open"
+    }
+   ]
+  },
+  {
+   "id": "ZAK-4",
+   "lineage": "ZAKO",
+   "title": "Which printable form should types take?",
+   "status": "open",
+   "parents": [
+    {
+     "entry": "ZAK-1"
+    }
+   ],
+   "mutation": "Block letter plus octal digit (exact), or mnemonic glyphs (readable, not a bijection). This is N11 decision 3.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Decisions still open"
+    }
+   ]
+  },
+  {
+   "id": "ZAK-5",
+   "lineage": "ZAKO",
+   "title": "The journal's own acts are ZAKO verbs",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "## 6. Schema version — the version is an event",
+     "line": 187
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "| `system` | Journal bookkeeping |",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 94
+    },
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "| 0x15 | COMMIT |",
+     "line": 88
+    }
+   ],
+   "mutation": "A segment open is OPEN, a seal is COMMIT, a correction is AMEND and a receipt is ACK. There is no separate system namespace.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "The journal's own acts are verbs too"
+    }
+   ]
+  },
+  {
+   "id": "ZAK-6",
+   "lineage": "ZAKO",
+   "title": "A punch has no ZAKO verb and goes in a distribution domain",
+   "status": "superseded",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "| `B.start`, `B.stop` | none |",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 311
+    }
+   ],
+   "mutation": "Presence intervals would be carried in a Workwarrior distribution domain.",
+   "superseded_by": "BUN-3",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 11.2 Extension path"
+    }
+   ]
+  },
+  {
+   "id": "ZAK-7",
+   "lineage": "ZAKO",
+   "title": "Domain extensions refine a claim locally",
+   "status": "proposed",
+   "parents": [
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "### 8.1 Distribution-Defined Task Codes",
+     "line": 573
+    }
+   ],
+   "mutation": "Refinements that ZAKO doesn't define go in a Workwarrior custom domain (0xF0–0xFF), keeping the universal verb for comparison.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 11.2 Extension path"
+    }
+   ]
+  },
+  {
+   "id": "ZAK-8",
+   "lineage": "ZAKO",
+   "title": "Map to ZAKO by number, never by name",
+   "status": "proposed",
+   "parents": [
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "| 0x05 | ASSIGN |",
+     "line": 58
+    },
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "| 0x20 | ASSIGN |",
+     "line": 113
+    },
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "| 0x0A | DELEGATE |",
+     "line": 70
+    },
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "| 0x37 | DELEGATE |",
+     "line": 152
+    }
+   ],
+   "mutation": "Vocabulary entries map by task-code number.",
+   "why": "The Codebook uses the names ASSIGN and DELEGATE twice each.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "Mapping MUST be by number"
+    }
+   ]
+  },
+  {
+   "id": "ZAK-9",
+   "lineage": "ZAKO",
+   "title": "Wire Conventions call COMMIT 0x14; the Codebook gives 0x15",
+   "status": "divergence",
+   "parents": [
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Wire-Conventions-v1.md",
+     "has": "carries `task_code=COMMIT` (0x14)",
+     "line": 160
+    },
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Codebook-Standard-v1.md",
+     "has": "| 0x15 | COMMIT |",
+     "line": 88
+    }
+   ],
+   "mutation": "To settle with the ZAKO owners before claiming compatibility. In the Codebook, 0x14 is REMOVE.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 11.4 Known divergences"
+    }
+   ]
+  },
+  {
+   "id": "ZAK-10",
+   "lineage": "ZAKO",
+   "title": "The C0 header counts 33 of the 32 codes",
+   "status": "divergence",
+   "parents": [
+    {
+     "repo": "mobileos",
+     "path": "zako-os-v1/system/components/libzako-c0/zako_c0.h",
+     "has": "29 unconditional + 4 conditional",
+     "line": 6
+    }
+   ],
+   "mutation": "The implementation treats SO, SI and ESC as conditional, plus DEL, which is outside C0.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "29 unconditional + 4 conditional"
+    }
+   ]
+  },
+  {
+   "id": "ZAK-11",
+   "lineage": "ZAKO",
+   "title": "Binary framing uses C0 controls for journal acts and runs",
+   "status": "superseded",
+   "parents": [
+    {
+     "repo": "mobileos",
+     "path": "zako-os-v1/system/components/libzako-c0/zako_c0.h",
+     "has": "ZC0_FS    0x1Cu",
+     "line": 66
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### C0 controls for the journal's own acts",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 166
+    }
+   ],
+   "mutation": "ACK, NAK, SOH, ETB, SYN, SUB, CAN, BEL and ENQ stand for journal acts. FS, GS, RS and US frame stream, run, row and field. The C0 Continuation flag means more rows follow.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### C0 controls for the journal's own acts"
+    }
+   ],
+   "note": "Proposed, not built.",
+   "superseded_by": "ZAK-13"
+  },
+  {
+   "id": "ZAK-12",
+   "lineage": "ZAKO",
+   "title": "New op codes M, L and R",
+   "status": "superseded",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "## 2. Op codes",
+     "line": 68
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "| `M` | Measure |",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 102
+    }
+   ],
+   "mutation": "Measure, Ledger and Run would join the v1 op letters.",
+   "superseded_by": "ZAK-1",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 4.3 Op codes"
+    }
+   ],
+   "note": "The trial code still uses M, L and R."
+  },
+  {
+   "id": "JNL-1",
+   "lineage": "Journal",
+   "title": "The recorder comes from authentication; recording for another actor needs a grant",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "## 4. `actor` — the identity axis",
+     "line": 112
+    }
+   ],
+   "mutation": "`rec` is set by the journal. `actor` defaults to `rec`, and any other actor requires a grant.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 5.1 Recorder, actor, signer"
+    }
+   ]
+  },
+  {
+   "id": "JNL-2",
+   "lineage": "Journal",
+   "title": "Late records are accepted; contradictions are reported",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "**Nothing may auto-close a punch silently.**",
+     "line": 180
+    }
+   ],
+   "mutation": "Validation checks each record on its own terms. Historical contradictions are reported by views. Postings and corrections are the exception.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 5.3 Historical consistency is reported, not enforced"
+    }
+   ]
+  },
+  {
+   "id": "JNL-3",
+   "lineage": "Journal",
+   "title": "Producer sequence and a capture-gap view",
+   "status": "trialled",
+   "parents": [
+    {
+     "entry": "BUR-1"
+    }
+   ],
+   "mutation": "`ps` per recorder gives both retry identity and detection of records never received.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 6.7 Capture completeness"
+    }
+   ]
+  },
+  {
+   "id": "JNL-4",
+   "lineage": "Journal",
+   "title": "An atomic claim is one record; batches are transport",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Wire-Conventions-v1.md",
+     "has": "If a Bell would occur while a compound group is pending",
+     "line": 170
+    }
+   ],
+   "mutation": "A multi-leg transaction is a single record, so no pending compound-group state is needed.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 6.4 Batches are transport"
+    }
+   ]
+  },
+  {
+   "id": "JNL-5",
+   "lineage": "Journal",
+   "title": "A tariff is a price, not a conversion",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/units-v1.md",
+     "has": "A cross-dimension relation is a PRICE",
+     "line": 73
+    }
+   ],
+   "mutation": "Costs are priced by a view under a versioned tariff, one of units-v1's 'modes', and posted only when billed.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-JOURNAL-v0.1-DRAFT.md",
+     "has": "### 8.4 Charges and tariffs"
+    }
+   ]
+  },
+  {
+   "id": "NOT-1",
+   "lineage": "Notation",
+   "title": "Run form: state once, then values",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "### Reserved keys",
+     "line": 95
+    },
+    {
+     "repo": "mobileos",
+     "path": "ZAKO/CORE/ZAKO-Pictography-Standard-v1.md",
+     "has": "Category Identity is established by a Context Declaration Wave",
+     "line": 39
+    }
+   ],
+   "mutation": "A header states the shared context and the rows carry only what changes. It decodes to canonical lines byte for byte.",
+   "why": "Measured: 45% smaller on mixed records, 96.5% smaller on periodic ones.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "## N7. Run form"
+    }
+   ]
+  },
+  {
+   "id": "NOT-2",
+   "lineage": "Notation",
+   "title": "A separate quantity codebook",
+   "status": "superseded",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/reference/vocab/notation-0.1.json",
+     "has": "\"quantities\"",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 58
+    }
+   ],
+   "mutation": "notation-0.1.json defines its own quantity codes.",
+   "superseded_by": "NOT-3"
+  },
+  {
+   "id": "NOT-3",
+   "lineage": "Notation",
+   "title": "Quantity codes extend units-v1",
+   "status": "proposed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/units-v1.md",
+     "has": "| `dimension` | string | **yes**",
+     "line": 60
+    },
+    {
+     "entry": "NOT-2"
+    }
+   ],
+   "mutation": "The existing unit registry gains a `conserved` flag, a short code and its ZAKO quantity type. notation-0.1.json keeps no codebook of its own.",
+   "why": "units-v1 is already the shared vocabulary of quantity, and it keeps conversion apart from price. A second codebook would split that vocabulary.",
+   "supersedes": [
+    "NOT-2"
+   ]
+  },
+  {
+   "id": "NOT-4",
+   "lineage": "Notation",
+   "title": "Close records carry a use vector; wall time is the envelope",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/punch-posting-v1.md",
+     "has": "time flows FROM their capacity INTO",
+     "line": 14
+    },
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "## N3. The atom: an act",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 62
+    }
+   ],
+   "mutation": "Conserved quantities add up and leave a stated remainder. An act's own wall time is reported as an envelope, with utilisation and parallelism ratios.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "## N3. The atom: an act"
+    }
+   ],
+   "note": "See PAC-11 for actor-hours under overlap."
+  },
+  {
+   "id": "NOT-5",
+   "lineage": "Notation",
+   "title": "Declared recording depth; below it, counts and totals",
+   "status": "trialled",
+   "parents": [
+    {
+     "entry": "NOT-4"
+    },
+    {
+     "repo": "ww-standard",
+     "path": "times-research/babbage-lovelace-framework.md",
+     "has": "Store[row][level][bin]",
+     "line": 83
+    }
+   ],
+   "mutation": "A stream declares the deepest level it records. Acts below that level appear only as `#` counts and in the parent's totals, and the remainder is explicit.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "## N4. The cascade and recording resolution"
+    }
+   ],
+   "note": "The framework's Level is a different axis (derivation tier). This is action depth."
+  },
+  {
+   "id": "NOT-6",
+   "lineage": "Notation",
+   "title": "ctx is a staging area for vocabulary",
+   "status": "agreed",
+   "parents": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "**The only extension point.**",
+     "line": 32
+    }
+   ],
+   "mutation": "Track context bytes per record, and promote recurring keys into codebooks, payloads or run declarations.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Context as a staging area"
+    }
+   ]
+  },
+  {
+   "id": "NOT-7",
+   "lineage": "Notation",
+   "title": "OP letter plus glyph as the type",
+   "status": "superseded",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Glyphs",
+     "commit": "f42999f756c5de5c6e0b644ba1490b0e4097cfc0",
+     "line": 147
+    }
+   ],
+   "mutation": "Types like `B(` and `M=`.",
+   "superseded_by": "ZAK-1",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Partly superseded by N11.**"
+    }
+   ],
+   "note": "Glyphs survive as phase marks and display aliases."
+  },
+  {
+   "id": "REL-1",
+   "lineage": "Relativity",
+   "title": "Six postulates: the relativity of data",
+   "status": "agreed",
+   "parents": [
+    {
+     "external": "The Relativity of Data, claude.ai document, 2026-11-23, Postulates"
+    },
+    {
+     "entry": "PAC-1"
+    },
+    {
+     "entry": "NOT-6"
+    },
+    {
+     "repo": "ww-standard",
+     "path": "stream/spec/kernel.descriptor",
+     "has": "3. An entry is read under the declarations in force at its position.",
+     "commit": "42830d8fda0aedce20cf288c89d249800e453121",
+     "line": 68
+    }
+   ],
+   "mutation": "The record is invariant; encodings are equivalent; meaning is relative to the frame; order is relative; conserved quantities are invariant and value is not; the frame is recorded.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "Six postulates (REL-1)."
+    }
+   ],
+   "note": "The source document states five postulates. The sixth, the frame is recorded, was agreed afterwards and is not yet in that document."
+  },
+  {
+   "id": "REL-2",
+   "lineage": "Relativity",
+   "title": "Every state is a fold of the log under a frame",
+   "status": "agreed",
+   "parents": [
+    {
+     "external": "The Relativity of Data, claude.ai document, 2026-11-23, In two formulas"
+    },
+    {
+     "entry": "REL-1"
+    },
+    {
+     "entry": "PAC-8"
+    }
+   ],
+   "mutation": "S = f_θ(L) = fold(step_θ, S₀, L); indexed by time, S(T) = Σ_{t≤T} e. An entry's size is H(e | frame).",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**The master formula (REL-2).**"
+    }
+   ]
+  },
+  {
+   "id": "KER-1",
+   "lineage": "Kernel",
+   "title": "The kernel is a hashed descriptor named on the first line",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "stream/spec/kernel.descriptor",
+     "has": "The first line of a log is exactly: STREAM/1 kernel=sha256:",
+     "commit": "42830d8fda0aedce20cf288c89d249800e453121",
+     "line": 7
+    },
+    {
+     "entry": "ZAK-5"
+    },
+    {
+     "entry": "BUN-4"
+    }
+   ],
+   "mutation": "A fixed preamble line names a hashed descriptor of about one page that travels with the log. Genesis is the first entry: OPEN kind=genesis with log, root, clock and timezone.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Form (KER-1).**"
+    },
+    {
+     "path": "stream/spec/kernel.descriptor",
+     "has": "This file is the kernel."
+    }
+   ]
+  },
+  {
+   "id": "KER-2",
+   "lineage": "Kernel",
+   "title": "Eight bootstrap verbs",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "stream/spec/kernel.descriptor",
+     "has": "BOOTSTRAP VERBS (kernel meaning; required payload keys)",
+     "commit": "42830d8fda0aedce20cf288c89d249800e453121",
+     "line": 47
+    },
+    {
+     "entry": "ZAK-5"
+    }
+   ],
+   "mutation": "The kernel gives meaning to CREATE, BIND, GRANT, REVOKE, AMEND, OPEN, COMMIT and ACK. The other 56 verbs are named by the kernel and given their meaning by packs.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Bootstrap verbs (KER-2).**"
+    }
+   ]
+  },
+  {
+   "id": "KER-3",
+   "lineage": "Kernel",
+   "title": "Kernel changes take effect by AMEND at a segment boundary",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "KER-1"
+    },
+    {
+     "entry": "PAC-3"
+    },
+    {
+     "entry": "ZAK-5"
+    }
+   ],
+   "mutation": "A new kernel is adopted by AMEND, effective from the next segment, whose preamble names the new kernel's hash.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Change (KER-3).**"
+    }
+   ],
+   "note": "Not yet built."
+  },
+  {
+   "id": "KER-4",
+   "lineage": "Kernel",
+   "title": "Everything is an entry except the kernel, content by hash, and caches",
+   "status": "agreed",
+   "parents": [
+    {
+     "external": "STREAM inquiry, agreed in conversation, 2026-11-23"
+    },
+    {
+     "entry": "REL-1"
+    },
+    {
+     "entry": "HOL-1"
+    },
+    {
+     "entry": "BAL-2"
+    }
+   ],
+   "mutation": "The Register, prices, grants, Codebook extensions and view definitions are entries. Only the kernel, content stored by hash, and caches are not.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "### Everything is an entry"
+    }
+   ]
+  },
+  {
+   "id": "KER-5",
+   "lineage": "Kernel",
+   "title": "A pack is adopted with one BIND",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "stream/crates/stream-log/src/lib.rs",
+     "has": "/// Store a pack's bytes and adopt it with one BIND entry.",
+     "commit": "42830d8fda0aedce20cf288c89d249800e453121",
+     "line": 310
+    },
+    {
+     "entry": "KER-4"
+    }
+   ],
+   "mutation": "A pack is a hashed bundle of declarations, stored by hash and adopted with one BIND entry. Packs set up a log and install applications.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Adoption (KER-5).**"
+    }
+   ]
+  },
+  {
+   "id": "KER-6",
+   "lineage": "Kernel",
+   "title": "Packs layer standard, domain, organisation; conflicts are refused",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "KER-5"
+    },
+    {
+     "entry": "ZAK-7"
+    }
+   ],
+   "mutation": "Packs layer standard → domain → organisation. A definition that conflicts with one already in force is refused.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Layers (KER-6).**"
+    }
+   ]
+  },
+  {
+   "id": "KER-7",
+   "lineage": "Kernel",
+   "title": "Software is composed from declarations",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "KER-5"
+    },
+    {
+     "entry": "LOV-4"
+    },
+    {
+     "external": "STREAM inquiry, agreed in conversation, 2026-11-23"
+    }
+   ],
+   "mutation": "Forms come from the Codebook, menus from the Register and screens from views.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Software from declarations (KER-7).**"
+    }
+   ]
+  },
+  {
+   "id": "LOV-4",
+   "lineage": "Lovelace",
+   "title": "Views are pure and declared",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "LOV-1"
+    },
+    {
+     "entry": "GRA-1"
+    },
+    {
+     "repo": "ww-standard",
+     "path": "times-research/babbage-lovelace-framework.md",
+     "has": "no power of originating anything",
+     "line": 450
+    }
+   ],
+   "mutation": "A view has no clock, randomness or network. It is declared with its inputs, method hash and runtime hash.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Views are pure (LOV-4).**"
+    }
+   ],
+   "note": "The runtime chosen is WebAssembly; the view host is not yet built."
+  },
+  {
+   "id": "LOV-5",
+   "lineage": "Lovelace",
+   "title": "A view result is identified by view, frame and address",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "LOV-1"
+    },
+    {
+     "entry": "LOV-4"
+    },
+    {
+     "entry": "REL-2"
+    }
+   ],
+   "mutation": "A result is identified by (view, θ, address). Only published results enter the log, as estimates, and decisions cite them with `basis`.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Results (LOV-5).**"
+    }
+   ]
+  },
+  {
+   "id": "LOV-6",
+   "lineage": "Lovelace",
+   "title": "A cache is a saved view result, checked against seals",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "BAL-2"
+    },
+    {
+     "entry": "LOV-5"
+    },
+    {
+     "entry": "PAC-3"
+    }
+   ],
+   "mutation": "A cache is disposable and checked against seals. It generalises BAL-2's snapshots to every view.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Caches (LOV-6).**"
+    }
+   ]
+  },
+  {
+   "id": "PAC-12",
+   "lineage": "Pacioli",
+   "title": "Postings are implied by use and pool",
+   "status": "trialled",
+   "parents": [
+    {
+     "repo": "ww-standard",
+     "path": "stream/crates/stream-books/src/lib.rs",
+     "has": "Implied movements: an entry in the End phase with `use` and `pool` moves",
+     "commit": "42830d8fda0aedce20cf288c89d249800e453121",
+     "line": 42
+    },
+    {
+     "entry": "PAC-10"
+    },
+    {
+     "entry": "NOT-4"
+    }
+   ],
+   "mutation": "An end-phase entry with `use` and `pool` moves each quantity from the pool to the activity. Nothing extra is written.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Implied postings (PAC-12).**"
+    }
+   ],
+   "cost": "0 per record"
+  },
+  {
+   "id": "PAC-13",
+   "lineage": "Pacioli",
+   "title": "Conversion is never pricing",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "JNL-5"
+    },
+    {
+     "entry": "REL-1"
+    }
+   ],
+   "mutation": "A unit conversion relates quantities of one kind. A price relates a conserved quantity to money and belongs to a frame.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Conversion is never pricing (PAC-13).**"
+    }
+   ]
+  },
+  {
+   "id": "PAC-14",
+   "lineage": "Pacioli",
+   "title": "Capacity is conserved per actor",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "PAC-10"
+    },
+    {
+     "entry": "PAC-11"
+    },
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/punch-posting-v1.md",
+     "has": "time flows FROM their capacity INTO",
+     "line": 14
+    }
+   ],
+   "mutation": "An actor's hours are a pool like any other, and balance per actor.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Capacity is conserved per actor (PAC-14).**"
+    }
+   ],
+   "note": "Does not settle PAC-11: how overlapping punches draw on the pool is still open."
+  },
+  {
+   "id": "PAC-15",
+   "lineage": "Pacioli",
+   "title": "Allotment is a posting into an allotment account",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "PAC-10"
+    },
+    {
+     "entry": "PAC-4"
+    }
+   ],
+   "mutation": "Allotting a resource moves it into an allotment account. It is not a separate kind of record.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Allotment is a posting (PAC-15).**"
+    }
+   ]
+  },
+  {
+   "id": "ZAK-13",
+   "lineage": "ZAKO",
+   "title": "Printable characters are the log's alphabet; control characters are wire grammar only",
+   "status": "agreed",
+   "parents": [
+    {
+     "entry": "ZAK-11"
+    },
+    {
+     "entry": "ZAK-5"
+    },
+    {
+     "repo": "mobileos",
+     "path": "zako-os-v1/system/components/libzako-c0/zako_c0.h",
+     "has": "ZC0_FS    0x1Cu",
+     "line": 66
+    }
+   ],
+   "mutation": "The 95 printable characters are the log's alphabet. The 33 control characters (C0 and DEL) appear only on the wire, with their ASCII meanings. Journal acts are verbs, not control characters; FS, GS, RS and US may still frame runs, rows and fields.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**The 95 printable characters are the log's alphabet (ZAK-13).**"
+    }
+   ],
+   "supersedes": [
+    "ZAK-11"
+   ],
+   "why": "Journal acts became verbs (ZAK-5), so mapping them to control characters would give each act two spellings."
+  },
+  {
+   "id": "INT-1",
+   "lineage": "Interface",
+   "title": "Every interface element is a primitive made visible",
+   "status": "agreed",
+   "parents": [
+    {
+     "external": "STREAM interface mock-up, claude.ai design canvas, 2026-11-23, title"
+    },
+    {
+     "entry": "KER-7"
+    }
+   ],
+   "mutation": "Each element shows a verb, a phase, an object or a view.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Primitives made visible (INT-1).**"
+    }
+   ]
+  },
+  {
+   "id": "INT-2",
+   "lineage": "Interface",
+   "title": "The phase decides the control",
+   "status": "agreed",
+   "parents": [
+    {
+     "external": "STREAM interface mock-up, claude.ai design canvas, 2026-11-23, Act panel"
+    },
+    {
+     "entry": "ZAK-1"
+    }
+   ],
+   "mutation": "An instant is a button, begin and end are a toggle, and a sample is a reading.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**Phase decides the control (INT-2).**"
+    }
+   ]
+  },
+  {
+   "id": "INT-3",
+   "lineage": "Interface",
+   "title": "The 8×8 verb grid is the shared palette",
+   "status": "agreed",
+   "parents": [
+    {
+     "external": "STREAM interface mock-up, claude.ai design canvas, 2026-11-23, The 64 acts"
+    },
+    {
+     "entry": "ZAK-8"
+    }
+   ],
+   "mutation": "Labels are local and codes are universal.",
+   "recorded": [
+    {
+     "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
+     "has": "**One palette (INT-3).**"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "id": "TRM-01",
+   "term": "timestamp (field 1)",
+   "layer": "record field",
+   "now": "Occurrence time in whole Unix seconds, with optional `tf` microseconds. It is not a sort key: storage is append order, and time order is a view. The session declares which clock supplied it, and a time supplied by a person is a claim. In run form it is a delta from the previous row.",
+   "by": [
+    "PAC-1",
+    "HOL-5",
+    "BUN-4",
+    "BUN-5",
+    "NOT-1"
+   ],
+   "was": "Event time. Log is sorted by this, appended in order.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| 1 | `unix_ts` | integer, seconds |",
+     "line": 28
+    }
+   ]
+  },
+  {
+   "id": "TRM-02",
+   "term": "OP (field 2)",
+   "layer": "record field",
+   "now": "No longer the record's type. The type is a ZAKO verb plus a phase, one byte in all, and the domain is declared per run. If ZAK-3 is accepted, the letters survive as profiles and lens names.",
+   "by": [
+    "ZAK-1",
+    "ZAK-2",
+    "ZAK-3",
+    "ZAK-4",
+    "ZAK-12",
+    "NOT-7"
+   ],
+   "was": "Op code: a single character naming the domain (T, B, F, D, H, S, A).",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| 2 | `OP` | single char |",
+     "line": 29
+    }
+   ]
+  },
+  {
+   "id": "TRM-03",
+   "term": "action (field 3)",
+   "layer": "record field",
+   "now": "Absorbed into the type. The verb says what kind of act it is, and the phase says begin, end, instant or sample, so `start` and `stop` stop being verbs. The words remain as display aliases.",
+   "by": [
+    "ZAK-1",
+    "BUN-2"
+   ],
+   "was": "Verb: start, stop, add, done, delete, modify, write, post, track, fail, reset, schema.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| 3 | `action` | token, no spaces |",
+     "line": 30
+    }
+   ]
+  },
+  {
+   "id": "TRM-04",
+   "term": "object (field 4)",
+   "layer": "record field",
+   "now": "A reference to a declared object. Its attributes (name, project, tags, kind, class) live in the declaration, not on each line. Canonical lines carry the full stable ID, and compact forms a short reference.",
+   "by": [
+    "HOL-1",
+    "HOL-2",
+    "HOL-3"
+   ],
+   "was": "What was acted upon: task UUID, ledger account, machine ID, file.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| 4 | `object` | token, no spaces |",
+     "line": 31
+    }
+   ]
+  },
+  {
+   "id": "TRM-05",
+   "term": "ctx (field 5)",
+   "layer": "record field",
+   "now": "The exception channel, and a staging area for vocabulary. Shared context moves to the run header, values the type defines move to positional payload, and recurring keys are promoted into the vocabulary.",
+   "by": [
+    "NOT-1",
+    "HOL-4",
+    "NOT-6"
+   ],
+   "was": "Metadata. The only extension point.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| 5 | `ctx_json` | JSON object |",
+     "line": 32
+    }
+   ]
+  },
+  {
+   "id": "TRM-06",
+   "term": "event identity",
+   "layer": "record rule",
+   "now": "Two notions replace it. A committed record's identity is its address, `segment:seq`. A submission's retry identity is (recorder, `ps` or `rk`). Two identical occurrences are two records.",
+   "by": [
+    "BUR-1",
+    "BUR-2",
+    "JNL-3"
+   ],
+   "was": "The (ts, op, action, object) tuple; ctx is not part of it.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "**The identity of an event is the",
+     "line": 61
+    }
+   ]
+  },
+  {
+   "id": "TRM-07",
+   "term": "actor",
+   "layer": "record field (ctx)",
+   "now": "Unchanged in meaning, but now distinct from the recorder. The fallback becomes `ctx.actor`, then `rec`, then the profile. The actor's declaration carries its class of resource, and a per-act class appears only when it differs.",
+   "by": [
+    "JNL-1",
+    "BAB-1"
+   ],
+   "was": "Who or what performed the action, as `<kind>:<local-id>`, falling back to `profile:<prof>`.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "actor = ctx.actor  or",
+     "line": 150
+    }
+   ]
+  },
+  {
+   "id": "TRM-08",
+   "term": "recorder (`rec`)",
+   "layer": "new term",
+   "now": "The authenticated party that submitted the record, set by the journal and never by the line. Recording for another actor needs a grant.",
+   "by": [
+    "JNL-1"
+   ]
+  },
+  {
+   "id": "TRM-09",
+   "term": "reconciled",
+   "layer": "record field (ctx)",
+   "now": "Reconciliation stays: supplying a missing record as an attributed claim. Correcting a wrong record is supersession, a separate term that applies to every claim. Any time a person supplies is marked as a claim.",
+   "by": [
+    "BUN-5",
+    "LOV-3"
+   ],
+   "was": "Marks a correcting event that closes a punch-out that never happened: who reconciled, when, and why.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| `reconciled` field |",
+     "line": 170
+    }
+   ]
+  },
+  {
+   "id": "TRM-10",
+   "term": "schema version",
+   "layer": "record rule",
+   "now": "The vocabulary version that governs a segment, declared once in the segment's opening record (OPEN). Nothing on each line.",
+   "by": [
+    "ZAK-5"
+   ],
+   "was": "The version is an `S schema` event, and a log without one is v0.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "event is v0",
+     "line": 200
+    }
+   ]
+  },
+  {
+   "id": "TRM-11",
+   "term": "system and header events (S, H)",
+   "layer": "op family",
+   "now": "The journal's own acts are verbs: OPEN a segment, COMMIT a seal or period close, AMEND a correction, ACK a receipt. Rejections are journaled. There is no separate namespace.",
+   "by": [
+    "ZAK-5",
+    "BUR-2",
+    "PAC-3",
+    "PAC-7"
+   ],
+   "was": "S is Stream's own lifecycle (reset, schema). H is a positional or encoded record.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| `S` | System |",
+     "line": 77
+    },
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| `H` | Hollerith |",
+     "line": 76
+    }
+   ]
+  },
+  {
+   "id": "TRM-12",
+   "term": "punch (B, Bundy)",
+   "layer": "op family",
+   "now": "An actor's presence at an object: ATTEND, begin and end. The two halves pair on the interval's identity, not on the object. A punch does not claim that work finished.",
+   "by": [
+    "BUN-1",
+    "BUN-3",
+    "ZAK-6"
+   ],
+   "was": "Punch: interval start and stop. The clock.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| `B` | Bundy |",
+     "line": 73
+    }
+   ]
+  },
+  {
+   "id": "TRM-13",
+   "term": "state transition (F, Frick)",
+   "layer": "op family",
+   "now": "A change in a declared object's state, checked against the object kind's state machine in the vocabulary. On a shared object it carries the version it was based on.",
+   "by": [
+    "FRI-1",
+    "FRI-2",
+    "BAL-1"
+   ],
+   "was": "State transition.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| `F` | Frick |",
+     "line": 74
+    }
+   ]
+  },
+  {
+   "id": "TRM-14",
+   "term": "behavioural signal (D, Dey)",
+   "layer": "op family",
+   "now": "A declared series of samples. A derived index is an estimate, with method, version and window. It is restricted when it describes a person.",
+   "by": [
+    "DEY-1",
+    "DEY-2",
+    "DEY-3",
+    "DEY-4"
+   ],
+   "was": "Behavioural signal: samples of intensity, stability and fragmentation.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| `D` | Dey |",
+     "line": 75
+    },
+    {
+     "repo": "workwarrior",
+     "path": "docs/dev-notes/stream-dey-approximation.md",
+     "has": "D sample session",
+     "line": 14
+    }
+   ]
+  },
+  {
+   "id": "TRM-15",
+   "term": "task event (T)",
+   "layer": "op family",
+   "now": "Work verbs on a declared work item: assign, start, progress, finish. Modifications carry their base version.",
+   "by": [
+    "ZAK-3",
+    "BAL-1"
+   ],
+   "was": "TaskWarrior lifecycle.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| `T` | Task |",
+     "line": 72
+    }
+   ]
+  },
+  {
+   "id": "TRM-16",
+   "term": "annotation (A)",
+   "layer": "op family",
+   "now": "NOTE (0x29). A private entry is JOURNAL, with forwarding restricted.",
+   "by": [
+    "ZAK-3",
+    "DEY-4"
+   ],
+   "was": "Free-text attachment.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "| `A` | Annotation |",
+     "line": 78
+    }
+   ]
+  },
+  {
+   "id": "TRM-17",
+   "term": "ledger posting",
+   "layer": "record coding",
+   "now": "A quantity movement: balanced legs per (book, unit), one record per transaction.",
+   "by": [
+    "PAC-4",
+    "JNL-4"
+   ],
+   "was": "Coded as `T post` under the Task op. The ctx carries source, profile, project, tags, name and ledger, but no amount.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lib/adapters.sh",
+     "has": "print(f'{ts} T post {obj} {c}')",
+     "line": 295
+    }
+   ]
+  },
+  {
+   "id": "TRM-18",
+   "term": "interval",
+   "layer": "derived term",
+   "now": "Still derived, but from an act whose identity is fixed when it begins. Its close record may carry the act's use vector, and its wall time is the envelope.",
+   "by": [
+    "BUN-1",
+    "NOT-4"
+   ],
+   "was": "Not stored. Derived from start and stop boundaries during replay.",
+   "was_src": [
+    {
+     "repo": "ww-standard",
+     "path": "times-research/times-synthesis-one.md",
+     "has": "Bundy intervals are not stored in the stream",
+     "line": 35
+    }
+   ]
+  },
+  {
+   "id": "TRM-19",
+   "term": "balance",
+   "layer": "derived term",
+   "now": "The sum of quantity movements per account and unit. It is never written on a record. A period close commits to all balances by hash.",
+   "by": [
+    "PAC-5",
+    "PAC-7",
+    "PAC-8"
+   ],
+   "was": "A running event count per object, with actions labelled credit or debit.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/pacioli.sh",
+     "has": "running event balance per object",
+     "line": 3
+    }
+   ]
+  },
+  {
+   "id": "TRM-20",
+   "term": "unit",
+   "layer": "registry term",
+   "now": "Unchanged, plus a conserved flag, a short code and its ZAKO quantity type.",
+   "by": [
+    "NOT-3"
+   ],
+   "was": "The system's shared vocabulary of quantity: dimension, base and equivalences.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/units-v1.md",
+     "has": "A unit is the system's shared vocabulary of quantity",
+     "line": 14
+    }
+   ]
+  },
+  {
+   "id": "TRM-21",
+   "term": "quantity value",
+   "layer": "record coding",
+   "now": "A decimal string in the unit's base, with `~` marking an estimate. In run form, value and code are one token, such as `38J`.",
+   "by": [
+    "NOT-1",
+    "DEY-2",
+    "PAC-4"
+   ],
+   "was": "A JSON number in ctx, such as a float for Dey samples. Ledger amounts are absent.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "docs/dev-notes/stream-dey-approximation.md",
+     "has": "D sample session",
+     "line": 14
+    }
+   ]
+  },
+  {
+   "id": "TRM-22",
+   "term": "density",
+   "layer": "derived term",
+   "now": "The rate of a conserved quantity: power, utilisation, tokens per second. Event-count density is secondary and labelled with its recording depth.",
+   "by": [
+    "FEL-1"
+   ],
+   "was": "An event-count heat map across time buckets.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/felt.sh",
+     "has": "activity density — event-count heat map",
+     "line": 3
+    }
+   ]
+  },
+  {
+   "id": "TRM-23",
+   "term": "log",
+   "layer": "storage term",
+   "now": "A journal of append-only segments, each opened and sealed in a hash chain. Records are addressed by position, and a reset starts an epoch.",
+   "by": [
+    "PAC-1",
+    "PAC-2",
+    "PAC-3"
+   ],
+   "was": "A single append-only file, sorted by time on ingest and truncated on reset.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/archive/plans/wwss-stream-service.md",
+     "has": "append-only file; no line is ever modified",
+     "line": 85
+    },
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/stream.sh",
+     "has": "sort -n -k1 -o \"$STREAM_LOG\" \"$STREAM_LOG\"",
+     "line": 707
+    }
+   ]
+  },
+  {
+   "id": "TRM-24",
+   "term": "lens",
+   "layer": "derived term",
+   "now": "Unchanged, with one addition: a lens result enters the journal only as an attributed act, with method, version and basis.",
+   "by": [
+    "LOV-1",
+    "GRA-1",
+    "LOV-4"
+   ],
+   "was": "The log is the record; a lens is a projection of it.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "a lens is a projection of it",
+     "line": 220
+    }
+   ]
+  },
+  {
+   "id": "TRM-25",
+   "term": "time of day",
+   "layer": "derived term",
+   "now": "Local time in the session's declared timezone.",
+   "by": [
+    "COO-1",
+    "BUN-4"
+   ],
+   "was": "Taken from UTC.",
+   "was_src": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lenses/cooper.sh",
+     "has": "date = datetime.fromtimestamp(s['ts'], tz=timezone.utc)",
+     "line": 81
+    }
+   ]
+  },
+  {
+   "id": "TRM-26",
+   "term": "type",
+   "layer": "new term",
+   "now": "A ZAKO verb (6 bits) plus a phase (2 bits): one byte. It implies the claim, the payload layout, the unit, how the value is known, its routing and its privacy.",
+   "by": [
+    "ZAK-1",
+    "ZAK-2"
+   ]
+  },
+  {
+   "id": "TRM-27",
+   "term": "phase",
+   "layer": "new term",
+   "now": "Instant, begin, end or sample. The bit values used below are provisional until ZAK-2 is decided.",
+   "by": [
+    "ZAK-2",
+    "BUN-2",
+    "DEY-1"
+   ]
+  },
+  {
+   "id": "TRM-28",
+   "term": "replay behaviour",
+   "layer": "new term",
+   "now": "How a verb composes in replay, from a closed set: instant observation, interval boundary, state transition, quantity movement, supersession, period close, declaration, annotation.",
+   "by": [
+    "LOV-2"
+   ]
+  },
+  {
+   "id": "TRM-29",
+   "term": "use",
+   "layer": "new term",
+   "now": "On a close record, the conserved resources the act consumed, as quantity code → decimal string. It is written only as independent evidence.",
+   "by": [
+    "NOT-4",
+    "PAC-9",
+    "PAC-10"
+   ]
+  },
+  {
+   "id": "TRM-30",
+   "term": "pool",
+   "layer": "new term",
+   "now": "The account a `use` vector draws from, declared in the run header: host energy, token allowance, actor capacity.",
+   "by": [
+    "PAC-10",
+    "PAC-11"
+   ]
+  },
+  {
+   "id": "TRM-31",
+   "term": "recording depth",
+   "layer": "new term",
+   "now": "The deepest level a stream records individually. Below it, acts appear only as counts and in their parent's totals.",
+   "by": [
+    "NOT-5"
+   ]
+  },
+  {
+   "id": "TRM-32",
+   "term": "base version",
+   "layer": "new term",
+   "now": "The version of a shared object that a mutation was based on.",
+   "by": [
+    "BAL-1"
+   ]
+  },
+  {
+   "id": "TRM-33",
+   "term": "class of resource",
+   "layer": "new term",
+   "now": "What kind of resource performed the act: a model, a machine class, a labour grade.",
+   "by": [
+    "BAB-1"
+   ]
+  },
+  {
+   "id": "TRM-34",
+   "term": "run",
+   "layer": "new term",
+   "now": "A header line stating the shared context once, followed by rows carrying only what changes.",
+   "by": [
+    "NOT-1"
+   ]
+  },
+  {
+   "id": "TRM-35",
+   "term": "supersession",
+   "layer": "new term",
+   "now": "Replacing a claim with a later one of the same behaviour, while keeping the original. Only the latest version can be corrected.",
+   "by": [
+    "LOV-3",
+    "PAC-7"
+   ]
+  },
+  {
+   "id": "TRM-36",
+   "term": "period close",
+   "layer": "new term",
+   "now": "A COMMIT that commits to all balances for a period by hash, without restating them.",
+   "by": [
+    "PAC-7"
+   ]
+  },
+  {
+   "id": "TRM-37",
+   "term": "address",
+   "layer": "new term",
+   "now": "A committed record's position, `segment:seq`. It is never stored on the line it names.",
+   "by": [
+    "PAC-1",
+    "BUR-1"
+   ]
+  },
+  {
+   "id": "TRM-38",
+   "term": "kernel",
+   "layer": "new term",
+   "now": "One fixed page of rules for reading a log, named by hash on the log's first line.",
+   "by": [
+    "KER-1",
+    "KER-2",
+    "KER-3"
+   ]
+  },
+  {
+   "id": "TRM-39",
+   "term": "pack",
+   "layer": "new term",
+   "now": "A hashed bundle of declarations, adopted with one BIND entry.",
+   "by": [
+    "KER-5",
+    "KER-6"
+   ]
+  },
+  {
+   "id": "TRM-40",
+   "term": "register",
+   "layer": "new term",
+   "now": "Things declared once (objects, actors, units, accounts, pools, prices, grants, views), folded from entries.",
+   "by": [
+    "KER-4",
+    "HOL-1"
+   ]
+  },
+  {
+   "id": "TRM-41",
+   "term": "view",
+   "layer": "derived term",
+   "now": "A pure function of the log, declared with inputs, method hash and runtime hash. It replaces the lens.",
+   "by": [
+    "LOV-4",
+    "LOV-5",
+    "KER-7"
+   ]
+  },
+  {
+   "id": "TRM-42",
+   "term": "cache",
+   "layer": "storage term",
+   "now": "A saved view result: disposable, checked against seals.",
+   "by": [
+    "LOV-6",
+    "BAL-2"
+   ]
+  },
+  {
+   "id": "TRM-43",
+   "term": "books",
+   "layer": "derived term",
+   "now": "Balances of every conserved quantity, derived and never written. A Close commits to them by hash.",
+   "by": [
+    "PAC-12",
+    "PAC-13",
+    "PAC-14",
+    "PAC-15",
+    "PAC-7"
+   ]
+  },
+  {
+   "id": "TRM-44",
+   "term": "frame",
+   "layer": "new term",
+   "now": "The declarations in force at an entry's position, together with the view's rules θ, under which the entry is read.",
+   "by": [
+    "REL-1",
+    "REL-2"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "id": "EX-1",
+   "title": "A punch-in",
+   "before": [
+    "1752300142 B start lathe-01 {\"actor\":\"human:op-03\",\"proj\":\"line-a\"}"
+   ],
+   "before_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "1752300142 B start lathe-01 {\"actor\":\"human:op-03\",\"proj\":\"line-a\"}",
+     "line": 18
+    }
+   ],
+   "canonical": [
+    "1752300000 B start lathe-01 {\"proj\":\"line-a\",\"ps\":1,\"rec\":\"human:op-03\"}"
+   ],
+   "run": "@1752300000 %ps=1 proj=line-a rec=human:op-03\n+0 B( lathe-01\n",
+   "type": "ATTEND, begin phase: byte `0x76`, printable `C6(`.",
+   "notes": "The actor is the recorder, so `actor` is implied by `rec`. Under HOL-1 the project moves to the object's declaration. `ps` gives retry identity and gap detection.",
+   "by": [
+    "BUN-1",
+    "BUN-3",
+    "JNL-1",
+    "HOL-1",
+    "BUR-1"
+   ]
+  },
+  {
+   "id": "EX-2",
+   "title": "A ledger posting",
+   "before": [
+    "<ts> T post <obj> {\"src\":\"ledger\",\"prof\":…,\"proj\":…,\"tags\":…,\"name\":…,\"ledger\":…}"
+   ],
+   "before_src": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lib/adapters.sh",
+     "has": "print(f'{ts} T post {obj} {c}')",
+     "line": 295
+    }
+   ],
+   "canonical": [
+    "1752302100 L post run-r1 {\"actor\":\"org:plant\",\"legs\":[{\"a\":\"inv:raw\",\"q\":\"-100\",\"u\":\"kg\"},{\"a\":\"inv:product\",\"q\":\"92\",\"u\":\"kg\"},{\"a\":\"inv:scrap\",\"q\":\"8\",\"u\":\"kg\"}],\"ps\":1,\"rec\":\"human:acct-1\"}"
+   ],
+   "run": "@1752302100 %ps=1 actor=org:plant rec=human:acct-1\n+0 L> run-r1 inv:raw=-100kg inv:product=92kg inv:scrap=8kg\n",
+   "type": "A quantity movement: a BitLedger component with an account pair. A business verb such as PAY (`0x1C`) is an optional extra claim.",
+   "notes": "v1 codes the posting under the Task op and drops the amount. The journal carries balanced legs, one record per transaction.",
+   "by": [
+    "PAC-4",
+    "JNL-4",
+    "TRM-17"
+   ]
+  },
+  {
+   "id": "EX-3",
+   "title": "Completing a task",
+   "before": [
+    "<ts> T done <uuid> {\"src\":\"task\",\"prof\":…,\"actor\":\"profile:…\",\"proj\":…,\"tags\":…,\"name\":…}"
+   ],
+   "before_src": [
+    {
+     "repo": "workwarrior",
+     "path": "services/stream/lib/adapters.sh",
+     "has": "'src':'task','prof':prof,'actor':f'profile:{prof}'",
+     "line": 79
+    }
+   ],
+   "canonical": [
+    "1752306100 T done wo-8891 {\"ps\":5,\"rec\":\"human:op-03\"}"
+   ],
+   "run": "@1752306100 %ps=5 rec=human:op-03\n+0 T. wo-8891\n",
+   "type": "FINISH, instant: byte `0x23`, printable `W3`. A shared work item also carries its base version (BAL-1).",
+   "notes": "The task's name, project and tags leave the line and go to the work item's declaration.",
+   "by": [
+    "ZAK-3",
+    "HOL-1",
+    "BAL-1"
+   ]
+  },
+  {
+   "id": "EX-4",
+   "title": "A Dey sample (illustrative)",
+   "before": [
+    "<ts> D sample session-YYYY-MM-DD {\"intensity\":0.7,\"stability\":0.5,\"fragmentation\":0.3}"
+   ],
+   "before_src": [
+    {
+     "repo": "workwarrior",
+     "path": "docs/dev-notes/stream-dey-approximation.md",
+     "has": "D sample session",
+     "line": 14
+    }
+   ],
+   "canonical": [
+    "1752300000 D sample session-2026-07-12 {\"f\":\"0.3\",\"i\":\"0.7\",\"method\":\"dey@1\",\"rec\":\"agent:browser\",\"s\":\"0.5\",\"window\":300}"
+   ],
+   "run": "@1752300000 f= \"0.3\" i= \"0.7\" method=dey@1 rec=agent:browser s= \"0.5\" window=300\n+0 D= session-2026-07-12\n",
+   "type": "ESTIMATE in the sample phase: byte `0xED`, one row per sample under one series header.",
+   "notes": "Illustrative: the recorder name and the method label are placeholders. Values become decimal strings, and the method and window are stated. When the signal describes a person, it is restricted by its verb or domain (DEY-4).",
+   "by": [
+    "DEY-1",
+    "DEY-2",
+    "DEY-4",
+    "TRM-21"
+   ]
+  },
+  {
+   "id": "EX-5",
+   "title": "A meter reading",
+   "before": null,
+   "before_src": null,
+   "canonical": [
+    "1752300096 M measure pdu-4.out3 {\"iv\":8,\"ps\":1,\"q\":\"38\",\"rec\":\"meter:pdu-4\",\"scope\":\"host:build-01\",\"u\":\"J\"}"
+   ],
+   "run": "@1752300096 %ps=1 iv=8 rec=meter:pdu-4 scope=host:build-01\n+0 M= pdu-4.out3 38J\n",
+   "type": "MEASURE in the sample phase: byte `0xEC`. The unit comes from the quantity type, so a reading in a template run is just its value.",
+   "notes": "v1 has no coding for a measurement. A reading would have gone into a D sample or into ctx.",
+   "by": [
+    "DEY-1",
+    "NOT-1",
+    "NOT-3"
+   ]
+  },
+  {
+   "id": "EX-6",
+   "title": "An agent tool call",
+   "before": [
+    "1752300890 B start ledger-refactor {\"actor\":\"agent:claude-07\",\"proj\":\"ledger\"}"
+   ],
+   "before_src": [
+    {
+     "repo": "workwarrior",
+     "path": "dev/schemas/stream-event-v1.md",
+     "has": "1752300890 B start ledger-refactor",
+     "line": 124
+    }
+   ],
+   "canonical": [
+    "1752300004 R open task-42 {\"actor\":\"agent:claude-07\",\"parent\":\"k42\",\"ps\":4,\"rec\":\"host:build-01\",\"run\":\"k42.t1\",\"span\":\"tool\",\"tf\":500000}",
+    "1752300040 R close task-42 {\"actor\":\"agent:claude-07\",\"ps\":7,\"rec\":\"host:build-01\",\"run\":\"k42.t1\",\"status\":\"ok\",\"use\":{\"#\":\"412\",\"B\":\"52000000\",\"J\":\"~480\",\"xs\":\"33.1\"}}"
+   ],
+   "run": "@1752300004 %ps=4 actor=agent:claude-07 rec=host:build-01\n+0.5 R( task-42 k42.t1 tool k42\n+36 R) task-42 k42.t1 ok 412# 52000000B ~480J 33.1xs {\"ps\":7}\n",
+   "type": "ACT, begin then end: bytes `0x7A` and `0xBA`, printable `L2(` and `L2)`.",
+   "notes": "v1 can only express an agent's work as a punch. The journal records a span with identity, parent and sub-second time, and its close carries the use vector (412 unrecorded sub-acts, bytes, estimated energy, CPU-seconds). The host records for the agent under a grant.",
+   "by": [
+    "NOT-4",
+    "NOT-5",
+    "JNL-1",
+    "BAB-1"
+   ]
+  }
+ ],
+ "phase_note": "Type bytes below are phase << 6 | task_code, with phase instant=00, begin=01, end=10, sample=11. The bit values are provisional until ZAK-2 is decided."
+}
