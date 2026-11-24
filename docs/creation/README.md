@@ -1,5 +1,10 @@
 # How STREAM was created
 
+- [`analysis/`](analysis/): the reasoning, step by step, as it happened in the design conversation (17 documents).
+- [`../overview/`](../overview/): the documents the conversation produced, exported to markdown.
+- The two records below.
+
+
 Copies of two records from the design work, taken from
 [`babbworks/ww-standard`](https://github.com/babbworks/ww-standard) at commit
 `1c92a11` (branch `claude/stream-logging-handover-5juejo`), where the design

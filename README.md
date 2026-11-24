@@ -5,7 +5,9 @@ act consumed. Balances, boards, traces and the applications themselves are
 functions of that log.
 
 This is the first Rust implementation. How the design came about, and the
-decisions behind it, are in [`docs/creation/`](docs/creation/).
+decisions behind it, are in [`docs/creation/`](docs/creation/), with the
+reasoning step by step in [`docs/creation/analysis/`](docs/creation/analysis/)
+and the design documents in [`docs/overview/`](docs/overview/).
 
 ## Kernel
 
