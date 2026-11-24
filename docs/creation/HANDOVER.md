@@ -42,7 +42,7 @@ The architecture is: **kernel → log → views → caches**, with packs adopted
 | `proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md` | Notation, run form, cascade and attribution. N11–N14 record the agreed direction: ZAKO verb types, the lineage obligations, balance rules, resolved decisions. |
 | `proposals/stream-journal/LINEAGE.md` + `lineage/lineage.json` + `lineage/lineage.py` | Lineage register: 37 terms (definition today → proposed), 6 worked record encodings, 65 decisions with pinned source lines and supersession links. `python3 lineage/lineage.py check` verifies every pin against git. `render` regenerates the Markdown. |
 | `proposals/stream-journal/reference/` | Python trial: journal, notation, compact codec, `measure.py`. 34 tests. |
-| `stream/` | **The Rust implementation** (section 5) |
+| [`babbworks/stream`](https://github.com/babbworks/stream) | **The Rust implementation** (section 5), in its own private repository since 2026-11-24. It was `stream/` here until then; the history is in this repository at commit `9477d5b`. |
 
 **Shareable documents** (claude.ai; private to the owner until shared):
 - *STREAM*, the full overview of about 8 pages, with lineage entries for every inventor: https://claude.ai/artifact/YQdRvxEe2N76UkLLEQ9L8y
@@ -85,12 +85,12 @@ All are in the notation draft (N11–N15) and `LINEAGE.md`. Items marked † wer
 - † **Interface:** every element is a primitive made visible. Phase decides the control; the 8×8 grid is the shared palette; labels are local and codes universal.
 - **Language:** Rust for the core and WebAssembly for views, chosen after comparing Go, Zig, C, Pascal, bash and assembly.
 
-## 5. The Rust implementation (`stream/`)
+## 5. The Rust implementation (`babbworks/stream`)
 
-`stream/` is a Cargo workspace that can move to its own repository unchanged.
+The workspace now lives in [`babbworks/stream`](https://github.com/babbworks/stream), private, with this handover and the lineage register copied into `docs/creation/`. The register is still maintained here. Paths below are relative to that repository.
 
 ```sh
-cd stream && cargo test --workspace      # 18 tests, clippy clean
+cargo test --workspace                    # 21 tests, clippy clean
 cargo build --release && target/release/stream kernel
 ```
 
@@ -101,6 +101,7 @@ cargo build --release && target/release/stream kernel
 | `stream-books` | Done. Balances (explicit legs and implied use), Close by hash, spans, attribution. |
 | `stream-codec` | Partial. Run form with shared context and time deltas: about 3.2× smaller, lossless. |
 | `stream-cli` | Done. `init`, `append`, `adopt`, `seal`, `close`, `verify`, `view`, `encode`, `decode`, `kernel`. |
+| `stream-wasm` | Done. The log's rules over memory for the browser, behind one JSON entry point. `web/` has the Now and Act screens working locally. |
 
 Other pieces:
 - `spec/kernel.descriptor` (the kernel itself);
@@ -143,7 +144,7 @@ To be raised with their owners:
 3. **Rust codec:** positional payloads and template rows, porting from `reference/notation.py`. The aim is the trial's ~28× reduction on meter data.
 4. **Token measurement:** run `reference/measure.py --tokens` (needs the `anthropic` package and credentials), or an equivalent in Rust.
 5. **Importers** for Workwarrior `stream.log` v1, Taskwarrior, Timewarrior and hledger.
-6. **A second implementation:** run the Python trial against `stream/spec/conformance`.
+6. **A second implementation:** run the Python trial against `spec/conformance` in `babbworks/stream`.
 7. **Make the interface mock-up interactive** and add a second domain, such as a farm.
 8. **Post a progress comment on issue #1,** only if the owner asks.
 

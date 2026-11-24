@@ -1850,10 +1850,6 @@
     {
      "path": "proposals/stream-journal/STREAM-NOTATION-v0.1-DRAFT.md",
      "has": "**Form (KER-1).**"
-    },
-    {
-     "path": "stream/spec/kernel.descriptor",
-     "has": "This file is the kernel."
     }
    ]
   },

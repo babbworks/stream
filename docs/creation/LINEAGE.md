@@ -1304,7 +1304,7 @@ The kernel, packs, and what is and is not an entry.
 
 - **Descends from:** [`ww-standard:stream/spec/kernel.descriptor:7`](https://github.com/babbworks/ww-standard/blob/42830d8fda0aedce20cf288c89d249800e453121/stream/spec/kernel.descriptor#L7); [ZAK-5](#zak-5); [BUN-4](#bun-4)
 - **Mutation:** A fixed preamble line names a hashed descriptor of about one page that travels with the log. Genesis is the first entry: OPEN kind=genesis with log, root, clock and timezone.
-- **Recorded in:** `STREAM-NOTATION-v0.1-DRAFT.md` (**Form (KER-1).**); `kernel.descriptor` (This file is the kernel.)
+- **Recorded in:** `STREAM-NOTATION-v0.1-DRAFT.md` (**Form (KER-1).**)
 
 #### KER-2
 
