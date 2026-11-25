@@ -1,0 +1,30 @@
+import { readFileSync } from 'fs';
+const dir = process.argv[2];
+globalThis.fetch = async (u) => ({ ok: true, arrayBuffer: async () => readFileSync(dir + '/' + u) });
+const { loadEngine, entryLine } = await import(dir + '/engine.js');
+const { newLog, ROOT, HOST, AGENT, OPERATOR, METER } = await import(dir + '/setup.js');
+const e = await loadEngine();
+newLog(e);
+let t = 1795484700_000000; const T = () => (t += 1_300_000);
+let ps = {}; const P = r => (ps[r] = (ps[r] || 0) + 1);
+const sub = (as, type, obj, p) => e.call({ op: 'submit', as, line: entryLine(T(), type, obj, { ...p, ps: P(as) }), now_us: t });
+sub(ROOT, 'PAY', 'payment-r18ak5', { legs: [{ a: ROOT, q: '-99', u: 'USD' }, { a: 'vendor:model-api', q: '99', u: 'USD' }] });
+sub(HOST, 'MEASURE*', METER, { q: '41', u: 'J', scope: HOST });
+sub(HOST, 'R:ACT(', 'task-83', { actor: AGENT, run: 'k83', title: 'Task k83 · write importer test' });
+sub(HOST, 'R:QUERY(', 'task-83', { actor: AGENT, run: 'k83.m1', parent: 'k83', title: 'Model call m1' });
+sub(HOST, 'R:QUERY)', 'task-83', { actor: AGENT, run: 'k83.m1', pool: HOST, status: 'ok', use: { ti: '7150', to: '393' } });
+sub(OPERATOR, 'R:QUERY(', 'task-83', { actor: AGENT, run: 'k83.x', parent: 'k83' });       // refused: journaled ACK
+sub(HOST, 'R:ACT(', 'task-83', { actor: AGENT, run: 'k83.t1', parent: 'k83', title: 'Tool call t1' });
+sub(HOST, 'R:ACT)', 'task-83', { actor: AGENT, run: 'k83.t1', pool: HOST, status: 'ok', use: { xs: '24.5', J: '~343' } });
+sub(HOST, 'MEASURE*', METER, { q: '35', u: 'J', scope: HOST });
+sub(HOST, 'R:ACT)', 'task-83', { actor: AGENT, run: 'k83', pool: HOST, status: 'ok', use: { xs: '27.1', J: '76', ti: '7150', to: '393' } });
+sub(ROOT, 'NOTE', 'task-83', { text: 'importer test written' });
+sub(ROOT, 'ESTIMATE', 'task-83', { q: '~0.09', u: 'USD', method: 'tariff t1', basis: '1:16' });
+sub(ROOT, 'AMEND', 'task-83', { ref: '1:21', reason: 'wrong wording' , text: 'importer test drafted' });
+sub(ROOT, 'AMEND', 'payment-r18ak5', { ref: '1:11', reason: 'amount was 89', legs: [{ a: ROOT, q: '-89', u: 'USD' }, { a: 'vendor:model-api', q: '89', u: 'USD' }] });
+sub(ROOT, 'AMEND', HOST, { ref: '1:6', reason: 'renamed', set: { name: 'Build host one' } });
+e.call({ op: 'seal', now_us: T() });
+sub(HOST, 'MEASURE*', METER, { q: '38', u: 'J', scope: HOST });
+const st = e.call({ op: 'state' });
+const amendTarget = st.segments[0].trimEnd().split('\n').length - 1; // address of the NOTE? computed below
+console.log(JSON.stringify({ segments: st.segments }));
