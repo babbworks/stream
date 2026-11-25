@@ -7,6 +7,7 @@ Rust kernel.
 | File | What it is |
 |---|---|
 | [`OVERVIEW.md`](OVERVIEW.md) | How the design evolved: five arcs, 26 phases, and version tables |
+| [`DIAGRAMS.md`](DIAGRAMS.md) | Mermaid diagrams of v1, the node tree, the zero-byte design and the current model, plus a comparison chart |
 | [`DIGEST.md`](DIGEST.md) | The critical material: primitives, derivation, the 128 positions, roles, the seed and unfolding, test results |
 | [`test/model.py`](test/model.py) | The model: positions, phases, fact bundles; encode and decode |
 | [`test/test_roundtrip.py`](test/test_roundtrip.py) | Converts every entry in the corpus and back, byte for byte |
