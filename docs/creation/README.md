@@ -2,6 +2,7 @@
 
 - [`analysis/`](analysis/): the reasoning, step by step, as it happened in the design conversation (17 documents).
 - [`../overview/`](../overview/): the documents the conversation produced, exported to markdown.
+- [Foundations and sequential realization of logic](review/16-foundational-design-synthesis.md): the recent primitive analysis, reader/kernel dialogue, candidate seed language, technical deductions, and open design obligations.
 - The two records below.
 
 
