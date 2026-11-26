@@ -1,5 +1,7 @@
 # STREAM
 
+For the latest design direction, read the [current design vision](docs/overview/current-design-vision.md), the [candidate seed language](docs/creation/review/15-candidate-seed-language-and-activation.md), and the [conversation coverage audit](docs/creation/review/17-conversation-coverage-and-open-obligations.md). The implementation described below and the newer design proposals have distinct status.
+
 One append-only log of acts by people, machines and AI agents, with what each
 act consumed. Balances, boards, traces and the applications themselves are
 functions of that log.
