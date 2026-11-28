@@ -23,6 +23,9 @@ The two downloaded Markdown files have the same SHA-256. The PDF has the same ti
 
 - [16 — Foundations and sequential realization of logic](16-foundational-design-synthesis.md): the mathematical progression, Pairs connections, latent definitions, reader/kernel dialogue, and the status of the resulting technical claims.
 - [17 — Conversation coverage and open design obligations](17-conversation-coverage-and-open-obligations.md): coverage of the recent dialogue, differences between design generations, publication scope, and remaining formal and engineering work.
+- [16 — Seed dependencies and bootstrap transcript](16-seed-dependencies-and-bootstrap-transcript.md): addressed activation sequence, deterministic effect selection, circular-rule behavior, and the first delegated move with exact occurrence references.
+- [18 — Seed reduction against the transcript](18-seed-reduction-against-the-transcript.md): removable grant fields, shared occurrence deltas, bounded traversal versus finite inference, and the arithmetic requirements introduced by TO.
+- [19 — Generative world model and the relationship matrix](19-generative-world-model-and-matrix.md): foundational framing, candidate membership/evaluation product, all 128 coordinate recipes, split witnesses and backward analysis of source verbs.
 
 For the integrated direction, start with the [current design vision](../../overview/current-design-vision.md). These notes preserve their dates and proposal status; older repository observations refer to the checkout available when they were written. Existing experimental material added to `docs/kernel-model/` is distinct from conformance for the newly proposed seed language.
 
