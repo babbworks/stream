@@ -1,0 +1,12 @@
+{
+  "steps": [
+    {"op": "mark"},
+    {"op": "mark"},
+    {"op": "enclose", "children": [1]},
+    {"op": "enclose", "children": [3, 2]},
+    {"op": "mark"},
+    {"op": "enclose", "children": []},
+    {"op": "enclose", "children": [5, 6]},
+    {"op": "enclose", "children": [4, 7]}
+  ]
+}

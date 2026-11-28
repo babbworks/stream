@@ -1,0 +1,228 @@
+{
+  "accepted": false,
+  "profile": "mark-boundary-v1",
+  "trace": [
+    {
+      "after": {
+        "direct_parent": [],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "boundary",
+            "ref": 1
+          }
+        ],
+        "roots": [
+          1
+        ],
+        "spelling": "()",
+        "strict_containment": []
+      },
+      "before": {
+        "direct_parent": [],
+        "occurrences": [],
+        "roots": [],
+        "spelling": "",
+        "strict_containment": []
+      },
+      "input": {
+        "children": [],
+        "op": "enclose"
+      },
+      "membership_effects": {
+        "changes": [],
+        "newly_defined": [
+          {
+            "after": false,
+            "before": "undefined",
+            "boundary": 1,
+            "delta": null,
+            "item": 1
+          }
+        ],
+        "unchanged_defined_pairs": 0
+      },
+      "new_reference": 1,
+      "ordinal": 1,
+      "outcome": "accepted"
+    },
+    {
+      "after": {
+        "direct_parent": [
+          [
+            1,
+            2
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "boundary",
+            "ref": 1
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 2
+          }
+        ],
+        "roots": [
+          2
+        ],
+        "spelling": "(())",
+        "strict_containment": [
+          {
+            "boundary": 2,
+            "item": 1,
+            "witness": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "before": {
+        "direct_parent": [],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "boundary",
+            "ref": 1
+          }
+        ],
+        "roots": [
+          1
+        ],
+        "spelling": "()",
+        "strict_containment": []
+      },
+      "input": {
+        "children": [
+          1
+        ],
+        "op": "enclose"
+      },
+      "membership_effects": {
+        "changes": [],
+        "newly_defined": [
+          {
+            "after": false,
+            "before": "undefined",
+            "boundary": 1,
+            "delta": null,
+            "item": 2
+          },
+          {
+            "after": true,
+            "before": "undefined",
+            "boundary": 2,
+            "delta": null,
+            "item": 1
+          },
+          {
+            "after": false,
+            "before": "undefined",
+            "boundary": 2,
+            "delta": null,
+            "item": 2
+          }
+        ],
+        "unchanged_defined_pairs": 1
+      },
+      "new_reference": 2,
+      "ordinal": 2,
+      "outcome": "accepted"
+    },
+    {
+      "after": {
+        "direct_parent": [
+          [
+            1,
+            2
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "boundary",
+            "ref": 1
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 2
+          }
+        ],
+        "roots": [
+          2
+        ],
+        "spelling": "(())",
+        "strict_containment": [
+          {
+            "boundary": 2,
+            "item": 1,
+            "witness": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "before": {
+        "direct_parent": [
+          [
+            1,
+            2
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "boundary",
+            "ref": 1
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 2
+          }
+        ],
+        "roots": [
+          2
+        ],
+        "spelling": "(())",
+        "strict_containment": [
+          {
+            "boundary": 2,
+            "item": 1,
+            "witness": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "input": {
+        "index": 0,
+        "item": 2,
+        "op": "relocate",
+        "source": null,
+        "target": 1
+      },
+      "membership_effects": {
+        "changes": [],
+        "newly_defined": [],
+        "unchanged_defined_pairs": 4
+      },
+      "ordinal": 3,
+      "outcome": "rejected",
+      "reason": "cycle"
+    }
+  ]
+}

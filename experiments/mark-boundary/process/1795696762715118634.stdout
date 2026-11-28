@@ -1,0 +1,1228 @@
+{
+  "accepted": true,
+  "trace": [
+    {
+      "after": {
+        "direct_parent": [],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          }
+        ],
+        "roots": [
+          1
+        ],
+        "spelling": "*",
+        "strict_containment": []
+      },
+      "before": {
+        "direct_parent": [],
+        "occurrences": [],
+        "roots": [],
+        "spelling": "",
+        "strict_containment": []
+      },
+      "input": {
+        "op": "mark"
+      },
+      "new_reference": 1,
+      "ordinal": 1,
+      "outcome": "accepted"
+    },
+    {
+      "after": {
+        "direct_parent": [],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          }
+        ],
+        "roots": [
+          1,
+          2
+        ],
+        "spelling": "**",
+        "strict_containment": []
+      },
+      "before": {
+        "direct_parent": [],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          }
+        ],
+        "roots": [
+          1
+        ],
+        "spelling": "*",
+        "strict_containment": []
+      },
+      "input": {
+        "op": "mark"
+      },
+      "new_reference": 2,
+      "ordinal": 2,
+      "outcome": "accepted"
+    },
+    {
+      "after": {
+        "direct_parent": [
+          [
+            1,
+            3
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 3
+          }
+        ],
+        "roots": [
+          3,
+          2
+        ],
+        "spelling": "(*)*",
+        "strict_containment": [
+          {
+            "boundary": 3,
+            "item": 1,
+            "witness": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "before": {
+        "direct_parent": [],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          }
+        ],
+        "roots": [
+          1,
+          2
+        ],
+        "spelling": "**",
+        "strict_containment": []
+      },
+      "input": {
+        "children": [
+          1
+        ],
+        "op": "enclose"
+      },
+      "new_reference": 3,
+      "ordinal": 3,
+      "outcome": "accepted"
+    },
+    {
+      "after": {
+        "direct_parent": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 3
+          },
+          {
+            "children": [
+              3,
+              2
+            ],
+            "constructor": "boundary",
+            "ref": 4
+          }
+        ],
+        "roots": [
+          4
+        ],
+        "spelling": "((*)*)",
+        "strict_containment": [
+          {
+            "boundary": 3,
+            "item": 1,
+            "witness": [
+              1,
+              3
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 1,
+            "witness": [
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 2,
+            "witness": [
+              2,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 3,
+            "witness": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "before": {
+        "direct_parent": [
+          [
+            1,
+            3
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 3
+          }
+        ],
+        "roots": [
+          3,
+          2
+        ],
+        "spelling": "(*)*",
+        "strict_containment": [
+          {
+            "boundary": 3,
+            "item": 1,
+            "witness": [
+              1,
+              3
+            ]
+          }
+        ]
+      },
+      "input": {
+        "children": [
+          3,
+          2
+        ],
+        "op": "enclose"
+      },
+      "new_reference": 4,
+      "ordinal": 4,
+      "outcome": "accepted"
+    },
+    {
+      "after": {
+        "direct_parent": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 3
+          },
+          {
+            "children": [
+              3,
+              2
+            ],
+            "constructor": "boundary",
+            "ref": 4
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 5
+          }
+        ],
+        "roots": [
+          4,
+          5
+        ],
+        "spelling": "((*)*)*",
+        "strict_containment": [
+          {
+            "boundary": 3,
+            "item": 1,
+            "witness": [
+              1,
+              3
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 1,
+            "witness": [
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 2,
+            "witness": [
+              2,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 3,
+            "witness": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "before": {
+        "direct_parent": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 3
+          },
+          {
+            "children": [
+              3,
+              2
+            ],
+            "constructor": "boundary",
+            "ref": 4
+          }
+        ],
+        "roots": [
+          4
+        ],
+        "spelling": "((*)*)",
+        "strict_containment": [
+          {
+            "boundary": 3,
+            "item": 1,
+            "witness": [
+              1,
+              3
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 1,
+            "witness": [
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 2,
+            "witness": [
+              2,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 3,
+            "witness": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "input": {
+        "op": "mark"
+      },
+      "new_reference": 5,
+      "ordinal": 5,
+      "outcome": "accepted"
+    },
+    {
+      "after": {
+        "direct_parent": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 3
+          },
+          {
+            "children": [
+              3,
+              2
+            ],
+            "constructor": "boundary",
+            "ref": 4
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 5
+          },
+          {
+            "children": [],
+            "constructor": "boundary",
+            "ref": 6
+          }
+        ],
+        "roots": [
+          4,
+          5,
+          6
+        ],
+        "spelling": "((*)*)*()",
+        "strict_containment": [
+          {
+            "boundary": 3,
+            "item": 1,
+            "witness": [
+              1,
+              3
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 1,
+            "witness": [
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 2,
+            "witness": [
+              2,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 3,
+            "witness": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "before": {
+        "direct_parent": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 3
+          },
+          {
+            "children": [
+              3,
+              2
+            ],
+            "constructor": "boundary",
+            "ref": 4
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 5
+          }
+        ],
+        "roots": [
+          4,
+          5
+        ],
+        "spelling": "((*)*)*",
+        "strict_containment": [
+          {
+            "boundary": 3,
+            "item": 1,
+            "witness": [
+              1,
+              3
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 1,
+            "witness": [
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 2,
+            "witness": [
+              2,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 3,
+            "witness": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "input": {
+        "children": [],
+        "op": "enclose"
+      },
+      "new_reference": 6,
+      "ordinal": 6,
+      "outcome": "accepted"
+    },
+    {
+      "after": {
+        "direct_parent": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 3
+          },
+          {
+            "children": [
+              3,
+              2
+            ],
+            "constructor": "boundary",
+            "ref": 4
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 5
+          },
+          {
+            "children": [],
+            "constructor": "boundary",
+            "ref": 6
+          },
+          {
+            "children": [
+              5,
+              6
+            ],
+            "constructor": "boundary",
+            "ref": 7
+          }
+        ],
+        "roots": [
+          4,
+          7
+        ],
+        "spelling": "((*)*)(*())",
+        "strict_containment": [
+          {
+            "boundary": 3,
+            "item": 1,
+            "witness": [
+              1,
+              3
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 1,
+            "witness": [
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 2,
+            "witness": [
+              2,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 3,
+            "witness": [
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 7,
+            "item": 5,
+            "witness": [
+              5,
+              7
+            ]
+          },
+          {
+            "boundary": 7,
+            "item": 6,
+            "witness": [
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "before": {
+        "direct_parent": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 3
+          },
+          {
+            "children": [
+              3,
+              2
+            ],
+            "constructor": "boundary",
+            "ref": 4
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 5
+          },
+          {
+            "children": [],
+            "constructor": "boundary",
+            "ref": 6
+          }
+        ],
+        "roots": [
+          4,
+          5,
+          6
+        ],
+        "spelling": "((*)*)*()",
+        "strict_containment": [
+          {
+            "boundary": 3,
+            "item": 1,
+            "witness": [
+              1,
+              3
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 1,
+            "witness": [
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 2,
+            "witness": [
+              2,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 3,
+            "witness": [
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "input": {
+        "children": [
+          5,
+          6
+        ],
+        "op": "enclose"
+      },
+      "new_reference": 7,
+      "ordinal": 7,
+      "outcome": "accepted"
+    },
+    {
+      "after": {
+        "direct_parent": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            8
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            7,
+            8
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 3
+          },
+          {
+            "children": [
+              3,
+              2
+            ],
+            "constructor": "boundary",
+            "ref": 4
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 5
+          },
+          {
+            "children": [],
+            "constructor": "boundary",
+            "ref": 6
+          },
+          {
+            "children": [
+              5,
+              6
+            ],
+            "constructor": "boundary",
+            "ref": 7
+          },
+          {
+            "children": [
+              4,
+              7
+            ],
+            "constructor": "boundary",
+            "ref": 8
+          }
+        ],
+        "roots": [
+          8
+        ],
+        "spelling": "(((*)*)(*()))",
+        "strict_containment": [
+          {
+            "boundary": 3,
+            "item": 1,
+            "witness": [
+              1,
+              3
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 1,
+            "witness": [
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 8,
+            "item": 1,
+            "witness": [
+              1,
+              3,
+              4,
+              8
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 2,
+            "witness": [
+              2,
+              4
+            ]
+          },
+          {
+            "boundary": 8,
+            "item": 2,
+            "witness": [
+              2,
+              4,
+              8
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 3,
+            "witness": [
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 8,
+            "item": 3,
+            "witness": [
+              3,
+              4,
+              8
+            ]
+          },
+          {
+            "boundary": 8,
+            "item": 4,
+            "witness": [
+              4,
+              8
+            ]
+          },
+          {
+            "boundary": 7,
+            "item": 5,
+            "witness": [
+              5,
+              7
+            ]
+          },
+          {
+            "boundary": 8,
+            "item": 5,
+            "witness": [
+              5,
+              7,
+              8
+            ]
+          },
+          {
+            "boundary": 7,
+            "item": 6,
+            "witness": [
+              6,
+              7
+            ]
+          },
+          {
+            "boundary": 8,
+            "item": 6,
+            "witness": [
+              6,
+              7,
+              8
+            ]
+          },
+          {
+            "boundary": 8,
+            "item": 7,
+            "witness": [
+              7,
+              8
+            ]
+          }
+        ]
+      },
+      "before": {
+        "direct_parent": [
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            7
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 2
+          },
+          {
+            "children": [
+              1
+            ],
+            "constructor": "boundary",
+            "ref": 3
+          },
+          {
+            "children": [
+              3,
+              2
+            ],
+            "constructor": "boundary",
+            "ref": 4
+          },
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 5
+          },
+          {
+            "children": [],
+            "constructor": "boundary",
+            "ref": 6
+          },
+          {
+            "children": [
+              5,
+              6
+            ],
+            "constructor": "boundary",
+            "ref": 7
+          }
+        ],
+        "roots": [
+          4,
+          7
+        ],
+        "spelling": "((*)*)(*())",
+        "strict_containment": [
+          {
+            "boundary": 3,
+            "item": 1,
+            "witness": [
+              1,
+              3
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 1,
+            "witness": [
+              1,
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 2,
+            "witness": [
+              2,
+              4
+            ]
+          },
+          {
+            "boundary": 4,
+            "item": 3,
+            "witness": [
+              3,
+              4
+            ]
+          },
+          {
+            "boundary": 7,
+            "item": 5,
+            "witness": [
+              5,
+              7
+            ]
+          },
+          {
+            "boundary": 7,
+            "item": 6,
+            "witness": [
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "input": {
+        "children": [
+          4,
+          7
+        ],
+        "op": "enclose"
+      },
+      "new_reference": 8,
+      "ordinal": 8,
+      "outcome": "accepted"
+    }
+  ]
+}
