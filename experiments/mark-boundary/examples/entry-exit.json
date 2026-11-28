@@ -1,0 +1,9 @@
+{
+  "profile": "mark-boundary-v1",
+  "steps": [
+    {"op": "mark"},
+    {"op": "enclose", "children": []},
+    {"op": "relocate", "item": 1, "source": null, "target": 2, "index": 0},
+    {"op": "relocate", "item": 1, "source": 2, "target": null, "index": 0}
+  ]
+}

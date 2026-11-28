@@ -1,0 +1,6 @@
+{
+  "steps": [
+    {"op": "mark"},
+    {"op": "assert", "predicate": "authorized", "value": true}
+  ]
+}

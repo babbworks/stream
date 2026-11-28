@@ -1,0 +1,44 @@
+{
+  "status": "candidate starting contract, not a derivation from nothing",
+  "profiles": {
+    "mark-boundary-v0": "Default constructor-only contract; at most 64 steps.",
+    "mark-boundary-v1": "Explicit opt-in to the additional relocation law; at most 256 steps, still at most 64 created occurrences."
+  },
+  "supplied_constructors": [
+    {"name": "mark", "behavior": "Create a fresh mark occurrence at the end of the ordered root sequence."},
+    {"name": "enclose", "behavior": "Create a fresh boundary around a contiguous ordered block of current roots, replacing that block with its enclosure; an empty boundary is appended."}
+  ],
+  "additional_v1_transformation": {
+    "name": "relocate",
+    "behavior": "Detach an existing subtree from its named expected immediate source and insert it at an explicit index in another existing boundary or the outer root sequence. References and kinds persist. Reject cycles and same-container rearrangement.",
+    "status": "Supplied additional transformation, not derived from mark and enclose alone.",
+    "source_check_limit": "Checks current immediate parent only; not a versioned concurrency or duplicate-submission protocol."
+  },
+  "supplied_reader_capabilities": [
+    "JSON framing and recognition of the two exact constructor forms",
+    "Ordered finite lists and the empty root sequence",
+    "Fresh occurrence references from successful construction order, distinct from event ordinals after relocation",
+    "Reference equality, prior-reference lookup, and strict type checks",
+    "Immutable state snapshots and refusal without mutation",
+    "Structural traversal for inspecting parent and ancestor relationships",
+    "A distinction between undefined queries and determined false queries",
+    "Comparison of defined before/after membership using exact Boolean-to-integer difference",
+    "Explicit profile step limits, 64-occurrence and 65536-input-byte limits"
+  ],
+  "derived_from_accepted_structure": [
+    "Direct parent relationships",
+    "Strict ancestor containment and witness paths",
+    "Different occurrence identities despite equal shapes",
+    "Transitivity, absence of cycles and unique parenthood within this constructor grammar",
+    "With the v1 relocation premise, entry/exit signs calculated from stable-boundary membership",
+    "With an explicit inverse relocation and original insertion index, restoration of structural state while retaining distinct trace events"
+  ],
+  "not_established": [
+    "That these are the uniquely necessary or mathematically smallest primitives",
+    "Identity and order derived solely from the glyph of a mark",
+    "Relocation itself derived from constructor-only operations",
+    "Generation of authority, principal, grant, evaluator or activation rules",
+    "The four STREAM families, phases, all 128 meanings or six-bit context derivability",
+    "A canonical production wire format, durable storage or cryptographic integrity"
+  ]
+}

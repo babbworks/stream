@@ -1,0 +1,75 @@
+{
+  "accepted": false,
+  "trace": [
+    {
+      "after": {
+        "direct_parent": [],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          }
+        ],
+        "roots": [
+          1
+        ],
+        "spelling": "*",
+        "strict_containment": []
+      },
+      "before": {
+        "direct_parent": [],
+        "occurrences": [],
+        "roots": [],
+        "spelling": "",
+        "strict_containment": []
+      },
+      "input": {
+        "op": "mark"
+      },
+      "new_reference": 1,
+      "ordinal": 1,
+      "outcome": "accepted"
+    },
+    {
+      "after": {
+        "direct_parent": [],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          }
+        ],
+        "roots": [
+          1
+        ],
+        "spelling": "*",
+        "strict_containment": []
+      },
+      "before": {
+        "direct_parent": [],
+        "occurrences": [
+          {
+            "children": [],
+            "constructor": "mark",
+            "ref": 1
+          }
+        ],
+        "roots": [
+          1
+        ],
+        "spelling": "*",
+        "strict_containment": []
+      },
+      "input": {
+        "op": "assert",
+        "predicate": "authorized",
+        "value": true
+      },
+      "ordinal": 2,
+      "outcome": "rejected",
+      "reason": "unsupported_constructor"
+    }
+  ]
+}
