@@ -1,5 +1,7 @@
 # Overview documents
 
+Start with the [current design vision](current-design-vision.md) for the 2026-11-26 synthesis of sequential activation, the candidate seed, human-agent work, and predictive work. The [coverage audit](../creation/review/17-conversation-coverage-and-open-obligations.md) distinguishes preserved concepts from unresolved obligations.
+
 Written during the design conversation (2026-11-22 to 2026-11-23) as shareable documents, and exported here as markdown on 2026-11-24. Diagrams that did not survive export were redrawn as Mermaid. Bylines were dropped; the dates are kept.
 
 | Document | Read it for |
