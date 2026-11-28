@@ -1,0 +1,10 @@
+[package]
+name = "stream-replay-probe"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+stream-kernel = { path = "../../../../crates/stream-kernel", features = ["std"] }
+stream-log = { path = "../../../../crates/stream-log" }
