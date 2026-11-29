@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>STREAM Genesis — From Nothing to Something</title>
+<style>
+:root{
+  --bg:#f7f3ec; --surface:#fffdf8; --surface2:#efe9dd; --ink:#1a1814; --muted:#5c564c; --line:#d8cfbf;
+  --accent:#8a3b12; --accent2:#1e5c4d; --gold:#b7791f;
+  --forced:#1e5c4d; --strong:#6b5a1e; --interp:#7a3b5e; --notest:#8a2a1a;
+  --chip-bg:#efe9dd;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14120f; --surface:#1e1b17; --surface2:#2a2620; --ink:#ece6da; --muted:#a89f90; --line:#3a352c; --accent:#e08a4a; --accent2:#5ec2a8; --gold:#d9a441; --forced:#5ec2a8; --strong:#d9c06a; --interp:#d99ac0; --notest:#f0907a; --chip-bg:#2a2620; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family: Georgia, "Times New Roman", serif;line-height:1.65;font-size:17px}
+.sans{font-family: system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header{padding:36px 0 8px;border-bottom:2px solid var(--ink)}
+.kicker{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:42px;line-height:1.05;margin:10px 0 12px;font-weight:700;letter-spacing:-.02em}
+@media(max-width:560px){h1{font-size:32px}}
+.lede{font-size:19px;line-height:1.6;color:var(--muted);max-width:680px}
+.meta{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin-top:14px}
+.meta code{font-size:12px;background:var(--surface2);padding:2px 6px;border-radius:4px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+nav.toc a{font-family:system-ui,sans-serif;font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);padding:9px 13px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+section{padding:36px 0 8px;border-top:1px solid var(--line);margin-top:28px}
+section:first-of-type{border-top:none}
+.partnum{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h2{font-size:30px;line-height:1.15;margin:6px 0 10px;letter-spacing:-.01em}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:10px 0}
+.src{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--muted);line-height:1.5}
+.src code{font-size:11.5px;word-break:break-all}
+.chip{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid currentColor;vertical-align:middle;white-space:nowrap}
+.chip.forced{color:var(--forced)} .chip.strong{color:var(--strong)} .chip.interp{color:var(--interp)} .chip.notest{color:var(--notest)}
+.callout{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);padding:18px 20px;margin:20px 0;border-radius:0 8px 8px 0}
+.callout.teal{border-left-color:var(--accent2)}
+.callout p{margin:4px 0}
+blockquote{margin:0;font-size:19px;line-height:1.5;font-style:italic}
+.warning{background:#2a1a12;color:#fde8d8;padding:16px 18px;border-radius:8px;margin:18px 0;font-family:system-ui,sans-serif;font-size:15px}
+@media(prefers-color-scheme: light){.warning{background:#3d2313}}
+/* Part 1 panels */
+.four{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+@media(max-width:560px){.four{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);padding:18px;border-radius:10px}
+.panel .glyph{font-size:44px;line-height:1;height:52px;display:flex;align-items:center}
+.panel h4{margin:8px 0 4px;font-size:16px}
+.panel p{font-size:14.5px;color:var(--muted);margin:4px 0}
+.symbols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media(max-width:640px){.symbols{grid-template-columns:1fr 1fr}}
+.sym{background:var(--surface2);padding:14px;text-align:center;border-radius:8px}
+.sym b{font-size:28px;display:block}
+.sym span{font-family:system-ui,sans-serif;font-size:12px;color:var(--muted)}
+/* Stepper */
+.stepper{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+.stage{ min-height:190px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:10px}
+.stage svg{max-width:100%}
+.stage .cap{font-family:system-ui,sans-serif;font-size:14px;max-width:520px;margin-top:12px;color:var(--muted)}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.controls button{font-family:system-ui,sans-serif;font-size:14px;font-weight:600;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.controls button.secondary{background:transparent;color:var(--ink)}
+.controls button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:10px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--accent)}
+/* Ladder */
+.ladder{display:flex;align-items:flex-end;gap:6px;margin:20px 0 6px;overflow:hidden}
+.rung{flex:1;text-align:center}
+.rung .bar{background:var(--accent2);border-radius:4px 4px 0 0;margin:0 auto;width:100%}
+.rung:nth-child(odd) .bar{background:var(--accent)}
+.rung b{font-family:system-ui,sans-serif;font-size:15px;display:block;margin-top:6px}
+.rung span{font-family:system-ui,sans-serif;font-size:11px;color:var(--muted);display:block;line-height:1.3}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:13.5px;margin:16px 0}
+th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 8px;border-bottom:2px solid var(--ink)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{font-weight:700;text-align:center;width:28px}
+.stack{display:block}
+@media(max-width:640px){ table,thead,tbody,tr,th,td{display:block} thead{display:none} tr{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:10px;background:var(--surface)} td{border:none;padding:3px 0} td.n{text-align:left} }
+.tension{background:var(--surface);border:1.5px dashed var(--notest);padding:16px 18px;border-radius:10px;margin:18px 0}
+.tension strong{color:var(--notest)}
+.posbar{display:flex;height:36px;border-radius:6px;overflow:hidden;margin:12px 0 6px;border:1px solid var(--line)}
+.posbar div{display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;font-size:12px;font-weight:700;color:#fff}
+.legend{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px}
+.grid128{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;margin:14px 0}
+.grid128 i{aspect-ratio:1;border-radius:2px;display:block}
+.g-zako{background:var(--accent2)} .g-prop{background:var(--gold)} .g-open{background:transparent;border:1px dashed var(--muted)}
+/* Flow */
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0;font-family:system-ui,sans-serif;font-size:13.5px}
+.flow .node{background:var(--surface);border:1px solid var(--line);padding:10px 12px;border-radius:8px;font-weight:600;text-align:center}
+.flow .arr{color:var(--muted);font-size:18px}
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+@media(max-width:640px){.forms{grid-template-columns:1fr 1fr}}
+.forms div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center;font-family:system-ui,sans-serif;font-weight:700;font-size:14px}
+.state3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:640px){.state3{grid-template-columns:1fr}}
+.state3 div{background:var(--surface2);padding:14px;border-radius:8px}
+.state3 b{font-size:20px}
+ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin:6px 0}
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0}
+@media(max-width:640px){.two{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:16px}
+.box h4{margin:0 0 8px;font-size:15px}
+.box ul{font-family:system-ui,sans-serif;font-size:13.5px;margin:0;padding-left:18px}
+.mono{font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:22px; letter-spacing:.02em; text-align:center; padding:14px; background:var(--surface2); border-radius:8px; margin:14px 0}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.sources{font-family:system-ui,sans-serif;font-size:13.5px}
+.sources li{margin:9px 0}
+.sources code{font-size:11.5px;color:var(--muted);word-break:break-all}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">STREAM · Genesis narrative · Dossier at 525c084</div>
+  <h1>STREAM Genesis — From Nothing to Something</h1>
+  <p class="lede">How a single mark is asked to become a vocabulary — and where the sources themselves say that story holds, where it is only a naming choice, and where it stops.</p>
+  <p class="meta">All sources read at <code>babbworks/stream</code> main <code>525c084</code> (28 Nov 2026). Every claim below carries its file and its grading: <span class="chip forced">Forced</span> <span class="chip strong">Strong</span> <span class="chip interp">Interpretive</span> <span class="chip notest">Not established</span></p>
+  <nav class="toc" aria-label="Parts">
+    <a href="#p1">1 · Nothing, four ways</a><a href="#p2">2 · The mark</a><a href="#p3">3 · The derivation, graded</a><a href="#p4">4 · Seed &amp; activation</a><a href="#p5">5 · The executable anchor</a><a href="#gaps">What this does not claim</a><a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<!-- PART 1 -->
+<section id="p1">
+  <div class="partnum">Part 1</div>
+  <h2>Nothing, four ways</h2>
+  <p>Note 06 insists there is no single “nothing” to start from. Four senses appear in the work, and collapsing them is the first error the inquiry warns against.</p>
+  <p class="src">Source: <code>docs/creation/review/06-spencer-browns-paradox-and-stream.md</code> § “What this contributes…” · Grading: <span class="chip interp">Interpretive</span> — an interpretive reading, explicitly “not a mathematical verification.”</p>
+
+  <div class="four">
+    <div class="panel"><div class="glyph" aria-hidden="true">S<sub>0</sub></div><h4>1 · Formal empty state</h4><p><strong>S<sub>0</sub></strong> — defined inside the model. The empty state a fold starts from: <em>S = fold(step<sub>θ</sub>, S<sub>0</sub>, L)</em>. A technical object, not metaphysics.</p><p class="src"><code>design/stream/relativity-of-data.md</code> · <code>docs/creation/review/12-codeable-unfolding-kernel-plan.md</code> §3.1</p></div>
+    <div class="panel"><div class="glyph" aria-hidden="true"><svg width="52" height="40" viewBox="0 0 52 40"><rect x="2" y="2" width="48" height="36" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M26 2 V38" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg></div><h4>2 · The unmarked side</h4><p>The contextual complement of a distinction — whatever lies outside the mark you just drew. It exists only relative to that mark.</p><p class="src"><code>docs/creation/review/06-spencer-browns-paradox-and-stream.md</code></p></div>
+    <div class="panel"><div class="glyph" aria-hidden="true">◌</div><h4>3 · Philosophical / pleromatic ground</h4><p>“Unobjectifiable and prior to the subject/object split.” Not a log object, code, leaf in a taxonomy, or data value. The sources name it to keep it <em>out</em> of the data model.</p><p class="src"><code>docs/creation/review/06-spencer-browns-paradox-and-stream.md</code></p></div>
+    <div class="panel"><div class="glyph" aria-hidden="true">≈</div><h4>4 · The medium</h4><p>The material and social conditions that make some distinctions possible at all. “A reader starts within some medium… STREAM can minimize and document those conditions; it cannot make them disappear.”</p><p class="src"><code>docs/creation/review/06-spencer-browns-paradox-and-stream.md</code></p></div>
+  </div>
+
+  <div class="warning"><strong>Warning — note 06:</strong> “If we store ‘Nothing’ as a node, we have already marked it.” Naming the ground turns it into a marked thing, and the paradox returns.</div>
+
+  <h3>Four symbols that must stay apart</h3>
+  <div class="symbols">
+    <div class="sym"><b>∅</b><span>empty collection</span></div>
+    <div class="sym"><b>0</b><span>zero quantity</span></div>
+    <div class="sym"><b>⊥</b><span>undefined</span></div>
+    <div class="sym"><b>?</b><span>unknown / not observed<br>— a separate status</span></div>
+  </div>
+  <p class="src">Naming discipline from note 06 and <code>experiments/mark-boundary/premises.json</code>: a query before an enclosure’s birth returns undefined (⊥), “not outside” — its absent pre-birth state is never treated as zero.</p>
+</section>
+
+<!-- PART 2 -->
+<section id="p2">
+  <div class="partnum">Part 2</div>
+  <h2>The mark</h2>
+  <p>Spencer-Brown’s injunction, as note 06 reads it: <em>draw a distinction</em>. A mark is a cut. It does not describe a pre-existing inside and outside — it creates both sides at once, and with them the two elementary moves: <strong>calling</strong> (marking again is the same mark) and <strong>crossing</strong> (crossing again cancels).</p>
+  <p class="src">Source: <code>docs/creation/review/06-spencer-browns-paradox-and-stream.md</code> §1 · <code>docs/kernel-model/DIGEST.md</code> §1 · Grading: the mark and its two sides <span class="chip forced">Forced</span> once the mark is adopted; adopting it is stipulated.</p>
+
+  <div class="stepper" id="markStepper">
+    <div class="stage" id="markStage"></div>
+    <div class="controls">
+      <button class="secondary" id="markPrev">← Back</button>
+      <button id="markNext">Next step →</button>
+    </div>
+    <div class="dots" id="markDots"></div>
+  </div>
+
+  <div class="callout">
+    <div class="kicker" style="color:var(--accent)">The counter-verdict · Note 05 — read this with the derivation, always</div>
+    <blockquote>“STREAM can make its starting assumptions small, explicit, and reusable. It cannot derive a complete operational or commercial semantics from literal nothing.”</blockquote>
+    <p class="src" style="margin-top:10px"><code>docs/creation/review/05-foundations-and-minimal-bootstrap.md</code> · The claim is the <strong>smallness</strong> of the beginning. Derivation from literal nothing is explicitly disclaimed: “A formal system must already have a language, rules for forming expressions, and at least some axioms or inference rules.”</p>
+  </div>
+  <p>Note 05 adds the discipline that keeps the rest of this page honest: distinguish what is <strong>primitive / stipulated</strong>, what is <strong>derived</strong> by proof, and what is <strong>interpreted / assigned</strong> a domain meaning. “Calling an assignment a derivation makes the system sound more inevitable than it is.” <span class="src">— <code>05-foundations-and-minimal-bootstrap.md</code></span></p>
+  <p>One naming correction travels with this part: <strong>“combine” is STREAM’s word</strong>, not a <em>Laws of Form</em> operation — “STREAM’s description of composing / juxtaposing distinctions, not as a fifth theorem forced by the mere existence of a mark.” <span class="chip interp">Interpretive</span> <span class="src"><code>05-foundations-and-minimal-bootstrap.md</code></span></p>
+</section>
+
+<!-- PART 3 -->
+<section id="p3">
+  <div class="partnum">Part 3</div>
+  <h2>The derivation, graded</h2>
+  <p>The kernel-model DIGEST proposes that repeated application of four moves — <em>given, cross, call, combine, re-enter</em> — doubles the positions at each step. The arithmetic is exact once the axes are stipulated. The meanings attached to the leaves are not.</p>
+  <p class="src">Sources: <code>docs/kernel-model/DIGEST.md</code> §2 · <code>design/stream/relations-and-matrix.md</code> § “A derivation, graded” · Coordinate: <code>c = 64F + 32S + 16M + 8O + 2R + D</code></p>
+
+  <div class="ladder" aria-label="Doubling ladder 2 to 128">
+    <div class="rung"><div class="bar" style="height:18px"></div><b>2</b><span>mark</span></div>
+    <div class="rung"><div class="bar" style="height:30px"></div><b>4</b><span>relations</span></div>
+    <div class="rung"><div class="bar" style="height:46px"></div><b>8</b><span>acts</span></div>
+    <div class="rung"><div class="bar" style="height:64px"></div><b>16</b><span>fact / possible</span></div>
+    <div class="rung"><div class="bar" style="height:84px"></div><b>32</b><span>frame / world</span></div>
+    <div class="rung"><div class="bar" style="height:106px"></div><b>64</b><span>sign / substance</span></div>
+    <div class="rung"><div class="bar" style="height:130px"></div><b>128</b><span>self / other</span></div>
+  </div>
+  <p class="src" style="text-align:center">2 → 4 → 8 → 16 → 32 → 64 → 128 · “<em>n</em> independent binary choices yield 2<sup>n</sup> leaves… valid <strong>after</strong> the axes have been defined.” — note 05</p>
+
+  <div style="overflow-x:auto">
+  <table>
+    <thead><tr><th>#</th><th>Move</th><th>Yields</th><th>Count</th><th>Grading (DIGEST)</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>given → mark</td><td>marked / unmarked</td><td>2</td><td><span class="chip forced">Forced</span></td></tr>
+      <tr><td class="n">2</td><td>cross → direction</td><td>into / out of</td><td>2</td><td><span class="chip forced">Forced</span> <span class="src">— but see note: direction-bit meaning is <strong>disputed</strong> across inherited specs</span></td></tr>
+      <tr><td class="n">3</td><td>call → assertion</td><td>is / is not</td><td>2</td><td><span class="chip forced">Forced</span></td></tr>
+      <tr><td class="n">4</td><td>combine → four relations</td><td>in · is · may · to</td><td>4</td><td><span class="chip forced">Forced</span> <span class="src">count</span> · <span class="chip interp">Interpretive</span> <span class="src">pairing / naming</span></td></tr>
+      <tr><td class="n">5</td><td>cross → acts</td><td>each relation, into or out of</td><td>8</td><td><span class="chip forced">Forced</span></td></tr>
+      <tr><td class="n">6</td><td>call → fact / possible</td><td>actual / possible</td><td>16</td><td><span class="chip strong">Strong</span></td></tr>
+      <tr><td class="n">7</td><td>re-enter → frame / world</td><td>frame / world</td><td>32</td><td><span class="chip strong">Strong</span></td></tr>
+      <tr><td class="n">8</td><td>call → sign / substance</td><td>sign / substance</td><td>64</td><td><span class="chip strong">Strong</span></td></tr>
+      <tr><td class="n">9</td><td>call <em>same</em> → self / other</td><td>self / other</td><td>128</td><td><span class="chip strong">Promising but newest</span></td></tr>
+      <tr><td class="n">10</td><td>re-enter → phase</td><td>instant · begin · end · sample</td><td>×4</td><td><span class="chip forced">Forced</span> <span class="src">— in tension, below</span></td></tr>
+      <tr><td class="n">11</td><td>cross → crossings between rows</td><td>sensing · actuating · realising · anticipating · recording</td><td>+5 kinds</td><td><span class="chip strong">Strong</span></td></tr>
+      <tr><td class="n">12</td><td>combine, inside a fact → roles</td><td>subject · object · kind · measure</td><td>4 per fact</td><td><span class="chip strong">Strong</span></td></tr>
+      <tr><td class="n">13</td><td>call, repeated → kind trees</td><td>kind trees</td><td>as deep as needed</td><td><span class="chip strong">Strong</span> <span class="src">by construction</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="src">Step-4 candidate explanation (offered, not established as a replacement): Thing × Membership = IN, Thing × Evaluation = IS, Change × Membership = MAY, Change × Evaluation = TO — <code>design/stream/relations-and-matrix.md</code>. The seed workbook’s probe agrees the labels are conventions: “the equations alone do not say that M means ‘is’ in one operand position and ‘into’ in another.” — <code>docs/creation/process/seed-workbook.md</code></p>
+
+  <div class="tension">
+    <p><strong>⚠ Unresolved tension — not smoothed over.</strong> The DIGEST grades step 10 (re-enter → phase) as <span class="chip forced">Forced</span>. Note 06 warns the opposite direction: re-entry bringing time is “an interpretive claim… It should not be imported into STREAM as a theorem that self-reference automatically creates physical time,” and note 05 adds “A pure distinction does not supply physical time.” No source reconciles the two uses of “time / phase.”</p>
+    <p class="src"><code>docs/kernel-model/DIGEST.md</code> §2 vs <code>docs/creation/review/06-spencer-browns-paradox-and-stream.md</code> and <code>05-foundations-and-minimal-bootstrap.md</code> · Standing: <span class="chip notest">Not established</span> as a single reconciled claim.</p>
+  </div>
+
+  <h3>The 128 positions are not settled</h3>
+  <div class="grid128" id="grid128" aria-label="128 positions: 51 ZAKO verbs, 35 proposed names, 42 open"></div>
+  <div class="posbar"><div style="width:39.8%;background:var(--accent2)">51 ZAKO</div><div style="width:27.3%;background:var(--gold);color:#1a1814">35 proposed</div><div style="width:32.8%;background:var(--surface2);color:var(--muted);border-left:1px dashed var(--muted)">42 open</div></div>
+  <div class="legend"><span>■ 51 hold ZAKO verbs at positions</span><span>■ 35 hold proposed names</span><span>□ 42 are open</span><span>13 ZAKO verbs are not positions at all</span></div>
+  <p>“A claim of 128 usable types requires an inhabitant for each.” A unique address does not give a unique meaning. <span class="src"><code>design/stream/relations-and-matrix.md</code> · Tests on the 75-entry corpus: 74/75 byte-for-byte round trip (exception: conformance case 04, non-canonical by design) and 75/75 verb names recovered — two different metrics, not one number.</span></p>
+  <p><strong>Two cautions that belong here:</strong> the proposed <strong>6-bit stored scheme</strong> (relation 2 · direction 1 · modality 1 · phase 2, context derived) is <span class="chip notest">Untested</span> — the context-derivation test has not been run. And the <strong>direction bit’s meaning is disputed</strong> across the inherited specifications, so “into / out of” above names a coordinate, not a settled semantics. <span class="src"><code>design/stream/relations-and-matrix.md</code> open questions · <code>docs/creation/analysis/01-origin.md</code></span></p>
+</section>
+
+<!-- PART 4 -->
+<section id="p4">
+  <div class="partnum">Part 4</div>
+  <h2>The seed and the activation dialogue</h2>
+  <p>If the beginning cannot be nothing, it can be a <em>seed</em>: a small candidate language whose definitions do nothing until they are checked, recorded, and authorized. Note 15 gives that language eight forms — “eight forms are not eight elementary instructions.”</p>
+  <p class="src">Source: <code>docs/creation/review/15-candidate-seed-language-and-activation.md</code> §§2, 4 · <code>design/stream/unfolding-kernel.md</code></p>
+  <div class="forms"><div>relation</div><div>rule</div><div>action</div><div>activate</div><div>invoke</div><div>fresh</div><div>emit</div><div>retire</div></div>
+
+  <h3>Three kinds of state</h3>
+  <div class="state3">
+    <div><b>K<sub>n</sub></b><p style="margin:4px 0;font-size:14.5px">Active definitions. Evolves only through checked, authorized definitions.</p></div>
+    <div><b>B<sub>n</sub></b><p style="margin:4px 0;font-size:14.5px">Base facts. Evolves through accepted action effects.</p></div>
+    <div><b>C<sub>n</sub></b><p style="margin:4px 0;font-size:14.5px">Derived closure. A <strong>disposable</strong> projection of K<sub>n</sub> and B<sub>n</sub> — recomputable, never authoritative.</p></div>
+  </div>
+  <p class="src">Finite closure terminates under stated restrictions — positive rules, every variable bound, finite domain — “and says nothing about efficiency.” <span class="chip strong">Strong</span> <code>15-candidate-seed-language-and-activation.md</code> §5</p>
+
+  <h3>The dialogue</h3>
+  <div class="flow"><span class="node">Definition proposal</span><span class="arr">→</span><span class="node">Check</span><span class="arr">→</span><span class="node">Recorded result</span><span class="arr">→</span><span class="node">Authorized activation</span><span class="arr">→</span><span class="node">Later expressions can invoke it</span></div>
+  <p>A definition “infers nothing until activated, may then apply to nothing until supporting facts arrive, and grants no capability by being true. The predicate’s name does not create authenticity.” <span class="src"><code>design/stream/unfolding-kernel.md</code> · <code>docs/creation/review/16-foundational-design-synthesis.md</code> §10</span></p>
+
+  <h3>Three beginnings, kept distinct</h3>
+  <div class="state3">
+    <div><b style="font-size:16px">Formal</b><p style="margin:4px 0;font-size:14.5px">An initial expression and permitted transformations.</p></div>
+    <div><b style="font-size:16px">Machine</b><p style="margin:4px 0;font-size:14.5px">An interpreter able to represent and run them.</p></div>
+    <div><b style="font-size:16px">Organizational</b><p style="margin:4px 0;font-size:14.5px">The trust and governance under which records and activations are accepted.</p></div>
+  </div>
+  <div class="callout teal"><blockquote>“An empty formal state still presupposes the calculus that interprets it.”</blockquote><p class="src" style="margin-top:8px"><code>design/stream/unfolding-kernel.md</code> · The reader supplies parsing, reference resolution, matching, substitution, equality, evaluation, admission, staging and atomic commit. “These are not created from nothing.”</p></div>
+
+  <h3>What does not exist — stated plainly</h3>
+  <ul class="tight">
+    <li><strong>The seed text does not exist.</strong> No canonical seed text has been written. <span class="chip notest">Not established</span></li>
+    <li><strong>No canonical bootstrap transcript.</strong> Note 16b’s transcript is semantic and manually reviewed; “no implementation or conformance test has been run.”</li>
+    <li><strong>Seed minimality is not established.</strong> “The seed is the smallest possible — Not established.” Minimum size is undefined until cost is named.</li>
+    <li><strong>Authority / root trust does not arise from distinctions.</strong> “Not established; trust is supplied” — a declared convention at the seed boundary.</li>
+    <li><strong>The Books’ fit to the seed language is incomplete.</strong> Exact aggregation, unit and boundary laws, and overflow behaviour are still to be specified.</li>
+  </ul>
+  <p class="src">Sources: <code>design/stream/unfolding-kernel.md</code> § “What is shown and what is not” · <code>docs/creation/review/17-conversation-coverage-and-open-obligations.md</code> · <code>design/stream/persistent-questions.md</code> · Note 15’s eight worked examples are “manual reasoning, not executed conformance results.”</p>
+</section>
+
+<!-- PART 5 -->
+<section id="p5">
+  <div class="partnum">Part 5</div>
+  <h2>The only executable anchor</h2>
+  <p>Everything before this part is argument, grading, and proposal. One piece runs: the <strong>mark-boundary experiment</strong> — an empty sequence, a <code>mark</code> constructor, and an <code>enclose</code> constructor, with a checker that inspects accepted structure and calculates containment and change from snapshots.</p>
+  <p class="src">Source: <code>experiments/mark-boundary/</code> — <code>README.md</code>, <code>premises.json</code>, <code>src/checker.py</code>, <code>examples/construction.json</code>, <code>examples/entry-exit.json</code> · Status in its own words: “candidate starting contract, <strong>not a derivation from nothing</strong>.”</p>
+
+  <div class="mono">*() &nbsp;→&nbsp; (*) &nbsp;→&nbsp; *()</div>
+  <p style="text-align:center" class="src">Entry / exit under the v1 relocation profile: an occurrence starts outside, is enclosed, then leaves. New boundaries produce newly-defined observations with null delta — never a delta from zero.</p>
+
+  <div class="stepper" id="mbStepper">
+    <div class="stage" id="mbStage"></div>
+    <div class="controls">
+      <button class="secondary" id="mbPrev">← Back</button>
+      <button id="mbNext">Next step →</button>
+    </div>
+    <div class="dots" id="mbDots"></div>
+  </div>
+
+  <div class="two">
+    <div class="box"><h4>Supplied — declared premises</h4><ul>
+      <li>Constructors <code>mark</code> / <code>enclose</code></li>
+      <li>JSON framing, ordered finite lists, empty root sequence</li>
+      <li>Fresh occurrence references, reference equality</li>
+      <li>Immutable snapshots, structural traversal</li>
+      <li>Undefined-vs-false queries, Boolean-to-integer delta, step limits</li>
+      <li>Relocation (v1 profile) as a newly supplied transformation law</li>
+    </ul></div>
+    <div class="box"><h4>Derived — from accepted structure</h4><ul>
+      <li>Direct parent relationships</li>
+      <li>Strict ancestor containment &amp; witness paths</li>
+      <li>Different occurrence identities despite equal shapes</li>
+      <li>Transitivity, no cycles, unique parenthood — within this grammar</li>
+      <li>Entry / exit signs under v1</li>
+      <li><code>inside(x, b)</code> is strict: a boundary does not contain itself</li>
+    </ul></div>
+  </div>
+  <p class="src">Premise inventory: <code>experiments/mark-boundary/premises.json</code>. Three rejection examples exit 1 with state unchanged — including an attempted injection of an authority assertion the input is not allowed to supply.</p>
+
+  <div class="callout">
+    <div class="kicker" style="color:var(--accent)">Its explicit limit</div>
+    <blockquote>“Not a derivation from nothing.”</blockquote>
+    <p style="margin-top:8px">The experiment supplies a candidate operational meaning for IN entry / exit under its declared model. It <strong>does not derive</strong> MAY, IS, TO, authority, phases, or the 128-cell map.</p>
+    <p class="src"><code>experiments/mark-boundary/README.md</code> § “Next obligation” · <code>premises.json</code> <code>not_established</code></p>
+  </div>
+</section>
+
+<section id="gaps">
+  <div class="partnum">Closing</div>
+  <h2>What this does not claim</h2>
+  <ul class="tight">
+    <li>It does not claim a derivation from literal nothing — the sources disclaim it (note 05).</li>
+    <li>It does not claim the 128 positions are settled: 42 are open, and unique derivation of the phases, roles and 128 meanings is <span class="chip notest">Not established</span> on later review.</li>
+    <li>It does not claim the 6-bit stored scheme is validated — it is untested.</li>
+    <li>It does not claim the direction bit’s meaning is settled — it is disputed across inherited specifications.</li>
+    <li>It does not present “combine” as a <em>Laws of Form</em> operation — it is STREAM’s word for composing distinctions.</li>
+    <li>It does not claim re-entry creates time or phase as a theorem — that reading is interpretive, and it sits in unresolved tension with the DIGEST’s “forced” grading of step 10.</li>
+    <li>It does not claim a seed text, a canonical bootstrap transcript, seed minimality, or authority arising from distinctions — none exist or are established.</li>
+    <li>It does not claim the unfolding model is in the Rust kernel — the DIGEST’s own header: “Nothing here is built into the Rust kernel yet.”</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <div class="partnum">Sources</div>
+  <h2>Tier 1 materials</h2>
+  <p class="src">All in <code>babbworks/stream</code> at main <code>525c084</code>, gathered in <code>~/workspace/stream-genesis-materials/</code>.</p>
+  <ol class="sources">
+    <li><strong>T1-01</strong> — The Spencer-Brown reading: mark as cut, calling, crossing, re-entry, four senses of nothing. <code>docs/creation/review/06-spencer-browns-paradox-and-stream.md</code></li>
+    <li><strong>T1-02</strong> — The central verdict: no complete semantics from literal nothing; a small, auditable meta-system instead. <code>docs/creation/review/05-foundations-and-minimal-bootstrap.md</code></li>
+    <li><strong>T1-03</strong> — The published unfolding-kernel section: three beginnings, what is shown and what is not. <code>design/stream/unfolding-kernel.md</code></li>
+    <li><strong>T1-04</strong> — The candidate seed language: eight forms, K<sub>n</sub>/B<sub>n</sub>/C<sub>n</sub>, finite-closure termination. <code>docs/creation/review/15-candidate-seed-language-and-activation.md</code></li>
+    <li><strong>T1-05</strong> — The foundations synthesis: enclosure → containment, identity before naming, the recorded dialogue. <code>docs/creation/review/16-foundational-design-synthesis.md</code></li>
+    <li><strong>T1-06</strong> — The 128-position derivation, graded step by step, with its tests and open cells. <code>design/stream/relations-and-matrix.md</code> + <code>docs/creation/review/19-generative-world-model-and-matrix.md</code></li>
+    <li><strong>T1-07</strong> — First formal attempt: a distinction as subset / characteristic function; relations as operators. <code>docs/creation/review/08-relations-as-operators-first-formal-attempt.md</code></li>
+    <li><strong>T1-08</strong> — The codeable plan: fixed reader contract, bootstrap sequence, GENESIS as atomic constructor, Stages A–H. <code>docs/creation/review/12-codeable-unfolding-kernel-plan.md</code></li>
+    <li><strong>T1-09</strong> — The direction statement: small fixed reader, recorded definitions, what stays fixed and what unfolds. <code>docs/overview/current-design-vision.md</code></li>
+    <li><strong>T1-10</strong> — The kernel-model inquiry: five arcs, 26 phases, the 13-step derivation table and test results. <code>docs/kernel-model/DIGEST.md</code> + <code>docs/kernel-model/OVERVIEW.md</code></li>
+    <li><strong>T1-11</strong> — Seed reduction: what can be removed from the seed without losing the transcript, and what cannot. <code>docs/creation/review/18-seed-reduction-against-the-transcript.md</code></li>
+    <li><strong>T1-12</strong> — The addressed bootstrap transcript: every step understood from the preceding accepted prefix. <code>docs/creation/review/16-seed-dependencies-and-bootstrap-transcript.md</code></li>
+    <li><strong>T1-13</strong> — The finite workbook whose probe shows the four relations’ labels are interpretive conventions. <code>docs/creation/process/seed-workbook.md</code></li>
+    <li><strong>T1-14</strong> — The origin inquiry: the hard part was never shapes but claims. <code>docs/creation/analysis/01-origin.md</code></li>
+  </ol>
+  <p class="src">Also load-bearing in Part 5: <code>experiments/mark-boundary/</code> (Tier 2, T2-02) — the only executable construction from a mark.</p>
+</section>
+
+<footer>
+  <p class="src">STREAM Genesis — built from the dossier in <code>~/workspace/stream-genesis-materials/</code>. Sources at <code>babbworks/stream</code> main <code>525c084</code>. Gradings are the sources’ own; tensions are flagged, not resolved.</p>
+</footer>
+</div>
+
+<script>
+// 128 grid: 51 ZAKO, 35 proposed, 42 open — interleaved deterministically for display, counts exact
+(function(){
+  var g=document.getElementById('grid128'); if(!g) return;
+  var cells=[]; for(var i=0;i<51;i++)cells.push('g-zako'); for(var j=0;j<35;j++)cells.push('g-prop'); for(var k=0;k<42;k++)cells.push('g-open');
+  // deterministic shuffle (seeded) so it doesn't read as three settled blocks
+  var seed=42; function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
+  for(var m=cells.length-1;m>0;m--){ var n=Math.floor(rnd()*(m+1)); var t=cells[m]; cells[m]=cells[n]; cells[n]=t; }
+  cells.forEach(function(c){ var el=document.createElement('i'); el.className=c; g.appendChild(el); });
+})();
+
+function makeStepper(prefix, steps, render){
+  var stage=document.getElementById(prefix+'Stage'), dots=document.getElementById(prefix+'Dots');
+  var prev=document.getElementById(prefix+'Prev'), next=document.getElementById(prefix+'Next');
+  var idx=0;
+  steps.forEach(function(){ var d=document.createElement('i'); dots.appendChild(d); });
+  function show(){
+    stage.innerHTML = render(steps[idx], idx);
+    var ds=dots.children; for(var i=0;i<ds.length;i++) ds[i].className = i===idx?'on':'';
+    prev.disabled = idx===0; next.disabled = idx===steps.length-1;
+    next.textContent = idx===steps.length-1 ? 'Last step' : 'Next step →';
+  }
+  prev.addEventListener('click', function(){ if(idx>0){idx--; show();} });
+  next.addEventListener('click', function(){ if(idx<steps.length-1){idx++; show();} });
+  show();
+}
+
+var markSteps=[
+ {t:'Step 0 — Unmarked', cap:'No distinction drawn. There is no inside or outside yet — only the unmarked state relative to a mark not yet made. This is not a stored “Nothing” node.', svg:'<svg width="320" height="130" viewBox="0 0 320 130"><rect x="10" y="10" width="300" height="110" rx="8" fill="none" stroke="#999" stroke-dasharray="5 5"/><text x="160" y="70" text-anchor="middle" font-family="system-ui" font-size="14" fill="#888">unmarked</text></svg>'},
+ {t:'Step 1 — Draw a distinction', cap:'The mark is drawn: a cut. One gesture creates a boundary where there was none.', svg:'<svg width="320" height="130" viewBox="0 0 320 130"><rect x="10" y="10" width="300" height="110" rx="8" fill="none" stroke="#999" stroke-dasharray="5 5"/><circle cx="160" cy="65" r="38" fill="none" stroke="currentColor" stroke-width="3"/><text x="160" y="22" text-anchor="middle" font-family="system-ui" font-size="12">⌒ the mark</text></svg>'},
+ {t:'Step 2 — Marked vs unmarked', cap:'Calling: the inside of the mark is the marked state. Marking it again condenses to the same mark — call is idempotent.', svg:'<svg width="320" height="130" viewBox="0 0 320 130"><circle cx="160" cy="65" r="38" fill="rgba(138,59,18,.18)" stroke="currentColor" stroke-width="3"/><text x="160" y="70" text-anchor="middle" font-family="system-ui" font-size="13" font-weight="700">marked</text><text x="52" y="30" font-family="system-ui" font-size="13">unmarked</text><text x="238" y="108" font-family="system-ui" font-size="13">unmarked</text></svg>'},
+ {t:'Step 3 — In vs out', cap:'The two sides get their working names: in and out. Direction — crossing from one side to the other — is now definable. (The direction bit’s exact meaning remains disputed across specs.)', svg:'<svg width="320" height="130" viewBox="0 0 320 130"><circle cx="160" cy="65" r="38" fill="rgba(30,92,77,.16)" stroke="currentColor" stroke-width="3"/><text x="160" y="70" text-anchor="middle" font-family="system-ui" font-size="14" font-weight="700">IN</text><text x="160" y="118" text-anchor="middle" font-family="system-ui" font-size="13">OUT — everywhere else</text></svg>'},
+ {t:'Step 4 — Crossing', cap:'Crossing: to cross the boundary is to change sides. Cross twice and you return — crossing is its own inverse. Re-entry — drawing the distinction inside itself — comes later, and its link to time is interpretive, not a theorem.', svg:'<svg width="320" height="130" viewBox="0 0 320 130"><circle cx="160" cy="65" r="38" fill="none" stroke="currentColor" stroke-width="3"/><path d="M70 65 H250" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 Z" fill="currentColor"/></marker></defs><text x="88" y="52" font-family="system-ui" font-size="12">out</text><text x="160" y="52" text-anchor="middle" font-family="system-ui" font-size="12">cross →</text><text x="218" y="52" font-family="system-ui" font-size="12">in</text><text x="160" y="122" text-anchor="middle" font-family="system-ui" font-size="12">cross · cross = return</text></svg>'}
+];
+makeStepper('mark', markSteps, function(s){ return '<h3 style="margin:0 0 10px">'+s.t+'</h3>'+s.svg+'<p class="cap">'+s.cap+'</p>'; });
+
+var mbSteps=[
+ {t:'1 · Start: empty sequence', s:'[ ]', cap:'The default v0 profile begins with an empty sequence, a mark constructor and an enclosure constructor. Nothing else may be supplied.'},
+ {t:'2 · mark — first occurrence', s:'[ *₁ ]', cap:'mark appends a new occurrence. Each occurrence has one identity, allocated at its successful creation position.'},
+ {t:'3 · mark — second occurrence', s:'[ *₁, *₂ ]', cap:'A second mark: same shape, different occurrence. Identity precedes naming — shape(a) = shape(b) does not make a = b.'},
+ {t:'4 · enclose — a boundary appears', s:'[ (*₁) , *₂ ]', cap:'enclose creates a new boundary around a contiguous ordered block of current top-level roots. The enclosure itself is new; the enclosed root keeps its identity.'},
+ {t:'5 · Query inside', s:'inside(*₁, b₁) = true', cap:'Containment is calculated by inspecting accepted structure — strict ancestor containment with a witness path. A boundary does not contain itself.'},
+ {t:'6 · Query before birth', s:'inside(*₁, b₁) @ before b₁ = ⊥', cap:'A query concerning an enclosure before its birth returns undefined (⊥), not “outside”, and never zero. Absence before existence is not a value.'},
+ {t:'7 · Entry — relocation in (v1)', s:'*() → (*)', cap:'Under the v1 profile, relocation detaches a subtree from its named expected source and inserts it elsewhere. Relocation is a newly supplied transformation law — the constructor-only profile cannot express it.'},
+ {t:'8 · Exit — and what was not derived', s:'(*) → *()', cap:'Entry / exit signs are derived under v1. MAY, IS, TO, authority, phases and the 128-cell map are not — the experiment says so itself.'}
+];
+makeStepper('mb', mbSteps, function(s){ return '<h3 style="margin:0 0 10px">'+s.t+'</h3><div class="mono" style="width:100%;max-width:440px">'+s.s+'</div><p class="cap">'+s.cap+'</p>'; });
+</script>
+</body>
+</html>
