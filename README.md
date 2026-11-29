@@ -11,6 +11,13 @@ decisions behind it, are in [`docs/creation/`](docs/creation/), with the
 reasoning step by step in [`docs/creation/analysis/`](docs/creation/analysis/)
 and the design documents in [`docs/overview/`](docs/overview/).
 
+## Design record
+
+[`design/`](design/) is the versioned, ongoing record of the whole standard:
+what exists, how it relates, its status and the earlier designs that led to it.
+The Rust code here is built on parts of that design and is not itself a design
+version.
+
 ## Kernel
 
 ```
