@@ -26,7 +26,8 @@ def main():
     stream = args.stream.resolve()
     tracked = subprocess.check_output(['git', '-C', str(stream), 'ls-files', '-z'], text=True).split('\0')
     names = sorted(name for name in tracked
-                   if name and not name.startswith('design/') and (stream / name).is_file())
+                   if name and not name.startswith('design/') and (stream / name).is_file()
+                   and not (stream / name).is_symlink())
     register_path = args.register
     if register_path is None and os.environ.get('BABB_HOME'):
         register_path = Path(os.environ['BABB_HOME']) / '_data/telegraph/posts.json'

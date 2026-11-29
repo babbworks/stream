@@ -61,6 +61,11 @@ class InventoryTests(unittest.TestCase):
         (self.repo / "docs/a.md").unlink()
         self.assertNotIn("docs/a.md", [f["path"] for f in self.rows()["files"]])
 
+    def test_a_symbolic_link_is_not_followed(self):
+        (self.repo / "docs/link.md").symlink_to(self.register)
+        git(self.repo, "add", "docs/link.md")
+        self.assertNotIn("docs/link.md", [f["path"] for f in self.rows()["files"]])
+
     def test_statuses_still_come_from_the_register_and_dispositions(self):
         write(self.register, json.dumps([{"id": "bn-1", "status": "live", "telegraph_url": "https://example.invalid/1",
                                           "source_path": "docs/a.md"}]))
