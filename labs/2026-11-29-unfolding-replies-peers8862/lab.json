@@ -1,0 +1,27 @@
+{
+  "id": "2026-11-29-unfolding-replies-peers8862",
+  "title": "Unfolding replies",
+  "question": "How could a kernel build itself through checks on its first and later logs, and what must be settled before coding it?",
+  "author": "peers8862",
+  "created": "2026-11-29",
+  "kind": "in-place",
+  "base": {
+    "commit": "5d18970655d14a4bf67394345e377c7a763c73f0",
+    "from": null
+  },
+  "removed": [],
+  "engages": [],
+  "paths": [
+    "docs/labs/stream-128-positions-explorer.html",
+    "docs/labs/stream-128-positions.md",
+    "docs/labs/stream-genesis-from-nothing-to-something.html",
+    "docs/labs/stream-kernel-how-a-log-builds-itself.html",
+    "docs/labs/unfolding-replies/01-kernel-self-building.md",
+    "docs/labs/unfolding-replies/02-unfolding-deep-dive-options.md",
+    "docs/labs/unfolding-replies/03-cusp-13-step-derivation.md",
+    "docs/labs/unfolding-replies/04-128-positions-table.md",
+    "docs/labs/unfolding-replies/05-issues-before-coding.md",
+    "docs/labs/unfolding-replies/README.md",
+    "docs/labs/unfolding-replies/unfolding-deep-dive.md"
+  ]
+}

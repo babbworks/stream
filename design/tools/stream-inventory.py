@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Inventory every tracked Stream file against the Telegraph publication register.
 
-Lists each tracked file outside design/ with its content hash, matching
+Lists each tracked file outside design/, labs/ and releases/ (which keep
+their own indexes) with its content hash, matching
 published posts and disposition. design/ is the record itself, so it is left
 out: an inventory cannot carry its own hash. Untracked files are ignored.
 The result has no revision field; the commit that contains it says that.
@@ -26,7 +27,7 @@ def main():
     stream = args.stream.resolve()
     tracked = subprocess.check_output(['git', '-C', str(stream), 'ls-files', '-z'], text=True).split('\0')
     names = sorted(name for name in tracked
-                   if name and not name.startswith('design/') and (stream / name).is_file()
+                   if name and not name.startswith(('design/', 'labs/', 'releases/')) and (stream / name).is_file()
                    and not (stream / name).is_symlink())
     register_path = args.register
     if register_path is None and os.environ.get('BABB_HOME'):
@@ -43,7 +44,7 @@ def main():
         # Existing Creation posts predate source_path metadata; identify their exact numbered sources only.
         if not matches and name.startswith('docs/creation/analysis/') and path.name[:2].isdigit():
             matches = [r for r in register if r.get('series') == 'creation' and r.get('series_order') == int(path.name[:2]) and r.get('status') == 'live']
-        deferred = name.startswith(('labs/', 'docs/labs/'))
+        deferred = name.startswith('docs/labs/')
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         def recorded_hash(row):
             source = next((s for s in row.get('sources', []) if s.get('repository') == 'babbworks/stream' and s.get('path') == name), None)

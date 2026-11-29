@@ -11,6 +11,12 @@
 - `babbworks/babb-home` renders copies of `design/` on the website. Edit here,
   never in those copies.
 
+## Labs
+
+Work that tries something out goes in a lab: `python3 design/tools/record.py lab
+new …`, then follow the `AGENTS.md` it writes. See the Labs section of
+`design/README.md`.
+
 ## Rules
 
 - Only the owner changes a version or a state.
@@ -24,6 +30,11 @@
 ## Checks
 
 ```sh
-python3 -m unittest design.tests.test_design design.tests.test_inventory
+python3 -m unittest design.tests.test_design design.tests.test_inventory \
+  design.tests.test_elements design.tests.test_labs design.tests.test_working \
+  design.tests.test_engage design.tests.test_evidence design.tests.test_status \
+  design.tests.test_publish
+python3 design/tools/record.py elements check
+python3 design/tools/record.py lab check
 cargo test
 ```

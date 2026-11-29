@@ -1,0 +1,19 @@
+{
+  "id": "2026-11-24-rust-kernel-peers8862",
+  "title": "Rust kernel",
+  "question": "Can the STREAM design run as one append-only log of acts by people, machines and AI agents, with balances, boards, traces and applications as functions of that log?",
+  "author": "peers8862",
+  "created": "2026-11-24",
+  "kind": "in-place",
+  "base": {
+    "commit": "4f086998c49dae31d4f8193828734ecdf12feaf0",
+    "from": null
+  },
+  "removed": [],
+  "engages": [],
+  "paths": [
+    "crates/",
+    "Cargo.toml",
+    "Cargo.lock"
+  ]
+}

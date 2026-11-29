@@ -61,6 +61,13 @@ class InventoryTests(unittest.TestCase):
         (self.repo / "docs/a.md").unlink()
         self.assertNotIn("docs/a.md", [f["path"] for f in self.rows()["files"]])
 
+    def test_labs_and_releases_are_left_to_their_own_indexes(self):
+        for name in ("labs/x/README.md", "releases/r/intro.md"):
+            write(self.repo / name, name + "\n")
+        git(self.repo, "add", "labs", "releases")
+        listed = [f["path"] for f in self.rows()["files"]]
+        self.assertEqual([p for p in listed if p.startswith(("labs/", "releases/"))], [])
+
     def test_a_symbolic_link_is_not_followed(self):
         (self.repo / "docs/link.md").symlink_to(self.register)
         git(self.repo, "add", "docs/link.md")
@@ -94,7 +101,7 @@ class RepositoryTests(unittest.TestCase):
         saved = json.loads((ROOT / "design" / "inventory.json").read_text(encoding="utf-8"))
         tracked = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", "-z"], text=True).split("\0")
         self.assertEqual([f["path"] for f in saved["files"]],
-                         sorted(p for p in tracked if p and not p.startswith("design/")))
+                         sorted(p for p in tracked if p and not p.startswith(("design/", "labs/", "releases/"))))
 
 
 if __name__ == "__main__":

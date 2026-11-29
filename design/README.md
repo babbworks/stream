@@ -19,13 +19,27 @@ copies of these files and is never where they are edited.
 | `schema.json` | Section anatomy, authoring and voice rules, labels and review procedure |
 | `dispositions.json` | Why each assessed file that is not published is held, linked or used as data |
 | `inventory.json` | Generated list of tracked files outside `design/`, with hashes and publication status |
+| `register/` | Element index, authors and tools (more tables are planned, below) |
+| `specs/`, `plans/` | Approved designs for the record's own tooling, and how to build them |
+| `tools/record.py` | Builds the element index; creates, checks and publishes labs |
 | `tools/stream-inventory.py` | Writes the inventory |
-| `tests/` | Checks for the index, the prose and the inventory |
+| `tests/` | Checks for the index, the prose, the inventory and the record tool |
+
+Labs have their own folder, [`labs/`](../labs/), at the repository root.
 
 ## Working here
 
 1. Edit the files in this repository.
-2. Check them: `python3 -m unittest design.tests.test_design design.tests.test_inventory`
+2. Rebuild the element index after changing marked elements or questions:
+   `python3 design/tools/record.py elements build`. Every question needs an
+   explicit id; never change an existing one. Then check:
+
+   ```sh
+   python3 -m unittest design.tests.test_design design.tests.test_inventory \
+     design.tests.test_elements design.tests.test_labs design.tests.test_working \
+     design.tests.test_engage design.tests.test_evidence design.tests.test_status \
+     design.tests.test_publish
+   ```
 3. After adding, removing or changing files, regenerate the inventory and
    commit it with the change. The publication register lives in babb-home:
 
@@ -50,6 +64,27 @@ inventory and inventory tool live only here.
 `tests/test_design.py` has a twin in babb-home that also checks the built
 website pages. Keep the shared checks the same and say so in the pull request
 when either changes.
+
+## Labs
+
+A lab asks a question. Its folder, `labs/<date>-<title>-<author>/`, holds only
+what it changed and produced, tied to an exact commit on `main`. Run
+`python3 design/tools/record.py lab <command> -h` for any command.
+
+| Command | Does |
+|---|---|
+| `lab new "<title>" --question … --author …` | Creates the folder with its agent guidance |
+| `lab open <id>` | Builds the working folder: the base plus the lab's files |
+| `lab save <id>` | Captures what differs from the base into `files/` |
+| `lab test <id> --by <author> -- <command>` | Runs it there and records the evidence |
+| `lab note`, `lab attach` | Adds an observation or a file |
+| `lab engage <id> <ref> --how …`, `lab find <words>` | Records and finds what the lab touched |
+| `lab status <id> <status> --by …` | Adds a status row; only the owner accepts or rejects |
+| `lab index` | Rewrites `labs.csv` and `engagements.csv` |
+| `lab check [<id>]` | Runs every rule and writes nothing |
+| `lab publish <id>` | Checks, then freezes the lab; it is published when merged to `main` |
+
+No command commits, pushes or fetches. Labs never create GitHub releases.
 
 ## Standing rules
 
@@ -95,7 +130,9 @@ Rust build does, and have not yet been changed.
 
 ## Planned register
 
-Approved in outline on 2026-11-29 and not yet built.
+Approved in outline on 2026-11-29. `index.csv`, `elements.csv`, `authors.csv`
+and `tools.csv` exist; the element table does not yet carry labels or issues.
+The rest is not built.
 
 ```
 design/register/

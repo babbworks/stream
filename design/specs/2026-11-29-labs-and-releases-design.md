@@ -1,8 +1,12 @@
 # Labs and releases: design
 
 Status: approved by `peers8862` on 2026-11-29, including the points marked
-(proposed). Points marked (open) are still unanswered. Nothing here is built.
+(proposed). Points marked (open) are still unanswered.
 Plan: [`design/plans/2026-11-29-stream-labs.md`](../plans/2026-11-29-stream-labs.md).
+
+Amended 2026-11-29 on the owner's word: `peers8862` is the author of all the
+existing work in section 13, and the author id links to the GitHub account of
+that name (`design/register/authors.csv`). Phases 0 to 2 are built.
 
 Marks used below: **(decided)** the owner approved it; **(proposed)** the
 drafter's call, open to correction; **(open)** needs the owner's answer.
@@ -61,10 +65,11 @@ change unnoticed, or a release depended on files it does not contain.
 ## 5. Names
 
 `YYYY-MM-DD-<short-title>-<author>`, lowercase, words joined by hyphens, for
-example `2026-11-24-rust-kernel-claude`. The date is the day the work was
+example `2026-11-24-rust-kernel-peers8862`. The date is the day the work was
 created. The author is who did the work: `peers8862`, `claude`, `muse` or
-another registered id. The website shows "Rust kernel · 24 Nov 2026 · Claude";
-for `peers8862` it shows the title and date only.
+another registered id. The website shows an agent's work as title, date and
+author ("Relocation · 30 Nov 2026 · Claude"); for `peers8862` it shows the title
+and date only.
 
 An id never changes once published.
 
@@ -261,9 +266,10 @@ Indexed where it is. Nothing moves, because published links point at it.
 
 | Lab | Base | Paths | Note |
 |---|---|---|---|
-| `2026-11-24-rust-kernel-claude` | `4f086998c49dae31d4f8193828734ecdf12feaf0` | `crates/`, `Cargo.toml`, `Cargo.lock` | The Rust build, one of the first lab tests |
-| `2026-11-28-mark-boundary-<author>` | `1dc156307d5f6f912aa41b2513c60917f1254e0c` | `experiments/mark-boundary/` | **(open)** author |
-| `2026-11-28-header-labs-<author>` | `88e523e036cd0ffaf11cee5c651edb348d7896c0` | the files in `docs/labs/` at that commit | **(open)** author. Amended while planning: later work added to `docs/labs/` gets its own lab |
+| `2026-11-24-rust-kernel-peers8862` | `4f086998c49dae31d4f8193828734ecdf12feaf0` | `crates/`, `Cargo.toml`, `Cargo.lock` | The Rust build, one of the first lab tests |
+| `2026-11-28-mark-boundary-peers8862` | `1dc156307d5f6f912aa41b2513c60917f1254e0c` | `experiments/mark-boundary/` | |
+| `2026-11-28-header-labs-peers8862` | `88e523e036cd0ffaf11cee5c651edb348d7896c0` | the files in `docs/labs/` at that commit | Later work added to `docs/labs/` has its own lab |
+| `2026-11-29-unfolding-replies-peers8862` | merge of pull request #7 | the eleven files it added | |
 
 `web/` is registered as a tool made by the Rust lab, not as part of the
 standard. The interface mock-ups are registered as tools too.

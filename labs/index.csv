@@ -1,0 +1,4 @@
+id,file,sheet_name,title,description,owner,source,generated_by,updated,rows
+labs,labs.csv,Labs,Labs,One row per lab with its latest status,peers8862,labs/*/lab.json,design/tools/record.py lab index,,
+engagements,engagements.csv,Engagements,Engagements,What each lab touched,peers8862,labs/*/lab.json,design/tools/record.py lab index,,
+status,status.csv,Status,Status,Append-only status decisions,peers8862,record.py lab status,,,
