@@ -261,5 +261,107 @@ class PublishTests(PublishCase):
         self.assertIn("experiments/x/log.txt contains a machine path", out)
 
 
+class UnpublishedOnMainTests(PublishCase):
+    """A lab frozen on a branch is checked as strictly as one being published."""
+
+    def rehash(self, *names):
+        record = json.loads((self.lab / "published.json").read_text())
+        for name in names:
+            record["files"][name] = hashlib.sha256((self.lab / name).read_bytes()).hexdigest()
+        (self.lab / "published.json").write_text(json.dumps(record))
+
+    def forge(self):
+        record = {"date": "2026-12-01", "files": {p.relative_to(self.lab).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
+                                                  for p in self.lab.rglob("*") if p.is_file()}}
+        (self.lab / "published.json").write_text(json.dumps(record))
+        self.ok("lab", "index")
+
+    def test_a_hand_written_published_json_does_not_skip_the_rules(self):
+        data = self.lab_json()
+        data["engages"].append({"ref": "element:alpha-gone", "how": "tests"})
+        (self.lab / "lab.json").write_text(json.dumps(data))
+        self.forge()
+        self.assertCheckFails("element:alpha-gone")
+        self.assertCheckFails("changes.patch does not match")
+
+    def test_a_patch_that_does_not_match_the_files_fails(self):
+        self.publish()
+        (self.lab / "changes.patch").write_text("key " + TOKEN + "\n")
+        self.rehash("changes.patch")
+        self.assertCheckFails("changes.patch does not match")
+
+    def test_a_file_list_that_does_not_match_the_files_fails(self):
+        self.publish()
+        (self.lab / "files.csv").write_text("path,change,sha256,base_sha256\n")
+        self.rehash("files.csv")
+        self.assertCheckFails("files.csv does not match")
+
+    def test_publication_files_in_an_unpublished_lab_fail_check_and_are_replaced_by_publish(self):
+        (self.lab / "changes.patch").write_text("key " + TOKEN + "\n")
+        self.ok("lab", "index")
+        self.assertCheckFails("changes.patch was not made by publishing")
+        self.publish()
+        self.assertNotIn(TOKEN, (self.lab / "changes.patch").read_text())
+
+    def test_a_lab_already_on_main_is_not_judged_again_by_todays_indexes(self):
+        self.ok("lab", "engage", LAB, "element:alpha-log", "--how", "tests")
+        self.publish()
+        self.commit_upstream("publish")
+        (self.clone / "design/register/elements.csv").write_text("id,section,kind,name\n")
+        self.assertEqual(self.check()[0], 0, self.check()[1])
+
+
+class MalformedLabTests(PublishCase):
+    def second(self):
+        self.ok("lab", "new", "Second", "--question", "q", "--author", "claude", "--date", "2026-12-02")
+        (self.clone / "labs/2026-12-02-second-claude/artifacts/t.txt").write_text(TOKEN)
+
+    def assertReported(self, *reasons):
+        code, out = self.check()
+        self.assertEqual(code, 1, out)
+        self.assertNotIn("Traceback", out)
+        for reason in reasons:
+            self.assertIn(reason, out)
+
+    def test_a_base_that_is_not_a_full_commit_id_is_refused(self):
+        for value in ("origin/main", "HEAD", "--all", self.base[:12]):
+            data = self.lab_json()
+            data["base"]["commit"] = value
+            (self.lab / "lab.json").write_text(json.dumps(data))
+            self.assertNotPublished("full commit id")
+            self.assertReported("full commit id")
+
+    def test_unreadable_lab_files_are_failures_and_other_labs_are_still_checked(self):
+        self.ok("lab", "index")
+        self.second()
+        good = (self.lab / "lab.json").read_text()
+        missing = json.loads(good)
+        del missing["base"]
+        for broken in (good[:40], json.dumps(missing), "[]", json.dumps({**json.loads(good), "engages": ["x"]})):
+            (self.lab / "lab.json").write_text(broken)
+            self.assertReported(f"{LAB}", "looks like a secret")
+
+    def test_unreadable_evidence_and_records_are_failures(self):
+        (self.lab / "evidence/runs.jsonl").write_text("3\n")
+        self.ok("lab", "index")
+        self.assertEqual(self.run_tool("lab", "check", LAB)[0], 1)
+        for record in ('{"files": []}', "[]", "nonsense"):
+            (self.lab / "published.json").write_text(record)
+            self.assertReported("cannot be read")
+
+    def test_index_names_a_malformed_record_without_a_traceback(self):
+        (self.lab / "published.json").write_text("nonsense")
+        code, out = self.run_tool("lab", "index")
+        self.assertEqual(code, 1, out)
+        self.assertIn(f"{LAB}/published.json cannot be read", out)
+
+    def test_a_folder_that_is_not_a_lab_id_is_one_failure_among_others(self):
+        self.ok("lab", "index")
+        self.second()
+        (self.clone / "labs/Notes").mkdir()
+        (self.clone / "labs/Notes/lab.json").write_text("{}")
+        self.assertReported("Notes", "looks like a secret")
+
+
 if __name__ == "__main__":
     unittest.main()

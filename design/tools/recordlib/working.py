@@ -146,22 +146,18 @@ def open_lab(repo, lab):
             raise Refused(f"{work} exists and is not a working folder")
         present, _ = working_changes(repo, tree, work)
         if state_hash(present) != state_hash(recorded):
-            raise Refused(f"{work} has changes not captured in the lab; run lab save, or move the folder away")
+            raise Refused(f"{work} has changes not captured in the lab; run lab save, or move it with `git worktree move`")
     else:
-        repo.git("worktree", "prune")
+        listed = repo.git("worktree", "list", "--porcelain", "-z").split("\0")
+        if f"worktree {work}" in listed:
+            # Never discarded here: its index may hold work, on a drive that is away or in a folder that was moved.
+            raise Refused(f"Git still lists a working folder at {work} that is not there. If you moved it, run "
+                          f"`git worktree repair <new path>`; if it is gone, `git worktree remove --force {work}`")
         repo.git("worktree", "add", "--quiet", "--detach", str(work), lab.data["base"]["commit"])
         final = _tree_with(repo, tree, stored_files(lab))
-        start = repo.git("rev-parse", f"{lab.data['base']['commit']}^{{tree}}").strip()
-        fields = repo.git("diff-tree", "-r", "-z", "--no-renames", start, final).split("\0")
-        for meta, path in zip(fields[0::2], fields[1::2]):
-            _, new_mode, _, new_id, letter = meta.lstrip(":").split(" ")
-            target = work / path
-            if target.is_symlink() or target.is_file():
-                target.unlink()
-            if letter != "D":
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_bytes(_blob(repo, new_id))
-                target.chmod(0o755 if new_mode == "100755" else 0o644)
+        # Let Git write the files: it handles a folder becoming a file, and the reverse.
+        repo.git("read-tree", "--reset", "-u", final, cwd=work)
+        repo.git("reset", "--quiet", cwd=work)
     _marker(repo, work).write_text(state_hash(recorded))
     return work
 

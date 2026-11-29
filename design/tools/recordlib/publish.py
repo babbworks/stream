@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import tempfile
 from datetime import date as calendar
 from pathlib import Path
 
@@ -11,6 +12,7 @@ from .repo import MAIN, Refused, sha256
 LIMIT = 5 * 1024 * 1024
 RECORD = "published.json"
 DERIVED = (RECORD, "files.csv", "changes.patch")  # made by publishing, not written by an author
+UNREADABLE = (ValueError, KeyError, TypeError, AttributeError, UnicodeError, OSError)
 SECRETS = [re.compile(pattern) for pattern in (
     rb"-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----",
     rb"\bgh[opsur]_[A-Za-z0-9]{20,}",
@@ -86,7 +88,7 @@ def _earlier_runs(repo, lab):
         now = working.state_hash(working.lab_changes(repo, lab))
         return [f"{lab.id}: run {run['id']} tested an earlier state of the files"
                 for run in evidence.runs(lab) if run["state"] != now]
-    except (Refused, ValueError, KeyError):
+    except (Refused, *UNREADABLE):
         return []
 
 
@@ -144,11 +146,51 @@ def _in_place_paths(repo, lab):
             for path in listed.split("\0") if path and _has_machine_path(repo.file_at(commit, path) or b"", roots)]
 
 
+def _file_list(changes):
+    return registers.text(["path", "change", "sha256", "base_sha256"],
+                          [{"path": c.path, "change": c.status, "sha256": c.sha256, "base_sha256": c.base_sha256}
+                           for c in changes])
+
+
+def _patch(repo, lab):
+    """Every difference from the base commit. The same files always give the same bytes."""
+    start = repo.git("rev-parse", f"{lab.data['base']['commit']}^{{tree}}").strip()
+    final = working._tree_with(repo, working.base_tree(repo, lab), working.stored_files(lab))
+    # diff-tree ignores personal diff settings; the rest pins what could still vary.
+    done = repo.run("-c", "core.compression=6", "diff-tree", "-r", "-p", "--binary", "--full-index", "--no-renames",
+                    "--no-textconv", "--no-ext-diff", "--diff-algorithm=myers", "--indent-heuristic", start, final)
+    if done.returncode:
+        raise Refused("could not write the patch")
+    return done.stdout
+
+
+def _derived_mismatches(repo, lab):
+    """files.csv and changes.patch must be what publishing makes from files/."""
+    expected = {"files.csv": _file_list(working.lab_changes(repo, lab)).encode("utf-8", errors="surrogateescape")}
+    if lab.data["kind"] == "changes":
+        expected["changes.patch"] = _patch(repo, lab)
+    problems = []
+    for name in ("files.csv", "changes.patch"):
+        path = lab.folder / name
+        present = path.read_bytes() if path.is_file() and not path.is_symlink() else None
+        if present != expected.get(name):
+            problems.append(f"{lab.id}: {name} does not match the lab's files; it must be made by lab publish")
+    return problems
+
+
+def _on_branch_point(repo, lab):
+    """Whether this lab was already published where this branch left main."""
+    done = repo.run("merge-base", "HEAD", MAIN)
+    return not done.returncode and \
+        repo.file_at(done.stdout.decode().strip(), f"labs/{lab.id}/{RECORD}") is not None
+
+
 def _verify(repo, lab):
     """A published lab must be exactly what was published, plus new notes."""
     try:
         listed = json.loads((lab.folder / RECORD).read_text(encoding="utf-8"))["files"]
-    except (ValueError, KeyError, OSError):
+        listed = dict(listed.items())
+    except UNREADABLE:
         return [f"{lab.id}: {RECORD} cannot be read"]
     problems, present = [], dict(_contents(lab))
     for relative, digest in listed.items():
@@ -194,30 +236,52 @@ def _against_main(repo):
     return problems
 
 
+def _check_lab(repo, lab, named):
+    """(failures, warnings) for one lab."""
+    failures, warnings = _integrity(repo, lab), []
+    if _published(lab):
+        failures += _verify(repo, lab)
+        if not _on_branch_point(repo, lab):
+            # Frozen on this branch and not yet on main: it must pass everything publishing asks.
+            failures += _blockers(repo, lab) + _derived_mismatches(repo, lab)
+    else:
+        failures += [f"{lab.id}: {name} was not made by publishing; remove it"
+                     for name in DERIVED[1:] if (lab.folder / name).exists()]
+        blockers = _blockers(repo, lab)
+        if named:
+            failures += blockers
+        else:
+            warnings += [f"not ready to publish: {blocker}" for blocker in blockers]
+    warnings += _earlier_runs(repo, lab)
+    if lab.data["kind"] == "in-place" and repo.on_main(lab.data["base"]["commit"]):
+        warnings += _in_place_paths(repo, lab)
+    return failures, warnings
+
+
 def problems(repo, lab_id=None):
-    """(failures, warnings). Writes nothing."""
+    """(failures, warnings). Writes nothing. A lab that cannot be read is a failure, not a stop."""
     if not repo.has_main():
         raise Refused(f"{MAIN} is not here; fetch it first")
     failures, warnings = [], []
-    for lab in [labs.load(repo, lab_id)] if lab_id else labs.all_labs(repo):
-        failures += _integrity(repo, lab)
-        if _published(lab):
-            failures += _verify(repo, lab)
-        else:
-            blockers = _blockers(repo, lab)
-            if lab_id:
-                failures += blockers
-            else:
-                warnings += [f"not ready to publish: {blocker}" for blocker in blockers]
-        warnings += _earlier_runs(repo, lab)
-        if lab.data["kind"] == "in-place" and repo.on_main(lab.data["base"]["commit"]):
-            warnings += _in_place_paths(repo, lab)
+    for name in [lab_id] if lab_id else labs.names(repo):
+        try:
+            found = _check_lab(repo, labs.load(repo, name), bool(lab_id))
+            failures += found[0]
+            warnings += found[1]
+        except Refused as refusal:
+            failures.append(f"{name}: {refusal}")
+        except UNREADABLE as error:
+            failures.append(f"{name}: cannot be checked ({type(error).__name__}); a file in it is malformed")
     failures += _against_main(repo)
-    anything = bool(labs.all_labs(repo))
-    for name, text in status.build(repo).items():
-        path = repo.root / "labs" / name
-        if (anything or path.is_file()) and (not path.is_file() or path.read_text(encoding="utf-8") != text):
-            failures.append(f"labs/{name} is stale; run: record.py lab index")
+    try:
+        tables = status.build(repo)
+        anything = bool(labs.names(repo))
+        for name, text in tables.items():
+            path = repo.root / "labs" / name
+            if (anything or path.is_file()) and (not path.is_file() or path.read_text(encoding="utf-8") != text):
+                failures.append(f"labs/{name} is stale; run: record.py lab index")
+    except (Refused, *UNREADABLE) as error:
+        failures.append(f"the lab tables cannot be checked: {error}")
     return failures, warnings
 
 
@@ -232,18 +296,12 @@ def publish(repo, lab, date):
     refused = _blockers(repo, lab) + _integrity(repo, lab)
     if refused:
         raise Refused("cannot publish:\n  " + "\n  ".join(refused))
-    changes = working.lab_changes(repo, lab)
-    registers.write(lab.folder / "files.csv", ["path", "change", "sha256", "base_sha256"],
-                    [{"path": c.path, "change": c.status, "sha256": c.sha256, "base_sha256": c.base_sha256}
-                     for c in changes])
+    for name in DERIVED[1:]:
+        (lab.folder / name).unlink(missing_ok=True)  # replaced, never written through
+    (lab.folder / "files.csv").write_bytes(
+        _file_list(working.lab_changes(repo, lab)).encode("utf-8", errors="surrogateescape"))
     if lab.data["kind"] == "changes":
-        start = repo.git("rev-parse", f"{lab.data['base']['commit']}^{{tree}}").strip()
-        final = working._tree_with(repo, working.base_tree(repo, lab), working.stored_files(lab))
-        # diff-tree is unaffected by personal diff settings, so the patch always applies.
-        patch = repo.run("diff-tree", "-r", "-p", "--binary", "--full-index", "--no-renames", start, final)
-        if patch.returncode:
-            raise Refused("could not write the patch")
-        (lab.folder / "changes.patch").write_bytes(patch.stdout)
+        (lab.folder / "changes.patch").write_bytes(_patch(repo, lab))
     record = {"date": date, "files": {relative: sha256(path.read_bytes())
                                       for relative, path in sorted(_contents(lab)) if relative != RECORD}}
     (lab.folder / RECORD).write_text(json.dumps(record, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

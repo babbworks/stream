@@ -10,6 +10,8 @@ from . import registers
 from .repo import MAIN, Refused, inside
 
 LAB_ID = re.compile(r"\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*")
+COMMIT = re.compile(r"[0-9a-f]{40}")
+BASE_FROM = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")  # a lab id or a release id
 
 GUIDE = """# Lab {id}
 
@@ -94,19 +96,61 @@ def save(lab):
     path.write_text(json.dumps(lab.data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def _invalid(lab_id, data):
+    """What is wrong with a lab.json, or None. Lab folders arrive from other people."""
+    def text(value):
+        return isinstance(value, str)
+
+    if not isinstance(data, dict):
+        return "it is not an object"
+    for key in ("id", "title", "question", "author", "created"):
+        if not text(data.get(key)):
+            return f"{key} must be text"
+    if data["id"] != lab_id:
+        return "id does not match the folder name"
+    if data.get("kind") not in ("changes", "in-place"):
+        return "kind must be changes or in-place"
+    base = data.get("base")
+    if not isinstance(base, dict) or not text(base.get("commit")) or not COMMIT.fullmatch(base["commit"]):
+        return "base.commit must be a full commit id"
+    if base.get("from") is not None and not (text(base["from"]) and BASE_FROM.fullmatch(base["from"])):
+        return "base.from must be a lab id, a release id or null"
+    lists = ["removed"] + (["paths"] if data["kind"] == "in-place" else [])
+    for key in lists:
+        if not isinstance(data.get(key), list) or not all(text(item) for item in data[key]):
+            return f"{key} must be a list of text"
+    engages = data.get("engages")
+    if not isinstance(engages, list) or not all(
+            isinstance(e, dict) and text(e.get("ref")) and text(e.get("how")) for e in engages):
+        return "engages must be a list of {ref, how}"
+    return None
+
+
 def load(repo, lab_id):
     home = folder(repo, lab_id)
     path = inside(repo.root, f"labs/{lab_id}/lab.json")
     if not path.is_file():
         raise Refused(f"no lab {lab_id}")
-    return Lab(lab_id, home, json.loads(path.read_text(encoding="utf-8")))
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (ValueError, UnicodeError):
+        raise Refused(f"labs/{lab_id}/lab.json cannot be read as JSON")
+    wrong = _invalid(lab_id, data)
+    if wrong:
+        raise Refused(f"labs/{lab_id}/lab.json: {wrong}")
+    return Lab(lab_id, home, data)
 
 
-def all_labs(repo):
+def names(repo):
+    """Every folder under labs/ that holds a lab.json, readable or not."""
     root = repo.root / "labs"
     if not root.is_dir():
         return []
-    return [load(repo, p.name) for p in sorted(root.iterdir()) if (p / "lab.json").is_file()]
+    return [p.name for p in sorted(root.iterdir()) if (p / "lab.json").is_file()]
+
+
+def all_labs(repo):
+    return [load(repo, name) for name in names(repo)]
 
 
 def create(repo, title, question, author, base, date, in_place):

@@ -170,6 +170,40 @@ class WorkingTests(WorkingCase):
         self.assertEqual((self.work / "crates/a/lib.rs").read_text(), "original\n")
         self.refused("in place", "lab", "save", self.lab_id)
 
+    def test_open_leaves_other_working_folders_alone(self):
+        other, away = self.base_dir / "other", self.base_dir / "away"
+        git(self.clone, "worktree", "add", "-q", "--detach", str(other), self.base)
+        (other / "staged.txt").write_text("staged\n")
+        git(other, "add", "staged.txt")
+        other.rename(away)
+        self.open()
+        away.rename(other)
+        self.assertIn("staged.txt", git(other, "status", "--porcelain"))
+
+    def test_a_missing_working_folder_that_git_still_lists_is_not_discarded(self):
+        self.open()
+        self.change("staged.txt")
+        git(self.work, "add", "staged.txt")
+        away = self.base_dir / "away"
+        self.work.rename(away)
+        self.refused("git worktree", "lab", "open", LAB)
+        away.rename(self.work)
+        self.assertIn("staged.txt", git(self.work, "status", "--porcelain"))
+
+    def test_a_folder_replaced_by_a_file_and_back_opens_again(self):
+        self.open()
+        (self.work / "crates/a/lib.rs").unlink()
+        (self.work / "crates/a").rmdir()
+        self.change("crates/a", "now a file\n")
+        (self.work / "spec/kernel.descriptor").unlink()
+        self.change("spec/kernel.descriptor/part", "now a folder\n")
+        self.save()
+        git(self.clone, "worktree", "remove", "--force", str(self.work))
+        self.open()
+        self.assertEqual((self.work / "crates/a").read_text(), "now a file\n")
+        self.assertEqual((self.work / "spec/kernel.descriptor/part").read_text(), "now a folder\n")
+        self.open()
+
 
 if __name__ == "__main__":
     unittest.main()

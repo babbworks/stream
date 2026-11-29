@@ -55,6 +55,16 @@ def append(repo, lab_id, status, by, date, learned=""):
     path.write_text(existing + line.getvalue(), encoding="utf-8")
 
 
+def _published_on(record):
+    """The publication date in a published.json, or "" when there is none."""
+    if not record.is_file():
+        return ""
+    try:
+        return str(json.loads(record.read_text(encoding="utf-8")).get("date", ""))
+    except (ValueError, AttributeError, UnicodeError, OSError):
+        raise Refused(f"{record.parent.name}/published.json cannot be read")
+
+
 def build(repo):
     """The generated tables as {file name: CSV text}."""
     current, table, links = latest(repo), [], []
@@ -66,7 +76,7 @@ def build(repo):
             "id": lab.id, "title": lab.data["title"], "question": lab.data["question"], "author": lab.data["author"],
             "created": lab.data["created"], "kind": lab.data["kind"], "base": base["from"] or base["commit"],
             "status": row.get("status", ""), "learned": row.get("learned", ""),
-            "published": json.loads(published.read_text()).get("date", "") if published.is_file() else "",
+            "published": _published_on(published),
             "engagements": len(lab.data["engages"])})
         links += [{"lab": lab.id, "ref": e["ref"], "how": e["how"]} for e in lab.data["engages"]]
     return {"labs.csv": registers.text(LAB_COLUMNS, table),

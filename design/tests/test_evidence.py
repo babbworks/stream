@@ -125,5 +125,34 @@ class EvidenceTests(WorkingCase):
         self.refused("published", "lab", "attach", LAB, str(self.lab / "README.md"), "--as", "artifact")
 
 
+class InPlaceEvidenceTests(WorkingCase):
+    lab_id = "2026-11-01-old-claude"
+
+    def setUp(self):
+        super().setUp()
+        self.ok("lab", "new", "Old", "--question", "q", "--author", "claude", "--date", "2026-11-01", "--in-place", "crates/")
+        self.old = self.clone / "labs" / self.lab_id
+        self.work = self.work.parent / f"stream-lab--{self.lab_id}"
+        self.open()
+
+    def command(self, code):
+        return ("lab", "test", self.lab_id, "--by", "claude", "--", PY, "-c", code)
+
+    def test_a_run_on_work_in_place_is_recorded(self):
+        self.ok(*self.command("print(open('crates/a/lib.rs').read(), end='')"))
+        run = evidence.runs(labs.load(self.repo, self.lab_id))[-1]
+        self.assertEqual((run["exit"], run["changed_files"], run["base"]), (0, False, self.base))
+        self.assertEqual((self.old / "evidence" / run["stdout"]["file"]).read_bytes(), b"original\n")
+        self.assertFalse((self.old / "files").exists())
+
+    def test_a_run_that_alters_the_base_checkout_is_flagged(self):
+        self.ok(*self.command("open('new.txt', 'w').write('x')"))
+        self.assertTrue(evidence.runs(labs.load(self.repo, self.lab_id))[-1]["changed_files"])
+
+    def test_a_checkout_that_differs_from_the_base_is_not_tested(self):
+        self.change("crates/a/lib.rs")
+        self.refused("differs from the base", *self.command("pass"))
+
+
 if __name__ == "__main__":
     unittest.main()
