@@ -960,6 +960,20 @@
       "disposition": null
     },
     {
+      "path": "docs/labs/stream-128-positions-explorer.html",
+      "sha256": "2d53f099fb59a638d2fd2f7fa973bb63ab00b63f7b16f085e02820a0d69abde3",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/labs/stream-128-positions.md",
+      "sha256": "40ce24c2882e2d4156ee9ce36b201108bc80d57063ef536d7c59920c7867cf1c",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "docs/labs/stream-bitpack-header-lab.html",
       "sha256": "de17e14559b83f9eef72e97a6e00e899f52662a5943ab26e78471502f792508e",
       "status": "deferred-labs",
@@ -974,6 +988,13 @@
       "disposition": null
     },
     {
+      "path": "docs/labs/stream-genesis-from-nothing-to-something.html",
+      "sha256": "241f6dceddfba42a902bbd9708d49e8f7ea647397ba225f612bebf4de810b8dd",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "docs/labs/stream-grammar-header-lab.html",
       "sha256": "96139cd338e4154242b616ab310b0db096af304d605ebdb5a13d293c5bcb789b",
       "status": "deferred-labs",
@@ -981,8 +1002,64 @@
       "disposition": null
     },
     {
+      "path": "docs/labs/stream-kernel-how-a-log-builds-itself.html",
+      "sha256": "50bbcf47208785be6ced6697de3a8e6c2e71cb55bf9ba46ec633b6626a53c419",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "docs/labs/stream-views-time-slider-demo.html",
       "sha256": "758b6badb87347ee9a9dd4bbffd15965772c3589739fe7714ee469c24882edb8",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/labs/unfolding-replies/01-kernel-self-building.md",
+      "sha256": "b7c1c96ce101b481ba23dcc8b345ee33d8d543f23331f524bc383a18aef959a6",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/labs/unfolding-replies/02-unfolding-deep-dive-options.md",
+      "sha256": "85ab6c426642a6d545a005a3b09da7bc73c7f2a99a4d0942cd0049b948d021d0",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/labs/unfolding-replies/03-cusp-13-step-derivation.md",
+      "sha256": "7bff326d6b9f415fd01b48b5e4a2169228c7d4d426d7c1464d3fbf3d5b3753dd",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/labs/unfolding-replies/04-128-positions-table.md",
+      "sha256": "25bb40b8cf82565d8dcba4df7b294ffbff93a6ff2d24e2933d2c1519ec9fbc64",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/labs/unfolding-replies/05-issues-before-coding.md",
+      "sha256": "2afb12d02aab692450d688c365ca6d659a1be78003b854de2affbeed4c9dfd57",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/labs/unfolding-replies/README.md",
+      "sha256": "60f5fbcd6d34d47d127185f54e76fae5baa810a1aa42e87accb1f2764c2e2117",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/labs/unfolding-replies/unfolding-deep-dive.md",
+      "sha256": "c0af685c01d947f7137e395538a3dcbdd5487a4c8e4a1687da0e47d6b4f32a2d",
       "status": "deferred-labs",
       "posts": [],
       "disposition": null
