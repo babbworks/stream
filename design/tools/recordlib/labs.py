@@ -76,6 +76,11 @@ def resolve_base(repo, ref):
     """{"commit", "from"} for a new lab's base."""
     if not repo.has_main():
         raise Refused(f"{MAIN} is not here; fetch it first")
+    if ref and LAB_ID.fullmatch(ref):
+        parent = load(repo, ref)
+        if not (parent.folder / "published.json").is_file():
+            raise Refused(f"lab {ref} is not published, so it cannot be a base")
+        return {"commit": parent.data["base"]["commit"], "from": ref}
     sha = repo.commit(ref or MAIN)
     if not repo.on_main(sha):
         raise Refused(f"base {sha[:12]} is not on {MAIN}")

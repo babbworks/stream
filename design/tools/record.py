@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recordlib import elements, labs  # noqa: E402
+from recordlib import elements, labs, working  # noqa: E402
 from recordlib.repo import Refused, Repo  # noqa: E402
 
 
@@ -28,6 +28,21 @@ def lab_new(repo, args):
     return 0
 
 
+def lab_open(repo, args):
+    lab = labs.load(repo, args.lab)
+    print(f"Working folder: {working.open_lab(repo, lab)}")
+    return 0
+
+
+def lab_save(repo, args):
+    lab = labs.load(repo, args.lab)
+    changes = working.save_lab(repo, lab)
+    for change in changes:
+        print(f"  {change.status:8} {change.path}")
+    print(f"{lab.id}: {len(changes)} changed file(s) saved")
+    return 0
+
+
 def lab_commands(areas):
     lab = areas.add_parser("lab", help="dated, authored pieces of work").add_subparsers(dest="action", required=True)
     new = lab.add_parser("new", help="create a lab folder")
@@ -39,6 +54,11 @@ def lab_commands(areas):
     new.add_argument("--in-place", action="append", default=[], metavar="PATH",
                      help="work that lives at paths of the base commit; repeat for several")
     new.set_defaults(handler=lab_new)
+    for name, handler, text in (("open", lab_open, "create the working folder"),
+                                ("save", lab_save, "capture what differs from the base")):
+        command = lab.add_parser(name, help=text)
+        command.add_argument("lab")
+        command.set_defaults(handler=handler)
     return lab
 
 
