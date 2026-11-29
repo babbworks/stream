@@ -12,6 +12,27 @@
 
 **Scope:** spec section 14, phases 0 to 2. The website (phase 3) and releases (phase 4) get their own plans; see the end.
 
+## Execution
+
+Chosen by `peers8862` on 2026-11-29: **one agent builds this, tasks in order**
+(superpowers:executing-plans). A separate reviewer checks the whole branch
+before it is merged. Where the header above recommends otherwise, this applies.
+
+- Start from current `main`, in one worktree (on deb: `~/work/stream--na-0-lab-tooling`,
+  branch `feat/labs-record`). Commit after each task. Open one pull request at
+  the end and leave merging to the owner.
+- Say in the pull request, or an early draft of it, that the build has started,
+  so no second agent begins.
+- Task 1, steps 4 and 5, need a babb-home worktree of its own. To build the site
+  on deb without installing anything, set `BUNDLE_PATH` to an existing
+  `vendor/bundle` (at planning time,
+  `~/work/babb-home--na-0-nav-logo/vendor/bundle`). Do not edit other agents'
+  worktrees.
+- Task 8 needs the authors from the owner. If they have not been given, finish
+  Tasks 1 to 7, open the pull request and ask.
+- Other work is being added to `docs/`. If the inventory test fails after
+  bringing in `main`, regenerate `design/inventory.json`.
+
 ## Global Constraints
 
 - Python 3.11 standard library only. No network access in the tool or tests.
