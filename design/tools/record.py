@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recordlib import elements, engage, labs, working  # noqa: E402
+from recordlib import elements, engage, evidence, labs, working  # noqa: E402
 from recordlib.repo import Refused, Repo  # noqa: E402
 
 
@@ -61,6 +61,24 @@ def lab_find(repo, args):
     return 0
 
 
+def lab_test(repo, args):
+    run = evidence.run(repo, labs.load(repo, args.lab), args.command, args.by)
+    print(f"recorded run {run['id']}: exit {run['exit']}" + (" (it changed lab files)" if run["changed_files"] else ""))
+    return 0
+
+
+def lab_note(repo, args):
+    path = evidence.note(repo, labs.load(repo, args.lab), args.text, args.by)
+    print(f"noted in {path.relative_to(repo.root)}")
+    return 0
+
+
+def lab_attach(repo, args):
+    path = evidence.attach(labs.load(repo, args.lab), args.path, args.kind)
+    print(f"attached {path.relative_to(repo.root)}")
+    return 0
+
+
 def lab_commands(areas):
     lab = areas.add_parser("lab", help="dated, authored pieces of work").add_subparsers(dest="action", required=True)
     new = lab.add_parser("new", help="create a lab folder")
@@ -85,6 +103,21 @@ def lab_commands(areas):
     find = lab.add_parser("find", help="search the indexes for references")
     find.add_argument("words", nargs="+")
     find.set_defaults(handler=lab_find)
+    test = lab.add_parser("test", help="run a command in the working folder and record it",
+                          usage="record.py lab test <id> --by <author> -- <command> ...")
+    test.add_argument("lab")
+    test.add_argument("--by", required=True)
+    test.set_defaults(handler=lab_test)
+    note = lab.add_parser("note", help="record a dated observation")
+    note.add_argument("lab")
+    note.add_argument("text")
+    note.add_argument("--by", required=True)
+    note.set_defaults(handler=lab_note)
+    attach = lab.add_parser("attach", help="copy a file into the lab")
+    attach.add_argument("lab")
+    attach.add_argument("path")
+    attach.add_argument("--as", dest="kind", required=True, choices=["artifact", "evidence"])
+    attach.set_defaults(handler=lab_attach)
     return lab
 
 
@@ -100,11 +133,23 @@ def parser():
     return top
 
 
+def split_command(argv):
+    """For `lab test`, everything after -- is the command to run, not our options."""
+    if "--" in argv:
+        cut = argv.index("--")
+        if ("lab", "test") in zip(argv[:cut], argv[1:cut]):
+            return argv[:cut], argv[cut + 1:]
+    return argv, []
+
+
 def main(argv=None):
+    own, command = split_command(list(sys.argv[1:] if argv is None else argv))
     try:
-        args = parser().parse_args(argv)
+        args = parser().parse_args(own)
     except SystemExit as stop:
         return int(stop.code or 0)
+    if getattr(args, "action", None) == "test":
+        args.command = command
     try:
         return args.handler(Repo(args.repo), args)
     except Refused as refusal:
