@@ -256,7 +256,9 @@ class PublishTests(PublishCase):
         code, out = self.run_tool("lab", "publish", old)
         self.assertEqual(code, 0, out)
         self.assertIn("experiments/x/log.txt", out)
-        self.assertEqual(self.check()[0], 0, self.check()[1])
+        code, out = self.check()
+        self.assertEqual(code, 0, out)
+        self.assertIn("experiments/x/log.txt contains a machine path", out)
 
 
 if __name__ == "__main__":

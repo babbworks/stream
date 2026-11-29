@@ -210,6 +210,8 @@ def problems(repo, lab_id=None):
             else:
                 warnings += [f"not ready to publish: {blocker}" for blocker in blockers]
         warnings += _earlier_runs(repo, lab)
+        if lab.data["kind"] == "in-place" and repo.on_main(lab.data["base"]["commit"]):
+            warnings += _in_place_paths(repo, lab)
     failures += _against_main(repo)
     anything = bool(labs.all_labs(repo))
     for name, text in status.build(repo).items():

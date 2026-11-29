@@ -10,7 +10,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "2c26d4daf781ead5b50c005ad359a145591aeea8297e7598cdee63ad1d711746",
+      "sha256": "92025f33220f6fd2989eb0df353d84230c6efa6c5171b85d48b06d45847e2204",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1689,6 +1689,13 @@
         "action": "publish-verbatim",
         "reason": "Reader-facing dated design or format document; preserve its original status."
       }
+    },
+    {
+      "path": "tools/README.md",
+      "sha256": "d6425b106fe96d6b21100ca5db2bd789d463b64855447ce0e80791473c719d23",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
     },
     {
       "path": "web/README.md",

@@ -1,1 +1,4 @@
 id,title,kind,path,from_lab,author,date,status
+web,Browser Now and Act screens,interface,web/,2026-11-24-rust-kernel-peers8862,peers8862,2026-11-24,open
+now-agent-operator,Now: agent operator mock-up,mock-up,docs/overview/interface/now-agent-operator.dc.html,,peers8862,2026-11-24,open
+the-64-acts,The 64 acts mock-up,mock-up,docs/overview/interface/the-64-acts.dc.html,,peers8862,2026-11-24,open

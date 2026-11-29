@@ -1,0 +1,17 @@
+{
+  "id": "2026-11-28-mark-boundary-peers8862",
+  "title": "Mark boundary",
+  "question": "How can identifiable forms and relationships accumulate from a small declared beginning?",
+  "author": "peers8862",
+  "created": "2026-11-28",
+  "kind": "in-place",
+  "base": {
+    "commit": "1dc156307d5f6f912aa41b2513c60917f1254e0c",
+    "from": null
+  },
+  "removed": [],
+  "engages": [],
+  "paths": [
+    "experiments/mark-boundary/"
+  ]
+}

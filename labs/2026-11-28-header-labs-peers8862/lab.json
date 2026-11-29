@@ -1,0 +1,22 @@
+{
+  "id": "2026-11-28-header-labs-peers8862",
+  "title": "Header labs",
+  "question": "What can a compact header carry, and should a v0.2 header use paired-alphabet capitals or a parser grammar?",
+  "author": "peers8862",
+  "created": "2026-11-28",
+  "kind": "in-place",
+  "base": {
+    "commit": "88e523e036cd0ffaf11cee5c651edb348d7896c0",
+    "from": null
+  },
+  "removed": [],
+  "engages": [],
+  "paths": [
+    "docs/labs/README.md",
+    "docs/labs/stream-bitpack-header-lab.html",
+    "docs/labs/stream-caps-header-lab.html",
+    "docs/labs/stream-grammar-header-lab.html",
+    "docs/labs/stream-views-time-slider-demo.html",
+    "docs/labs/v0.2-exploration.md"
+  ]
+}
