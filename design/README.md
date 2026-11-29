@@ -70,7 +70,8 @@ when either changes.
 
 Decided by the owner on 2026-11-29. `schema.json`, the index and the website
 still use the earlier labels until the register below is built; in particular
-`schema.json` still defines Proposed as work completed or paused for comment.
+`schema.json` still gives Proposed its earlier meaning (work completed or
+paused for comment). That meaning is dropped.
 
 - **Open:** under study and research.
 - **Proposed:** an adjustment to a current element. It is *contained* when it
@@ -81,7 +82,16 @@ still use the earlier labels until the register below is built; in particular
   may have nothing using them yet.
 
 What a change is (Proposed or New) is recorded separately from how far it has
-got. Rejected, withdrawn and superseded work stays on record.
+got. Work can be **rejected**. Rejected, withdrawn and superseded work stays on
+record and can be viewed, because unsuccessful work often informs the next
+attempt.
+
+## Versions
+
+No version has been released. The goal is **Version Alpha**, a landmark release
+on GitHub, made after the candidate designs have been reviewed. The `v1` labels
+in the index, the prose and on the website predate this, mostly describe what the
+Rust build does, and have not yet been changed.
 
 ## Planned register
 
