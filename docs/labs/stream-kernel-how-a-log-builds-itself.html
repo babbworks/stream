@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>STREAM Kernel — How a Log Builds Itself</title>
+<style>
+:root{
+  --bg:#f7f3ec; --surface:#fffdf8; --surface2:#efe9dd; --ink:#1a1814; --muted:#5c564c; --line:#d8cfbf;
+  --accent:#8a3b12; --accent2:#1e5c4d; --gold:#b7791f;
+  --built:#1e5c4d; --asp:#6b4a8a; --notest:#8a2a1a;
+  --chip-bg:#efe9dd;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14120f; --surface:#1e1b17; --surface2:#2a2620; --ink:#ece6da; --muted:#a89f90; --line:#3a352c; --accent:#e08a4a; --accent2:#5ec2a8; --gold:#d9a441; --built:#5ec2a8; --asp:#c9a6e8; --notest:#f0907a; --chip-bg:#2a2620; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family: Georgia, "Times New Roman", serif;line-height:1.65;font-size:17px}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header{padding:36px 0 8px;border-bottom:2px solid var(--ink)}
+.kicker{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:40px;line-height:1.08;margin:10px 0 12px;font-weight:700;letter-spacing:-.02em}
+@media(max-width:560px){h1{font-size:30px}}
+.lede{font-size:19px;line-height:1.6;color:var(--muted);max-width:700px}
+.meta{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin-top:14px}
+.meta code{font-size:12px;background:var(--surface2);padding:2px 6px;border-radius:4px;word-break:break-all}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 6px}
+nav.toc a{font-family:system-ui,sans-serif;font-size:13px;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--surface);padding:9px 13px;border-radius:999px;min-height:38px;display:inline-flex;align-items:center}
+section{padding:36px 0 8px;border-top:1px solid var(--line);margin-top:28px}
+.partnum{font-family:system-ui,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h2{font-size:29px;line-height:1.15;margin:6px 0 10px;letter-spacing:-.01em}
+h3{font-size:19px;margin:26px 0 8px}
+p{margin:10px 0}
+a{color:var(--accent)}
+.src{font-family:system-ui,sans-serif;font-size:12.5px;color:var(--muted);line-height:1.55;margin-top:10px}
+.src code{font-size:11.5px;word-break:break-all;background:var(--surface2);padding:1px 5px;border-radius:4px}
+.chip{display:inline-block;font-family:system-ui,sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid currentColor;vertical-align:middle;white-space:nowrap}
+.chip.built{color:var(--built)} .chip.asp{color:var(--asp)} .chip.notest{color:var(--notest)}
+.callout{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);padding:18px 20px;margin:20px 0;border-radius:0 8px 8px 0}
+.callout.teal{border-left-color:var(--accent2)}
+.callout.asp{border-left-color:var(--asp)}
+.callout p{margin:4px 0}
+blockquote{margin:0;font-size:18.5px;line-height:1.55;font-style:italic}
+code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--surface2);padding:1px 5px;border-radius:4px;word-break:break-all}
+/* Descriptor visual */
+.descriptor{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0;margin:20px 0;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.descriptor .dhead{border-bottom:1px solid var(--line);padding:14px 18px;background:var(--surface2)}
+.descriptor .dhead .fname{font-family:ui-monospace,Menlo,monospace;font-size:13px;color:var(--muted)}
+.descriptor .hashname{font-family:ui-monospace,Menlo,monospace;font-size:15px;line-height:1.5;word-break:break-all;margin-top:6px}
+.descriptor .hashname b{color:var(--accent2)}
+.descriptor .dbody{padding:16px 18px;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.descriptor .dfoot{border-top:1px solid var(--line);padding:10px 18px;font-family:system-ui,sans-serif;font-size:12.5px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0}
+@media(max-width:720px){.rules{grid-template-columns:1fr}}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px}
+.rule .n{font-family:system-ui,sans-serif;font-size:26px;font-weight:800;color:var(--accent2);line-height:1}
+.rule p{font-size:15px;margin:8px 0 0}
+/* Fold stepper */
+.stepper{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+.formula{font-family:ui-monospace,Menlo,monospace;font-size:19px;text-align:center;padding:14px;background:var(--surface2);border-radius:8px;margin:14px 0}
+@media(max-width:560px){.formula{font-size:16px}}
+.timeline{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.timeline button{font-family:system-ui,sans-serif;font-size:12.5px;font-weight:600;padding:8px 11px;min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.timeline button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.timeline button.done{border-color:var(--accent2);color:var(--accent2)}
+.timeline button.on.done{color:var(--bg)}
+.entryline{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.6;background:var(--surface2);border-radius:8px;padding:12px 14px;word-break:break-all;min-height:44px}
+.stategrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:640px){.stategrid{grid-template-columns:1fr}}
+.statebox{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface)}
+.statebox h4{margin:0 0 6px;font-family:system-ui,sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.statebox ul{margin:0;padding-left:18px;font-family:system-ui,sans-serif;font-size:13.5px}
+.statebox ul li{margin:4px 0}
+.statebox .empty{font-family:system-ui,sans-serif;font-size:13.5px;color:var(--muted);font-style:italic}
+.statebox .new{color:var(--accent2);font-weight:700}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.controls button{font-family:system-ui,sans-serif;font-size:14px;font-weight:600;padding:10px 18px;min-height:44px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+.controls button.secondary{background:transparent;color:var(--ink)}
+.controls button:disabled{opacity:.35;cursor:default}
+.stepnote{font-family:system-ui,sans-serif;font-size:14px;color:var(--muted);text-align:center;margin-top:10px;min-height:22px}
+/* Checks table */
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:13.5px;margin:16px 0}
+th{text-align:left;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px;border-bottom:2px solid var(--ink)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td code{font-size:12px;word-break:break-all}
+@media(max-width:680px){ table,thead,tbody,tr,th,td{display:block} thead{display:none} tr{border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:10px;background:var(--surface)} td{border:none;padding:3px 0} }
+.caveat{background:var(--surface);border:1.5px dashed var(--notest);padding:16px 18px;border-radius:10px;margin:18px 0}
+.caveat strong{color:var(--notest)}
+/* Gap cards */
+.gaps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+@media(max-width:680px){.gaps{grid-template-columns:1fr}}
+.gap{border:1.5px dashed var(--notest);background:var(--surface);border-radius:10px;padding:18px}
+.gap h4{margin:0 0 8px;font-size:16.5px}
+.gap p{font-size:15px;margin:6px 0}
+.gap .src{margin-top:8px}
+/* Forms / flow */
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+@media(max-width:640px){.forms{grid-template-columns:1fr 1fr}}
+.forms div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center}
+.forms b{font-family:system-ui,sans-serif;font-size:14.5px;display:block}
+.forms span{font-family:system-ui,sans-serif;font-size:12px;color:var(--muted);display:block;margin-top:3px;line-height:1.4}
+.state3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+@media(max-width:640px){.state3{grid-template-columns:1fr}}
+.state3 div{background:var(--surface2);padding:14px;border-radius:8px}
+.state3 b{font-size:19px;font-family:ui-monospace,Menlo,monospace}
+.state3 p{font-size:13.5px;color:var(--muted);margin:4px 0 0;font-family:system-ui,sans-serif}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:16px 0;font-family:system-ui,sans-serif;font-size:13.5px}
+.flow .node{background:var(--surface);border:1px solid var(--line);padding:10px 12px;border-radius:8px;font-weight:600;display:flex;align-items:center;text-align:center}
+.flow .arr{color:var(--muted);font-size:18px;display:flex;align-items:center}
+ul.tight{margin:8px 0;padding-left:20px} ul.tight li{margin:6px 0}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.sources{font-family:system-ui,sans-serif;font-size:13.5px}
+.sources li{margin:9px 0}
+.sources code{font-size:11.5px;color:var(--muted);word-break:break-all}
+.summary{font-size:20px;line-height:1.55;font-style:italic;border-top:2px solid var(--ink);padding-top:22px;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">STREAM · Companion to “STREAM Genesis — From Nothing to Something”</div>
+  <h1>STREAM Kernel — How a Log Builds Itself</h1>
+  <p class="lede">The v1 kernel does not build itself from nothing. It starts from a fixed, hashed page — and then the <em>log</em> builds itself: its vocabulary, its authority and its balances are folded up line by line, each line read under the declarations in force at its own position, each segment sealed to the last. The kernel that would shrink that fixed page to a seed it learns from is a separate story, and this page keeps the two apart on every section.</p>
+  <p class="meta">All sources at <code>babbworks/stream</code> main <code>525c084</code>. Every claim carries its file path and a label: <span class="chip built">Built</span> the v1 kernel as it exists in Rust and the descriptor · <span class="chip asp">Aspiration</span> the unfolding-kernel model · <span class="chip notest">Not established</span> stated plainly as a gap.</p>
+  <nav class="toc">
+    <a href="#fixed">1 · The fixed beginning</a>
+    <a href="#fold">2 · The fold</a>
+    <a href="#checks">3 · The checks</a>
+    <a href="#holes">4 · The two holes</a>
+    <a href="#unfolding">5 · The unfolding aspiration</a>
+    <a href="#sources">Sources</a>
+  </nav>
+</header>
+
+<!-- ============ PART 1 ============ -->
+<section id="fixed">
+  <div class="partnum">Part 1 · <span class="chip built">Built</span></div>
+  <h2>The fixed beginning</h2>
+  <p>The kernel, as built, is a file. <em>“This file is the kernel. Its SHA-256 is the kernel's identity.”</em> The descriptor fixes the entry grammar, canonical JSON, the type byte, the 64 verb names in eight blocks, the eight bootstrap verbs with kernel meaning — CREATE, BIND, GRANT, REVOKE, AMEND, OPEN, COMMIT, ACK — and the seal rules. Only those eight verbs have kernel meaning; the other 56 have names and codes, and their behaviour comes from declarations in the log itself.</p>
+
+  <div class="descriptor" role="img" aria-label="The kernel descriptor shown as a small fixed page, named by its SHA-256 hash">
+    <div class="dhead">
+      <div class="fname">spec/kernel.descriptor — 68 lines · 3,688 B</div>
+      <div class="hashname">identity&nbsp;=&nbsp;<b>sha256:fed5b36e80bad10c0545aa82ad5996175cebeb56e0af166162ddb5ff0c09202b</b></div>
+    </div>
+    <div class="dbody">STREAM/1 kernel=sha256:&lt;64 lowercase hex&gt;   ← the preamble: every log's first line
+1752300000 OPEN log:c1 {"clock":"ntp","kind":"genesis","log":"c1",
+  "rec":"actor:root","root":["actor:root"],"tz":"UTC"}</div>
+    <div class="dfoot">The preamble “never changes form under any kernel version.” Genesis follows it and fixes the log's identity, its root authority, its first clock and its timezone. The Rust kernel includes the descriptor byte for byte and derives its identity from it.</div>
+  </div>
+  <p class="src">Sources: <code>spec/kernel.descriptor</code> · <code>design/stream/kernel-identity.md</code> · <code>crates/stream-kernel/src/</code> <span class="chip built">Built</span></p>
+
+  <h3>The three core rules</h3>
+  <div class="rules">
+    <div class="rule"><div class="n">1</div><p><strong>Append only.</strong> Nothing written is ever changed or removed.</p></div>
+    <div class="rule"><div class="n">2</div><p><strong>Validity.</strong> An entry is valid if it is well formed, canonical, and its recorder's authority traces to a root named in genesis.</p></div>
+    <div class="rule"><div class="n">3</div><p><strong>Positional reading.</strong> An entry is read under the declarations in force at its position.</p></div>
+  </div>
+  <div class="callout teal">
+    <blockquote>“The third rule is what lets a vocabulary grow without disturbing history. A later declaration changes how later entries read, never how earlier ones did.”</blockquote>
+    <p class="src">— <code>design/stream/kernel-identity.md</code> <span class="chip built">Built</span></p>
+  </div>
+  <p>Rule 3 is the engine of everything that follows. Because meaning is positional, a log can adopt new vocabulary mid-stream, upgrade it by declaring a new version, and still have every earlier entry read exactly as it was read when written. The kernel itself can change by AMEND at a segment boundary — without rewriting a single earlier byte.</p>
+  <p class="src">Source: <code>spec/kernel.descriptor</code> (core rules) <span class="chip built">Built</span></p>
+</section>
+
+<!-- ============ PART 2 ============ -->
+<section id="fold">
+  <div class="partnum">Part 2 · <span class="chip built">Built</span></div>
+  <h2>The fold — state is built, never stored</h2>
+  <p>Nothing in a STREAM log is stored as a balance, a board, or a current state. All of it is a <em>fold</em>: start from the empty state, apply each entry in order, and the state at any address is whatever the fold over the prefix up to that address produces.</p>
+  <div class="formula">S = f<sub>θ</sub>(L) = fold(step<sub>θ</sub>, S₀, L)</div>
+  <p>S₀ is four empty containers: <strong>structure</strong>, the <strong>Register</strong> (declarations in force), <strong>authority</strong> (who may record what, for whom), and the <strong>Books</strong> (accounts the entries post to). Step through the demo log below — the same shape as the README quick-start — and watch the containers fill.</p>
+  <p class="src">Sources: <code>docs/overview/stream-overview.md</code> (the fold formula) · <code>docs/kernel-model/DIGEST.md</code> §7, OVERVIEW Arc IV (S₀ as four empty containers) <span class="chip built">Built</span> — the fold itself; the “four containers” phrasing is the kernel-model's, describing the same state.</p>
+
+  <div class="stepper" id="foldStepper">
+    <div class="timeline" id="foldTimeline" role="tablist" aria-label="Demo log steps"></div>
+    <div class="entryline" id="foldEntry"></div>
+    <div class="stategrid">
+      <div class="statebox"><h4>Register — declarations in force</h4><div id="stRegister"></div></div>
+      <div class="statebox"><h4>Authority</h4><div id="stAuthority"></div></div>
+      <div class="statebox"><h4>Books</h4><div id="stBooks"></div></div>
+      <div class="statebox"><h4>Structure</h4><div id="stStructure"></div></div>
+    </div>
+    <div class="controls">
+      <button type="button" class="secondary" id="foldPrev">← Previous</button>
+      <button type="button" id="foldNext">Next entry →</button>
+    </div>
+    <div class="stepnote" id="foldNote"></div>
+  </div>
+
+  <p>Three things are being built up, in order. The <strong>Register</strong>: a CREATE declares a unit, a profile or a view; a BIND adopts a whole hashed pack of declarations at once — packs live under <code class="inline">blobs/&lt;sha256&gt;</code>, enter the Register at the BIND's address marked with the pack name, and a conflicting re-declaration of the same <code class="inline">(kind, object)</code> is refused while an identical one is accepted. <strong>Authority</strong>: genesis names the roots; GRANT and REVOKE extend or remove it, and recording for another needs a <code class="inline">record</code> grant matching <code class="inline">for</code>, with <code class="inline">*</code> globs such as <code class="inline">agent:*</code>. The <strong>Books</strong>: explicit legs that must sum to zero per book and unit, plus implied postings — an end-phase entry carrying <code class="inline">use</code> and <code class="inline">pool</code> moves pool → activity with zero extra bytes. Close commits by the hash of the balance table, never by restating balances.</p>
+  <p class="src">Sources: <code>spec/kernel.descriptor</code> · <code>design/stream/kernel-identity.md</code> · <code>docs/overview/stream-overview.md</code> <span class="chip built">Built</span></p>
+</section>
+
+<!-- ============ PART 3 ============ -->
+<section id="checks">
+  <div class="partnum">Part 3 · <span class="chip built">Built</span></div>
+  <h2>The checks — how each line confirms the ones before it</h2>
+  <p>There are four checks, at four different moments. Each one is what lets a later line trust the earlier ones — and each has a conformance case that proves it bites.</p>
+
+  <table>
+    <thead><tr><th>Moment</th><th>What is checked</th><th>The case that proves it</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>At open</strong><br>canonical form &amp; kernel identity</td>
+        <td>An entry is canonical only if re-serialising it reproduces its bytes exactly: keys sorted by byte order, no duplicates, no whitespace, integers only, quantities as decimal strings. The preamble must name <em>this</em> kernel's hash.</td>
+        <td>Case 04 — one line with keys <code>text</code> before <code>rec</code>, key order the only defect → <code>open: not in canonical form</code>. Case 05 — a log naming the wrong kernel (64 zeros) → <code>open: not this one</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>At submission</strong><br>authority &amp; retries</td>
+        <td>The submission is checked against the declarations in force at that position. A rejection is itself journaled: an ACK entry carrying <code>refused</code>. Refusals are sticky — a grant added later does not un-refuse them — and a retry with the same digest returns the original receipt.</td>
+        <td>Found by testing: rejected submissions once consumed sequence numbers with no trace. The journaled ACK is the fix — the refusal is part of the log, so the answer to a retry is derivable from the log itself.</td>
+      </tr>
+      <tr>
+        <td><strong>At sealing</strong><br>the chain</td>
+        <td>A seal's <code>sha256</code> covers every byte of its segment before the seal line, preamble included. Then <code>chain = sha256(hex(previous chain) || hex(sha256))</code>, with the genesis chain = 64 zeros. The next segment opens with <code>OPEN kind=segment</code> carrying <code>prev</code> = that chain.</td>
+        <td>Case 03 — one byte tampered, <code>"q":"38"</code> → <code>"39"</code>, seal hash unchanged → <code>verify: seg 1: body hash mismatch</code>. Case 06 — segment 2's <code>prev</code> set to 64 <code>f</code>s → the chain does not open from the previous chain.</td>
+      </tr>
+      <tr>
+        <td><strong>At verification</strong><br><code>verify()</code></td>
+        <td>The explicit command recomputes every seal and every chain link across all segments, from the genesis chain of 64 zeros forward.</td>
+        <td>Cases 03 and 06 are both caught here — this is the moment the seal machinery is actually exercised end to end.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="src">Sources: <code>spec/kernel.descriptor</code> (seals, canonical form) · conformance cases 03–06 · <code>docs/kernel-model/DIGEST.md</code> §10 <span class="chip built">Built</span></p>
+
+  <div class="caveat">
+    <p><strong>The honest caveat.</strong> In the Rust code as built, <code class="inline">open()</code> does <em>not</em> verify seals and does <em>not</em> call <code class="inline">Entry::check()</code> — a tampered log opens fine, and only an explicit <code class="inline">verify()</code> catches it. And <code class="inline">verify()</code> does not check authority, retry consistency, or genesis roots. So “the kernel checks itself as it goes” is true of the design — canonical form at open, authority at submission, seals at verify — but not yet true of every code path.</p>
+    <p class="src">Source: <code>crates/stream-kernel/src/entry.rs</code> · <code>docs/kernel-model/DIGEST.md</code> §10 <span class="chip notest">Not established</span> in code — the checks exist; their placement in <code>open()</code> does not.</p>
+  </div>
+</section>
+
+<!-- ============ PART 4 ============ -->
+<section id="holes">
+  <div class="partnum">Part 4 · <span class="chip notest">Not established</span></div>
+  <h2>The two holes</h2>
+  <p>Two places where “the log builds its own authority” stops short. The sources state both bluntly, and this page does not smooth them over.</p>
+
+  <div class="gaps">
+    <div class="gap">
+      <h4>Hole 1 — Genesis is not enforced in v1</h4>
+      <p>A log whose first entry is not genesis <strong>opens with no name and no roots</strong> — no complaint. A second genesis mid-file <strong>silently replaces the root</strong>, and <code class="inline">verify()</code> doesn't notice. The descriptor's three core rules do not state genesis-first or genesis-only, so the rule that the whole authority structure hangs from is, in v1, a convention the reader happens to follow — not a check it performs.</p>
+      <p class="src">Source: <code>docs/kernel-model/DIGEST.md</code> §10 · OVERVIEW Arc II <span class="chip notest">Not established</span></p>
+    </div>
+    <div class="gap">
+      <h4>Hole 2 — Authority does not arise from distinctions</h4>
+      <p>The unfolding design grades this itself: <em>“Not established; trust is supplied.”</em> Note 12 is exact about why: <em>“Root trust is a declared convention at the seed boundary, not a theorem of the distinction algebra.”</em> The seed-boundary log's table agrees — a root's assertion that it is root authenticates itself: <em>false, without an external trust/signature premise.</em> And the toy-reader probe passes the root to the reader out of band, deliberately: it tests the honest boundary around authority rather than letting genesis invent its own trust.</p>
+      <p>What <em>is</em> real is the tracing: once roots are declared in genesis, every later authority claim is checked line by line against them. The root itself arrives from outside the log.</p>
+      <p class="src">Sources: <code>design/stream/unfolding-kernel.md</code> · <code>docs/creation/review/12</code> §3.3 · <code>docs/creation/process/2026-11-26-seed-boundary.md</code> <span class="chip notest">Not established</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PART 5 ============ -->
+<section id="unfolding">
+  <div class="partnum">Part 5 · <span class="chip asp">Aspiration</span></div>
+  <h2>The unfolding aspiration — the kernel that would build itself</h2>
+  <p>Everything in this part is the model, not the implementation. The kernel-model DIGEST says it in its own header: <em>“Nothing here is built into the Rust kernel yet.”</em> The aspiration is to shrink Part 1's fixed page down to a seed — a small fixed reader plus a segment 0 from which the reader <em>learns</em> its vocabulary, line by line, the same way a v1 log learns declarations — except now what is learned is the kernel's own language.</p>
+  <p class="src">Sources: <code>design/stream/unfolding-kernel.md</code> · <code>docs/kernel-model/DIGEST.md</code> <span class="chip asp">Aspiration</span></p>
+
+  <h3>Note 15's seed language — eight forms</h3>
+  <div class="forms">
+    <div><b>relation</b><span>propose a predicate signature</span></div>
+    <div><b>rule</b><span>positive typed implication</span></div>
+    <div><b>action</b><span>parameters, guard, declared write set, finite effect body</span></div>
+    <div><b>activate</b><span>admit a definition bundle, effective at the next position</span></div>
+    <div><b>invoke</b><span>request an active action</span></div>
+    <div><b>fresh</b><span>reserve a new stable referent</span></div>
+    <div><b>emit</b><span>add a typed base fact occurrence</span></div>
+    <div><b>retire</b><span>close a live fact occurrence without removing its bytes</span></div>
+  </div>
+  <p>The state splits three ways. <strong>K<sub>n</sub></strong> — active definitions, evolving through checked and authorized definitions. <strong>B<sub>n</sub></strong> — active base facts, evolving through accepted action effects. <strong>C<sub>n</sub></strong> — the derived closure, a disposable projection of K and B, recomputed rather than kept. Under stated restrictions — positive rules, every variable bound, no fresh terms in rules, a finite domain — closure reaches a fixed point, so the unfolding terminates. Eight forms do not mean eight elementary instructions: the fixed machine still supplies canonical framing, matching, guard evaluation, admission checks, atomic commit and replay.</p>
+  <p class="src">Source: <code>docs/creation/review/15</code> §§2, 4, 5 <span class="chip asp">Aspiration</span></p>
+
+  <h3>The activation dialogue</h3>
+  <div class="flow">
+    <div class="node">Definition proposal</div><div class="arr">→</div>
+    <div class="node">Check</div><div class="arr">→</div>
+    <div class="node">Recorded result</div><div class="arr">→</div>
+    <div class="node">Authorized activation</div><div class="arr">→</div>
+    <div class="node">Later expressions can invoke it</div>
+  </div>
+  <p>This is the fold of Part 2, one level down: where a v1 log's BIND makes declarations usable by later entries, an activation makes a <em>definition</em> usable by later expressions. Note 16b's bootstrap transcript states the discipline exactly — every activation and action must be understood from the preceding accepted prefix. The first proposal cannot depend on a rule not yet affirmed.</p>
+  <p class="src">Sources: <code>docs/creation/review/16</code> §10 · <code>docs/creation/review/16b</code> · <code>docs/creation/review/12</code> §3.2 <span class="chip asp">Aspiration</span></p>
+
+  <h3>The three beginnings</h3>
+  <div class="state3">
+    <div><b>Formal</b><p>An initial expression and the permitted transformations on it.</p></div>
+    <div><b>Machine</b><p>An interpreter able to represent and run those expressions.</p></div>
+    <div><b>Organizational</b><p>The trust and governance under which records and activations are accepted.</p></div>
+  </div>
+  <div class="callout asp">
+    <blockquote>“An empty formal state still presupposes the calculus that interprets it.”</blockquote>
+    <p class="src">— <code>design/stream/unfolding-kernel.md</code> · <code>docs/creation/review/16</code> §2 <span class="chip asp">Aspiration</span></p>
+  </div>
+  <p>Note 12 turns genesis itself into part of the seed language: <strong>GENESIS as an atomic constructor</strong> — <code class="inline">GENESIS(log_id, roots, clock, timezone, seed_hash, policy_hashes)</code>, accepted only as the first entry, atomically establishing the log's boundary and identity, its root principals, clock provenance, and the initial capability to administer the log — and, pointedly, <em>no later Genesis may replace them</em>. That is Hole 1 of Part 4, answered in the model — and only in the model.</p>
+  <p class="src">Source: <code>docs/creation/review/12</code> §3.3 <span class="chip asp">Aspiration</span></p>
+
+  <h3>The only executable anchor</h3>
+  <p>The mark-boundary experiment is the one place any of this runs. It begins from an empty sequence plus two supplied constructors, <code class="inline">mark</code> and <code class="inline">enclose</code>, and derives containment witnesses from accepted structure — the entry/exit fixture runs <code class="inline">*() → (*) → *()</code>. Its own premise inventory separates what is supplied from what is derived, and its stated limit is plain: it <em>“does not derive MAY, IS, TO, authority, phases, or the 128-cell map,”</em> and it is not a derivation from nothing.</p>
+  <p class="src">Source: <code>experiments/mark-boundary/</code> (README, premises.json) <span class="chip built">Built</span> — as an experiment; it anchors the aspiration without establishing it.</p>
+
+  <h3>What does not exist</h3>
+  <ul class="tight">
+    <li><strong>The seed text does not exist.</strong> The examples are readable pseudocode, not a canonical seed.</li>
+    <li><strong>No canonical bootstrap transcript.</strong> Note 16b is an addressed semantic transcript, explicitly “not a frozen canonical byte encoding.”</li>
+    <li><strong>Seed minimality is not established</strong> — and “minimum size is undefined until cost is named.”</li>
+    <li><strong>The Books' fit to the seed language is incomplete</strong> — exact aggregation still needs specification.</li>
+    <li><strong>Authority from distinctions is not established</strong> (Part 4, Hole 2) — it is the aspiration's own grading of itself.</li>
+  </ul>
+  <p class="src">Sources: <code>docs/creation/review/15</code> §12 · <code>docs/creation/review/16b</code> · <code>design/stream/unfolding-kernel.md</code> (“What is shown and what is not”) · note 17's missing-deliverables list <span class="chip notest">Not established</span></p>
+</section>
+
+<p class="summary">In one sentence: the kernel as built is a fixed, hashed page that a log names and then grows under — each line checked against the declarations in force at its position, each segment sealed to the last, each rejection journaled — while the kernel as aspired to is that same growth with the fixed page shrunk to a seed the reader learns from, and the seed, the canonical transcript, and the derivation of authority from distinctions are the three things that do not exist yet.</p>
+
+<footer id="sources">
+  <h3>Sources</h3>
+  <p class="src" style="margin-bottom:10px">All at <code>babbworks/stream</code> main <code>525c084</code>, gathered in the dossier at <code>~/workspace/stream-genesis-materials/</code>.</p>
+  <ul class="sources">
+    <li><code>spec/kernel.descriptor</code> — the kernel as built: grammar, canonical form, bootstrap verbs, seals, the three core rules. <span class="chip built">Built</span></li>
+    <li><code>design/stream/kernel-identity.md</code> — the descriptor as identity; genesis fixing log identity, root authority, first clock and timezone; rule 3 and vocabulary growth. <span class="chip built">Built</span></li>
+    <li><code>design/stream/unfolding-kernel.md</code> — the published unfolding design: three beginnings, what is shown and what is not; “Not established; trust is supplied.” <span class="chip asp">Aspiration</span></li>
+    <li><code>docs/creation/review/05</code> — foundations and a smaller bootstrap: the counter-verdict on deriving semantics from literal nothing. <span class="chip asp">Aspiration</span></li>
+    <li><code>docs/creation/review/12</code> — the codeable unfolding-kernel plan: fixed reader contract, bootstrap sequence, GENESIS as atomic constructor, root trust as declared convention. <span class="chip asp">Aspiration</span></li>
+    <li><code>docs/creation/review/15</code> — the candidate seed language: eight forms, Kn/Bn/Cn, finite-closure termination. <span class="chip asp">Aspiration</span></li>
+    <li><code>docs/creation/review/16</code> — the foundational design synthesis: three beginnings, the recorded reader/kernel dialogue, latent concepts. <span class="chip asp">Aspiration</span></li>
+    <li><code>docs/creation/review/16b</code> — the bootstrap transcript: every activation understood from the preceding accepted prefix. <span class="chip asp">Aspiration</span></li>
+    <li><code>docs/kernel-model/DIGEST.md</code> — the kernel-model definitions and results; §10 records the v1 holes; header: “Nothing here is built into the Rust kernel yet.” <span class="chip asp">Aspiration</span> about the model · <span class="chip built">Built</span> as the record of v1's gaps</li>
+    <li><code>experiments/mark-boundary/</code> — the only executable construction from a mark, with its supplied-vs-derived premise inventory. <span class="chip built">Built</span> as an experiment</li>
+    <li><code>docs/overview/stream-overview.md</code> — the fold formula S = f<sub>θ</sub>(L), packs and BIND, grants, the Books, seals and conformance cases. <span class="chip built">Built</span></li>
+  </ul>
+  <p class="src">Companion page: “STREAM Genesis — From Nothing to Something” covers the other half of the story — nothing, the mark, and the graded derivation of the 128 positions.</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var steps = [
+    {
+      label: "S₀ — empty",
+      entry: "(no entries yet — the fold has not started)",
+      note: "S₀: four empty containers. Everything the log will ever “know” has to arrive as an entry.",
+      register: [], authority: [], books: [], structure: []
+    },
+    {
+      label: "1 · genesis",
+      entry: "1752300000 OPEN log:c1 {\"clock\":\"ntp\",\"kind\":\"genesis\",\"log\":\"c1\",\"rec\":\"actor:root\",\"root\":[\"actor:root\"],\"tz\":\"UTC\"}",
+      note: "Genesis fixes the log's identity, its root authority, its first clock and its timezone.",
+      register: ["log identity: c1", "clock: ntp · timezone: UTC"],
+      authority: ["roots: actor:root"],
+      books: [], structure: ["segment 1 open", "chain₀ = 64 zeros"]
+    },
+    {
+      label: "2 · BIND si-units@1",
+      entry: "BIND pack:si-units@1 — adopt the pack's declarations at this address",
+      note: "The pack's unit declarations enter the Register here, marked with the pack name — usable by every later entry, invisible to earlier ones.",
+      register: ["log identity: c1", "clock: ntp · timezone: UTC", "si-units@1: unit declarations (from pack)"],
+      authority: ["roots: actor:root"],
+      books: [], structure: ["segment 1 open", "chain₀ = 64 zeros"]
+    },
+    {
+      label: "3 · BIND agent-ops@1",
+      entry: "BIND pack:agent-ops@1 — adopt the pack's declarations at this address",
+      note: "A second vocabulary arrives the same way: agent and activity declarations, in force from this position onward.",
+      register: ["log identity: c1", "clock: ntp · timezone: UTC", "si-units@1: unit declarations (from pack)", "agent-ops@1: agent / activity declarations (from pack)"],
+      authority: ["roots: actor:root"],
+      books: [], structure: ["segment 1 open", "chain₀ = 64 zeros"]
+    },
+    {
+      label: "4 · GRANT",
+      entry: "GRANT host:build-01 — record grant matching for: agent:*",
+      note: "Authority extends by declaration: the host may now record on behalf of any agent:*. The operator holds no such grant — and cannot record for the agent.",
+      register: ["log identity: c1", "clock: ntp · timezone: UTC", "si-units@1: unit declarations (from pack)", "agent-ops@1: agent / activity declarations (from pack)"],
+      authority: ["roots: actor:root", "host:build-01 → record for agent:*"],
+      books: [], structure: ["segment 1 open", "chain₀ = 64 zeros"]
+    },
+    {
+      label: "5 · R:ACT( task-42",
+      entry: "R:ACT( — host:build-01 records the begin phase of task-42 for the agent",
+      note: "The grant is exercised: the begin entry is valid because its recorder's authority traces to the root named in genesis. The activity interval opens.",
+      register: ["log identity: c1", "clock: ntp · timezone: UTC", "si-units@1: unit declarations (from pack)", "agent-ops@1: agent / activity declarations (from pack)"],
+      authority: ["roots: actor:root", "host:build-01 → record for agent:*"],
+      books: ["task-42: activity open (begin recorded)"],
+      structure: ["segment 1 open", "chain₀ = 64 zeros", "task-42 interval: open"]
+    },
+    {
+      label: "6 · R:ACT) task-42 + use",
+      entry: "R:ACT) — end phase, carrying use + pool: an implied posting, pool → activity",
+      note: "The end entry closes the interval and, with use + pool, posts pool → activity with zero extra bytes. The balance is not written anywhere — it exists only as this fold.",
+      register: ["log identity: c1", "clock: ntp · timezone: UTC", "si-units@1: unit declarations (from pack)", "agent-ops@1: agent / activity declarations (from pack)"],
+      authority: ["roots: actor:root", "host:build-01 → record for agent:*"],
+      books: ["task-42: activity open (begin recorded)", "implied posting: pool → activity (use)"],
+      structure: ["segment 1 open", "chain₀ = 64 zeros", "task-42 interval: closed"]
+    },
+    {
+      label: "7 · seal",
+      entry: "COMMIT / seal — sha256 over every byte of segment 1 before the seal line; chain = sha256(hex(chain₀) || hex(sha256))",
+      note: "The segment is sealed to its last byte and chained to genesis. Any later tamper changes the hash — and verify() will say so (see Part 3).",
+      register: ["log identity: c1", "clock: ntp · timezone: UTC", "si-units@1: unit declarations (from pack)", "agent-ops@1: agent / activity declarations (from pack)"],
+      authority: ["roots: actor:root", "host:build-01 → record for agent:*"],
+      books: ["task-42: activity open (begin recorded)", "implied posting: pool → activity (use)"],
+      structure: ["segment 1: sealed", "chain₁ computed from chain₀"]
+    },
+    {
+      label: "8 · close",
+      entry: "Close — commits by the hash of the balance table, not by restating balances",
+      note: "Final state = the fold over all eight steps. Recompute it from S₀ at any time and you get exactly this — nothing was ever stored as a balance.",
+      register: ["log identity: c1", "clock: ntp · timezone: UTC", "si-units@1: unit declarations (from pack)", "agent-ops@1: agent / activity declarations (from pack)"],
+      authority: ["roots: actor:root", "host:build-01 → record for agent:*"],
+      books: ["task-42: activity open (begin recorded)", "implied posting: pool → activity (use)", "balance table committed by hash"],
+      structure: ["segment 1: sealed", "chain₁ computed from chain₀", "log closed"]
+    }
+  ];
+
+  var cur = 0;
+  var tl = document.getElementById('foldTimeline');
+  var entryEl = document.getElementById('foldEntry');
+  var noteEl = document.getElementById('foldNote');
+  var prevBtn = document.getElementById('foldPrev');
+  var nextBtn = document.getElementById('foldNext');
+  var boxes = {
+    register: document.getElementById('stRegister'),
+    authority: document.getElementById('stAuthority'),
+    books: document.getElementById('stBooks'),
+    structure: document.getElementById('stStructure')
+  };
+  var prevCounts = {register:0, authority:0, books:0, structure:0};
+
+  steps.forEach(function(s, i){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = s.label;
+    b.setAttribute('role','tab');
+    b.addEventListener('click', function(){ show(i); });
+    tl.appendChild(b);
+  });
+  var btns = tl.querySelectorAll('button');
+
+  function renderList(el, items, prevCount){
+    if (!items.length){ el.innerHTML = '<span class="empty">∅ empty</span>'; return; }
+    var html = '<ul>';
+    items.forEach(function(it, i){
+      html += '<li' + (i >= prevCount ? ' class="new"' : '') + '>' + it + '</li>';
+    });
+    html += '</ul>';
+    el.innerHTML = html;
+  }
+
+  function show(i){
+    cur = i;
+    var s = steps[i];
+    entryEl.textContent = s.entry;
+    noteEl.textContent = 'Step ' + i + ' of ' + (steps.length - 1) + ' — ' + s.note;
+    renderList(boxes.register, s.register, prevCounts.register);
+    renderList(boxes.authority, s.authority, prevCounts.authority);
+    renderList(boxes.books, s.books, prevCounts.books);
+    renderList(boxes.structure, s.structure, prevCounts.structure);
+    prevCounts = {register:s.register.length, authority:s.authority.length, books:s.books.length, structure:s.structure.length};
+    for (var j = 0; j < btns.length; j++){
+      btns[j].classList.toggle('on', j === i);
+      btns[j].classList.toggle('done', j < i);
+    }
+    prevBtn.disabled = (i === 0);
+    nextBtn.disabled = (i === steps.length - 1);
+  }
+
+  prevBtn.addEventListener('click', function(){ if (cur > 0) show(cur - 1); });
+  nextBtn.addEventListener('click', function(){ if (cur < steps.length - 1) show(cur + 1); });
+  show(0);
+})();
+</script>
+</body>
+</html>
