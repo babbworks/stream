@@ -1533,6 +1533,13 @@
       "disposition": null
     },
     {
+      "path": "reports/2026-11-29-conversation-to-repository-continuity.md",
+      "sha256": "364882314a08f6114f92a9067be8e057d72d9a993c15baf16c92be99298a8756",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "spec/conformance/01-minimal/seg-000001.log",
       "sha256": "09547c9b98a55e4026dfe4dde769b3a5840178e20a2f9e258663aede8388cb0a",
       "status": "classified-not-published",
