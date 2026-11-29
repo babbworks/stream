@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recordlib import elements, labs, working  # noqa: E402
+from recordlib import elements, engage, labs, working  # noqa: E402
 from recordlib.repo import Refused, Repo  # noqa: E402
 
 
@@ -40,6 +40,24 @@ def lab_save(repo, args):
     for change in changes:
         print(f"  {change.status:8} {change.path}")
     print(f"{lab.id}: {len(changes)} changed file(s) saved")
+    for ref in engage.suggestions(repo, changes):
+        if all(e["ref"] != ref for e in lab.data["engages"]):
+            print(f"  consider: record.py lab engage {lab.id} {ref} --how changes")
+    return 0
+
+
+def lab_engage(repo, args):
+    engage.add(repo, labs.load(repo, args.lab), args.ref, args.how)
+    print(f"{args.lab} {args.how} {args.ref}")
+    return 0
+
+
+def lab_find(repo, args):
+    found = engage.find(repo, args.words)
+    for ref, title in found:
+        print(f"{ref}  {title}")
+    if not found:
+        print("nothing matches")
     return 0
 
 
@@ -59,6 +77,14 @@ def lab_commands(areas):
         command = lab.add_parser(name, help=text)
         command.add_argument("lab")
         command.set_defaults(handler=handler)
+    engaged = lab.add_parser("engage", help="record what the lab touched")
+    engaged.add_argument("lab")
+    engaged.add_argument("ref")
+    engaged.add_argument("--how", required=True, choices=engage.HOW)
+    engaged.set_defaults(handler=lab_engage)
+    find = lab.add_parser("find", help="search the indexes for references")
+    find.add_argument("words", nargs="+")
+    find.set_defaults(handler=lab_find)
     return lab
 
 

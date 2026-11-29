@@ -168,6 +168,7 @@ def open_lab(repo, lab):
 
 def save_lab(repo, lab):
     """Make files/ and `removed` equal to the working folder's differences from the base."""
+    from . import engage  # engage reads base trees from here
     if (lab.folder / "published.json").exists():
         raise Refused(f"{lab.id} is published and does not change; add a note or start a new lab")
     if lab.data["kind"] == "in-place":
@@ -198,6 +199,7 @@ def save_lab(repo, lab):
             shutil.rmtree(fresh)
     files.chmod(0o755)
     lab.data["removed"] = [c.path for c in changes if c.status == "removed"]
+    lab.data["engages"] = engage.with_changed_files(lab.data["engages"], changes)
     labs.save(lab)
     marker.write_text(state_hash(changes))
     return changes
