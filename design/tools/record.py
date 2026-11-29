@@ -5,10 +5,11 @@ Commands never commit, push or fetch. See design/README.md.
 """
 import argparse
 import sys
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recordlib import elements  # noqa: E402
+from recordlib import elements, labs  # noqa: E402
 from recordlib.repo import Refused, Repo  # noqa: E402
 
 
@@ -21,6 +22,26 @@ def elements_command(repo, args):
     return 0
 
 
+def lab_new(repo, args):
+    lab = labs.create(repo, args.title, args.question, args.author, args.base, args.date, args.in_place)
+    print(f"Created labs/{lab.id}/\nRead labs/{lab.id}/AGENTS.md before working on it.")
+    return 0
+
+
+def lab_commands(areas):
+    lab = areas.add_parser("lab", help="dated, authored pieces of work").add_subparsers(dest="action", required=True)
+    new = lab.add_parser("new", help="create a lab folder")
+    new.add_argument("title")
+    new.add_argument("--question", required=True)
+    new.add_argument("--author", required=True)
+    new.add_argument("--base", help="a commit on main, or a published lab id (default: origin/main)")
+    new.add_argument("--date", default=date.today().isoformat())
+    new.add_argument("--in-place", action="append", default=[], metavar="PATH",
+                     help="work that lives at paths of the base commit; repeat for several")
+    new.set_defaults(handler=lab_new)
+    return lab
+
+
 def parser():
     top = argparse.ArgumentParser(prog="record.py", description=__doc__)
     top.add_argument("--repo", type=Path, default=Path(__file__).resolve().parents[2],
@@ -29,6 +50,7 @@ def parser():
     element = areas.add_parser("elements", help="the element index")
     element.add_argument("action", choices=["build", "check"])
     element.set_defaults(handler=elements_command)
+    lab_commands(areas)
     return top
 
 
