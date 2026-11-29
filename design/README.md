@@ -124,9 +124,21 @@ attempt.
 ## Versions
 
 No version has been released. The goal is **Version Alpha**, a landmark release
-on GitHub, made after the candidate designs have been reviewed. The `v1` labels
-in the index, the prose and on the website predate this, mostly describe what the
-Rust build does, and have not yet been changed.
+on GitHub, made after the candidate designs have been reviewed.
+
+Decided by the owner (`peers8862`) on 2026-11-29:
+
+- A letter after a version number names an alternative to what exists. The
+  convention applies across the company's work.
+- **v0** is to be a folder assembling the considerations, goals, intentions and
+  design ideas that helped generate Stream. It has not been assembled.
+- **v0a** replaces the earlier `v1` label. Nothing exists at v0 yet for it to be
+  an alternative to.
+
+The prose still says "version 1" in many places, mostly meaning what the Rust
+build does, and has not yet been reworded. Quotations from
+`spec/kernel.descriptor` keep "version 1": changing the descriptor would make a
+new kernel.
 
 ## Planned register
 

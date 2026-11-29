@@ -278,8 +278,8 @@ The `mark-boundary` process logs already contain paths from the owner's
 machine. An in-place lab is exempt from rule 6 for files that were public
 before it was indexed; the check reports them.
 
-The design's "In v1" labels become references to the Rust lab only after that
-record exists, as a separate owner-approved change.
+The design's earlier "In v1" labels were relabelled `v0a` by the owner on
+2026-11-29, after that record existed. A build is still not a version.
 
 ## 14. Order of building
 
@@ -302,7 +302,8 @@ refusal in this document.
 
 The file list is the version's `documents` in `design/stream.json`, each with a
 role: `required`, `supporting` or `optional`. Alpha is added as a version with
-this list; the `v1` entry stays until labels are migrated.
+this list. The earlier `v1` entry was relabelled `v0a` by the owner on
+2026-11-29.
 
 | Alpha contents | Role |
 |---|---|
