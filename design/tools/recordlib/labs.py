@@ -136,4 +136,6 @@ def create(repo, title, question, author, base, date, in_place):
     for name in ([] if in_place else ["files"]) + ["artifacts", "evidence", "notes"]:
         (home / name).mkdir()
         (home / name / ".gitkeep").write_text("")
+    from . import status  # status reads labs from here
+    status.append(repo, lab_id, "open", author, date)
     return lab

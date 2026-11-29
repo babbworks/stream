@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recordlib import elements, engage, evidence, labs, working  # noqa: E402
+from recordlib import elements, engage, evidence, labs, status, working  # noqa: E402
 from recordlib.repo import Refused, Repo  # noqa: E402
 
 
@@ -79,6 +79,18 @@ def lab_attach(repo, args):
     return 0
 
 
+def lab_status(repo, args):
+    status.append(repo, args.lab, args.status, args.by, args.date, args.learned)
+    print(f"{args.lab} is {args.status}; run: record.py lab index")
+    return 0
+
+
+def lab_index(repo, args):
+    status.write_index(repo)
+    print("labs/labs.csv and labs/engagements.csv written")
+    return 0
+
+
 def lab_commands(areas):
     lab = areas.add_parser("lab", help="dated, authored pieces of work").add_subparsers(dest="action", required=True)
     new = lab.add_parser("new", help="create a lab folder")
@@ -118,6 +130,14 @@ def lab_commands(areas):
     attach.add_argument("path")
     attach.add_argument("--as", dest="kind", required=True, choices=["artifact", "evidence"])
     attach.set_defaults(handler=lab_attach)
+    state = lab.add_parser("status", help="add a status row; earlier rows stay")
+    state.add_argument("lab")
+    state.add_argument("status", choices=status.STATUSES)
+    state.add_argument("--by", required=True)
+    state.add_argument("--learned", default="")
+    state.add_argument("--date", default=date.today().isoformat())
+    state.set_defaults(handler=lab_status)
+    lab.add_parser("index", help="rewrite the generated lab tables").set_defaults(handler=lab_index)
     return lab
 
 
