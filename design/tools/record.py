@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recordlib import elements, engage, evidence, labs, status, working  # noqa: E402
+from recordlib import elements, engage, evidence, labs, publish, status, working  # noqa: E402
 from recordlib.repo import Refused, Repo  # noqa: E402
 
 
@@ -91,6 +91,23 @@ def lab_index(repo, args):
     return 0
 
 
+def lab_check(repo, args):
+    failures, warnings = publish.problems(repo, args.lab)
+    for warning in warnings:
+        print(f"warn: {warning}")
+    for failure in failures:
+        print(f"FAIL: {failure}")
+    print(f"{len(failures)} failure(s), {len(warnings)} warning(s)")
+    return 1 if failures else 0
+
+
+def lab_publish(repo, args):
+    for warning in publish.publish(repo, labs.load(repo, args.lab), args.date):
+        print(f"warn: {warning}")
+    print(f"{args.lab} is frozen. It is published when this reaches main.")
+    return 0
+
+
 def lab_commands(areas):
     lab = areas.add_parser("lab", help="dated, authored pieces of work").add_subparsers(dest="action", required=True)
     new = lab.add_parser("new", help="create a lab folder")
@@ -138,6 +155,13 @@ def lab_commands(areas):
     state.add_argument("--date", default=date.today().isoformat())
     state.set_defaults(handler=lab_status)
     lab.add_parser("index", help="rewrite the generated lab tables").set_defaults(handler=lab_index)
+    check = lab.add_parser("check", help="run every rule; writes nothing")
+    check.add_argument("lab", nargs="?")
+    check.set_defaults(handler=lab_check)
+    freeze = lab.add_parser("publish", help="check, then freeze a lab")
+    freeze.add_argument("lab")
+    freeze.add_argument("--date", default=date.today().isoformat())
+    freeze.set_defaults(handler=lab_publish)
     return lab
 
 
