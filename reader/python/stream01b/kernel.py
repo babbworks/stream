@@ -160,6 +160,7 @@ class Reader:
         # --- time and integrity -------------------------------------------
         self.unit_seconds = Decimal(1)
         self.time = None                # absolute time of the last entry or anchor
+        self._under_pos = None          # the grant a line cites with `under`: the only one authority may come from
         self.segment = 1
         self.segment_bytes = []
         self.chain = "0" * 64
@@ -560,6 +561,8 @@ class Reader:
         for g in self.grants:
             if g["holder"] != actor or g["over"] != over or not self._grant_live(g):
                 continue
+            if self._under_pos is not None and g["pos"] != self._under_pos:
+                continue                # a line that cites `under` draws its authority from that grant alone
             found = True
             if set(actions) <= set(g["actions"]) and (g["limit"] is None or (limit is not None and limit <= g["limit"])):
                 return "ok", g
@@ -713,6 +716,7 @@ class Reader:
         if not isinstance(ev, dict) or set(ev) - EV_KINDS:
             raise Refusal(610, "ev holds records, actuates, anticipates, realises or under")
         under = None
+        self._under_pos = None
         for kind, positions in ev.items():
             if not isinstance(positions, list) or positions != sorted(positions):
                 raise Refusal(610, f"{kind}: a sorted list of positions")
@@ -749,6 +753,7 @@ class Reader:
                     if tR != 2 or t.state != "live":
                         raise Refusal(610, "under: cites a live grant")
                     under = t.pos
+        self._under_pos = under
         self._ev("link.evidence", kinds=sorted(ev))
 
         # absences --------------------------------------------------------
@@ -836,7 +841,7 @@ class Reader:
             if res != "ok":
                 raise Refusal(705, f"{actor} has no authority over {slots['o']}")
             used_grant = used_grant or g
-        if O == 1 and committed and link != "other side" and rel != "may":
+        if O == 1 and committed and rel != "may":     # an "other side" line gets no exemption: it writes state like any line
             if rel == "to":
                 res, used_grant = self._holds(actor, slots["s"], [c], q, births)
                 if res != "ok":
@@ -909,10 +914,14 @@ class Reader:
         return Result(self.n, True, c=c, births=list(births), derived=derived, link=link)
 
     def _guard_rights(self, rec, actor, births):
-        if not self._is_root(rec) and self._holds(rec, self.log, ["record"], None, births)[0] != "ok":
-            raise Refusal(709, f"{rec} holds no right to write to this log")
-        if rec != actor and self._holds(rec, actor, ["record"], None, births)[0] != "ok":
-            raise Refusal(706, f"{rec} holds no grant to record for {actor}")
+        cited, self._under_pos = self._under_pos, None      # the recorder's rights are not the act's authority
+        try:
+            if not self._is_root(rec) and self._holds(rec, self.log, ["record"], None, births)[0] != "ok":
+                raise Refusal(709, f"{rec} holds no right to write to this log")
+            if rec != actor and self._holds(rec, actor, ["record"], None, births)[0] != "ok":
+                raise Refusal(706, f"{rec} holds no grant to record for {actor}")
+        finally:
+            self._under_pos = cited
 
     def _apply(self, rel, D, part, slots, b, q, limit, target, link, actor, item, used_grant):
         eff = item.effects

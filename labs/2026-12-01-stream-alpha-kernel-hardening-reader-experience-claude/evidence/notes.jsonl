@@ -1,0 +1,1 @@
+{"time": "2026-12-01T20:42:35+00:00", "by": "claude", "text": "F4 probe: after the owner posts to(book:ops, book:acme, 10.00), an authorised principal citing it as the other side posted again; ops 480.00, acme 20.00. F3 (recorder-chosen time deltas move the authority clock) is open; see kernel/v0.1c/HARDENING.md."}

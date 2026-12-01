@@ -1,0 +1,32 @@
+# Kernel v0.1c
+
+v0.1c is the v0.1b kernel hardened. The kernel text does not grow: the fixed core stays small
+and the 8-element link monoid stays at 8 (see `HARDENING.md`, "Why the monoid stays at eight").
+What changes is that rules which v0.1b left to the reader's good behaviour are now stated, tested
+and shipped with evidence.
+
+**State:** draft, in lab `2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude`.
+Nothing here is adopted into the spec until the owner decides each proposal
+(`spec/versions/proposals.csv`).
+
+| Path | What it is |
+|---|---|
+| `HARDENING.md` | Every finding: what was wrong, the evidence, the fix, and what is still open |
+| `vectors/hardening-v0.1c.jsonl` | Conformance vectors for the findings. Any implementation can run them; each one fails on the v0.1b kernel |
+| `tests/test_laws.py` | The monoid laws and the exact continuation rule, checked on all 128 positions and every ordered pair. Standard library only, no reader code |
+
+The Python reader runs the vectors from `reader/python/spec/` (a hashed copy) with
+`python3 -I run_vectors.py`.
+
+## Running the evidence
+
+```sh
+python3 -I kernel/v0.1c/tests/test_laws.py
+cd reader/python && python3 -I run_vectors.py && python3 -I -m unittest discover -s tests
+```
+
+## Adding evidence to this version
+
+A finding gets a failing test first, a vector that fails on the previous kernel, a fix, and a row in
+`HARDENING.md`. Anything that changes what a conforming reader must do is also offered with
+`record.py lab promote`; it is not a rule until the owner adopts it.

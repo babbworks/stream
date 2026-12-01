@@ -1540,6 +1540,34 @@
       "disposition": null
     },
     {
+      "path": "kernel/v0.1c/HARDENING.md",
+      "sha256": "471acdb5dda99dd97cfc5ec6375ec4befa2eb2d5291daeb042b4109f88d77eda",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/README.md",
+      "sha256": "8bbe9357a4c2a75542f4fa0a517becbf33441871ae28d04743897479aa3da0a5",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/tests/test_laws.py",
+      "sha256": "8eaa0d263b47f3f9d954652a6341d34ac722d052df4194718c6f31d8175ca13b",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/vectors/hardening-v0.1c.jsonl",
+      "sha256": "9bd7020f7bfa1a979207c94a27eb995a0c01aff42edc4be34fccb59e4126b249",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "packs/agent-ops@1.pack",
       "sha256": "4e78a87529eac61668f8742e0704d51f025d265a10d6f19939bbca5c046b404e",
       "status": "unreviewed",
@@ -1575,15 +1603,29 @@
       "disposition": null
     },
     {
+      "path": "reader/evidence/python/20261201T204313207224Z.stderr",
+      "sha256": "a3457e31e1510b4808fabce6497b5ddd7b9a25d404fb89b55f28b2dd50889c35",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/evidence/python/20261201T204313207224Z.stdout",
+      "sha256": "8493731ca9f81f2dd5b3d31aa6bdc6c599a5b1b2b3ebba3f7b476d4584acf74e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "reader/evidence/python/runs.jsonl",
-      "sha256": "79f18fa541b2dd9320651e03efad8c0e7c894272c44638e957e4b96f83095654",
+      "sha256": "fee0165d36daa529c2e02303bd15075bb4ebdd3c7a73427af9e983181ef1c4fa",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "reader/index.json",
-      "sha256": "73109e4957c3063ae9232a268bc733a361f5fcc8cfec7910f66da7542f3eeba9",
+      "sha256": "63b194c71213eca505a1868ea7d6c6d50898255f5c569c8b22568c5f77886b99",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1604,7 +1646,7 @@
     },
     {
       "path": "reader/python/spec/SOURCES.sha256",
-      "sha256": "4e54a7850c6edc989923ab31e972d3c3058a236b99b8a9f07243a20506becb5e",
+      "sha256": "59723b35fb7024447c265c36b96041a8ff4be1b79997de3da1875f86b31c6351",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1612,6 +1654,13 @@
     {
       "path": "reader/python/spec/core-v0.1b.jsonl",
       "sha256": "020a69916d02eeefcc461b8c5309eb3c7caaae6730dfafcd90620147d55717f2",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/spec/hardening-v0.1c.jsonl",
+      "sha256": "9bd7020f7bfa1a979207c94a27eb995a0c01aff42edc4be34fccb59e4126b249",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1660,7 +1709,7 @@
     },
     {
       "path": "reader/python/stream01b/kernel.py",
-      "sha256": "5fc782ddbbe4c5e5a0d18267e844b87e25ad6a11a8aca74433ea4c79d881aebe",
+      "sha256": "5984b7d03f655a4de29781e93e2c25cbd2cf7736da29a91d37c550c20fd06ce2",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1709,7 +1758,7 @@
     },
     {
       "path": "reader/python/stream01b/vectors.py",
-      "sha256": "b123ccf2be1648990ebd1177c9f863d7615cc3ac228a4478e887db1dfd61098e",
+      "sha256": "9b0e92b2a3f392780b709fcfef0d46c910330fc47c83ee5852f520cd2b6df6a9",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1738,6 +1787,13 @@
     {
       "path": "reader/python/terminal.py",
       "sha256": "84832ab0eb2dc3309e223a27d3befb4b49fb80e5bb3d4a1061a03326b1a9de0b",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/tests/test_hardening.py",
+      "sha256": "4744b82566e065c7178c4b5917c716c77c7ca9940cbea8c50ce733a5da1027ab",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1944,7 +2000,7 @@
     },
     {
       "path": "spec/versions/proposals.csv",
-      "sha256": "95ecc720a16036156a5ce8bba674c1a7ae4db1b653eb301d2e1bb8ab3c7b657c",
+      "sha256": "0ddc8d81e9055207666b26399ca17eb7f1895b0d443bb43b44cf0c0232f6ec10",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
