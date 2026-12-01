@@ -35,7 +35,7 @@ On GitHub: `https://github.com/babbworks/stream/tree/lab/v01b-direction/labs/202
 4. **Extended header:** the extended header adds absence codes (4 × 3 bits), a 12-bit index and 6 check bits. Is it shown as more cells (it's 30 bits, so four cells), or left to the text form?
 5. **Combining with Set A:** for example, a cell followed by the Set A glyph, `⠖ ◇→`, in an audit view.
 6. **Animation:** each kernel step changes specific dots (births, derivation of F, S, O, links). Sketch how the activation window (design note §21) might show dots appearing and toggling, one trace event at a time.
-7. **Family badges** (`● ◆ ▲ ➤`): keep as decoration, or drop.
+7. **Family badges** (`● ◆ ▲ ➤`): keep as decoration, or drop. *Answered round 12: dropped.*
 
 ## Deliverables that would help
 

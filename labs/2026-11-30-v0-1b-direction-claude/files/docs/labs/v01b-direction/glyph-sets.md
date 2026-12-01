@@ -2,6 +2,8 @@
 
 **Lab:** `2026-11-30-v0-1b-direction-claude` · **Round:** 9 · **Date:** 2026-12-01 · **Status:** proposal. Glyph sets and text headers are **views held by readers**, never part of the kernel or the stored form (T1). Builds on `glyph-primitives.md` (round 8).
 
+> *Round 12 (owner decision, 2026-12-01; `symbol-layer.md` §5):* the resource mark `▪` (U+25AA, which has the Unicode Emoji property) is replaced by `∎` (U+220E) throughout; the continuation link `⤺` (Noto Sans Math only) by `↶` (U+21B6); withheld `■` by `▣` (U+25A3). The family badges `● ◆ ▲ ➤` are dropped. Earlier forms are kept in this note and in git history.
+
 ---
 
 ## 1. Bullae and tokens: what they did, and what STREAM already shares
@@ -32,7 +34,7 @@ What isn't worth forcing: commodity pictographs. In STREAM, kinds are born from 
 
 ## 2. Set A: combinatory (math operators plus marks)
 
-This is round 8's set, unchanged: an operator for the relation (`∈ ≡ ⊢ →`), struck for undo, and one mark per other 1 bit (`⟨ ⟩` reported, `▪` resource, `◇` pending, `†` another's), with phase corners `⌜ ⌟`. It is the set for **reading and teaching**: each mark says what it means, and the three moves are visible edits. Variable width (1 to 6 characters).
+This is round 8's set, unchanged: an operator for the relation (`∈ ≡ ⊢ →`), struck for undo, and one mark per other 1 bit (`⟨ ⟩` reported, `∎` resource, `◇` pending, `†` another's), with phase corners `⌜ ⌟`. It is the set for **reading and teaching**: each mark says what it means, and the three moves are visible edits. Variable width (1 to 6 characters).
 
 ---
 
@@ -83,7 +85,9 @@ A send is `⠆`, and its reverse is `⠇`: one more dot.
 
 These cells are also the characters of Braille, the writing system. A person reading with a refreshable Braille display will feel the dots, which here are exactly the bits, so the information survives; but a Braille reader may at first take them for letters (⠁ is "a"). Readers that show Set B should give a text equivalent (§6) alongside, for screen readers and for anyone the cells could mislead.
 
-### 3.4 Optional family badges
+### 3.4 Family badges (dropped, round 12)
+
+*Dropped by the owner in round 12: the operators already carry the relation, `➤` is a dingbat, and `◆` now marks a settled item (`symbol-layer.md` §3.6). The earlier proposal is kept below.*
 
 For warmth in interfaces, a reader may prefix a small **token-shape badge** for the relation, after the plain tokens: `●` in (a sphere: enclosure), `◆` is (a disc on edge: a fixed value), `▲` may (a tetrahedron: pointing to authority), `➤` to (a cone: direction). Badges carry no information the cell doesn't already have; they are decoration a reader may use.
 
@@ -91,7 +95,7 @@ For warmth in interfaces, a reader may prefix a small **token-shape badge** for 
 
 ## 4. Where glyph sets live
 
-- **In readers, as view packs.** A view pack holds: Set A's rules and fallbacks, Set B's dot layout (fixed by the arithmetic), optional badges, and the text forms (§6). It has its own hash and version.
+- **In readers, as view packs.** A view pack holds: Set A's rules and fallbacks, Set B's dot layout (fixed by the arithmetic), and the text forms (§6). It has its own hash and version.
 - **Never in the kernel.** The kernel's identity doesn't change when a glyph does.
 - **Injected after the kernel build:** a reader build bundles the view pack it ships with. A log may *name* a preferred view pack or label pack (in GENESIS or by BIND), as information only: it changes nothing that is checked.
 - **Tested like any output:** conformance vectors carry expected renderings for the view pack version under test.
@@ -161,7 +165,7 @@ A hold of 120 EUR from book:ops to book:acme, instant, delta 4000:
 ## 7. Open questions
 
 1. Adopt Set B (impressions) as the single-character set?
-2. Keep the family badges as optional decoration, or leave them out?
+2. ~~Keep the family badges as optional decoration, or leave them out?~~ Dropped (owner, round 12).
 3. Is the compact text form's order (relation, marks, phase, roles, estimate, delta, change) the right one?
 
 ---
@@ -204,38 +208,38 @@ Set B shows the position cell only (byte 1 with the change flag off). Phase, rol
 | 29 | `◇⊬†` | ⠝ | `may!+pend+oth` | pending revoke · another's | SUNSET |
 | 30 | `◇→†` | ⠞ | `to+pend+oth` | pending transfer · another's | PREAUTHORISE |
 | 31 | `◇↛†` | ⠟ | `to!+pend+oth` | pending reverse · another's | CREDIT-MEMO |
-| 32 | `▪∈` | ⠠ | `in+res` | physical enter | START |
-| 33 | `▪∉` | ⠡ | `in!+res` | physical exit | STOP |
-| 34 | `▪≡` | ⠢ | `is+res` | physical assert | SET |
-| 35 | `▪≢` | ⠣ | `is!+res` | physical withdraw | UNSET |
-| 36 | `▪⊢` | ⠤ | `may+res` | physical allow | ACQUIRE |
-| 37 | `▪⊬` | ⠥ | `may!+res` | physical revoke | RELEASE |
-| 38 | `▪→` | ⠦ | `to+res` | physical transfer | DISPATCH |
-| 39 | `▪↛` | ⠧ | `to!+res` | physical reverse | RETRIEVE |
-| 40 | `▪∈†` | ⠨ | `in+res+oth` | physical enter · another's | ATTACH |
-| 41 | `▪∉†` | ⠩ | `in!+res+oth` | physical exit · another's | DETACH |
-| 42 | `▪≡†` | ⠪ | `is+res+oth` | physical assert · another's | ASSIGN |
-| 43 | `▪≢†` | ⠫ | `is!+res+oth` | physical withdraw · another's | UNASSIGN |
-| 44 | `▪⊢†` | ⠬ | `may+res+oth` | physical allow · another's | LEASE |
-| 45 | `▪⊬†` | ⠭ | `may!+res+oth` | physical revoke · another's | RECLAIM |
-| 46 | `▪→†` | ⠮ | `to+res+oth` | physical transfer · another's | DRAW |
-| 47 | `▪↛†` | ⠯ | `to!+res+oth` | physical reverse · another's | RETURN |
-| 48 | `▪◇∈` | ⠰ | `in+res+pend` | physical pending enter | SCHEDULE |
-| 49 | `▪◇∉` | ⠱ | `in!+res+pend` | physical pending exit | DRAIN |
-| 50 | `▪◇≡` | ⠲ | `is+res+pend` | physical pending assert | STAGE |
-| 51 | `▪◇≢` | ⠳ | `is!+res+pend` | physical pending withdraw | PHASE-OUT |
-| 52 | `▪◇⊢` | ⠴ | `may+res+pend` | physical pending allow | ENQUEUE |
-| 53 | `▪◇⊬` | ⠵ | `may!+res+pend` | physical pending revoke | YIELD |
-| 54 | `▪◇→` | ⠶ | `to+res+pend` | physical pending transfer | RESERVE |
-| 55 | `▪◇↛` | ⠷ | `to!+res+pend` | physical pending reverse | CALLBACK* |
-| 56 | `▪◇∈†` | ⠸ | `in+res+pend+oth` | physical pending enter · another's | BOOK |
-| 57 | `▪◇∉†` | ⠹ | `in!+res+pend+oth` | physical pending exit · another's | DETACH-NOTICE* |
-| 58 | `▪◇≡†` | ⠺ | `is+res+pend+oth` | physical pending assert · another's | SPECIFY |
-| 59 | `▪◇≢†` | ⠻ | `is!+res+pend+oth` | physical pending withdraw · another's | WAIVE |
-| 60 | `▪◇⊢†` | ⠼ | `may+res+pend+oth` | physical pending allow · another's | ADVERTISE |
-| 61 | `▪◇⊬†` | ⠽ | `may!+res+pend+oth` | physical pending revoke · another's | QUIT-NOTICE* |
-| 62 | `▪◇→†` | ⠾ | `to+res+pend+oth` | physical pending transfer · another's | REQUISITION |
-| 63 | `▪◇↛†` | ⠿ | `to!+res+pend+oth` | physical pending reverse · another's | RETURN-AUTH |
+| 32 | `∎∈` | ⠠ | `in+res` | physical enter | START |
+| 33 | `∎∉` | ⠡ | `in!+res` | physical exit | STOP |
+| 34 | `∎≡` | ⠢ | `is+res` | physical assert | SET |
+| 35 | `∎≢` | ⠣ | `is!+res` | physical withdraw | UNSET |
+| 36 | `∎⊢` | ⠤ | `may+res` | physical allow | ACQUIRE |
+| 37 | `∎⊬` | ⠥ | `may!+res` | physical revoke | RELEASE |
+| 38 | `∎→` | ⠦ | `to+res` | physical transfer | DISPATCH |
+| 39 | `∎↛` | ⠧ | `to!+res` | physical reverse | RETRIEVE |
+| 40 | `∎∈†` | ⠨ | `in+res+oth` | physical enter · another's | ATTACH |
+| 41 | `∎∉†` | ⠩ | `in!+res+oth` | physical exit · another's | DETACH |
+| 42 | `∎≡†` | ⠪ | `is+res+oth` | physical assert · another's | ASSIGN |
+| 43 | `∎≢†` | ⠫ | `is!+res+oth` | physical withdraw · another's | UNASSIGN |
+| 44 | `∎⊢†` | ⠬ | `may+res+oth` | physical allow · another's | LEASE |
+| 45 | `∎⊬†` | ⠭ | `may!+res+oth` | physical revoke · another's | RECLAIM |
+| 46 | `∎→†` | ⠮ | `to+res+oth` | physical transfer · another's | DRAW |
+| 47 | `∎↛†` | ⠯ | `to!+res+oth` | physical reverse · another's | RETURN |
+| 48 | `∎◇∈` | ⠰ | `in+res+pend` | physical pending enter | SCHEDULE |
+| 49 | `∎◇∉` | ⠱ | `in!+res+pend` | physical pending exit | DRAIN |
+| 50 | `∎◇≡` | ⠲ | `is+res+pend` | physical pending assert | STAGE |
+| 51 | `∎◇≢` | ⠳ | `is!+res+pend` | physical pending withdraw | PHASE-OUT |
+| 52 | `∎◇⊢` | ⠴ | `may+res+pend` | physical pending allow | ENQUEUE |
+| 53 | `∎◇⊬` | ⠵ | `may!+res+pend` | physical pending revoke | YIELD |
+| 54 | `∎◇→` | ⠶ | `to+res+pend` | physical pending transfer | RESERVE |
+| 55 | `∎◇↛` | ⠷ | `to!+res+pend` | physical pending reverse | CALLBACK* |
+| 56 | `∎◇∈†` | ⠸ | `in+res+pend+oth` | physical pending enter · another's | BOOK |
+| 57 | `∎◇∉†` | ⠹ | `in!+res+pend+oth` | physical pending exit · another's | DETACH-NOTICE* |
+| 58 | `∎◇≡†` | ⠺ | `is+res+pend+oth` | physical pending assert · another's | SPECIFY |
+| 59 | `∎◇≢†` | ⠻ | `is!+res+pend+oth` | physical pending withdraw · another's | WAIVE |
+| 60 | `∎◇⊢†` | ⠼ | `may+res+pend+oth` | physical pending allow · another's | ADVERTISE |
+| 61 | `∎◇⊬†` | ⠽ | `may!+res+pend+oth` | physical pending revoke · another's | QUIT-NOTICE* |
+| 62 | `∎◇→†` | ⠾ | `to+res+pend+oth` | physical pending transfer · another's | REQUISITION |
+| 63 | `∎◇↛†` | ⠿ | `to!+res+pend+oth` | physical pending reverse · another's | RETURN-AUTH |
 | 64 | `⟨∈⟩` | ⡀ | `in+rep` | reported enter | LISTED |
 | 65 | `⟨∉⟩` | ⡁ | `in!+rep` | reported exit | DELISTED |
 | 66 | `⟨≡⟩` | ⡂ | `is+rep` | reported assert | ASSERTED |
@@ -268,35 +272,35 @@ Set B shows the position cell only (byte 1 with the change flag off). Phase, rol
 | 93 | `⟨◇⊬†⟩` | ⡝ | `may!+rep+pend+oth` | reported pending revoke · another's | SUNSETTING* |
 | 94 | `⟨◇→†⟩` | ⡞ | `to+rep+pend+oth` | reported pending transfer · another's | RECEIVABLE |
 | 95 | `⟨◇↛†⟩` | ⡟ | `to!+rep+pend+oth` | reported pending reverse · another's | RETRIEVAL-REQUEST |
-| 96 | `⟨▪∈⟩` | ⡠ | `in+rep+res` | reported physical enter | ARRIVED |
-| 97 | `⟨▪∉⟩` | ⡡ | `in!+rep+res` | reported physical exit | DEPARTED |
-| 98 | `⟨▪≡⟩` | ⡢ | `is+rep+res` | reported physical assert | OBSERVED |
-| 99 | `⟨▪≢⟩` | ⡣ | `is!+rep+res` | reported physical withdraw | CLEARED |
-| 100 | `⟨▪⊢⟩` | ⡤ | `may+rep+res` | reported physical allow | UNLOCKED |
-| 101 | `⟨▪⊬⟩` | ⡥ | `may!+rep+res` | reported physical revoke | LOCKED |
-| 102 | `⟨▪→⟩` | ⡦ | `to+rep+res` | reported physical transfer | CONSUMED |
-| 103 | `⟨▪↛⟩` | ⡧ | `to!+rep+res` | reported physical reverse | BACKFLOW* |
-| 104 | `⟨▪∈†⟩` | ⡨ | `in+rep+res+oth` | reported physical enter · another's | DETECTED |
-| 105 | `⟨▪∉†⟩` | ⡩ | `in!+rep+res+oth` | reported physical exit · another's | LOST |
-| 106 | `⟨▪≡†⟩` | ⡪ | `is+rep+res+oth` | reported physical assert · another's | MEASURED |
-| 107 | `⟨▪≢†⟩` | ⡫ | `is!+rep+res+oth` | reported physical withdraw · another's | DISCARDED |
-| 108 | `⟨▪⊢†⟩` | ⡬ | `may+rep+res+oth` | reported physical allow · another's | PERMITTED |
-| 109 | `⟨▪⊬†⟩` | ⡭ | `may!+rep+res+oth` | reported physical revoke · another's | BLOCKED |
-| 110 | `⟨▪→†⟩` | ⡮ | `to+rep+res+oth` | reported physical transfer · another's | DELIVERED |
-| 111 | `⟨▪↛†⟩` | ⡯ | `to!+rep+res+oth` | reported physical reverse · another's | REJECTED |
-| 112 | `⟨▪◇∈⟩` | ⡰ | `in+rep+res+pend` | reported physical pending enter | INBOUND |
-| 113 | `⟨▪◇∉⟩` | ⡱ | `in!+rep+res+pend` | reported physical pending exit | OUTBOUND |
-| 114 | `⟨▪◇≡⟩` | ⡲ | `is+rep+res+pend` | reported physical pending assert | PREDICTED |
-| 115 | `⟨▪◇≢⟩` | ⡳ | `is!+rep+res+pend` | reported physical pending withdraw | RECOVERING |
-| 116 | `⟨▪◇⊢⟩` | ⡴ | `may+rep+res+pend` | reported physical pending allow | ACCESS-PENDING* |
-| 117 | `⟨▪◇⊬⟩` | ⡵ | `may!+rep+res+pend` | reported physical pending revoke | LOCKOUT-PENDING* |
-| 118 | `⟨▪◇→⟩` | ⡶ | `to+rep+res+pend` | reported physical pending transfer | PROJECTED |
-| 119 | `⟨▪◇↛⟩` | ⡷ | `to!+rep+res+pend` | reported physical pending reverse | PROJECTED-RETURN* |
-| 120 | `⟨▪◇∈†⟩` | ⡸ | `in+rep+res+pend+oth` | reported physical pending enter · another's | APPROACHING |
-| 121 | `⟨▪◇∉†⟩` | ⡹ | `in!+rep+res+pend+oth` | reported physical pending exit · another's | LEAVING |
-| 122 | `⟨▪◇≡†⟩` | ⡺ | `is+rep+res+pend+oth` | reported physical pending assert · another's | ESTIMATED |
-| 123 | `⟨▪◇≢†⟩` | ⡻ | `is!+rep+res+pend+oth` | reported physical pending withdraw · another's | REVISION-DUE* |
-| 124 | `⟨▪◇⊢†⟩` | ⡼ | `may+rep+res+pend+oth` | reported physical pending allow · another's | ACCESS-REQUESTED* |
-| 125 | `⟨▪◇⊬†⟩` | ⡽ | `may!+rep+res+pend+oth` | reported physical pending revoke · another's | ACCESS-ENDING* |
-| 126 | `⟨▪◇→†⟩` | ⡾ | `to+rep+res+pend+oth` | reported physical pending transfer · another's | ADVISED |
-| 127 | `⟨▪◇↛†⟩` | ⡿ | `to!+rep+res+pend+oth` | reported physical pending reverse · another's | RETURN-ADVISED |
+| 96 | `⟨∎∈⟩` | ⡠ | `in+rep+res` | reported physical enter | ARRIVED |
+| 97 | `⟨∎∉⟩` | ⡡ | `in!+rep+res` | reported physical exit | DEPARTED |
+| 98 | `⟨∎≡⟩` | ⡢ | `is+rep+res` | reported physical assert | OBSERVED |
+| 99 | `⟨∎≢⟩` | ⡣ | `is!+rep+res` | reported physical withdraw | CLEARED |
+| 100 | `⟨∎⊢⟩` | ⡤ | `may+rep+res` | reported physical allow | UNLOCKED |
+| 101 | `⟨∎⊬⟩` | ⡥ | `may!+rep+res` | reported physical revoke | LOCKED |
+| 102 | `⟨∎→⟩` | ⡦ | `to+rep+res` | reported physical transfer | CONSUMED |
+| 103 | `⟨∎↛⟩` | ⡧ | `to!+rep+res` | reported physical reverse | BACKFLOW* |
+| 104 | `⟨∎∈†⟩` | ⡨ | `in+rep+res+oth` | reported physical enter · another's | DETECTED |
+| 105 | `⟨∎∉†⟩` | ⡩ | `in!+rep+res+oth` | reported physical exit · another's | LOST |
+| 106 | `⟨∎≡†⟩` | ⡪ | `is+rep+res+oth` | reported physical assert · another's | MEASURED |
+| 107 | `⟨∎≢†⟩` | ⡫ | `is!+rep+res+oth` | reported physical withdraw · another's | DISCARDED |
+| 108 | `⟨∎⊢†⟩` | ⡬ | `may+rep+res+oth` | reported physical allow · another's | PERMITTED |
+| 109 | `⟨∎⊬†⟩` | ⡭ | `may!+rep+res+oth` | reported physical revoke · another's | BLOCKED |
+| 110 | `⟨∎→†⟩` | ⡮ | `to+rep+res+oth` | reported physical transfer · another's | DELIVERED |
+| 111 | `⟨∎↛†⟩` | ⡯ | `to!+rep+res+oth` | reported physical reverse · another's | REJECTED |
+| 112 | `⟨∎◇∈⟩` | ⡰ | `in+rep+res+pend` | reported physical pending enter | INBOUND |
+| 113 | `⟨∎◇∉⟩` | ⡱ | `in!+rep+res+pend` | reported physical pending exit | OUTBOUND |
+| 114 | `⟨∎◇≡⟩` | ⡲ | `is+rep+res+pend` | reported physical pending assert | PREDICTED |
+| 115 | `⟨∎◇≢⟩` | ⡳ | `is!+rep+res+pend` | reported physical pending withdraw | RECOVERING |
+| 116 | `⟨∎◇⊢⟩` | ⡴ | `may+rep+res+pend` | reported physical pending allow | ACCESS-PENDING* |
+| 117 | `⟨∎◇⊬⟩` | ⡵ | `may!+rep+res+pend` | reported physical pending revoke | LOCKOUT-PENDING* |
+| 118 | `⟨∎◇→⟩` | ⡶ | `to+rep+res+pend` | reported physical pending transfer | PROJECTED |
+| 119 | `⟨∎◇↛⟩` | ⡷ | `to!+rep+res+pend` | reported physical pending reverse | PROJECTED-RETURN* |
+| 120 | `⟨∎◇∈†⟩` | ⡸ | `in+rep+res+pend+oth` | reported physical pending enter · another's | APPROACHING |
+| 121 | `⟨∎◇∉†⟩` | ⡹ | `in!+rep+res+pend+oth` | reported physical pending exit · another's | LEAVING |
+| 122 | `⟨∎◇≡†⟩` | ⡺ | `is+rep+res+pend+oth` | reported physical pending assert · another's | ESTIMATED |
+| 123 | `⟨∎◇≢†⟩` | ⡻ | `is!+rep+res+pend+oth` | reported physical pending withdraw · another's | REVISION-DUE* |
+| 124 | `⟨∎◇⊢†⟩` | ⡼ | `may+rep+res+pend+oth` | reported physical pending allow · another's | ACCESS-REQUESTED* |
+| 125 | `⟨∎◇⊬†⟩` | ⡽ | `may!+rep+res+pend+oth` | reported physical pending revoke · another's | ACCESS-ENDING* |
+| 126 | `⟨∎◇→†⟩` | ⡾ | `to+rep+res+pend+oth` | reported physical pending transfer · another's | ADVISED |
+| 127 | `⟨∎◇↛†⟩` | ⡿ | `to!+rep+res+pend+oth` | reported physical pending reverse · another's | RETURN-ADVISED |
