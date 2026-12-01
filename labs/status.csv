@@ -8,3 +8,4 @@ date,lab,status,by,learned
 2026-11-29,2026-11-29-unfolding-kernel-muse,open,muse,"Lab approved by peers8862; Stage C run recorded in evidence/ - context derivation NOT RUNNABLE (no derive_context function exists; best candidate 4/75); full position 75/75, round-trip 74/75, Books identical."
 2026-11-30,2026-11-30-primitives-verbs-lineage-muse,open,muse,"Lab created; primitives restated, 128 verbs asked afresh, lineage assessed; Lab-page generator built."
 2026-11-30,2026-11-30-v0-1b-direction-claude,open,claude,
+2026-12-01,2026-12-01-v0-1b-reference-reader-claude,open,claude,
