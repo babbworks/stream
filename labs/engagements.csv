@@ -1,1 +1,7 @@
 lab,ref,how
+2026-11-29-unfolding-kernel-muse,section:unfolding-kernel,tests
+2026-11-29-unfolding-kernel-muse,section:relations-and-matrix,tests
+2026-11-29-unfolding-kernel-muse,section:kernel-identity,uses
+2026-11-29-unfolding-kernel-muse,section:the-books,changes
+2026-11-29-unfolding-kernel-muse,file:docs/kernel-model/test/corpus.json,tests
+2026-11-29-unfolding-kernel-muse,lab:2026-11-28-mark-boundary-peers8862,uses

@@ -1,0 +1,60 @@
+READER A/B DISCRIMINATOR RUN
+IN/IS/MAY/TO as typed guarded rewrites + recursive delegation
+sources: notes 19 §3-4, 12 §4 + BKL-03, 18 §8-9, 15 §5, 16 §4-5
+at babbworks/stream main 5d18970; local only, stdlib only
+
+--- admission: RW + DL bundles (A) ---
+admission A: RW + DL proposed and activated
+--- admission: RW + DL bundles (B) ---
+admission B: RW + DL proposed and activated
+admission B note: Cn is a derived view computed on demand by forest traversal; nothing is materialized.
+admission B note: translation DL: can-base (can) -- recursive: refused as rule, translated to derived definition
+admission B note: translation DL: can-deleg (can) -- recursive: refused as rule, translated to derived definition
+D1 A: delegate=accepted can_before=True move=accepted can_after=False q1_grant_live=True
+D1 B: delegate=accepted can_before=True move=accepted can_after=False q1_grant_live=True
+D2 A: del_q1=accepted del_q2=('accepted', [24]) can_R=True can_B=True move=('accepted', [25], [13, 24]) parents=[(3, 1), (5, 3), (7, 1)]
+D2 B: del_q1=accepted del_q2=('refused', 'multi_parent_delegation') can_R=False can_B=True move=('refused', 'target_outside_scope') parents=[(3, 1), (5, 3), (7, 3)]
+D3 A: del_back=accepted can_P=True can_Q1=True move=accepted
+D3 B: del_back=accepted can_P=True can_Q1=True move=accepted
+D4 A: depth_equal=('refused', 'bad_depth') depth_smaller=accepted
+D4 B: depth_equal=('refused', 'bad_depth') depth_smaller=accepted
+D5 A: HARNESS-SEEDED depth-99 edge can(P,move,R)=True
+D5 B: HARNESS-SEEDED depth-99 edge can(P,move,R)=False
+probe A IN into X->C: accepted {'outcome': 'accepted', 'position': 26, 'action': 'attach', 'by': 'C0', 'emitted': [25], 'retired': []}
+probe A IN out X->C: accepted {'outcome': 'accepted', 'position': 27, 'action': 'detach', 'by': 'C0', 'emitted': [], 'retired': [25]}
+probe A IN into A->C (second parent): REFUSED [already_parented]
+probe A IN out A->R (unmatched): REFUSED [unmatched_close]
+probe A IS assert height(P)=180: accepted {'outcome': 'accepted', 'position': 28, 'action': 'assert_claim', 'by': 'C0', 'emitted': [26], 'retired': []}
+probe A IS assert height(P)=190 (conflict): REFUSED [conflicting_claim]
+probe A IS assert note(P) x2 (multi): accepted ({'outcome': 'accepted', 'position': 29, 'action': 'assert_claim', 'by': 'C0', 'emitted': [27], 'retired': []}, {'outcome': 'accepted', 'position': 30, 'action': 'assert_claim', 'by': 'C0', 'emitted': [28], 'retired': []})
+probe A IS supersede height 180->181: accepted {'outcome': 'accepted', 'position': 31, 'action': 'supersede', 'by': 'C0', 'emitted': [29], 'retired': [26]}
+probe A IS withdraw note: accepted {'outcome': 'accepted', 'position': 32, 'action': 'withdraw', 'by': 'C0', 'emitted': [], 'retired': [27]}
+probe A IS assert unknown kind: REFUSED [unknown_kind]
+probe A MAY grant P move scope C: accepted {'outcome': 'accepted', 'position': 33, 'action': 'issue', 'by': 'C0', 'emitted': [30], 'retired': []}
+probe A MAY revoke by stranger CQ1: REFUSED [caller_not_bound]
+probe A MAY revoke by holder CP: accepted {'outcome': 'accepted', 'position': 34, 'action': 'revoke', 'by': 'CP', 'emitted': [], 'retired': [30]}
+probe A MAY revoke again (spent): REFUSED [unknown_occurrence]
+probe A TO transfer 400 (conserves): accepted {'outcome': 'accepted', 'position': 35, 'action': 'transfer', 'by': 'C0', 'emitted': [33, 34], 'retired': [31, 32]}
+probe A TO transfer 2000 (insufficient): REFUSED [insufficient_funds]
+probe A TO transfer 2^62 (overflow): REFUSED [overflow]
+probe A TO transfer cross-unit: REFUSED [unit_mismatch]
+probe A TO transfer qty 0 (bad operand): REFUSED [bad_quantity]
+probe B IN into X->C: accepted {'outcome': 'accepted', 'position': 26, 'action': 'attach', 'by': 'C0', 'emitted': [25], 'retired': []}
+probe B IN out X->C: accepted {'outcome': 'accepted', 'position': 27, 'action': 'detach', 'by': 'C0', 'emitted': [], 'retired': [25]}
+probe B IN into A->C (second parent): REFUSED [already_parented]
+probe B IN out A->R (unmatched): REFUSED [unmatched_close]
+probe B IS assert height(P)=180: accepted {'outcome': 'accepted', 'position': 28, 'action': 'assert_claim', 'by': 'C0', 'emitted': [26], 'retired': []}
+probe B IS assert height(P)=190 (conflict): REFUSED [conflicting_claim]
+probe B IS assert note(P) x2 (multi): accepted ({'outcome': 'accepted', 'position': 29, 'action': 'assert_claim', 'by': 'C0', 'emitted': [27], 'retired': []}, {'outcome': 'accepted', 'position': 30, 'action': 'assert_claim', 'by': 'C0', 'emitted': [28], 'retired': []})
+probe B IS supersede height 180->181: accepted {'outcome': 'accepted', 'position': 31, 'action': 'supersede', 'by': 'C0', 'emitted': [29], 'retired': [26]}
+probe B IS withdraw note: accepted {'outcome': 'accepted', 'position': 32, 'action': 'withdraw', 'by': 'C0', 'emitted': [], 'retired': [27]}
+probe B IS assert unknown kind: REFUSED [unknown_kind]
+probe B MAY grant P move scope C: accepted {'outcome': 'accepted', 'position': 33, 'action': 'issue', 'by': 'C0', 'emitted': [30], 'retired': []}
+probe B MAY revoke by stranger CQ1: REFUSED [caller_not_bound]
+probe B MAY revoke by holder CP: accepted {'outcome': 'accepted', 'position': 34, 'action': 'revoke', 'by': 'CP', 'emitted': [], 'retired': [30]}
+probe B MAY revoke again (spent): REFUSED [unknown_occurrence]
+probe B TO transfer 400 (conserves): accepted {'outcome': 'accepted', 'position': 35, 'action': 'transfer', 'by': 'C0', 'emitted': [33, 34], 'retired': [31, 32]}
+probe B TO transfer 2000 (insufficient): REFUSED [insufficient_funds]
+probe B TO transfer 2^62 (overflow): REFUSED [overflow]
+probe B TO transfer cross-unit: REFUSED [unit_mismatch]
+probe B TO transfer qty 0 (bad operand): REFUSED [bad_quantity]

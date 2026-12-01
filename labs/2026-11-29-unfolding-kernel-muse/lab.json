@@ -1,0 +1,39 @@
+{
+  "id": "2026-11-29-unfolding-kernel-muse",
+  "title": "unfolding-kernel",
+  "question": "Can a small fixed reader learn its vocabulary from the record — proposal, check, activation — and can six stored bits recover the full 128-position context?",
+  "author": "muse",
+  "created": "2026-11-29",
+  "kind": "changes",
+  "base": {
+    "commit": "5d18970655d14a4bf67394345e377c7a763c73f0",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "section:unfolding-kernel",
+      "how": "tests"
+    },
+    {
+      "ref": "section:relations-and-matrix",
+      "how": "tests"
+    },
+    {
+      "ref": "section:kernel-identity",
+      "how": "uses"
+    },
+    {
+      "ref": "section:the-books",
+      "how": "changes"
+    },
+    {
+      "ref": "file:docs/kernel-model/test/corpus.json",
+      "how": "tests"
+    },
+    {
+      "ref": "lab:2026-11-28-mark-boundary-peers8862",
+      "how": "uses"
+    }
+  ]
+}
