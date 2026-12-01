@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "default": "v0.1b",
+  "versions": [
+    {
+      "id": "v0a",
+      "label": "v0a",
+      "title": "STREAM kernel descriptor, version 1",
+      "date": "2026-11-24",
+      "summary": "The kernel as first built: the preamble, the entry grammar, canonical JSON, the 64 verbs and their laws. Its SHA-256 is the kernel's identity.",
+      "format": "text",
+      "source": "spec/kernel.descriptor",
+      "related": [
+        {"label": "Conformance logs", "path": "spec/conformance/"},
+        {"label": "Loom pack format", "path": "spec/loom/LOOM-PACK-FORMAT.md"},
+        {"label": "Loom run form", "path": "spec/loom/LOOM-RUN-FORM.md"}
+      ],
+      "status": "adopted",
+      "labs": [],
+      "release": null,
+      "issues": [],
+      "discussions": [],
+      "supersedes": null
+    },
+    {
+      "id": "v0.1b",
+      "label": "v0.1b",
+      "title": "STREAM v0.1b specification (coding baseline)",
+      "date": "2026-12-01",
+      "summary": "Verb and phase replace v1's OP and action: a 30-bit header, 128 positions, a kernel with guards, effects and a trace, and 24 conformance vectors.",
+      "format": "markdown",
+      "source": "spec/versions/v0.1b.md",
+      "related": [],
+      "status": "draft",
+      "labs": [
+        "2026-11-30-v0-1b-direction-claude",
+        "2026-12-01-v0-1b-reference-reader-claude",
+        "2026-12-01-v0-1b-reader-authority-fix-claude"
+      ],
+      "release": null,
+      "issues": [],
+      "discussions": [],
+      "supersedes": "v0a"
+    }
+  ]
+}
