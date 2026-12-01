@@ -1,0 +1,115 @@
+STREAM kernel descriptor, version 0.1b (DRAFT, round 8, 2026-12-01; not frozen)
+This file is the kernel. Its SHA-256 is the kernel's identity.
+A log names it in line 1: STREAM/1 kernel=sha256:<64 lowercase hex>
+
+0. Stance
+The kernel defines meanings, laws and checks. It has no default values.
+Everything usable comes from a reader, GENESIS, packs and the log itself.
+
+1. Sets
+B     = {0,1}
+Phase = (opens, closes) in B x B:  (0,0) sample  (1,0) begin  (0,1) end  (1,1) instant
+Name  = [kind ":"] local;  kind = [a-z][a-z0-9-]{0,31};  local = NFC UTF-8, 1-256 bytes,
+        no controls, no whitespace;  compared byte for byte
+Qty   = decimal string, > 0, scale <= 18
+⊥     = undefined: never set; distinct from 0, the empty set, and withdrawn
+
+2. Position
+c = 64F + 32S + 16M + 8O + 2R + D,  0 <= c <= 127,  R in {in=0, is=1, may=2, to=3}
+F  0 enacted   1 reported        (has a src field)
+S  0 record    1 resource        (class of the affected party's kind)
+M  0 committed 1 pending
+O  0 own       1 another's       (owner of the affected party != actor)
+D  0 establish 1 undo            (an undo cites what it undoes)
+Affected party: in -> member; is -> bearer; may -> holder; to -> the from book.
+Actor: the for field if present, else rec.
+
+3. Operations, one per relation, each with its law
+in   enclose     containment is transitive and irreflexive; a resource is in one place
+is   call        setting the same value twice changes nothing; one value per property
+may  self-apply  authority is the least fixed point of the grant rules; every chain
+                 ends at a root; a grant never exceeds its granter (attenuation)
+to   cross       legs sum to zero per unit; the reverse of t posts -t
+
+4. Moves on positions
+mu(c)    = c xor 1      undo
+nu(c)    = c xor 8      the other party's record of the same act
+sigma(c) = c and not 16 settle
+mu mu = 1;  nu nu = 1;  sigma sigma = sigma;  all three commute.
+The eight elements {1, mu, nu, mu nu} x {1, sigma} are the continuation links.
+
+5. Header (28 bits)
+byte 1: change(1) c(7)
+byte 2: extended-follows(1) phase(2) role-presence(4: subject object kind measure) estimate(1)
+delta : 14 bits in the GENESIS time unit; overflow is refused; a time anchor comes first
+extended (when flagged): absence code per role (3 bits x 4), object/kind index (12), check (6)
+Absence codes: 0 present 1 not-yet 2 unknown 3 withheld 4 not-applicable 5 refused
+               6 ambiguous 7 reserved (refused)
+Text form: T1, the 64-symbol alphabet of bitpack draft v0.1, 5 characters; spare bits = check.
+
+6. Body
+Canonical JSON (v1 rules). Slots: s o k m. Framing: rec, for.
+Other fields: src, cites, ev, valid, uses, reason, outcome, adjust, model, horizon.
+Role meanings per relation: see build-specs section 1 (to be folded in at freeze).
+
+7. State
+S = (Struct, Reg, Auth, Books, Open, Sym, n, h), split by F into authoritative and observed.
+S0: all containers empty; n = 0; h = 0^256.
+Seed kinds (record): principal boundary kind pack book thing unit.  Seed kind (resource): item.
+Role defaults: to from/to -> book; in boundary -> boundary; in member placed with a location -> item;
+in member, is bearer -> thing; may holder -> principal; src -> principal; to kind -> unit; any other slot -> thing.
+
+8. Births
+A name never seen is born by the line that names it:
+owner = actor (a principal owns itself); kind = named or role default; born = position.
+A kind's class is fixed at birth: declared by a pack, else resource if first placed with
+a location or first moved, else record.  Births are discarded if the line is refused.
+
+9. Pipeline (submission and replay are the same)
+1 bytes      canonical form
+2 chain      segment and seal
+3 header     decode; check bits; presence matches body
+4 names      resolve each name, or birth it
+5 derive     F S O; compare with the stored c
+6 assemble   c and phase
+7 links      continuation (one of the 8 elements; target live; used once)
+             evidence (each kind's contract)
+             end cites an in-progress begin with the same c
+8 guards     in this order: workbook validity, source, resource, relation precondition,
+             undo target, pending target, authority, record right, policy
+9 effect     the operation of R; pending reserves or opens; begin opens an in-progress item;
+             end and instant apply; sample adds a reading; undo applies the inverse
+10 commit    atomically; or journal a refusal receipt (code, digest, reason)
+A batch: every line is typed against the state before the batch.
+
+10. Guards
+g_P  the fact-form (c, phase) is not marked invalid
+g_F  F = 1 requires src
+g_S  S = 1: one place; never negative.  S = 0: negative only for an issuer or outside book
+g_R  the relation's precondition holds
+g_D  D = 1: the target is live and not already undone
+g_M  a settlement's target is pending and open
+g_O  O = 0: the actor owns the affected party.  O = 1: an authority path exists
+     (grant, mandate for a pull, or evidence and attribution for is)
+rec  the recorder holds the right to write to this log (a record grant from a root);
+     rec != for also requires a record grant from for
+pol  every rule of the packs in force holds; packs only add conditions
+
+11. Genesis
+Position 1 after the preamble, and nowhere else.  c = 0 (roots enter the log boundary),
+phase instant.  Body: {"genesis":{"clock","log","policy","roots","seed","time-unit","tz"}}.
+The log boundary is born, owned by the roots; the roots hold every permission on it.
+The policy pack named by hash states every policy (no defaults).
+
+12. Seals
+seg = sha256(all bytes of the segment before its seal line)
+h'  = sha256(hex(h) || hex(seg));  the next segment opens with prev = h'
+
+13. Start-up
+load this file; K = sha256(this file); build tables; check the move laws on all 128
+positions; check the four operation laws on a sample state; state := S0;
+require line 1 = preamble naming K; read line 2 as GENESIS.
+Each step emits a trace event (kernel trace vocabulary, to be fixed with the first build).
+
+14. Refusal codes: build-specs section 4.  Evidence contracts: build-specs section 5.
+Policy names and values: build-specs section 6.

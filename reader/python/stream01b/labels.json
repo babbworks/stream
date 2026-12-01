@@ -1,0 +1,574 @@
+{
+ "pack": "labels/en/0.1",
+ "language": "en",
+ "roots": {
+  "in": [
+   "enter",
+   "exit"
+  ],
+  "is": [
+   "assert",
+   "withdraw"
+  ],
+  "may": [
+   "allow",
+   "revoke"
+  ],
+  "to": [
+   "transfer",
+   "reverse"
+  ]
+ },
+ "inflections": {
+  "F": "reported",
+  "S": "physical",
+  "M": "pending",
+  "O": "another's",
+  "phase": {
+   "instant": "",
+   "begin": "started",
+   "end": "completed",
+   "sample": "reading"
+  }
+ },
+ "slots": {
+  "in": [
+   "member",
+   "boundary",
+   "member's kind",
+   "location"
+  ],
+  "is": [
+   "bearer",
+   "property",
+   "value's kind",
+   "value"
+  ],
+  "may": [
+   "holder",
+   "over",
+   "actions",
+   "limit"
+  ],
+  "to": [
+   "from",
+   "to",
+   "unit",
+   "quantity"
+  ]
+ },
+ "idioms": {
+  "0": {
+   "name": "JOIN",
+   "weak": false
+  },
+  "1": {
+   "name": "LEAVE",
+   "weak": false
+  },
+  "2": {
+   "name": "DECLARE",
+   "weak": false
+  },
+  "3": {
+   "name": "WITHDRAW",
+   "weak": false
+  },
+  "4": {
+   "name": "ASSUME",
+   "weak": false
+  },
+  "5": {
+   "name": "RENOUNCE",
+   "weak": false
+  },
+  "6": {
+   "name": "SEND",
+   "weak": false
+  },
+  "7": {
+   "name": "REVERSE",
+   "weak": false
+  },
+  "8": {
+   "name": "ADMIT",
+   "weak": false
+  },
+  "9": {
+   "name": "EXPEL",
+   "weak": false
+  },
+  "10": {
+   "name": "ATTEST",
+   "weak": false
+  },
+  "11": {
+   "name": "DISPUTE",
+   "weak": false
+  },
+  "12": {
+   "name": "GRANT",
+   "weak": false
+  },
+  "13": {
+   "name": "REVOKE",
+   "weak": false
+  },
+  "14": {
+   "name": "COLLECT",
+   "weak": false
+  },
+  "15": {
+   "name": "REFUND",
+   "weak": false
+  },
+  "16": {
+   "name": "APPLY",
+   "weak": false
+  },
+  "17": {
+   "name": "NOTICE",
+   "weak": false
+  },
+  "18": {
+   "name": "PROPOSE",
+   "weak": false
+  },
+  "19": {
+   "name": "DEPRECATE",
+   "weak": false
+  },
+  "20": {
+   "name": "REQUEST",
+   "weak": false
+  },
+  "21": {
+   "name": "RESIGN",
+   "weak": false
+  },
+  "22": {
+   "name": "HOLD",
+   "weak": false
+  },
+  "23": {
+   "name": "RECALL",
+   "weak": false
+  },
+  "24": {
+   "name": "INVITE",
+   "weak": false
+  },
+  "25": {
+   "name": "WARN",
+   "weak": false
+  },
+  "26": {
+   "name": "ALLEGE",
+   "weak": false
+  },
+  "27": {
+   "name": "CHALLENGE",
+   "weak": false
+  },
+  "28": {
+   "name": "OFFER",
+   "weak": false
+  },
+  "29": {
+   "name": "SUNSET",
+   "weak": false
+  },
+  "30": {
+   "name": "PREAUTHORISE",
+   "weak": false
+  },
+  "31": {
+   "name": "CREDIT-MEMO",
+   "weak": false
+  },
+  "32": {
+   "name": "START",
+   "weak": false
+  },
+  "33": {
+   "name": "STOP",
+   "weak": false
+  },
+  "34": {
+   "name": "SET",
+   "weak": false
+  },
+  "35": {
+   "name": "UNSET",
+   "weak": false
+  },
+  "36": {
+   "name": "ACQUIRE",
+   "weak": false
+  },
+  "37": {
+   "name": "RELEASE",
+   "weak": false
+  },
+  "38": {
+   "name": "DISPATCH",
+   "weak": false
+  },
+  "39": {
+   "name": "RETRIEVE",
+   "weak": false
+  },
+  "40": {
+   "name": "ATTACH",
+   "weak": false
+  },
+  "41": {
+   "name": "DETACH",
+   "weak": false
+  },
+  "42": {
+   "name": "ASSIGN",
+   "weak": false
+  },
+  "43": {
+   "name": "UNASSIGN",
+   "weak": false
+  },
+  "44": {
+   "name": "LEASE",
+   "weak": false
+  },
+  "45": {
+   "name": "RECLAIM",
+   "weak": false
+  },
+  "46": {
+   "name": "DRAW",
+   "weak": false
+  },
+  "47": {
+   "name": "RETURN",
+   "weak": false
+  },
+  "48": {
+   "name": "SCHEDULE",
+   "weak": false
+  },
+  "49": {
+   "name": "DRAIN",
+   "weak": false
+  },
+  "50": {
+   "name": "STAGE",
+   "weak": false
+  },
+  "51": {
+   "name": "PHASE-OUT",
+   "weak": false
+  },
+  "52": {
+   "name": "ENQUEUE",
+   "weak": false
+  },
+  "53": {
+   "name": "YIELD",
+   "weak": false
+  },
+  "54": {
+   "name": "RESERVE",
+   "weak": false
+  },
+  "55": {
+   "name": "CALLBACK",
+   "weak": true
+  },
+  "56": {
+   "name": "BOOK",
+   "weak": false
+  },
+  "57": {
+   "name": "DETACH-NOTICE",
+   "weak": true
+  },
+  "58": {
+   "name": "SPECIFY",
+   "weak": false
+  },
+  "59": {
+   "name": "WAIVE",
+   "weak": false
+  },
+  "60": {
+   "name": "ADVERTISE",
+   "weak": false
+  },
+  "61": {
+   "name": "QUIT-NOTICE",
+   "weak": true
+  },
+  "62": {
+   "name": "REQUISITION",
+   "weak": false
+  },
+  "63": {
+   "name": "RETURN-AUTH",
+   "weak": false
+  },
+  "64": {
+   "name": "LISTED",
+   "weak": false
+  },
+  "65": {
+   "name": "DELISTED",
+   "weak": false
+  },
+  "66": {
+   "name": "ASSERTED",
+   "weak": false
+  },
+  "67": {
+   "name": "RETRACTED",
+   "weak": false
+  },
+  "68": {
+   "name": "ISSUED",
+   "weak": false
+  },
+  "69": {
+   "name": "CANCELLED",
+   "weak": false
+  },
+  "70": {
+   "name": "DEBITED",
+   "weak": false
+  },
+  "71": {
+   "name": "REVERSED",
+   "weak": false
+  },
+  "72": {
+   "name": "DISCOVERED",
+   "weak": false
+  },
+  "73": {
+   "name": "VANISHED",
+   "weak": false
+  },
+  "74": {
+   "name": "REPORTED",
+   "weak": false
+  },
+  "75": {
+   "name": "RESCINDED",
+   "weak": false
+  },
+  "76": {
+   "name": "RECOGNISED",
+   "weak": false
+  },
+  "77": {
+   "name": "INVALIDATED",
+   "weak": false
+  },
+  "78": {
+   "name": "RECEIVED",
+   "weak": false
+  },
+  "79": {
+   "name": "CHARGEBACK",
+   "weak": false
+  },
+  "80": {
+   "name": "WAITLISTED",
+   "weak": false
+  },
+  "81": {
+   "name": "LAPSING",
+   "weak": false
+  },
+  "82": {
+   "name": "PROVISIONAL",
+   "weak": false
+  },
+  "83": {
+   "name": "UNDER-REVIEW",
+   "weak": false
+  },
+  "84": {
+   "name": "SUBMITTED",
+   "weak": false
+  },
+  "85": {
+   "name": "EXPIRING",
+   "weak": false
+  },
+  "86": {
+   "name": "PAYABLE",
+   "weak": false
+  },
+  "87": {
+   "name": "REFUND-DUE",
+   "weak": false
+  },
+  "88": {
+   "name": "NOMINATED",
+   "weak": false
+  },
+  "89": {
+   "name": "DEPARTING",
+   "weak": false
+  },
+  "90": {
+   "name": "FORECAST",
+   "weak": false
+  },
+  "91": {
+   "name": "ON-WATCH",
+   "weak": true
+  },
+  "92": {
+   "name": "CREDENTIALING",
+   "weak": true
+  },
+  "93": {
+   "name": "SUNSETTING",
+   "weak": true
+  },
+  "94": {
+   "name": "RECEIVABLE",
+   "weak": false
+  },
+  "95": {
+   "name": "RETRIEVAL-REQUEST",
+   "weak": false
+  },
+  "96": {
+   "name": "ARRIVED",
+   "weak": false
+  },
+  "97": {
+   "name": "DEPARTED",
+   "weak": false
+  },
+  "98": {
+   "name": "OBSERVED",
+   "weak": false
+  },
+  "99": {
+   "name": "CLEARED",
+   "weak": false
+  },
+  "100": {
+   "name": "UNLOCKED",
+   "weak": false
+  },
+  "101": {
+   "name": "LOCKED",
+   "weak": false
+  },
+  "102": {
+   "name": "CONSUMED",
+   "weak": false
+  },
+  "103": {
+   "name": "BACKFLOW",
+   "weak": true
+  },
+  "104": {
+   "name": "DETECTED",
+   "weak": false
+  },
+  "105": {
+   "name": "LOST",
+   "weak": false
+  },
+  "106": {
+   "name": "MEASURED",
+   "weak": false
+  },
+  "107": {
+   "name": "DISCARDED",
+   "weak": false
+  },
+  "108": {
+   "name": "PERMITTED",
+   "weak": false
+  },
+  "109": {
+   "name": "BLOCKED",
+   "weak": false
+  },
+  "110": {
+   "name": "DELIVERED",
+   "weak": false
+  },
+  "111": {
+   "name": "REJECTED",
+   "weak": false
+  },
+  "112": {
+   "name": "INBOUND",
+   "weak": false
+  },
+  "113": {
+   "name": "OUTBOUND",
+   "weak": false
+  },
+  "114": {
+   "name": "PREDICTED",
+   "weak": false
+  },
+  "115": {
+   "name": "RECOVERING",
+   "weak": false
+  },
+  "116": {
+   "name": "ACCESS-PENDING",
+   "weak": true
+  },
+  "117": {
+   "name": "LOCKOUT-PENDING",
+   "weak": true
+  },
+  "118": {
+   "name": "PROJECTED",
+   "weak": false
+  },
+  "119": {
+   "name": "PROJECTED-RETURN",
+   "weak": true
+  },
+  "120": {
+   "name": "APPROACHING",
+   "weak": false
+  },
+  "121": {
+   "name": "LEAVING",
+   "weak": false
+  },
+  "122": {
+   "name": "ESTIMATED",
+   "weak": false
+  },
+  "123": {
+   "name": "REVISION-DUE",
+   "weak": true
+  },
+  "124": {
+   "name": "ACCESS-REQUESTED",
+   "weak": true
+  },
+  "125": {
+   "name": "ACCESS-ENDING",
+   "weak": true
+  },
+  "126": {
+   "name": "ADVISED",
+   "weak": false
+  },
+  "127": {
+   "name": "RETURN-ADVISED",
+   "weak": false
+  }
+ }
+}

@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recordlib import elements, engage, evidence, labs, publish, status, working  # noqa: E402
+from recordlib import elements, engage, evidence, labs, publish, reader, status, working  # noqa: E402
 from recordlib.repo import Refused, Repo  # noqa: E402
 
 
@@ -108,6 +108,36 @@ def lab_publish(repo, args):
     return 0
 
 
+def reader_test(repo, args):
+    run = reader.run(repo, args.variant, args.command, args.by)
+    print(f"recorded run {run['id']}: exit {run['exit']}"
+          + (" (uncommitted changes in the reader folder)" if run["uncommitted_changes"] else "")
+          + (" (it changed reader files)" if run["changed_files"] else ""))
+    return 0
+
+
+def reader_check(repo, args):
+    failures, warnings = reader.check(repo)
+    for line in warnings:
+        print(f"warn: {line}")
+    for line in failures:
+        print(f"fail: {line}", file=sys.stderr)
+    print(f"{len(failures)} failure(s), {len(warnings)} warning(s)")
+    return 1 if failures else 0
+
+
+def reader_commands(areas):
+    area = areas.add_parser("reader", help="the readers: versions, revisions and recorded test runs").add_subparsers(
+        dest="action", required=True)
+    test = area.add_parser("test", help="run a command in a reader's folder and record it",
+                           usage="record.py reader test <variant> --by <author> -- <command> ...")
+    test.add_argument("variant")
+    test.add_argument("--by", required=True)
+    test.set_defaults(handler=reader_test)
+    area.add_parser("check", help="run every reader rule; writes nothing").set_defaults(handler=reader_check)
+    return area
+
+
 def lab_commands(areas):
     lab = areas.add_parser("lab", help="dated, authored pieces of work").add_subparsers(dest="action", required=True)
     new = lab.add_parser("new", help="create a lab folder")
@@ -174,6 +204,7 @@ def parser():
     element.add_argument("action", choices=["build", "check"])
     element.set_defaults(handler=elements_command)
     lab_commands(areas)
+    reader_commands(areas)
     return top
 
 
@@ -181,7 +212,7 @@ def split_command(argv):
     """For `lab test`, everything after -- is the command to run, not our options."""
     if "--" in argv:
         cut = argv.index("--")
-        if ("lab", "test") in zip(argv[:cut], argv[1:cut]):
+        if ("lab", "test") in zip(argv[:cut], argv[1:cut]) or ("reader", "test") in zip(argv[:cut], argv[1:cut]):
             return argv[:cut], argv[cut + 1:]
     return argv, []
 

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "variants": [
+    {
+      "id": "python",
+      "title": "Python reference reader",
+      "summary": "A complete v0.1b kernel, a terminal and a local web reader with a composer and a paced opening window. Python 3, standard library only.",
+      "language": "Python 3",
+      "folder": "reader/python",
+      "state": "current",
+      "revisions": [
+        {
+          "id": "r1",
+          "date": "2026-12-01",
+          "summary": "The first reader: the reference build plus four rounds of authority fixes. 24 of 24 conformance vectors.",
+          "status": "current",
+          "labs": [
+            "2026-12-01-v0-1b-reference-reader-claude",
+            "2026-12-01-v0-1b-reader-authority-fix-claude"
+          ],
+          "tag": null,
+          "targets": [{"spec": "v0.1b", "spec_sha256": "332fc38b89e1b0375ab3a724c7b1a8b6aa4b2560ea49a935d2044dd727c4f6cc"}],
+          "conformance": [],
+          "issues": [],
+          "discussions": [],
+          "supersedes": null
+        }
+      ]
+    }
+  ]
+}
