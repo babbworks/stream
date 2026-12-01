@@ -38,7 +38,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "5ed0b7875bd9bcd691fd16f1c6168d751ee961273b7198f71ab10b146dfbb039",
+      "sha256": "5b9ee4702eeb890b2aaa42e27460145bf2a77cab226df3e53f64e59b9dfeceb4",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1554,6 +1554,216 @@
       "disposition": null
     },
     {
+      "path": "reader/README.md",
+      "sha256": "5d3a3ddccebb60f24158037195b19e2b69fa57891a1dbade177316e1d76d41cc",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/evidence/python/20261201T201431168662Z.stderr",
+      "sha256": "e82692dddf64b6b80e9726e5314491cb0bdc69e4206a4c48c9e56237dd046160",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/evidence/python/20261201T201431168662Z.stdout",
+      "sha256": "aebecf7cab9851a2ada0ac83e512687b8c17289eb091efdd3574be49f463d6b8",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/evidence/python/runs.jsonl",
+      "sha256": "79f18fa541b2dd9320651e03efad8c0e7c894272c44638e957e4b96f83095654",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/index.json",
+      "sha256": "73109e4957c3063ae9232a268bc733a361f5fcc8cfec7910f66da7542f3eeba9",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/README.md",
+      "sha256": "22841d9ffbd8f3f80a0b7ece24b217848cb670d02fa9f562410063e205b1b042",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/run_vectors.py",
+      "sha256": "5a61a4982e965ed52cf4f0b8918043ffd240852ad8b84526f9ff36382220c8fe",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/spec/SOURCES.sha256",
+      "sha256": "4e54a7850c6edc989923ab31e972d3c3058a236b99b8a9f07243a20506becb5e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/spec/core-v0.1b.jsonl",
+      "sha256": "020a69916d02eeefcc461b8c5309eb3c7caaae6730dfafcd90620147d55717f2",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/spec/kernel-descriptor-v0.1b.txt",
+      "sha256": "40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/spec/spec-v0.1b.md",
+      "sha256": "332fc38b89e1b0375ab3a724c7b1a8b6aa4b2560ea49a935d2044dd727c4f6cc",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/__init__.py",
+      "sha256": "628158a1a825c6c2834543ca783e15e3193eba9171d2fb0878bf32a8225cc32c",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/canon.py",
+      "sha256": "340d546330c948165329a1a6f749f676a3a6e8cf0be745efcf8e8b6460fc8250",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/cli.py",
+      "sha256": "b065fb8aa03de8e4438ff11592b570a232aa345f9739db09ab8bc36db1c9f79c",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/header.py",
+      "sha256": "6a0651f47158a1c6b4860bbe40876e0377d29c0e888a231872eb74f97bf6e1ef",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/kernel.py",
+      "sha256": "5fc782ddbbe4c5e5a0d18267e844b87e25ad6a11a8aca74433ea4c79d881aebe",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/labels.json",
+      "sha256": "aa9e8c61244f332a3000f0761dad70a2948458e2985473139f78030429a08ac8",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/logfile.py",
+      "sha256": "e962f8edc44ebc39168960d1943289507924866c465771a45a2a8a056487d00d",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/model.py",
+      "sha256": "05ccc8c8708ccfbc5c601cb57d3028741fe396997df5a0392990a583db46a4cc",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/names.py",
+      "sha256": "0163f2f287596195e63131e69c3ee790055c0aa15ee1513657ede4218f5a4acf",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/pacing.py",
+      "sha256": "75210700de1e5e6edca886941fb6db83a0d68ca551bf74d07587645164a2e500",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/server.py",
+      "sha256": "680713b480611165166f183f66624eeaa999ac915d0331f4dd3a8ff7475c4e36",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/vectors.py",
+      "sha256": "b123ccf2be1648990ebd1177c9f863d7615cc3ac228a4478e887db1dfd61098e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/views.py",
+      "sha256": "12b5dfb04c1c62e18f190d70445d404562956b67137b7e45c7c238aa1d3e0590",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/web/index.html",
+      "sha256": "d92826132babe4c7dc03968ca478d04c8349414a914b64d783dad81d206f77d9",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/stream01b/writer.py",
+      "sha256": "c3628dc7cbc0a84593f10293b6fcaedd0cf0003584d8e05ed57304e62ffdd18f",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/terminal.py",
+      "sha256": "84832ab0eb2dc3309e223a27d3befb4b49fb80e5bb3d4a1061a03326b1a9de0b",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/tests/test_kernel_full.py",
+      "sha256": "dec944c64dba82766ba971e2db70347c16b9a6048d3dcb561aa66fce708c9a2e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/tests/test_pacing.py",
+      "sha256": "bf959ddb5946d83e1a038c0127c7be6ccb953fb6b60efd335815f2475459530a",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/tests/test_reader.py",
+      "sha256": "0dd1734731c931cee63c35ad18f9141a53de2d9889633aee79ec5c9aabbae6e5",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "reports/2026-11-29-conversation-to-repository-continuity.md",
       "sha256": "bf27660fcfe33d90813557cc2c633b56bd69a6d79386b60215614826996b10ad",
       "status": "unreviewed",
@@ -1720,7 +1930,7 @@
     },
     {
       "path": "spec/versions/README.md",
-      "sha256": "de3b5152559672e4dbe3496629a13d0a52a0b49d22e84495096f8522cab81cd2",
+      "sha256": "64b68f0a6f790af91a0717b81bfacabce770892604f4ec10bbc11927bf3f97c3",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1728,6 +1938,13 @@
     {
       "path": "spec/versions/index.json",
       "sha256": "7998f4c5ea0bc4a8c8418e5749dfe335f7a19239d2d5e39dedfcc98502280406",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "spec/versions/proposals.csv",
+      "sha256": "95ecc720a16036156a5ce8bba674c1a7ae4db1b653eb301d2e1bb8ab3c7b657c",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
