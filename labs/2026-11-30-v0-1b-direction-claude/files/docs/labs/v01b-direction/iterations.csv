@@ -76,3 +76,7 @@ iteration,date,element,change,summary,decided_by,refs
 9,2026-12-01,EL-views,decided,Label packs: 8 roots + inflection templates + optional idioms; resolution order; held by readers,owner,
 9,2026-12-01,EL-wire,decided,Text headers: T1 stored; readers offer compact T4c and complete T4f text headers (Q12),owner,
 9,2026-12-01,EL-process,changed,exchanges.md row 30,,
+10,2026-12-01,EL-buildspec,added,"spec-v0.1b.md: the consolidated v0.1b specification and coding baseline, written for the Stream section's Spec tab; framing lines; header bit order and T1 check bits; body fields and slot types; batches; retire; GENESIS; trace vocabulary; ten choices for the owner to confirm",,
+10,2026-12-01,EL-views,added,"handoff-braille-view-pack.md for another agent; the Braille set confirmed as a reader view pack, needing no kernel decision",owner,
+10,2026-12-01,EL-process,changed,Rounds 8 and 9 committed and pushed (e40d375); exchanges.md row 31,,
+10,2026-12-01,EL-buildspec,decided,The ten choices in spec-v0.1b.md section 10 accepted,owner,

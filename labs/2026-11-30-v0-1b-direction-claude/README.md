@@ -17,6 +17,7 @@ Documents are in `docs/labs/v01b-direction/`. The direction was first called v0.
 - Round 7 (2026-12-01): owner accepted the proposals overall (design note §15); kernel-minimalism principle (§18); header text-form options (§1.4); 14-bit time delta (§1.5); design work before the first build (§19). Snapshot: `artifacts/iteration-07.html`.
 - Round 8 (2026-12-01): `glyph-primitives.md` (glyph view rethought from the kernel's mathematics; the 128 as one inflected verb system); Clay v2 in `inputs/` with its conflict table; views T1–T5; the kernel activation window flagged; `build-specs.md`, `kernel-descriptor-v0.1b.txt` and `vectors/core-v0.1b.jsonl` (24 vectors), approved by the owner. Snapshot: `artifacts/iteration-08.html`.
 - Round 9 (2026-12-01): `glyph-sets.md`: the bulla and token comparison; Set A (combinatory) and Set B (impressions, one Braille cell per byte) for all 128; view and label packs held by readers; compact and complete text headers. Snapshot: `artifacts/iteration-09.html`.
+- Round 10 (2026-12-01): `spec-v0.1b.md`, the consolidated v0.1b specification and coding baseline, written for the Stream section's Spec tab; `handoff-braille-view-pack.md` for further work on the Braille view pack. Snapshot: `artifacts/iteration-10.html`.
 
 ## What was learned
 

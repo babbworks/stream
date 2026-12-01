@@ -41,6 +41,11 @@
       "auto": true
     },
     {
+      "ref": "file:docs/labs/v01b-direction/handoff-braille-view-pack.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:docs/labs/v01b-direction/inputs/README.md",
       "how": "changes",
       "auto": true
@@ -67,6 +72,11 @@
     },
     {
       "ref": "file:docs/labs/v01b-direction/mathematics.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/spec-v0.1b.md",
       "how": "changes",
       "auto": true
     },

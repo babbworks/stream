@@ -28,9 +28,493 @@ strong{color:var(--ink)}blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:
 :focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 </style></head><body>
 <header class="top"><div class="brand"><h1>STREAM v0.1b Direction</h1><span>Lab 2026-11-30-v0-1b-direction-claude · working drafts, nothing decided unless marked</span></div>
-<nav role="tablist" aria-label="Documents"><a class="tab" role="tab" id="tab-note" href="#note" aria-controls="note">Design note</a><a class="tab" role="tab" id="tab-plan" href="#plan" aria-controls="plan">Work plan</a><a class="tab" role="tab" id="tab-overview" href="#overview" aria-controls="overview">System overview</a><a class="tab" role="tab" id="tab-rationale" href="#rationale" aria-controls="rationale">Design rationale</a><a class="tab" role="tab" id="tab-math" href="#math" aria-controls="math">Mathematics</a><a class="tab" role="tab" id="tab-glyphs" href="#glyphs" aria-controls="glyphs">Glyph primitives</a><a class="tab" role="tab" id="tab-glyphsets" href="#glyphsets" aria-controls="glyphsets">Glyph sets</a><a class="tab" role="tab" id="tab-specs" href="#specs" aria-controls="specs">Build specs</a><a class="tab" role="tab" id="tab-descriptor" href="#descriptor" aria-controls="descriptor">Descriptor</a><a class="tab" role="tab" id="tab-exchanges" href="#exchanges" aria-controls="exchanges">Exchanges</a><a class="tab" role="tab" id="tab-iter" href="#iter" aria-controls="iter">Iterations</a></nav></header>
-<main><section class="panel" role="tabpanel" id="note" aria-labelledby="tab-note"><h1 id="note-stream-v01b-direction-master-design-note">STREAM v0.1b direction: master design note</h1>
-<p><strong>Lab:</strong> <code>2026-11-30-v0-1b-direction-claude</code> · <strong>Started:</strong> 2026-11-30 · <strong>Iteration:</strong> 9 (see §17 for how iterations are recorded)
+<nav role="tablist" aria-label="Documents"><a class="tab" role="tab" id="tab-spec" href="#spec" aria-controls="spec">Spec v0.1b</a><a class="tab" role="tab" id="tab-note" href="#note" aria-controls="note">Design note</a><a class="tab" role="tab" id="tab-plan" href="#plan" aria-controls="plan">Work plan</a><a class="tab" role="tab" id="tab-overview" href="#overview" aria-controls="overview">System overview</a><a class="tab" role="tab" id="tab-rationale" href="#rationale" aria-controls="rationale">Design rationale</a><a class="tab" role="tab" id="tab-math" href="#math" aria-controls="math">Mathematics</a><a class="tab" role="tab" id="tab-glyphs" href="#glyphs" aria-controls="glyphs">Glyph primitives</a><a class="tab" role="tab" id="tab-glyphsets" href="#glyphsets" aria-controls="glyphsets">Glyph sets</a><a class="tab" role="tab" id="tab-specs" href="#specs" aria-controls="specs">Build specs</a><a class="tab" role="tab" id="tab-descriptor" href="#descriptor" aria-controls="descriptor">Descriptor</a><a class="tab" role="tab" id="tab-exchanges" href="#exchanges" aria-controls="exchanges">Exchanges</a><a class="tab" role="tab" id="tab-iter" href="#iter" aria-controls="iter">Iterations</a></nav></header>
+<main><section class="panel" role="tabpanel" id="spec" aria-labelledby="tab-spec"><h1 id="spec-stream-v01b-specification-coding-baseline">STREAM v0.1b specification (coding baseline)</h1>
+<p><strong>Version:</strong> 0.1b, working draft, 2026-12-01 · <strong>Status:</strong> the baseline for the first v0.1b build of the kernel and a reference reader. Not frozen.
+<strong>Home:</strong> this page is written for the Spec tab of the Stream section of the website and the v0.1b entry in the design register. It is drafted in lab <code>2026-11-30-v0-1b-direction-claude</code> and moves to <code>docs/</code> and the site once the owner affirms it. Later updates to the Design page and the Handbook are taken from it.</p>
+<p>When the build disagrees with this page, the disagreement is settled in writing here first.</p>
+<p><strong>Normative sources, in order of precedence:</strong></p>
+<ol>
+<li>this page;</li>
+<li><a class="doclink" href="#descriptor"><code>kernel-descriptor-v0.1b.txt</code></a> (the kernel text whose hash is the kernel's identity);</li>
+<li><a class="doclink" href="#specs"><code>build-specs.md</code></a> (#12–17: roles, names, quantities, refusal codes, evidence contracts, policy pack);</li>
+<li><a class="doclink" href="#note"><code>master-design-note.md</code></a> §1–§12, §3.4–§3.7, §15 (decisions), §18 (kernel minimalism);</li>
+<li><code>vectors/core-v0.1b.jsonl</code> (24 conformance vectors).</li>
+</ol>
+<p><strong>Informative:</strong> <a class="doclink" href="#overview"><code>system-overview.md</code></a>, <a class="doclink" href="#rationale"><code>design-rationale.md</code></a>, <a class="doclink" href="#math"><code>mathematics.md</code></a>, <a class="doclink" href="#glyphs"><code>glyph-primitives.md</code></a>, <a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a>, <a class="doclink" href="#plan"><code>technical-work-plan.md</code></a>.</p>
+<p>The words <strong>must</strong>, <strong>must not</strong> and <strong>may</strong> are used in their usual specification sense.</p>
+<hr />
+<h2 id="spec-1-scope">1. Scope</h2>
+<p>v0.1b defines: the log file, the header, the line body, names and quantities, the kernel's checks and effects, GENESIS and setup policies, refusals, and a trace. It does <strong>not</strong> define: views and glyphs (readers' view packs), words for positions (label packs), signatures (reserved, §4.9), the seed language (later), or conversion of v1 logs (later; v1 logs stay under v1).</p>
+<hr />
+<h2 id="spec-2-the-log-file">2. The log file</h2>
+<ul>
+<li>UTF-8, no byte-order mark, lines ended by LF. A line must be at most 65,536 bytes.</li>
+<li>Two kinds of line:</li>
+<li><strong>framing lines</strong> start with <code>STREAM/1</code> and are not entries (§2.1);</li>
+<li><strong>entry lines</strong> are <code>&lt;header&gt; &lt;body&gt;</code> (§3, §4).</li>
+<li>Line 1 is the preamble. The first entry line is GENESIS.</li>
+</ul>
+<h3 id="spec-21-framing-lines">2.1 Framing lines</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Form</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>preamble</td>
+<td><code>STREAM/1 kernel=sha256:&lt;64 hex&gt;</code></td>
+<td>names the kernel; must be line 1</td>
+</tr>
+<tr>
+<td>segment open</td>
+<td><code>STREAM/1 segment prev=&lt;64 hex&gt;</code></td>
+<td>opens a segment, citing the previous chain value</td>
+</tr>
+<tr>
+<td>seal</td>
+<td><code>STREAM/1 seal hash=&lt;64 hex&gt; chain=&lt;64 hex&gt;</code></td>
+<td>closes a segment</td>
+</tr>
+<tr>
+<td>time anchor</td>
+<td><code>STREAM/1 time t=&lt;integer seconds since 1970-01-01T00:00Z&gt;</code></td>
+<td>absolute time; the next entry's delta counts from it</td>
+</tr>
+<tr>
+<td>bind</td>
+<td><code>STREAM/1 bind pack=sha256:&lt;64 hex&gt; rec=&lt;name&gt;</code></td>
+<td>adopts a pack; <code>rec</code> must be a root or hold the action <code>bind</code> over the log</td>
+</tr>
+<tr>
+<td>refusal</td>
+<td><code>STREAM/1 refused pos=&lt;n&gt; digest=&lt;64 hex&gt; code=&lt;n&gt;</code></td>
+<td>journals a refused entry (sticky; a retry with the same digest gets the same receipt)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Framing lines are covered by seals like any other bytes. Hex is lowercase.</p>
+<h3 id="spec-22-seals-and-chain-unchanged-from-v1">2.2 Seals and chain (unchanged from v1)</h3>
+<p><code>hash</code> = SHA-256 of every byte of the segment before the seal line (preamble included, for the first segment). <code>chain</code> = SHA-256(hex(previous chain) ‖ hex(hash)), with the first previous chain = 64 zeros.</p>
+<h3 id="spec-23-positions-and-digests">2.3 Positions and digests</h3>
+<ul>
+<li>An entry's <strong>position</strong> counts entry lines from 1 (GENESIS = 1). Refused entries take a position (their refusal line records it).</li>
+<li>An entry's <strong>digest</strong> = SHA-256 of its line bytes without the LF.</li>
+</ul>
+<h3 id="spec-24-batches">2.4 Batches</h3>
+<p>Consecutive entries with the same <code>batch</code> field (§4) form a batch. A batch commits only if every entry is accepted; otherwise every entry in it is refused, with the first failing entry's code. Each entry in a batch is typed against the state before the batch.</p>
+<hr />
+<h2 id="spec-3-the-header">3. The header</h2>
+<h3 id="spec-31-fields-28-bits-in-this-order-most-significant-bit-first">3.1 Fields (28 bits, in this order, most significant bit first)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Field</th>
+<th>Bits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>change</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>c (the position)</td>
+<td>7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>extended-follows</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>phase as (opens, closes)</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>role presence: subject, object, kind, measure</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>estimate</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>time delta</td>
+<td>12 + 2 = 14</td>
+</tr>
+</tbody>
+</table></div>
+<p>(That is bytes 1 and 2 of design note §1.3.1, followed by the 14-bit delta.)</p>
+<ul>
+<li><strong>Phase</strong> bits are (opens, closes): sample = 00, begin = 10, end = 01, instant = 11. <em>Decided (§10, item 1):</em> the v0.1b header is a new layout with new vectors, so writing the bits directly costs nothing that the earlier "lookup table for now" decision was avoiding.</li>
+<li><strong>Delta</strong> is in the GENESIS <code>time-unit</code>. A gap that doesn't fit must be preceded by a time-anchor line (§2.1), else refusal 302.</li>
+</ul>
+<h3 id="spec-32-text-form-t1-stored">3.2 Text form T1 (stored)</h3>
+<ul>
+<li>The 28 bits are followed by 2 <strong>check bits</strong>: bit A = XOR of the 14 even-numbered bits, bit B = XOR of the 14 odd-numbered bits (bits numbered 0–27 from the most significant).</li>
+<li>The 30 bits are cut into five 6-bit groups, most significant first, and each group is written as one symbol of the v0.1 alphabet, in this order: <code>A–Z a–z 0–9 - _</code> (index 0 = <code>A</code>, 63 = <code>_</code>).</li>
+<li><strong>Extended header:</strong> when extended-follows = 1, five more symbols follow, carrying the v0.1 extended fields: absence code per role (4 × 3 bits), object/kind index (12 bits), check (6 bits, XOR fold over the whole header, as in v0.1 §5).</li>
+<li>An entry line is the 5 (or 10) symbols, one space, then the body.</li>
+</ul>
+<h3 id="spec-33-stored-and-derived-bits">3.3 Stored and derived bits</h3>
+<p>The header stores all seven bits of c. The reader must derive F, S and O (§5.2) and must refuse a line whose stored bits differ (500).</p>
+<hr />
+<h2 id="spec-4-the-body">4. The body</h2>
+<p>Canonical JSON, v1 rules: keys in byte order, no duplicate keys, no whitespace, integers only (no floats), quantities as decimal strings.</p>
+<h3 id="spec-41-fields">4.1 Fields</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rec</code></td>
+<td>name</td>
+<td>who wrote the line; required</td>
+</tr>
+<tr>
+<td><code>for</code></td>
+<td>name</td>
+<td>the actor, when different from <code>rec</code></td>
+</tr>
+<tr>
+<td><code>s</code> <code>o</code> <code>k</code> <code>m</code></td>
+<td>see §4.2</td>
+<td>the four slots; present exactly when the header's role-presence bit is 1</td>
+</tr>
+<tr>
+<td><code>src</code></td>
+<td>name</td>
+<td>source of a reported line (F = 1)</td>
+</tr>
+<tr>
+<td><code>cites</code></td>
+<td>integer</td>
+<td>a continuation link: the cited entry's position</td>
+</tr>
+<tr>
+<td><code>ev</code></td>
+<td>object</td>
+<td>evidence links: <code>{"records":[41]}</code>; values are lists of positions, sorted</td>
+</tr>
+<tr>
+<td><code>valid</code></td>
+<td>object</td>
+<td><code>{"from":t,"until":t}</code> in seconds since 1970 (either may be absent)</td>
+</tr>
+<tr>
+<td><code>uses</code></td>
+<td>integer</td>
+<td>use count of a permission</td>
+</tr>
+<tr>
+<td><code>adjust</code></td>
+<td>boolean</td>
+<td>on a <code>records</code> link: the amount differs from the observation</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>string</td>
+<td>for an undo, an adjustment, or closing a pending item</td>
+</tr>
+<tr>
+<td><code>outcome</code></td>
+<td>string</td>
+<td>on an <code>end</code>: <code>completed</code> or <code>failed</code></td>
+</tr>
+<tr>
+<td><code>model</code> <code>horizon</code></td>
+<td>string</td>
+<td>on an <code>anticipates</code> link</td>
+</tr>
+<tr>
+<td><code>batch</code></td>
+<td>string</td>
+<td>batch id (§2.4)</td>
+</tr>
+<tr>
+<td><code>retire</code></td>
+<td>integer</td>
+<td>closes the pending or in-progress item at that position (void, timeout, decline, withdraw), with <code>reason</code>; the entry is otherwise the same position as the item it closes</td>
+</tr>
+<tr>
+<td><code>genesis</code></td>
+<td>object</td>
+<td>only in GENESIS (§6)</td>
+</tr>
+<tr>
+<td><code>sig</code></td>
+<td>—</td>
+<td><strong>reserved</strong> for signatures; must not appear in v0.1b</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unknown keys are refused (101).</p>
+<h3 id="spec-42-the-slots-per-relation">4.2 The slots, per relation</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>R</th>
+<th><code>s</code> subject</th>
+<th><code>o</code> object</th>
+<th><code>k</code> kind</th>
+<th><code>m</code> measure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>in</td>
+<td>member (name)</td>
+<td>boundary (name)</td>
+<td>member's kind (name)</td>
+<td>location (name)</td>
+</tr>
+<tr>
+<td>is</td>
+<td>bearer (name)</td>
+<td>property (name)</td>
+<td>value's kind (name)</td>
+<td>value: string, integer, or decimal string</td>
+</tr>
+<tr>
+<td>may</td>
+<td>holder (name)</td>
+<td>object or scope (name)</td>
+<td>action: list of positions (integers) or action words (<code>record</code>, <code>bind</code>), sorted</td>
+<td>limit: decimal string in the object's unit, if any</td>
+</tr>
+<tr>
+<td>to</td>
+<td><code>from</code> book (name)</td>
+<td><code>to</code> book (name)</td>
+<td>unit (name, written bare)</td>
+<td>quantity (decimal string)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="spec-43-example">4.3 Example</h3>
+<pre><code>&lt;5 symbols&gt; {&quot;k&quot;:&quot;EUR&quot;,&quot;m&quot;:&quot;120.00&quot;,&quot;o&quot;:&quot;book:acme&quot;,&quot;rec&quot;:&quot;actor:owner&quot;,&quot;s&quot;:&quot;book:ops&quot;}
+</code></pre>
+<hr />
+<h2 id="spec-5-kernel">5. Kernel</h2>
+<h3 id="spec-51-names-and-quantities">5.1 Names and quantities</h3>
+<p>As <a class="doclink" href="#specs"><code>build-specs.md</code></a> §2–§3: <code>[kind:]local</code>; NFC; exact, case-sensitive comparison; bare names take the role default; units are names of kind <code>unit</code>; <code>outside:&lt;unit&gt;</code> books belong to the roots. Quantities are positive decimal strings; a unit's scale widens to the finest amount seen, up to 18 places; arithmetic in at least 128-bit integers.</p>
+<h3 id="spec-52-derivation">5.2 Derivation</h3>
+<pre><code>actor     = for, else rec
+affected  = s
+F = [src present]
+S = [class(kind(s)) = resource]
+O = [owner(s) ≠ actor]
+</code></pre>
+<p>Owners and classes are read from the state before the entry, plus the entry's own births.</p>
+<h3 id="spec-53-births">5.3 Births</h3>
+<p>A name not yet known is born by the entry: owner = actor (a principal owns itself; <code>outside:</code> books belong to the roots); kind = the named kind, else the role default; a kind's class is fixed at birth (pack, else resource if first placed with a location or first moved, else record). Seed kinds: principal, boundary, kind, pack, book, thing, unit (records); item (resource). Births are discarded if the entry is refused. Strict-mode policies refuse births (401).</p>
+<h3 id="spec-54-operations-and-laws">5.4 Operations and laws</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>R</th>
+<th>Operation</th>
+<th>Law</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>in</td>
+<td>enclose</td>
+<td>containment is transitive and irreflexive; a resource is in one place</td>
+</tr>
+<tr>
+<td>is</td>
+<td>call</td>
+<td>the same value twice changes nothing; one value per property</td>
+</tr>
+<tr>
+<td>may</td>
+<td>self-apply</td>
+<td>authority is the least fixed point of the grant rules; every chain ends at a root; a grant never exceeds its granter</td>
+</tr>
+<tr>
+<td>to</td>
+<td>cross</td>
+<td>legs sum to zero per unit; a reverse posts the exact inverse</td>
+</tr>
+</tbody>
+</table></div>
+<p>The reader must check the move laws (μ, ν, σ on all 128 positions) and these four laws on a sample state at start-up.</p>
+<h3 id="spec-55-links">5.5 Links</h3>
+<ul>
+<li><strong>Continuation</strong> (<code>cites</code>): the cited entry is live and not already undone or settled, and <code>c ⊕ c_cited</code> has no bits outside {1, 8, 16}, with bit 16 set only from pending to committed (600–602). An <code>end</code> cites an in-progress <code>begin</code> with the same c (603).</li>
+<li><strong>Evidence</strong> (<code>ev</code>): each kind's contract (<a class="doclink" href="#specs"><code>build-specs.md</code></a> §5; 610, 611).</li>
+<li><strong>Retire</strong> (<code>retire</code>): closes a pending or in-progress item without effect.</li>
+</ul>
+<h3 id="spec-56-guards-in-order">5.6 Guards, in order</h3>
+<p>workbook validity (700) · source (701) · resource one place (702) · no negative balance except issuer and outside books (703) · relation precondition (704) · authority path (705) · write right to the log (709) · record grant for <code>for</code> (706) · attenuation (707) · step limit (708) · policy (800).</p>
+<h3 id="spec-57-effects">5.7 Effects</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>in</th>
+<th>is</th>
+<th>may</th>
+<th>to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>instant, end</td>
+<td>open or close membership</td>
+<td>set or withdraw (⊥ after withdraw)</td>
+<td>open or close a grant</td>
+<td>post both legs, or the inverse</td>
+</tr>
+<tr>
+<td>begin</td>
+<td>open an in-progress item</td>
+<td>same</td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr>
+<td>sample</td>
+<td>add a reading</td>
+<td>add a reading</td>
+<td>add a reading</td>
+<td>add a reading</td>
+</tr>
+<tr>
+<td>pending (M = 1)</td>
+<td>open a pending item</td>
+<td>same</td>
+<td>same</td>
+<td>reserve on the <code>from</code> book</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reported entries (F = 1) write the <strong>observed</strong> state; enacted entries write the <strong>authoritative</strong> state. Guards read the authoritative state.</p>
+<h3 id="spec-58-pipeline">5.8 Pipeline</h3>
+<p>bytes (1xx) → chain (2xx) → header (3xx) → names and births (4xx) → derive (5xx) → links (6xx) → guards (7xx) → effect → commit, or a refusal line. Submission and replay (<code>open</code>) run the same pipeline.</p>
+<hr />
+<h2 id="spec-6-genesis-and-setup">6. GENESIS and setup</h2>
+<ul>
+<li>GENESIS is the first entry line: c = 0, phase instant, role-presence bits 0000. Its body is <code>{"genesis":{"clock":…,"log":…,"policy":"sha256:&lt;hex&gt;","roots":[…],"seed":"sha256:&lt;K&gt;","time-unit":…,"tz":…},"rec":&lt;a root&gt;}</code>. Its effect: the log boundary is born, owned by the roots, and the roots enter it with every permission on it.</li>
+<li>Accepted only as the first entry (210, 211); <code>roots</code> must not be empty (212); <code>seed</code> must equal K; the policy pack named by hash must state every policy (213).</li>
+<li>The kernel has no default policy values. A reader supplies a starter profile (<a class="doclink" href="#specs"><code>build-specs.md</code></a> §6) and writes it as the policy pack.</li>
+</ul>
+<hr />
+<h2 id="spec-7-refusal-codes">7. Refusal codes</h2>
+<p><a class="doclink" href="#specs"><code>build-specs.md</code></a> §4, with these additions in v0.1b: 709 (no right to write to the log).</p>
+<hr />
+<h2 id="spec-8-trace">8. Trace</h2>
+<p>Every step emits an event <code>{"ev": name, "pos": n, …data}</code>. Baseline vocabulary (to be finished with the first build):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Events</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>start-up</td>
+<td><code>descriptor.load</code>, <code>descriptor.hash</code>, <code>tables.build</code>, <code>laws.moves.check</code>, <code>laws.ops.check</code>, <code>state.init</code>, <code>preamble.check</code></td>
+</tr>
+<tr>
+<td>per entry</td>
+<td><code>bytes.check</code>, <code>chain.check</code>, <code>header.decode</code>, <code>name.resolve</code>, <code>name.birth</code>, <code>derive</code>, <code>link.continuation</code>, <code>link.evidence</code>, <code>guard</code> (with its code), <code>effect</code>, <code>commit</code>, <code>refuse</code></td>
+</tr>
+<tr>
+<td>framing</td>
+<td><code>segment.open</code>, <code>seal</code>, <code>time.anchor</code>, <code>bind</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A paced runner advances one event at a time. Pacing must not change any result.</p>
+<hr />
+<h2 id="spec-9-conformance">9. Conformance</h2>
+<p>A v0.1b reader must pass every vector in <code>vectors/core-v0.1b.jsonl</code>. Expected T1 encodings and state hashes are added once the reference reader produces them, and then checked by every later implementation.</p>
+<hr />
+<h2 id="spec-10-choices-made-on-this-page">10. Choices made on this page</h2>
+<p>These were not settled in earlier rounds. This page proposed them so the first build could start, and the owner <strong>accepted all ten on 2026-12-01</strong>. Each can still change before the freeze.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Choice</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Phase written as (opens, closes) bits in the v0.1b header</td>
+<td>§3.1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>T1 check bits: two parities, even and odd bit positions</td>
+<td>§3.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Kernel bookkeeping as <strong>framing lines</strong> (<code>STREAM/1 …</code>): segment open, seal, time anchor, bind, refusal</td>
+<td>§2.1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Refused entries take a position; their refusal line records it</td>
+<td>§2.3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Batches marked by a shared <code>batch</code> field; all or nothing</td>
+<td>§2.4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Closing a pending or in-progress item by a <code>retire</code> field on an entry of the same position</td>
+<td>§4.1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Unknown body keys refused; <code>sig</code> reserved</td>
+<td>§4.1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Value types for <code>is</code> (string, integer, decimal string) and the form of <code>may</code>'s action list</td>
+<td>§4.2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>GENESIS as an entry with c = 0 and no role bits</td>
+<td>§6</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Maximum line length 65,536 bytes</td>
+<td>§2</td>
+</tr>
+</tbody>
+</table></div></section><section class="panel" role="tabpanel" id="note" aria-labelledby="tab-note" hidden><h1 id="note-stream-v01b-direction-master-design-note">STREAM v0.1b direction: master design note</h1>
+<p><strong>Lab:</strong> <code>2026-11-30-v0-1b-direction-claude</code> · <strong>Started:</strong> 2026-11-30 · <strong>Iteration:</strong> 10 (see §17 for how iterations are recorded)
 <strong>Status:</strong> Working draft. Nothing here is decided. Every item is a proposal for the owner, unless it says <strong>Decided</strong> with a date.
 <strong>Builds on:</strong> the unfolding-replies lab, Stage C, <code>derive_context</code> v2, the direction-bit and Option 9 reports, the Reader A/B reports, and the verb-table work of 2026-11-29.</p>
 <p>This note collects the new direction and the elements of a v0.1b kernel in one place. It will be revised in place; the changelog at the end records each iteration.</p>
@@ -1830,6 +2314,11 @@ D16 identity      K = sha256(descriptor)
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>10</td>
+<td>2026-12-01</td>
+<td><a class="doclink" href="#spec"><code>spec-v0.1b.md</code></a>: the consolidated specification and coding baseline, for the Stream section's Spec tab and the design register; it lists ten choices for the owner to confirm. <code>handoff-braille-view-pack.md</code> for further work on the Braille view pack.</td>
+</tr>
 <tr>
 <td>9</td>
 <td>2026-12-01</td>
@@ -7077,11 +7566,25 @@ Policy names and values: build-specs section 6.
 <td>Think through glyphs, efficient and faithful to the standard, drawing on Sumerian bullae and tokens where it helps without forcing it. Make a tab with two glyph sets for the 128: one combinatory, one from Unicode characters, held by readers or injected after the kernel build. Label packs: do what's best. <strong>Decided:</strong> a fully text-based header, readable and printable, in a compact and a complete form.</td>
 <td>Round 9: <a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a>: the bulla comparison (STREAM already shares most of the structure); Set A combinatory; Set B impressions (U+2800 + byte: a position is one character, the header two cells); view packs and label packs held by readers; T4c and T4f text headers.</td>
 </tr>
+<tr>
+<td>31</td>
+<td>2026-12-01</td>
+<td>10</td>
+<td><strong>Decided:</strong> commit and push rounds 8 and 9. Build the spec page from whatever is being used to code the kernel and reader, as the v0.1b baseline for the register and site (then the Design page and Handbook). The Braille idea is a pack, so no decision needed? Anything left before coding; anything about line bodies? A hand-off write-up for another agent on the Braille idea. <strong>Reminder:</strong> the spec page will be posted in the Stream section.</td>
+<td>Pushed <code>e40d375</code>. <a class="doclink" href="#spec"><code>spec-v0.1b.md</code></a> (publishable; ten choices listed for confirmation, mostly about the line body and framing lines). <code>handoff-braille-view-pack.md</code>. Confirmed the Braille set is a reader view pack.</td>
+</tr>
+<tr>
+<td>32</td>
+<td>2026-12-01</td>
+<td>10</td>
+<td><strong>Decided:</strong> commit round 10; the ten choices in the spec are good; start coding.</td>
+<td>Spec §10 marked accepted; round 10 committed; reference-reader lab started.</td>
+</tr>
 </tbody>
-</table></div></section><section class="panel" role="tabpanel" id="iter" aria-labelledby="tab-iter" hidden><h1>Iterations</h1><p>Generated from <code>iterations.csv</code>. One row per element changed per round. <em>decided_by</em> is filled only when the owner decided. How this is kept: design note §17.</p><h2 id="iter-iterations-by-round">By round</h2><h3>Round 9 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-views</td><td>added</td><td>Glyph sets for the 128: Set A combinatory and Set B impressions (Braille block, U+2800 + byte); bullae and tokens comparison; family badges optional; view packs held by readers</td><td></td><td>Schmandt-Besserat token theory</td></tr><tr><td>EL-views</td><td>decided</td><td>Label packs: 8 roots + inflection templates + optional idioms; resolution order; held by readers</td><td>owner</td><td></td></tr><tr><td>EL-wire</td><td>decided</td><td>Text headers: T1 stored; readers offer compact T4c and complete T4f text headers (Q12)</td><td>owner</td><td></td></tr><tr><td>EL-process</td><td>changed</td><td>exchanges.md row 30</td><td></td><td></td></tr></tbody></table></div><h3>Round 8 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-views</td><td>added</td><td>Glyph primitives rethought: zero is unmarked; operators in/is/may/to as math symbols; one mark per 1 bit; phase corners; moves as glyph edits; 128 as an inflected verb system (8 roots + evidentiality, register, mood, person, aspect); views T1-T5</td><td></td><td>inputs/stream-in-clay-v2.html</td></tr><tr><td>EL-inputs</td><td>added</td><td>Clay v2 copied in as an input, with its conflict table against rounds 1-7</td><td></td><td></td></tr><tr><td>EL-modal</td><td>added</td><td>Kernel activation window flagged; first build must emit a trace and support a paced runner</td><td>owner</td><td></td></tr><tr><td>EL-buildspec</td><td>added</td><td>Build specs 12-17 (roles to slots, names, quantities and scale, refusal codes, evidence contracts, policy pack); descriptor draft; 24 conformance vectors</td><td>owner</td><td></td></tr><tr><td>EL-buildprep</td><td>decided</td><td>All eight design items approved by the owner</td><td>owner</td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>Trace and pacing in WP03 and WP12; new WP19b glyph view and activation window</td><td></td><td></td></tr><tr><td>EL-process</td><td>changed</td><td>exchanges.md rows 27-29</td><td></td><td></td></tr></tbody></table></div><h3>Round 7 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-decisions</td><td>decided</td><td>Owner accepted proposals overall: F/O meanings, class rule and intake, ownership forms A/B in kernel, 7-bit checked wire, batch before, second place refused, may&#x27;s operation named self-apply, phase lookup table now, two-byte layout, 14-bit delta, ACT end D0 end, v1 logs stay under v1</td><td>owner</td><td></td></tr><tr><td>EL-wire</td><td>added</td><td>Text-form options T1-T4 (open); time delta 14 bits with time anchors (decided)</td><td>owner</td><td></td></tr><tr><td>EL-principle</td><td>added</td><td>Kernel deliberately close to unusable alone; no default policy values in the kernel; readers supply a starter profile</td><td>owner</td><td></td></tr><tr><td>EL-buildprep</td><td>added</td><td>Design work before the first build (12-19), including the role-slot finding: slots exist (subject, object, kind, measure) but v0.1b roles were never mapped to them</td><td></td><td></td></tr><tr><td>EL-setup</td><td>changed</td><td>Setup-policy defaults reframed as the reader&#x27;s starter profile</td><td></td><td></td></tr></tbody></table></div><h3>Round 6 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-links</td><td>added</td><td>Two families of link: continuation (8-element monoid, use-once, commuting) and evidence (records, actuates, anticipates, realises, senses, under; contracts; reusable; order-dependent). F-flip monoid rejected; kept as a drift filter. Cost: checked only on lines with evidence links</td><td>owner</td><td>DIGEST step 11; relations-and-matrix; notes 16, 19 9</td></tr><tr><td>EL-pipeline</td><td>changed</td><td>Step 7 renamed &#x27;links&#x27;: continuation, evidence and begin/end checks</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D11 covers evidence-link contracts</td><td></td><td></td></tr><tr><td>EL-math</td><td>added</td><td>Monoid in plain terms with examples; evidence links as a second structure; why not extend the monoid; cost row</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Two kinds of pointing back: correcting entry vs supporting document</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>added</td><td>2.22 continuation and evidence links</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>added</td><td>WP09b evidence links</td><td></td><td></td></tr><tr><td>EL-process</td><td>changed</td><td>exchanges.md rows 20-25</td><td></td><td></td></tr></tbody></table></div><h3>Round 5 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-phase</td><td>corrected</td><td>Withdrew &#x27;may x {begin,end,sample} invalid&#x27;: grants can take time to take effect and permission state can be sampled; no fact-form invalid in advance; spans stay standing; one-off permissions are a use count; is example corrected</td><td></td><td>exchanges.md #18</td></tr><tr><td>EL-wire</td><td>added</td><td>Option A in full: two-byte &#x27;what + shape&#x27; layout carrying every v0.1 short-header field in 28 bits</td><td></td><td></td></tr><tr><td>EL-guards</td><td>changed</td><td>g_P now checks the workbook per cell, not a per-relation rule</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D2 wire is the two-byte form; invalid-forms clause removed</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q11 points to the two-byte form; Q12 printability added</td><td></td><td></td></tr><tr><td>EL-process</td><td>added</td><td>exchanges.md: owner questions and outcomes, back-recorded from 2026-11-29</td><td></td><td></td></tr><tr><td>EL-math</td><td>corrected</td><td>All 512 fact-forms allowed; two-byte storage; header table row</td><td></td><td></td></tr><tr><td>EL-overview</td><td>corrected</td><td>Every relation takes every phase; two bytes in the header</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>corrected</td><td>2.20 correction; 2.21 concrete two-byte form</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP04 two-byte layout; WP18 per-cell fact-form checks</td><td></td><td></td></tr></tbody></table></div><h3>Round 4 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-phase</td><td>added</td><td>Phase as (opens, closes); separation rule against D, M and not-yet; effect lands at instant and end; begin/end pairing; may x {begin,end,sample} invalid (96 of 512); ACT end = D0 end</td><td>owner</td><td>DIGEST step 10; notes 05, 06</td></tr><tr><td>EL-wire</td><td>added</td><td>Type in one byte: options A/B/C; proposed A (c in one byte, phase separate)</td><td></td><td></td></tr><tr><td>EL-guards</td><td>changed</td><td>Added g_P (phase valid for relation; end cites an in-progress begin)</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D2 phase space and 9-bit query key; D11 pairing; pipeline step 7</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q10 phase numbering; Q11 type byte; D-02 supported by the separation rule</td><td></td><td></td></tr><tr><td>EL-math</td><td>changed</td><td>Phase lattice, 512 vs 128, 416 valid forms</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Phase explained as two questions; 512 and 416</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>changed</td><td>Added 2.20 phase and 2.21 type byte</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP04 type byte and phase table; WP09 pairing; WP18 invalid fact-forms and phase names</td><td></td><td></td></tr></tbody></table></div><h3>Round 3 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-bits</td><td>decided</td><td>Direction renamed v0.2 -&gt; v0.1b</td><td>owner</td><td></td></tr><tr><td>EL-wire</td><td>changed</td><td>Default wire.type = 7 bits checked to keep header-only filtering on every bit; 6 bits kept as a compact profile</td><td></td><td></td></tr><tr><td>EL-derive</td><td>changed</td><td>F, S, O derivable and, by default, stored and checked</td><td></td><td></td></tr><tr><td>EL-relops</td><td>added</td><td>Relations as four operations with laws; effect-law self-check; unfolding order; operational reading of each bit; observed and authoritative partitions</td><td></td><td>note 08; DIGEST 3; note 16 9; note 06; mark-boundary</td></tr><tr><td>EL-stage0</td><td>changed</td><td>D1 no longer lists relations; D13 defines four operations; start-up step 0.3b</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q5 proposed default; Q8 answered; Q9 added (operation behind may)</td><td></td><td></td></tr><tr><td>EL-lineage</td><td>added</td><td>Lineage against notes 06, 08, 16, DIGEST and mark-boundary</td><td></td><td></td></tr><tr><td>EL-process</td><td>added</td><td>Iteration recording: element ids, iterations.csv, snapshots, commits, Iterations tab</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP03 effect-law self-check; WP04 default wire; WP07 partitions; WP11 effects as operations</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Header carries all six answers; three are checked</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>changed</td><td>Added relations as operations, wire default, partitions; 2.6 revised</td><td></td><td></td></tr><tr><td>EL-math</td><td>changed</td><td>Stored-and-checked default; effect laws section; header table default</td><td></td><td></td></tr></tbody></table></div><h3>Round 2 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-kinds</td><td>corrected</td><td>Class by origin withdrawn: money and kWh both enter as declared holdings. Intake from outside:&lt;unit&gt;; class by location or move; seed kind item</td><td></td><td></td></tr><tr><td>EL-derive</td><td>changed</td><td>Added name resolution (2.1)</td><td></td><td></td></tr><tr><td>EL-wire</td><td>added</td><td>v0.1 vs new type-bit budget; v0.1 stores M and D twice</td><td></td><td>bitpack-header-draft-v0.1</td></tr><tr><td>EL-stage0</td><td>decided</td><td>Printing the start-up into a log is an audit option, off by default</td><td>owner</td><td></td></tr><tr><td>EL-workplan</td><td>added</td><td>Technical work plan: 25 work packages, milestones, assembly/C/Python appendices</td><td></td><td></td></tr><tr><td>EL-overview</td><td>added</td><td>System overview</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>added</td><td>Design rationale</td><td></td><td></td></tr><tr><td>EL-math</td><td>added</td><td>Mathematics</td><td></td><td></td></tr></tbody></table></div><h3>Round 1 · 2026-11-30</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-bits</td><td>added</td><td>One meaning per bit, the same for every relation</td><td></td><td></td></tr><tr><td>EL-derive</td><td>added</td><td>F, S, O derived from roles and state; 6-bit stored type</td><td></td><td>DERIVE-CONTEXT-V2 report</td></tr><tr><td>EL-laws</td><td>added</td><td>mu/nu/sigma bit laws, citation checks, state laws</td><td></td><td></td></tr><tr><td>EL-pipeline</td><td>added</td><td>Ten-step reading pipeline; open replays through admission</td><td></td><td></td></tr><tr><td>EL-guards</td><td>added</td><td>Guards as an ordered conjunction; packs only add conditions</td><td></td><td></td></tr><tr><td>EL-births</td><td>added</td><td>Births by first mention; role defaults; principals self-owned</td><td></td><td></td></tr><tr><td>EL-kinds</td><td>added</td><td>Unit symbols as kinds; class by origin; trait bitset; tags as boundaries</td><td></td><td></td></tr><tr><td>EL-transfers</td><td>added</td><td>One line per transfer; push/pull = O; holds = M; reversal = D</td><td></td><td>TigerBeetle; REA</td></tr><tr><td>EL-ownership</td><td>added</td><td>Four ownership forms; notification classes from bits</td><td></td><td></td></tr><tr><td>EL-indexes</td><td>added</td><td>No scans: births are resolution misses; append-only indexes; checkpoints</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>added</td><td>Stage 0 definitions D1-D16 and start-up sequence</td><td></td><td></td></tr><tr><td>EL-setup</td><td>added</td><td>Two required lines; conditional setup; setup policies with strict modes</td><td></td><td></td></tr><tr><td>EL-kernel-math</td><td>added</td><td>Consequences for kernel mathematics; proof obligations</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>added</td><td>Effects on D-01/02/03/05/11; open questions</td><td></td><td></td></tr></tbody></table></div><h2 id="iter-iterations-by-element">By element</h2><div class="tw"><table><thead><tr><th>Element</th><th>Iterations</th><th>Rounds</th><th>Latest change</th></tr></thead><tbody><tr><td>EL-bits</td><td>2</td><td>1, 3</td><td>Direction renamed v0.2 -&gt; v0.1b</td></tr><tr><td>EL-derive</td><td>3</td><td>1, 2, 3</td><td>F, S, O derivable and, by default, stored and checked</td></tr><tr><td>EL-laws</td><td>1</td><td>1</td><td>mu/nu/sigma bit laws, citation checks, state laws</td></tr><tr><td>EL-pipeline</td><td>2</td><td>1, 6</td><td>Step 7 renamed &#x27;links&#x27;: continuation, evidence and begin/end checks</td></tr><tr><td>EL-guards</td><td>3</td><td>1, 4, 5</td><td>g_P now checks the workbook per cell, not a per-relation rule</td></tr><tr><td>EL-births</td><td>1</td><td>1</td><td>Births by first mention; role defaults; principals self-owned</td></tr><tr><td>EL-kinds</td><td>2</td><td>1, 2</td><td>Class by origin withdrawn: money and kWh both enter as declared holdings. Intake from outside:&lt;unit&gt;; class by location or move; seed kind item</td></tr><tr><td>EL-transfers</td><td>1</td><td>1</td><td>One line per transfer; push/pull = O; holds = M; reversal = D</td></tr><tr><td>EL-ownership</td><td>1</td><td>1</td><td>Four ownership forms; notification classes from bits</td></tr><tr><td>EL-indexes</td><td>1</td><td>1</td><td>No scans: births are resolution misses; append-only indexes; checkpoints</td></tr><tr><td>EL-stage0</td><td>6</td><td>1, 2, 3, 4, 5, 6</td><td>D11 covers evidence-link contracts</td></tr><tr><td>EL-setup</td><td>2</td><td>1, 7</td><td>Setup-policy defaults reframed as the reader&#x27;s starter profile</td></tr><tr><td>EL-kernel-math</td><td>1</td><td>1</td><td>Consequences for kernel mathematics; proof obligations</td></tr><tr><td>EL-decisions</td><td>5</td><td>1, 3, 4, 5, 7</td><td>Owner accepted proposals overall: F/O meanings, class rule and intake, ownership forms A/B in kernel, 7-bit checked wire, batch before, second place refused, may&#x27;s operation named self-apply, phase lookup table now, two-byte layout, 14-bit delta, ACT end D0 end, v1 logs stay under v1</td></tr><tr><td>EL-wire</td><td>6</td><td>2, 3, 4, 5, 7, 9</td><td>Text headers: T1 stored; readers offer compact T4c and complete T4f text headers (Q12)</td></tr><tr><td>EL-workplan</td><td>6</td><td>2, 3, 4, 5, 6, 8</td><td>Trace and pacing in WP03 and WP12; new WP19b glyph view and activation window</td></tr><tr><td>EL-overview</td><td>5</td><td>2, 3, 4, 5, 6</td><td>Two kinds of pointing back: correcting entry vs supporting document</td></tr><tr><td>EL-rationale</td><td>5</td><td>2, 3, 4, 5, 6</td><td>2.22 continuation and evidence links</td></tr><tr><td>EL-math</td><td>5</td><td>2, 3, 4, 5, 6</td><td>Monoid in plain terms with examples; evidence links as a second structure; why not extend the monoid; cost row</td></tr><tr><td>EL-relops</td><td>1</td><td>3</td><td>Relations as four operations with laws; effect-law self-check; unfolding order; operational reading of each bit; observed and authoritative partitions</td></tr><tr><td>EL-lineage</td><td>1</td><td>3</td><td>Lineage against notes 06, 08, 16, DIGEST and mark-boundary</td></tr><tr><td>EL-process</td><td>5</td><td>3, 5, 6, 8, 9</td><td>exchanges.md row 30</td></tr><tr><td>EL-phase</td><td>2</td><td>4, 5</td><td>Withdrew &#x27;may x {begin,end,sample} invalid&#x27;: grants can take time to take effect and permission state can be sampled; no fact-form invalid in advance; spans stay standing; one-off permissions are a use count; is example corrected</td></tr><tr><td>EL-links</td><td>1</td><td>6</td><td>Two families of link: continuation (8-element monoid, use-once, commuting) and evidence (records, actuates, anticipates, realises, senses, under; contracts; reusable; order-dependent). F-flip monoid rejected; kept as a drift filter. Cost: checked only on lines with evidence links</td></tr><tr><td>EL-principle</td><td>1</td><td>7</td><td>Kernel deliberately close to unusable alone; no default policy values in the kernel; readers supply a starter profile</td></tr><tr><td>EL-buildprep</td><td>2</td><td>7, 8</td><td>All eight design items approved by the owner</td></tr><tr><td>EL-views</td><td>3</td><td>8, 9, 9</td><td>Label packs: 8 roots + inflection templates + optional idioms; resolution order; held by readers</td></tr><tr><td>EL-inputs</td><td>1</td><td>8</td><td>Clay v2 copied in as an input, with its conflict table against rounds 1-7</td></tr><tr><td>EL-modal</td><td>1</td><td>8</td><td>Kernel activation window flagged; first build must emit a trace and support a paced runner</td></tr><tr><td>EL-buildspec</td><td>1</td><td>8</td><td>Build specs 12-17 (roles to slots, names, quantities and scale, refusal codes, evidence contracts, policy pack); descriptor draft; 24 conformance vectors</td></tr></tbody></table></div></section></main>
+</table></div></section><section class="panel" role="tabpanel" id="iter" aria-labelledby="tab-iter" hidden><h1>Iterations</h1><p>Generated from <code>iterations.csv</code>. One row per element changed per round. <em>decided_by</em> is filled only when the owner decided. How this is kept: design note §17.</p><h2 id="iter-iterations-by-round">By round</h2><h3>Round 10 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-buildspec</td><td>added</td><td>spec-v0.1b.md: the consolidated v0.1b specification and coding baseline, written for the Stream section&#x27;s Spec tab; framing lines; header bit order and T1 check bits; body fields and slot types; batches; retire; GENESIS; trace vocabulary; ten choices for the owner to confirm</td><td></td><td></td></tr><tr><td>EL-views</td><td>added</td><td>handoff-braille-view-pack.md for another agent; the Braille set confirmed as a reader view pack, needing no kernel decision</td><td>owner</td><td></td></tr><tr><td>EL-process</td><td>changed</td><td>Rounds 8 and 9 committed and pushed (e40d375); exchanges.md row 31</td><td></td><td></td></tr><tr><td>EL-buildspec</td><td>decided</td><td>The ten choices in spec-v0.1b.md section 10 accepted</td><td>owner</td><td></td></tr></tbody></table></div><h3>Round 9 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-views</td><td>added</td><td>Glyph sets for the 128: Set A combinatory and Set B impressions (Braille block, U+2800 + byte); bullae and tokens comparison; family badges optional; view packs held by readers</td><td></td><td>Schmandt-Besserat token theory</td></tr><tr><td>EL-views</td><td>decided</td><td>Label packs: 8 roots + inflection templates + optional idioms; resolution order; held by readers</td><td>owner</td><td></td></tr><tr><td>EL-wire</td><td>decided</td><td>Text headers: T1 stored; readers offer compact T4c and complete T4f text headers (Q12)</td><td>owner</td><td></td></tr><tr><td>EL-process</td><td>changed</td><td>exchanges.md row 30</td><td></td><td></td></tr></tbody></table></div><h3>Round 8 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-views</td><td>added</td><td>Glyph primitives rethought: zero is unmarked; operators in/is/may/to as math symbols; one mark per 1 bit; phase corners; moves as glyph edits; 128 as an inflected verb system (8 roots + evidentiality, register, mood, person, aspect); views T1-T5</td><td></td><td>inputs/stream-in-clay-v2.html</td></tr><tr><td>EL-inputs</td><td>added</td><td>Clay v2 copied in as an input, with its conflict table against rounds 1-7</td><td></td><td></td></tr><tr><td>EL-modal</td><td>added</td><td>Kernel activation window flagged; first build must emit a trace and support a paced runner</td><td>owner</td><td></td></tr><tr><td>EL-buildspec</td><td>added</td><td>Build specs 12-17 (roles to slots, names, quantities and scale, refusal codes, evidence contracts, policy pack); descriptor draft; 24 conformance vectors</td><td>owner</td><td></td></tr><tr><td>EL-buildprep</td><td>decided</td><td>All eight design items approved by the owner</td><td>owner</td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>Trace and pacing in WP03 and WP12; new WP19b glyph view and activation window</td><td></td><td></td></tr><tr><td>EL-process</td><td>changed</td><td>exchanges.md rows 27-29</td><td></td><td></td></tr></tbody></table></div><h3>Round 7 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-decisions</td><td>decided</td><td>Owner accepted proposals overall: F/O meanings, class rule and intake, ownership forms A/B in kernel, 7-bit checked wire, batch before, second place refused, may&#x27;s operation named self-apply, phase lookup table now, two-byte layout, 14-bit delta, ACT end D0 end, v1 logs stay under v1</td><td>owner</td><td></td></tr><tr><td>EL-wire</td><td>added</td><td>Text-form options T1-T4 (open); time delta 14 bits with time anchors (decided)</td><td>owner</td><td></td></tr><tr><td>EL-principle</td><td>added</td><td>Kernel deliberately close to unusable alone; no default policy values in the kernel; readers supply a starter profile</td><td>owner</td><td></td></tr><tr><td>EL-buildprep</td><td>added</td><td>Design work before the first build (12-19), including the role-slot finding: slots exist (subject, object, kind, measure) but v0.1b roles were never mapped to them</td><td></td><td></td></tr><tr><td>EL-setup</td><td>changed</td><td>Setup-policy defaults reframed as the reader&#x27;s starter profile</td><td></td><td></td></tr></tbody></table></div><h3>Round 6 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-links</td><td>added</td><td>Two families of link: continuation (8-element monoid, use-once, commuting) and evidence (records, actuates, anticipates, realises, senses, under; contracts; reusable; order-dependent). F-flip monoid rejected; kept as a drift filter. Cost: checked only on lines with evidence links</td><td>owner</td><td>DIGEST step 11; relations-and-matrix; notes 16, 19 9</td></tr><tr><td>EL-pipeline</td><td>changed</td><td>Step 7 renamed &#x27;links&#x27;: continuation, evidence and begin/end checks</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D11 covers evidence-link contracts</td><td></td><td></td></tr><tr><td>EL-math</td><td>added</td><td>Monoid in plain terms with examples; evidence links as a second structure; why not extend the monoid; cost row</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Two kinds of pointing back: correcting entry vs supporting document</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>added</td><td>2.22 continuation and evidence links</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>added</td><td>WP09b evidence links</td><td></td><td></td></tr><tr><td>EL-process</td><td>changed</td><td>exchanges.md rows 20-25</td><td></td><td></td></tr></tbody></table></div><h3>Round 5 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-phase</td><td>corrected</td><td>Withdrew &#x27;may x {begin,end,sample} invalid&#x27;: grants can take time to take effect and permission state can be sampled; no fact-form invalid in advance; spans stay standing; one-off permissions are a use count; is example corrected</td><td></td><td>exchanges.md #18</td></tr><tr><td>EL-wire</td><td>added</td><td>Option A in full: two-byte &#x27;what + shape&#x27; layout carrying every v0.1 short-header field in 28 bits</td><td></td><td></td></tr><tr><td>EL-guards</td><td>changed</td><td>g_P now checks the workbook per cell, not a per-relation rule</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D2 wire is the two-byte form; invalid-forms clause removed</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q11 points to the two-byte form; Q12 printability added</td><td></td><td></td></tr><tr><td>EL-process</td><td>added</td><td>exchanges.md: owner questions and outcomes, back-recorded from 2026-11-29</td><td></td><td></td></tr><tr><td>EL-math</td><td>corrected</td><td>All 512 fact-forms allowed; two-byte storage; header table row</td><td></td><td></td></tr><tr><td>EL-overview</td><td>corrected</td><td>Every relation takes every phase; two bytes in the header</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>corrected</td><td>2.20 correction; 2.21 concrete two-byte form</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP04 two-byte layout; WP18 per-cell fact-form checks</td><td></td><td></td></tr></tbody></table></div><h3>Round 4 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-phase</td><td>added</td><td>Phase as (opens, closes); separation rule against D, M and not-yet; effect lands at instant and end; begin/end pairing; may x {begin,end,sample} invalid (96 of 512); ACT end = D0 end</td><td>owner</td><td>DIGEST step 10; notes 05, 06</td></tr><tr><td>EL-wire</td><td>added</td><td>Type in one byte: options A/B/C; proposed A (c in one byte, phase separate)</td><td></td><td></td></tr><tr><td>EL-guards</td><td>changed</td><td>Added g_P (phase valid for relation; end cites an in-progress begin)</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D2 phase space and 9-bit query key; D11 pairing; pipeline step 7</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q10 phase numbering; Q11 type byte; D-02 supported by the separation rule</td><td></td><td></td></tr><tr><td>EL-math</td><td>changed</td><td>Phase lattice, 512 vs 128, 416 valid forms</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Phase explained as two questions; 512 and 416</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>changed</td><td>Added 2.20 phase and 2.21 type byte</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP04 type byte and phase table; WP09 pairing; WP18 invalid fact-forms and phase names</td><td></td><td></td></tr></tbody></table></div><h3>Round 3 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-bits</td><td>decided</td><td>Direction renamed v0.2 -&gt; v0.1b</td><td>owner</td><td></td></tr><tr><td>EL-wire</td><td>changed</td><td>Default wire.type = 7 bits checked to keep header-only filtering on every bit; 6 bits kept as a compact profile</td><td></td><td></td></tr><tr><td>EL-derive</td><td>changed</td><td>F, S, O derivable and, by default, stored and checked</td><td></td><td></td></tr><tr><td>EL-relops</td><td>added</td><td>Relations as four operations with laws; effect-law self-check; unfolding order; operational reading of each bit; observed and authoritative partitions</td><td></td><td>note 08; DIGEST 3; note 16 9; note 06; mark-boundary</td></tr><tr><td>EL-stage0</td><td>changed</td><td>D1 no longer lists relations; D13 defines four operations; start-up step 0.3b</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q5 proposed default; Q8 answered; Q9 added (operation behind may)</td><td></td><td></td></tr><tr><td>EL-lineage</td><td>added</td><td>Lineage against notes 06, 08, 16, DIGEST and mark-boundary</td><td></td><td></td></tr><tr><td>EL-process</td><td>added</td><td>Iteration recording: element ids, iterations.csv, snapshots, commits, Iterations tab</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP03 effect-law self-check; WP04 default wire; WP07 partitions; WP11 effects as operations</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Header carries all six answers; three are checked</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>changed</td><td>Added relations as operations, wire default, partitions; 2.6 revised</td><td></td><td></td></tr><tr><td>EL-math</td><td>changed</td><td>Stored-and-checked default; effect laws section; header table default</td><td></td><td></td></tr></tbody></table></div><h3>Round 2 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-kinds</td><td>corrected</td><td>Class by origin withdrawn: money and kWh both enter as declared holdings. Intake from outside:&lt;unit&gt;; class by location or move; seed kind item</td><td></td><td></td></tr><tr><td>EL-derive</td><td>changed</td><td>Added name resolution (2.1)</td><td></td><td></td></tr><tr><td>EL-wire</td><td>added</td><td>v0.1 vs new type-bit budget; v0.1 stores M and D twice</td><td></td><td>bitpack-header-draft-v0.1</td></tr><tr><td>EL-stage0</td><td>decided</td><td>Printing the start-up into a log is an audit option, off by default</td><td>owner</td><td></td></tr><tr><td>EL-workplan</td><td>added</td><td>Technical work plan: 25 work packages, milestones, assembly/C/Python appendices</td><td></td><td></td></tr><tr><td>EL-overview</td><td>added</td><td>System overview</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>added</td><td>Design rationale</td><td></td><td></td></tr><tr><td>EL-math</td><td>added</td><td>Mathematics</td><td></td><td></td></tr></tbody></table></div><h3>Round 1 · 2026-11-30</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-bits</td><td>added</td><td>One meaning per bit, the same for every relation</td><td></td><td></td></tr><tr><td>EL-derive</td><td>added</td><td>F, S, O derived from roles and state; 6-bit stored type</td><td></td><td>DERIVE-CONTEXT-V2 report</td></tr><tr><td>EL-laws</td><td>added</td><td>mu/nu/sigma bit laws, citation checks, state laws</td><td></td><td></td></tr><tr><td>EL-pipeline</td><td>added</td><td>Ten-step reading pipeline; open replays through admission</td><td></td><td></td></tr><tr><td>EL-guards</td><td>added</td><td>Guards as an ordered conjunction; packs only add conditions</td><td></td><td></td></tr><tr><td>EL-births</td><td>added</td><td>Births by first mention; role defaults; principals self-owned</td><td></td><td></td></tr><tr><td>EL-kinds</td><td>added</td><td>Unit symbols as kinds; class by origin; trait bitset; tags as boundaries</td><td></td><td></td></tr><tr><td>EL-transfers</td><td>added</td><td>One line per transfer; push/pull = O; holds = M; reversal = D</td><td></td><td>TigerBeetle; REA</td></tr><tr><td>EL-ownership</td><td>added</td><td>Four ownership forms; notification classes from bits</td><td></td><td></td></tr><tr><td>EL-indexes</td><td>added</td><td>No scans: births are resolution misses; append-only indexes; checkpoints</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>added</td><td>Stage 0 definitions D1-D16 and start-up sequence</td><td></td><td></td></tr><tr><td>EL-setup</td><td>added</td><td>Two required lines; conditional setup; setup policies with strict modes</td><td></td><td></td></tr><tr><td>EL-kernel-math</td><td>added</td><td>Consequences for kernel mathematics; proof obligations</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>added</td><td>Effects on D-01/02/03/05/11; open questions</td><td></td><td></td></tr></tbody></table></div><h2 id="iter-iterations-by-element">By element</h2><div class="tw"><table><thead><tr><th>Element</th><th>Iterations</th><th>Rounds</th><th>Latest change</th></tr></thead><tbody><tr><td>EL-bits</td><td>2</td><td>1, 3</td><td>Direction renamed v0.2 -&gt; v0.1b</td></tr><tr><td>EL-derive</td><td>3</td><td>1, 2, 3</td><td>F, S, O derivable and, by default, stored and checked</td></tr><tr><td>EL-laws</td><td>1</td><td>1</td><td>mu/nu/sigma bit laws, citation checks, state laws</td></tr><tr><td>EL-pipeline</td><td>2</td><td>1, 6</td><td>Step 7 renamed &#x27;links&#x27;: continuation, evidence and begin/end checks</td></tr><tr><td>EL-guards</td><td>3</td><td>1, 4, 5</td><td>g_P now checks the workbook per cell, not a per-relation rule</td></tr><tr><td>EL-births</td><td>1</td><td>1</td><td>Births by first mention; role defaults; principals self-owned</td></tr><tr><td>EL-kinds</td><td>2</td><td>1, 2</td><td>Class by origin withdrawn: money and kWh both enter as declared holdings. Intake from outside:&lt;unit&gt;; class by location or move; seed kind item</td></tr><tr><td>EL-transfers</td><td>1</td><td>1</td><td>One line per transfer; push/pull = O; holds = M; reversal = D</td></tr><tr><td>EL-ownership</td><td>1</td><td>1</td><td>Four ownership forms; notification classes from bits</td></tr><tr><td>EL-indexes</td><td>1</td><td>1</td><td>No scans: births are resolution misses; append-only indexes; checkpoints</td></tr><tr><td>EL-stage0</td><td>6</td><td>1, 2, 3, 4, 5, 6</td><td>D11 covers evidence-link contracts</td></tr><tr><td>EL-setup</td><td>2</td><td>1, 7</td><td>Setup-policy defaults reframed as the reader&#x27;s starter profile</td></tr><tr><td>EL-kernel-math</td><td>1</td><td>1</td><td>Consequences for kernel mathematics; proof obligations</td></tr><tr><td>EL-decisions</td><td>5</td><td>1, 3, 4, 5, 7</td><td>Owner accepted proposals overall: F/O meanings, class rule and intake, ownership forms A/B in kernel, 7-bit checked wire, batch before, second place refused, may&#x27;s operation named self-apply, phase lookup table now, two-byte layout, 14-bit delta, ACT end D0 end, v1 logs stay under v1</td></tr><tr><td>EL-wire</td><td>6</td><td>2, 3, 4, 5, 7, 9</td><td>Text headers: T1 stored; readers offer compact T4c and complete T4f text headers (Q12)</td></tr><tr><td>EL-workplan</td><td>6</td><td>2, 3, 4, 5, 6, 8</td><td>Trace and pacing in WP03 and WP12; new WP19b glyph view and activation window</td></tr><tr><td>EL-overview</td><td>5</td><td>2, 3, 4, 5, 6</td><td>Two kinds of pointing back: correcting entry vs supporting document</td></tr><tr><td>EL-rationale</td><td>5</td><td>2, 3, 4, 5, 6</td><td>2.22 continuation and evidence links</td></tr><tr><td>EL-math</td><td>5</td><td>2, 3, 4, 5, 6</td><td>Monoid in plain terms with examples; evidence links as a second structure; why not extend the monoid; cost row</td></tr><tr><td>EL-relops</td><td>1</td><td>3</td><td>Relations as four operations with laws; effect-law self-check; unfolding order; operational reading of each bit; observed and authoritative partitions</td></tr><tr><td>EL-lineage</td><td>1</td><td>3</td><td>Lineage against notes 06, 08, 16, DIGEST and mark-boundary</td></tr><tr><td>EL-process</td><td>6</td><td>3, 5, 6, 8, 9, 10</td><td>Rounds 8 and 9 committed and pushed (e40d375); exchanges.md row 31</td></tr><tr><td>EL-phase</td><td>2</td><td>4, 5</td><td>Withdrew &#x27;may x {begin,end,sample} invalid&#x27;: grants can take time to take effect and permission state can be sampled; no fact-form invalid in advance; spans stay standing; one-off permissions are a use count; is example corrected</td></tr><tr><td>EL-links</td><td>1</td><td>6</td><td>Two families of link: continuation (8-element monoid, use-once, commuting) and evidence (records, actuates, anticipates, realises, senses, under; contracts; reusable; order-dependent). F-flip monoid rejected; kept as a drift filter. Cost: checked only on lines with evidence links</td></tr><tr><td>EL-principle</td><td>1</td><td>7</td><td>Kernel deliberately close to unusable alone; no default policy values in the kernel; readers supply a starter profile</td></tr><tr><td>EL-buildprep</td><td>2</td><td>7, 8</td><td>All eight design items approved by the owner</td></tr><tr><td>EL-views</td><td>4</td><td>8, 9, 9, 10</td><td>handoff-braille-view-pack.md for another agent; the Braille set confirmed as a reader view pack, needing no kernel decision</td></tr><tr><td>EL-inputs</td><td>1</td><td>8</td><td>Clay v2 copied in as an input, with its conflict table against rounds 1-7</td></tr><tr><td>EL-modal</td><td>1</td><td>8</td><td>Kernel activation window flagged; first build must emit a trace and support a paced runner</td></tr><tr><td>EL-buildspec</td><td>3</td><td>8, 10, 10</td><td>The ten choices in spec-v0.1b.md section 10 accepted</td></tr></tbody></table></div></section></main>
 <script>
 (function(){
- var keys=['note', 'plan', 'overview', 'rationale', 'math', 'glyphs', 'glyphsets', 'specs', 'descriptor', 'exchanges', 'iter'];
+ var keys=['spec', 'note', 'plan', 'overview', 'rationale', 'math', 'glyphs', 'glyphsets', 'specs', 'descriptor', 'exchanges', 'iter'];
  function show(h){
    var k=(h||'').replace('#',''), key=keys.indexOf(k)>=0?k:(keys.filter(function(x){return k.indexOf(x+'-')===0})[0]||keys[0]);
    keys.forEach(function(x){var p=document.getElementById(x),t=document.getElementById('tab-'+x);p.hidden=(x!==key);t.setAttribute('aria-selected',x===key?'true':'false')});
