@@ -688,9 +688,14 @@ class Reader:
                 raise Refusal(601, "settling goes from pending to committed")
             if d & 16 and bool(d & 8) != (actor != t.actor):
                 raise Refusal(601, "a settlement flips O exactly when the other party records it")
+            for key in ("s", "o", "k"):
+                if key in t.slots and slots.get(key) != t.slots.get(key):
+                    raise Refusal(601, f"a continuation names the same {key} as #{t.pos} ({t.slots.get(key)})")
             if d & 16:
                 if t.kind != "pending" or t.state != "live":
                     raise Refusal(602, f"#{t.pos} is not an open pending item")
+                if rel == "to" and "m" in t.body and b.get("m") != t.body["m"]:
+                    raise Refusal(601, f"settling #{t.pos} posts its amount, {t.body['m']}")
                 link = "settle"
             elif d & 1 and D == 1:
                 if t.kind != "establishment" or t.state != "live":
@@ -789,14 +794,39 @@ class Reader:
         # Granting and revoking need authority over what is granted over, whoever the holder is:
         # a holder granting to themselves (O = 0) must not bypass the check.
         if rel == "may" and committed and D == 0:
+            uses = b.get("uses")
+            if uses is not None and (not isinstance(uses, int) or isinstance(uses, bool) or uses < 1):
+                raise Refusal(704, "uses is a positive whole number")
+            valid = b.get("valid") or {}
+            if not isinstance(valid, dict) or set(valid) - {"from", "until"} or \
+                    any(not isinstance(x, int) or isinstance(x, bool) for x in valid.values()):
+                raise Refusal(704, "valid is {from, until} in whole seconds")
             res, used_grant = self._holds(actor, slots.get("o"), b.get("k") or [], limit, births)
             if res == "none":
                 raise Refusal(705, f"{actor} has no authority over {slots.get('o')}")
             if res == "exceeds":
                 raise Refusal(707, "this exceeds what the granter holds")
+            if used_grant is not None:          # re-granting under a grant: must be allowed, and is capped
+                if 12 not in used_grant["actions"] and "grant" not in used_grant["actions"]:
+                    raise Refusal(707, "re-granting needs the grant action (12 or 'grant') in the granter's own grant")
+                if used_grant.get("uses") is not None and (uses is None or uses > used_grant["uses"]):
+                    raise Refusal(707, f"uses may not exceed the granter's remaining {used_grant['uses']}")
+                pv = used_grant.get("valid") or {}
+                if "until" in pv and ("until" not in valid or valid["until"] > pv["until"]):
+                    raise Refusal(707, "validity may not outlast the granter's")
+                if "from" in pv and valid.get("from", pv["from"]) < pv["from"]:
+                    raise Refusal(707, "validity may not start before the granter's")
         if rel == "may" and D == 1 and link == "undo":
-            if not (self._is_root(actor) or target.actor == actor or self._owns(actor, slots.get("o"), births)):
+            if not (self._is_root(actor) or target.actor == actor or self._owns(actor, target.slots.get("o"), {})):
                 raise Refusal(705, "only the granter, the owner or a root may revoke")
+        if rel == "to" and D == 1 and link == "undo":
+            debited = target.slots.get("o")
+            if not (self._is_root(actor) or self._owns(actor, debited, {})
+                    or self._holds(actor, debited, ["pull"], parse_qty(target.body["m"]), {})[0] == "ok"):
+                raise Refusal(705, f"reversing takes from {debited}, which needs its owner's authority")
+        # 3: only a root may make a book an issuer (an issuer can create quantities)
+        if rel == "is" and slots.get("o") == "thing:issuer" and not self._is_root(actor):
+            raise Refusal(705, "only a root may declare an issuer")
         # Putting even one's own member into someone else's boundary needs that boundary's authority.
         if rel == "in" and committed and D == 0 and "o" in slots and not self._is_root(actor) \
                 and not self._owns(actor, slots["o"], births):

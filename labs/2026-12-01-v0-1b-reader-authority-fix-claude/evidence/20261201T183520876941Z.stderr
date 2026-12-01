@@ -1,0 +1,15 @@
+......................F................
+======================================================================
+FAIL: test_reversing_needs_authority_over_the_debited_book (test_kernel_full.Security.test_reversing_needs_authority_over_the_debited_book)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/v01b-reader/tests/test_kernel_full.py", line 194, in test_reversing_needs_authority_over_the_debited_book
+    self.refused(705, to("book:ops", "book:acme", "10.00", D=1, cites=6, rec="actor:alice"))
+  File "<work>/experiments/v01b-reader/tests/test_kernel_full.py", line 49, in refused
+    self.assertFalse(res[-1].accepted)
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.399s
+
+FAILED (failures=1)

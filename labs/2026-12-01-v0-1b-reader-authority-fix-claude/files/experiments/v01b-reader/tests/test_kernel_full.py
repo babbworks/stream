@@ -177,6 +177,38 @@ class Security(Base):
         self.refused(601, to("book:ops", "book:acme", "50.00", M=1, retire=4, rec="actor:alice"))  # O differs, so the position does
         self.ok(to("book:ops", "book:acme", "50.00", M=1, retire=4, reason="cancelled"))
 
+    def test_undo_must_match_the_cited_entry(self):
+        self.ok(to("book:ops", "book:acme", "100.00"))                                     # 3
+        self.refused(601, to("book:ops", "book:other", "100.00", D=1, cites=3))
+
+    def test_settle_must_match_the_hold(self):
+        self.ok(to("book:ops", "book:acme", "50.00", M=1))                                 # 3
+        self.refused(601, to("book:ops", "book:acme", "500.00", cites=3))
+        self.refused(601, to("book:ops", "book:elsewhere", "50.00", cites=3))
+
+    def test_reversing_needs_authority_over_the_debited_book(self):
+        self.ok(may("actor:alice", "log:t", ["record"]))                                   # 3
+        self.ok(may("actor:alice", "book:ops", [14, 15]))                                  # 4 alice may pay from / reverse on ops
+        self.ok({"R": "in", "D": 0, "M": 0, "phase": "instant", "rec": OWN, "s": "x", "o": "team:t"})  # 5 filler
+        self.ok(to("book:ops", "book:acme", "10.00", rec="actor:alice"))                   # 6 alice pays acme (owner's book)
+        self.refused(705, to("book:ops", "book:acme", "10.00", D=1, cites=6, rec="actor:alice"))
+
+    def test_only_root_declares_issuer(self):
+        self.ok(may("actor:alice", "log:t", ["record"]))
+        self.refused(705, {"R": "is", "D": 0, "M": 0, "phase": "instant", "rec": "actor:alice", "s": "book:mint", "o": "issuer", "m": "true"})
+
+    def test_regrant_needs_delegation_and_is_capped(self):
+        self.ok(may("actor:alice", "log:t", ["record"]))                                   # 3
+        self.ok(may("actor:bob", "log:t", ["record"]))                                     # 4
+        self.ok(may("actor:alice", "book:ops", [14], m="100.00", uses=3))                  # 5 no delegation right
+        self.refused(707, may("actor:bob", "book:ops", [14], m="10.00", uses=1, rec="actor:alice"))
+        self.ok(may("actor:carol", "log:t", ["record"]))                                   # 7
+        self.ok(may("actor:carol", "book:ops", [12, 14], m="100.00", uses=2))              # 8 may delegate, 2 uses
+        self.refused(707, may("actor:bob", "book:ops", [14], m="10.00", uses=5, rec="actor:carol"))
+        self.refused(707, may("actor:bob", "book:ops", [14], m="10.00", rec="actor:carol"))
+        self.ok(may("actor:bob", "book:ops", [14], m="10.00", uses=1, rec="actor:carol"))
+        self.refused(704, may("actor:dan", "book:ops", [14], uses=-1))
+
     def test_time_cannot_go_backwards(self):
         self.log.anchor(500)
         with self.assertRaises(LogError) as e:
