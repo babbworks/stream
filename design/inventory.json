@@ -38,7 +38,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "9f024f1490ed55ae2a4ae38b84a4136bbb79ec69cfedcbc3ff26ab2d3bf42913",
+      "sha256": "5ed0b7875bd9bcd691fd16f1c6168d751ee961273b7198f71ab10b146dfbb039",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1720,7 +1720,7 @@
     },
     {
       "path": "spec/versions/README.md",
-      "sha256": "5f40c1f3994eaf14218f55cc622745098d2b7e298cc7ce95fddd6bf85128f44b",
+      "sha256": "de3b5152559672e4dbe3496629a13d0a52a0b49d22e84495096f8522cab81cd2",
       "status": "unreviewed",
       "posts": [],
       "disposition": null

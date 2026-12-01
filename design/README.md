@@ -20,6 +20,7 @@ copies of these files and is never where they are edited.
 | `dispositions.json` | Why each assessed file that is not published is held, linked or used as data |
 | `inventory.json` | Generated list of tracked files outside `design/`, with hashes and publication status |
 | `register/` | Element index, authors and tools (more tables are planned, below) |
+| `../spec/versions/` | The register of spec versions and subversions and the spec texts; see its README. Checked by `design/tools/spec_register.py` |
 | `specs/`, `plans/` | Approved designs for the record's own tooling, and how to build them |
 | `tools/record.py` | Builds the element index; creates, checks and publishes labs |
 | `tools/stream-inventory.py` | Writes the inventory |
