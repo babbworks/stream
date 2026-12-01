@@ -135,10 +135,11 @@ Decided by the owner (`peers8862`) on 2026-11-29:
 - **v0a** replaces the earlier `v1` label. Nothing exists at v0 yet for it to be
   an alternative to.
 
-The prose still says "version 1" in many places, mostly meaning what the Rust
-build does, and has not yet been reworded. Quotations from
-`spec/kernel.descriptor` keep "version 1": changing the descriptor would make a
-new kernel.
+On 2026-12-01 the owner approved rewording the prose. Where "version 1" meant
+what the Rust build does, it now says "the 24 November Rust build". It still says
+"version 1" where it names the kernel or its descriptor, including quotations
+from `spec/kernel.descriptor`: changing the descriptor would make a new kernel.
+Headings that were reworded keep their earlier link addresses.
 
 ## Planned register
 
