@@ -652,7 +652,9 @@ class Reader:
                 raise Refusal(602, "retire: the entry is not an open pending or in-progress item")
             if t.c != c:
                 raise Refusal(601, "retire: must have the same position as the item it closes")
-            if not (actor == t.actor or self._is_root(actor) or self._owns(actor, slots["s"], births)):
+            if slots.get("s") != t.slots.get("s"):
+                raise Refusal(601, "retire: the subject must match the item it closes")
+            if not (actor == t.actor or self._is_root(actor) or self._owns(actor, t.slots.get("s"), {})):
                 raise Refusal(705, "retire: no authority to close this item")
             self._guard_rights(rec, actor, births)
             self.sym.update(births)

@@ -170,6 +170,13 @@ class Security(Base):
         self.ok(may("actor:bob", "book:ops", [14], m="10.00"))               # 5
         self.refused(705, may("actor:bob", "book:ops", [14], D=1, cites=5, m="10.00", rec="actor:alice"))
 
+    def test_no_retiring_anothers_item(self):
+        self.ok(may("actor:alice", "log:t", ["record"]))                                  # 3
+        self.ok(to("book:ops", "book:acme", "50.00", M=1))                                # 4: owner's hold
+        self.refused(601, to("book:alice", "book:acme", "50.00", M=1, retire=4, rec="actor:alice"))
+        self.refused(601, to("book:ops", "book:acme", "50.00", M=1, retire=4, rec="actor:alice"))  # O differs, so the position does
+        self.ok(to("book:ops", "book:acme", "50.00", M=1, retire=4, reason="cancelled"))
+
     def test_time_cannot_go_backwards(self):
         self.log.anchor(500)
         with self.assertRaises(LogError) as e:
