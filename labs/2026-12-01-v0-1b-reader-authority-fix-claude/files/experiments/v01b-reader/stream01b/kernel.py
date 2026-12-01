@@ -819,11 +819,13 @@ class Reader:
         if rel == "may" and D == 1 and link == "undo":
             if not (self._is_root(actor) or target.actor == actor or self._owns(actor, target.slots.get("o"), {})):
                 raise Refusal(705, "only the granter, the owner or a root may revoke")
+        debit_grant = None
         if rel == "to" and D == 1 and link == "undo":
             debited = target.slots.get("o")
-            if not (self._is_root(actor) or self._owns(actor, debited, {})
-                    or self._holds(actor, debited, ["pull"], parse_qty(target.body["m"]), {})[0] == "ok"):
-                raise Refusal(705, f"reversing takes from {debited}, which needs its owner's authority")
+            if not (self._is_root(actor) or self._owns(actor, debited, {})):
+                res_d, debit_grant = self._holds(actor, debited, ["pull"], parse_qty(target.body["m"]), {})
+                if res_d != "ok":
+                    raise Refusal(705, f"reversing takes from {debited}, which needs its owner's authority")
         # 3: only a root may make a book an issuer (an issuer can create quantities)
         if rel == "is" and slots.get("o") == "thing:issuer" and not self._is_root(actor):
             raise Refusal(705, "only a root may declare an issuer")
@@ -851,6 +853,8 @@ class Reader:
                 raise Refusal(705, f"{actor} has no authority over {slots.get('o') if rel in ('may', 'in') else slots['s']}")
             if res == "exceeds":
                 raise Refusal(707, "this exceeds what the granter holds")
+        if debit_grant is not None:
+            used_grant = debit_grant        # a reversal paid for by a grant spends one of its uses
         if under is not None:
             g = next((x for x in self.grants if x["pos"] == under), None)
             if g is None or g["holder"] != actor or not self._grant_live(g):
@@ -878,8 +882,13 @@ class Reader:
                 if kind_ == "actuates":
                     self.used.add(("actuates", p))
         if used_grant is not None and used_grant.get("uses") is not None:
-            used_grant["uses"] -= 1
-            item.effects.append(f"used grant #{used_grant['pos']} ({used_grant['uses']} uses left)")
+            if rel == "may" and D == 0 and M == 0 and h.phase in ("instant", "end"):
+                # re-granting carves the child's uses out of the parent: uses are never multiplied
+                used_grant["uses"] -= b["uses"]
+                item.effects.append(f"{b['uses']} uses carved out of grant #{used_grant['pos']} ({used_grant['uses']} left)")
+            else:
+                used_grant["uses"] -= 1
+                item.effects.append(f"used grant #{used_grant['pos']} ({used_grant['uses']} uses left)")
         if h.phase == "sample":
             self.readings.append({"pos": self.n, "rel": rel, "slots": dict(slots), "value": b.get("m"),
                                   "part": part, "time": str(self.time) if self.time is not None else None})

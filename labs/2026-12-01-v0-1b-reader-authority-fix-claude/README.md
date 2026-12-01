@@ -11,7 +11,8 @@ Does checking authority on the target (not the holder), together with stricter t
 - The rule that O flips when the other party records now applies to settlements only (it had blocked legitimate revocations by an owner or root).
 - `retire` now requires the subject to match the item it closes and checks authority against that item (a second automated finding: it had checked the new entry's own subject).
 - A third round of automated findings, all fixed: an undo or settlement must name the same parties and unit as the entry it cites (a settlement posts the held amount); revoking checks authority against the revoked grant; reversing a transfer needs authority over the book money leaves; only a root may declare an issuer; re-granting needs the grant action (12 or `grant`) and is capped by the parent's remaining uses, limit and validity; `uses` and `valid` are type-checked.
-- `experiments/v01b-reader/stream01b/kernel.py`, `tests/test_kernel_full.py` (11 new tests), `README.md`. 39 tests and 24 of 24 vectors pass.
+- A fourth round: a reversal authorised by a grant spends one of its uses, and re-granting carves the child's uses out of the parent, so uses can never be multiplied by delegating.
+- `experiments/v01b-reader/stream01b/kernel.py`, `tests/test_kernel_full.py` (12 new tests), `README.md`. 40 tests and 24 of 24 vectors pass.
 
 ## What was learned
 

@@ -206,8 +206,21 @@ class Security(Base):
         self.ok(may("actor:carol", "book:ops", [12, 14], m="100.00", uses=2))              # 8 may delegate, 2 uses
         self.refused(707, may("actor:bob", "book:ops", [14], m="10.00", uses=5, rec="actor:carol"))
         self.refused(707, may("actor:bob", "book:ops", [14], m="10.00", rec="actor:carol"))
-        self.ok(may("actor:bob", "book:ops", [14], m="10.00", uses=1, rec="actor:carol"))
+        self.ok(may("actor:bob", "book:ops", [14], m="10.00", uses=1, rec="actor:carol"))   # carves 1 of carol's 2
+        self.ok(may("actor:dan", "log:t", ["record"]))
+        self.ok(may("actor:dan", "book:ops", [14], m="10.00", uses=1, rec="actor:carol"))   # carves the last one
+        self.refused(705, may("actor:erin", "book:ops", [14], m="10.00", uses=1, rec="actor:carol"))   # carol's grant is used up
         self.refused(704, may("actor:dan", "book:ops", [14], uses=-1))
+
+    def test_reversal_under_a_grant_spends_a_use(self):
+        self.ok(may("actor:alice", "log:t", ["record"]))                                   # 3
+        self.ok(to("book:ops", "book:acme", "1.00"))                                       # 4 acme is the owner's
+        self.ok(may("actor:alice", "book:ops", [14, 15]))                                  # 5
+        self.ok(may("actor:alice", "book:acme", ["pull"], m="100.00", uses=1))             # 6 one pull from acme
+        self.ok(to("book:ops", "book:acme", "10.00", rec="actor:alice"))                   # 7
+        self.ok(to("book:ops", "book:acme", "10.00", rec="actor:alice"))                   # 8
+        self.ok(to("book:ops", "book:acme", "10.00", D=1, cites=7, rec="actor:alice"))     # spends the use
+        self.refused(705, to("book:ops", "book:acme", "10.00", D=1, cites=8, rec="actor:alice"))
 
     def test_time_cannot_go_backwards(self):
         self.log.anchor(500)
