@@ -960,6 +960,27 @@
       "disposition": null
     },
     {
+      "path": "docs/labs/lab-pages/2026-11-29-unfolding-kernel-muse.html",
+      "sha256": "fc4dc94fcc48aee939798dbc612399caa7453f4a06bb5bde11d8c60a9db1adb5",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/labs/lab-pages/2026-11-30-primitives-verbs-lineage-muse.html",
+      "sha256": "f3f1f2590b5d4f69d28a46e13870086210a01b1a36002b422a1733a360eb7d81",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/labs/lab-pages/index.html",
+      "sha256": "562eef6be3ef09f96e87cb3e1650771d5f99a157063211009b27ced0af418cb2",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "docs/labs/stream-128-positions-explorer.html",
       "sha256": "2d53f099fb59a638d2fd2f7fa973bb63ab00b63f7b16f085e02820a0d69abde3",
       "status": "deferred-labs",
@@ -1534,7 +1555,7 @@
     },
     {
       "path": "reports/2026-11-29-conversation-to-repository-continuity.md",
-      "sha256": "364882314a08f6114f92a9067be8e057d72d9a993c15baf16c92be99298a8756",
+      "sha256": "bf27660fcfe33d90813557cc2c633b56bd69a6d79386b60215614826996b10ad",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
