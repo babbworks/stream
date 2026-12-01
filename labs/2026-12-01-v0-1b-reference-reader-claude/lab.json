@@ -1,0 +1,100 @@
+{
+  "id": "2026-12-01-v0-1b-reference-reader-claude",
+  "title": "v0.1b reference reader",
+  "question": "Does a small Python reference reader, written against spec-v0.1b.md, pass the 24 v0.1b conformance vectors, and what does building it reveal about the spec?",
+  "author": "claude",
+  "created": "2026-12-01",
+  "kind": "changes",
+  "base": {
+    "commit": "588886fea040176683b68a1341c6951af605045d",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:experiments/v01b-reader/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/run_vectors.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/spec/SOURCES.sha256",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/spec/core-v0.1b.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/spec/kernel-descriptor-v0.1b.txt",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/spec/spec-v0.1b.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/__init__.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/canon.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/cli.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/header.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/names.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/vectors.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/views.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/writer.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/terminal.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/tests/test_reader.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
