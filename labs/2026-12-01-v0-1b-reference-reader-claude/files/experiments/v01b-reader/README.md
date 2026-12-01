@@ -11,8 +11,12 @@ Python, standard library only, written against `spec/spec-v0.1b.md` (copied from
 1. **Header bit count.** With the 14-bit delta the header fields fill all 30 bits of the 5 T1 symbols, so spec §3.2's two check bits don't fit (§3.1 also says 28). This build has no short-header check (as in v0.1; the seal detects damage). Owner to choose: keep the 14-bit delta and drop the check, or 12-bit delta plus check.
 2. `outside` should be listed as a reserved kind (a book kind owned by the roots).
 3. A name is a principal because of the slot it fills (holder, recorder, source), not its prefix (`actor:` is a kind name). The spec should say so.
-4. After reopening a log, refusal framing lines must count as positions (spec §2.3); the terminal's replay doesn't yet, so a later entry can reuse a refused position.
+4. After reopening a log, refusal framing lines must count as positions (spec §2.3). **Fixed:** replay now advances to the refused position.
+
+## Built since the first commit
+
+- `retire`: closes a pending or in-progress item with the same position (releases a hold's reservation); a second retire is refused 602.
 
 ## Not built yet
 
-Batches, `retire`, the extended header, seal and segment verification, evidence kinds other than `records` (checked only loosely), delegation depth, issuer declarations, policy packs by BIND, the paced runner (the trace exists).
+Batches, the extended header, seal and segment verification, evidence kinds other than `records` (checked only loosely), delegation depth, issuer declarations, policy packs by BIND, the paced runner (the trace exists).

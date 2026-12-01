@@ -189,6 +189,12 @@ class Reader:
     def _framing(self, line):
         parts = line.split(" ")
         kind = parts[1] if len(parts) > 1 else ""
+        if kind == "refused":
+            # a refused entry keeps its position (spec §2.3)
+            f = dict(p.split("=", 1) for p in parts[2:] if "=" in p)
+            pos = int(f["pos"])
+            self.n = max(self.n, pos)
+            self.refusals[pos] = (f.get("digest"), int(f.get("code", 0)))
         self._ev(f"framing.{kind}", line=line)
 
     def refuse_unencodable(self, body_text, code, reason):
@@ -419,6 +425,26 @@ class Reader:
         if (F, S, O) != (h.F, h.S, h.O):
             raise Refusal(500, f"stored F,S,O {h.F},{h.S},{h.O} but derived {F},{S},{O}")
         c = h.c
+
+        # retire (§4.1, §5.5): close a pending or in-progress item, with no other effect
+        if "retire" in b:
+            t = self.items.get(b["retire"])
+            if not t:
+                raise Refusal(600, "retire target unknown")
+            if t.kind not in ("pending", "inprogress") or t.state != "live":
+                raise Refusal(602, "retire target is not an open pending or in-progress item")
+            if t.c != c:
+                raise Refusal(601, "retire must have the same position as the item it closes")
+            if not (actor == t.actor or self._is_root(actor) or self._owner(slots["s"], births) == actor):
+                raise Refusal(705, "no authority to close this item")
+            self.sym.update(births)
+            t.state = "retired"
+            if t.kind == "pending" and REL[t.c >> 1 & 3] == "to":
+                key = (slots["s"], slots["k"])
+                self.reserved[key] = self.reserved.get(key, Decimal(0)) - _qty(t.body["m"])
+            self.items[self.n] = Item(self.n, c, h.phase, actor, b, kind="retire")
+            self._ev("retire", target=t.pos)
+            return Result(self.n, True, c=c, births=list(births))
 
         # links (§5.5)
         target = None

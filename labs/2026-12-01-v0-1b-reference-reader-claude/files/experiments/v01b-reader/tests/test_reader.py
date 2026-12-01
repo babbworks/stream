@@ -65,6 +65,43 @@ class Views(unittest.TestCase):
         self.assertEqual(views.reading(h), "pending transfer")
 
 
+class Behaviour(unittest.TestCase):
+    """Cases not yet in the shared vectors."""
+    def _log(self):
+        from stream01b.vectors import _packs
+        from stream01b import writer
+        by_hash, by_placeholder = _packs()
+        r = Reader(policy_resolver=by_hash.get)
+        g = {"genesis": {"clock": "ntp", "log": "log:t", "policy": by_placeholder["<starter-profile>"],
+                         "roots": ["actor:owner"], "seed": f"sha256:{r.K}", "time-unit": "1s", "tz": "UTC"},
+             "rec": "actor:owner"}
+        lines = [f"STREAM/1 kernel=sha256:{r.K}", writer.line_of(g)]
+        def to(m, M=0, **kw):
+            f = {"R": "to", "D": 0, "M": M, "phase": "instant", "stored": {"F": 0, "S": 0, "O": 0},
+                 "rec": "actor:owner", "s": "book:ops", "o": "book:acme", "k": "EUR", "m": m}
+            f.update(kw)
+            return writer.line_of(f)
+        return r, lines, to
+
+    def test_retire_releases_a_hold(self):
+        r, lines, to = self._log()
+        intake = to("500.00", s="outside:EUR", o="book:ops")
+        res = r.open(lines + [intake, to("100.00", M=1), to("100.00", M=1, retire=3)])
+        self.assertTrue(all(x.accepted for x in res), [(x.code, x.reason) for x in res])
+        self.assertEqual(sum(r.reserved.values()), 0)
+        res2 = r.submit(to("100.00", M=1, retire=3))
+        self.assertEqual(res2.code, 602)
+
+    def test_refused_position_kept_on_replay(self):
+        r, lines, to = self._log()
+        lines = lines + [to("1.00")]
+        res = r.open(lines)
+        self.assertEqual((res[-1].pos, res[-1].code), (2, 703))
+        r2, _, _ = self._log()
+        res2 = r2.open(lines[:2] + ["STREAM/1 refused pos=2 digest=x code=703", to("500.00", s="outside:EUR", o="book:ops")])
+        self.assertEqual(res2[-1].pos, 3)
+
+
 class Vectors(unittest.TestCase):
     def test_all(self):
         for line in VECTORS.read_text().splitlines():
