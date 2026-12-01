@@ -1,22 +1,60 @@
 # v0.1b reference reader (lab build)
 
-Python, standard library only, written against `spec/spec-v0.1b.md` (copied from lab `2026-11-30-v0-1b-direction-claude`; hashes in `spec/SOURCES.sha256`).
+A complete v0.1b kernel, a terminal, and a local web reader with a composer and a paced opening window. Python 3, standard library only. Written against `spec/spec-v0.1b.md` (copied from lab `2026-11-30-v0-1b-direction-claude`; hashes in `spec/SOURCES.sha256`).
 
-- `python3 -I run_vectors.py`: runs the 24 conformance vectors. **24 of 24 pass.**
-- `python3 -I -m unittest discover -s tests`: unit tests (header round-trip, canonical JSON, names, start-up laws and trace, views, vectors).
-- `python3 -I terminal.py init|add|show|trace LOG`: a small terminal; `show` prints each line as Set B cells, Set A glyphs, compact text and its reading; `trace` prints the kernel's event trace.
+## Run it
 
-## Findings from building (for the spec)
+```sh
+python3 -I terminal.py init shop.log --root actor:owner --log-name log:shop
+python3 -I terminal.py serve shop.log            # then open http://127.0.0.1:8765/
+python3 -I terminal.py add shop.log '{"R":"to","D":0,"M":0,"phase":"instant","rec":"actor:owner","s":"outside:EUR","o":"book:till","k":"EUR","m":"500.00"}'
+python3 -I terminal.py show shop.log             # every entry in every view, with what it did
+python3 -I terminal.py state shop.log            # books, grants, open items, members, values
+python3 -I terminal.py seal shop.log             # seal the segment
+python3 -I terminal.py --help                    # all commands
+```
 
-1. **Header bit count.** With the 14-bit delta the header fields fill all 30 bits of the 5 T1 symbols, so spec §3.2's two check bits don't fit (§3.1 also says 28). This build has no short-header check (as in v0.1; the seal detects damage). Owner to choose: keep the 14-bit delta and drop the check, or 12-bit delta plus check.
-2. `outside` should be listed as a reserved kind (a book kind owned by the roots).
-3. A name is a principal because of the slot it fills (holder, recorder, source), not its prefix (`actor:` is a kind name). The spec should say so.
-4. After reopening a log, refusal framing lines must count as positions (spec §2.3). **Fixed:** replay now advances to the refused position.
+You never choose F, S or O: the kernel works them out from the source, the subject's kind and its owner, and writes them into the header.
 
-## Built since the first commit
+## Checks
 
-- `retire`: closes a pending or in-progress item with the same position (releases a hold's reservation); a second retire is refused 602.
+- `python3 -I run_vectors.py`: the 24 shared conformance vectors. **24 of 24 pass.**
+- `python3 -I -m unittest discover -s tests`: **28 tests**: header codec (short and extended), canonical JSON, names, start-up laws, views, every vector, and the full kernel (seals and tampering, refused positions on replay, time anchors and validity windows, packs: policy tightening, aliases, workbook-invalid forms, refusal to loosen; issuer books; every evidence kind; use counts; grant chains and cascading revocation; batches; absences; derived bits), plus paced = unpaced.
 
-## Not built yet
+## What's here
 
-Batches, the extended header, seal and segment verification, evidence kinds other than `records` (checked only loosely), delegation depth, issuer declarations, policy packs by BIND, the paced runner (the trace exists).
+| File | What it does |
+|---|---|
+| `stream01b/kernel.py` | the kernel: framing lines, seals and chain, time anchors, GENESIS, packs, births, derivation, continuation and evidence links, retire, guards, effects, batches, trace |
+| `stream01b/header.py` | the 30-bit header and the extended header (absence codes, index, XOR check) in the T1 alphabet |
+| `stream01b/logfile.py` | a log on disk with its policy pack and adopted packs; append, preview (dry run), batch, anchor, seal, bind; fills in F, S, O |
+| `stream01b/model.py`, `labels.json` | everything a reader shows; the first label pack (8 roots, inflections, the fresh table's idioms) |
+| `stream01b/views.py` | compact and complete text, glyph Set A, Braille Set B, plain reading |
+| `stream01b/server.py`, `web/index.html` | the local reader (binds to 127.0.0.1 only; no login: one person, one machine) |
+| `stream01b/pacing.py` | the paced opening: the kernel waits at every trace event until the window asks for the next |
+| `stream01b/cli.py`, `terminal.py` | the terminal |
+
+## The web reader
+
+- **Log:** every position, filterable by relation, result, phase, mood, reported, undo, or text. Selecting an entry shows its seven bits, slots, actor and recorder, links both ways, what it did, every header view, and the stored line.
+- **State:** books (balance, reserved, available, observed, drift), memberships, open items, values, grants (with chains and liveness), readings, names.
+- **People:** the notifications each principal gets, by kind.
+- **128 positions:** the whole matrix as Braille cells and glyphs, shaded by how many phases have been logged; each position can be read or composed.
+- **Compose:** any of the 512 forms. Choose the act; fill the slots (with absences if needed); add links, evidence and extras; the kernel previews every keystroke (position, derived bits, births, accepted or the exact refusal). Batches are all-or-nothing. "Next unlogged form" steps through every permutation not yet in the log.
+- **Integrity:** kernel and chain, policies and packs (adopt a pack), seals, the full trace.
+- **Opening ⌐:** watch the kernel open the log, one step at a time, with the animation leading the pace.
+
+## Decisions made while building (for the spec)
+
+1. **Header check bits** (open, spec §10 item 11): built with the 14-bit delta and no short-header check.
+2. **Reported entries aren't balance-checked:** guards read the authoritative state, so a report can show a book going below zero in the observed state.
+3. **Issuer books** are declared by an `is` entry on the book: property `issuer`, value `"true"`, by the owner or a root. Resource units can never have an issuer.
+4. **Packs** are JSON objects: `pack` (name), `policy` (tighten-only), `aliases` (canonical name to canonical name), `classes` (kind to record/resource), `invalid` (a list of [position, phase]). They are stored beside the log by hash.
+5. **Grant chains:** a grant made by a non-root, non-owner records the grant it was made under; revoking that parent ends the child (the chain is traced under the step limit). Validity windows use the log's time; use counts are spent by acts marked `under`, or by pulls.
+6. **Batches** are read in order on a working copy and committed all or nothing. That matches "typed against the state before the batch" for every case except ownership changes inside a batch, which v0.1b has no operation for yet.
+7. **Several entries appended together** get a shared batch id automatically.
+8. A name is a principal because of its slot; `outside` is a reserved kind (both already folded into the spec in round 11).
+
+## Not built
+
+A faster second implementation; indexes and checkpoints at seals; `ownership.for-without-grant = offer` (treated as refuse); delegation depth as a field (chains are traced instead); a static, shareable export of the reader.

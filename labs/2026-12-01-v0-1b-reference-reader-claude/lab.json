@@ -67,7 +67,32 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/v01b-reader/stream01b/labels.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/logfile.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/model.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/v01b-reader/stream01b/names.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/pacing.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/server.py",
       "how": "changes",
       "auto": true
     },
@@ -82,12 +107,27 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/v01b-reader/stream01b/web/index.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/v01b-reader/stream01b/writer.py",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/v01b-reader/terminal.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/tests/test_kernel_full.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/tests/test_pacing.py",
       "how": "changes",
       "auto": true
     },

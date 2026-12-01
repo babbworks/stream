@@ -1,7 +1,7 @@
 """Write an entry line from structured fields (the form used in the vectors)."""
 from . import canon, header as hdr
 
-STRUCT_KEYS = {"R", "D", "M", "phase", "stored", "delta"}
+STRUCT_KEYS = {"R", "D", "M", "phase", "stored", "delta", "absent", "estimate"}
 REL_INDEX = {"in": 0, "is": 1, "may": 2, "to": 3}
 
 
@@ -18,9 +18,13 @@ def line_of(fields: dict) -> str:
         body = {k: v for k, v in fields.items()}
         h = hdr.Header(c=0, phase="instant", roles=(0, 0, 0, 0))
         return hdr.encode(h) + " " + canon.dumps(body)
-    st = fields["stored"]
+    st = fields.get("stored") or {"F": 1 if "src" in fields else 0, "S": 0, "O": 0}
     body = body_of(fields)
     c = hdr.position(st["F"], st["S"], fields["M"], st["O"], REL_INDEX[fields["R"]], fields["D"])
     roles = tuple(1 if key in body else 0 for key in "sokm")
-    h = hdr.Header(c=c, phase=fields["phase"], roles=roles, delta=fields.get("delta", 0))
+    absent = fields.get("absent") or {}
+    absence = tuple(hdr.ABSENCE_CODE[absent.get(key, "present")] for key in "sokm")
+    extended = 1 if any(absence) else 0
+    h = hdr.Header(c=c, phase=fields.get("phase", "instant"), roles=roles, delta=fields.get("delta", 0),
+                   estimate=1 if fields.get("estimate") else 0, extended=extended, absence=absence)
     return hdr.encode(h) + " " + canon.dumps(body)

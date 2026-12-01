@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STREAM v0.1b Reader</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Ctext y=%2213%22 font-size=%2214%22%3E%E2%8C%90%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f4ef; --panel:#fffdf9; --panel2:#efebe2; --ink:#1b1a17; --muted:#5d584f; --line:#d9d2c4;
+  --acc:#1f5d78; --acc2:#8a3b12; --ok:#2d6a3e; --bad:#9b2b1f; --warn:#8a6412;
+  --pend:#6b4fa0; --rep:#1f6f6a; --res:#7a5a1e;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, "DejaVu Sans Mono", monospace;
+  --glyph: "DejaVu Sans", "Noto Sans Symbols 2", "Noto Sans Math", "Segoe UI Symbol", "Apple Symbols", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121417; --panel:#1a1d21; --panel2:#23272d; --ink:#e9e6df; --muted:#a9a49a; --line:#343940;
+  --acc:#7ab8d4; --acc2:#e0915a; --ok:#7cc48d; --bad:#ef8a7c; --warn:#e3bd6a; --pend:#b49ae6; --rep:#6fcfc6; --res:#d7b06a;
+  color-scheme: dark}}
+:root[data-theme="dark"]{--bg:#121417; --panel:#1a1d21; --panel2:#23272d; --ink:#e9e6df; --muted:#a9a49a; --line:#343940;
+  --acc:#7ab8d4; --acc2:#e0915a; --ok:#7cc48d; --bad:#ef8a7c; --warn:#e3bd6a; --pend:#b49ae6; --rep:#6fcfc6; --res:#d7b06a; color-scheme: dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+a{color:var(--acc)}
+button,select,input,textarea{font:inherit;color:inherit}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:.35rem .7rem;cursor:pointer}
+button.primary{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:.3rem .45rem;min-width:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header.top{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.7rem max(16px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--panel)}
+header.top h1{font-size:1.15rem;margin:0}
+header.top .meta{color:var(--muted);font-size:.85rem;font-family:var(--mono)}
+.spacer{flex:1}
+nav[role=tablist]{display:flex;gap:.25rem;flex-wrap:wrap;padding:.5rem max(16px,env(safe-area-inset-left,0px)) 0;background:var(--panel);border-bottom:1px solid var(--line)}
+nav [role=tab]{border-radius:6px 6px 0 0;border-bottom:none;background:transparent;color:var(--muted)}
+nav [role=tab][aria-selected=true]{background:var(--bg);color:var(--ink);font-weight:600}
+main{padding:1rem max(16px,env(safe-area-inset-left,0px)) 3rem}
+section[role=tabpanel]{display:grid;gap:1rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem;min-width:0}
+.card h2{font-size:1rem;margin:.1rem 0 .6rem}
+.card h3{font-size:.92rem;margin:.8rem 0 .3rem;color:var(--muted)}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1rem;align-items:start}
+@media (max-width:980px){.split{grid-template-columns:minmax(0,1fr)}}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end}
+.filters label{display:grid;font-size:.8rem;color:var(--muted);gap:.15rem}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+tbody tr.row{cursor:pointer}
+tbody tr.row:hover,tbody tr.row[aria-selected=true]{background:var(--panel2)}
+.cells{font-family:var(--glyph);font-size:1.25rem;letter-spacing:.05em;white-space:nowrap}
+.glyph{font-family:var(--glyph);white-space:nowrap}
+.mono{font-family:var(--mono);font-size:.85rem;overflow-wrap:anywhere}
+.muted{color:var(--muted)}
+.pill{display:inline-block;padding:0 .45rem;border-radius:999px;font-size:.75rem;border:1px solid var(--line);white-space:nowrap}
+.pill.ok{color:var(--ok);border-color:var(--ok)} .pill.bad{color:var(--bad);border-color:var(--bad)}
+.pill.pend{color:var(--pend);border-color:var(--pend)} .pill.rep{color:var(--rep);border-color:var(--rep)}
+.pill.warn{color:var(--warn);border-color:var(--warn)}
+.bits{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.3rem}
+.bit{border:1px solid var(--line);border-radius:6px;padding:.3rem;text-align:center}
+.bit b{display:block;font-size:1.1rem}
+.bit small{display:block;color:var(--muted);font-size:.7rem;line-height:1.2}
+.bit.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.big{font-family:var(--glyph);font-size:2.4rem;line-height:1.1}
+dl.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.2rem .8rem;margin:0}
+dl.kv dt{color:var(--muted);font-size:.85rem} dl.kv dd{margin:0;overflow-wrap:anywhere}
+pre{background:var(--panel2);padding:.6rem;border-radius:6px;overflow-x:auto;font-size:.82rem;margin:0}
+.grid128{display:grid;grid-template-columns:auto repeat(8,minmax(0,1fr));gap:3px;font-size:.75rem}
+.grid128 .h{color:var(--muted);text-align:center;padding:.2rem;font-size:.72rem}
+.grid128 .rh{color:var(--muted);font-family:var(--mono);font-size:.68rem;align-self:center;padding-right:.3rem;white-space:nowrap}
+.cell{border:1px solid var(--line);border-radius:5px;padding:.25rem .15rem;text-align:center;background:var(--panel);min-width:0}
+.cell .b{font-family:var(--glyph);font-size:1.4rem;display:block;line-height:1.1}
+.cell .a{font-family:var(--glyph);font-size:.8rem;display:block}
+.cell .i{font-size:.62rem;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cell[data-cov="1"]{background:color-mix(in srgb,var(--ok) 12%,var(--panel))}
+.cell[data-cov="2"]{background:color-mix(in srgb,var(--ok) 24%,var(--panel))}
+.cell[data-cov="3"]{background:color-mix(in srgb,var(--ok) 36%,var(--panel))}
+.cell[data-cov="4"]{background:color-mix(in srgb,var(--ok) 50%,var(--panel))}
+.cell[aria-pressed=true]{outline:2px solid var(--acc2)}
+form.compose{display:grid;gap:.8rem}
+fieldset{border:1px solid var(--line);border-radius:8px;padding:.6rem .8rem;margin:0;min-width:0}
+legend{font-weight:600;font-size:.9rem;padding:0 .3rem}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.5rem}
+.row2 label,.field{display:grid;gap:.15rem;font-size:.82rem;color:var(--muted)}
+.row2 label > *,.field > *{color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:.3rem}
+.seg label{display:flex;gap:.3rem;align-items:center;border:1px solid var(--line);border-radius:6px;padding:.2rem .5rem;cursor:pointer;color:var(--ink);font-size:.88rem}
+.seg input{accent-color:var(--acc)}
+.hint{font-size:.8rem;color:var(--muted);margin:.2rem 0 0}
+.result{border-left:4px solid var(--line);padding:.5rem .8rem;background:var(--panel2);border-radius:0 6px 6px 0}
+.result.ok{border-color:var(--ok)} .result.bad{border-color:var(--bad)}
+.queue li{margin:.2rem 0}
+.notice{border-left:3px solid var(--acc);padding:.3rem .6rem;margin:.3rem 0;background:var(--panel2);border-radius:0 6px 6px 0}
+.notice.await{border-color:var(--pend)} .notice.undone{border-color:var(--bad)} .notice.reported{border-color:var(--rep)} .notice.answered{border-color:var(--ok)}
+.empty{color:var(--muted);font-style:italic}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* opening window */
+dialog.opening{width:min(980px,96vw);height:min(720px,92vh);border:1px solid var(--line);border-radius:14px;padding:0;background:#07090c;color:#dfe8ee;overflow:hidden}
+dialog.opening::backdrop{background:rgba(0,0,0,.6)}
+.op{display:grid;grid-template-rows:auto 1fr auto;height:100%}
+.op header{display:flex;gap:.6rem;align-items:center;padding:.6rem .9rem;border-bottom:1px solid #1c242c;font-size:.85rem}
+.op header button{background:#121a21;border-color:#233040;color:#cfe0ea}
+.op .stage{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,16rem);gap:0;min-height:0}
+.op .center{display:grid;place-items:center;position:relative;overflow:hidden}
+.op .mark{font-family:var(--glyph);font-size:clamp(4rem,14vw,9rem);color:#9fd3e8;opacity:.9;transition:all .6s ease;text-shadow:0 0 30px rgba(120,200,240,.35)}
+.op .caption{position:absolute;bottom:1.2rem;left:0;right:0;text-align:center;font-family:var(--mono);font-size:.8rem;color:#8fa5b2;padding:0 1rem}
+.op .sub{position:absolute;top:1rem;left:0;right:0;text-align:center;font-family:var(--glyph);font-size:1.1rem;color:#c9a46a;letter-spacing:.2em}
+.op .cloud{position:absolute;inset:0;display:grid;grid-template-columns:repeat(16,1fr);grid-template-rows:repeat(8,1fr);opacity:.0;transition:opacity .8s;pointer-events:none}
+.op .cloud span{font-family:var(--glyph);font-size:1.3rem;color:#3d6f86;display:grid;place-items:center;transition:color .3s}
+.op .cloud span.hot{color:#d9f1ff}
+.op aside{border-left:1px solid #1c242c;overflow:auto;font-family:var(--mono);font-size:.72rem;padding:.5rem;color:#8fa5b2}
+.op aside div{padding:.1rem 0;border-bottom:1px solid #121a21;overflow-wrap:anywhere}
+.op aside div.e{color:#e8a08f} .op aside div.c{color:#9fe0b2}
+.op footer{display:flex;gap:1rem;align-items:center;padding:.5rem .9rem;border-top:1px solid #1c242c;font-size:.8rem}
+.op footer input[type=range]{accent-color:#7ab8d4}
+@media (prefers-reduced-motion: reduce){.op .mark,.op .cloud,.op .cloud span{transition:none}}
+@keyframes pulse{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1)}}
+.op .mark.in{animation:pulse var(--dur,700ms) ease}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>STREAM v0.1b Reader</h1>
+  <span class="meta" id="metaLine">loading…</span>
+  <span class="spacer"></span>
+  <span id="integrity" class="pill">…</span>
+  <button id="openOpening" type="button" title="Watch the kernel open this log, one step at a time">Opening ⌐</button>
+  <button id="refresh" type="button">Reload</button>
+</header>
+<nav role="tablist" aria-label="Reader sections">
+  <button role="tab" id="t-log" aria-controls="p-log" aria-selected="true">Log</button>
+  <button role="tab" id="t-state" aria-controls="p-state" aria-selected="false">State</button>
+  <button role="tab" id="t-people" aria-controls="p-people" aria-selected="false">People</button>
+  <button role="tab" id="t-pos" aria-controls="p-pos" aria-selected="false">128 positions</button>
+  <button role="tab" id="t-compose" aria-controls="p-compose" aria-selected="false">Compose</button>
+  <button role="tab" id="t-int" aria-controls="p-int" aria-selected="false">Integrity</button>
+</nav>
+<main>
+  <div id="emptyBox" class="card" hidden>
+    <h2>Start a log</h2>
+    <p>No log file yet. Name the first root (the principal trusted from the start) and the log.</p>
+    <div class="row2">
+      <label>Root <input id="initRoot" value="actor:owner"></label>
+      <label>Log name <input id="initLog" value="log:main"></label>
+      <label>Time unit <select id="initUnit"><option>1s</option><option>100ms</option><option>1min</option></select></label>
+    </div>
+    <p><button class="primary" id="initBtn" type="button">Create log</button></p>
+  </div>
+
+  <section role="tabpanel" id="p-log" aria-labelledby="t-log">
+    <div class="card">
+      <div class="filters" role="group" aria-label="Filter entries">
+        <label>Relation <select id="fRel"><option value="">any</option><option>in</option><option>is</option><option>may</option><option>to</option></select></label>
+        <label>Result <select id="fRes"><option value="">any</option><option value="ok">accepted</option><option value="bad">refused</option></select></label>
+        <label>Phase <select id="fPhase"><option value="">any</option><option>instant</option><option>begin</option><option>end</option><option>sample</option></select></label>
+        <label>Mood <select id="fM"><option value="">any</option><option value="0">committed</option><option value="1">pending</option></select></label>
+        <label>Reported <select id="fF"><option value="">any</option><option value="1">reported</option><option value="0">enacted</option></select></label>
+        <label>Undo <select id="fD"><option value="">any</option><option value="0">establish</option><option value="1">undo</option></select></label>
+        <label>Search <input id="fText" placeholder="name, word, code"></label>
+      </div>
+    </div>
+    <div class="split">
+      <div class="card"><h2>Entries <span class="muted" id="logCount"></span></h2>
+        <div class="tw"><table aria-describedby="logHelp">
+          <thead><tr><th>#</th><th>Cells</th><th>Glyph</th><th>Entry</th><th>Actor</th><th>State</th></tr></thead>
+          <tbody id="logBody"></tbody></table></div>
+        <p class="hint" id="logHelp">Select a row (click, or Enter) to see everything the kernel read in it. Cells are the header's two bytes as Braille dots; each raised dot is a 1 bit.</p>
+      </div>
+      <div class="card" id="detail" aria-live="polite"><h2>Entry</h2><p class="empty">Select an entry.</p></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="p-state" aria-labelledby="t-state" hidden>
+    <div class="card"><h2>Books</h2><div class="tw"><table><thead><tr><th>Book</th><th>Unit</th><th>Balance</th><th>Reserved</th><th>Available</th><th>Observed</th><th>Drift</th></tr></thead><tbody id="sBooks"></tbody></table></div>
+      <p class="hint">Balance is what the log itself enacted. Observed is what outside sources reported. Drift is observed minus balance.</p></div>
+    <div class="split">
+      <div class="card"><h2>Memberships</h2><div id="sMembers"></div></div>
+      <div class="card"><h2>Open items</h2><div class="tw"><table><thead><tr><th>#</th><th>Kind</th><th>Entry</th><th>Actor</th></tr></thead><tbody id="sOpen"></tbody></table></div></div>
+    </div>
+    <div class="card"><h2>Registry (values)</h2><div class="tw"><table><thead><tr><th>Bearer</th><th>Property</th><th>Value</th><th>Observed</th></tr></thead><tbody id="sReg"></tbody></table></div></div>
+    <div class="card"><h2>Grants</h2><div class="tw"><table><thead><tr><th>#</th><th>Holder</th><th>Over</th><th>Actions</th><th>Limit</th><th>Uses</th><th>Valid</th><th>From</th><th>Live</th></tr></thead><tbody id="sGrants"></tbody></table></div></div>
+    <div class="split">
+      <div class="card"><h2>Readings</h2><div class="tw"><table><thead><tr><th>#</th><th>Of</th><th>Value</th><th>Time</th></tr></thead><tbody id="sRead"></tbody></table></div></div>
+      <div class="card"><h2>Names</h2><div class="tw"><table><thead><tr><th>Name</th><th>Kind</th><th>Owner</th><th>Born</th></tr></thead><tbody id="sSym"></tbody></table></div></div>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="p-people" aria-labelledby="t-people" hidden>
+    <div class="card"><h2>Notifications</h2>
+      <label class="field">Principal <select id="pWho"></select></label>
+      <p class="hint">Every entry that touches something a principal owns, recorded by someone else. The kind of notice comes from the entry's bits.</p>
+      <div id="pList"></div></div>
+  </section>
+
+  <section role="tabpanel" id="p-pos" aria-labelledby="t-pos" hidden>
+    <div class="card"><h2>The 128 positions <span class="muted" id="covLine"></span></h2>
+      <p class="hint">Rows: reported (F), resource (S), pending (M), another's (O). Columns: relation and undo. Green deepens with each phase logged. Select a cell to read it, or compose it.</p>
+      <div class="tw"><div class="grid128" id="grid" role="grid" aria-label="128 positions"></div></div></div>
+    <div class="card" id="posInfo" aria-live="polite"><p class="empty">Select a position.</p></div>
+  </section>
+
+  <section role="tabpanel" id="p-compose" aria-labelledby="t-compose" hidden>
+    <div class="split">
+      <form class="card compose" id="cForm" onsubmit="return false">
+        <h2>Compose an entry</h2>
+        <fieldset><legend>Quick start</legend>
+          <div class="seg" id="examples"></div>
+          <p class="hint">Or step through every form: <button type="button" id="nextForm">Next unlogged form</button> <span id="targetLine" class="muted"></span></p>
+        </fieldset>
+        <fieldset><legend>The act</legend>
+          <div class="field">Relation <div class="seg" role="radiogroup" id="cRel"></div></div>
+          <div class="row2">
+            <div class="field">Direction <div class="seg" id="cD"></div></div>
+            <div class="field">Mood <div class="seg" id="cM"></div></div>
+          </div>
+          <div class="field">Phase <div class="seg" id="cPhase"></div></div>
+          <p class="hint" id="fsoHint"></p>
+        </fieldset>
+        <fieldset><legend>Who</legend>
+          <div class="row2">
+            <label>Recorder (rec) <input id="cRec" list="dlPrincipals" value="actor:owner"></label>
+            <label>For (optional actor) <input id="cFor" list="dlPrincipals"></label>
+            <label>Source (makes it reported) <input id="cSrc" placeholder="e.g. bank-feed"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend id="slotLegend">Slots</legend>
+          <div class="row2" id="slots"></div>
+        </fieldset>
+        <fieldset><legend>Links</legend>
+          <div class="row2">
+            <label>Continues (cites) <select id="cCites"><option value="">none</option></select></label>
+            <label>Closes (retire) <select id="cRetire"><option value="">none</option></select></label>
+            <label>Evidence kind <select id="cEvKind"><option value="">none</option><option>records</option><option>actuates</option><option>anticipates</option><option>realises</option><option>under</option></select></label>
+            <label>Evidence entries (#, comma) <input id="cEvPos" placeholder="e.g. 7, 9"></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>More</legend>
+          <div class="row2">
+            <label>Reason <input id="cReason"></label>
+            <label>Outcome <select id="cOutcome"><option value="">—</option><option>completed</option><option>failed</option></select></label>
+            <label>Uses <input id="cUses" type="number" min="1"></label>
+            <label>Valid from <input id="cFrom" type="datetime-local"></label>
+            <label>Valid until <input id="cUntil" type="datetime-local"></label>
+            <label>Model <input id="cModel"></label>
+            <label>Horizon <input id="cHorizon"></label>
+            <label>Time delta (units) <input id="cDelta" type="number" min="0" value="0"></label>
+            <label><span>Adjust (records)</span><input id="cAdjust" type="checkbox"></label>
+            <label><span>Estimate</span><input id="cEst" type="checkbox"></label>
+          </div>
+        </fieldset>
+        <div class="seg">
+          <button class="primary" type="button" id="cAppend">Append entry</button>
+          <button type="button" id="cQueue">Add to batch</button>
+          <button type="button" id="cReset">Clear</button>
+        </div>
+        <div id="queueBox" hidden><h3>Batch (all or nothing)</h3><ol class="queue" id="queue"></ol>
+          <button class="primary" type="button" id="qAppend">Append batch</button> <button type="button" id="qClear">Empty batch</button></div>
+      </form>
+      <div class="card"><h2>Preview</h2>
+        <div id="preview" aria-live="polite"><p class="empty">Fill in the form; the kernel checks it as you type.</p></div>
+      </div>
+    </div>
+    <datalist id="dlPrincipals"></datalist><datalist id="dlNames"></datalist>
+  </section>
+
+  <section role="tabpanel" id="p-int" aria-labelledby="t-int" hidden>
+    <div class="split">
+      <div class="card"><h2>Kernel and log</h2><dl class="kv" id="iMeta"></dl>
+        <h3>Actions</h3>
+        <div class="seg"><button type="button" id="iSeal">Seal segment</button><button type="button" id="iAnchor">Add time anchor (now)</button></div>
+        <p class="hint">Sealing hashes every byte since the last seal and chains it to the previous seal. A time anchor records the absolute time; later deltas count from it.</p></div>
+      <div class="card"><h2>Policies and packs</h2><dl class="kv" id="iPolicy"></dl><h3>Packs</h3><div id="iPacks"></div>
+        <h3>Adopt a pack</h3>
+        <label class="field">Pack (JSON) <textarea id="iPack" rows="5">{"pack":"house-units","aliases":{"unit:€":"unit:EUR"}}</textarea></label>
+        <p><button type="button" id="iBind">Adopt</button></p></div>
+    </div>
+    <div class="card"><h2>Seals</h2><div class="tw"><table><thead><tr><th>Segment</th><th>Hash</th><th>Chain</th><th>After #</th></tr></thead><tbody id="iSeals"></tbody></table></div></div>
+    <div class="card"><h2>Kernel trace</h2>
+      <label class="field">Filter <input id="iTraceF" placeholder="e.g. derive, guard, refuse"></label>
+      <div class="tw"><table><thead><tr><th>#</th><th>Event</th><th>Data</th></tr></thead><tbody id="iTrace"></tbody></table></div></div>
+  </section>
+</main>
+
+<dialog class="opening" id="opening" aria-labelledby="opTitle">
+  <div class="op">
+    <header><strong id="opTitle">Opening</strong><span id="opStep" class="mono">ready</span><span class="spacer"></span>
+      <button type="button" id="opPlay">Play</button><button type="button" id="opClose">Close</button></header>
+    <div class="stage">
+      <div class="center"><div class="cloud" id="opCloud" aria-hidden="true"></div>
+        <div class="sub" id="opSub" aria-hidden="true"></div>
+        <div class="mark" id="opMark" aria-hidden="true">⠀</div>
+        <div class="caption" id="opCaption"></div></div>
+      <aside id="opLog" aria-live="polite" aria-label="Kernel steps"></aside>
+    </div>
+    <footer><label>Pace <input type="range" id="opPace" min="80" max="1600" value="650"></label>
+      <span class="muted">The kernel waits for each animation before it takes its next step.</span></footer>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") e.className = v; else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c !== null && c !== undefined) e.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return e;
+};
+let M = null, selected = null;
+const REL = ["in", "is", "may", "to"];
+const SLOT_HELP = {
+  in: ["the member (its owner decides O)", "the boundary it enters", "the member's kind (optional)", "a location: makes it a resource (S)"],
+  is: ["the bearer (its owner decides O)", "the property", "the value's kind (optional)", "the value"],
+  may: ["the holder: who gets the permission", "what it is over (a book, the log, a thing)", "actions: positions or words, comma-separated (e.g. 14 or record)", "a limit amount (optional)"],
+  to: ["from book (its owner decides O; pull from another's needs a mandate)", "to book", "unit as written: EUR, €, kg…", "quantity, e.g. 120.50"],
+};
+const ABS = ["present", "not-yet", "unknown", "withheld", "not-applicable", "refused", "ambiguous"];
+const BITN = { F: ["enacted", "reported"], S: ["record", "resource"], M: ["committed", "pending"], O: ["own", "another's"], D: ["establish", "undo"] };
+
+async function api(path, body) {
+  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+
+// ---------------------------------------------------------------- tabs
+document.querySelectorAll("[role=tab]").forEach(t => t.addEventListener("click", () => showTab(t.id)));
+document.querySelector("[role=tablist]").addEventListener("keydown", e => {
+  const tabs = [...document.querySelectorAll("[role=tab]")]; const i = tabs.indexOf(document.activeElement);
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); showTab(n.id); }
+});
+function showTab(id) {
+  document.querySelectorAll("[role=tab]").forEach(t => { const on = t.id === id; t.setAttribute("aria-selected", on); document.getElementById(t.getAttribute("aria-controls")).hidden = !on; });
+}
+
+// ---------------------------------------------------------------- load
+async function load() {
+  const m = await api("/api/model");
+  if (m.empty) { $("#emptyBox").hidden = false; $("#metaLine").textContent = "no log yet"; return; }
+  $("#emptyBox").hidden = true;
+  if (m.error) { $("#integrity").textContent = `broken: ${m.error.code} line ${m.error.line}`; $("#integrity").className = "pill bad"; $("#metaLine").textContent = m.error.reason; return; }
+  M = m;
+  $("#metaLine").textContent = `${m.meta.log} · kernel ${m.meta.kernel.slice(0, 12)}… · ${m.entries.length} positions · segment ${m.meta.segment}`;
+  $("#integrity").textContent = `chain ok · ${m.meta.seals.length} seal${m.meta.seals.length === 1 ? "" : "s"}`; $("#integrity").className = "pill ok";
+  renderLog(); renderState(); renderPeople(); renderPositions(); renderIntegrity(); fillLists(); renderLinkOptions();
+}
+$("#refresh").addEventListener("click", load);
+$("#initBtn").addEventListener("click", async () => {
+  try { await api("/api/init", { root: $("#initRoot").value, log: $("#initLog").value, time_unit: $("#initUnit").value }); load(); }
+  catch (e) { alertBox(e.message); }
+});
+function alertBox(msg) { const p = $("#preview"); p.replaceChildren(el("div", { class: "result bad", role: "alert" }, msg)); }
+
+// ---------------------------------------------------------------- log
+["#fRel", "#fRes", "#fPhase", "#fM", "#fF", "#fD", "#fText"].forEach(s => $(s).addEventListener("input", renderLog));
+function entryName(e) { return e.views ? `${e.views.idiom || ""}${e.views.idiom ? " · " : ""}${e.views.reading}` : `refused ${e.code}`; }
+function renderLog() {
+  const f = { rel: $("#fRel").value, res: $("#fRes").value, phase: $("#fPhase").value, M: $("#fM").value, F: $("#fF").value, D: $("#fD").value, t: $("#fText").value.toLowerCase() };
+  const rows = M.entries.filter(e => {
+    if (f.res === "ok" && !e.accepted) return false; if (f.res === "bad" && e.accepted) return false;
+    if (!e.accepted) return !(f.rel || f.phase || f.M || f.F || f.D) && (!f.t || JSON.stringify(e).toLowerCase().includes(f.t));
+    if (f.rel && e.bits.R !== f.rel) return false; if (f.phase && e.phase !== f.phase) return false;
+    if (f.M && String(e.bits.M) !== f.M) return false; if (f.F && String(e.bits.F) !== f.F) return false; if (f.D && String(e.bits.D) !== f.D) return false;
+    if (f.t && !JSON.stringify(e).toLowerCase().includes(f.t)) return false; return true;
+  });
+  $("#logCount").textContent = `(${rows.length} of ${M.entries.length})`;
+  const tb = $("#logBody"); tb.replaceChildren();
+  for (const e of rows) {
+    const st = !e.accepted ? el("span", { class: "pill bad", text: `refused ${e.code}` })
+      : el("span", { class: `pill ${e.state === "live" ? (e.kind === "pending" ? "pend" : "ok") : "warn"}`, text: e.kind === "genesis" ? "genesis" : `${e.kind === "establishment" ? "" : e.kind + " · "}${e.state}` });
+    const tr = el("tr", { class: "row", tabindex: "0", "aria-selected": String(selected === e.pos), onclick: () => select(e.pos), onkeydown: ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); select(e.pos); } } },
+      el("td", { class: "mono", text: e.pos }),
+      el("td", { class: "cells", "aria-label": e.views ? e.views.compact : "refused" }, e.views ? e.views.b : "✕"),
+      el("td", { class: "glyph" }, e.views ? e.views.a : ""),
+      el("td", {}, el("div", {}, entryName(e)), el("div", { class: "muted mono" }, e.accepted ? slotLine(e) : e.reason)),
+      el("td", { class: "mono" }, e.actor || ""), el("td", {}, st));
+    tb.append(tr);
+  }
+}
+function short(n) { return n ? n.replace(/^(book|thing|actor|unit|item|boundary|principal):/, "") : ""; }
+function slotLine(e) {
+  if (e.kind === "genesis") return `${M.meta.log} · roots ${M.meta.roots.join(", ")}`;
+  const s = e.slots, b = e.body, r = e.bits.R;
+  if (r === "to") return `${short(s.s)} → ${short(s.o)} · ${b.m || "…"} ${b.k || ""}`;
+  if (r === "in") return `${short(s.s)} ∈ ${short(s.o)}${s.m ? " @ " + short(s.m) : ""}`;
+  if (r === "is") return `${short(s.s)} · ${short(s.o)} = ${b.m === undefined ? "?" : JSON.stringify(b.m)}`;
+  return `${short(s.s)} may ${JSON.stringify(b.k || [])} over ${short(s.o)}${b.m ? " ≤ " + b.m : ""}`;
+}
+function select(pos) {
+  selected = pos; renderLog();
+  const e = M.entries.find(x => x.pos === pos); const d = $("#detail"); d.replaceChildren(el("h2", {}, `Entry #${pos}`));
+  if (!e.accepted) { d.append(el("div", { class: "result bad" }, `Refused, code ${e.code}: ${e.reason}`), el("h3", {}, "Line"), el("pre", {}, e.line || "(not stored: the log keeps only its digest)")); return; }
+  d.append(el("p", {}, el("span", { class: "big", "aria-hidden": "true" }, e.views.b, " ", e.views.a), " ",
+    el("strong", {}, e.views.idiom || ""), " ", el("span", { class: "muted" }, e.views.reading)));
+  d.append(el("h3", {}, "The seven bits"));
+  const bits = el("div", { class: "bits" });
+  for (const k of ["F", "S", "M", "O"]) bits.append(el("div", { class: `bit ${e.bits[k] ? "on" : ""}` }, el("b", {}, `${k}=${e.bits[k]}`), el("small", {}, BITN[k][e.bits[k]])));
+  bits.append(el("div", { class: "bit on" }, el("b", {}, e.bits.R), el("small", {}, "relation (2 bits)")));
+  bits.append(el("div", { class: `bit ${e.bits.D ? "on" : ""}` }, el("b", {}, `D=${e.bits.D}`), el("small", {}, BITN.D[e.bits.D])));
+  bits.append(el("div", { class: "bit" }, el("b", {}, e.phase), el("small", {}, "phase")));
+  d.append(bits, el("p", { class: "hint" }, `c = 64·${e.bits.F} + 32·${e.bits.S} + 16·${e.bits.M} + 8·${e.bits.O} + 2·${REL.indexOf(e.bits.R)} + ${e.bits.D} = ${e.c}`));
+  d.append(el("h3", {}, "Slots"));
+  const dl = el("dl", { class: "kv" });
+  for (const k of ["s", "o", "k", "m"]) { const v = e.slots[k] || (e.body[k] !== undefined ? JSON.stringify(e.body[k]) : null); const a = e.header.absence["sokm".indexOf(k)];
+    if (v || a !== "present") dl.append(el("dt", {}, `${k} · ${e.slot_labels[k] || ""}`), el("dd", { class: "mono" }, v || `absent: ${a}`)); }
+  dl.append(el("dt", {}, "actor"), el("dd", { class: "mono" }, e.actor), el("dt", {}, "recorder"), el("dd", { class: "mono" }, e.rec));
+  if (e.slots.src) dl.append(el("dt", {}, "source"), el("dd", { class: "mono" }, e.slots.src));
+  if (e.time) dl.append(el("dt", {}, "time"), el("dd", { class: "mono" }, new Date(Number(e.time) * 1000).toISOString()));
+  d.append(dl);
+  if (e.link || e.cited_by.length || Object.keys(e.evidence).length) {
+    d.append(el("h3", {}, "Links"));
+    const ul = el("ul");
+    if (e.link && e.target) ul.append(el("li", {}, `${e.link} → `, jump(e.target)));
+    for (const [k, ps] of Object.entries(e.evidence)) ul.append(el("li", {}, `${k} → `, ...ps.map(jump)));
+    for (const c of e.cited_by) ul.append(el("li", {}, `${c.link} by `, jump(c.pos)));
+    d.append(ul);
+  }
+  d.append(el("h3", {}, "What it did"), el("ul", {}, ...(e.effects.length ? e.effects.map(x => el("li", {}, x)) : [el("li", { class: "muted" }, "nothing yet")])));
+  d.append(el("h3", {}, "Views of the header"));
+  const v = el("dl", { class: "kv" });
+  for (const [k, lab] of [["t1", "stored (T1)"], ["compact", "compact"], ["complete", "complete"], ["b", "Braille cells"], ["a", "glyph"]]) v.append(el("dt", {}, lab), el("dd", { class: k === "b" || k === "a" ? "glyph" : "mono" }, e.views[k]));
+  d.append(v, el("h3", {}, "Line as stored"), el("pre", {}, e.line));
+}
+function jump(p) { return el("button", { type: "button", onclick: () => { showTab("t-log"); select(p); } }, `#${p}`); }
+
+// ---------------------------------------------------------------- state
+function cellsRow(...v) { return el("tr", {}, ...v.map(x => el("td", { class: "mono" }, x === null || x === undefined ? "—" : String(x)))); }
+function renderState() {
+  const s = M.state;
+  $("#sBooks").replaceChildren(...(s.books.length ? s.books.map(b => cellsRow(b.book + (b.issuer ? " (issuer)" : ""), b.unit, b.auth, b.reserved, b.available, b.observed, b.drift)) : [cellsRow("no books yet")]));
+  const mem = $("#sMembers"); mem.replaceChildren();
+  const bs = Object.entries(s.members); if (!bs.length) mem.append(el("p", { class: "empty" }, "no memberships"));
+  for (const [b, ms] of bs) mem.append(el("h3", {}, b), el("p", { class: "mono" }, ms.map(m => `${m.member} (#${m.since})`).join(", ")));
+  $("#sOpen").replaceChildren(...(s.open.length ? s.open.map(o => el("tr", {}, el("td", {}, jump(o.pos)), el("td", {}, o.kind), el("td", {}, `${o.idiom || ""} · ${o.reading}`), el("td", { class: "mono" }, o.actor))) : [cellsRow("none open")]));
+  $("#sReg").replaceChildren(...(s.registry.length ? s.registry.map(r => cellsRow(r.bearer, r.property, JSON.stringify(r.value), r.observed === null ? null : JSON.stringify(r.observed) + (r.drift ? "  ≠ (drift)" : ""))) : [cellsRow("no values")]));
+  $("#sGrants").replaceChildren(...(s.grants.length ? s.grants.map(g => el("tr", {}, el("td", {}, jump(g.pos)), ...[g.holder, g.over, JSON.stringify(g.actions), g.limit, g.uses, g.valid ? JSON.stringify(g.valid) : null, g.parent ? `#${g.parent}` : g.granter].map(x => el("td", { class: "mono" }, x === null || x === undefined ? "—" : String(x))),
+    el("td", {}, el("span", { class: `pill ${g.live_now ? "ok" : "bad"}`, text: g.live_now ? "live" : "not live" })))) : [cellsRow("no grants")]));
+  $("#sRead").replaceChildren(...(s.readings.length ? s.readings.map(r => el("tr", {}, el("td", {}, jump(r.pos)), el("td", { class: "mono" }, r.slots.s || ""), el("td", { class: "mono" }, JSON.stringify(r.value)), el("td", { class: "mono" }, r.time || "—"))) : [cellsRow("no readings")]));
+  $("#sSym").replaceChildren(...s.symbols.filter(x => x.kind !== "kind" || x.born).map(x => cellsRow(x.name, x.kind + (x.class ? ` (${x.class})` : "") + (x.principal ? " · principal" : ""), Array.isArray(x.owner) ? x.owner.join(", ") : x.owner, x.born || "seed")));
+}
+
+// ---------------------------------------------------------------- people
+$("#pWho").addEventListener("change", renderPeopleList);
+function renderPeople() {
+  const sel = $("#pWho"); const cur = sel.value; sel.replaceChildren(...M.principals.map(p => el("option", {}, p)));
+  if (cur && M.principals.includes(cur)) sel.value = cur; renderPeopleList();
+}
+function renderPeopleList() {
+  const who = $("#pWho").value; const list = (M.notices[who] || []).slice().reverse(); const box = $("#pList"); box.replaceChildren();
+  if (!list.length) { box.append(el("p", { class: "empty" }, "No notifications.")); return; }
+  for (const n of list) box.append(el("div", { class: `notice ${n.class}` }, el("strong", {}, n.about), " — ", jump(n.pos), " ", n.idiom || "", " · ", el("span", { class: "muted" }, n.reading)));
+}
+
+// ---------------------------------------------------------------- 128 positions
+let picked = null;
+function renderPositions() {
+  const g = $("#grid"); g.replaceChildren(el("div", { class: "h" }, ""));
+  const cols = []; for (let r = 0; r < 4; r++) for (let d = 0; d < 2; d++) cols.push([r, d]);
+  for (const [r, d] of cols) g.append(el("div", { class: "h", role: "columnheader" }, `${REL[r]}${d ? " undo" : ""}`));
+  for (let row = 0; row < 16; row++) {
+    const F = row >> 3 & 1, S = row >> 2 & 1, Mm = row >> 1 & 1, O = row & 1;
+    g.append(el("div", { class: "rh", role: "rowheader" }, `${F ? "rep" : "enact"}·${S ? "res" : "rec"}·${Mm ? "pend" : "fact"}·${O ? "oth" : "own"}`));
+    for (const [r, d] of cols) {
+      const c = 64 * F + 32 * S + 16 * Mm + 8 * O + 2 * r + d; const p = M.positions[c];
+      const cov = Object.values(p.counts).filter(x => x > 0).length;
+      g.append(el("button", { type: "button", class: "cell", "data-cov": cov, "aria-pressed": String(picked === c), role: "gridcell",
+        "aria-label": `${c}: ${p.idiom || ""} ${p.reading}; ${cov} of 4 phases logged`, onclick: () => pickPos(c) },
+        el("span", { class: "b", "aria-hidden": "true" }, c ? p.b : "⠀"), el("span", { class: "a", "aria-hidden": "true" }, p.a), el("span", { class: "i" }, p.idiom || "")));
+    }
+  }
+  $("#covLine").textContent = `· ${M.coverage.forms_logged} of ${M.coverage.forms_total} forms logged`;
+}
+function pickPos(c) {
+  picked = c; renderPositions(); const p = M.positions[c]; const box = $("#posInfo");
+  box.replaceChildren(el("h2", {}, `Position ${c}`), el("p", {}, el("span", { class: "big", "aria-hidden": "true" }, c ? p.b : "⠀", "  ", p.a), " ", el("strong", {}, p.idiom || ""), " ", el("span", { class: "muted" }, p.reading)),
+    el("dl", { class: "kv" }, ...["F", "S", "M", "O"].flatMap(k => [el("dt", {}, k), el("dd", {}, `${p[k]} · ${BITN[k][p[k]]}`)]), el("dt", {}, "relation"), el("dd", {}, p.R), el("dt", {}, "D"), el("dd", {}, `${p.D} · ${BITN.D[p.D]}`),
+      el("dt", {}, "logged"), el("dd", {}, Object.entries(p.counts).map(([k, v]) => `${k} ${v}`).join(" · "))),
+    el("p", { class: "hint" }, fsoText(p)),
+    el("p", {}, ...["instant", "begin", "end", "sample"].map(ph => el("button", { type: "button", onclick: () => composeFrom(c, ph) }, `Compose · ${ph}`))));
+}
+function fsoText(p) {
+  return [p.F ? "Reported: give a source." : "Enacted: no source.", p.S ? "Resource: the subject's kind must be a resource (an item placed with a location)." : "Record: the subject's kind is a record.",
+    p.O ? "Another's: the subject must belong to someone other than the actor (that needs a grant, unless pending)." : "Own: the subject belongs to the actor (or is new)."].join(" ");
+}
+
+// ---------------------------------------------------------------- compose
+const C = { rel: "to", D: 0, M: 0, phase: "instant", target: null };
+function seg(id, name, opts, key) {
+  const box = $(id); box.replaceChildren();
+  for (const [val, lab] of opts) box.append(el("label", {}, el("input", { type: "radio", name, value: val, checked: String(C[key]) === String(val), onchange: () => { C[key] = typeof C[key] === "number" ? Number(val) : val; C.target = null; buildSlots(); preview(); } }), lab));
+}
+function buildAct() {
+  seg("#cRel", "rel", [["in", "∈ in · membership"], ["is", "≡ is · a value"], ["may", "⊢ may · a permission"], ["to", "→ to · a quantity"]], "rel");
+  seg("#cD", "D", [[0, "establish"], [1, "undo (cites)"]], "D");
+  seg("#cM", "M", [[0, "committed"], [1, "pending ◇"]], "M");
+  seg("#cPhase", "ph", [["instant", "⌜⌟ instant"], ["begin", "⌜ begin"], ["end", "⌟ end (cites its begin)"], ["sample", "∶ reading"]], "phase");
+}
+function buildSlots() {
+  const box = $("#slots"); const prev = {}; box.querySelectorAll("input,select").forEach(i => prev[i.id] = i.value);
+  box.replaceChildren(); const labs = (M ? M.labels.slots : { in: ["member", "boundary", "member's kind", "location"], is: ["bearer", "property", "value's kind", "value"], may: ["holder", "over", "actions", "limit"], to: ["from", "to", "unit", "quantity"] })[C.rel];
+  $("#slotLegend").textContent = `Slots for ${C.rel}`;
+  "sokm".split("").forEach((k, i) => {
+    box.append(el("div", { class: "field" }, el("label", { for: `s_${k}` }, `${k} · ${labs[i]}`),
+      el("input", { id: `s_${k}`, list: k === "k" && C.rel === "may" ? null : "dlNames", value: prev[`s_${k}`] || "", oninput: preview, "aria-describedby": `h_${k}` }),
+      el("select", { id: `a_${k}`, "aria-label": `${labs[i]} absent?`, onchange: preview }, ...ABS.map(a => el("option", { value: a, selected: (prev[`a_${k}`] || "present") === a }, a === "present" ? "given" : `absent: ${a}`))),
+      el("span", { class: "hint", id: `h_${k}` }, SLOT_HELP[C.rel][i])));
+  });
+  $("#fsoHint").textContent = "F, S and O are worked out by the kernel from the source, the subject's kind and its owner. The preview shows what you'll get.";
+}
+function fields() {
+  const f = { R: C.rel, D: C.D, M: C.M, phase: C.phase, rec: $("#cRec").value.trim() };
+  const v = id => $(id).value.trim();
+  if (v("#cFor")) f.for = v("#cFor"); if (v("#cSrc")) f.src = v("#cSrc");
+  const absent = {};
+  for (const k of "sokm") {
+    const a = $(`#a_${k}`).value; const val = $(`#s_${k}`).value.trim();
+    if (a !== "present") { absent[k] = a; continue; }
+    if (!val) continue;
+    if (k === "k" && C.rel === "may") f.k = val.split(",").map(x => x.trim()).filter(Boolean).map(x => /^\d+$/.test(x) ? Number(x) : x).sort((a, b) => String(a) < String(b) ? -1 : 1);
+    else f[k] = val;
+  }
+  if (Object.keys(absent).length) f.absent = absent;
+  if (v("#cCites")) f.cites = Number(v("#cCites")); if (v("#cRetire")) f.retire = Number(v("#cRetire"));
+  if (v("#cEvKind") && v("#cEvPos")) f.ev = { [v("#cEvKind")]: v("#cEvPos").split(",").map(x => Number(x.trim().replace("#", ""))).filter(Boolean).sort((a, b) => a - b) };
+  if (v("#cReason")) f.reason = v("#cReason"); if (v("#cOutcome")) f.outcome = v("#cOutcome");
+  if (v("#cUses")) f.uses = Number(v("#cUses")); if (v("#cModel")) f.model = v("#cModel"); if (v("#cHorizon")) f.horizon = v("#cHorizon");
+  const valid = {}; if (v("#cFrom")) valid.from = Math.floor(new Date(v("#cFrom")).getTime() / 1000); if (v("#cUntil")) valid.until = Math.floor(new Date(v("#cUntil")).getTime() / 1000);
+  if (Object.keys(valid).length) f.valid = valid;
+  if ($("#cAdjust").checked) f.adjust = true; if ($("#cEst").checked) f.estimate = true;
+  f.delta = Number(v("#cDelta") || 0);
+  return f;
+}
+let pvTimer = null;
+function preview() { clearTimeout(pvTimer); pvTimer = setTimeout(doPreview, 250); }
+["#cRec", "#cFor", "#cSrc", "#cCites", "#cRetire", "#cEvKind", "#cEvPos", "#cReason", "#cOutcome", "#cUses", "#cFrom", "#cUntil", "#cModel", "#cHorizon", "#cDelta", "#cAdjust", "#cEst"].forEach(s => $(s).addEventListener("input", preview));
+async function doPreview() {
+  if (!M) return;
+  const f = fields(); const box = $("#preview");
+  try {
+    const { results } = await api("/api/preview", { entries: [f] }); const r = results[0];
+    const n = r.line ? (r.line.indexOf(" ")) : -1;
+    const kids = [];
+    if (r.c !== null && r.c !== undefined) {
+      const p = M.positions[r.c];
+      kids.push(el("p", {}, el("span", { class: "big", "aria-hidden": "true" }, r.c ? p.b : "⠀", " ", p.a), " ", el("strong", {}, p.idiom || ""), " ", el("span", { class: "muted" }, `${p.reading} · position ${r.c}`)));
+    }
+    if (r.derived && Object.keys(r.derived).length) kids.push(el("p", {}, `The kernel derives F=${r.derived.F} (${BITN.F[r.derived.F]}), S=${r.derived.S} (${BITN.S[r.derived.S]}), O=${r.derived.O} (${BITN.O[r.derived.O]}).`));
+    if (C.target !== null && r.c !== null && r.c !== undefined) kids.push(el("p", { class: r.c === C.target ? "" : "muted" }, r.c === C.target ? `✓ This is the target form, position ${C.target}.` : `Target was position ${C.target}; ${fsoText(M.positions[C.target])}`));
+    kids.push(el("div", { class: `result ${r.accepted ? "ok" : "bad"}`, role: r.accepted ? null : "status" }, r.accepted ? `Would be accepted${r.link ? " · " + r.link : ""}` : `Would be refused · ${r.code}: ${r.reason}`));
+    if (r.births && r.births.length) kids.push(el("p", { class: "hint" }, `New names: ${r.births.join(", ")}`));
+    if (r.line) kids.push(el("h3", {}, "The line"), el("pre", {}, r.line));
+    box.replaceChildren(...kids);
+  } catch (e) { box.replaceChildren(el("div", { class: "result bad" }, e.message)); }
+}
+async function append(entries) {
+  try {
+    const { results } = await api("/api/append", { entries });
+    const bad = results.find(r => !r.accepted);
+    await load();
+    $("#preview").prepend(el("div", { class: `result ${bad ? "bad" : "ok"}`, role: "status" }, bad ? `Refused · ${bad.code}: ${bad.reason} (journaled at #${bad.pos})` : `Appended #${results.map(r => r.pos).join(", #")}`));
+    if (!bad) { C.target = null; }
+    doPreview();
+  } catch (e) { alertBox(e.message); }
+}
+$("#cAppend").addEventListener("click", () => append([fields()]));
+let Q = [];
+$("#cQueue").addEventListener("click", () => { Q.push(fields()); renderQueue(); });
+$("#qClear").addEventListener("click", () => { Q = []; renderQueue(); });
+$("#qAppend").addEventListener("click", () => { const id = "b" + Date.now().toString(36); append(Q.map(f => ({ ...f, batch: id }))); Q = []; renderQueue(); });
+function renderQueue() { $("#queueBox").hidden = !Q.length; $("#queue").replaceChildren(...Q.map((f, i) => el("li", { class: "mono" }, `${f.R}${f.D ? "!" : ""}${f.M ? "+pend" : ""} ${f.s || ""} ${f.o || ""} ${f.m || ""} `, el("button", { type: "button", onclick: () => { Q.splice(i, 1); renderQueue(); } }, "remove")))); }
+$("#cReset").addEventListener("click", () => { document.querySelectorAll("#cForm input:not([type=radio]):not(#cRec), #cForm select:not([id^=a_])").forEach(i => { if (i.type === "checkbox") i.checked = false; else if (i.id !== "cDelta") i.value = ""; }); buildSlots(); preview(); });
+function setForm(o) {
+  Object.assign(C, { rel: o.R, D: o.D || 0, M: o.M || 0, phase: o.phase || "instant" }); buildAct(); buildSlots();
+  for (const k of "sokm") { $(`#s_${k}`).value = o[k] === undefined ? "" : (Array.isArray(o[k]) ? o[k].join(", ") : o[k]); $(`#a_${k}`).value = "present"; }
+  $("#cRec").value = o.rec || "actor:owner"; $("#cFor").value = o.for || ""; $("#cSrc").value = o.src || "";
+  $("#cCites").value = o.cites || ""; $("#cRetire").value = o.retire || ""; $("#cEvKind").value = o.evk || ""; $("#cEvPos").value = o.evp || "";
+  $("#cReason").value = o.reason || ""; $("#cOutcome").value = o.outcome || ""; $("#cUses").value = o.uses || ""; $("#cModel").value = o.model || ""; $("#cHorizon").value = o.horizon || "";
+  preview();
+}
+const EXAMPLES = [
+  ["Bring in money", { R: "to", s: "outside:EUR", o: "book:ops", k: "EUR", m: "500.00" }],
+  ["Send", { R: "to", s: "book:ops", o: "book:acme", k: "EUR", m: "120.00" }],
+  ["Hold ◇", { R: "to", M: 1, s: "book:ops", o: "book:supplier", k: "EUR", m: "200.00" }],
+  ["Report from bank ⟨⟩", { R: "to", s: "outside:EUR", o: "book:ops", k: "EUR", m: "75.00", src: "bank-feed" }],
+  ["Set a value ≡", { R: "is", s: "mug-01", o: "colour", m: "blue" }],
+  ["Place an item ▪", { R: "in", s: "mug-01", o: "shelf:A", m: "shop-floor" }],
+  ["Let someone write ⊢", { R: "may", s: "actor:alice", o: "", k: "record" }],
+  ["Request ◇⊢", { R: "may", M: 1, rec: "actor:alice", s: "actor:alice", o: "book:ops", k: "6", m: "50.00" }],
+  ["Start a move ⌜", { R: "in", phase: "begin", s: "vm-7", o: "host:b", m: "rack-2" }],
+  ["A reading ∶", { R: "is", phase: "sample", s: "sensor-1", o: "temperature", m: "21", src: "sensor-1" }],
+];
+function buildExamples() { $("#examples").replaceChildren(...EXAMPLES.map(([lab, o]) => el("button", { type: "button", onclick: () => { const x = { ...o }; if (x.R === "may" && x.o === "") x.o = M.meta.log; setForm(x); } }, lab))); }
+function composeFrom(c, phase) {
+  const F = c >> 6 & 1, S = c >> 5 & 1, Mm = c >> 4 & 1, O = c >> 3 & 1, R = c >> 1 & 3, D = c & 1;
+  const o = { R: REL[R], D, M: Mm, phase };
+  if (F) o.src = "outside-source";
+  C.target = c; setForm(o); showTab("t-compose");
+  $("#targetLine").textContent = `Target: position ${c} (${M.positions[c].idiom || ""} · ${M.positions[c].reading}), ${phase}. ${fsoText(M.positions[c])}`;
+  C.target = c; preview();
+}
+$("#nextForm").addEventListener("click", () => {
+  for (const p of M.positions) for (const ph of ["instant", "begin", "end", "sample"]) if (!p.counts[ph]) return composeFrom(p.c, ph);
+});
+function fillLists() {
+  $("#dlPrincipals").replaceChildren(...M.principals.map(p => el("option", { value: p })));
+  $("#dlNames").replaceChildren(...M.state.symbols.filter(s => s.kind !== "kind").map(s => el("option", { value: s.name })));
+}
+function renderLinkOptions() {
+  const live = M.entries.filter(e => e.accepted && e.kind !== "genesis");
+  const cites = $("#cCites"), cur = cites.value; cites.replaceChildren(el("option", { value: "" }, "none"),
+    ...live.filter(e => e.state === "live").map(e => el("option", { value: e.pos }, `#${e.pos} ${e.views.idiom || ""} · ${e.kind} · ${slotLine(e)}`))); cites.value = cur;
+  const ret = $("#cRetire"), cur2 = ret.value; ret.replaceChildren(el("option", { value: "" }, "none"),
+    ...M.state.open.map(o => el("option", { value: o.pos }, `#${o.pos} ${o.idiom || ""} · ${o.kind}`))); ret.value = cur2;
+}
+
+// ---------------------------------------------------------------- integrity
+function renderIntegrity() {
+  const m = M.meta;
+  $("#iMeta").replaceChildren(...[["file", m.file], ["kernel", m.kernel], ["log", m.log], ["roots", m.roots.join(", ")], ["segment", m.segment], ["chain", m.chain], ["time", m.time ? new Date(Number(m.time) * 1000).toISOString() : "no anchor yet"], ["positions", m.positions_used]]
+    .flatMap(([k, v]) => [el("dt", {}, k), el("dd", { class: "mono" }, String(v))]));
+  $("#iPolicy").replaceChildren(...Object.entries(m.policy).flatMap(([k, v]) => [el("dt", {}, k), el("dd", { class: "mono" }, String(v))]));
+  $("#iPacks").replaceChildren(...(m.packs.length ? m.packs.map(p => el("p", { class: "mono" }, `${p.name} · ${p.hash.slice(0, 20)}… by ${p.by} after #${p.after}`)) : [el("p", { class: "empty" }, "none adopted")]));
+  $("#iSeals").replaceChildren(...(m.seals.length ? m.seals.map(s => cellsRow(s.segment, s.hash.slice(0, 16) + "…", s.chain.slice(0, 16) + "…", s.at)) : [cellsRow("no seals yet")]));
+  renderTrace();
+}
+$("#iTraceF").addEventListener("input", renderTrace);
+function renderTrace() {
+  const f = $("#iTraceF").value.toLowerCase(); const rows = M.trace.filter(t => !f || JSON.stringify(t).toLowerCase().includes(f)).slice(-400);
+  $("#iTrace").replaceChildren(...rows.map(t => { const { ev, pos, ...rest } = t; return cellsRow(pos, ev, JSON.stringify(rest)); }));
+}
+$("#iSeal").addEventListener("click", async () => { try { await api("/api/seal", {}); load(); } catch (e) { alert(e.message); } });
+$("#iAnchor").addEventListener("click", async () => { try { await api("/api/anchor", { t: Math.floor(Date.now() / 1000) }); load(); } catch (e) { alert(e.message); } });
+$("#iBind").addEventListener("click", async () => { try { await api("/api/bind", { pack: JSON.parse($("#iPack").value), rec: M.meta.roots[0] }); load(); } catch (e) { alert(e.message); } });
+
+// ---------------------------------------------------------------- opening (paced)
+const op = { playing: false, busy: false };
+$("#openOpening").addEventListener("click", async () => { $("#opening").showModal(); resetOpening(); });
+$("#opClose").addEventListener("click", () => { op.playing = false; $("#opening").close(); });
+$("#opPlay").addEventListener("click", async () => {
+  if (op.playing) { op.playing = false; $("#opPlay").textContent = "Play"; return; }
+  if (!op.started) { await api("/api/pace/start", {}); op.started = true; }
+  op.playing = true; $("#opPlay").textContent = "Pause"; stepLoop();
+});
+function resetOpening() {
+  op.started = false; op.playing = false; $("#opPlay").textContent = "Play";
+  const cloud = $("#opCloud"); cloud.replaceChildren(); for (let c = 0; c < 128; c++) cloud.append(el("span", {}, c ? String.fromCodePoint(0x2800 + c) : "⠀"));
+  cloud.style.opacity = 0; $("#opMark").textContent = "⠀"; $("#opSub").textContent = ""; $("#opCaption").textContent = "Press Play. The kernel will wait for each step to be drawn."; $("#opLog").replaceChildren(); $("#opStep").textContent = "ready";
+}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+async function stepLoop() {
+  while (op.playing) {
+    const ev = await api("/api/pace/next");
+    if (ev.done || ev.ev === "done") { op.playing = false; $("#opPlay").textContent = "Done"; $("#opCaption").textContent = "The log is open."; load(); return; }
+    if (ev.waiting) continue;
+    await draw(ev);
+  }
+}
+function mark(text, cls) { const m = $("#opMark"); m.textContent = text; m.classList.remove("in"); void m.offsetWidth; m.classList.add("in"); if (cls) m.style.color = cls; else m.style.color = ""; }
+function logLine(ev, cls) { const { ev: name, pos, ...rest } = ev; const d = el("div", { class: cls || "" }, `${pos ? "#" + pos + " " : ""}${name} ${Object.keys(rest).length ? JSON.stringify(rest) : ""}`); const a = $("#opLog"); a.append(d); a.scrollTop = a.scrollHeight; }
+async function draw(ev) {
+  const pace = Number($("#opPace").value) * (reduce ? .3 : 1);
+  document.documentElement.style.setProperty("--dur", `${pace}ms`);
+  $("#opStep").textContent = ev.ev; const cap = $("#opCaption"); const cloud = $("#opCloud");
+  switch (ev.ev) {
+    case "descriptor.load": mark("⌐"); cap.textContent = "The kernel reads its descriptor: the first mark."; break;
+    case "descriptor.hash": cap.textContent = `Its identity is its hash: ${ev.K.slice(0, 32)}…`; break;
+    case "tables.build": cloud.style.opacity = .9; mark("⠿"); cap.textContent = "Tables: 128 positions, 4 phases, the seed kinds."; break;
+    case "laws.moves.check": cap.textContent = "Checking the moves on every position: undo (dot 1), the other side (dot 4), settle (dot 5).";
+      for (let i = 0; i < (reduce ? 8 : 24); i++) { const c = (i * 37) % 128; const s = cloud.children[c]; s.classList.add("hot"); s.textContent = String.fromCodePoint(0x2800 + (c ^ [1, 8, 16][i % 3])); await sleep(pace / 24); s.textContent = c ? String.fromCodePoint(0x2800 + c) : "⠀"; s.classList.remove("hot"); }
+      break;
+    case "laws.ops.check": $("#opSub").textContent = "∈  ≡  ⊢  →"; cap.textContent = "Checking the four operations: enclose, call, self-apply, cross."; break;
+    case "state.init": cloud.style.opacity = .25; mark("⠀"); cap.textContent = "The state is empty: everything unmarked."; break;
+    case "preamble.check": cap.textContent = ev.ok ? "Line 1 names this kernel." : "Line 1 names another kernel."; break;
+    case "genesis": mark("⌐∈", "#c9a46a"); cap.textContent = `GENESIS: ${ev.log} is drawn; ${ev.roots.join(", ")} enter it.`; break;
+    case "header.decode": { const c = ev.c; mark(c ? String.fromCodePoint(0x2800 + c) : "⠀"); const s = cloud.children[c]; s.classList.add("hot"); setTimeout(() => s.classList.remove("hot"), pace); cap.textContent = `Entry #${ev.pos}: position ${c}, ${ev.phase}.`; break; }
+    case "name.birth": cap.textContent = `✳ ${ev.name} is born at first mention.`; break;
+    case "name.resolve": cap.textContent = `${ev.name} is known.`; break;
+    case "derive": cap.textContent = `Derived: ${ev.F ? "⟨reported⟩ " : ""}${ev.S ? "▪resource " : ""}${ev.O ? "†another's" : ""}${!ev.F && !ev.S && !ev.O ? "plain: enacted, record, own" : ""}`; break;
+    case "link.continuation": if (ev.link) cap.textContent = `⤺ ${ev.link} of #${ev.target}`; break;
+    case "link.evidence": if (ev.kinds && ev.kinds.length) cap.textContent = `⇜ based on: ${ev.kinds.join(", ")}`; break;
+    case "guard": cap.textContent = "✓ every guard passes."; break;
+    case "effect": cap.textContent = (ev.effects || []).join(" · ") || "no effect yet"; break;
+    case "commit": logLine(ev, "c"); return sleep(pace * .6);
+    case "refuse": mark("✕", "#e8a08f"); cap.textContent = `Refused ${ev.code}: ${ev.reason}`; logLine(ev, "e"); return sleep(pace);
+    case "seal": mark("⊛"); cap.textContent = `Segment ${ev.segment} sealed.`; break;
+    case "time.anchor": cap.textContent = `Time anchor: ${new Date(Number(ev.t) * 1000).toISOString()}`; break;
+    case "bind": cap.textContent = `Pack adopted: ${ev.pack}`; break;
+    default: break;
+  }
+  logLine(ev);
+  await sleep(pace);
+}
+
+// ---------------------------------------------------------------- start
+buildAct(); buildSlots(); buildExamples(); load().catch(e => { $("#metaLine").textContent = e.message; });
+</script>
+</body>
+</html>

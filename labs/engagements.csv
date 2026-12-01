@@ -29,9 +29,17 @@ lab,ref,how
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/cli.py,changes
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/header.py,changes
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/kernel.py,changes
+2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/labels.json,changes
+2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/logfile.py,changes
+2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/model.py,changes
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/names.py,changes
+2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/pacing.py,changes
+2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/server.py,changes
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/vectors.py,changes
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/views.py,changes
+2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/web/index.html,changes
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/stream01b/writer.py,changes
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/terminal.py,changes
+2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/tests/test_kernel_full.py,changes
+2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/tests/test_pacing.py,changes
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/tests/test_reader.py,changes
