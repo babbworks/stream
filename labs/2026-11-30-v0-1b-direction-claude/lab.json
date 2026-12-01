@@ -1,0 +1,59 @@
+{
+  "id": "2026-11-30-v0-1b-direction-claude",
+  "title": "v0.1b direction",
+  "question": "What kernel design for v0.1b follows from single-meaning bits, derived and checked context bits, relations as operations with laws, births by first mention and the trim transfer model, and how is a log set up?",
+  "author": "claude",
+  "created": "2026-11-30",
+  "kind": "changes",
+  "base": {
+    "commit": "ccecd0d30062fc77ca18e95c0a454d553867f605",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "section:text-wire-header",
+      "how": "changes"
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/design-rationale.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/exchanges.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/iterations.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/master-design-note.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/mathematics.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/system-overview.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/technical-work-plan.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/v01b-direction.html",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
