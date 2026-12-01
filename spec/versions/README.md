@@ -5,6 +5,27 @@ Every published version of the STREAM specification is one entry in
 built from this register and the files it names. Nothing is entered on the
 website by hand.
 
+## Versions, subversions and revisions
+
+Three different things, kept apart on purpose.
+
+| Term | What it is | Where it is recorded |
+|---|---|---|
+| **Version** | A specification that stands on its own, such as `v0a` or `v0.1b`. One register entry and one source file each. | `index.json` |
+| **Subversion** | A lettered step within a line: `v0.1b` is the second step of line `v0.1`. A subversion is a version in its own right, with its own entry. | `index.json`, linked by `supersedes` |
+| **Revision** | A change to the text of one version before it is frozen, written as a numbered round. | The file's `Version` line and git history |
+
+Rules:
+
+- **Naming.** An id is `v` plus the line (`0`, `0.1`) plus an optional letter (`a`, `b`). Letters ascend. Use letters, digits and dots only; the id becomes part of page anchors and links.
+- **Order.** The page lists versions newest first, in the order they appear in `index.json` reversed, so add new entries at the end. `supersedes` names the one version a new one replaces. It never rewrites the older version.
+- **Never delete or rewrite an older version.** A superseded version stays readable, with its state changed to `superseded` only when the owner decides.
+- **When to start a new subversion.** When the change alters what a conforming reader must do (a new or changed rule, header or refusal code). Wording fixes and additions that match what the kernel already does are revisions.
+- **Revisions** are numbered rounds, noted on the file's `Version` line (for example "revised round 12"). Choices a revision proposes go in the file's own choices table, marked proposed until the owner decides.
+- **State is separate from text.** Whether a version is a draft, under consideration, adopted or released is a decision recorded in `index.json`, never inferred from the text or from a lab's status.
+- **Labs.** A version lists every lab that produced or revised it. Labs are published records and do not change; the version file is where the text evolves.
+- **`default`** in `index.json` is the version the page opens on.
+
 ## What a version says about itself
 
 The page shows these facts at the top of every version.

@@ -30,6 +30,10 @@ page, and its hash is its identity. Every log starts with
 [`spec/conformance/`](spec/conformance/) holds sample logs that every
 implementation must judge the same way.
 
+Every spec version, from the v0a kernel descriptor to the v0.1b draft, is listed in
+[`spec/versions/`](spec/versions/); its README explains versions, subversions and
+revisions, and how to add one.
+
 ## Crates
 
 | Crate | What it does |
