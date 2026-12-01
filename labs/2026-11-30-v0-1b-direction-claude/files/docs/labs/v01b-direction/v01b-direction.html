@@ -28,9 +28,9 @@ strong{color:var(--ink)}blockquote{margin:1rem 0;padding:.2rem 1rem;border-left:
 :focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
 </style></head><body>
 <header class="top"><div class="brand"><h1>STREAM v0.1b Direction</h1><span>Lab 2026-11-30-v0-1b-direction-claude · working drafts, nothing decided unless marked</span></div>
-<nav role="tablist" aria-label="Documents"><a class="tab" role="tab" id="tab-note" href="#note" aria-controls="note">Design note</a><a class="tab" role="tab" id="tab-plan" href="#plan" aria-controls="plan">Work plan</a><a class="tab" role="tab" id="tab-overview" href="#overview" aria-controls="overview">System overview</a><a class="tab" role="tab" id="tab-rationale" href="#rationale" aria-controls="rationale">Design rationale</a><a class="tab" role="tab" id="tab-math" href="#math" aria-controls="math">Mathematics</a><a class="tab" role="tab" id="tab-exchanges" href="#exchanges" aria-controls="exchanges">Exchanges</a><a class="tab" role="tab" id="tab-iter" href="#iter" aria-controls="iter">Iterations</a></nav></header>
+<nav role="tablist" aria-label="Documents"><a class="tab" role="tab" id="tab-note" href="#note" aria-controls="note">Design note</a><a class="tab" role="tab" id="tab-plan" href="#plan" aria-controls="plan">Work plan</a><a class="tab" role="tab" id="tab-overview" href="#overview" aria-controls="overview">System overview</a><a class="tab" role="tab" id="tab-rationale" href="#rationale" aria-controls="rationale">Design rationale</a><a class="tab" role="tab" id="tab-math" href="#math" aria-controls="math">Mathematics</a><a class="tab" role="tab" id="tab-glyphs" href="#glyphs" aria-controls="glyphs">Glyph primitives</a><a class="tab" role="tab" id="tab-glyphsets" href="#glyphsets" aria-controls="glyphsets">Glyph sets</a><a class="tab" role="tab" id="tab-specs" href="#specs" aria-controls="specs">Build specs</a><a class="tab" role="tab" id="tab-descriptor" href="#descriptor" aria-controls="descriptor">Descriptor</a><a class="tab" role="tab" id="tab-exchanges" href="#exchanges" aria-controls="exchanges">Exchanges</a><a class="tab" role="tab" id="tab-iter" href="#iter" aria-controls="iter">Iterations</a></nav></header>
 <main><section class="panel" role="tabpanel" id="note" aria-labelledby="tab-note"><h1 id="note-stream-v01b-direction-master-design-note">STREAM v0.1b direction: master design note</h1>
-<p><strong>Lab:</strong> <code>2026-11-30-v0-1b-direction-claude</code> · <strong>Started:</strong> 2026-11-30 · <strong>Iteration:</strong> 7 (see §17 for how iterations are recorded)
+<p><strong>Lab:</strong> <code>2026-11-30-v0-1b-direction-claude</code> · <strong>Started:</strong> 2026-11-30 · <strong>Iteration:</strong> 9 (see §17 for how iterations are recorded)
 <strong>Status:</strong> Working draft. Nothing here is decided. Every item is a proposal for the owner, unless it says <strong>Decided</strong> with a date.
 <strong>Builds on:</strong> the unfolding-replies lab, Stage C, <code>derive_context</code> v2, the direction-bit and Option 9 reports, the Reader A/B reports, and the verb-table work of 2026-11-29.</p>
 <p>This note collects the new direction and the elements of a v0.1b kernel in one place. It will be revised in place; the changelog at the end records each iteration.</p>
@@ -1481,7 +1481,7 @@ D16 identity      K = sha256(descriptor)
 <tr>
 <td>12</td>
 <td>Text form of the header</td>
-<td>Open: options in §1.4</td>
+<td><strong>Decided (owner, round 9)</strong>: T1 stays the stored form; readers offer compact (T4c) and complete (T4f) text headers alongside T2, T3 and the glyph sets (<a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a> §6)</td>
 </tr>
 <tr>
 <td>13</td>
@@ -1662,6 +1662,22 @@ D16 identity      K = sha256(descriptor)
 <td>§19: design work before the first build</td>
 </tr>
 <tr>
+<td>EL-views</td>
+<td>§20, <a class="doclink" href="#glyphs"><code>glyph-primitives.md</code></a> and <a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a>: T1–T5; glyph primitives; the 128 as an inflected verb system</td>
+</tr>
+<tr>
+<td>EL-modal</td>
+<td>§21: the kernel activation window (flag) and the trace it needs</td>
+</tr>
+<tr>
+<td>EL-buildspec</td>
+<td><a class="doclink" href="#specs"><code>build-specs.md</code></a>, <a class="doclink" href="#descriptor"><code>kernel-descriptor-v0.1b.txt</code></a>, <code>vectors/</code></td>
+</tr>
+<tr>
+<td>EL-inputs</td>
+<td><code>inputs/</code>: Clay v2 and its conflict table</td>
+</tr>
+<tr>
 <td>EL-process</td>
 <td>§17: this section; <a class="doclink" href="#exchanges"><code>exchanges.md</code></a>, the record of owner questions and outcomes</td>
 </tr>
@@ -1705,6 +1721,11 @@ D16 identity      K = sha256(descriptor)
 </thead>
 <tbody>
 <tr>
+<td>—</td>
+<td><em>Round 8: all eight items drafted, approved by the owner 2026-12-01. See <a class="doclink" href="#specs"><code>build-specs.md</code></a> (#12–17), <a class="doclink" href="#descriptor"><code>kernel-descriptor-v0.1b.txt</code></a> (#18) and <code>vectors/</code> (#19).</em></td>
+<td><strong>done (draft)</strong></td>
+</tr>
+<tr>
 <td>12</td>
 <td><strong>Roles into the four header slots.</strong> The slots exist: subject, object, kind, measure (DIGEST step 12; v0.1 test vectors). What is missing is how v0.1b's relation roles fill them, and where the actor, <code>source</code>, <code>cites</code>, evidence links, <code>at</code> and validity live. Proposed: subject = the affected party (member, bearer, holder, <code>from</code>); object = boundary, property, the thing permitted over, <code>to</code>; kind = the member's kind, the value's kind, the action, the unit; measure = location, value, limit, quantity. The actor (<code>rec</code>, <code>for</code>) stays in the line's framing, as in v1. Everything else goes in the payload. <strong>Conflict to settle:</strong> the v0.1 FAIL preset says "actor withheld", which reads the subject slot as the actor.</td>
 <td>to draft</td>
@@ -1746,6 +1767,58 @@ D16 identity      K = sha256(descriptor)
 </tr>
 </tbody>
 </table></div>
+<h2 id="note-20-views-five-spellings-of-one-line">20. Views: five spellings of one line</h2>
+<p><em>Iteration 8. The owner wants to view lines in different ways at any time.</em> Only T1 is stored; every other view decodes the same bits and body, and a reader can switch between them freely.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>View</th>
+<th>What it is</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>64-symbol alphabet, 5 characters: the stored form</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Crockford base-32 with a check character: for copying by hand</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>hex pairs: debugging and conformance</td>
+<td>§1.4</td>
+</tr>
+<tr>
+<td>T4c</td>
+<td>compact text: <code>to+pend i sokm d4000</code></td>
+<td><a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a> §6.1</td>
+</tr>
+<tr>
+<td>T4f</td>
+<td>complete text: every field as <code>key=value</code></td>
+<td><a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a> §6.2</td>
+</tr>
+<tr>
+<td>T5a</td>
+<td>glyph Set A, combinatory: operator plus marks, three densities</td>
+<td><a class="doclink" href="#glyphs"><code>glyph-primitives.md</code></a>, <a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a> §2</td>
+</tr>
+<tr>
+<td>T5b</td>
+<td>glyph Set B, impressions: one Braille cell per byte, so the position is one character and the two-byte header is two (<code>⠖⡾</code>)</td>
+<td><a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a> §3</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Round 9.</em> Glyph sets, text forms and label packs are <strong>held by readers</strong> as hashed view packs and label packs, never by the kernel. A log may name a preferred pack for information only. Label packs hold 8 roots, inflection templates and optional idioms, resolved idiom-for-(c, phase), then idiom-for-c, then the regular reading (<a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a> §4–5). The bulla and token practice of early Mesopotamia turns out to match STREAM's structure closely (envelope, impressed exterior as header, kind and number apart, seals, breaking as settlement); Set B takes its one literal lesson, the impression (<a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a> §1).</p>
+<p>T5 follows the principle <strong>zero is unmarked</strong>: each 1 bit adds one mark to one of four mathematical operators (<code>∈ ≡ ⊢ →</code>), so the plain act is drawn plainly and every departure is visible. The three moves become glyph edits (strike, dagger, diamond). The same analysis reads the 128 positions as <strong>one inflected verb system</strong>: 8 roots, and F, S, M, O as evidentiality, register, mood and person, with phase as aspect (<a class="doclink" href="#glyphs"><code>glyph-primitives.md</code></a> §5).</p>
+<h2 id="note-21-flag-the-kernel-activation-window">21. Flag: the kernel activation window</h2>
+<p><em>Iteration 8. Owner's intention; to be designed after the kernel runs.</em> A small window that shows the kernel's real work as it starts and reads its first lines, drawn with the T5 primitives, with one animation per kernel operation, and able to lead the pace (the kernel takes its next step when the last animation completes). What the first build must already provide: a trace of events for every Stage 0 and pipeline step; a step-by-step runner where pacing changes timing only, never results; one event vocabulary shared by the trace, <code>verbose-genesis</code> and the window (<a class="doclink" href="#glyphs"><code>glyph-primitives.md</code></a> §8).</p>
 <hr />
 <h2 id="note-changelog">Changelog</h2>
 <div class="tw"><table>
@@ -1757,6 +1830,16 @@ D16 identity      K = sha256(descriptor)
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>9</td>
+<td>2026-12-01</td>
+<td><a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a>: bullae and tokens compared with STREAM (mostly already shared); Set A (combinatory) and Set B (impressions: U+2800 + byte, so a position is one character and the header two) for all 128; optional family badges; glyph sets as reader-held view packs; label pack structure decided (roots, inflection templates, idioms; resolution order); text headers T4c and T4f; Q12 decided.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>2026-12-01</td>
+<td>Glyph primitives rethought from the kernel's mathematics (<a class="doclink" href="#glyphs"><code>glyph-primitives.md</code></a>): zero is unmarked; operators <code>∈ ≡ ⊢ →</code>; marks for 1 bits; phase corners; the moves as glyph edits; the 128 as an inflected verb system (8 roots × evidentiality, register, mood, person, plus aspect); all 128 tabulated. Clay v2 added as an input with its conflict table. Views T1–T5 (§20). Kernel activation window flagged with its trace requirements (§21). Build specs #12–17, descriptor draft #18, 24 conformance vectors #19, all approved by the owner.</td>
+</tr>
 <tr>
 <td>7</td>
 <td>2026-12-01</td>
@@ -1919,6 +2002,7 @@ L0   Bytes and canonical form      canonical JSON (v1), ASCII header alphabet
 <li><strong>Depends:</strong> WP02.</li>
 <li><strong>Deliverables:</strong> the v0.1b descriptor text (D1–D16); its hash K; constant tables (bit projections, μ/ν/σ, seed kinds, role defaults, guard order, refusal codes); the start-up self-check (128 × 6 bit-law comparisons, plus the four effect laws on a sample state, note §3.4); the canonical bootstrap transcript generator; the <code>verbose-genesis</code> writer (off by default).</li>
 <li><strong>Tests:</strong> the self-check passes; the transcript is byte-identical across implementations; the preamble check accepts the matching K and refuses others (v1 case 05).</li>
+<li><strong>Trace (round 8):</strong> every Stage 0 step emits a trace event from one shared vocabulary (also used by <code>verbose-genesis</code> and the future activation window, note §21).</li>
 <li><strong>Exit:</strong> two implementations produce the same K and the same transcript.</li>
 </ul>
 <h3 id="plan-wp04-header-codec-l2">WP04 Header codec (L2)</h3>
@@ -2006,6 +2090,7 @@ L0   Bytes and canonical form      canonical JSON (v1), ASCII header alphabet
 <li><strong>Depends:</strong> WP03–WP11.</li>
 <li><strong>Deliverables:</strong> <code>step(state, entry)</code>; atomic batches (each entry typed against the state before the batch, unless the owner decides otherwise); refusal receipts with sticky retries (same digest → same receipt); segment management; <code>open</code> = replay through the pipeline; crash recovery (a torn final line is detected and truncated, never half-applied).</li>
 <li><strong>Tests:</strong> replay = submission (metamorphic test); kill-and-restart at random points; v1 retry semantics.</li>
+<li><strong>Trace and pacing (round 8):</strong> every pipeline step emits a trace event; a step-by-step runner advances one event when told to. Test: a paced run and an unpaced run reach identical state.</li>
 <li><strong>Exit:</strong> a log written by one implementation opens with identical state in the other.</li>
 </ul>
 <h3 id="plan-wp13-authority-closure-l8">WP13 Authority closure (L8)</h3>
@@ -2069,6 +2154,13 @@ L0   Bytes and canonical form      canonical JSON (v1), ASCII header alphabet
 <li><strong>Deliverables:</strong> a notification feed per principal (inform, awaiting response, undone, answered, reported from outside); balances; boards (membership); timelines (phase); drift (frame·is against world·is on one property); a refusal explorer.</li>
 <li><strong>Tests:</strong> each notification class is produced by exactly the bit patterns specified.</li>
 <li><strong>Exit:</strong> a demo application shows all five notification classes from a scripted log.</li>
+</ul>
+<h3 id="plan-wp19b-glyph-view-and-the-activation-window-l13-later">WP19b Glyph view and the activation window (L13, later)</h3>
+<ul>
+<li><strong>Purpose:</strong> T5 rendering (<a class="doclink" href="#glyphs"><code>glyph-primitives.md</code></a>) and, later, the kernel activation window (note §21).</li>
+<li><strong>Depends:</strong> WP12 trace, WP18 label pack (roots, inflections, idioms).</li>
+<li><strong>Deliverables:</strong> T5 renderer with three densities and ASCII fallbacks; font tests; later, the window, driven 1:1 by trace events and able to pace the kernel.</li>
+<li><strong>Exit:</strong> every conformance vector renders in compact T5 identically across implementations.</li>
 </ul>
 <h3 id="plan-wp20-interfaces-l12">WP20 Interfaces (L12)</h3>
 <ul>
@@ -3471,7 +3563,3297 @@ hₖ        = H( hex(hₖ₋₁) ‖ hex(seg_hashₖ) ),    h₀ = 0²⁵⁶
 <td>§9</td>
 </tr>
 </tbody>
-</table></div></section><section class="panel" role="tabpanel" id="exchanges" aria-labelledby="tab-exchanges" hidden><h1 id="exchanges-exchange-log">Exchange log</h1>
+</table></div></section><section class="panel" role="tabpanel" id="glyphs" aria-labelledby="tab-glyphs" hidden><h1 id="glyphs-stream-v01b-glyph-primitives-and-the-128-as-one-system">STREAM v0.1b: glyph primitives and the 128 as one system</h1>
+<p><strong>Lab:</strong> <code>2026-11-30-v0-1b-direction-claude</code> · <strong>Round:</strong> 8 · <strong>Date:</strong> 2026-12-01 · <strong>Status:</strong> proposal. A view of the kernel, never the stored form (T1 stays canonical, design note §1.4). Every glyph choice is marked CHOICE where it isn't forced.</p>
+<p><strong>Input:</strong> <code>inputs/stream-in-clay-v2.html</code> (Muse, 2026-11-30) and its v1 system. This document rethinks the primitives from the kernel's mathematics instead of extending Clay's set; <code>inputs/README.md</code> lists where Clay v2 conflicts with rounds 1–7.</p>
+<hr />
+<h2 id="glyphs-1-what-is-actually-primitive-in-v01b">1. What is actually primitive in v0.1b</h2>
+<p>Listing what the kernel has, not what a record displays:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Primitive</th>
+<th>What it is in the kernel</th>
+<th>Kind of thing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the mark</td>
+<td>GENESIS draws the log's boundary; everything outside is <code>outside</code></td>
+<td>the first distinction</td>
+</tr>
+<tr>
+<td>the unmarked</td>
+<td>the zero of every bit; the empty state S₀; ⊥</td>
+<td>the ground</td>
+</tr>
+<tr>
+<td>four operations</td>
+<td>enclose (in), call (is), self-apply (may), cross (to)</td>
+<td>a choice of 4 (R)</td>
+</tr>
+<tr>
+<td>five binary marks</td>
+<td>F, S, M, O, D: each 0 or 1</td>
+<td>yes/no distinctions</td>
+</tr>
+<tr>
+<td>phase</td>
+<td>(opens, closes)</td>
+<td>two yes/no distinctions about time</td>
+</tr>
+<tr>
+<td>three moves</td>
+<td>μ (undo), ν (other side), σ (settle)</td>
+<td>edits on the marks</td>
+</tr>
+<tr>
+<td>two link families</td>
+<td>continuation, evidence</td>
+<td>pointing back</td>
+</tr>
+<tr>
+<td>seven absences</td>
+<td>not-yet, unknown, withheld, not-applicable, refused, ambiguous, reserved</td>
+<td>typed missing</td>
+</tr>
+<tr>
+<td>estimate</td>
+<td>a value given with a qualification</td>
+<td>a modifier on a value</td>
+</tr>
+<tr>
+<td>order and time</td>
+<td>position (next) and the declared clock</td>
+<td>supplied</td>
+</tr>
+<tr>
+<td>root</td>
+<td>trust supplied at GENESIS</td>
+<td>supplied</td>
+</tr>
+</tbody>
+</table></div>
+<p>Everything else in Clay v2 (books, balances, grant chains, seals, sequence) is <strong>derived or framing</strong>: worth showing, but not primitive.</p>
+<h2 id="glyphs-2-the-governing-principle-zero-is-unmarked">2. The governing principle: zero is unmarked</h2>
+<p>In Laws of Form the unmarked state is the void, and a mark is a distinction drawn in it. Applied to the position:</p>
+<blockquote>
+<p><strong>A bit that is 0 draws nothing. A bit that is 1 adds exactly one mark.</strong></p>
+</blockquote>
+<ul>
+<li>c = 0 is the bare operator <code>∈</code>: frame, record, committed, self, enter.</li>
+<li>Every 1 bit adds one mark, so the number of marks equals the number of 1 bits among F, S, M, O, D. The glyph's visual weight is its distance from the plain act.</li>
+<li>The defaults the design already chose are all zeros: enacted, record, committed, self, establish. The ordinary line is the plain one; every departure is visible.</li>
+</ul>
+<p>This also favours the phase renumbering (design note §15 Q10): with sample = 00, a reading is the bare operator, and begin, end and instant add corners. It doesn't force the decision; it shows what the numbering would buy.</p>
+<h2 id="glyphs-3-the-alphabet">3. The alphabet</h2>
+<p>The operators are real mathematical symbols whose ordinary meaning matches the operation. Marks are symbols whose mathematical meaning matches the bit.</p>
+<h3 id="glyphs-31-the-four-operations-r">3.1 The four operations (R)</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>R</th>
+<th>Operation</th>
+<th>Glyph</th>
+<th>Mathematical reading</th>
+<th>ASCII fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>in</td>
+<td>enclose</td>
+<td><code>∈</code></td>
+<td>membership: x ∈ B</td>
+<td><code>in</code></td>
+</tr>
+<tr>
+<td>is</td>
+<td>call</td>
+<td><code>≡</code></td>
+<td>identity, "is defined as"</td>
+<td><code>is</code></td>
+</tr>
+<tr>
+<td>may</td>
+<td>self-apply</td>
+<td><code>⊢</code></td>
+<td>turnstile: "entitles", as "proves" in logic</td>
+<td><code>may</code></td>
+</tr>
+<tr>
+<td>to</td>
+<td>cross</td>
+<td><code>→</code></td>
+<td>a map, a movement from one side to another</td>
+<td><code>to</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="glyphs-32-the-five-marks">3.2 The five marks</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Bit = 1</th>
+<th>Mark</th>
+<th>Mathematical reading</th>
+<th>Why this one</th>
+<th>ASCII fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D (undo)</td>
+<td>the operator <strong>struck</strong>: <code>∉ ≢ ⊬ ↛</code></td>
+<td>negation</td>
+<td>Spencer-Brown's crossing is negation; striking twice restores (μμ = 1)</td>
+<td><code>!</code> prefix</td>
+</tr>
+<tr>
+<td>O (other)</td>
+<td><code>†</code> after the operator</td>
+<td>the adjoint, the "other side" of an operator</td>
+<td>the adjoint is an involution, A†† = A, exactly like ν</td>
+<td><code>'</code> suffix</td>
+</tr>
+<tr>
+<td>M (pending)</td>
+<td><code>◇</code> before</td>
+<td>modal "possibly"</td>
+<td>possible, not yet actual; settling erases it (σ)</td>
+<td><code>?</code> prefix (in absence slots <code>?</code> is "unknown", so ASCII renderers use <code>~p:</code> instead)</td>
+</tr>
+<tr>
+<td>S (resource)</td>
+<td><code>▪</code> before</td>
+<td>a filled point: occupies one place</td>
+<td>a resource is in one place; a record is unfilled (unmarked)</td>
+<td><code>*</code> prefix</td>
+</tr>
+<tr>
+<td>F (reported)</td>
+<td><code>⟨ ⟩</code> around</td>
+<td>angle brackets: a measured quantity ⟨x⟩</td>
+<td>a report of what an outside source observed</td>
+<td><code>&lt;obs …&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>CHOICE: the operator glyphs and marks are chosen, not derived. What is forced is the <em>structure</em>: one operator per relation, one mark per 1 bit, nothing for 0.</p>
+<h3 id="glyphs-33-phase-as-corners">3.3 Phase as corners</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>(opens, closes)</th>
+<th>Phase</th>
+<th>Drawn</th>
+<th>ASCII</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(0, 0)</td>
+<td>sample</td>
+<td><code>∶∈</code> (a ratio mark: a reading)</td>
+<td><code>:in</code></td>
+</tr>
+<tr>
+<td>(1, 0)</td>
+<td>begin</td>
+<td><code>⌜∈</code></td>
+<td><code>[in</code></td>
+</tr>
+<tr>
+<td>(0, 1)</td>
+<td>end</td>
+<td><code>∈⌟</code></td>
+<td><code>in]</code></td>
+</tr>
+<tr>
+<td>(1, 1)</td>
+<td>instant</td>
+<td><code>⌜∈⌟</code></td>
+<td><code>[in]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Begin and end, put together, draw instant: <code>⌜∈</code> + <code>∈⌟</code> = <code>⌜∈⌟</code>. The law begin ∨ end = instant is visible.</p>
+<h3 id="glyphs-34-the-moves-as-edits">3.4 The moves as edits</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Move</th>
+<th>Edit on the glyph</th>
+<th>Law, as seen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>μ (undo)</td>
+<td>strike or unstrike the operator</td>
+<td><code>→</code> ↔ <code>↛</code>: twice returns</td>
+</tr>
+<tr>
+<td>ν (other side)</td>
+<td>add or remove <code>†</code></td>
+<td><code>⊢</code> ↔ <code>⊢†</code>: twice returns</td>
+</tr>
+<tr>
+<td>σ (settle)</td>
+<td>erase <code>◇</code></td>
+<td><code>◇→</code> → <code>→</code>: erasing twice = once</td>
+</tr>
+</tbody>
+</table></div>
+<p>So every continuation link is a visible edit of at most three marks. A legal citation is one whose glyphs differ only by strike, dagger or diamond.</p>
+<h3 id="glyphs-35-links-absence-estimate">3.5 Links, absence, estimate</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Thing</th>
+<th>Glyph</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>continuation link</td>
+<td><code>⤺41</code></td>
+<td>curls back to line 41: the same act, continued</td>
+</tr>
+<tr>
+<td>evidence link</td>
+<td><code>⇜41</code></td>
+<td>wavy back-arrow: a new act based on line 41; one per link, a kind letter may follow (<code>⇜r41</code> records)</td>
+</tr>
+<tr>
+<td>not-yet</td>
+<td><code>…</code></td>
+<td>from Clay v2</td>
+</tr>
+<tr>
+<td>unknown</td>
+<td><code>?</code></td>
+<td>from Clay v2</td>
+</tr>
+<tr>
+<td>withheld</td>
+<td><code>■</code></td>
+<td>from Clay v2</td>
+</tr>
+<tr>
+<td>not-applicable</td>
+<td><code>—</code></td>
+<td>from Clay v2</td>
+</tr>
+<tr>
+<td>refused</td>
+<td><code>✕</code></td>
+<td>from Clay v2</td>
+</tr>
+<tr>
+<td>ambiguous</td>
+<td><code>∨</code></td>
+<td><strong>changed</strong> from Clay's <code>~</code>, which is the estimate marker; ∨ reads "one or the other"</td>
+</tr>
+<tr>
+<td>reserved (refused on read)</td>
+<td><code>⊘</code></td>
+<td>from Clay v2</td>
+</tr>
+<tr>
+<td>estimate</td>
+<td><code>≈</code> before a value</td>
+<td>approximately; the text form keeps <code>~</code></td>
+</tr>
+<tr>
+<td>the record's envelope</td>
+<td><code>⟦ … ⟧</code></td>
+<td>kept from Clay: the bulla holds one whole record</td>
+</tr>
+<tr>
+<td>genesis, the first mark</td>
+<td><code>⌐</code></td>
+<td>the Laws of Form cross</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="glyphs-4-comparison-with-clays-glyphs">4. Comparison with Clay's glyphs</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Clay v1/v2</th>
+<th>Proposed</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>in / is / may / to</td>
+<td><code>◯ ⊕ △ ▷</code></td>
+<td><code>∈ ≡ ⊢ →</code></td>
+<td>each glyph reads as its operation in ordinary mathematics; <code>⊕</code> is XOR throughout our maths and would collide</td>
+</tr>
+<tr>
+<td>F</td>
+<td><code>⟦ ⟧</code> / <code>⎊</code></td>
+<td><code>⟨ ⟩</code> only when reported</td>
+<td>zero draws nothing; <code>⟦ ⟧</code> is freed for the record envelope</td>
+</tr>
+<tr>
+<td>S</td>
+<td><code>▱</code> / <code>⯀</code></td>
+<td><code>▪</code> only for resource</td>
+<td><code>⯀</code> has poor font coverage; zero draws nothing</td>
+</tr>
+<tr>
+<td>M</td>
+<td><code>●</code> / <code>○</code></td>
+<td><code>◇</code> only for pending</td>
+<td>modal possibility; zero draws nothing</td>
+</tr>
+<tr>
+<td>O</td>
+<td><code>⊙</code> / <code>⊸</code></td>
+<td><code>†</code> only for other</td>
+<td>adjoint is an involution like ν</td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>⤥</code> / <code>⤦</code></td>
+<td>strike the operator</td>
+<td>negation is crossing; μμ = 1 is visible</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>· ⌜ ⌟ ∷</code></td>
+<td>corners as (opens, closes)</td>
+<td>instant = both corners</td>
+</tr>
+<tr>
+<td>ambiguous</td>
+<td><code>~</code></td>
+<td><code>∨</code></td>
+<td><code>~</code> is the estimate marker</td>
+</tr>
+<tr>
+<td>crossings</td>
+<td>one glyph per record</td>
+<td>link arrows only where links exist</td>
+<td>round 6</td>
+</tr>
+</tbody>
+</table></div>
+<p>Clay draws a mark for both values of every bit (ten modifiers). This proposal draws marks only for 1s (five modifiers), so the plain line is plain.</p>
+<h2 id="glyphs-5-the-128-as-one-inflected-verb-system">5. The 128 as one inflected verb system</h2>
+<p>Looking at the whole table at once, the 128 positions behave like <strong>one verb system with roots and inflections</strong>, the way natural languages build verb forms:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Bits</th>
+<th>Grammatical name</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>root</strong></td>
+<td>R, D</td>
+<td>the verb itself</td>
+<td>8 roots: enter, exit, assert, withdraw, allow, revoke, transfer, reverse</td>
+</tr>
+<tr>
+<td><strong>evidentiality</strong></td>
+<td>F</td>
+<td>did the speaker do it, or report it?</td>
+<td>enacted / reported</td>
+</tr>
+<tr>
+<td><strong>register</strong></td>
+<td>S</td>
+<td>about records or about physical things</td>
+<td>record / physical</td>
+</tr>
+<tr>
+<td><strong>mood</strong></td>
+<td>M</td>
+<td>real or not yet real (irrealis)</td>
+<td>committed / pending</td>
+</tr>
+<tr>
+<td><strong>person</strong></td>
+<td>O</td>
+<td>one's own or another's</td>
+<td>own / another's</td>
+</tr>
+<tr>
+<td><strong>aspect</strong></td>
+<td>phase</td>
+<td>point, start, finish, reading</td>
+<td>instant / begin / end / sample</td>
+</tr>
+</tbody>
+</table></div>
+<p>Evidentiality, irrealis mood and aspect are real grammatical categories: many languages (Turkish, Quechua, Tibetan) mark grammatically whether the speaker witnessed something or is reporting it. STREAM's F is that category, applied to records.</p>
+<p><strong>What this changes:</strong></p>
+<ol>
+<li><strong>Naming becomes 8 roots plus rules.</strong> Every position has a regular reading built from its root and inflections ("pending transfer", "reported physical exit · another's"), computed, never missing.</li>
+<li><strong>The fresh table's names become idioms:</strong> familiar words for common inflections (SEND = transfer; HOLD = pending transfer; COLLECT = transfer · another's; DISPATCH = physical transfer). A label pack carries roots, inflection templates and optional idioms.</li>
+<li><strong>The 13 weak cells stop being a problem.</strong> They aren't missing verbs; they are rare inflections, and their regular reading always exists. An idiom can be added later or never.</li>
+<li><strong>The glyph and the reading match one to one:</strong> the glyph's marks are the inflections.</li>
+</ol>
+<h2 id="glyphs-6-densities">6. Densities</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Density</th>
+<th>Example: a hold of 120 EUR by book:ops to book:acme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>compact</td>
+<td><code>⌜◇→⌟ HOLD</code></td>
+</tr>
+<tr>
+<td>standard</td>
+<td><code>⟦⌜◇→⌟ HOLD · S:book:ops O:book:acme K:EUR M:120.00⟧</code></td>
+</tr>
+<tr>
+<td>audit</td>
+<td><code>⟦v0.1b ⌜◇→⌟ HOLD · S:book:ops O:book:acme K:EUR M:120.00 · rec:actor:owner · seg 3 #1042 · t 2026-12-01T10:00Z · ops: avail 380.00⟧</code></td>
+</tr>
+<tr>
+<td>a reported, adjusted reconciliation</td>
+<td><code>⟦⌜→⌟ SEND ⇜r41 · S:outside:EUR O:book:ops K:EUR M:500.00⟧</code> citing line 41, the reported statement line <code>⟦⌜⟨→⟩⌟ · S:outside:EUR O:book:ops K:EUR M:500.00 · src:bank-feed⟧</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="glyphs-7-font-coverage-and-fallbacks">7. Font coverage and fallbacks</h2>
+<p>The operators, marks and corners (<code>∈ ∉ ≡ ≢ ⊢ ⊬ → ↛ ◇ † ▪ ⟨ ⟩ ⌜ ⌟ ∶ ⤺ ⇜ ⌐</code>) are in common mathematical fonts (DejaVu, Noto Sans Math, STIX, Cambria Math). Clay v2 itself flags <code>⯀ ⬢ ⎊ ⦾ ◬</code> as poorly covered. Every glyph has an ASCII fallback (§3), so a renderer can always degrade without losing information. The rendering must be tested on the machines that will show it.</p>
+<h2 id="glyphs-8-flag-the-kernel-activation-window-design-later">8. Flag: the kernel activation window (design later)</h2>
+<p><em>Owner's intention, 2026-12-01. Recorded now so the kernel is built to allow it; designed after the kernel runs.</em></p>
+<p>A small window that shows the kernel's real work as it starts and reads its first lines, using these primitives: ethereal, simple, provocative. <strong>Each kernel operation has one corresponding animation</strong>, and the animation can <strong>lead the pace</strong>: the kernel takes its next step when the animation of the last one completes.</p>
+<p>What the kernel must provide, starting with the first build:</p>
+<ol>
+<li><strong>A trace of events:</strong> every Stage 0 step (load the descriptor, hash K, build tables, check the bit laws, check the effect laws, set S₀, check the preamble) and every pipeline step per line (decode, resolve or birth, derive, links, each guard, effect, commit or refusal), each with its data.</li>
+<li><strong>A step-by-step mode:</strong> a runner that advances one event at a time when told to. Pacing changes <strong>only timing, never results</strong>: times come from lines and GENESIS, not the wall clock, so a paced run and an unpaced run reach the same state.</li>
+<li><strong>One event vocabulary</strong> shared by the trace, the <code>verbose-genesis</code> transcript (design note §11.1) and the window, so they can't drift apart.</li>
+</ol>
+<p>Glyph material for the window comes from §3: the first mark <code>⌐</code> at GENESIS; operators appearing; marks added and erased as bits are derived; strikes, daggers and diamonds as links are checked; corners opening and closing; <code>⟨ ⟩</code> drawing in when a report arrives.</p>
+<h2 id="glyphs-9-open-questions">9. Open questions</h2>
+<ol>
+<li>Adopt the "zero is unmarked" principle and this alphabet as T5, replacing Clay's set?</li>
+<li>The 8 root names (enter, exit, assert, withdraw, allow, revoke, transfer, reverse)?</li>
+<li>Label packs as roots + inflection templates + optional idioms?</li>
+<li>Does the renumbering of phase (Q10) become worth doing at the freeze, given §2?</li>
+</ol>
+<h2 id="glyphs-appendix-all-128-positions">Appendix: all 128 positions</h2>
+<p>Glyphs omit phase (corners) and the record envelope. Idioms are from <code>verb-table-128-fresh.md</code>, with its weak-cell <code>*</code> marks.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>c</th>
+<th>F S M O R D</th>
+<th>Glyph</th>
+<th>Reading (root + inflections)</th>
+<th>Idiom (fresh table)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0 0 0 0 in 0</td>
+<td><code>∈</code></td>
+<td>enter</td>
+<td>JOIN</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0 0 0 0 in 1</td>
+<td><code>∉</code></td>
+<td>exit</td>
+<td>LEAVE</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0 0 0 0 is 0</td>
+<td><code>≡</code></td>
+<td>assert</td>
+<td>DECLARE</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0 0 0 0 is 1</td>
+<td><code>≢</code></td>
+<td>withdraw</td>
+<td>WITHDRAW</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0 0 0 0 may 0</td>
+<td><code>⊢</code></td>
+<td>allow</td>
+<td>ASSUME</td>
+</tr>
+<tr>
+<td>5</td>
+<td>0 0 0 0 may 1</td>
+<td><code>⊬</code></td>
+<td>revoke</td>
+<td>RENOUNCE</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0 0 0 0 to 0</td>
+<td><code>→</code></td>
+<td>transfer</td>
+<td>SEND</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0 0 0 0 to 1</td>
+<td><code>↛</code></td>
+<td>reverse</td>
+<td>REVERSE</td>
+</tr>
+<tr>
+<td>8</td>
+<td>0 0 0 1 in 0</td>
+<td><code>∈†</code></td>
+<td>enter · another's</td>
+<td>ADMIT</td>
+</tr>
+<tr>
+<td>9</td>
+<td>0 0 0 1 in 1</td>
+<td><code>∉†</code></td>
+<td>exit · another's</td>
+<td>EXPEL</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0 0 0 1 is 0</td>
+<td><code>≡†</code></td>
+<td>assert · another's</td>
+<td>ATTEST</td>
+</tr>
+<tr>
+<td>11</td>
+<td>0 0 0 1 is 1</td>
+<td><code>≢†</code></td>
+<td>withdraw · another's</td>
+<td>DISPUTE</td>
+</tr>
+<tr>
+<td>12</td>
+<td>0 0 0 1 may 0</td>
+<td><code>⊢†</code></td>
+<td>allow · another's</td>
+<td>GRANT</td>
+</tr>
+<tr>
+<td>13</td>
+<td>0 0 0 1 may 1</td>
+<td><code>⊬†</code></td>
+<td>revoke · another's</td>
+<td>REVOKE</td>
+</tr>
+<tr>
+<td>14</td>
+<td>0 0 0 1 to 0</td>
+<td><code>→†</code></td>
+<td>transfer · another's</td>
+<td>COLLECT</td>
+</tr>
+<tr>
+<td>15</td>
+<td>0 0 0 1 to 1</td>
+<td><code>↛†</code></td>
+<td>reverse · another's</td>
+<td>REFUND</td>
+</tr>
+<tr>
+<td>16</td>
+<td>0 0 1 0 in 0</td>
+<td><code>◇∈</code></td>
+<td>pending enter</td>
+<td>APPLY</td>
+</tr>
+<tr>
+<td>17</td>
+<td>0 0 1 0 in 1</td>
+<td><code>◇∉</code></td>
+<td>pending exit</td>
+<td>NOTICE</td>
+</tr>
+<tr>
+<td>18</td>
+<td>0 0 1 0 is 0</td>
+<td><code>◇≡</code></td>
+<td>pending assert</td>
+<td>PROPOSE</td>
+</tr>
+<tr>
+<td>19</td>
+<td>0 0 1 0 is 1</td>
+<td><code>◇≢</code></td>
+<td>pending withdraw</td>
+<td>DEPRECATE</td>
+</tr>
+<tr>
+<td>20</td>
+<td>0 0 1 0 may 0</td>
+<td><code>◇⊢</code></td>
+<td>pending allow</td>
+<td>REQUEST</td>
+</tr>
+<tr>
+<td>21</td>
+<td>0 0 1 0 may 1</td>
+<td><code>◇⊬</code></td>
+<td>pending revoke</td>
+<td>RESIGN</td>
+</tr>
+<tr>
+<td>22</td>
+<td>0 0 1 0 to 0</td>
+<td><code>◇→</code></td>
+<td>pending transfer</td>
+<td>HOLD</td>
+</tr>
+<tr>
+<td>23</td>
+<td>0 0 1 0 to 1</td>
+<td><code>◇↛</code></td>
+<td>pending reverse</td>
+<td>RECALL</td>
+</tr>
+<tr>
+<td>24</td>
+<td>0 0 1 1 in 0</td>
+<td><code>◇∈†</code></td>
+<td>pending enter · another's</td>
+<td>INVITE</td>
+</tr>
+<tr>
+<td>25</td>
+<td>0 0 1 1 in 1</td>
+<td><code>◇∉†</code></td>
+<td>pending exit · another's</td>
+<td>WARN</td>
+</tr>
+<tr>
+<td>26</td>
+<td>0 0 1 1 is 0</td>
+<td><code>◇≡†</code></td>
+<td>pending assert · another's</td>
+<td>ALLEGE</td>
+</tr>
+<tr>
+<td>27</td>
+<td>0 0 1 1 is 1</td>
+<td><code>◇≢†</code></td>
+<td>pending withdraw · another's</td>
+<td>CHALLENGE</td>
+</tr>
+<tr>
+<td>28</td>
+<td>0 0 1 1 may 0</td>
+<td><code>◇⊢†</code></td>
+<td>pending allow · another's</td>
+<td>OFFER</td>
+</tr>
+<tr>
+<td>29</td>
+<td>0 0 1 1 may 1</td>
+<td><code>◇⊬†</code></td>
+<td>pending revoke · another's</td>
+<td>SUNSET</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0 0 1 1 to 0</td>
+<td><code>◇→†</code></td>
+<td>pending transfer · another's</td>
+<td>PREAUTHORISE</td>
+</tr>
+<tr>
+<td>31</td>
+<td>0 0 1 1 to 1</td>
+<td><code>◇↛†</code></td>
+<td>pending reverse · another's</td>
+<td>CREDIT-MEMO</td>
+</tr>
+<tr>
+<td>32</td>
+<td>0 1 0 0 in 0</td>
+<td><code>▪∈</code></td>
+<td>physical enter</td>
+<td>START</td>
+</tr>
+<tr>
+<td>33</td>
+<td>0 1 0 0 in 1</td>
+<td><code>▪∉</code></td>
+<td>physical exit</td>
+<td>STOP</td>
+</tr>
+<tr>
+<td>34</td>
+<td>0 1 0 0 is 0</td>
+<td><code>▪≡</code></td>
+<td>physical assert</td>
+<td>SET</td>
+</tr>
+<tr>
+<td>35</td>
+<td>0 1 0 0 is 1</td>
+<td><code>▪≢</code></td>
+<td>physical withdraw</td>
+<td>UNSET</td>
+</tr>
+<tr>
+<td>36</td>
+<td>0 1 0 0 may 0</td>
+<td><code>▪⊢</code></td>
+<td>physical allow</td>
+<td>ACQUIRE</td>
+</tr>
+<tr>
+<td>37</td>
+<td>0 1 0 0 may 1</td>
+<td><code>▪⊬</code></td>
+<td>physical revoke</td>
+<td>RELEASE</td>
+</tr>
+<tr>
+<td>38</td>
+<td>0 1 0 0 to 0</td>
+<td><code>▪→</code></td>
+<td>physical transfer</td>
+<td>DISPATCH</td>
+</tr>
+<tr>
+<td>39</td>
+<td>0 1 0 0 to 1</td>
+<td><code>▪↛</code></td>
+<td>physical reverse</td>
+<td>RETRIEVE</td>
+</tr>
+<tr>
+<td>40</td>
+<td>0 1 0 1 in 0</td>
+<td><code>▪∈†</code></td>
+<td>physical enter · another's</td>
+<td>ATTACH</td>
+</tr>
+<tr>
+<td>41</td>
+<td>0 1 0 1 in 1</td>
+<td><code>▪∉†</code></td>
+<td>physical exit · another's</td>
+<td>DETACH</td>
+</tr>
+<tr>
+<td>42</td>
+<td>0 1 0 1 is 0</td>
+<td><code>▪≡†</code></td>
+<td>physical assert · another's</td>
+<td>ASSIGN</td>
+</tr>
+<tr>
+<td>43</td>
+<td>0 1 0 1 is 1</td>
+<td><code>▪≢†</code></td>
+<td>physical withdraw · another's</td>
+<td>UNASSIGN</td>
+</tr>
+<tr>
+<td>44</td>
+<td>0 1 0 1 may 0</td>
+<td><code>▪⊢†</code></td>
+<td>physical allow · another's</td>
+<td>LEASE</td>
+</tr>
+<tr>
+<td>45</td>
+<td>0 1 0 1 may 1</td>
+<td><code>▪⊬†</code></td>
+<td>physical revoke · another's</td>
+<td>RECLAIM</td>
+</tr>
+<tr>
+<td>46</td>
+<td>0 1 0 1 to 0</td>
+<td><code>▪→†</code></td>
+<td>physical transfer · another's</td>
+<td>DRAW</td>
+</tr>
+<tr>
+<td>47</td>
+<td>0 1 0 1 to 1</td>
+<td><code>▪↛†</code></td>
+<td>physical reverse · another's</td>
+<td>RETURN</td>
+</tr>
+<tr>
+<td>48</td>
+<td>0 1 1 0 in 0</td>
+<td><code>▪◇∈</code></td>
+<td>physical pending enter</td>
+<td>SCHEDULE</td>
+</tr>
+<tr>
+<td>49</td>
+<td>0 1 1 0 in 1</td>
+<td><code>▪◇∉</code></td>
+<td>physical pending exit</td>
+<td>DRAIN</td>
+</tr>
+<tr>
+<td>50</td>
+<td>0 1 1 0 is 0</td>
+<td><code>▪◇≡</code></td>
+<td>physical pending assert</td>
+<td>STAGE</td>
+</tr>
+<tr>
+<td>51</td>
+<td>0 1 1 0 is 1</td>
+<td><code>▪◇≢</code></td>
+<td>physical pending withdraw</td>
+<td>PHASE-OUT</td>
+</tr>
+<tr>
+<td>52</td>
+<td>0 1 1 0 may 0</td>
+<td><code>▪◇⊢</code></td>
+<td>physical pending allow</td>
+<td>ENQUEUE</td>
+</tr>
+<tr>
+<td>53</td>
+<td>0 1 1 0 may 1</td>
+<td><code>▪◇⊬</code></td>
+<td>physical pending revoke</td>
+<td>YIELD</td>
+</tr>
+<tr>
+<td>54</td>
+<td>0 1 1 0 to 0</td>
+<td><code>▪◇→</code></td>
+<td>physical pending transfer</td>
+<td>RESERVE</td>
+</tr>
+<tr>
+<td>55</td>
+<td>0 1 1 0 to 1</td>
+<td><code>▪◇↛</code></td>
+<td>physical pending reverse</td>
+<td>CALLBACK*</td>
+</tr>
+<tr>
+<td>56</td>
+<td>0 1 1 1 in 0</td>
+<td><code>▪◇∈†</code></td>
+<td>physical pending enter · another's</td>
+<td>BOOK</td>
+</tr>
+<tr>
+<td>57</td>
+<td>0 1 1 1 in 1</td>
+<td><code>▪◇∉†</code></td>
+<td>physical pending exit · another's</td>
+<td>DETACH-NOTICE*</td>
+</tr>
+<tr>
+<td>58</td>
+<td>0 1 1 1 is 0</td>
+<td><code>▪◇≡†</code></td>
+<td>physical pending assert · another's</td>
+<td>SPECIFY</td>
+</tr>
+<tr>
+<td>59</td>
+<td>0 1 1 1 is 1</td>
+<td><code>▪◇≢†</code></td>
+<td>physical pending withdraw · another's</td>
+<td>WAIVE</td>
+</tr>
+<tr>
+<td>60</td>
+<td>0 1 1 1 may 0</td>
+<td><code>▪◇⊢†</code></td>
+<td>physical pending allow · another's</td>
+<td>ADVERTISE</td>
+</tr>
+<tr>
+<td>61</td>
+<td>0 1 1 1 may 1</td>
+<td><code>▪◇⊬†</code></td>
+<td>physical pending revoke · another's</td>
+<td>QUIT-NOTICE*</td>
+</tr>
+<tr>
+<td>62</td>
+<td>0 1 1 1 to 0</td>
+<td><code>▪◇→†</code></td>
+<td>physical pending transfer · another's</td>
+<td>REQUISITION</td>
+</tr>
+<tr>
+<td>63</td>
+<td>0 1 1 1 to 1</td>
+<td><code>▪◇↛†</code></td>
+<td>physical pending reverse · another's</td>
+<td>RETURN-AUTH</td>
+</tr>
+<tr>
+<td>64</td>
+<td>1 0 0 0 in 0</td>
+<td><code>⟨∈⟩</code></td>
+<td>reported enter</td>
+<td>LISTED</td>
+</tr>
+<tr>
+<td>65</td>
+<td>1 0 0 0 in 1</td>
+<td><code>⟨∉⟩</code></td>
+<td>reported exit</td>
+<td>DELISTED</td>
+</tr>
+<tr>
+<td>66</td>
+<td>1 0 0 0 is 0</td>
+<td><code>⟨≡⟩</code></td>
+<td>reported assert</td>
+<td>ASSERTED</td>
+</tr>
+<tr>
+<td>67</td>
+<td>1 0 0 0 is 1</td>
+<td><code>⟨≢⟩</code></td>
+<td>reported withdraw</td>
+<td>RETRACTED</td>
+</tr>
+<tr>
+<td>68</td>
+<td>1 0 0 0 may 0</td>
+<td><code>⟨⊢⟩</code></td>
+<td>reported allow</td>
+<td>ISSUED</td>
+</tr>
+<tr>
+<td>69</td>
+<td>1 0 0 0 may 1</td>
+<td><code>⟨⊬⟩</code></td>
+<td>reported revoke</td>
+<td>CANCELLED</td>
+</tr>
+<tr>
+<td>70</td>
+<td>1 0 0 0 to 0</td>
+<td><code>⟨→⟩</code></td>
+<td>reported transfer</td>
+<td>DEBITED</td>
+</tr>
+<tr>
+<td>71</td>
+<td>1 0 0 0 to 1</td>
+<td><code>⟨↛⟩</code></td>
+<td>reported reverse</td>
+<td>REVERSED</td>
+</tr>
+<tr>
+<td>72</td>
+<td>1 0 0 1 in 0</td>
+<td><code>⟨∈†⟩</code></td>
+<td>reported enter · another's</td>
+<td>DISCOVERED</td>
+</tr>
+<tr>
+<td>73</td>
+<td>1 0 0 1 in 1</td>
+<td><code>⟨∉†⟩</code></td>
+<td>reported exit · another's</td>
+<td>VANISHED</td>
+</tr>
+<tr>
+<td>74</td>
+<td>1 0 0 1 is 0</td>
+<td><code>⟨≡†⟩</code></td>
+<td>reported assert · another's</td>
+<td>REPORTED</td>
+</tr>
+<tr>
+<td>75</td>
+<td>1 0 0 1 is 1</td>
+<td><code>⟨≢†⟩</code></td>
+<td>reported withdraw · another's</td>
+<td>RESCINDED</td>
+</tr>
+<tr>
+<td>76</td>
+<td>1 0 0 1 may 0</td>
+<td><code>⟨⊢†⟩</code></td>
+<td>reported allow · another's</td>
+<td>RECOGNISED</td>
+</tr>
+<tr>
+<td>77</td>
+<td>1 0 0 1 may 1</td>
+<td><code>⟨⊬†⟩</code></td>
+<td>reported revoke · another's</td>
+<td>INVALIDATED</td>
+</tr>
+<tr>
+<td>78</td>
+<td>1 0 0 1 to 0</td>
+<td><code>⟨→†⟩</code></td>
+<td>reported transfer · another's</td>
+<td>RECEIVED</td>
+</tr>
+<tr>
+<td>79</td>
+<td>1 0 0 1 to 1</td>
+<td><code>⟨↛†⟩</code></td>
+<td>reported reverse · another's</td>
+<td>CHARGEBACK</td>
+</tr>
+<tr>
+<td>80</td>
+<td>1 0 1 0 in 0</td>
+<td><code>⟨◇∈⟩</code></td>
+<td>reported pending enter</td>
+<td>WAITLISTED</td>
+</tr>
+<tr>
+<td>81</td>
+<td>1 0 1 0 in 1</td>
+<td><code>⟨◇∉⟩</code></td>
+<td>reported pending exit</td>
+<td>LAPSING</td>
+</tr>
+<tr>
+<td>82</td>
+<td>1 0 1 0 is 0</td>
+<td><code>⟨◇≡⟩</code></td>
+<td>reported pending assert</td>
+<td>PROVISIONAL</td>
+</tr>
+<tr>
+<td>83</td>
+<td>1 0 1 0 is 1</td>
+<td><code>⟨◇≢⟩</code></td>
+<td>reported pending withdraw</td>
+<td>UNDER-REVIEW</td>
+</tr>
+<tr>
+<td>84</td>
+<td>1 0 1 0 may 0</td>
+<td><code>⟨◇⊢⟩</code></td>
+<td>reported pending allow</td>
+<td>SUBMITTED</td>
+</tr>
+<tr>
+<td>85</td>
+<td>1 0 1 0 may 1</td>
+<td><code>⟨◇⊬⟩</code></td>
+<td>reported pending revoke</td>
+<td>EXPIRING</td>
+</tr>
+<tr>
+<td>86</td>
+<td>1 0 1 0 to 0</td>
+<td><code>⟨◇→⟩</code></td>
+<td>reported pending transfer</td>
+<td>PAYABLE</td>
+</tr>
+<tr>
+<td>87</td>
+<td>1 0 1 0 to 1</td>
+<td><code>⟨◇↛⟩</code></td>
+<td>reported pending reverse</td>
+<td>REFUND-DUE</td>
+</tr>
+<tr>
+<td>88</td>
+<td>1 0 1 1 in 0</td>
+<td><code>⟨◇∈†⟩</code></td>
+<td>reported pending enter · another's</td>
+<td>NOMINATED</td>
+</tr>
+<tr>
+<td>89</td>
+<td>1 0 1 1 in 1</td>
+<td><code>⟨◇∉†⟩</code></td>
+<td>reported pending exit · another's</td>
+<td>DEPARTING</td>
+</tr>
+<tr>
+<td>90</td>
+<td>1 0 1 1 is 0</td>
+<td><code>⟨◇≡†⟩</code></td>
+<td>reported pending assert · another's</td>
+<td>FORECAST</td>
+</tr>
+<tr>
+<td>91</td>
+<td>1 0 1 1 is 1</td>
+<td><code>⟨◇≢†⟩</code></td>
+<td>reported pending withdraw · another's</td>
+<td>ON-WATCH*</td>
+</tr>
+<tr>
+<td>92</td>
+<td>1 0 1 1 may 0</td>
+<td><code>⟨◇⊢†⟩</code></td>
+<td>reported pending allow · another's</td>
+<td>CREDENTIALING*</td>
+</tr>
+<tr>
+<td>93</td>
+<td>1 0 1 1 may 1</td>
+<td><code>⟨◇⊬†⟩</code></td>
+<td>reported pending revoke · another's</td>
+<td>SUNSETTING*</td>
+</tr>
+<tr>
+<td>94</td>
+<td>1 0 1 1 to 0</td>
+<td><code>⟨◇→†⟩</code></td>
+<td>reported pending transfer · another's</td>
+<td>RECEIVABLE</td>
+</tr>
+<tr>
+<td>95</td>
+<td>1 0 1 1 to 1</td>
+<td><code>⟨◇↛†⟩</code></td>
+<td>reported pending reverse · another's</td>
+<td>RETRIEVAL-REQUEST</td>
+</tr>
+<tr>
+<td>96</td>
+<td>1 1 0 0 in 0</td>
+<td><code>⟨▪∈⟩</code></td>
+<td>reported physical enter</td>
+<td>ARRIVED</td>
+</tr>
+<tr>
+<td>97</td>
+<td>1 1 0 0 in 1</td>
+<td><code>⟨▪∉⟩</code></td>
+<td>reported physical exit</td>
+<td>DEPARTED</td>
+</tr>
+<tr>
+<td>98</td>
+<td>1 1 0 0 is 0</td>
+<td><code>⟨▪≡⟩</code></td>
+<td>reported physical assert</td>
+<td>OBSERVED</td>
+</tr>
+<tr>
+<td>99</td>
+<td>1 1 0 0 is 1</td>
+<td><code>⟨▪≢⟩</code></td>
+<td>reported physical withdraw</td>
+<td>CLEARED</td>
+</tr>
+<tr>
+<td>100</td>
+<td>1 1 0 0 may 0</td>
+<td><code>⟨▪⊢⟩</code></td>
+<td>reported physical allow</td>
+<td>UNLOCKED</td>
+</tr>
+<tr>
+<td>101</td>
+<td>1 1 0 0 may 1</td>
+<td><code>⟨▪⊬⟩</code></td>
+<td>reported physical revoke</td>
+<td>LOCKED</td>
+</tr>
+<tr>
+<td>102</td>
+<td>1 1 0 0 to 0</td>
+<td><code>⟨▪→⟩</code></td>
+<td>reported physical transfer</td>
+<td>CONSUMED</td>
+</tr>
+<tr>
+<td>103</td>
+<td>1 1 0 0 to 1</td>
+<td><code>⟨▪↛⟩</code></td>
+<td>reported physical reverse</td>
+<td>BACKFLOW*</td>
+</tr>
+<tr>
+<td>104</td>
+<td>1 1 0 1 in 0</td>
+<td><code>⟨▪∈†⟩</code></td>
+<td>reported physical enter · another's</td>
+<td>DETECTED</td>
+</tr>
+<tr>
+<td>105</td>
+<td>1 1 0 1 in 1</td>
+<td><code>⟨▪∉†⟩</code></td>
+<td>reported physical exit · another's</td>
+<td>LOST</td>
+</tr>
+<tr>
+<td>106</td>
+<td>1 1 0 1 is 0</td>
+<td><code>⟨▪≡†⟩</code></td>
+<td>reported physical assert · another's</td>
+<td>MEASURED</td>
+</tr>
+<tr>
+<td>107</td>
+<td>1 1 0 1 is 1</td>
+<td><code>⟨▪≢†⟩</code></td>
+<td>reported physical withdraw · another's</td>
+<td>DISCARDED</td>
+</tr>
+<tr>
+<td>108</td>
+<td>1 1 0 1 may 0</td>
+<td><code>⟨▪⊢†⟩</code></td>
+<td>reported physical allow · another's</td>
+<td>PERMITTED</td>
+</tr>
+<tr>
+<td>109</td>
+<td>1 1 0 1 may 1</td>
+<td><code>⟨▪⊬†⟩</code></td>
+<td>reported physical revoke · another's</td>
+<td>BLOCKED</td>
+</tr>
+<tr>
+<td>110</td>
+<td>1 1 0 1 to 0</td>
+<td><code>⟨▪→†⟩</code></td>
+<td>reported physical transfer · another's</td>
+<td>DELIVERED</td>
+</tr>
+<tr>
+<td>111</td>
+<td>1 1 0 1 to 1</td>
+<td><code>⟨▪↛†⟩</code></td>
+<td>reported physical reverse · another's</td>
+<td>REJECTED</td>
+</tr>
+<tr>
+<td>112</td>
+<td>1 1 1 0 in 0</td>
+<td><code>⟨▪◇∈⟩</code></td>
+<td>reported physical pending enter</td>
+<td>INBOUND</td>
+</tr>
+<tr>
+<td>113</td>
+<td>1 1 1 0 in 1</td>
+<td><code>⟨▪◇∉⟩</code></td>
+<td>reported physical pending exit</td>
+<td>OUTBOUND</td>
+</tr>
+<tr>
+<td>114</td>
+<td>1 1 1 0 is 0</td>
+<td><code>⟨▪◇≡⟩</code></td>
+<td>reported physical pending assert</td>
+<td>PREDICTED</td>
+</tr>
+<tr>
+<td>115</td>
+<td>1 1 1 0 is 1</td>
+<td><code>⟨▪◇≢⟩</code></td>
+<td>reported physical pending withdraw</td>
+<td>RECOVERING</td>
+</tr>
+<tr>
+<td>116</td>
+<td>1 1 1 0 may 0</td>
+<td><code>⟨▪◇⊢⟩</code></td>
+<td>reported physical pending allow</td>
+<td>ACCESS-PENDING*</td>
+</tr>
+<tr>
+<td>117</td>
+<td>1 1 1 0 may 1</td>
+<td><code>⟨▪◇⊬⟩</code></td>
+<td>reported physical pending revoke</td>
+<td>LOCKOUT-PENDING*</td>
+</tr>
+<tr>
+<td>118</td>
+<td>1 1 1 0 to 0</td>
+<td><code>⟨▪◇→⟩</code></td>
+<td>reported physical pending transfer</td>
+<td>PROJECTED</td>
+</tr>
+<tr>
+<td>119</td>
+<td>1 1 1 0 to 1</td>
+<td><code>⟨▪◇↛⟩</code></td>
+<td>reported physical pending reverse</td>
+<td>PROJECTED-RETURN*</td>
+</tr>
+<tr>
+<td>120</td>
+<td>1 1 1 1 in 0</td>
+<td><code>⟨▪◇∈†⟩</code></td>
+<td>reported physical pending enter · another's</td>
+<td>APPROACHING</td>
+</tr>
+<tr>
+<td>121</td>
+<td>1 1 1 1 in 1</td>
+<td><code>⟨▪◇∉†⟩</code></td>
+<td>reported physical pending exit · another's</td>
+<td>LEAVING</td>
+</tr>
+<tr>
+<td>122</td>
+<td>1 1 1 1 is 0</td>
+<td><code>⟨▪◇≡†⟩</code></td>
+<td>reported physical pending assert · another's</td>
+<td>ESTIMATED</td>
+</tr>
+<tr>
+<td>123</td>
+<td>1 1 1 1 is 1</td>
+<td><code>⟨▪◇≢†⟩</code></td>
+<td>reported physical pending withdraw · another's</td>
+<td>REVISION-DUE*</td>
+</tr>
+<tr>
+<td>124</td>
+<td>1 1 1 1 may 0</td>
+<td><code>⟨▪◇⊢†⟩</code></td>
+<td>reported physical pending allow · another's</td>
+<td>ACCESS-REQUESTED*</td>
+</tr>
+<tr>
+<td>125</td>
+<td>1 1 1 1 may 1</td>
+<td><code>⟨▪◇⊬†⟩</code></td>
+<td>reported physical pending revoke · another's</td>
+<td>ACCESS-ENDING*</td>
+</tr>
+<tr>
+<td>126</td>
+<td>1 1 1 1 to 0</td>
+<td><code>⟨▪◇→†⟩</code></td>
+<td>reported physical pending transfer · another's</td>
+<td>ADVISED</td>
+</tr>
+<tr>
+<td>127</td>
+<td>1 1 1 1 to 1</td>
+<td><code>⟨▪◇↛†⟩</code></td>
+<td>reported physical pending reverse · another's</td>
+<td>RETURN-ADVISED</td>
+</tr>
+</tbody>
+</table></div></section><section class="panel" role="tabpanel" id="glyphsets" aria-labelledby="tab-glyphsets" hidden><h1 id="glyphsets-stream-v01b-glyph-sets-for-the-128-and-the-text-headers">STREAM v0.1b: glyph sets for the 128, and the text headers</h1>
+<p><strong>Lab:</strong> <code>2026-11-30-v0-1b-direction-claude</code> · <strong>Round:</strong> 9 · <strong>Date:</strong> 2026-12-01 · <strong>Status:</strong> proposal. Glyph sets and text headers are <strong>views held by readers</strong>, never part of the kernel or the stored form (T1). Builds on <a class="doclink" href="#glyphs"><code>glyph-primitives.md</code></a> (round 8).</p>
+<hr />
+<h2 id="glyphsets-1-bullae-and-tokens-what-they-did-and-what-stream-already-shares">1. Bullae and tokens: what they did, and what STREAM already shares</h2>
+<p>In the Near East, from the ninth millennium BCE, small clay <strong>tokens</strong> stood for goods: their shape said <em>what</em> (a measure of grain, a jar of oil, an animal), and their number said <em>how many</em>, one token per unit. Around 3500 BCE, in places such as Uruk and Susa, tokens for a transaction were sealed inside a hollow clay ball, a <strong>bulla</strong>, and the parties rolled their <strong>cylinder seals</strong> over its surface. Often the tokens were also <strong>pressed into the outside</strong> before it dried, so the contents could be read without breaking it open. When the goods arrived, the bulla could be <strong>broken</strong> and the tokens counted against the delivery. The impressions on the outside, freed from the tokens inside, became the first numerical tablets, and around 3100 BCE number signs were written separately from the signs for goods. (This account follows Denise Schmandt-Besserat's token theory. It is widely cited, though some of its details are debated.)</p>
+<p>STREAM already has most of this structure, without having set out to copy it:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Bulla practice</th>
+<th>STREAM</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a bulla holds one transaction</td>
+<td>a line holds one entry; <code>⟦ … ⟧</code> is its envelope in glyph views</td>
+<td>already shared</td>
+</tr>
+<tr>
+<td>the outside is impressed with the contents, readable without opening</td>
+<td>the <strong>header</strong> can be filtered without reading the body ("skip the payload unread", v0.1 draft §1)</td>
+<td>already shared, and the reason the header exists</td>
+</tr>
+<tr>
+<td>token shape = kind of good</td>
+<td>the <strong>unit or kind</strong> in the kind slot (<code>EUR</code>, <code>kg</code>), born at first mention</td>
+<td>already shared</td>
+</tr>
+<tr>
+<td>one token per unit; later, number apart from kind</td>
+<td><strong>quantity</strong> in the measure slot, separate from the unit</td>
+<td>already shared (the abstraction of number is built in)</td>
+</tr>
+<tr>
+<td>cylinder seals of the parties</td>
+<td><code>rec</code>, <code>for</code>, signatures; authority traced to roots</td>
+<td>already shared</td>
+</tr>
+<tr>
+<td>goods in transit with a sealed bulla</td>
+<td>a <strong>hold</strong> or an <strong>actuation</strong>: committed, not yet complete</td>
+<td>already shared (M = 1, phase begin)</td>
+</tr>
+<tr>
+<td>breaking the bulla to check the delivery</td>
+<td><strong>settling</strong> a pending item, or <strong>recording</strong> an observation against what was declared</td>
+<td>already shared (σ; <code>records</code> evidence links)</td>
+</tr>
+<tr>
+<td>tokens strung together or kept in a container</td>
+<td><strong>membership</strong> (<code>in</code>)</td>
+<td>already shared</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the inspiration is mostly confirmed rather than imported. Two things are worth taking deliberately:</p>
+<ol>
+<li><strong>Impressions in a surface.</strong> A token pressed into clay leaves a mark where it was, and nothing where it wasn't. That is the principle STREAM's glyphs already follow: a 1 bit leaves a mark, a 0 bit leaves the surface untouched. Set B below takes it literally.</li>
+<li><strong>The outside describes the inside.</strong> Every glyph view should be readable on its own, the way an impressed bulla was, without decoding the body.</li>
+</ol>
+<p>What isn't worth forcing: commodity pictographs. In STREAM, kinds are born from use and named by people, so drawing them is a reader's or a pack's choice, not part of the position.</p>
+<hr />
+<h2 id="glyphsets-2-set-a-combinatory-math-operators-plus-marks">2. Set A: combinatory (math operators plus marks)</h2>
+<p>This is round 8's set, unchanged: an operator for the relation (<code>∈ ≡ ⊢ →</code>), struck for undo, and one mark per other 1 bit (<code>⟨ ⟩</code> reported, <code>▪</code> resource, <code>◇</code> pending, <code>†</code> another's), with phase corners <code>⌜ ⌟</code>. It is the set for <strong>reading and teaching</strong>: each mark says what it means, and the three moves are visible edits. Variable width (1 to 6 characters).</p>
+<hr />
+<h2 id="glyphsets-3-set-b-impressions-one-character-per-position">3. Set B: impressions (one character per position)</h2>
+<h3 id="glyphsets-31-the-idea">3.1 The idea</h3>
+<p>Unicode's Braille Patterns block (U+2800–U+28FF) has <strong>256 characters, one for every 8-bit value</strong>: character U+2800 + n shows dot k raised exactly when bit k−1 of n is 1. A byte <em>is</em> a cell. So:</p>
+<blockquote>
+<p><strong>The glyph for position c is the character U+2800 + c.</strong> Position 0 is the blank cell <code>⠀</code>: the untouched surface. Every 1 bit is a raised dot: an impression.</p>
+</blockquote>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dots</th>
+<th>Bit</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dot 1 (top left)</td>
+<td>D</td>
+<td>undo</td>
+</tr>
+<tr>
+<td>dot 2</td>
+<td>R low bit</td>
+<td>relation</td>
+</tr>
+<tr>
+<td>dot 3</td>
+<td>R high bit</td>
+<td>relation</td>
+</tr>
+<tr>
+<td>dot 7 (bottom left)</td>
+<td>F</td>
+<td>reported</td>
+</tr>
+<tr>
+<td>dot 4 (top right)</td>
+<td>O</td>
+<td>another's</td>
+</tr>
+<tr>
+<td>dot 5</td>
+<td>M</td>
+<td>pending</td>
+</tr>
+<tr>
+<td>dot 6</td>
+<td>S</td>
+<td>resource</td>
+</tr>
+<tr>
+<td>dot 8 (bottom right)</td>
+<td>the header's change flag</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code> D  ·  · O            relation in the left column: in = no dots, is = dot 2,
+ r0 ·  · M            may = dot 3, to = dots 2 and 3; D above them.
+ r1 ·  · S            context in the right column: O, M, S.
+ F  ·  · change       F and the change flag on the bottom row.
+</code></pre>
+<h3 id="glyphsets-32-why-this-set">3.2 Why this set</h3>
+<ul>
+<li><strong>No mapping table.</strong> The glyph is the byte. Any reader can draw it with one addition; any person can read it once they know where each dot sits.</li>
+<li><strong>It follows the standard exactly.</strong> Zero is unmarked (the blank cell); the number of dots equals the number of 1 bits.</li>
+<li><strong>The laws are dot toggles.</strong> Undo toggles dot 1; the other side toggles dot 4; settling removes dot 5. A legal continuation differs from its target only in dots 1, 4 and 5.</li>
+<li><strong>The whole two-byte header is two cells.</strong> Byte 1 (change + c) and byte 2 (extended + phase + roles + estimate) are each one Braille character, and every byte value is printable. That answers the printability question for the two-byte form (design note §15 Q12) without control characters.</li>
+<li><strong>Font coverage is good:</strong> the block is in DejaVu Sans, Noto Sans Symbols 2, and the system fonts of the major platforms.</li>
+<li><strong>It is literally impressions:</strong> dots pressed into a surface, the way tokens were pressed into a bulla.</li>
+</ul>
+<p><strong>Example:</strong> a hold (c = 22), instant, all four roles present, no estimate:</p>
+<pre><code>byte 1 = 0x16 → ⠖        byte 2 = 0x7E → ⡾        header cells: ⠖⡾
+</code></pre>
+<p>A send is <code>⠆</code>, and its reverse is <code>⠇</code>: one more dot.</p>
+<h3 id="glyphsets-33-a-caution">3.3 A caution</h3>
+<p>These cells are also the characters of Braille, the writing system. A person reading with a refreshable Braille display will feel the dots, which here are exactly the bits, so the information survives; but a Braille reader may at first take them for letters (⠁ is "a"). Readers that show Set B should give a text equivalent (§6) alongside, for screen readers and for anyone the cells could mislead.</p>
+<h3 id="glyphsets-34-optional-family-badges">3.4 Optional family badges</h3>
+<p>For warmth in interfaces, a reader may prefix a small <strong>token-shape badge</strong> for the relation, after the plain tokens: <code>●</code> in (a sphere: enclosure), <code>◆</code> is (a disc on edge: a fixed value), <code>▲</code> may (a tetrahedron: pointing to authority), <code>➤</code> to (a cone: direction). Badges carry no information the cell doesn't already have; they are decoration a reader may use.</p>
+<hr />
+<h2 id="glyphsets-4-where-glyph-sets-live">4. Where glyph sets live</h2>
+<ul>
+<li><strong>In readers, as view packs.</strong> A view pack holds: Set A's rules and fallbacks, Set B's dot layout (fixed by the arithmetic), optional badges, and the text forms (§6). It has its own hash and version.</li>
+<li><strong>Never in the kernel.</strong> The kernel's identity doesn't change when a glyph does.</li>
+<li><strong>Injected after the kernel build:</strong> a reader build bundles the view pack it ships with. A log may <em>name</em> a preferred view pack or label pack (in GENESIS or by BIND), as information only: it changes nothing that is checked.</li>
+<li><strong>Tested like any output:</strong> conformance vectors carry expected renderings for the view pack version under test.</li>
+</ul>
+<hr />
+<h2 id="glyphsets-5-label-packs-decision-for-this-round">5. Label packs: decision for this round</h2>
+<p>A label pack gives the words; a view pack gives the marks. A label pack holds:</p>
+<ol>
+<li><strong>Eight roots</strong> for its language: enter, exit, assert, withdraw, allow, revoke, transfer, reverse.</li>
+<li><strong>Inflection templates</strong>, one per category, with word order for the language: evidentiality (F: "reported"), register (S: "physical"), mood (M: "pending"), person (O: "· another's"), aspect (phase: "started", "completed", "reading").</li>
+<li><strong>Idioms</strong> (optional): familiar names for particular positions or (position, phase) forms, such as SEND, HOLD, COLLECT, GRANT. The fresh 128 table is the first idiom set; ZAKO's phase-variant verbs go here as (position, phase) idioms.</li>
+</ol>
+<p><strong>Resolution order</strong> when a reader names a line: an idiom for (c, phase), else an idiom for c, else the regular reading from root and inflections. Every position always has a name. Packs are hashed and versioned like view packs, and held by readers.</p>
+<hr />
+<h2 id="glyphsets-6-text-headers-compact-and-complete">6. Text headers: compact and complete</h2>
+<p>Both are plain ASCII, printable, and round-trip exactly to the 28 header bits (plus the extended fields when present). They join T1 (stored), T2 (Crockford), T3 (hex) and the glyph sets as views.</p>
+<h3 id="glyphsets-61-compact-t4c">6.1 Compact (T4c)</h3>
+<pre><code>&lt;rel&gt;[!][+rep][+res][+pend][+oth] &lt;phase&gt; &lt;roles&gt; [~] d&lt;delta&gt; [*]
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rel</td>
+<td><code>in</code>, <code>is</code>, <code>may</code>, <code>to</code>; <code>!</code> = undo</td>
+</tr>
+<tr>
+<td>marks</td>
+<td><code>+rep</code> (F), <code>+res</code> (S), <code>+pend</code> (M), <code>+oth</code> (O), in that order, only when 1</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>i</code> instant, <code>b</code> begin, <code>e</code> end, <code>s</code> sample</td>
+</tr>
+<tr>
+<td>roles</td>
+<td>four characters for subject, object, kind, measure: the letter when present, <code>-</code> when absent</td>
+</tr>
+<tr>
+<td><code>~</code></td>
+<td>estimate</td>
+</tr>
+<tr>
+<td><code>d</code></td>
+<td>time delta</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>change flag</td>
+</tr>
+</tbody>
+</table></div>
+<p>Examples: a hold <code>to+pend i sokm d4000</code> · a send <code>to i sokm d12</code> · its reverse <code>to! i sokm d3</code> · a reported meter reading <code>to+rep+res s so-m ~ d60</code>.</p>
+<h3 id="glyphsets-62-complete-t4f">6.2 Complete (T4f)</h3>
+<p>Every field named, one <code>key=value</code> per field, in fixed order, including the extended header:</p>
+<pre><code>v=0.1b c=22 F=0 S=0 M=1 O=0 R=to D=0 phase=instant roles=s,o,k,m est=0 chg=0 ext=0 delta=4000
+</code></pre>
+<p>With the extended header, absence codes and the index follow: <code>… ext=1 absent=s:0,o:0,k:0,m:2 index=0 check=x7</code>.</p>
+<h3 id="glyphsets-63-one-line-in-every-view">6.3 One line in every view</h3>
+<p>A hold of 120 EUR from book:ops to book:acme, instant, delta 4000:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>View</th>
+<th>Header</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1 (stored)</td>
+<td>5 characters of the 64-symbol alphabet</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>6 Crockford characters plus a check</td>
+</tr>
+<tr>
+<td>T3</td>
+<td><code>16·7E·0FA0</code></td>
+</tr>
+<tr>
+<td>T4c</td>
+<td><code>to+pend i sokm d4000</code></td>
+</tr>
+<tr>
+<td>T4f</td>
+<td><code>v=0.1b c=22 F=0 S=0 M=1 O=0 R=to D=0 phase=instant roles=s,o,k,m est=0 chg=0 ext=0 delta=4000</code></td>
+</tr>
+<tr>
+<td>Set A</td>
+<td><code>⌜◇→⌟ HOLD</code></td>
+</tr>
+<tr>
+<td>Set B</td>
+<td><code>⠖⡾</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="glyphsets-7-open-questions">7. Open questions</h2>
+<ol>
+<li>Adopt Set B (impressions) as the single-character set?</li>
+<li>Keep the family badges as optional decoration, or leave them out?</li>
+<li>Is the compact text form's order (relation, marks, phase, roles, estimate, delta, change) the right one?</li>
+</ol>
+<hr />
+<h2 id="glyphsets-appendix-the-128-in-set-a-set-b-and-compact-text">Appendix: the 128 in Set A, Set B and compact text</h2>
+<p>Set B shows the position cell only (byte 1 with the change flag off). Phase, roles and the rest are in byte 2.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>c</th>
+<th>Set A (combinatory)</th>
+<th>Set B (impression)</th>
+<th>Compact text</th>
+<th>Reading</th>
+<th>Idiom</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><code>∈</code></td>
+<td>⠀ (blank)</td>
+<td><code>in</code></td>
+<td>enter</td>
+<td>JOIN</td>
+</tr>
+<tr>
+<td>1</td>
+<td><code>∉</code></td>
+<td>⠁</td>
+<td><code>in!</code></td>
+<td>exit</td>
+<td>LEAVE</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>≡</code></td>
+<td>⠂</td>
+<td><code>is</code></td>
+<td>assert</td>
+<td>DECLARE</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>≢</code></td>
+<td>⠃</td>
+<td><code>is!</code></td>
+<td>withdraw</td>
+<td>WITHDRAW</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>⊢</code></td>
+<td>⠄</td>
+<td><code>may</code></td>
+<td>allow</td>
+<td>ASSUME</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>⊬</code></td>
+<td>⠅</td>
+<td><code>may!</code></td>
+<td>revoke</td>
+<td>RENOUNCE</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>→</code></td>
+<td>⠆</td>
+<td><code>to</code></td>
+<td>transfer</td>
+<td>SEND</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>↛</code></td>
+<td>⠇</td>
+<td><code>to!</code></td>
+<td>reverse</td>
+<td>REVERSE</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>∈†</code></td>
+<td>⠈</td>
+<td><code>in+oth</code></td>
+<td>enter · another's</td>
+<td>ADMIT</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>∉†</code></td>
+<td>⠉</td>
+<td><code>in!+oth</code></td>
+<td>exit · another's</td>
+<td>EXPEL</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>≡†</code></td>
+<td>⠊</td>
+<td><code>is+oth</code></td>
+<td>assert · another's</td>
+<td>ATTEST</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>≢†</code></td>
+<td>⠋</td>
+<td><code>is!+oth</code></td>
+<td>withdraw · another's</td>
+<td>DISPUTE</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>⊢†</code></td>
+<td>⠌</td>
+<td><code>may+oth</code></td>
+<td>allow · another's</td>
+<td>GRANT</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>⊬†</code></td>
+<td>⠍</td>
+<td><code>may!+oth</code></td>
+<td>revoke · another's</td>
+<td>REVOKE</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>→†</code></td>
+<td>⠎</td>
+<td><code>to+oth</code></td>
+<td>transfer · another's</td>
+<td>COLLECT</td>
+</tr>
+<tr>
+<td>15</td>
+<td><code>↛†</code></td>
+<td>⠏</td>
+<td><code>to!+oth</code></td>
+<td>reverse · another's</td>
+<td>REFUND</td>
+</tr>
+<tr>
+<td>16</td>
+<td><code>◇∈</code></td>
+<td>⠐</td>
+<td><code>in+pend</code></td>
+<td>pending enter</td>
+<td>APPLY</td>
+</tr>
+<tr>
+<td>17</td>
+<td><code>◇∉</code></td>
+<td>⠑</td>
+<td><code>in!+pend</code></td>
+<td>pending exit</td>
+<td>NOTICE</td>
+</tr>
+<tr>
+<td>18</td>
+<td><code>◇≡</code></td>
+<td>⠒</td>
+<td><code>is+pend</code></td>
+<td>pending assert</td>
+<td>PROPOSE</td>
+</tr>
+<tr>
+<td>19</td>
+<td><code>◇≢</code></td>
+<td>⠓</td>
+<td><code>is!+pend</code></td>
+<td>pending withdraw</td>
+<td>DEPRECATE</td>
+</tr>
+<tr>
+<td>20</td>
+<td><code>◇⊢</code></td>
+<td>⠔</td>
+<td><code>may+pend</code></td>
+<td>pending allow</td>
+<td>REQUEST</td>
+</tr>
+<tr>
+<td>21</td>
+<td><code>◇⊬</code></td>
+<td>⠕</td>
+<td><code>may!+pend</code></td>
+<td>pending revoke</td>
+<td>RESIGN</td>
+</tr>
+<tr>
+<td>22</td>
+<td><code>◇→</code></td>
+<td>⠖</td>
+<td><code>to+pend</code></td>
+<td>pending transfer</td>
+<td>HOLD</td>
+</tr>
+<tr>
+<td>23</td>
+<td><code>◇↛</code></td>
+<td>⠗</td>
+<td><code>to!+pend</code></td>
+<td>pending reverse</td>
+<td>RECALL</td>
+</tr>
+<tr>
+<td>24</td>
+<td><code>◇∈†</code></td>
+<td>⠘</td>
+<td><code>in+pend+oth</code></td>
+<td>pending enter · another's</td>
+<td>INVITE</td>
+</tr>
+<tr>
+<td>25</td>
+<td><code>◇∉†</code></td>
+<td>⠙</td>
+<td><code>in!+pend+oth</code></td>
+<td>pending exit · another's</td>
+<td>WARN</td>
+</tr>
+<tr>
+<td>26</td>
+<td><code>◇≡†</code></td>
+<td>⠚</td>
+<td><code>is+pend+oth</code></td>
+<td>pending assert · another's</td>
+<td>ALLEGE</td>
+</tr>
+<tr>
+<td>27</td>
+<td><code>◇≢†</code></td>
+<td>⠛</td>
+<td><code>is!+pend+oth</code></td>
+<td>pending withdraw · another's</td>
+<td>CHALLENGE</td>
+</tr>
+<tr>
+<td>28</td>
+<td><code>◇⊢†</code></td>
+<td>⠜</td>
+<td><code>may+pend+oth</code></td>
+<td>pending allow · another's</td>
+<td>OFFER</td>
+</tr>
+<tr>
+<td>29</td>
+<td><code>◇⊬†</code></td>
+<td>⠝</td>
+<td><code>may!+pend+oth</code></td>
+<td>pending revoke · another's</td>
+<td>SUNSET</td>
+</tr>
+<tr>
+<td>30</td>
+<td><code>◇→†</code></td>
+<td>⠞</td>
+<td><code>to+pend+oth</code></td>
+<td>pending transfer · another's</td>
+<td>PREAUTHORISE</td>
+</tr>
+<tr>
+<td>31</td>
+<td><code>◇↛†</code></td>
+<td>⠟</td>
+<td><code>to!+pend+oth</code></td>
+<td>pending reverse · another's</td>
+<td>CREDIT-MEMO</td>
+</tr>
+<tr>
+<td>32</td>
+<td><code>▪∈</code></td>
+<td>⠠</td>
+<td><code>in+res</code></td>
+<td>physical enter</td>
+<td>START</td>
+</tr>
+<tr>
+<td>33</td>
+<td><code>▪∉</code></td>
+<td>⠡</td>
+<td><code>in!+res</code></td>
+<td>physical exit</td>
+<td>STOP</td>
+</tr>
+<tr>
+<td>34</td>
+<td><code>▪≡</code></td>
+<td>⠢</td>
+<td><code>is+res</code></td>
+<td>physical assert</td>
+<td>SET</td>
+</tr>
+<tr>
+<td>35</td>
+<td><code>▪≢</code></td>
+<td>⠣</td>
+<td><code>is!+res</code></td>
+<td>physical withdraw</td>
+<td>UNSET</td>
+</tr>
+<tr>
+<td>36</td>
+<td><code>▪⊢</code></td>
+<td>⠤</td>
+<td><code>may+res</code></td>
+<td>physical allow</td>
+<td>ACQUIRE</td>
+</tr>
+<tr>
+<td>37</td>
+<td><code>▪⊬</code></td>
+<td>⠥</td>
+<td><code>may!+res</code></td>
+<td>physical revoke</td>
+<td>RELEASE</td>
+</tr>
+<tr>
+<td>38</td>
+<td><code>▪→</code></td>
+<td>⠦</td>
+<td><code>to+res</code></td>
+<td>physical transfer</td>
+<td>DISPATCH</td>
+</tr>
+<tr>
+<td>39</td>
+<td><code>▪↛</code></td>
+<td>⠧</td>
+<td><code>to!+res</code></td>
+<td>physical reverse</td>
+<td>RETRIEVE</td>
+</tr>
+<tr>
+<td>40</td>
+<td><code>▪∈†</code></td>
+<td>⠨</td>
+<td><code>in+res+oth</code></td>
+<td>physical enter · another's</td>
+<td>ATTACH</td>
+</tr>
+<tr>
+<td>41</td>
+<td><code>▪∉†</code></td>
+<td>⠩</td>
+<td><code>in!+res+oth</code></td>
+<td>physical exit · another's</td>
+<td>DETACH</td>
+</tr>
+<tr>
+<td>42</td>
+<td><code>▪≡†</code></td>
+<td>⠪</td>
+<td><code>is+res+oth</code></td>
+<td>physical assert · another's</td>
+<td>ASSIGN</td>
+</tr>
+<tr>
+<td>43</td>
+<td><code>▪≢†</code></td>
+<td>⠫</td>
+<td><code>is!+res+oth</code></td>
+<td>physical withdraw · another's</td>
+<td>UNASSIGN</td>
+</tr>
+<tr>
+<td>44</td>
+<td><code>▪⊢†</code></td>
+<td>⠬</td>
+<td><code>may+res+oth</code></td>
+<td>physical allow · another's</td>
+<td>LEASE</td>
+</tr>
+<tr>
+<td>45</td>
+<td><code>▪⊬†</code></td>
+<td>⠭</td>
+<td><code>may!+res+oth</code></td>
+<td>physical revoke · another's</td>
+<td>RECLAIM</td>
+</tr>
+<tr>
+<td>46</td>
+<td><code>▪→†</code></td>
+<td>⠮</td>
+<td><code>to+res+oth</code></td>
+<td>physical transfer · another's</td>
+<td>DRAW</td>
+</tr>
+<tr>
+<td>47</td>
+<td><code>▪↛†</code></td>
+<td>⠯</td>
+<td><code>to!+res+oth</code></td>
+<td>physical reverse · another's</td>
+<td>RETURN</td>
+</tr>
+<tr>
+<td>48</td>
+<td><code>▪◇∈</code></td>
+<td>⠰</td>
+<td><code>in+res+pend</code></td>
+<td>physical pending enter</td>
+<td>SCHEDULE</td>
+</tr>
+<tr>
+<td>49</td>
+<td><code>▪◇∉</code></td>
+<td>⠱</td>
+<td><code>in!+res+pend</code></td>
+<td>physical pending exit</td>
+<td>DRAIN</td>
+</tr>
+<tr>
+<td>50</td>
+<td><code>▪◇≡</code></td>
+<td>⠲</td>
+<td><code>is+res+pend</code></td>
+<td>physical pending assert</td>
+<td>STAGE</td>
+</tr>
+<tr>
+<td>51</td>
+<td><code>▪◇≢</code></td>
+<td>⠳</td>
+<td><code>is!+res+pend</code></td>
+<td>physical pending withdraw</td>
+<td>PHASE-OUT</td>
+</tr>
+<tr>
+<td>52</td>
+<td><code>▪◇⊢</code></td>
+<td>⠴</td>
+<td><code>may+res+pend</code></td>
+<td>physical pending allow</td>
+<td>ENQUEUE</td>
+</tr>
+<tr>
+<td>53</td>
+<td><code>▪◇⊬</code></td>
+<td>⠵</td>
+<td><code>may!+res+pend</code></td>
+<td>physical pending revoke</td>
+<td>YIELD</td>
+</tr>
+<tr>
+<td>54</td>
+<td><code>▪◇→</code></td>
+<td>⠶</td>
+<td><code>to+res+pend</code></td>
+<td>physical pending transfer</td>
+<td>RESERVE</td>
+</tr>
+<tr>
+<td>55</td>
+<td><code>▪◇↛</code></td>
+<td>⠷</td>
+<td><code>to!+res+pend</code></td>
+<td>physical pending reverse</td>
+<td>CALLBACK*</td>
+</tr>
+<tr>
+<td>56</td>
+<td><code>▪◇∈†</code></td>
+<td>⠸</td>
+<td><code>in+res+pend+oth</code></td>
+<td>physical pending enter · another's</td>
+<td>BOOK</td>
+</tr>
+<tr>
+<td>57</td>
+<td><code>▪◇∉†</code></td>
+<td>⠹</td>
+<td><code>in!+res+pend+oth</code></td>
+<td>physical pending exit · another's</td>
+<td>DETACH-NOTICE*</td>
+</tr>
+<tr>
+<td>58</td>
+<td><code>▪◇≡†</code></td>
+<td>⠺</td>
+<td><code>is+res+pend+oth</code></td>
+<td>physical pending assert · another's</td>
+<td>SPECIFY</td>
+</tr>
+<tr>
+<td>59</td>
+<td><code>▪◇≢†</code></td>
+<td>⠻</td>
+<td><code>is!+res+pend+oth</code></td>
+<td>physical pending withdraw · another's</td>
+<td>WAIVE</td>
+</tr>
+<tr>
+<td>60</td>
+<td><code>▪◇⊢†</code></td>
+<td>⠼</td>
+<td><code>may+res+pend+oth</code></td>
+<td>physical pending allow · another's</td>
+<td>ADVERTISE</td>
+</tr>
+<tr>
+<td>61</td>
+<td><code>▪◇⊬†</code></td>
+<td>⠽</td>
+<td><code>may!+res+pend+oth</code></td>
+<td>physical pending revoke · another's</td>
+<td>QUIT-NOTICE*</td>
+</tr>
+<tr>
+<td>62</td>
+<td><code>▪◇→†</code></td>
+<td>⠾</td>
+<td><code>to+res+pend+oth</code></td>
+<td>physical pending transfer · another's</td>
+<td>REQUISITION</td>
+</tr>
+<tr>
+<td>63</td>
+<td><code>▪◇↛†</code></td>
+<td>⠿</td>
+<td><code>to!+res+pend+oth</code></td>
+<td>physical pending reverse · another's</td>
+<td>RETURN-AUTH</td>
+</tr>
+<tr>
+<td>64</td>
+<td><code>⟨∈⟩</code></td>
+<td>⡀</td>
+<td><code>in+rep</code></td>
+<td>reported enter</td>
+<td>LISTED</td>
+</tr>
+<tr>
+<td>65</td>
+<td><code>⟨∉⟩</code></td>
+<td>⡁</td>
+<td><code>in!+rep</code></td>
+<td>reported exit</td>
+<td>DELISTED</td>
+</tr>
+<tr>
+<td>66</td>
+<td><code>⟨≡⟩</code></td>
+<td>⡂</td>
+<td><code>is+rep</code></td>
+<td>reported assert</td>
+<td>ASSERTED</td>
+</tr>
+<tr>
+<td>67</td>
+<td><code>⟨≢⟩</code></td>
+<td>⡃</td>
+<td><code>is!+rep</code></td>
+<td>reported withdraw</td>
+<td>RETRACTED</td>
+</tr>
+<tr>
+<td>68</td>
+<td><code>⟨⊢⟩</code></td>
+<td>⡄</td>
+<td><code>may+rep</code></td>
+<td>reported allow</td>
+<td>ISSUED</td>
+</tr>
+<tr>
+<td>69</td>
+<td><code>⟨⊬⟩</code></td>
+<td>⡅</td>
+<td><code>may!+rep</code></td>
+<td>reported revoke</td>
+<td>CANCELLED</td>
+</tr>
+<tr>
+<td>70</td>
+<td><code>⟨→⟩</code></td>
+<td>⡆</td>
+<td><code>to+rep</code></td>
+<td>reported transfer</td>
+<td>DEBITED</td>
+</tr>
+<tr>
+<td>71</td>
+<td><code>⟨↛⟩</code></td>
+<td>⡇</td>
+<td><code>to!+rep</code></td>
+<td>reported reverse</td>
+<td>REVERSED</td>
+</tr>
+<tr>
+<td>72</td>
+<td><code>⟨∈†⟩</code></td>
+<td>⡈</td>
+<td><code>in+rep+oth</code></td>
+<td>reported enter · another's</td>
+<td>DISCOVERED</td>
+</tr>
+<tr>
+<td>73</td>
+<td><code>⟨∉†⟩</code></td>
+<td>⡉</td>
+<td><code>in!+rep+oth</code></td>
+<td>reported exit · another's</td>
+<td>VANISHED</td>
+</tr>
+<tr>
+<td>74</td>
+<td><code>⟨≡†⟩</code></td>
+<td>⡊</td>
+<td><code>is+rep+oth</code></td>
+<td>reported assert · another's</td>
+<td>REPORTED</td>
+</tr>
+<tr>
+<td>75</td>
+<td><code>⟨≢†⟩</code></td>
+<td>⡋</td>
+<td><code>is!+rep+oth</code></td>
+<td>reported withdraw · another's</td>
+<td>RESCINDED</td>
+</tr>
+<tr>
+<td>76</td>
+<td><code>⟨⊢†⟩</code></td>
+<td>⡌</td>
+<td><code>may+rep+oth</code></td>
+<td>reported allow · another's</td>
+<td>RECOGNISED</td>
+</tr>
+<tr>
+<td>77</td>
+<td><code>⟨⊬†⟩</code></td>
+<td>⡍</td>
+<td><code>may!+rep+oth</code></td>
+<td>reported revoke · another's</td>
+<td>INVALIDATED</td>
+</tr>
+<tr>
+<td>78</td>
+<td><code>⟨→†⟩</code></td>
+<td>⡎</td>
+<td><code>to+rep+oth</code></td>
+<td>reported transfer · another's</td>
+<td>RECEIVED</td>
+</tr>
+<tr>
+<td>79</td>
+<td><code>⟨↛†⟩</code></td>
+<td>⡏</td>
+<td><code>to!+rep+oth</code></td>
+<td>reported reverse · another's</td>
+<td>CHARGEBACK</td>
+</tr>
+<tr>
+<td>80</td>
+<td><code>⟨◇∈⟩</code></td>
+<td>⡐</td>
+<td><code>in+rep+pend</code></td>
+<td>reported pending enter</td>
+<td>WAITLISTED</td>
+</tr>
+<tr>
+<td>81</td>
+<td><code>⟨◇∉⟩</code></td>
+<td>⡑</td>
+<td><code>in!+rep+pend</code></td>
+<td>reported pending exit</td>
+<td>LAPSING</td>
+</tr>
+<tr>
+<td>82</td>
+<td><code>⟨◇≡⟩</code></td>
+<td>⡒</td>
+<td><code>is+rep+pend</code></td>
+<td>reported pending assert</td>
+<td>PROVISIONAL</td>
+</tr>
+<tr>
+<td>83</td>
+<td><code>⟨◇≢⟩</code></td>
+<td>⡓</td>
+<td><code>is!+rep+pend</code></td>
+<td>reported pending withdraw</td>
+<td>UNDER-REVIEW</td>
+</tr>
+<tr>
+<td>84</td>
+<td><code>⟨◇⊢⟩</code></td>
+<td>⡔</td>
+<td><code>may+rep+pend</code></td>
+<td>reported pending allow</td>
+<td>SUBMITTED</td>
+</tr>
+<tr>
+<td>85</td>
+<td><code>⟨◇⊬⟩</code></td>
+<td>⡕</td>
+<td><code>may!+rep+pend</code></td>
+<td>reported pending revoke</td>
+<td>EXPIRING</td>
+</tr>
+<tr>
+<td>86</td>
+<td><code>⟨◇→⟩</code></td>
+<td>⡖</td>
+<td><code>to+rep+pend</code></td>
+<td>reported pending transfer</td>
+<td>PAYABLE</td>
+</tr>
+<tr>
+<td>87</td>
+<td><code>⟨◇↛⟩</code></td>
+<td>⡗</td>
+<td><code>to!+rep+pend</code></td>
+<td>reported pending reverse</td>
+<td>REFUND-DUE</td>
+</tr>
+<tr>
+<td>88</td>
+<td><code>⟨◇∈†⟩</code></td>
+<td>⡘</td>
+<td><code>in+rep+pend+oth</code></td>
+<td>reported pending enter · another's</td>
+<td>NOMINATED</td>
+</tr>
+<tr>
+<td>89</td>
+<td><code>⟨◇∉†⟩</code></td>
+<td>⡙</td>
+<td><code>in!+rep+pend+oth</code></td>
+<td>reported pending exit · another's</td>
+<td>DEPARTING</td>
+</tr>
+<tr>
+<td>90</td>
+<td><code>⟨◇≡†⟩</code></td>
+<td>⡚</td>
+<td><code>is+rep+pend+oth</code></td>
+<td>reported pending assert · another's</td>
+<td>FORECAST</td>
+</tr>
+<tr>
+<td>91</td>
+<td><code>⟨◇≢†⟩</code></td>
+<td>⡛</td>
+<td><code>is!+rep+pend+oth</code></td>
+<td>reported pending withdraw · another's</td>
+<td>ON-WATCH*</td>
+</tr>
+<tr>
+<td>92</td>
+<td><code>⟨◇⊢†⟩</code></td>
+<td>⡜</td>
+<td><code>may+rep+pend+oth</code></td>
+<td>reported pending allow · another's</td>
+<td>CREDENTIALING*</td>
+</tr>
+<tr>
+<td>93</td>
+<td><code>⟨◇⊬†⟩</code></td>
+<td>⡝</td>
+<td><code>may!+rep+pend+oth</code></td>
+<td>reported pending revoke · another's</td>
+<td>SUNSETTING*</td>
+</tr>
+<tr>
+<td>94</td>
+<td><code>⟨◇→†⟩</code></td>
+<td>⡞</td>
+<td><code>to+rep+pend+oth</code></td>
+<td>reported pending transfer · another's</td>
+<td>RECEIVABLE</td>
+</tr>
+<tr>
+<td>95</td>
+<td><code>⟨◇↛†⟩</code></td>
+<td>⡟</td>
+<td><code>to!+rep+pend+oth</code></td>
+<td>reported pending reverse · another's</td>
+<td>RETRIEVAL-REQUEST</td>
+</tr>
+<tr>
+<td>96</td>
+<td><code>⟨▪∈⟩</code></td>
+<td>⡠</td>
+<td><code>in+rep+res</code></td>
+<td>reported physical enter</td>
+<td>ARRIVED</td>
+</tr>
+<tr>
+<td>97</td>
+<td><code>⟨▪∉⟩</code></td>
+<td>⡡</td>
+<td><code>in!+rep+res</code></td>
+<td>reported physical exit</td>
+<td>DEPARTED</td>
+</tr>
+<tr>
+<td>98</td>
+<td><code>⟨▪≡⟩</code></td>
+<td>⡢</td>
+<td><code>is+rep+res</code></td>
+<td>reported physical assert</td>
+<td>OBSERVED</td>
+</tr>
+<tr>
+<td>99</td>
+<td><code>⟨▪≢⟩</code></td>
+<td>⡣</td>
+<td><code>is!+rep+res</code></td>
+<td>reported physical withdraw</td>
+<td>CLEARED</td>
+</tr>
+<tr>
+<td>100</td>
+<td><code>⟨▪⊢⟩</code></td>
+<td>⡤</td>
+<td><code>may+rep+res</code></td>
+<td>reported physical allow</td>
+<td>UNLOCKED</td>
+</tr>
+<tr>
+<td>101</td>
+<td><code>⟨▪⊬⟩</code></td>
+<td>⡥</td>
+<td><code>may!+rep+res</code></td>
+<td>reported physical revoke</td>
+<td>LOCKED</td>
+</tr>
+<tr>
+<td>102</td>
+<td><code>⟨▪→⟩</code></td>
+<td>⡦</td>
+<td><code>to+rep+res</code></td>
+<td>reported physical transfer</td>
+<td>CONSUMED</td>
+</tr>
+<tr>
+<td>103</td>
+<td><code>⟨▪↛⟩</code></td>
+<td>⡧</td>
+<td><code>to!+rep+res</code></td>
+<td>reported physical reverse</td>
+<td>BACKFLOW*</td>
+</tr>
+<tr>
+<td>104</td>
+<td><code>⟨▪∈†⟩</code></td>
+<td>⡨</td>
+<td><code>in+rep+res+oth</code></td>
+<td>reported physical enter · another's</td>
+<td>DETECTED</td>
+</tr>
+<tr>
+<td>105</td>
+<td><code>⟨▪∉†⟩</code></td>
+<td>⡩</td>
+<td><code>in!+rep+res+oth</code></td>
+<td>reported physical exit · another's</td>
+<td>LOST</td>
+</tr>
+<tr>
+<td>106</td>
+<td><code>⟨▪≡†⟩</code></td>
+<td>⡪</td>
+<td><code>is+rep+res+oth</code></td>
+<td>reported physical assert · another's</td>
+<td>MEASURED</td>
+</tr>
+<tr>
+<td>107</td>
+<td><code>⟨▪≢†⟩</code></td>
+<td>⡫</td>
+<td><code>is!+rep+res+oth</code></td>
+<td>reported physical withdraw · another's</td>
+<td>DISCARDED</td>
+</tr>
+<tr>
+<td>108</td>
+<td><code>⟨▪⊢†⟩</code></td>
+<td>⡬</td>
+<td><code>may+rep+res+oth</code></td>
+<td>reported physical allow · another's</td>
+<td>PERMITTED</td>
+</tr>
+<tr>
+<td>109</td>
+<td><code>⟨▪⊬†⟩</code></td>
+<td>⡭</td>
+<td><code>may!+rep+res+oth</code></td>
+<td>reported physical revoke · another's</td>
+<td>BLOCKED</td>
+</tr>
+<tr>
+<td>110</td>
+<td><code>⟨▪→†⟩</code></td>
+<td>⡮</td>
+<td><code>to+rep+res+oth</code></td>
+<td>reported physical transfer · another's</td>
+<td>DELIVERED</td>
+</tr>
+<tr>
+<td>111</td>
+<td><code>⟨▪↛†⟩</code></td>
+<td>⡯</td>
+<td><code>to!+rep+res+oth</code></td>
+<td>reported physical reverse · another's</td>
+<td>REJECTED</td>
+</tr>
+<tr>
+<td>112</td>
+<td><code>⟨▪◇∈⟩</code></td>
+<td>⡰</td>
+<td><code>in+rep+res+pend</code></td>
+<td>reported physical pending enter</td>
+<td>INBOUND</td>
+</tr>
+<tr>
+<td>113</td>
+<td><code>⟨▪◇∉⟩</code></td>
+<td>⡱</td>
+<td><code>in!+rep+res+pend</code></td>
+<td>reported physical pending exit</td>
+<td>OUTBOUND</td>
+</tr>
+<tr>
+<td>114</td>
+<td><code>⟨▪◇≡⟩</code></td>
+<td>⡲</td>
+<td><code>is+rep+res+pend</code></td>
+<td>reported physical pending assert</td>
+<td>PREDICTED</td>
+</tr>
+<tr>
+<td>115</td>
+<td><code>⟨▪◇≢⟩</code></td>
+<td>⡳</td>
+<td><code>is!+rep+res+pend</code></td>
+<td>reported physical pending withdraw</td>
+<td>RECOVERING</td>
+</tr>
+<tr>
+<td>116</td>
+<td><code>⟨▪◇⊢⟩</code></td>
+<td>⡴</td>
+<td><code>may+rep+res+pend</code></td>
+<td>reported physical pending allow</td>
+<td>ACCESS-PENDING*</td>
+</tr>
+<tr>
+<td>117</td>
+<td><code>⟨▪◇⊬⟩</code></td>
+<td>⡵</td>
+<td><code>may!+rep+res+pend</code></td>
+<td>reported physical pending revoke</td>
+<td>LOCKOUT-PENDING*</td>
+</tr>
+<tr>
+<td>118</td>
+<td><code>⟨▪◇→⟩</code></td>
+<td>⡶</td>
+<td><code>to+rep+res+pend</code></td>
+<td>reported physical pending transfer</td>
+<td>PROJECTED</td>
+</tr>
+<tr>
+<td>119</td>
+<td><code>⟨▪◇↛⟩</code></td>
+<td>⡷</td>
+<td><code>to!+rep+res+pend</code></td>
+<td>reported physical pending reverse</td>
+<td>PROJECTED-RETURN*</td>
+</tr>
+<tr>
+<td>120</td>
+<td><code>⟨▪◇∈†⟩</code></td>
+<td>⡸</td>
+<td><code>in+rep+res+pend+oth</code></td>
+<td>reported physical pending enter · another's</td>
+<td>APPROACHING</td>
+</tr>
+<tr>
+<td>121</td>
+<td><code>⟨▪◇∉†⟩</code></td>
+<td>⡹</td>
+<td><code>in!+rep+res+pend+oth</code></td>
+<td>reported physical pending exit · another's</td>
+<td>LEAVING</td>
+</tr>
+<tr>
+<td>122</td>
+<td><code>⟨▪◇≡†⟩</code></td>
+<td>⡺</td>
+<td><code>is+rep+res+pend+oth</code></td>
+<td>reported physical pending assert · another's</td>
+<td>ESTIMATED</td>
+</tr>
+<tr>
+<td>123</td>
+<td><code>⟨▪◇≢†⟩</code></td>
+<td>⡻</td>
+<td><code>is!+rep+res+pend+oth</code></td>
+<td>reported physical pending withdraw · another's</td>
+<td>REVISION-DUE*</td>
+</tr>
+<tr>
+<td>124</td>
+<td><code>⟨▪◇⊢†⟩</code></td>
+<td>⡼</td>
+<td><code>may+rep+res+pend+oth</code></td>
+<td>reported physical pending allow · another's</td>
+<td>ACCESS-REQUESTED*</td>
+</tr>
+<tr>
+<td>125</td>
+<td><code>⟨▪◇⊬†⟩</code></td>
+<td>⡽</td>
+<td><code>may!+rep+res+pend+oth</code></td>
+<td>reported physical pending revoke · another's</td>
+<td>ACCESS-ENDING*</td>
+</tr>
+<tr>
+<td>126</td>
+<td><code>⟨▪◇→†⟩</code></td>
+<td>⡾</td>
+<td><code>to+rep+res+pend+oth</code></td>
+<td>reported physical pending transfer · another's</td>
+<td>ADVISED</td>
+</tr>
+<tr>
+<td>127</td>
+<td><code>⟨▪◇↛†⟩</code></td>
+<td>⡿</td>
+<td><code>to!+rep+res+pend+oth</code></td>
+<td>reported physical pending reverse · another's</td>
+<td>RETURN-ADVISED</td>
+</tr>
+</tbody>
+</table></div></section><section class="panel" role="tabpanel" id="specs" aria-labelledby="tab-specs" hidden><h1 id="specs-stream-v01b-build-specifications-1217">STREAM v0.1b: build specifications (#12–17)</h1>
+<p><strong>Lab:</strong> <code>2026-11-30-v0-1b-direction-claude</code> · <strong>Round:</strong> 8 · <strong>Date:</strong> 2026-12-01 · <strong>Status:</strong> the owner approved these proposals on 2026-12-01 ("all proposed design work solutions look good"). They are drafts for the first build; details may change as the reference reader is written.</p>
+<p>Design note §19 lists the items. The kernel descriptor (#18) is <a class="doclink" href="#descriptor"><code>kernel-descriptor-v0.1b.txt</code></a>; the first vectors (#19) are in <code>vectors/</code>.</p>
+<hr />
+<h2 id="specs-0-the-line">0. The line</h2>
+<p>A v0.1b log is text, one line per entry, as in v1:</p>
+<pre><code>&lt;header&gt; &lt;body&gt;
+</code></pre>
+<ul>
+<li><strong>header:</strong> the 28 header bits (design note §1.3.1, §1.5) in the T1 alphabet: 5 characters. The 2 spare bits carry a header check.</li>
+<li><strong>body:</strong> canonical JSON (v1 rules: keys sorted by byte order, no duplicates, no whitespace, integers only, quantities as decimal strings).</li>
+<li><strong>line 1</strong> is the preamble <code>STREAM/1 kernel=sha256:&lt;hex&gt;</code>, unchanged from v1. <strong>Line 2</strong> is GENESIS (§7).</li>
+</ul>
+<p>In conformance vectors, lines are written structurally (the fields before encoding), so they can be read before the T1 codec exists.</p>
+<hr />
+<h2 id="specs-1-roles-and-the-four-header-slots-12">1. Roles and the four header slots (#12)</h2>
+<p>The header's role-presence bits name four slots: <strong>subject, object, kind, measure</strong> (DIGEST step 12; v0.1 test vectors). The <strong>subject is always the affected party</strong>, the role O is computed from.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Relation</th>
+<th>subject <code>s</code></th>
+<th>object <code>o</code></th>
+<th>kind <code>k</code></th>
+<th>measure <code>m</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>in</td>
+<td>member</td>
+<td>boundary</td>
+<td>member's kind</td>
+<td>location (written <code>at</code> in text forms)</td>
+</tr>
+<tr>
+<td>is</td>
+<td>bearer</td>
+<td>property</td>
+<td>value's kind</td>
+<td>value</td>
+</tr>
+<tr>
+<td>may</td>
+<td>holder</td>
+<td>what is permitted over (object or scope)</td>
+<td>action (a position, or a set of positions)</td>
+<td>limit (amount or uses)</td>
+</tr>
+<tr>
+<td>to</td>
+<td><code>from</code> book</td>
+<td><code>to</code> book</td>
+<td>unit</td>
+<td>quantity</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Framing (not slots):</strong> <code>rec</code> (who wrote the line) and <code>for</code> (who it acts for; the actor). The actor is <code>for</code> if present, else <code>rec</code>. An absent actor is a refusal; a withheld actor is not allowed (the actor must be known to check authority).</p>
+<p><strong>Body fields outside the slots:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src</code></td>
+<td>source of a reported line (F = 1)</td>
+</tr>
+<tr>
+<td><code>cites</code></td>
+<td>a continuation link (one position)</td>
+</tr>
+<tr>
+<td><code>ev</code></td>
+<td>evidence links: <code>{"records": [41], "anticipates": [41, 44]}</code></td>
+</tr>
+<tr>
+<td><code>valid</code></td>
+<td>validity window of a permission or a standing value</td>
+</tr>
+<tr>
+<td><code>uses</code></td>
+<td>use count of a permission</td>
+</tr>
+<tr>
+<td><code>reason</code></td>
+<td>free text for undo, adjust, refusal of a pending item</td>
+</tr>
+<tr>
+<td><code>outcome</code></td>
+<td>the outcome of an <code>end</code> (completed, failed)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Absence:</strong> a slot that is empty carries its absence code in the extended header. The four slots have codes; framing and body fields don't (they are present or not).</p>
+<p><strong>The v0.1 FAIL preset</strong> ("actor withheld") is re-read as "subject withheld" when the vectors are regenerated at the freeze.</p>
+<hr />
+<h2 id="specs-2-names-13">2. Names (#13)</h2>
+<pre><code>name   = [kind &quot;:&quot;] local
+kind   = [a-z][a-z0-9-]{0,31}            lowercase ASCII
+local  = 1–256 bytes of UTF-8 in NFC; no control characters, no whitespace
+         may itself contain &quot;:&quot; (book:acme:ops)
+</code></pre>
+<ul>
+<li><strong>Comparison is exact</strong>, byte for byte after NFC normalisation, and case-sensitive. <code>Book:Ops</code> and <code>book:ops</code> are different names. Variants are joined by <strong>aliases</strong> declared in packs, never by folding.</li>
+<li><strong>A bare name</strong> (no <code>kind:</code>) takes the role's default kind (design note §6.1) and is stored with that prefix: <code>acme</code> in a <code>to</code> slot becomes <code>book:acme</code>. A slot with no listed default takes <code>thing</code>.</li>
+<li><strong>Writing to a log</strong> needs a record right: a <code>may</code> line granting the action <code>record</code> over the log, from a root. Roots have it from GENESIS.</li>
+<li><strong>Units</strong> are names of kind <code>unit</code>, written bare in the kind slot of a <code>to</code> line, exactly as people write them: <code>EUR</code>, <code>€</code>, <code>kg</code>, <code>kWh</code>. <code>€</code> and <code>EUR</code> are two units until a pack declares an alias.</li>
+<li><strong><code>outside:&lt;unit&gt;</code></strong> is reserved: the outside book for each unit (design note §7.2). It is owned by the roots, whoever mentions it first. Bringing a holding in from outside is therefore O = 0 for a root and O = 1 for anyone else, who needs a grant from a root to declare holdings.</li>
+</ul>
+<hr />
+<h2 id="specs-3-quantities-and-scale-14">3. Quantities and scale (#14)</h2>
+<ul>
+<li>A quantity is a decimal string: <code>"120.50"</code>. Leading <code>+</code>, exponents and leading zeros (other than <code>0.x</code>) are refused. Negative quantities are refused: direction is given by <code>from</code> and <code>to</code>.</li>
+<li><strong>Zero is refused</strong> on <code>to</code> lines (a transfer of nothing).</li>
+<li><strong>Scale:</strong> a unit's scale is the most decimal places seen so far. The first amount sets it (<code>120.50 EUR</code> → 2). A finer amount later <strong>widens</strong> it (<code>0.001 EUR</code> → 3). Widening is lossless: the Books multiply existing integers by 10ⁿ. The log stores the strings as written, so nothing already written changes.</li>
+<li><strong>Maximum scale:</strong> 18. Finer amounts are refused.</li>
+<li><strong>Arithmetic:</strong> integers at the unit's current scale, at least 128 bits. Overflow is a refusal.</li>
+</ul>
+<hr />
+<h2 id="specs-4-refusal-codes-15">4. Refusal codes (#15)</h2>
+<p>Numbered by the pipeline step that refuses. A refusal is journaled with its code, the line's digest and a short reason; retries with the same digest return the same receipt (v1).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Step</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100</td>
+<td>bytes</td>
+<td>not canonical</td>
+</tr>
+<tr>
+<td>101</td>
+<td>bytes</td>
+<td>not valid UTF-8 / JSON</td>
+</tr>
+<tr>
+<td>102</td>
+<td>bytes</td>
+<td>line too long</td>
+</tr>
+<tr>
+<td>200</td>
+<td>chain</td>
+<td>preamble names another kernel</td>
+</tr>
+<tr>
+<td>201</td>
+<td>chain</td>
+<td>segment hash mismatch</td>
+</tr>
+<tr>
+<td>202</td>
+<td>chain</td>
+<td>chain does not continue from the previous segment</td>
+</tr>
+<tr>
+<td>210</td>
+<td>genesis</td>
+<td>first entry is not GENESIS</td>
+</tr>
+<tr>
+<td>211</td>
+<td>genesis</td>
+<td>a second GENESIS</td>
+</tr>
+<tr>
+<td>212</td>
+<td>genesis</td>
+<td>GENESIS states no roots</td>
+</tr>
+<tr>
+<td>213</td>
+<td>genesis</td>
+<td>GENESIS policy pack missing, unreadable, or incomplete</td>
+</tr>
+<tr>
+<td>300</td>
+<td>header</td>
+<td>header check failed</td>
+</tr>
+<tr>
+<td>301</td>
+<td>header</td>
+<td>reserved absence code (7)</td>
+</tr>
+<tr>
+<td>302</td>
+<td>header</td>
+<td>time delta overflow (a time anchor is needed first)</td>
+</tr>
+<tr>
+<td>303</td>
+<td>header</td>
+<td>role presence disagrees with the body</td>
+</tr>
+<tr>
+<td>400</td>
+<td>names</td>
+<td>name not valid (§2)</td>
+</tr>
+<tr>
+<td>401</td>
+<td>names</td>
+<td>birth refused by a strict-mode policy</td>
+</tr>
+<tr>
+<td>402</td>
+<td>names</td>
+<td>conflicting redeclaration</td>
+</tr>
+<tr>
+<td>403</td>
+<td>names</td>
+<td>actor absent or unknown</td>
+</tr>
+<tr>
+<td>500</td>
+<td>derive</td>
+<td>stored F, S or O disagrees with derived</td>
+</tr>
+<tr>
+<td>501</td>
+<td>derive</td>
+<td>affected role absent (cannot derive O)</td>
+</tr>
+<tr>
+<td>600</td>
+<td>links</td>
+<td>continuation target unknown or not live</td>
+</tr>
+<tr>
+<td>601</td>
+<td>links</td>
+<td>continuation arithmetic fails (not one of the 8 elements)</td>
+</tr>
+<tr>
+<td>602</td>
+<td>links</td>
+<td>target already undone or settled</td>
+</tr>
+<tr>
+<td>603</td>
+<td>links</td>
+<td>end does not cite an in-progress begin with the same c</td>
+</tr>
+<tr>
+<td>610</td>
+<td>links</td>
+<td>evidence link breaks its kind's contract (§5)</td>
+</tr>
+<tr>
+<td>611</td>
+<td>links</td>
+<td>evidence target already used for this purpose (<code>records</code> once per book; <code>actuates</code> once per intent)</td>
+</tr>
+<tr>
+<td>700</td>
+<td>guards</td>
+<td>fact-form marked invalid in the workbook</td>
+</tr>
+<tr>
+<td>701</td>
+<td>guards</td>
+<td>reported line without a source</td>
+</tr>
+<tr>
+<td>702</td>
+<td>guards</td>
+<td>resource in a second place</td>
+</tr>
+<tr>
+<td>703</td>
+<td>guards</td>
+<td>book would go negative</td>
+</tr>
+<tr>
+<td>704</td>
+<td>guards</td>
+<td>relation precondition fails (not a member; property not set; permission not live; unit mismatch)</td>
+</tr>
+<tr>
+<td>705</td>
+<td>guards</td>
+<td>no authority path (affected party is another's)</td>
+</tr>
+<tr>
+<td>706</td>
+<td>guards</td>
+<td>recorder has no record grant for <code>for</code></td>
+</tr>
+<tr>
+<td>707</td>
+<td>guards</td>
+<td>grant exceeds the granter's authority (attenuation)</td>
+</tr>
+<tr>
+<td>708</td>
+<td>guards</td>
+<td>step limit reached during authority or rule evaluation</td>
+</tr>
+<tr>
+<td>709</td>
+<td>guards</td>
+<td>recorder holds no right to write to this log</td>
+</tr>
+<tr>
+<td>710</td>
+<td>quantities</td>
+<td>quantity invalid, zero, or scale above 18</td>
+</tr>
+<tr>
+<td>711</td>
+<td>quantities</td>
+<td>arithmetic overflow</td>
+</tr>
+<tr>
+<td>800</td>
+<td>policy</td>
+<td>a policy rule from a pack fails</td>
+</tr>
+<tr>
+<td>801</td>
+<td>policy</td>
+<td>a pack tries to loosen a policy</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="specs-5-evidence-link-contracts-16">5. Evidence-link contracts (#16)</h2>
+<p>Each evidence link appears in <code>ev</code> as <code>kind: [positions]</code>. The contract lists what the citing line and the cited lines must satisfy.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Cited line(s)</th>
+<th>Citing line</th>
+<th>Required fields</th>
+<th>Used up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>records</code></td>
+<td>one line with F = 1</td>
+<td>F = 0; same R and S as the cited line</td>
+<td><code>reason</code> when adjusting; for <code>to</code>, the quantity may differ from the cited line's only when <code>adjust</code> is set</td>
+<td>once per (cited line, book)</td>
+</tr>
+<tr>
+<td><code>actuates</code></td>
+<td>one frame line that is pending (M = 1) or a <code>begin</code></td>
+<td>F = 1; same R</td>
+<td><code>outcome</code></td>
+<td>once per cited intent</td>
+</tr>
+<tr>
+<td><code>anticipates</code></td>
+<td>one or more lines with M = 0</td>
+<td>M = 1</td>
+<td><code>model</code>, <code>horizon</code></td>
+<td>no</td>
+</tr>
+<tr>
+<td><code>realises</code></td>
+<td>an observation (F = 1)</td>
+<td>must also <code>cites</code> the pending line it settles (σ or σν)</td>
+<td>—</td>
+<td>the pending item, through <code>cites</code></td>
+</tr>
+<tr>
+<td><code>senses</code></td>
+<td>—</td>
+<td>the <code>src</code> field; no <code>ev</code> entry needed</td>
+<td><code>src</code></td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>under</code></td>
+<td>a grant (R = may)</td>
+<td>any; R may differ</td>
+<td>—</td>
+<td>only if the grant has <code>uses</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Adjust (<code>records</code>):</strong> booking a different amount than observed is allowed with <code>"adjust": true</code> and a <code>reason</code>. The difference stays visible: the cited observation keeps its amount; drift views show both.</p>
+<hr />
+<h2 id="specs-6-policy-pack-17">6. Policy pack (#17)</h2>
+<p>The kernel defines policy <strong>names and allowed values only</strong>, with no defaults (design note §18). GENESIS names exactly one policy pack by hash. The pack states <strong>every</strong> policy; a missing one refuses GENESIS (213).</p>
+<pre><code class="language-json">{&quot;policy&quot;:&quot;stream/0.1b&quot;,&quot;values&quot;:{&quot;births.objects&quot;:&quot;allow&quot;,&quot;births.books&quot;:&quot;allow&quot;, … }}
+</code></pre>
+<p>Values for each policy are ordered from loose to strict. A later pack (BIND) may move a value only toward strict (else 801).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Values, loose → strict</th>
+<th>Reader's starter profile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>births.objects</code></td>
+<td>allow → declare-first</td>
+<td>allow</td>
+</tr>
+<tr>
+<td><code>births.books</code></td>
+<td>allow → declare-first</td>
+<td>allow</td>
+</tr>
+<tr>
+<td><code>births.kinds</code></td>
+<td>allow → pack-only</td>
+<td>allow</td>
+</tr>
+<tr>
+<td><code>births.units</code></td>
+<td>allow → pack-only</td>
+<td>allow</td>
+</tr>
+<tr>
+<td><code>births.principals</code></td>
+<td>allow → declare-first</td>
+<td>allow</td>
+</tr>
+<tr>
+<td><code>class.inference</code></td>
+<td>location → pack-only</td>
+<td>location</td>
+</tr>
+<tr>
+<td><code>ownership.for-without-grant</code></td>
+<td>offer → refuse</td>
+<td>offer</td>
+</tr>
+<tr>
+<td><code>resource.second-place</code></td>
+<td>refuse</td>
+<td>refuse</td>
+</tr>
+<tr>
+<td><code>issuer</code></td>
+<td>declared-only</td>
+<td>declared-only</td>
+</tr>
+<tr>
+<td><code>wire.type</code></td>
+<td>6-bit → 7-bit-checked</td>
+<td>7-bit-checked</td>
+</tr>
+<tr>
+<td><code>time.unit</code></td>
+<td>a duration (1s, 100ms, 1min …); fixed at GENESIS, never changed</td>
+<td>1s</td>
+</tr>
+<tr>
+<td><code>verbose-genesis</code></td>
+<td>off → on</td>
+<td>off</td>
+</tr>
+<tr>
+<td><code>step.limit</code></td>
+<td>an integer, smaller is stricter</td>
+<td>100000</td>
+</tr>
+</tbody>
+</table></div></section><section class="panel" role="tabpanel" id="descriptor" aria-labelledby="tab-descriptor" hidden><h1>Kernel descriptor, v0.1b (draft)</h1><p>Source: <a class="doclink" href="#descriptor"><code>kernel-descriptor-v0.1b.txt</code></a>. Its SHA-256 will be the kernel's identity once frozen.</p><pre><code>STREAM kernel descriptor, version 0.1b (DRAFT, round 8, 2026-12-01; not frozen)
+This file is the kernel. Its SHA-256 is the kernel&#x27;s identity.
+A log names it in line 1: STREAM/1 kernel=sha256:&lt;64 lowercase hex&gt;
+
+0. Stance
+The kernel defines meanings, laws and checks. It has no default values.
+Everything usable comes from a reader, GENESIS, packs and the log itself.
+
+1. Sets
+B     = {0,1}
+Phase = (opens, closes) in B x B:  (0,0) sample  (1,0) begin  (0,1) end  (1,1) instant
+Name  = [kind &quot;:&quot;] local;  kind = [a-z][a-z0-9-]{0,31};  local = NFC UTF-8, 1-256 bytes,
+        no controls, no whitespace;  compared byte for byte
+Qty   = decimal string, &gt; 0, scale &lt;= 18
+⊥     = undefined: never set; distinct from 0, the empty set, and withdrawn
+
+2. Position
+c = 64F + 32S + 16M + 8O + 2R + D,  0 &lt;= c &lt;= 127,  R in {in=0, is=1, may=2, to=3}
+F  0 enacted   1 reported        (has a src field)
+S  0 record    1 resource        (class of the affected party&#x27;s kind)
+M  0 committed 1 pending
+O  0 own       1 another&#x27;s       (owner of the affected party != actor)
+D  0 establish 1 undo            (an undo cites what it undoes)
+Affected party: in -&gt; member; is -&gt; bearer; may -&gt; holder; to -&gt; the from book.
+Actor: the for field if present, else rec.
+
+3. Operations, one per relation, each with its law
+in   enclose     containment is transitive and irreflexive; a resource is in one place
+is   call        setting the same value twice changes nothing; one value per property
+may  self-apply  authority is the least fixed point of the grant rules; every chain
+                 ends at a root; a grant never exceeds its granter (attenuation)
+to   cross       legs sum to zero per unit; the reverse of t posts -t
+
+4. Moves on positions
+mu(c)    = c xor 1      undo
+nu(c)    = c xor 8      the other party&#x27;s record of the same act
+sigma(c) = c and not 16 settle
+mu mu = 1;  nu nu = 1;  sigma sigma = sigma;  all three commute.
+The eight elements {1, mu, nu, mu nu} x {1, sigma} are the continuation links.
+
+5. Header (28 bits)
+byte 1: change(1) c(7)
+byte 2: extended-follows(1) phase(2) role-presence(4: subject object kind measure) estimate(1)
+delta : 14 bits in the GENESIS time unit; overflow is refused; a time anchor comes first
+extended (when flagged): absence code per role (3 bits x 4), object/kind index (12), check (6)
+Absence codes: 0 present 1 not-yet 2 unknown 3 withheld 4 not-applicable 5 refused
+               6 ambiguous 7 reserved (refused)
+Text form: T1, the 64-symbol alphabet of bitpack draft v0.1, 5 characters; spare bits = check.
+
+6. Body
+Canonical JSON (v1 rules). Slots: s o k m. Framing: rec, for.
+Other fields: src, cites, ev, valid, uses, reason, outcome, adjust, model, horizon.
+Role meanings per relation: see build-specs section 1 (to be folded in at freeze).
+
+7. State
+S = (Struct, Reg, Auth, Books, Open, Sym, n, h), split by F into authoritative and observed.
+S0: all containers empty; n = 0; h = 0^256.
+Seed kinds (record): principal boundary kind pack book thing unit.  Seed kind (resource): item.
+Role defaults: to from/to -&gt; book; in boundary -&gt; boundary; in member placed with a location -&gt; item;
+in member, is bearer -&gt; thing; may holder -&gt; principal; src -&gt; principal; to kind -&gt; unit; any other slot -&gt; thing.
+
+8. Births
+A name never seen is born by the line that names it:
+owner = actor (a principal owns itself); kind = named or role default; born = position.
+A kind&#x27;s class is fixed at birth: declared by a pack, else resource if first placed with
+a location or first moved, else record.  Births are discarded if the line is refused.
+
+9. Pipeline (submission and replay are the same)
+1 bytes      canonical form
+2 chain      segment and seal
+3 header     decode; check bits; presence matches body
+4 names      resolve each name, or birth it
+5 derive     F S O; compare with the stored c
+6 assemble   c and phase
+7 links      continuation (one of the 8 elements; target live; used once)
+             evidence (each kind&#x27;s contract)
+             end cites an in-progress begin with the same c
+8 guards     in this order: workbook validity, source, resource, relation precondition,
+             undo target, pending target, authority, record right, policy
+9 effect     the operation of R; pending reserves or opens; begin opens an in-progress item;
+             end and instant apply; sample adds a reading; undo applies the inverse
+10 commit    atomically; or journal a refusal receipt (code, digest, reason)
+A batch: every line is typed against the state before the batch.
+
+10. Guards
+g_P  the fact-form (c, phase) is not marked invalid
+g_F  F = 1 requires src
+g_S  S = 1: one place; never negative.  S = 0: negative only for an issuer or outside book
+g_R  the relation&#x27;s precondition holds
+g_D  D = 1: the target is live and not already undone
+g_M  a settlement&#x27;s target is pending and open
+g_O  O = 0: the actor owns the affected party.  O = 1: an authority path exists
+     (grant, mandate for a pull, or evidence and attribution for is)
+rec  the recorder holds the right to write to this log (a record grant from a root);
+     rec != for also requires a record grant from for
+pol  every rule of the packs in force holds; packs only add conditions
+
+11. Genesis
+Position 1 after the preamble, and nowhere else.  c = 0 (roots enter the log boundary),
+phase instant.  Body: {&quot;genesis&quot;:{&quot;clock&quot;,&quot;log&quot;,&quot;policy&quot;,&quot;roots&quot;,&quot;seed&quot;,&quot;time-unit&quot;,&quot;tz&quot;}}.
+The log boundary is born, owned by the roots; the roots hold every permission on it.
+The policy pack named by hash states every policy (no defaults).
+
+12. Seals
+seg = sha256(all bytes of the segment before its seal line)
+h&#x27;  = sha256(hex(h) || hex(seg));  the next segment opens with prev = h&#x27;
+
+13. Start-up
+load this file; K = sha256(this file); build tables; check the move laws on all 128
+positions; check the four operation laws on a sample state; state := S0;
+require line 1 = preamble naming K; read line 2 as GENESIS.
+Each step emits a trace event (kernel trace vocabulary, to be fixed with the first build).
+
+14. Refusal codes: build-specs section 4.  Evidence contracts: build-specs section 5.
+Policy names and values: build-specs section 6.
+</code></pre></section><section class="panel" role="tabpanel" id="exchanges" aria-labelledby="tab-exchanges" hidden><h1 id="exchanges-exchange-log">Exchange log</h1>
 <p><strong>Lab:</strong> <code>2026-11-30-v0-1b-direction-claude</code> · <strong>Kept since:</strong> round 5 (2026-12-01), back-recorded for rounds 1–4.</p>
 <p>Each row is one owner question, challenge or decision, in order, and what came of it. The owner's words are paraphrased. "Round" is the lab iteration the outcome went into (<code>iterations.csv</code>, design note §17). This keeps the reasoning between rounds, not only the results.</p>
 <div class="tw"><table>
@@ -3667,11 +7049,39 @@ hₖ        = H( hex(hₖ₋₁) ‖ hex(seg_hashₖ) ),    h₀ = 0²⁵⁶
 <td>What do enacted and reported mean? Phase renumbering vs lookup table? Give resilient text-form options. Time delta options? <strong>Principle:</strong> the kernel should be almost unusable alone, ultra-reduced and reliable. <strong>Decided:</strong> go with the proposals overall; convert v1 logs later; commit the lab. Surprised the four presence bits have no mapping: explain.</td>
 <td>Round 7: decisions recorded (§15); text-form options (§1.4); time delta (§1.5); principle (§18); the role-slot finding corrected: the four slots exist, only v0.1b's roles were never mapped to them (§19). Lab committed.</td>
 </tr>
+<tr>
+<td>27</td>
+<td>2026-12-01</td>
+<td>—</td>
+<td>Before proceeding, give separate thoughts on my Unicode visual primitives work.</td>
+<td>Read Clay v2 (Muse, 30 Nov): strengths (typed absence marks, view not wire, CHOICE labelling); a conflict table against rounds 1–7; placed as a fifth view with three densities.</td>
+</tr>
+<tr>
+<td>28</td>
+<td>2026-12-01</td>
+<td>—</td>
+<td>Confirmed the file.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>29</td>
+<td>2026-12-01</td>
+<td>8</td>
+<td>Rethink the true primitives with Unicode instead of accepting the existing ones, and examine the 128 as a whole for a unified system. <strong>Flagged</strong> a kernel activation window, animated 1:1 with real kernel operations and able to lead its pace, to design later. <strong>Decided:</strong> put everything in the lab for now; strongest items move to stream/docs later; all proposed design-work solutions approved.</td>
+<td>Round 8: <a class="doclink" href="#glyphs"><code>glyph-primitives.md</code></a> (zero is unmarked; math operators; the 128 as an inflected verb system; all 128 tabulated); Clay v2 in <code>inputs/</code>; views T1–T5; window flag with trace requirements; <a class="doclink" href="#specs"><code>build-specs.md</code></a>, <a class="doclink" href="#descriptor"><code>kernel-descriptor-v0.1b.txt</code></a>, 24 vectors.</td>
+</tr>
+<tr>
+<td>30</td>
+<td>2026-12-01</td>
+<td>9</td>
+<td>Think through glyphs, efficient and faithful to the standard, drawing on Sumerian bullae and tokens where it helps without forcing it. Make a tab with two glyph sets for the 128: one combinatory, one from Unicode characters, held by readers or injected after the kernel build. Label packs: do what's best. <strong>Decided:</strong> a fully text-based header, readable and printable, in a compact and a complete form.</td>
+<td>Round 9: <a class="doclink" href="#glyphsets"><code>glyph-sets.md</code></a>: the bulla comparison (STREAM already shares most of the structure); Set A combinatory; Set B impressions (U+2800 + byte: a position is one character, the header two cells); view packs and label packs held by readers; T4c and T4f text headers.</td>
+</tr>
 </tbody>
-</table></div></section><section class="panel" role="tabpanel" id="iter" aria-labelledby="tab-iter" hidden><h1>Iterations</h1><p>Generated from <code>iterations.csv</code>. One row per element changed per round. <em>decided_by</em> is filled only when the owner decided. How this is kept: design note §17.</p><h2 id="iter-iterations-by-round">By round</h2><h3>Round 7 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-decisions</td><td>decided</td><td>Owner accepted proposals overall: F/O meanings, class rule and intake, ownership forms A/B in kernel, 7-bit checked wire, batch before, second place refused, may&#x27;s operation named self-apply, phase lookup table now, two-byte layout, 14-bit delta, ACT end D0 end, v1 logs stay under v1</td><td>owner</td><td></td></tr><tr><td>EL-wire</td><td>added</td><td>Text-form options T1-T4 (open); time delta 14 bits with time anchors (decided)</td><td>owner</td><td></td></tr><tr><td>EL-principle</td><td>added</td><td>Kernel deliberately close to unusable alone; no default policy values in the kernel; readers supply a starter profile</td><td>owner</td><td></td></tr><tr><td>EL-buildprep</td><td>added</td><td>Design work before the first build (12-19), including the role-slot finding: slots exist (subject, object, kind, measure) but v0.1b roles were never mapped to them</td><td></td><td></td></tr><tr><td>EL-setup</td><td>changed</td><td>Setup-policy defaults reframed as the reader&#x27;s starter profile</td><td></td><td></td></tr></tbody></table></div><h3>Round 6 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-links</td><td>added</td><td>Two families of link: continuation (8-element monoid, use-once, commuting) and evidence (records, actuates, anticipates, realises, senses, under; contracts; reusable; order-dependent). F-flip monoid rejected; kept as a drift filter. Cost: checked only on lines with evidence links</td><td>owner</td><td>DIGEST step 11; relations-and-matrix; notes 16, 19 9</td></tr><tr><td>EL-pipeline</td><td>changed</td><td>Step 7 renamed &#x27;links&#x27;: continuation, evidence and begin/end checks</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D11 covers evidence-link contracts</td><td></td><td></td></tr><tr><td>EL-math</td><td>added</td><td>Monoid in plain terms with examples; evidence links as a second structure; why not extend the monoid; cost row</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Two kinds of pointing back: correcting entry vs supporting document</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>added</td><td>2.22 continuation and evidence links</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>added</td><td>WP09b evidence links</td><td></td><td></td></tr><tr><td>EL-process</td><td>changed</td><td>exchanges.md rows 20-25</td><td></td><td></td></tr></tbody></table></div><h3>Round 5 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-phase</td><td>corrected</td><td>Withdrew &#x27;may x {begin,end,sample} invalid&#x27;: grants can take time to take effect and permission state can be sampled; no fact-form invalid in advance; spans stay standing; one-off permissions are a use count; is example corrected</td><td></td><td>exchanges.md #18</td></tr><tr><td>EL-wire</td><td>added</td><td>Option A in full: two-byte &#x27;what + shape&#x27; layout carrying every v0.1 short-header field in 28 bits</td><td></td><td></td></tr><tr><td>EL-guards</td><td>changed</td><td>g_P now checks the workbook per cell, not a per-relation rule</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D2 wire is the two-byte form; invalid-forms clause removed</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q11 points to the two-byte form; Q12 printability added</td><td></td><td></td></tr><tr><td>EL-process</td><td>added</td><td>exchanges.md: owner questions and outcomes, back-recorded from 2026-11-29</td><td></td><td></td></tr><tr><td>EL-math</td><td>corrected</td><td>All 512 fact-forms allowed; two-byte storage; header table row</td><td></td><td></td></tr><tr><td>EL-overview</td><td>corrected</td><td>Every relation takes every phase; two bytes in the header</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>corrected</td><td>2.20 correction; 2.21 concrete two-byte form</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP04 two-byte layout; WP18 per-cell fact-form checks</td><td></td><td></td></tr></tbody></table></div><h3>Round 4 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-phase</td><td>added</td><td>Phase as (opens, closes); separation rule against D, M and not-yet; effect lands at instant and end; begin/end pairing; may x {begin,end,sample} invalid (96 of 512); ACT end = D0 end</td><td>owner</td><td>DIGEST step 10; notes 05, 06</td></tr><tr><td>EL-wire</td><td>added</td><td>Type in one byte: options A/B/C; proposed A (c in one byte, phase separate)</td><td></td><td></td></tr><tr><td>EL-guards</td><td>changed</td><td>Added g_P (phase valid for relation; end cites an in-progress begin)</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D2 phase space and 9-bit query key; D11 pairing; pipeline step 7</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q10 phase numbering; Q11 type byte; D-02 supported by the separation rule</td><td></td><td></td></tr><tr><td>EL-math</td><td>changed</td><td>Phase lattice, 512 vs 128, 416 valid forms</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Phase explained as two questions; 512 and 416</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>changed</td><td>Added 2.20 phase and 2.21 type byte</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP04 type byte and phase table; WP09 pairing; WP18 invalid fact-forms and phase names</td><td></td><td></td></tr></tbody></table></div><h3>Round 3 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-bits</td><td>decided</td><td>Direction renamed v0.2 -&gt; v0.1b</td><td>owner</td><td></td></tr><tr><td>EL-wire</td><td>changed</td><td>Default wire.type = 7 bits checked to keep header-only filtering on every bit; 6 bits kept as a compact profile</td><td></td><td></td></tr><tr><td>EL-derive</td><td>changed</td><td>F, S, O derivable and, by default, stored and checked</td><td></td><td></td></tr><tr><td>EL-relops</td><td>added</td><td>Relations as four operations with laws; effect-law self-check; unfolding order; operational reading of each bit; observed and authoritative partitions</td><td></td><td>note 08; DIGEST 3; note 16 9; note 06; mark-boundary</td></tr><tr><td>EL-stage0</td><td>changed</td><td>D1 no longer lists relations; D13 defines four operations; start-up step 0.3b</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q5 proposed default; Q8 answered; Q9 added (operation behind may)</td><td></td><td></td></tr><tr><td>EL-lineage</td><td>added</td><td>Lineage against notes 06, 08, 16, DIGEST and mark-boundary</td><td></td><td></td></tr><tr><td>EL-process</td><td>added</td><td>Iteration recording: element ids, iterations.csv, snapshots, commits, Iterations tab</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP03 effect-law self-check; WP04 default wire; WP07 partitions; WP11 effects as operations</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Header carries all six answers; three are checked</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>changed</td><td>Added relations as operations, wire default, partitions; 2.6 revised</td><td></td><td></td></tr><tr><td>EL-math</td><td>changed</td><td>Stored-and-checked default; effect laws section; header table default</td><td></td><td></td></tr></tbody></table></div><h3>Round 2 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-kinds</td><td>corrected</td><td>Class by origin withdrawn: money and kWh both enter as declared holdings. Intake from outside:&lt;unit&gt;; class by location or move; seed kind item</td><td></td><td></td></tr><tr><td>EL-derive</td><td>changed</td><td>Added name resolution (2.1)</td><td></td><td></td></tr><tr><td>EL-wire</td><td>added</td><td>v0.1 vs new type-bit budget; v0.1 stores M and D twice</td><td></td><td>bitpack-header-draft-v0.1</td></tr><tr><td>EL-stage0</td><td>decided</td><td>Printing the start-up into a log is an audit option, off by default</td><td>owner</td><td></td></tr><tr><td>EL-workplan</td><td>added</td><td>Technical work plan: 25 work packages, milestones, assembly/C/Python appendices</td><td></td><td></td></tr><tr><td>EL-overview</td><td>added</td><td>System overview</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>added</td><td>Design rationale</td><td></td><td></td></tr><tr><td>EL-math</td><td>added</td><td>Mathematics</td><td></td><td></td></tr></tbody></table></div><h3>Round 1 · 2026-11-30</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-bits</td><td>added</td><td>One meaning per bit, the same for every relation</td><td></td><td></td></tr><tr><td>EL-derive</td><td>added</td><td>F, S, O derived from roles and state; 6-bit stored type</td><td></td><td>DERIVE-CONTEXT-V2 report</td></tr><tr><td>EL-laws</td><td>added</td><td>mu/nu/sigma bit laws, citation checks, state laws</td><td></td><td></td></tr><tr><td>EL-pipeline</td><td>added</td><td>Ten-step reading pipeline; open replays through admission</td><td></td><td></td></tr><tr><td>EL-guards</td><td>added</td><td>Guards as an ordered conjunction; packs only add conditions</td><td></td><td></td></tr><tr><td>EL-births</td><td>added</td><td>Births by first mention; role defaults; principals self-owned</td><td></td><td></td></tr><tr><td>EL-kinds</td><td>added</td><td>Unit symbols as kinds; class by origin; trait bitset; tags as boundaries</td><td></td><td></td></tr><tr><td>EL-transfers</td><td>added</td><td>One line per transfer; push/pull = O; holds = M; reversal = D</td><td></td><td>TigerBeetle; REA</td></tr><tr><td>EL-ownership</td><td>added</td><td>Four ownership forms; notification classes from bits</td><td></td><td></td></tr><tr><td>EL-indexes</td><td>added</td><td>No scans: births are resolution misses; append-only indexes; checkpoints</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>added</td><td>Stage 0 definitions D1-D16 and start-up sequence</td><td></td><td></td></tr><tr><td>EL-setup</td><td>added</td><td>Two required lines; conditional setup; setup policies with strict modes</td><td></td><td></td></tr><tr><td>EL-kernel-math</td><td>added</td><td>Consequences for kernel mathematics; proof obligations</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>added</td><td>Effects on D-01/02/03/05/11; open questions</td><td></td><td></td></tr></tbody></table></div><h2 id="iter-iterations-by-element">By element</h2><div class="tw"><table><thead><tr><th>Element</th><th>Iterations</th><th>Rounds</th><th>Latest change</th></tr></thead><tbody><tr><td>EL-bits</td><td>2</td><td>1, 3</td><td>Direction renamed v0.2 -&gt; v0.1b</td></tr><tr><td>EL-derive</td><td>3</td><td>1, 2, 3</td><td>F, S, O derivable and, by default, stored and checked</td></tr><tr><td>EL-laws</td><td>1</td><td>1</td><td>mu/nu/sigma bit laws, citation checks, state laws</td></tr><tr><td>EL-pipeline</td><td>2</td><td>1, 6</td><td>Step 7 renamed &#x27;links&#x27;: continuation, evidence and begin/end checks</td></tr><tr><td>EL-guards</td><td>3</td><td>1, 4, 5</td><td>g_P now checks the workbook per cell, not a per-relation rule</td></tr><tr><td>EL-births</td><td>1</td><td>1</td><td>Births by first mention; role defaults; principals self-owned</td></tr><tr><td>EL-kinds</td><td>2</td><td>1, 2</td><td>Class by origin withdrawn: money and kWh both enter as declared holdings. Intake from outside:&lt;unit&gt;; class by location or move; seed kind item</td></tr><tr><td>EL-transfers</td><td>1</td><td>1</td><td>One line per transfer; push/pull = O; holds = M; reversal = D</td></tr><tr><td>EL-ownership</td><td>1</td><td>1</td><td>Four ownership forms; notification classes from bits</td></tr><tr><td>EL-indexes</td><td>1</td><td>1</td><td>No scans: births are resolution misses; append-only indexes; checkpoints</td></tr><tr><td>EL-stage0</td><td>6</td><td>1, 2, 3, 4, 5, 6</td><td>D11 covers evidence-link contracts</td></tr><tr><td>EL-setup</td><td>2</td><td>1, 7</td><td>Setup-policy defaults reframed as the reader&#x27;s starter profile</td></tr><tr><td>EL-kernel-math</td><td>1</td><td>1</td><td>Consequences for kernel mathematics; proof obligations</td></tr><tr><td>EL-decisions</td><td>5</td><td>1, 3, 4, 5, 7</td><td>Owner accepted proposals overall: F/O meanings, class rule and intake, ownership forms A/B in kernel, 7-bit checked wire, batch before, second place refused, may&#x27;s operation named self-apply, phase lookup table now, two-byte layout, 14-bit delta, ACT end D0 end, v1 logs stay under v1</td></tr><tr><td>EL-wire</td><td>5</td><td>2, 3, 4, 5, 7</td><td>Text-form options T1-T4 (open); time delta 14 bits with time anchors (decided)</td></tr><tr><td>EL-workplan</td><td>5</td><td>2, 3, 4, 5, 6</td><td>WP09b evidence links</td></tr><tr><td>EL-overview</td><td>5</td><td>2, 3, 4, 5, 6</td><td>Two kinds of pointing back: correcting entry vs supporting document</td></tr><tr><td>EL-rationale</td><td>5</td><td>2, 3, 4, 5, 6</td><td>2.22 continuation and evidence links</td></tr><tr><td>EL-math</td><td>5</td><td>2, 3, 4, 5, 6</td><td>Monoid in plain terms with examples; evidence links as a second structure; why not extend the monoid; cost row</td></tr><tr><td>EL-relops</td><td>1</td><td>3</td><td>Relations as four operations with laws; effect-law self-check; unfolding order; operational reading of each bit; observed and authoritative partitions</td></tr><tr><td>EL-lineage</td><td>1</td><td>3</td><td>Lineage against notes 06, 08, 16, DIGEST and mark-boundary</td></tr><tr><td>EL-process</td><td>3</td><td>3, 5, 6</td><td>exchanges.md rows 20-25</td></tr><tr><td>EL-phase</td><td>2</td><td>4, 5</td><td>Withdrew &#x27;may x {begin,end,sample} invalid&#x27;: grants can take time to take effect and permission state can be sampled; no fact-form invalid in advance; spans stay standing; one-off permissions are a use count; is example corrected</td></tr><tr><td>EL-links</td><td>1</td><td>6</td><td>Two families of link: continuation (8-element monoid, use-once, commuting) and evidence (records, actuates, anticipates, realises, senses, under; contracts; reusable; order-dependent). F-flip monoid rejected; kept as a drift filter. Cost: checked only on lines with evidence links</td></tr><tr><td>EL-principle</td><td>1</td><td>7</td><td>Kernel deliberately close to unusable alone; no default policy values in the kernel; readers supply a starter profile</td></tr><tr><td>EL-buildprep</td><td>1</td><td>7</td><td>Design work before the first build (12-19), including the role-slot finding: slots exist (subject, object, kind, measure) but v0.1b roles were never mapped to them</td></tr></tbody></table></div></section></main>
+</table></div></section><section class="panel" role="tabpanel" id="iter" aria-labelledby="tab-iter" hidden><h1>Iterations</h1><p>Generated from <code>iterations.csv</code>. One row per element changed per round. <em>decided_by</em> is filled only when the owner decided. How this is kept: design note §17.</p><h2 id="iter-iterations-by-round">By round</h2><h3>Round 9 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-views</td><td>added</td><td>Glyph sets for the 128: Set A combinatory and Set B impressions (Braille block, U+2800 + byte); bullae and tokens comparison; family badges optional; view packs held by readers</td><td></td><td>Schmandt-Besserat token theory</td></tr><tr><td>EL-views</td><td>decided</td><td>Label packs: 8 roots + inflection templates + optional idioms; resolution order; held by readers</td><td>owner</td><td></td></tr><tr><td>EL-wire</td><td>decided</td><td>Text headers: T1 stored; readers offer compact T4c and complete T4f text headers (Q12)</td><td>owner</td><td></td></tr><tr><td>EL-process</td><td>changed</td><td>exchanges.md row 30</td><td></td><td></td></tr></tbody></table></div><h3>Round 8 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-views</td><td>added</td><td>Glyph primitives rethought: zero is unmarked; operators in/is/may/to as math symbols; one mark per 1 bit; phase corners; moves as glyph edits; 128 as an inflected verb system (8 roots + evidentiality, register, mood, person, aspect); views T1-T5</td><td></td><td>inputs/stream-in-clay-v2.html</td></tr><tr><td>EL-inputs</td><td>added</td><td>Clay v2 copied in as an input, with its conflict table against rounds 1-7</td><td></td><td></td></tr><tr><td>EL-modal</td><td>added</td><td>Kernel activation window flagged; first build must emit a trace and support a paced runner</td><td>owner</td><td></td></tr><tr><td>EL-buildspec</td><td>added</td><td>Build specs 12-17 (roles to slots, names, quantities and scale, refusal codes, evidence contracts, policy pack); descriptor draft; 24 conformance vectors</td><td>owner</td><td></td></tr><tr><td>EL-buildprep</td><td>decided</td><td>All eight design items approved by the owner</td><td>owner</td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>Trace and pacing in WP03 and WP12; new WP19b glyph view and activation window</td><td></td><td></td></tr><tr><td>EL-process</td><td>changed</td><td>exchanges.md rows 27-29</td><td></td><td></td></tr></tbody></table></div><h3>Round 7 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-decisions</td><td>decided</td><td>Owner accepted proposals overall: F/O meanings, class rule and intake, ownership forms A/B in kernel, 7-bit checked wire, batch before, second place refused, may&#x27;s operation named self-apply, phase lookup table now, two-byte layout, 14-bit delta, ACT end D0 end, v1 logs stay under v1</td><td>owner</td><td></td></tr><tr><td>EL-wire</td><td>added</td><td>Text-form options T1-T4 (open); time delta 14 bits with time anchors (decided)</td><td>owner</td><td></td></tr><tr><td>EL-principle</td><td>added</td><td>Kernel deliberately close to unusable alone; no default policy values in the kernel; readers supply a starter profile</td><td>owner</td><td></td></tr><tr><td>EL-buildprep</td><td>added</td><td>Design work before the first build (12-19), including the role-slot finding: slots exist (subject, object, kind, measure) but v0.1b roles were never mapped to them</td><td></td><td></td></tr><tr><td>EL-setup</td><td>changed</td><td>Setup-policy defaults reframed as the reader&#x27;s starter profile</td><td></td><td></td></tr></tbody></table></div><h3>Round 6 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-links</td><td>added</td><td>Two families of link: continuation (8-element monoid, use-once, commuting) and evidence (records, actuates, anticipates, realises, senses, under; contracts; reusable; order-dependent). F-flip monoid rejected; kept as a drift filter. Cost: checked only on lines with evidence links</td><td>owner</td><td>DIGEST step 11; relations-and-matrix; notes 16, 19 9</td></tr><tr><td>EL-pipeline</td><td>changed</td><td>Step 7 renamed &#x27;links&#x27;: continuation, evidence and begin/end checks</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D11 covers evidence-link contracts</td><td></td><td></td></tr><tr><td>EL-math</td><td>added</td><td>Monoid in plain terms with examples; evidence links as a second structure; why not extend the monoid; cost row</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Two kinds of pointing back: correcting entry vs supporting document</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>added</td><td>2.22 continuation and evidence links</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>added</td><td>WP09b evidence links</td><td></td><td></td></tr><tr><td>EL-process</td><td>changed</td><td>exchanges.md rows 20-25</td><td></td><td></td></tr></tbody></table></div><h3>Round 5 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-phase</td><td>corrected</td><td>Withdrew &#x27;may x {begin,end,sample} invalid&#x27;: grants can take time to take effect and permission state can be sampled; no fact-form invalid in advance; spans stay standing; one-off permissions are a use count; is example corrected</td><td></td><td>exchanges.md #18</td></tr><tr><td>EL-wire</td><td>added</td><td>Option A in full: two-byte &#x27;what + shape&#x27; layout carrying every v0.1 short-header field in 28 bits</td><td></td><td></td></tr><tr><td>EL-guards</td><td>changed</td><td>g_P now checks the workbook per cell, not a per-relation rule</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D2 wire is the two-byte form; invalid-forms clause removed</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q11 points to the two-byte form; Q12 printability added</td><td></td><td></td></tr><tr><td>EL-process</td><td>added</td><td>exchanges.md: owner questions and outcomes, back-recorded from 2026-11-29</td><td></td><td></td></tr><tr><td>EL-math</td><td>corrected</td><td>All 512 fact-forms allowed; two-byte storage; header table row</td><td></td><td></td></tr><tr><td>EL-overview</td><td>corrected</td><td>Every relation takes every phase; two bytes in the header</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>corrected</td><td>2.20 correction; 2.21 concrete two-byte form</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP04 two-byte layout; WP18 per-cell fact-form checks</td><td></td><td></td></tr></tbody></table></div><h3>Round 4 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-phase</td><td>added</td><td>Phase as (opens, closes); separation rule against D, M and not-yet; effect lands at instant and end; begin/end pairing; may x {begin,end,sample} invalid (96 of 512); ACT end = D0 end</td><td>owner</td><td>DIGEST step 10; notes 05, 06</td></tr><tr><td>EL-wire</td><td>added</td><td>Type in one byte: options A/B/C; proposed A (c in one byte, phase separate)</td><td></td><td></td></tr><tr><td>EL-guards</td><td>changed</td><td>Added g_P (phase valid for relation; end cites an in-progress begin)</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>changed</td><td>D2 phase space and 9-bit query key; D11 pairing; pipeline step 7</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q10 phase numbering; Q11 type byte; D-02 supported by the separation rule</td><td></td><td></td></tr><tr><td>EL-math</td><td>changed</td><td>Phase lattice, 512 vs 128, 416 valid forms</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Phase explained as two questions; 512 and 416</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>changed</td><td>Added 2.20 phase and 2.21 type byte</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP04 type byte and phase table; WP09 pairing; WP18 invalid fact-forms and phase names</td><td></td><td></td></tr></tbody></table></div><h3>Round 3 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-bits</td><td>decided</td><td>Direction renamed v0.2 -&gt; v0.1b</td><td>owner</td><td></td></tr><tr><td>EL-wire</td><td>changed</td><td>Default wire.type = 7 bits checked to keep header-only filtering on every bit; 6 bits kept as a compact profile</td><td></td><td></td></tr><tr><td>EL-derive</td><td>changed</td><td>F, S, O derivable and, by default, stored and checked</td><td></td><td></td></tr><tr><td>EL-relops</td><td>added</td><td>Relations as four operations with laws; effect-law self-check; unfolding order; operational reading of each bit; observed and authoritative partitions</td><td></td><td>note 08; DIGEST 3; note 16 9; note 06; mark-boundary</td></tr><tr><td>EL-stage0</td><td>changed</td><td>D1 no longer lists relations; D13 defines four operations; start-up step 0.3b</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>changed</td><td>Q5 proposed default; Q8 answered; Q9 added (operation behind may)</td><td></td><td></td></tr><tr><td>EL-lineage</td><td>added</td><td>Lineage against notes 06, 08, 16, DIGEST and mark-boundary</td><td></td><td></td></tr><tr><td>EL-process</td><td>added</td><td>Iteration recording: element ids, iterations.csv, snapshots, commits, Iterations tab</td><td></td><td></td></tr><tr><td>EL-workplan</td><td>changed</td><td>WP03 effect-law self-check; WP04 default wire; WP07 partitions; WP11 effects as operations</td><td></td><td></td></tr><tr><td>EL-overview</td><td>changed</td><td>Header carries all six answers; three are checked</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>changed</td><td>Added relations as operations, wire default, partitions; 2.6 revised</td><td></td><td></td></tr><tr><td>EL-math</td><td>changed</td><td>Stored-and-checked default; effect laws section; header table default</td><td></td><td></td></tr></tbody></table></div><h3>Round 2 · 2026-12-01</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-kinds</td><td>corrected</td><td>Class by origin withdrawn: money and kWh both enter as declared holdings. Intake from outside:&lt;unit&gt;; class by location or move; seed kind item</td><td></td><td></td></tr><tr><td>EL-derive</td><td>changed</td><td>Added name resolution (2.1)</td><td></td><td></td></tr><tr><td>EL-wire</td><td>added</td><td>v0.1 vs new type-bit budget; v0.1 stores M and D twice</td><td></td><td>bitpack-header-draft-v0.1</td></tr><tr><td>EL-stage0</td><td>decided</td><td>Printing the start-up into a log is an audit option, off by default</td><td>owner</td><td></td></tr><tr><td>EL-workplan</td><td>added</td><td>Technical work plan: 25 work packages, milestones, assembly/C/Python appendices</td><td></td><td></td></tr><tr><td>EL-overview</td><td>added</td><td>System overview</td><td></td><td></td></tr><tr><td>EL-rationale</td><td>added</td><td>Design rationale</td><td></td><td></td></tr><tr><td>EL-math</td><td>added</td><td>Mathematics</td><td></td><td></td></tr></tbody></table></div><h3>Round 1 · 2026-11-30</h3><div class="tw"><table><thead><tr><th>Element</th><th>Change</th><th>Summary</th><th>Decided by</th><th>Refs</th></tr></thead><tbody><tr><td>EL-bits</td><td>added</td><td>One meaning per bit, the same for every relation</td><td></td><td></td></tr><tr><td>EL-derive</td><td>added</td><td>F, S, O derived from roles and state; 6-bit stored type</td><td></td><td>DERIVE-CONTEXT-V2 report</td></tr><tr><td>EL-laws</td><td>added</td><td>mu/nu/sigma bit laws, citation checks, state laws</td><td></td><td></td></tr><tr><td>EL-pipeline</td><td>added</td><td>Ten-step reading pipeline; open replays through admission</td><td></td><td></td></tr><tr><td>EL-guards</td><td>added</td><td>Guards as an ordered conjunction; packs only add conditions</td><td></td><td></td></tr><tr><td>EL-births</td><td>added</td><td>Births by first mention; role defaults; principals self-owned</td><td></td><td></td></tr><tr><td>EL-kinds</td><td>added</td><td>Unit symbols as kinds; class by origin; trait bitset; tags as boundaries</td><td></td><td></td></tr><tr><td>EL-transfers</td><td>added</td><td>One line per transfer; push/pull = O; holds = M; reversal = D</td><td></td><td>TigerBeetle; REA</td></tr><tr><td>EL-ownership</td><td>added</td><td>Four ownership forms; notification classes from bits</td><td></td><td></td></tr><tr><td>EL-indexes</td><td>added</td><td>No scans: births are resolution misses; append-only indexes; checkpoints</td><td></td><td></td></tr><tr><td>EL-stage0</td><td>added</td><td>Stage 0 definitions D1-D16 and start-up sequence</td><td></td><td></td></tr><tr><td>EL-setup</td><td>added</td><td>Two required lines; conditional setup; setup policies with strict modes</td><td></td><td></td></tr><tr><td>EL-kernel-math</td><td>added</td><td>Consequences for kernel mathematics; proof obligations</td><td></td><td></td></tr><tr><td>EL-decisions</td><td>added</td><td>Effects on D-01/02/03/05/11; open questions</td><td></td><td></td></tr></tbody></table></div><h2 id="iter-iterations-by-element">By element</h2><div class="tw"><table><thead><tr><th>Element</th><th>Iterations</th><th>Rounds</th><th>Latest change</th></tr></thead><tbody><tr><td>EL-bits</td><td>2</td><td>1, 3</td><td>Direction renamed v0.2 -&gt; v0.1b</td></tr><tr><td>EL-derive</td><td>3</td><td>1, 2, 3</td><td>F, S, O derivable and, by default, stored and checked</td></tr><tr><td>EL-laws</td><td>1</td><td>1</td><td>mu/nu/sigma bit laws, citation checks, state laws</td></tr><tr><td>EL-pipeline</td><td>2</td><td>1, 6</td><td>Step 7 renamed &#x27;links&#x27;: continuation, evidence and begin/end checks</td></tr><tr><td>EL-guards</td><td>3</td><td>1, 4, 5</td><td>g_P now checks the workbook per cell, not a per-relation rule</td></tr><tr><td>EL-births</td><td>1</td><td>1</td><td>Births by first mention; role defaults; principals self-owned</td></tr><tr><td>EL-kinds</td><td>2</td><td>1, 2</td><td>Class by origin withdrawn: money and kWh both enter as declared holdings. Intake from outside:&lt;unit&gt;; class by location or move; seed kind item</td></tr><tr><td>EL-transfers</td><td>1</td><td>1</td><td>One line per transfer; push/pull = O; holds = M; reversal = D</td></tr><tr><td>EL-ownership</td><td>1</td><td>1</td><td>Four ownership forms; notification classes from bits</td></tr><tr><td>EL-indexes</td><td>1</td><td>1</td><td>No scans: births are resolution misses; append-only indexes; checkpoints</td></tr><tr><td>EL-stage0</td><td>6</td><td>1, 2, 3, 4, 5, 6</td><td>D11 covers evidence-link contracts</td></tr><tr><td>EL-setup</td><td>2</td><td>1, 7</td><td>Setup-policy defaults reframed as the reader&#x27;s starter profile</td></tr><tr><td>EL-kernel-math</td><td>1</td><td>1</td><td>Consequences for kernel mathematics; proof obligations</td></tr><tr><td>EL-decisions</td><td>5</td><td>1, 3, 4, 5, 7</td><td>Owner accepted proposals overall: F/O meanings, class rule and intake, ownership forms A/B in kernel, 7-bit checked wire, batch before, second place refused, may&#x27;s operation named self-apply, phase lookup table now, two-byte layout, 14-bit delta, ACT end D0 end, v1 logs stay under v1</td></tr><tr><td>EL-wire</td><td>6</td><td>2, 3, 4, 5, 7, 9</td><td>Text headers: T1 stored; readers offer compact T4c and complete T4f text headers (Q12)</td></tr><tr><td>EL-workplan</td><td>6</td><td>2, 3, 4, 5, 6, 8</td><td>Trace and pacing in WP03 and WP12; new WP19b glyph view and activation window</td></tr><tr><td>EL-overview</td><td>5</td><td>2, 3, 4, 5, 6</td><td>Two kinds of pointing back: correcting entry vs supporting document</td></tr><tr><td>EL-rationale</td><td>5</td><td>2, 3, 4, 5, 6</td><td>2.22 continuation and evidence links</td></tr><tr><td>EL-math</td><td>5</td><td>2, 3, 4, 5, 6</td><td>Monoid in plain terms with examples; evidence links as a second structure; why not extend the monoid; cost row</td></tr><tr><td>EL-relops</td><td>1</td><td>3</td><td>Relations as four operations with laws; effect-law self-check; unfolding order; operational reading of each bit; observed and authoritative partitions</td></tr><tr><td>EL-lineage</td><td>1</td><td>3</td><td>Lineage against notes 06, 08, 16, DIGEST and mark-boundary</td></tr><tr><td>EL-process</td><td>5</td><td>3, 5, 6, 8, 9</td><td>exchanges.md row 30</td></tr><tr><td>EL-phase</td><td>2</td><td>4, 5</td><td>Withdrew &#x27;may x {begin,end,sample} invalid&#x27;: grants can take time to take effect and permission state can be sampled; no fact-form invalid in advance; spans stay standing; one-off permissions are a use count; is example corrected</td></tr><tr><td>EL-links</td><td>1</td><td>6</td><td>Two families of link: continuation (8-element monoid, use-once, commuting) and evidence (records, actuates, anticipates, realises, senses, under; contracts; reusable; order-dependent). F-flip monoid rejected; kept as a drift filter. Cost: checked only on lines with evidence links</td></tr><tr><td>EL-principle</td><td>1</td><td>7</td><td>Kernel deliberately close to unusable alone; no default policy values in the kernel; readers supply a starter profile</td></tr><tr><td>EL-buildprep</td><td>2</td><td>7, 8</td><td>All eight design items approved by the owner</td></tr><tr><td>EL-views</td><td>3</td><td>8, 9, 9</td><td>Label packs: 8 roots + inflection templates + optional idioms; resolution order; held by readers</td></tr><tr><td>EL-inputs</td><td>1</td><td>8</td><td>Clay v2 copied in as an input, with its conflict table against rounds 1-7</td></tr><tr><td>EL-modal</td><td>1</td><td>8</td><td>Kernel activation window flagged; first build must emit a trace and support a paced runner</td></tr><tr><td>EL-buildspec</td><td>1</td><td>8</td><td>Build specs 12-17 (roles to slots, names, quantities and scale, refusal codes, evidence contracts, policy pack); descriptor draft; 24 conformance vectors</td></tr></tbody></table></div></section></main>
 <script>
 (function(){
- var keys=['note', 'plan', 'overview', 'rationale', 'math', 'exchanges', 'iter'];
+ var keys=['note', 'plan', 'overview', 'rationale', 'math', 'glyphs', 'glyphsets', 'specs', 'descriptor', 'exchanges', 'iter'];
  function show(h){
    var k=(h||'').replace('#',''), key=keys.indexOf(k)>=0?k:(keys.filter(function(x){return k.indexOf(x+'-')===0})[0]||keys[0]);
    keys.forEach(function(x){var p=document.getElementById(x),t=document.getElementById('tab-'+x);p.hidden=(x!==key);t.setAttribute('aria-selected',x===key?'true':'false')});

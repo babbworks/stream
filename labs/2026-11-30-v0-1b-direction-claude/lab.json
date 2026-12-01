@@ -16,6 +16,11 @@
       "how": "changes"
     },
     {
+      "ref": "file:docs/labs/v01b-direction/build-specs.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:docs/labs/v01b-direction/design-rationale.md",
       "how": "changes",
       "auto": true
@@ -26,7 +31,32 @@
       "auto": true
     },
     {
+      "ref": "file:docs/labs/v01b-direction/glyph-primitives.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/glyph-sets.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/inputs/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/inputs/stream-in-clay-v2.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:docs/labs/v01b-direction/iterations.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/kernel-descriptor-v0.1b.txt",
       "how": "changes",
       "auto": true
     },
@@ -52,6 +82,16 @@
     },
     {
       "ref": "file:docs/labs/v01b-direction/v01b-direction.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/vectors/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/vectors/core-v0.1b.jsonl",
       "how": "changes",
       "auto": true
     }

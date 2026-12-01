@@ -1,6 +1,6 @@
 # STREAM v0.1b direction: master design note
 
-**Lab:** `2026-11-30-v0-1b-direction-claude` · **Started:** 2026-11-30 · **Iteration:** 7 (see §17 for how iterations are recorded)
+**Lab:** `2026-11-30-v0-1b-direction-claude` · **Started:** 2026-11-30 · **Iteration:** 9 (see §17 for how iterations are recorded)
 **Status:** Working draft. Nothing here is decided. Every item is a proposal for the owner, unless it says **Decided** with a date.
 **Builds on:** the unfolding-replies lab, Stage C, `derive_context` v2, the direction-bit and Option 9 reports, the Reader A/B reports, and the verb-table work of 2026-11-29.
 
@@ -720,7 +720,7 @@ After line 2 a root can write ordinary entries at once.
 | 9 | Name of `may`'s operation | **Decided (owner)**: "self-apply"; DIGEST's grid kept (may is *about* a crossing, *works by* self-application) |
 | 10 | Phase numbering | **Decided (owner)**: a lookup table now; renumbering to (opens, closes) considered at the freeze, when the vectors are regenerated anyway (§3.6) |
 | 11 | Type layout | **Decided (owner)**: option A, two bytes "what" and "shape" (§1.3.1) |
-| 12 | Text form of the header | Open: options in §1.4 |
+| 12 | Text form of the header | **Decided (owner, round 9)**: T1 stays the stored form; readers offer compact (T4c) and complete (T4f) text headers alongside T2, T3 and the glyph sets (`glyph-sets.md` §6) |
 | 13 | Time delta | **Decided (owner)**: 14 bits; the unit is fixed in GENESIS; overflow is refused and the writer inserts a time anchor (§1.5) |
 | 14 | ACT end (D-02) | **Decided (owner)**: D 0, phase end (§14) |
 | 15 | v1 logs (Stage H) | **Decided (owner)**: v1 logs stay under v1 for now; a converter comes later |
@@ -783,6 +783,10 @@ After line 2 a root can write ordinary entries at once.
 | EL-lineage | §16: lineage |
 | EL-principle | §18: the kernel is deliberately close to unusable on its own |
 | EL-buildprep | §19: design work before the first build |
+| EL-views | §20, `glyph-primitives.md` and `glyph-sets.md`: T1–T5; glyph primitives; the 128 as an inflected verb system |
+| EL-modal | §21: the kernel activation window (flag) and the trace it needs |
+| EL-buildspec | `build-specs.md`, `kernel-descriptor-v0.1b.txt`, `vectors/` |
+| EL-inputs | `inputs/`: Clay v2 and its conflict table |
 | EL-process | §17: this section; `exchanges.md`, the record of owner questions and outcomes |
 | EL-workplan | `technical-work-plan.md` |
 | EL-overview | `system-overview.md` |
@@ -808,6 +812,7 @@ Consequence for the build: the kernel descriptor stays small enough to read in o
 
 | # | Item | Status |
 |---|---|---|
+| — | *Round 8: all eight items drafted, approved by the owner 2026-12-01. See `build-specs.md` (#12–17), `kernel-descriptor-v0.1b.txt` (#18) and `vectors/` (#19).* | **done (draft)** |
 | 12 | **Roles into the four header slots.** The slots exist: subject, object, kind, measure (DIGEST step 12; v0.1 test vectors). What is missing is how v0.1b's relation roles fill them, and where the actor, `source`, `cites`, evidence links, `at` and validity live. Proposed: subject = the affected party (member, bearer, holder, `from`); object = boundary, property, the thing permitted over, `to`; kind = the member's kind, the value's kind, the action, the unit; measure = location, value, limit, quantity. The actor (`rec`, `for`) stays in the line's framing, as in v1. Everything else goes in the payload. **Conflict to settle:** the v0.1 FAIL preset says "actor withheld", which reads the subject slot as the actor. | to draft |
 | 13 | Canonical identifiers: case, Unicode normalisation, `kind:name` prefixes, allowed characters | to draft |
 | 14 | Unit scale set by the first amount written, and what happens when a finer amount arrives | to draft |
@@ -817,12 +822,36 @@ Consequence for the build: the kernel descriptor stays small enough to read in o
 | 18 | The v0.1b kernel descriptor text | to draft |
 | 19 | The first conformance vector set | to draft |
 
+## 20. Views: five spellings of one line
+
+*Iteration 8. The owner wants to view lines in different ways at any time.* Only T1 is stored; every other view decodes the same bits and body, and a reader can switch between them freely.
+
+| View | What it is | Where |
+|---|---|---|
+| T1 | 64-symbol alphabet, 5 characters: the stored form | §1.4 |
+| T2 | Crockford base-32 with a check character: for copying by hand | §1.4 |
+| T3 | hex pairs: debugging and conformance | §1.4 |
+| T4c | compact text: `to+pend i sokm d4000` | `glyph-sets.md` §6.1 |
+| T4f | complete text: every field as `key=value` | `glyph-sets.md` §6.2 |
+| T5a | glyph Set A, combinatory: operator plus marks, three densities | `glyph-primitives.md`, `glyph-sets.md` §2 |
+| T5b | glyph Set B, impressions: one Braille cell per byte, so the position is one character and the two-byte header is two (`⠖⡾`) | `glyph-sets.md` §3 |
+
+*Round 9.* Glyph sets, text forms and label packs are **held by readers** as hashed view packs and label packs, never by the kernel. A log may name a preferred pack for information only. Label packs hold 8 roots, inflection templates and optional idioms, resolved idiom-for-(c, phase), then idiom-for-c, then the regular reading (`glyph-sets.md` §4–5). The bulla and token practice of early Mesopotamia turns out to match STREAM's structure closely (envelope, impressed exterior as header, kind and number apart, seals, breaking as settlement); Set B takes its one literal lesson, the impression (`glyph-sets.md` §1).
+
+T5 follows the principle **zero is unmarked**: each 1 bit adds one mark to one of four mathematical operators (`∈ ≡ ⊢ →`), so the plain act is drawn plainly and every departure is visible. The three moves become glyph edits (strike, dagger, diamond). The same analysis reads the 128 positions as **one inflected verb system**: 8 roots, and F, S, M, O as evidentiality, register, mood and person, with phase as aspect (`glyph-primitives.md` §5).
+
+## 21. Flag: the kernel activation window
+
+*Iteration 8. Owner's intention; to be designed after the kernel runs.* A small window that shows the kernel's real work as it starts and reads its first lines, drawn with the T5 primitives, with one animation per kernel operation, and able to lead the pace (the kernel takes its next step when the last animation completes). What the first build must already provide: a trace of events for every Stage 0 and pipeline step; a step-by-step runner where pacing changes timing only, never results; one event vocabulary shared by the trace, `verbose-genesis` and the window (`glyph-primitives.md` §8).
+
 ---
 
 ## Changelog
 
 | Iteration | Date | Change |
 |---|---|---|
+| 9 | 2026-12-01 | `glyph-sets.md`: bullae and tokens compared with STREAM (mostly already shared); Set A (combinatory) and Set B (impressions: U+2800 + byte, so a position is one character and the header two) for all 128; optional family badges; glyph sets as reader-held view packs; label pack structure decided (roots, inflection templates, idioms; resolution order); text headers T4c and T4f; Q12 decided. |
+| 8 | 2026-12-01 | Glyph primitives rethought from the kernel's mathematics (`glyph-primitives.md`): zero is unmarked; operators `∈ ≡ ⊢ →`; marks for 1 bits; phase corners; the moves as glyph edits; the 128 as an inflected verb system (8 roots × evidentiality, register, mood, person, plus aspect); all 128 tabulated. Clay v2 added as an input with its conflict table. Views T1–T5 (§20). Kernel activation window flagged with its trace requirements (§21). Build specs #12–17, descriptor draft #18, 24 conformance vectors #19, all approved by the owner. |
 | 7 | 2026-12-01 | Owner accepted the proposals overall: Q1, 2, 4–11, 13–15 decided, including ACT end = D 0 end (D-02) and v1 logs staying under v1 for now. Text-form options for the header (§1.4, still open); time delta 14 bits with anchors (§1.5); the kernel-minimalism principle (§18); design work before the first build, with the role-slot finding (§19). |
 | 6 | 2026-12-01 | Two families of link (§3.7): continuation links keep the 8-element monoid; evidence links (records, actuates, anticipates, realises, senses, under) each get a contract. Extending the monoid with an F-flip rejected, with reasons; F-flip kept as a drift filter. Cost: only lines with evidence links are checked, in step 7. Owner approved. |
 | 5 | 2026-12-01 | Corrected round 4 after the owner's challenge: `may` takes every phase (grants that take time to take effect; access scans), so no fact-form is invalid in advance; permission spans stay standing (validity role, grant, revoke) and one-off permissions are a use count (§3.6). Corrected the `is` begin/end example. Option A set out in full as a two-byte "what + shape" layout carrying every v0.1 short-header field in 28 bits (§1.3.1). Q12 added. Exchange log added (`exchanges.md`). |

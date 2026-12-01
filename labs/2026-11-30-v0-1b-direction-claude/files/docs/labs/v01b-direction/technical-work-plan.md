@@ -91,6 +91,7 @@ Each WP lists: **purpose · depends on · deliverables · method · tests · exi
 - **Depends:** WP02.
 - **Deliverables:** the v0.1b descriptor text (D1–D16); its hash K; constant tables (bit projections, μ/ν/σ, seed kinds, role defaults, guard order, refusal codes); the start-up self-check (128 × 6 bit-law comparisons, plus the four effect laws on a sample state, note §3.4); the canonical bootstrap transcript generator; the `verbose-genesis` writer (off by default).
 - **Tests:** the self-check passes; the transcript is byte-identical across implementations; the preamble check accepts the matching K and refuses others (v1 case 05).
+- **Trace (round 8):** every Stage 0 step emits a trace event from one shared vocabulary (also used by `verbose-genesis` and the future activation window, note §21).
 - **Exit:** two implementations produce the same K and the same transcript.
 
 ### WP04 Header codec (L2)
@@ -168,6 +169,7 @@ Each WP lists: **purpose · depends on · deliverables · method · tests · exi
 - **Depends:** WP03–WP11.
 - **Deliverables:** `step(state, entry)`; atomic batches (each entry typed against the state before the batch, unless the owner decides otherwise); refusal receipts with sticky retries (same digest → same receipt); segment management; `open` = replay through the pipeline; crash recovery (a torn final line is detected and truncated, never half-applied).
 - **Tests:** replay = submission (metamorphic test); kill-and-restart at random points; v1 retry semantics.
+- **Trace and pacing (round 8):** every pipeline step emits a trace event; a step-by-step runner advances one event when told to. Test: a paced run and an unpaced run reach identical state.
 - **Exit:** a log written by one implementation opens with identical state in the other.
 
 ### WP13 Authority closure (L8)
@@ -224,6 +226,12 @@ Each WP lists: **purpose · depends on · deliverables · method · tests · exi
 - **Deliverables:** a notification feed per principal (inform, awaiting response, undone, answered, reported from outside); balances; boards (membership); timelines (phase); drift (frame·is against world·is on one property); a refusal explorer.
 - **Tests:** each notification class is produced by exactly the bit patterns specified.
 - **Exit:** a demo application shows all five notification classes from a scripted log.
+
+### WP19b Glyph view and the activation window (L13, later)
+- **Purpose:** T5 rendering (`glyph-primitives.md`) and, later, the kernel activation window (note §21).
+- **Depends:** WP12 trace, WP18 label pack (roots, inflections, idioms).
+- **Deliverables:** T5 renderer with three densities and ASCII fallbacks; font tests; later, the window, driven 1:1 by trace events and able to pace the kernel.
+- **Exit:** every conformance vector renders in compact T5 identically across implementations.
 
 ### WP20 Interfaces (L12)
 - **Purpose:** how people and services use the system.

@@ -65,3 +65,14 @@ iteration,date,element,change,summary,decided_by,refs
 7,2026-12-01,EL-principle,added,Kernel deliberately close to unusable alone; no default policy values in the kernel; readers supply a starter profile,owner,
 7,2026-12-01,EL-buildprep,added,"Design work before the first build (12-19), including the role-slot finding: slots exist (subject, object, kind, measure) but v0.1b roles were never mapped to them",,
 7,2026-12-01,EL-setup,changed,Setup-policy defaults reframed as the reader's starter profile,,
+8,2026-12-01,EL-views,added,"Glyph primitives rethought: zero is unmarked; operators in/is/may/to as math symbols; one mark per 1 bit; phase corners; moves as glyph edits; 128 as an inflected verb system (8 roots + evidentiality, register, mood, person, aspect); views T1-T5",,inputs/stream-in-clay-v2.html
+8,2026-12-01,EL-inputs,added,"Clay v2 copied in as an input, with its conflict table against rounds 1-7",,
+8,2026-12-01,EL-modal,added,Kernel activation window flagged; first build must emit a trace and support a paced runner,owner,
+8,2026-12-01,EL-buildspec,added,"Build specs 12-17 (roles to slots, names, quantities and scale, refusal codes, evidence contracts, policy pack); descriptor draft; 24 conformance vectors",owner,
+8,2026-12-01,EL-buildprep,decided,All eight design items approved by the owner,owner,
+8,2026-12-01,EL-workplan,changed,Trace and pacing in WP03 and WP12; new WP19b glyph view and activation window,,
+8,2026-12-01,EL-process,changed,exchanges.md rows 27-29,,
+9,2026-12-01,EL-views,added,"Glyph sets for the 128: Set A combinatory and Set B impressions (Braille block, U+2800 + byte); bullae and tokens comparison; family badges optional; view packs held by readers",,Schmandt-Besserat token theory
+9,2026-12-01,EL-views,decided,Label packs: 8 roots + inflection templates + optional idioms; resolution order; held by readers,owner,
+9,2026-12-01,EL-wire,decided,Text headers: T1 stored; readers offer compact T4c and complete T4f text headers (Q12),owner,
+9,2026-12-01,EL-process,changed,exchanges.md row 30,,
