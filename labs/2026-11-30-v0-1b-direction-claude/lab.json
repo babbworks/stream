@@ -81,6 +81,51 @@
       "auto": true
     },
     {
+      "ref": "file:docs/labs/v01b-direction/specimen/symbol-layer-specimen.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/specimen/symbol-layer-specimen.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/specimen/symbol-layer-specimen.pdf",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/splashsheet/braille-splashsheet.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/splashsheet/braille-splashsheet.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/splashsheet/braille-splashsheet.pdf",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/splashsheet/line-types.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/symbol-layer.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/labs/v01b-direction/symbol-layer.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:docs/labs/v01b-direction/system-overview.md",
       "how": "changes",
       "auto": true
@@ -102,6 +147,31 @@
     },
     {
       "ref": "file:docs/labs/v01b-direction/vectors/core-v0.1b.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/style/document.css",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/style/impressions.js",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/style/splashsheet.css",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/style/supporting-documents.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:docs/style/supporting-documents.md",
       "how": "changes",
       "auto": true
     }

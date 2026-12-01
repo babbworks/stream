@@ -1,0 +1,13 @@
+/* STREAM supporting documents: long-form pages (studies, preparations) rendered from Markdown.
+   Guide: docs/style/supporting-documents.md. Render: pandoc X.md -s --self-contained --css docs/style/document.css -o X.html */
+body{font-family:"Linux Biolinum O","Linux Biolinum",sans-serif;max-width:52rem;margin:3rem auto;padding:0 1.5rem;line-height:1.5;color:#000;font-size:15px}
+code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:.86em}
+pre{background:#f4f4f4;padding:.8rem 1rem;overflow-x:auto;line-height:1.45}
+pre code{font-family:"DejaVu Sans","DejaVu Sans Mono",monospace;white-space:pre}
+table{border-collapse:collapse;margin:1rem 0;font-size:.92em}
+th,td{border-bottom:1px solid #d6d6d6;padding:.35rem .6rem .35rem 0;text-align:left;vertical-align:top}
+th{border-bottom:1.5px solid #000;font-weight:normal;color:#555}
+td code{font-family:"DejaVu Sans","DejaVu Sans Mono",monospace}
+h1{font-weight:normal;font-size:1.9rem;line-height:1.15}
+h2{margin-top:2.2rem}
+blockquote{margin:1rem 0;padding-left:1rem;border-left:3px solid #2438a6;color:#333}

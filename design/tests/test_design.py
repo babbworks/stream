@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 STREAM_REPO = Path(os.environ.get("STREAM_REPO", str(ROOT)))  # in-repo: this checkout
 INDEX = ROOT / "design" / "stream.json"
 PARTS = {"genesis", "fundamentals", "elements", "critical", "open"}
-VERSIONS = {"v1", "adopted", None}
+VERSIONS = {"v0a", "adopted", None}
 STATES = {"open", "proposed", None}
 KINDS = {"math", "logic", "grammar", "definition", "question"}
 
@@ -81,6 +81,17 @@ class IndexTests(unittest.TestCase):
             text = subprocess.run(["git", "-C", str(STREAM_REPO), "show", f"origin/main:{basis['source']}"], capture_output=True, text=True, check=True).stdout
             flat = lambda value: " ".join(re.sub(r"(?m)^\s*>\s?", "", value).replace("*", "").split())
             self.assertIn(flat(basis["quote"]), flat(text), s["id"])
+
+    def test_version_names_agree(self):
+        data = index()
+        declared = set(json.loads((ROOT / "design" / "schema.json").read_text(encoding="utf-8"))["versions"])
+        listed = {version["id"] for version in data["versions"]}
+        self.assertIn(data["current"], listed)
+        self.assertLessEqual(listed, declared)
+        for s in data["sections"]:
+            marks = re.findall(r'data-version="([^"]*)"', section_file(s["id"]).read_text(encoding="utf-8"))
+            self.assertLessEqual(set(marks), declared, s["id"])
+            self.assertLessEqual(set(marks) - {"adopted", "none"}, listed, s["id"])
 
     def test_version_bundle_lists_critical_and_supporting_documents(self):
         bundle = index()["versions"][0]

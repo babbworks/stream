@@ -4,6 +4,8 @@
 
 **Input:** `inputs/stream-in-clay-v2.html` (Muse, 2026-11-30) and its v1 system. This document rethinks the primitives from the kernel's mathematics instead of extending Clay's set; `inputs/README.md` lists where Clay v2 conflicts with rounds 1–7.
 
+> *Round 12 (owner decision, 2026-12-01; `symbol-layer.md` §5):* the resource mark `▪` (U+25AA, which has the Unicode Emoji property) is replaced by `∎` (U+220E) throughout; the continuation link `⤺` (Noto Sans Math only) by `↶` (U+21B6); withheld `■` by `▣` (U+25A3). The family badges `● ◆ ▲ ➤` are dropped. Earlier forms are kept in this note and in git history.
+
 ---
 
 ## 1. What is actually primitive in v0.1b
@@ -58,7 +60,7 @@ The operators are real mathematical symbols whose ordinary meaning matches the o
 | D (undo) | the operator **struck**: `∉ ≢ ⊬ ↛` | negation | Spencer-Brown's crossing is negation; striking twice restores (μμ = 1) | `!` prefix |
 | O (other) | `†` after the operator | the adjoint, the "other side" of an operator | the adjoint is an involution, A†† = A, exactly like ν | `'` suffix |
 | M (pending) | `◇` before | modal "possibly" | possible, not yet actual; settling erases it (σ) | `?` prefix (in absence slots `?` is "unknown", so ASCII renderers use `~p:` instead) |
-| S (resource) | `▪` before | a filled point: occupies one place | a resource is in one place; a record is unfilled (unmarked) | `*` prefix |
+| S (resource) | `∎` before | a filled block: occupies one place | a resource is in one place; a record is unfilled (unmarked) | `*` prefix |
 | F (reported) | `⟨ ⟩` around | angle brackets: a measured quantity ⟨x⟩ | a report of what an outside source observed | `<obs …>` |
 
 CHOICE: the operator glyphs and marks are chosen, not derived. What is forced is the *structure*: one operator per relation, one mark per 1 bit, nothing for 0.
@@ -88,11 +90,11 @@ So every continuation link is a visible edit of at most three marks. A legal cit
 
 | Thing | Glyph | Note |
 |---|---|---|
-| continuation link | `⤺41` | curls back to line 41: the same act, continued |
+| continuation link | `↶41` | curls back to line 41: the same act, continued |
 | evidence link | `⇜41` | wavy back-arrow: a new act based on line 41; one per link, a kind letter may follow (`⇜r41` records) |
 | not-yet | `…` | from Clay v2 |
 | unknown | `?` | from Clay v2 |
-| withheld | `■` | from Clay v2 |
+| withheld | `▣` | **changed** from Clay's `■` (round 12): too close to the resource mark |
 | not-applicable | `—` | from Clay v2 |
 | refused | `✕` | from Clay v2 |
 | ambiguous | `∨` | **changed** from Clay's `~`, which is the estimate marker; ∨ reads "one or the other" |
@@ -107,7 +109,7 @@ So every continuation link is a visible edit of at most three marks. A legal cit
 |---|---|---|---|
 | in / is / may / to | `◯ ⊕ △ ▷` | `∈ ≡ ⊢ →` | each glyph reads as its operation in ordinary mathematics; `⊕` is XOR throughout our maths and would collide |
 | F | `⟦ ⟧` / `⎊` | `⟨ ⟩` only when reported | zero draws nothing; `⟦ ⟧` is freed for the record envelope |
-| S | `▱` / `⯀` | `▪` only for resource | `⯀` has poor font coverage; zero draws nothing |
+| S | `▱` / `⯀` | `∎` only for resource (round 12; was `∎`) | `⯀` has poor font coverage; zero draws nothing |
 | M | `●` / `○` | `◇` only for pending | modal possibility; zero draws nothing |
 | O | `⊙` / `⊸` | `†` only for other | adjoint is an involution like ν |
 | D | `⤥` / `⤦` | strike the operator | negation is crossing; μμ = 1 is visible |
@@ -150,7 +152,7 @@ Evidentiality, irrealis mood and aspect are real grammatical categories: many la
 
 ## 7. Font coverage and fallbacks
 
-The operators, marks and corners (`∈ ∉ ≡ ≢ ⊢ ⊬ → ↛ ◇ † ▪ ⟨ ⟩ ⌜ ⌟ ∶ ⤺ ⇜ ⌐`) are in common mathematical fonts (DejaVu, Noto Sans Math, STIX, Cambria Math). Clay v2 itself flags `⯀ ⬢ ⎊ ⦾ ◬` as poorly covered. Every glyph has an ASCII fallback (§3), so a renderer can always degrade without losing information. The rendering must be tested on the machines that will show it.
+The operators, marks and corners (`∈ ∉ ≡ ≢ ⊢ ⊬ → ↛ ◇ † ∎ ⟨ ⟩ ⌜ ⌟ ∶ ↶ ⇜ ⌐`) are in common mathematical fonts (DejaVu, Noto Sans Math, STIX, Cambria Math). Clay v2 itself flags `⯀ ⬢ ⎊ ⦾ ◬` as poorly covered. Every glyph has an ASCII fallback (§3), so a renderer can always degrade without losing information. The rendering must be tested on the machines that will show it.
 
 ## 8. Flag: the kernel activation window (design later)
 
@@ -211,38 +213,38 @@ Glyphs omit phase (corners) and the record envelope. Idioms are from `verb-table
 | 29 | 0 0 1 1 may 1 | `◇⊬†` | pending revoke · another's | SUNSET |
 | 30 | 0 0 1 1 to 0 | `◇→†` | pending transfer · another's | PREAUTHORISE |
 | 31 | 0 0 1 1 to 1 | `◇↛†` | pending reverse · another's | CREDIT-MEMO |
-| 32 | 0 1 0 0 in 0 | `▪∈` | physical enter | START |
-| 33 | 0 1 0 0 in 1 | `▪∉` | physical exit | STOP |
-| 34 | 0 1 0 0 is 0 | `▪≡` | physical assert | SET |
-| 35 | 0 1 0 0 is 1 | `▪≢` | physical withdraw | UNSET |
-| 36 | 0 1 0 0 may 0 | `▪⊢` | physical allow | ACQUIRE |
-| 37 | 0 1 0 0 may 1 | `▪⊬` | physical revoke | RELEASE |
-| 38 | 0 1 0 0 to 0 | `▪→` | physical transfer | DISPATCH |
-| 39 | 0 1 0 0 to 1 | `▪↛` | physical reverse | RETRIEVE |
-| 40 | 0 1 0 1 in 0 | `▪∈†` | physical enter · another's | ATTACH |
-| 41 | 0 1 0 1 in 1 | `▪∉†` | physical exit · another's | DETACH |
-| 42 | 0 1 0 1 is 0 | `▪≡†` | physical assert · another's | ASSIGN |
-| 43 | 0 1 0 1 is 1 | `▪≢†` | physical withdraw · another's | UNASSIGN |
-| 44 | 0 1 0 1 may 0 | `▪⊢†` | physical allow · another's | LEASE |
-| 45 | 0 1 0 1 may 1 | `▪⊬†` | physical revoke · another's | RECLAIM |
-| 46 | 0 1 0 1 to 0 | `▪→†` | physical transfer · another's | DRAW |
-| 47 | 0 1 0 1 to 1 | `▪↛†` | physical reverse · another's | RETURN |
-| 48 | 0 1 1 0 in 0 | `▪◇∈` | physical pending enter | SCHEDULE |
-| 49 | 0 1 1 0 in 1 | `▪◇∉` | physical pending exit | DRAIN |
-| 50 | 0 1 1 0 is 0 | `▪◇≡` | physical pending assert | STAGE |
-| 51 | 0 1 1 0 is 1 | `▪◇≢` | physical pending withdraw | PHASE-OUT |
-| 52 | 0 1 1 0 may 0 | `▪◇⊢` | physical pending allow | ENQUEUE |
-| 53 | 0 1 1 0 may 1 | `▪◇⊬` | physical pending revoke | YIELD |
-| 54 | 0 1 1 0 to 0 | `▪◇→` | physical pending transfer | RESERVE |
-| 55 | 0 1 1 0 to 1 | `▪◇↛` | physical pending reverse | CALLBACK* |
-| 56 | 0 1 1 1 in 0 | `▪◇∈†` | physical pending enter · another's | BOOK |
-| 57 | 0 1 1 1 in 1 | `▪◇∉†` | physical pending exit · another's | DETACH-NOTICE* |
-| 58 | 0 1 1 1 is 0 | `▪◇≡†` | physical pending assert · another's | SPECIFY |
-| 59 | 0 1 1 1 is 1 | `▪◇≢†` | physical pending withdraw · another's | WAIVE |
-| 60 | 0 1 1 1 may 0 | `▪◇⊢†` | physical pending allow · another's | ADVERTISE |
-| 61 | 0 1 1 1 may 1 | `▪◇⊬†` | physical pending revoke · another's | QUIT-NOTICE* |
-| 62 | 0 1 1 1 to 0 | `▪◇→†` | physical pending transfer · another's | REQUISITION |
-| 63 | 0 1 1 1 to 1 | `▪◇↛†` | physical pending reverse · another's | RETURN-AUTH |
+| 32 | 0 1 0 0 in 0 | `∎∈` | physical enter | START |
+| 33 | 0 1 0 0 in 1 | `∎∉` | physical exit | STOP |
+| 34 | 0 1 0 0 is 0 | `∎≡` | physical assert | SET |
+| 35 | 0 1 0 0 is 1 | `∎≢` | physical withdraw | UNSET |
+| 36 | 0 1 0 0 may 0 | `∎⊢` | physical allow | ACQUIRE |
+| 37 | 0 1 0 0 may 1 | `∎⊬` | physical revoke | RELEASE |
+| 38 | 0 1 0 0 to 0 | `∎→` | physical transfer | DISPATCH |
+| 39 | 0 1 0 0 to 1 | `∎↛` | physical reverse | RETRIEVE |
+| 40 | 0 1 0 1 in 0 | `∎∈†` | physical enter · another's | ATTACH |
+| 41 | 0 1 0 1 in 1 | `∎∉†` | physical exit · another's | DETACH |
+| 42 | 0 1 0 1 is 0 | `∎≡†` | physical assert · another's | ASSIGN |
+| 43 | 0 1 0 1 is 1 | `∎≢†` | physical withdraw · another's | UNASSIGN |
+| 44 | 0 1 0 1 may 0 | `∎⊢†` | physical allow · another's | LEASE |
+| 45 | 0 1 0 1 may 1 | `∎⊬†` | physical revoke · another's | RECLAIM |
+| 46 | 0 1 0 1 to 0 | `∎→†` | physical transfer · another's | DRAW |
+| 47 | 0 1 0 1 to 1 | `∎↛†` | physical reverse · another's | RETURN |
+| 48 | 0 1 1 0 in 0 | `∎◇∈` | physical pending enter | SCHEDULE |
+| 49 | 0 1 1 0 in 1 | `∎◇∉` | physical pending exit | DRAIN |
+| 50 | 0 1 1 0 is 0 | `∎◇≡` | physical pending assert | STAGE |
+| 51 | 0 1 1 0 is 1 | `∎◇≢` | physical pending withdraw | PHASE-OUT |
+| 52 | 0 1 1 0 may 0 | `∎◇⊢` | physical pending allow | ENQUEUE |
+| 53 | 0 1 1 0 may 1 | `∎◇⊬` | physical pending revoke | YIELD |
+| 54 | 0 1 1 0 to 0 | `∎◇→` | physical pending transfer | RESERVE |
+| 55 | 0 1 1 0 to 1 | `∎◇↛` | physical pending reverse | CALLBACK* |
+| 56 | 0 1 1 1 in 0 | `∎◇∈†` | physical pending enter · another's | BOOK |
+| 57 | 0 1 1 1 in 1 | `∎◇∉†` | physical pending exit · another's | DETACH-NOTICE* |
+| 58 | 0 1 1 1 is 0 | `∎◇≡†` | physical pending assert · another's | SPECIFY |
+| 59 | 0 1 1 1 is 1 | `∎◇≢†` | physical pending withdraw · another's | WAIVE |
+| 60 | 0 1 1 1 may 0 | `∎◇⊢†` | physical pending allow · another's | ADVERTISE |
+| 61 | 0 1 1 1 may 1 | `∎◇⊬†` | physical pending revoke · another's | QUIT-NOTICE* |
+| 62 | 0 1 1 1 to 0 | `∎◇→†` | physical pending transfer · another's | REQUISITION |
+| 63 | 0 1 1 1 to 1 | `∎◇↛†` | physical pending reverse · another's | RETURN-AUTH |
 | 64 | 1 0 0 0 in 0 | `⟨∈⟩` | reported enter | LISTED |
 | 65 | 1 0 0 0 in 1 | `⟨∉⟩` | reported exit | DELISTED |
 | 66 | 1 0 0 0 is 0 | `⟨≡⟩` | reported assert | ASSERTED |
@@ -275,35 +277,35 @@ Glyphs omit phase (corners) and the record envelope. Idioms are from `verb-table
 | 93 | 1 0 1 1 may 1 | `⟨◇⊬†⟩` | reported pending revoke · another's | SUNSETTING* |
 | 94 | 1 0 1 1 to 0 | `⟨◇→†⟩` | reported pending transfer · another's | RECEIVABLE |
 | 95 | 1 0 1 1 to 1 | `⟨◇↛†⟩` | reported pending reverse · another's | RETRIEVAL-REQUEST |
-| 96 | 1 1 0 0 in 0 | `⟨▪∈⟩` | reported physical enter | ARRIVED |
-| 97 | 1 1 0 0 in 1 | `⟨▪∉⟩` | reported physical exit | DEPARTED |
-| 98 | 1 1 0 0 is 0 | `⟨▪≡⟩` | reported physical assert | OBSERVED |
-| 99 | 1 1 0 0 is 1 | `⟨▪≢⟩` | reported physical withdraw | CLEARED |
-| 100 | 1 1 0 0 may 0 | `⟨▪⊢⟩` | reported physical allow | UNLOCKED |
-| 101 | 1 1 0 0 may 1 | `⟨▪⊬⟩` | reported physical revoke | LOCKED |
-| 102 | 1 1 0 0 to 0 | `⟨▪→⟩` | reported physical transfer | CONSUMED |
-| 103 | 1 1 0 0 to 1 | `⟨▪↛⟩` | reported physical reverse | BACKFLOW* |
-| 104 | 1 1 0 1 in 0 | `⟨▪∈†⟩` | reported physical enter · another's | DETECTED |
-| 105 | 1 1 0 1 in 1 | `⟨▪∉†⟩` | reported physical exit · another's | LOST |
-| 106 | 1 1 0 1 is 0 | `⟨▪≡†⟩` | reported physical assert · another's | MEASURED |
-| 107 | 1 1 0 1 is 1 | `⟨▪≢†⟩` | reported physical withdraw · another's | DISCARDED |
-| 108 | 1 1 0 1 may 0 | `⟨▪⊢†⟩` | reported physical allow · another's | PERMITTED |
-| 109 | 1 1 0 1 may 1 | `⟨▪⊬†⟩` | reported physical revoke · another's | BLOCKED |
-| 110 | 1 1 0 1 to 0 | `⟨▪→†⟩` | reported physical transfer · another's | DELIVERED |
-| 111 | 1 1 0 1 to 1 | `⟨▪↛†⟩` | reported physical reverse · another's | REJECTED |
-| 112 | 1 1 1 0 in 0 | `⟨▪◇∈⟩` | reported physical pending enter | INBOUND |
-| 113 | 1 1 1 0 in 1 | `⟨▪◇∉⟩` | reported physical pending exit | OUTBOUND |
-| 114 | 1 1 1 0 is 0 | `⟨▪◇≡⟩` | reported physical pending assert | PREDICTED |
-| 115 | 1 1 1 0 is 1 | `⟨▪◇≢⟩` | reported physical pending withdraw | RECOVERING |
-| 116 | 1 1 1 0 may 0 | `⟨▪◇⊢⟩` | reported physical pending allow | ACCESS-PENDING* |
-| 117 | 1 1 1 0 may 1 | `⟨▪◇⊬⟩` | reported physical pending revoke | LOCKOUT-PENDING* |
-| 118 | 1 1 1 0 to 0 | `⟨▪◇→⟩` | reported physical pending transfer | PROJECTED |
-| 119 | 1 1 1 0 to 1 | `⟨▪◇↛⟩` | reported physical pending reverse | PROJECTED-RETURN* |
-| 120 | 1 1 1 1 in 0 | `⟨▪◇∈†⟩` | reported physical pending enter · another's | APPROACHING |
-| 121 | 1 1 1 1 in 1 | `⟨▪◇∉†⟩` | reported physical pending exit · another's | LEAVING |
-| 122 | 1 1 1 1 is 0 | `⟨▪◇≡†⟩` | reported physical pending assert · another's | ESTIMATED |
-| 123 | 1 1 1 1 is 1 | `⟨▪◇≢†⟩` | reported physical pending withdraw · another's | REVISION-DUE* |
-| 124 | 1 1 1 1 may 0 | `⟨▪◇⊢†⟩` | reported physical pending allow · another's | ACCESS-REQUESTED* |
-| 125 | 1 1 1 1 may 1 | `⟨▪◇⊬†⟩` | reported physical pending revoke · another's | ACCESS-ENDING* |
-| 126 | 1 1 1 1 to 0 | `⟨▪◇→†⟩` | reported physical pending transfer · another's | ADVISED |
-| 127 | 1 1 1 1 to 1 | `⟨▪◇↛†⟩` | reported physical pending reverse · another's | RETURN-ADVISED |
+| 96 | 1 1 0 0 in 0 | `⟨∎∈⟩` | reported physical enter | ARRIVED |
+| 97 | 1 1 0 0 in 1 | `⟨∎∉⟩` | reported physical exit | DEPARTED |
+| 98 | 1 1 0 0 is 0 | `⟨∎≡⟩` | reported physical assert | OBSERVED |
+| 99 | 1 1 0 0 is 1 | `⟨∎≢⟩` | reported physical withdraw | CLEARED |
+| 100 | 1 1 0 0 may 0 | `⟨∎⊢⟩` | reported physical allow | UNLOCKED |
+| 101 | 1 1 0 0 may 1 | `⟨∎⊬⟩` | reported physical revoke | LOCKED |
+| 102 | 1 1 0 0 to 0 | `⟨∎→⟩` | reported physical transfer | CONSUMED |
+| 103 | 1 1 0 0 to 1 | `⟨∎↛⟩` | reported physical reverse | BACKFLOW* |
+| 104 | 1 1 0 1 in 0 | `⟨∎∈†⟩` | reported physical enter · another's | DETECTED |
+| 105 | 1 1 0 1 in 1 | `⟨∎∉†⟩` | reported physical exit · another's | LOST |
+| 106 | 1 1 0 1 is 0 | `⟨∎≡†⟩` | reported physical assert · another's | MEASURED |
+| 107 | 1 1 0 1 is 1 | `⟨∎≢†⟩` | reported physical withdraw · another's | DISCARDED |
+| 108 | 1 1 0 1 may 0 | `⟨∎⊢†⟩` | reported physical allow · another's | PERMITTED |
+| 109 | 1 1 0 1 may 1 | `⟨∎⊬†⟩` | reported physical revoke · another's | BLOCKED |
+| 110 | 1 1 0 1 to 0 | `⟨∎→†⟩` | reported physical transfer · another's | DELIVERED |
+| 111 | 1 1 0 1 to 1 | `⟨∎↛†⟩` | reported physical reverse · another's | REJECTED |
+| 112 | 1 1 1 0 in 0 | `⟨∎◇∈⟩` | reported physical pending enter | INBOUND |
+| 113 | 1 1 1 0 in 1 | `⟨∎◇∉⟩` | reported physical pending exit | OUTBOUND |
+| 114 | 1 1 1 0 is 0 | `⟨∎◇≡⟩` | reported physical pending assert | PREDICTED |
+| 115 | 1 1 1 0 is 1 | `⟨∎◇≢⟩` | reported physical pending withdraw | RECOVERING |
+| 116 | 1 1 1 0 may 0 | `⟨∎◇⊢⟩` | reported physical pending allow | ACCESS-PENDING* |
+| 117 | 1 1 1 0 may 1 | `⟨∎◇⊬⟩` | reported physical pending revoke | LOCKOUT-PENDING* |
+| 118 | 1 1 1 0 to 0 | `⟨∎◇→⟩` | reported physical pending transfer | PROJECTED |
+| 119 | 1 1 1 0 to 1 | `⟨∎◇↛⟩` | reported physical pending reverse | PROJECTED-RETURN* |
+| 120 | 1 1 1 1 in 0 | `⟨∎◇∈†⟩` | reported physical pending enter · another's | APPROACHING |
+| 121 | 1 1 1 1 in 1 | `⟨∎◇∉†⟩` | reported physical pending exit · another's | LEAVING |
+| 122 | 1 1 1 1 is 0 | `⟨∎◇≡†⟩` | reported physical pending assert · another's | ESTIMATED |
+| 123 | 1 1 1 1 is 1 | `⟨∎◇≢†⟩` | reported physical pending withdraw · another's | REVISION-DUE* |
+| 124 | 1 1 1 1 may 0 | `⟨∎◇⊢†⟩` | reported physical pending allow · another's | ACCESS-REQUESTED* |
+| 125 | 1 1 1 1 may 1 | `⟨∎◇⊬†⟩` | reported physical pending revoke · another's | ACCESS-ENDING* |
+| 126 | 1 1 1 1 to 0 | `⟨∎◇→†⟩` | reported physical pending transfer · another's | ADVISED |
+| 127 | 1 1 1 1 to 1 | `⟨∎◇↛†⟩` | reported physical pending reverse · another's | RETURN-ADVISED |

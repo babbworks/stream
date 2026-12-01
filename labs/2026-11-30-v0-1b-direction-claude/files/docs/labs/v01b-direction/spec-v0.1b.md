@@ -1,6 +1,6 @@
 # STREAM v0.1b specification (coding baseline)
 
-**Version:** 0.1b, working draft, 2026-12-01 · **Status:** the baseline for the first v0.1b build of the kernel and a reference reader. Not frozen.
+**Version:** 0.1b, working draft, 2026-12-01 (revised round 11 with findings from the reference build) · **Status:** the baseline for the first v0.1b build of the kernel and a reference reader. Not frozen.
 **Home:** this page is written for the Spec tab of the Stream section of the website and the v0.1b entry in the design register. It is drafted in lab `2026-11-30-v0-1b-direction-claude` and moves to `docs/` and the site once the owner affirms it. Later updates to the Design page and the Handbook are taken from it.
 
 When the build disagrees with this page, the disagreement is settled in writing here first.
@@ -63,7 +63,7 @@ Consecutive entries with the same `batch` field (§4) form a batch. A batch comm
 
 ## 3. The header
 
-### 3.1 Fields (28 bits, in this order, most significant bit first)
+### 3.1 Fields (30 bits, in this order, most significant bit first)
 
 | # | Field | Bits |
 |---|---|---|
@@ -73,7 +73,7 @@ Consecutive entries with the same `batch` field (§4) form a batch. A batch comm
 | 4 | phase as (opens, closes) | 2 |
 | 5 | role presence: subject, object, kind, measure | 4 |
 | 6 | estimate | 1 |
-| 7 | time delta | 12 + 2 = 14 |
+| 7 | time delta | 14 |
 
 (That is bytes 1 and 2 of design note §1.3.1, followed by the 14-bit delta.)
 
@@ -82,7 +82,7 @@ Consecutive entries with the same `batch` field (§4) form a batch. A batch comm
 
 ### 3.2 Text form T1 (stored)
 
-- The 28 bits are followed by 2 **check bits**: bit A = XOR of the 14 even-numbered bits, bit B = XOR of the 14 odd-numbered bits (bits numbered 0–27 from the most significant).
+- **Open (§10, item 11): the short header has no room for check bits.** The fields above total 30 bits, which fill the five symbols. The reference build (lab `2026-12-01-v0-1b-reference-reader-claude`) follows v0.1: no check in the short header; the segment seal detects damage. The alternative is a 12-bit delta plus two parity bits (bit A = XOR of even-numbered bits, bit B = XOR of odd-numbered bits).
 - The 30 bits are cut into five 6-bit groups, most significant first, and each group is written as one symbol of the v0.1 alphabet, in this order: `A–Z a–z 0–9 - _` (index 0 = `A`, 63 = `_`).
 - **Extended header:** when extended-follows = 1, five more symbols follow, carrying the v0.1 extended fields: absence code per role (4 × 3 bits), object/kind index (12 bits), check (6 bits, XOR fold over the whole header, as in v0.1 §5).
 - An entry line is the 5 (or 10) symbols, one space, then the body.
@@ -157,7 +157,7 @@ Owners and classes are read from the state before the entry, plus the entry's ow
 
 ### 5.3 Births
 
-A name not yet known is born by the entry: owner = actor (a principal owns itself; `outside:` books belong to the roots); kind = the named kind, else the role default; a kind's class is fixed at birth (pack, else resource if first placed with a location or first moved, else record). Seed kinds: principal, boundary, kind, pack, book, thing, unit (records); item (resource). Births are discarded if the entry is refused. Strict-mode policies refuse births (401).
+A name not yet known is born by the entry: owner = actor (a principal owns itself; `outside:` books belong to the roots); kind = the named kind, else the role default; a kind's class is fixed at birth (pack, else resource if first placed with a location or first moved, else record). Seed kinds: principal, boundary, kind, pack, book, thing, unit (records); item (resource). `outside` is a reserved kind: a book kind whose books belong to the roots and may go negative. A name is a **principal** because of the slot it fills (a `may` holder, `rec`, `for`, `src`), not because of its prefix: in `actor:alice`, `actor` is an ordinary kind name; the principal owns itself. Births are discarded if the entry is refused. Strict-mode policies refuse births (401).
 
 ### 5.4 Operations and laws
 
@@ -238,7 +238,7 @@ These were not settled in earlier rounds. This page proposed them so the first b
 | # | Choice | Section |
 |---|---|---|
 | 1 | Phase written as (opens, closes) bits in the v0.1b header | §3.1 |
-| 2 | T1 check bits: two parities, even and odd bit positions | §3.2 |
+| 2 | T1 check bits: two parities, even and odd bit positions. **Superseded by item 11.** | §3.2 |
 | 3 | Kernel bookkeeping as **framing lines** (`STREAM/1 …`): segment open, seal, time anchor, bind, refusal | §2.1 |
 | 4 | Refused entries take a position; their refusal line records it | §2.3 |
 | 5 | Batches marked by a shared `batch` field; all or nothing | §2.4 |
@@ -247,4 +247,4 @@ These were not settled in earlier rounds. This page proposed them so the first b
 | 8 | Value types for `is` (string, integer, decimal string) and the form of `may`'s action list | §4.2 |
 | 9 | GENESIS as an entry with c = 0 and no role bits | §6 |
 | 10 | Maximum line length 65,536 bytes | §2 |
-
+| 11 | **Open, found by the reference build:** with the 14-bit delta the header is 30 bits and has no room for check bits. Choose: 14-bit delta and no short-header check (as v0.1, and as built), or 12-bit delta plus two parity bits. | §3.1–3.2 |

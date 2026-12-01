@@ -1,10 +1,10 @@
 {
   "repo": "https://github.com/babbworks/stream",
-  "current": "v1",
+  "current": "v0a",
   "versions": [
     {
-      "id": "v1",
-      "label": "Version 1",
+      "id": "v0a",
+      "label": "v0a",
       "documents": [
         {
           "path": "spec/kernel.descriptor",
@@ -46,7 +46,7 @@
       "id": "starting-inquiry",
       "title": "The starting inquiry: logs, acts and cost",
       "part": "genesis",
-      "version": "v1",
+      "version": "v0a",
       "state": null,
       "basis": {
         "owner": true
@@ -70,7 +70,7 @@
       "id": "one-log",
       "title": "One log: acts, views as folds, caches",
       "part": "fundamentals",
-      "version": "v1",
+      "version": "v0a",
       "state": null,
       "basis": {
         "source": "README.md",
@@ -88,6 +88,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -121,6 +125,10 @@
         {
           "date": "2026-11-28",
           "note": "Added how later entries revise earlier ones, replacing an open question about past states."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -128,7 +136,7 @@
       "id": "kernel-identity",
       "title": "The kernel and its identity",
       "part": "elements",
-      "version": "v1",
+      "version": "v0a",
       "state": null,
       "basis": {
         "source": "spec/kernel.descriptor",
@@ -144,6 +152,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -151,7 +163,7 @@
       "id": "entry-grammar",
       "title": "The entry and its grammar",
       "part": "elements",
-      "version": "v1",
+      "version": "v0a",
       "state": null,
       "basis": {
         "source": "spec/kernel.descriptor",
@@ -177,6 +189,10 @@
         {
           "date": "2026-11-28",
           "note": "Presented differences between the descriptor and version 1 as findings."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -184,7 +200,7 @@
       "id": "verbs-and-phases",
       "title": "Verbs and phases",
       "part": "elements",
-      "version": "v1",
+      "version": "v0a",
       "state": null,
       "basis": {
         "source": "README.md",
@@ -203,6 +219,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -210,7 +230,7 @@
       "id": "authority-and-packs",
       "title": "Authority, the Register and packs",
       "part": "elements",
-      "version": "v1",
+      "version": "v0a",
       "state": null,
       "basis": {
         "source": "README.md",
@@ -228,6 +248,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -235,7 +259,7 @@
       "id": "the-books",
       "title": "The Books: conservation, capacity, attribution",
       "part": "elements",
-      "version": "v1",
+      "version": "v0a",
       "state": null,
       "basis": {
         "source": "README.md",
@@ -253,6 +277,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -260,7 +288,7 @@
       "id": "integrity-and-replay",
       "title": "Integrity, replay and verification",
       "part": "critical",
-      "version": "v1",
+      "version": "v0a",
       "state": null,
       "basis": {
         "source": "spec/conformance/README.md",
@@ -277,6 +305,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -355,6 +387,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -380,6 +416,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -404,6 +444,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     },
@@ -428,6 +472,10 @@
         {
           "date": "2026-11-28",
           "note": "First version."
+        },
+        {
+          "date": "2026-12-01",
+          "note": "Reworded \"version 1\", where it meant what the Rust build does, to \"the 24 November Rust build\". Wording only; sources not re-reviewed."
         }
       ]
     }
