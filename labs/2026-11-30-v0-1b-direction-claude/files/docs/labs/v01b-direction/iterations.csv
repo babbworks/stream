@@ -80,3 +80,4 @@ iteration,date,element,change,summary,decided_by,refs
 10,2026-12-01,EL-views,added,"handoff-braille-view-pack.md for another agent; the Braille set confirmed as a reader view pack, needing no kernel decision",owner,
 10,2026-12-01,EL-process,changed,Rounds 8 and 9 committed and pushed (e40d375); exchanges.md row 31,,
 10,2026-12-01,EL-buildspec,decided,The ten choices in spec-v0.1b.md section 10 accepted,owner,
+11,2026-12-01,EL-buildspec,corrected,"Findings from the reference reader folded in: header is 30 bits (check bits don't fit; item 11 open); outside is a reserved kind; principals by slot, not prefix",,lab 2026-12-01-v0-1b-reference-reader-claude

@@ -1,6 +1,6 @@
 # STREAM v0.1b direction: master design note
 
-**Lab:** `2026-11-30-v0-1b-direction-claude` · **Started:** 2026-11-30 · **Iteration:** 10 (see §17 for how iterations are recorded)
+**Lab:** `2026-11-30-v0-1b-direction-claude` · **Started:** 2026-11-30 · **Iteration:** 11 (see §17 for how iterations are recorded)
 **Status:** Working draft. Nothing here is decided. Every item is a proposal for the owner, unless it says **Decided** with a date.
 **Builds on:** the unfolding-replies lab, Stage C, `derive_context` v2, the direction-bit and Option 9 reports, the Reader A/B reports, and the verb-table work of 2026-11-29.
 
@@ -850,6 +850,7 @@ T5 follows the principle **zero is unmarked**: each 1 bit adds one mark to one o
 
 | Iteration | Date | Change |
 |---|---|---|
+| 11 | 2026-12-01 | Findings from the reference reader (lab `2026-12-01-v0-1b-reference-reader-claude`, 24 of 24 vectors pass) folded into the spec: the header is 30 bits so the check bits don't fit (open, spec §10 item 11); `outside` is a reserved kind; principals are identified by slot. |
 | 10 | 2026-12-01 | `spec-v0.1b.md`: the consolidated specification and coding baseline, for the Stream section's Spec tab and the design register; it lists ten choices for the owner to confirm. `handoff-braille-view-pack.md` for further work on the Braille view pack. |
 | 9 | 2026-12-01 | `glyph-sets.md`: bullae and tokens compared with STREAM (mostly already shared); Set A (combinatory) and Set B (impressions: U+2800 + byte, so a position is one character and the header two) for all 128; optional family badges; glyph sets as reader-held view packs; label pack structure decided (roots, inflection templates, idioms; resolution order); text headers T4c and T4f; Q12 decided. |
 | 8 | 2026-12-01 | Glyph primitives rethought from the kernel's mathematics (`glyph-primitives.md`): zero is unmarked; operators `∈ ≡ ⊢ →`; marks for 1 bits; phase corners; the moves as glyph edits; the 128 as an inflected verb system (8 roots × evidentiality, register, mood, person, plus aspect); all 128 tabulated. Clay v2 added as an input with its conflict table. Views T1–T5 (§20). Kernel activation window flagged with its trace requirements (§21). Build specs #12–17, descriptor draft #18, 24 conformance vectors #19, all approved by the owner. |
