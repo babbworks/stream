@@ -1,0 +1,143 @@
+===== Reader A: note-16b bootstrap transcript L:1-L:16 =====
+GENESIS -> ACCEPTED {'outcome': 'accepted', 'position': 1}
+  [after GENESIS]
+    Kn active: (none)
+    Bn live: (none)
+    Cn: (empty)
+L:1 C0 proposes foundation bundle F -> ACCEPTED {'outcome': 'accepted', 'position': 2, 'note': 'candidate references exist; bundle inactive'}
+  [after L:1]
+    Kn active: (none) | pending: F
+    Bn live: (none)
+    Cn: (empty)
+L:2 C0 activates F -> ACCEPTED {'outcome': 'accepted', 'position': 3, 'note': 'usable from position 4'}
+  [after L:2]
+    Kn active: F
+    Bn live: (none)
+    Cn: (empty)
+L:3 C0 invokes make_node -> root node R -> ACCEPTED {'outcome': 'accepted', 'position': 4, 'action': 'make_node', 'by': 'C0', 'emitted': [1, 2], 'retired': []}
+  [after L:3]
+    Kn active: F
+    Bn live: #1:entity(1), #2:boundary(1)
+    Cn: within={(1, 1)}
+L:4 C0 invokes make_node -> node B -> ACCEPTED {'outcome': 'accepted', 'position': 5, 'action': 'make_node', 'by': 'C0', 'emitted': [3, 4], 'retired': []}
+  [after L:4]
+    Kn active: F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3)
+    Cn: within={(1, 1), (3, 3)}
+L:5 C0 invokes make_node -> node A -> ACCEPTED {'outcome': 'accepted', 'position': 6, 'action': 'make_node', 'by': 'C0', 'emitted': [5, 6], 'retired': []}
+  [after L:5]
+    Kn active: F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5)
+    Cn: within={(1, 1), (3, 3), (5, 5)}
+L:6 C0 invokes make_node -> node C -> ACCEPTED {'outcome': 'accepted', 'position': 7, 'action': 'make_node', 'by': 'C0', 'emitted': [7, 8], 'retired': []}
+  [after L:6]
+    Kn active: F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7)
+    Cn: within={(1, 1), (3, 3), (5, 5), (7, 7)}
+L:7 C0 invokes make_node -> node P; principal(P) still absent -> ACCEPTED {'outcome': 'accepted', 'position': 8, 'action': 'make_node', 'by': 'C0', 'emitted': [9, 10], 'retired': []}
+  [after L:7]
+    Kn active: F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9)
+    Cn: within={(1, 1), (3, 3), (5, 5), (7, 7), (9, 9)}
+L:8 C0 invokes attach(B,R) -> ACCEPTED {'outcome': 'accepted', 'position': 9, 'action': 'attach', 'by': 'C0', 'emitted': [11], 'retired': []}
+  [after L:8]
+    Kn active: F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9), #11:parent(3, 1)
+    Cn: in={(3, 1)}; within={(1, 1), (3, 1), (3, 3), (5, 5), (7, 7), (9, 9)}
+L:9 C0 invokes attach(A,B) -> parent occurrence q9; in(A,R) derived -> ACCEPTED {'outcome': 'accepted', 'position': 10, 'action': 'attach', 'by': 'C0', 'emitted': [12], 'retired': []}
+  [after L:9]
+    Kn active: F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9), #11:parent(3, 1), #12:parent(5, 3)
+    Cn: in={(3, 1), (5, 1), (5, 3)}; within={(1, 1), (3, 1), (3, 3), (5, 1), (5, 3), (5, 5), (7, 7), (9, 9)}
+L:10 C0 invokes attach(C,B) -> in(C,R) derived -> ACCEPTED {'outcome': 'accepted', 'position': 11, 'action': 'attach', 'by': 'C0', 'emitted': [13], 'retired': []}
+  [after L:10]
+    Kn active: F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9), #11:parent(3, 1), #12:parent(5, 3), #13:parent(7, 3)
+    Cn: in={(3, 1), (5, 1), (5, 3), (7, 1), (7, 3)}; within={(1, 1), (3, 1), (3, 3), (5, 1), (5, 3), (5, 5), (7, 1), (7, 3), (7, 7), (9, 9)}
+L:11 C0 proposes principal rule D (dormant) -> ACCEPTED {'outcome': 'accepted', 'position': 12, 'note': 'candidate references exist; bundle inactive'}
+  [after L:11]
+    Kn active: F | pending: D
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9), #11:parent(3, 1), #12:parent(5, 3), #13:parent(7, 3)
+    Cn: in={(3, 1), (5, 1), (5, 3), (7, 1), (7, 3)}; within={(1, 1), (3, 1), (3, 3), (5, 1), (5, 3), (5, 5), (7, 1), (7, 3), (7, 7), (9, 9)}
+L:12 C0 invokes attest_binding(P,CP); principal(P) remains absent -> ACCEPTED {'outcome': 'accepted', 'position': 13, 'action': 'attest_binding', 'by': 'C0', 'emitted': [14], 'retired': []}
+  [after L:12]
+    Kn active: F | pending: D
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9), #11:parent(3, 1), #12:parent(5, 3), #13:parent(7, 3), #14:binding_verified(9, CP)
+    Cn: in={(3, 1), (5, 1), (5, 3), (7, 1), (7, 3)}; within={(1, 1), (3, 1), (3, 3), (5, 1), (5, 3), (5, 5), (7, 1), (7, 3), (7, 7), (9, 9)}
+L:13 C0 activates D; closure then includes principal(P) -> ACCEPTED {'outcome': 'accepted', 'position': 14, 'note': 'usable from position 15'}
+  [after L:13]
+    Kn active: D, F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9), #11:parent(3, 1), #12:parent(5, 3), #13:parent(7, 3), #14:binding_verified(9, CP)
+    Cn: in={(3, 1), (5, 1), (5, 3), (7, 1), (7, 3)}; within={(1, 1), (3, 1), (3, 3), (5, 1), (5, 3), (5, 5), (7, 1), (7, 3), (7, 7), (9, 9)}; principal={(9)}
+L:14 C0 invokes issue(P,move,B,1) -> grant occurrence q14 -> ACCEPTED {'outcome': 'accepted', 'position': 15, 'action': 'issue', 'by': 'C0', 'emitted': [15], 'retired': []}
+  [after L:14]
+    Kn active: D, F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9), #11:parent(3, 1), #12:parent(5, 3), #13:parent(7, 3), #14:binding_verified(9, CP), #15:grant(15, 9, move, 3, 1)
+    Cn: in={(3, 1), (5, 1), (5, 3), (7, 1), (7, 3)}; within={(1, 1), (3, 1), (3, 3), (5, 1), (5, 3), (5, 5), (7, 1), (7, 3), (7, 7), (9, 9)}; principal={(9)}
+L:15 CP invokes move(P,A,B,C,G,q14,q9) -> ACCEPTED {'outcome': 'accepted', 'position': 16, 'action': 'move', 'by': 'CP', 'emitted': [16], 'retired': [12, 15]}
+  [after L:15]
+    Kn active: D, F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9), #11:parent(3, 1), #13:parent(7, 3), #14:binding_verified(9, CP), #16:parent(5, 7)
+    Cn: in={(3, 1), (5, 1), (5, 3), (5, 7), (7, 1), (7, 3)}; within={(1, 1), (3, 1), (3, 3), (5, 1), (5, 3), (5, 5), (5, 7), (7, 1), (7, 3), (7, 7), (9, 9)}; principal={(9)}
+L:16 CP retries the move with a new submission key and spent occurrence references -> REFUSED, no domain-state change -> REFUSED [unknown_occurrence] guard=occurrence-liveness: occurrence #15 is not live
+  [after L:16]
+    Kn active: D, F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9), #11:parent(3, 1), #13:parent(7, 3), #14:binding_verified(9, CP), #16:parent(5, 7)
+    Cn: in={(3, 1), (5, 1), (5, 3), (5, 7), (7, 1), (7, 3)}; within={(1, 1), (3, 1), (3, 3), (5, 1), (5, 3), (5, 5), (5, 7), (7, 1), (7, 3), (7, 7), (9, 9)}; principal={(9)}
+
+----- transcript checks -----
+  in set after L:9 == expected: True
+  principal absent after L:12: True
+  principal(P) present after L:13: True
+  final parent set == expected: True
+  final in set == expected: True
+  L:16 left parent set unchanged: True
+  explain in(A,R): {'tuple': ('in', (5, 1)), 'rule': 'in-trans', 'premises': [{'base_occurrence': 16}, {'tuple': ('in', (7, 1)), 'rule': 'in-trans', 'premises': [{'base_occurrence': 13}, {'tuple': ('in', (3, 1)), 'rule': 'in-base', 'premises': [{'base_occurrence': 11}]}]}]}
+  explain principal(P): {'tuple': ('principal', (9,)), 'rule': 'principal-rule', 'premises': [{'base_occurrence': 9}, {'base_occurrence': 14}]}
+
+===== Reader A: same-key retry of L:15 =====
+  retry L:15 with key k15 -> {'outcome': 'accepted', 'position': 16, 'action': 'move', 'by': 'CP', 'emitted': [16], 'retired': [12, 15], 'replay': True, 'note': 'identical retry: original receipt returned'}
+  (expected: original receipt returned, no new event, no domain change)
+  [after retry]
+    Kn active: D, F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9), #11:parent(3, 1), #13:parent(7, 3), #14:binding_verified(9, CP), #16:parent(5, 7)
+    Cn: in={(3, 1), (5, 1), (5, 3), (5, 7), (7, 1), (7, 3)}; within={(1, 1), (3, 1), (3, 3), (5, 1), (5, 3), (5, 5), (5, 7), (7, 1), (7, 3), (7, 7), (9, 9)}; principal={(9)}
+
+===== Reader A: scope refusal (move A B->R) =====
+  move A C->R under scope B -> REFUSED [target_outside_scope] guard=guard:scope: target 1 is not within scope 3 (expected)
+  [after scope refusal]
+    Kn active: D, F
+    Bn live: #1:entity(1), #2:boundary(1), #3:entity(3), #4:boundary(3), #5:entity(5), #6:boundary(5), #7:entity(7), #8:boundary(7), #9:entity(9), #10:boundary(9), #11:parent(3, 1), #13:parent(7, 3), #14:binding_verified(9, CP), #16:parent(5, 7), #17:grant(17, 9, move, 3, 1)
+    Cn: in={(3, 1), (5, 1), (5, 3), (5, 7), (7, 1), (7, 3)}; within={(1, 1), (3, 1), (3, 3), (5, 1), (5, 3), (5, 5), (5, 7), (7, 1), (7, 3), (7, 7), (9, 9)}; principal={(9)}
+
+===== Reader A: Books paired transfer =====
+  harness-seeded balances: #17 balance(acct-i,USD,1000), #18 balance(acct-j,USD,250) (test harness, not a log event)
+  transfer 400 USD i->j -> ACCEPTED {'outcome': 'accepted', 'position': 17, 'action': 'transfer', 'by': 'C0', 'emitted': [19, 20], 'retired': [17, 18]}
+  balances now: [('acct-i', 'USD', 600), ('acct-j', 'USD', 650)]  total=1250 (was 1250; conservation holds: 600+650=1250)
+  insufficient funds -> REFUSED [insufficient_funds] guard=guard:sufficient-funds: balance 1000 < transfer 2000 (expected)
+  self-transfer -> REFUSED [self_transfer] guard=guard:explicit-policy: self-transfer needs an explicit policy; refusing (expected)
+  overflow -> REFUSED [overflow] guard=guard:range: transfer would exceed exact integer range (expected)
+  unit mismatch -> REFUSED [unit_mismatch] guard=guard:unit: units differ: USD vs EUR (expected)
+
+===== Reader A: probes =====
+P0 pre-activation invoke -> REFUSED [unknown_action] guard=activation: no active action make_node (expected)
+  [after P0 (unchanged)]
+    Kn active: (none)
+    Bn live: (none)
+    Cn: (empty)
+P1 second GENESIS -> REFUSED [second_genesis]: GENESIS already recorded; a second GENESIS is refused (expected)
+P2 pending-definition invoke -> REFUSED [inactive_definition] guard=activation: action make_node is proposed but not active (expected)
+P3 unsafe/uncovered rule -> REFUSED at proposal [Unsupported]: unsafe rule bad-rule: head variable $z not bound by body (expected)
+
+===== Reader A: mark-boundary entry/exit fixture =====
+fixture: experiments/mark-boundary/examples/entry-exit.json (profile mark-boundary-v1)
+step 1 {'op': 'mark'} -> ACCEPTED: mark -> ref 1
+  spelling: '*'  inside(1,2): undefined (was undefined)  snapshot: {'spelling': '*', 'roots': [1], 'nodes': {1: 'mark'}, 'parent': {1: 'ROOT'}}
+step 2 {'op': 'enclose', 'children': []} -> ACCEPTED: enclose [] -> boundary ref 2
+  spelling: '*()'  inside(1,2): False (was undefined)  snapshot: {'spelling': '*()', 'roots': [1, 2], 'nodes': {1: 'mark', 2: 'boundary'}, 'parent': {1: 'ROOT', 2: 'ROOT'}}
+step 3 {'op': 'relocate', 'item': 1, 'source': None, 'target': 2, 'index': 0} -> ACCEPTED: relocate item=1 source=None target=2 index=0 -> new parent 2
+  spelling: '(*)'  inside(1,2): True (was False)  snapshot: {'spelling': '(*)', 'roots': [2], 'nodes': {1: 'mark', 2: 'boundary'}, 'parent': {1: 2, 2: 'ROOT'}}
+step 4 {'op': 'relocate', 'item': 1, 'source': 2, 'target': None, 'index': 0} -> ACCEPTED: relocate item=1 source=2 target=None index=0 -> new parent ROOT
+  spelling: '*()'  inside(1,2): False (was True)  snapshot: {'spelling': '*()', 'roots': [1, 2], 'nodes': {1: 'mark', 2: 'boundary'}, 'parent': {1: 'ROOT', 2: 'ROOT'}}
+spellings ['*', '*()', '(*)', '*()'] expected ['*', '*()', '(*)', '*()'] -> OK
+inside(1,2) ['undefined', False, True, False] expected ['undefined', False, True, False] -> OK

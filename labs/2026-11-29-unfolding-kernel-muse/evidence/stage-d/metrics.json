@@ -1,0 +1,43 @@
+{
+  "Reader A": {
+    "metering_transcript": {
+      "closure_iterations": 242,
+      "rule_applications": 1078
+    },
+    "checks": {
+      "in set after L:9 == expected": true,
+      "principal absent after L:12": true,
+      "principal(P) present after L:13": true,
+      "final parent set == expected": true,
+      "final in set == expected": true,
+      "L:16 left parent set unchanged": true
+    },
+    "loc_total_nonblank": 640,
+    "loc_code": 533,
+    "file_bytes": 33595
+  },
+  "Reader B": {
+    "metering_transcript": {
+      "ancestor_walk_steps": 238,
+      "derived_queries": 63
+    },
+    "checks": {
+      "in set after L:9 == expected": true,
+      "principal absent after L:12": true,
+      "principal(P) present after L:13": true,
+      "final parent set == expected": true,
+      "final in set == expected": true,
+      "L:16 left parent set unchanged": true
+    },
+    "loc_total_nonblank": 606,
+    "loc_code": 513,
+    "file_bytes": 30991
+  },
+  "shared": {
+    "definition_bytes_F": 2486,
+    "definition_bytes_D": 276,
+    "definition_bytes_F_plus_D": 2762,
+    "transcript_bytes": 2763,
+    "transcript_records": 16
+  }
+}

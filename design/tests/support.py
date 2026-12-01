@@ -31,7 +31,7 @@ A log.
 {: #is-it-enough data-state="open" data-from="log"}
 """
 
-INDEX = {"current": "v1", "versions": [], "sections": [
+INDEX = {"current": "v0a", "versions": [], "sections": [
     {"id": "alpha", "title": "Alpha ground", "published": True, "sources": ["spec/kernel.descriptor", "crates/"]}]}
 
 

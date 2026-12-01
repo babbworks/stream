@@ -1,0 +1,108 @@
+corpus: 75 entries; encode ok: 75
+Column 1 — full-position recovery (code + phase + verb name): 75/75
+Column 3 — round-trip byte-for-byte: 74/75
+Verb-name recovery (distinct metric, NOT round-trip): 75/75
+Column 2b — candA: {'AMBIGUOUS': 31, 'WRONG': 40, 'CORRECT': 4}
+    candA bit F: 33/75 correct where determined, 0 ambiguous
+    candA bit S: 67/75 correct where determined, 0 ambiguous
+    candA bit O: 9/44 correct where determined, 31 ambiguous
+Column 2b — candB: {'AMBIGUOUS': 75}
+    candB bit F: 0/0 correct where determined, 75 ambiguous
+    candB bit S: 0/0 correct where determined, 75 ambiguous
+    candB bit O: 0/0 correct where determined, 75 ambiguous
+Column 2b — candC: {'AMBIGUOUS': 75}
+    candC bit F: 0/0 correct where determined, 75 ambiguous
+    candC bit S: 0/0 correct where determined, 75 ambiguous
+    candC bit O: 0/0 correct where determined, 75 ambiguous
+
+Column 2a — the specified derive_context function: NOT RUNNABLE.
+No derive_context function exists in the sources (note 12 defines only the
+signature and constraints; note 19 gives per-split obligations, not a function).
+
+wrote stage-c-table.csv
+
+--- Column 3 failures (round-trip) ---
+  [40] conformance NOTE: in  1752300001 NOTE x {"text":"hi","rec":"actor:root"}
+       out 1752300001 NOTE x {"rec":"actor:root","text":"hi"}
+
+--- Column 1 failures (position/verb recovery) ---
+  (none)
+
+--- Candidate A: entries where it is WRONG (all three bits determined) ---
+  [3] demo CREATE code=0x02 true FSO=000 candA=(1, 0, 0) :: O=self: subject human:ops-lead == rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=actor verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [4] demo CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject human:op-07 != rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=actor verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [5] demo CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject host:build-01 != rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=actor verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [6] demo CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject agent:claude-07 != rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=actor verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [7] demo CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject host:build-01 != rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=pool verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [8] demo CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject meter:pdu-4 != rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=meter verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [9] demo GRANT code=0x0c true FSO=001 candA=(1, 0, 1) :: O=other: subject host:build-01 != rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=None verb=GRANT) [FORBIDDEN by note 12: label lookup]
+  [12] demo ACT code=0x60 true FSO=110 candA=(1, 0, 1) :: O=other: subject agent:claude-07 != rec host:build-01; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=None verb=ACT) [FORBIDDEN by note 12: label lookup]
+  [14] demo QUERY code=0x5e true FSO=101 candA=(1, 1, 1) :: O=other: subject agent:claude-07 != rec host:build-01; S=substance: use present; F=world: kind/verb lookup found nothing log-internal (kind=None verb=QUERY) [FORBIDDEN by note 12: label lookup]
+  [16] demo ACT code=0x60 true FSO=110 candA=(1, 0, 1) :: O=other: subject agent:claude-07 != rec host:build-01; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=None verb=ACT) [FORBIDDEN by note 12: label lookup]
+  [17] demo ACT code=0x60 true FSO=110 candA=(1, 1, 1) :: O=other: subject agent:claude-07 != rec host:build-01; S=substance: use present; F=world: kind/verb lookup found nothing log-internal (kind=None verb=ACT) [FORBIDDEN by note 12: label lookup]
+  [19] demo ACT code=0x60 true FSO=110 candA=(1, 1, 1) :: O=other: subject agent:claude-07 != rec host:build-01; S=substance: use present; F=world: kind/verb lookup found nothing log-internal (kind=None verb=ACT) [FORBIDDEN by note 12: label lookup]
+  [21] demo ESTIMATE code=0x52 true FSO=100 candA=(1, 1, 1) :: O=other: subject task-83 != rec human:ops-lead; S=substance: q with conserved unit USD; F=world: kind/verb lookup found nothing log-internal (kind=None verb=ESTIMATE) [FORBIDDEN by note 12: label lookup]
+  [22] demo AMEND code=0x03 true FSO=000 candA=(1, 0, 1) :: O=other: subject task-83 != rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=None verb=AMEND) [FORBIDDEN by note 12: label lookup]
+  [23] demo AMEND code=0x03 true FSO=000 candA=(1, 1, 1) :: O=other: subject payment-r18ak5 != rec human:ops-lead; S=substance: legs present; F=world: kind/verb lookup found nothing log-internal (kind=None verb=AMEND) [FORBIDDEN by note 12: label lookup]
+  [24] demo AMEND code=0x03 true FSO=000 candA=(1, 0, 1) :: O=other: subject host:build-01 != rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=None verb=AMEND) [FORBIDDEN by note 12: label lookup]
+  [47] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:s != rec pack:si-units@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [48] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:h != rec pack:si-units@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [49] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:xs != rec pack:si-units@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [50] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:J != rec pack:si-units@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [51] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:kWh != rec pack:si-units@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [52] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:B != rec pack:si-units@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [53] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:kg != rec pack:si-units@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [54] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:L != rec pack:si-units@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [55] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:m3 != rec pack:si-units@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [56] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:# != rec pack:si-units@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [57] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:USD != rec pack:si-units@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [58] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:ti != rec pack:agent-ops@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [59] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:to != rec pack:agent-ops@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [60] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:tr != rec pack:agent-ops@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [61] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject unit:tw != rec pack:agent-ops@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=unit verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [62] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject profile:R != rec pack:agent-ops@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=profile verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [63] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject view:attribution@1 != rec pack:agent-ops@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=view verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [64] pack CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject view:balances@1 != rec pack:agent-ops@1; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=view verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [67] your log ACT code=0x60 true FSO=110 candA=(1, 0, 1) :: O=other: subject agent:claude-07 != rec host:build-01; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=None verb=ACT) [FORBIDDEN by note 12: label lookup]
+  [68] your log QUERY code=0x5e true FSO=101 candA=(1, 1, 1) :: O=other: subject agent:claude-07 != rec host:build-01; S=substance: use present; F=world: kind/verb lookup found nothing log-internal (kind=None verb=QUERY) [FORBIDDEN by note 12: label lookup]
+  [70] your log ACT code=0x60 true FSO=110 candA=(1, 0, 1) :: O=other: subject agent:claude-07 != rec host:build-01; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=None verb=ACT) [FORBIDDEN by note 12: label lookup]
+  [72] your log GRANT code=0x0c true FSO=001 candA=(1, 0, 1) :: O=other: subject host:build-01 != rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=None verb=GRANT) [FORBIDDEN by note 12: label lookup]
+  [73] your log CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject meter:pdu-4 != rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=meter verb=CREATE) [FORBIDDEN by note 12: label lookup]
+  [74] your log CREATE code=0x02 true FSO=000 candA=(1, 0, 1) :: O=other: subject host:build-01 != rec human:ops-lead; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=pool verb=CREATE) [FORBIDDEN by note 12: label lookup]
+
+--- Candidate A: entries where it is AMBIGUOUS ---
+  [0] demo OPEN code=0x00 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=genesis verb=OPEN obj=log:acme [FORBIDDEN by note 12: label lookup]
+  [1] demo BIND code=0x06 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=None verb=BIND obj=log [FORBIDDEN by note 12: label lookup]
+  [2] demo BIND code=0x06 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=None verb=BIND obj=log [FORBIDDEN by note 12: label lookup]
+  [10] demo PAY code=0x6f true FSO=111 :: O: no subject determinable; S=substance: legs present; F=world: kind/verb lookup found nothing log-internal (kind=None verb=PAY) [FORBIDDEN by note 12: label lookup]
+  [11] demo MEASURE code=0x26 true FSO=010 :: O: no subject determinable; S=substance: q with conserved unit J; F=world: kind/verb lookup found nothing log-internal (kind=None verb=MEASURE) [FORBIDDEN by note 12: label lookup]
+  [15] demo ACK code=0x0f true FSO=001 :: O: no subject determinable; S=sign: no conserved quantity carried; F=world: kind/verb lookup found nothing log-internal (kind=None verb=ACK) [FORBIDDEN by note 12: label lookup]
+  [18] demo MEASURE code=0x26 true FSO=010 :: O: no subject determinable; S=substance: q with conserved unit J; F=world: kind/verb lookup found nothing log-internal (kind=None verb=MEASURE) [FORBIDDEN by note 12: label lookup]
+  [25] demo COMMIT code=0x01 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=seal verb=COMMIT obj=seg-000001 [FORBIDDEN by note 12: label lookup]
+  [26] demo OPEN code=0x00 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=segment verb=OPEN obj=seg-000002 [FORBIDDEN by note 12: label lookup]
+  [27] demo MEASURE code=0x26 true FSO=010 :: O: no subject determinable; S=substance: q with conserved unit J; F=world: kind/verb lookup found nothing log-internal (kind=None verb=MEASURE) [FORBIDDEN by note 12: label lookup]
+  [28] conformance OPEN code=0x00 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=genesis verb=OPEN obj=log:c1 [FORBIDDEN by note 12: label lookup]
+  [29] conformance OPEN code=0x00 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=genesis verb=OPEN obj=log:c2 [FORBIDDEN by note 12: label lookup]
+  [30] conformance MEASURE code=0x26 true FSO=010 :: O: no subject determinable; S=substance: q with conserved unit J; F=world: kind/verb lookup found nothing log-internal (kind=None verb=MEASURE) [FORBIDDEN by note 12: label lookup]
+  [31] conformance COMMIT code=0x01 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=seal verb=COMMIT obj=seg-000001 [FORBIDDEN by note 12: label lookup]
+  [32] conformance OPEN code=0x00 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=segment verb=OPEN obj=seg-000002 [FORBIDDEN by note 12: label lookup]
+  [33] conformance MEASURE code=0x26 true FSO=010 :: O: no subject determinable; S=substance: q with conserved unit J; F=world: kind/verb lookup found nothing log-internal (kind=None verb=MEASURE) [FORBIDDEN by note 12: label lookup]
+  [34] conformance OPEN code=0x00 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=genesis verb=OPEN obj=log:c2 [FORBIDDEN by note 12: label lookup]
+  [35] conformance MEASURE code=0x26 true FSO=010 :: O: no subject determinable; S=substance: q with conserved unit J; F=world: kind/verb lookup found nothing log-internal (kind=None verb=MEASURE) [FORBIDDEN by note 12: label lookup]
+  [36] conformance COMMIT code=0x01 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=seal verb=COMMIT obj=seg-000001 [FORBIDDEN by note 12: label lookup]
+  [37] conformance OPEN code=0x00 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=segment verb=OPEN obj=seg-000002 [FORBIDDEN by note 12: label lookup]
+  [38] conformance MEASURE code=0x26 true FSO=010 :: O: no subject determinable; S=substance: q with conserved unit J; F=world: kind/verb lookup found nothing log-internal (kind=None verb=MEASURE) [FORBIDDEN by note 12: label lookup]
+  [39] conformance OPEN code=0x00 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=genesis verb=OPEN obj=log:c1 [FORBIDDEN by note 12: label lookup]
+  [41] conformance OPEN code=0x00 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=genesis verb=OPEN obj=log:c1 [FORBIDDEN by note 12: label lookup]
+  [42] conformance OPEN code=0x00 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=genesis verb=OPEN obj=log:c2 [FORBIDDEN by note 12: label lookup]
+  [43] conformance MEASURE code=0x26 true FSO=010 :: O: no subject determinable; S=substance: q with conserved unit J; F=world: kind/verb lookup found nothing log-internal (kind=None verb=MEASURE) [FORBIDDEN by note 12: label lookup]
+  [44] conformance COMMIT code=0x01 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=seal verb=COMMIT obj=seg-000001 [FORBIDDEN by note 12: label lookup]
+  [45] conformance OPEN code=0x00 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=segment verb=OPEN obj=seg-000002 [FORBIDDEN by note 12: label lookup]
+  [46] conformance MEASURE code=0x26 true FSO=010 :: O: no subject determinable; S=substance: q with conserved unit J; F=world: kind/verb lookup found nothing log-internal (kind=None verb=MEASURE) [FORBIDDEN by note 12: label lookup]
+  [65] your log COMMIT code=0x01 true FSO=000 :: O: no subject determinable; S=sign: no conserved quantity carried; F=frame: kind/verb lookup on kind=seal verb=COMMIT obj=seg-000001 [FORBIDDEN by note 12: label lookup]
+  [66] your log MEASURE code=0x26 true FSO=010 :: O: no subject determinable; S=substance: q with conserved unit J; F=world: kind/verb lookup found nothing log-internal (kind=None verb=MEASURE) [FORBIDDEN by note 12: label lookup]
+  [71] your log PAY code=0x6f true FSO=111 :: O: no subject determinable; S=substance: legs present; F=world: kind/verb lookup found nothing log-internal (kind=None verb=PAY) [FORBIDDEN by note 12: label lookup]
+
+--- Positions used in the corpus ---
+distinct positions used: 13 of 128; distinct (code, phase): 15
+context (F,S,M,O) combos present: [(0, 0, 0, 0), (0, 0, 0, 1), (0, 1, 0, 0), (1, 0, 0, 1), (1, 0, 1, 0), (1, 0, 1, 1), (1, 1, 0, 0), (1, 1, 0, 1)]

@@ -1,0 +1,35 @@
+selftest: 8 checks passed (determinism, Ambiguous-on-absence, Invalid x4, no quantity->S fallback)
+
+corpus: 75 entries (sha256 verified 4d1dc36e3882...)
+Mode A (no v2 inputs):        {'CORRECT': 0, 'AMBIGUOUS': 75, 'WRONG': 0, 'INVALID': 0}
+Mode B (v2 inputs supplied):  {'CORRECT': 6, 'AMBIGUOUS': 69, 'WRONG': 0, 'INVALID': 0}
+Mode C (CONTROL verb-keyed):  {'CORRECT': 75, 'AMBIGUOUS': 0, 'WRONG': 0, 'INVALID': 0}
+  modeA per-bit (correct/ambiguous/wrong): F (0, 75, 0); S (0, 75, 0); O (0, 75, 0)
+  modeB per-bit (correct/ambiguous/wrong): F (51, 24, 0); S (42, 33, 0); O (15, 56, 4)
+
+lemmas (computed):
+  L1 mixed stored-6 groups: {('is', 0, 0, 'instant'): [(0, 0, 0), (1, 0, 1)], ('to', 1, 0, 'instant'): [(0, 0, 1), (1, 1, 1)]}
+  L2 same-actor mixed-O: {'agent:claude-07': [(1, 0, 1), (1, 1, 0)]}
+  L3 same-object mixed-F: {'payment-r18ak5': [(0, 0, 0), (1, 1, 1)], 'task-83': [(0, 0, 0), (0, 0, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0)]}
+  L4 verbs with a single FSO: 13/13
+  L5 kind field present on 42 entries; all frame: True; all sign: True
+
+sensitivity (actor/pool frame_domain=subject): F correct/amb/wrong = 42/24/9; newly wrong entries: [3, 4, 5, 6, 7, 9, 24, 72, 74]
+
+Mode B CORRECT entries (all three bits):
+  [3] demo CREATE true=000
+  [4] demo CREATE true=000
+  [5] demo CREATE true=000
+  [6] demo CREATE true=000
+  [7] demo CREATE true=000
+  [74] your log CREATE true=000
+
+Mode B WRONG entries (all three bits determined, at least one wrong):
+
+Mode B per-bit WRONG entries (bit determined and wrong, entry may be AMBIGUOUS overall):
+  bit O [13] demo QUERY true=1 got=0
+  bit O [14] demo QUERY true=1 got=0
+  bit O [68] your log QUERY true=1 got=0
+  bit O [69] your log QUERY true=1 got=0
+
+wrote derive_context_table.csv
