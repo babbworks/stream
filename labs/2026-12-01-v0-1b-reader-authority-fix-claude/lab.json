@@ -1,0 +1,30 @@
+{
+  "id": "2026-12-01-v0-1b-reader-authority-fix-claude",
+  "title": "v0.1b reader authority fix",
+  "question": "Does checking authority on the target (not the holder), together with stricter time rules, close the self-grant bypass found in the published v0.1b reference reader without breaking its vectors?",
+  "author": "claude",
+  "created": "2026-12-01",
+  "kind": "changes",
+  "base": {
+    "commit": "588886fea040176683b68a1341c6951af605045d",
+    "from": "2026-12-01-v0-1b-reference-reader-claude"
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:experiments/v01b-reader/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/stream01b/kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/v01b-reader/tests/test_kernel_full.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
