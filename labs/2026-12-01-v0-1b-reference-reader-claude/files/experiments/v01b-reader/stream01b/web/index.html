@@ -326,8 +326,10 @@ const SLOT_HELP = {
 const ABS = ["present", "not-yet", "unknown", "withheld", "not-applicable", "refused", "ambiguous"];
 const BITN = { F: ["enacted", "reported"], S: ["record", "resource"], M: ["committed", "pending"], O: ["own", "another's"], D: ["establish", "undo"] };
 
+const TOKEN = "__STREAM_TOKEN__";
 async function api(path, body) {
-  const r = await fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const headers = { "X-Stream-Token": TOKEN };
+  const r = await fetch(path, body === undefined ? { headers } : { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const j = await r.json();
   if (!r.ok) throw new Error(j.error || r.status);
   return j;

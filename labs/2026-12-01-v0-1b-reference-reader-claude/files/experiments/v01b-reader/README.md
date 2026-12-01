@@ -30,7 +30,7 @@ You never choose F, S or O: the kernel works them out from the source, the subje
 | `stream01b/logfile.py` | a log on disk with its policy pack and adopted packs; append, preview (dry run), batch, anchor, seal, bind; fills in F, S, O |
 | `stream01b/model.py`, `labels.json` | everything a reader shows; the first label pack (8 roots, inflections, the fresh table's idioms) |
 | `stream01b/views.py` | compact and complete text, glyph Set A, Braille Set B, plain reading |
-| `stream01b/server.py`, `web/index.html` | the local reader (binds to 127.0.0.1 only; no login: one person, one machine) |
+| `stream01b/server.py`, `web/index.html` | the local reader: binds to 127.0.0.1; every API request must carry the page's per-session token and come from the same host and origin, so other web pages and DNS rebinding can't reach the log |
 | `stream01b/pacing.py` | the paced opening: the kernel waits at every trace event until the window asks for the next |
 | `stream01b/cli.py`, `terminal.py` | the terminal |
 

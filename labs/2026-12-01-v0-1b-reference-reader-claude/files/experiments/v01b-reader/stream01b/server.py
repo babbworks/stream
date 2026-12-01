@@ -1,8 +1,14 @@
 """A local server for the reader and composer: python3 -I terminal.py serve LOG
 
-Binds to 127.0.0.1 only. No authentication: it is for one person on one machine.
+Binds to 127.0.0.1 only, for one person on one machine. Every /api request must
+come from this page: the Host must be this server, any Origin must be this
+server, POSTs must be JSON, and a random per-session token (embedded in the
+served page) must be sent in the X-Stream-Token header. That stops other web
+pages and DNS rebinding from reading or writing the log.
 """
+import hmac
 import json
+import secrets
 import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -17,8 +23,12 @@ WEB = Path(__file__).resolve().parent / "web"
 
 
 class App:
-    def __init__(self, log_path):
+    def __init__(self, log_path, port):
         self.log = LogFile(log_path)
+        self.port = port
+        self.token = secrets.token_urlsafe(32)
+        self.hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        self.origins = {f"http://{h}" for h in self.hosts}
         self.lock = threading.Lock()
         self.paced = None
 
@@ -40,14 +50,29 @@ def make_handler(app):
         def _json(self, obj, code=200):
             self._send(code, model.dumps(obj))
 
+        def _allowed(self, api):
+            if self.headers.get("Host", "") not in app.hosts:
+                return False
+            origin = self.headers.get("Origin")
+            if origin is not None and origin not in app.origins:
+                return False
+            if not api:
+                return True
+            if self.command == "POST" and not self.headers.get("Content-Type", "").startswith("application/json"):
+                return False
+            return hmac.compare_digest(self.headers.get("X-Stream-Token", ""), app.token)
+
         def _body(self):
             n = int(self.headers.get("Content-Length") or 0)
             return json.loads(self.rfile.read(n) or b"{}")
 
         def do_GET(self):
             path = self.path.split("?")[0]
+            if not self._allowed(path.startswith("/api/")):
+                return self._send(403, '{"error":"forbidden"}')
             if path in ("/", "/index.html"):
-                return self._send(200, (WEB / "index.html").read_bytes(), "text/html; charset=utf-8")
+                page = (WEB / "index.html").read_text(encoding="utf-8").replace("__STREAM_TOKEN__", app.token)
+                return self._send(200, page, "text/html; charset=utf-8")
             if path == "/api/model":
                 with app.lock:
                     if not app.log.path.exists():
@@ -61,6 +86,8 @@ def make_handler(app):
 
         def do_POST(self):
             path = self.path.split("?")[0]
+            if not self._allowed(True):
+                return self._send(403, '{"error":"forbidden"}')
             try:
                 body = self._body()
             except json.JSONDecodeError:
@@ -96,7 +123,7 @@ def make_handler(app):
 
 
 def serve(log_path, port=8765):
-    app = App(log_path)
+    app = App(log_path, port)
     httpd = ThreadingHTTPServer(("127.0.0.1", port), make_handler(app))
     print(f"STREAM v0.1b reader on http://127.0.0.1:{port}/  (log: {log_path})  Ctrl-C to stop")
     try:
