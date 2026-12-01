@@ -1,4 +1,4 @@
-"""Run the v0.1b conformance vectors (spec/core-v0.1b.jsonl)."""
+"""Run the conformance vectors: spec/core-v0.1b.jsonl, then the v0.1c hardening vectors."""
 import hashlib
 import json
 from decimal import Decimal
@@ -7,7 +7,9 @@ from pathlib import Path
 from . import canon, header as hdr, writer
 from .kernel import Reader, POLICIES
 
-VECTORS = Path(__file__).resolve().parent.parent / "spec" / "core-v0.1b.jsonl"
+SPEC = Path(__file__).resolve().parent.parent / "spec"
+VECTORS = SPEC / "core-v0.1b.jsonl"
+HARDENING = SPEC / "hardening-v0.1c.jsonl"     # canonical copy: kernel/v0.1c/vectors/
 
 STARTER = {"births.objects": "allow", "births.books": "allow", "births.kinds": "allow",
            "births.units": "allow", "births.principals": "allow", "class.inference": "location",
@@ -130,7 +132,8 @@ def _check_state(vid, when, state, reader):
 
 
 def main():
-    vectors = [json.loads(l) for l in VECTORS.read_text().splitlines() if l.strip()]
+    files = [VECTORS] + ([HARDENING] if HARDENING.is_file() else [])
+    vectors = [json.loads(l) for f in files for l in f.read_text().splitlines() if l.strip()]
     total_fail = 0
     for v in vectors:
         failures, _, _ = run_vector(v)
