@@ -189,7 +189,7 @@ class Security(Base):
     def test_reversing_needs_authority_over_the_debited_book(self):
         self.ok(may("actor:alice", "log:t", ["record"]))                                   # 3
         self.ok(may("actor:alice", "book:ops", [14, 15]))                                  # 4 alice may pay from / reverse on ops
-        self.ok({"R": "in", "D": 0, "M": 0, "phase": "instant", "rec": OWN, "s": "x", "o": "team:t"})  # 5 filler
+        self.ok(to("book:ops", "book:acme", "1.00"))                                       # 5 acme is born the owner's
         self.ok(to("book:ops", "book:acme", "10.00", rec="actor:alice"))                   # 6 alice pays acme (owner's book)
         self.refused(705, to("book:ops", "book:acme", "10.00", D=1, cites=6, rec="actor:alice"))
 
