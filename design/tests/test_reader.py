@@ -33,7 +33,7 @@ class ReaderTest(unittest.TestCase):
         return reader.check(self.repo)
 
     def revision(self):
-        return self.data["variants"][0]["revisions"][0]
+        return self.data["variants"][0]["revisions"][-1]      # the current revision
 
     def test_the_real_register_is_sound(self):
         self.assertEqual(reader.check(Repo(ROOT)), ([], []))

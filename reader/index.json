@@ -13,17 +13,56 @@
           "id": "r1",
           "date": "2026-12-01",
           "summary": "The first reader: the reference build plus four rounds of authority fixes. 24 of 24 conformance vectors.",
-          "status": "current",
+          "status": "superseded",
           "labs": [
             "2026-12-01-v0-1b-reference-reader-claude",
             "2026-12-01-v0-1b-reader-authority-fix-claude"
           ],
           "tag": null,
-          "targets": [{"spec": "v0.1b", "spec_sha256": "332fc38b89e1b0375ab3a724c7b1a8b6aa4b2560ea49a935d2044dd727c4f6cc"}],
-          "conformance": [{"spec": "v0.1b", "run": "20261201T201431168662Z", "vectors": "24 of 24", "tests": 40}],
+          "targets": [
+            {
+              "spec": "v0.1b",
+              "spec_sha256": "332fc38b89e1b0375ab3a724c7b1a8b6aa4b2560ea49a935d2044dd727c4f6cc"
+            }
+          ],
+          "conformance": [
+            {
+              "spec": "v0.1b",
+              "run": "20261201T201431168662Z",
+              "vectors": "24 of 24",
+              "tests": 40
+            }
+          ],
           "issues": [],
           "discussions": [],
           "supersedes": null
+        },
+        {
+          "id": "r2",
+          "date": "2026-12-01",
+          "summary": "Kernel v0.1c hardening: other-side lines and `under` grants can no longer bypass authority; 27 of 27 vectors, hardening vectors and law tests ship in kernel/v0.1c.",
+          "status": "current",
+          "labs": [
+            "2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude"
+          ],
+          "tag": null,
+          "targets": [
+            {
+              "spec": "v0.1b",
+              "spec_sha256": "332fc38b89e1b0375ab3a724c7b1a8b6aa4b2560ea49a935d2044dd727c4f6cc"
+            }
+          ],
+          "conformance": [
+            {
+              "spec": "v0.1b",
+              "run": "20261201T204313207224Z",
+              "vectors": "27 of 27",
+              "tests": 44
+            }
+          ],
+          "issues": [],
+          "discussions": [],
+          "supersedes": "r1"
         }
       ]
     }
