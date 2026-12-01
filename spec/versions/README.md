@@ -26,6 +26,38 @@ Rules:
 - **Labs.** A version lists every lab that produced or revised it. Labs are published records and do not change; the version file is where the text evolves.
 - **`default`** in `index.json` is the version the page opens on.
 
+## Promoting lab work into the spec
+
+A lab does not need to be accepted or rejected. What matters is which of its
+findings are offered for the next revision or subversion, and on what
+evidence. That is the **promotion queue**, [`proposals.csv`](proposals.csv): an
+append-only table. Every change is a new row; the latest row for an id is its
+state.
+
+```sh
+python3 design/tools/record.py lab promote <lab> <ref> --kind rule --target 'spec:v0.1b#5.6.1' \
+  --summary '…' --by <author> --evidence <run id>
+python3 design/tools/record.py proposal list [--state proposed]
+python3 design/tools/record.py proposal state p-001 queued --by <author> --evidence <run id>
+python3 design/tools/record.py proposal state p-001 adopted --by peers8862 --in v0.1b@13
+python3 design/tools/record.py proposal check
+```
+
+| Field | Meaning |
+|---|---|
+| `lab`, `ref` | The lab and what in it (a file, a note, a decision). The lab is never changed |
+| `kind` | `rule`, `choice`, `wording`, `vector` or `code` |
+| `target` | `spec:<version>[#section]` or `reader:<variant>` |
+| `state` | `proposed`, `queued`, `adopted`, `declined` or `superseded` |
+| `evidence` | Passing runs from the lab's own evidence. `queued` and `adopted` need at least one |
+| `adopted_in` | `<version>@<revision>` or a reader revision, set when adopted |
+
+Only the owner can set `adopted` or `declined`. Anyone with a registered author
+id can propose and queue. A reader revision, or the next spec revision, takes
+its changes from the `queued` and `adopted` rows for its target. The choices
+the spec lists as "proposed, not yet decided" are rows here (`p-001` to `p-005`
+for round 12).
+
 ## What a version says about itself
 
 The page shows these facts at the top of every version.

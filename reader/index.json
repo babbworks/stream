@@ -20,7 +20,7 @@
           ],
           "tag": null,
           "targets": [{"spec": "v0.1b", "spec_sha256": "332fc38b89e1b0375ab3a724c7b1a8b6aa4b2560ea49a935d2044dd727c4f6cc"}],
-          "conformance": [],
+          "conformance": [{"spec": "v0.1b", "run": "20261201T201431168662Z", "vectors": "24 of 24", "tests": 40}],
           "issues": [],
           "discussions": [],
           "supersedes": null

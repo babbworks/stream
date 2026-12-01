@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from recordlib import elements, engage, evidence, labs, publish, reader, status, working  # noqa: E402
+from recordlib import elements, engage, evidence, labs, proposals, publish, reader, status, working  # noqa: E402
 from recordlib.repo import Refused, Repo  # noqa: E402
 
 
@@ -126,6 +126,53 @@ def reader_check(repo, args):
     return 1 if failures else 0
 
 
+def lab_promote(repo, args):
+    row = proposals.promote(repo, args.lab, args.ref, args.kind, args.target, args.summary, args.by,
+                            args.evidence, args.date)
+    print(f"proposed {row['id']}: {row['summary']}")
+    return 0
+
+
+def proposal_list(repo, args):
+    for row in proposals.latest(repo).values():
+        if args.state in (None, row["state"]):
+            print(f"{row['id']}  {row['state']:<10} {row['target']:<22} {row['summary']}")
+    return 0
+
+
+def proposal_move(repo, args):
+    row = proposals.move(repo, args.id, args.state, args.by, args.date, args.adopted_in, args.note, args.evidence)
+    print(f"{row['id']} is now {row['state']}")
+    return 0
+
+
+def proposal_check(repo, args):
+    failures = proposals.check(repo)
+    for line in failures:
+        print(f"fail: {line}", file=sys.stderr)
+    print(f"{len(failures)} failure(s)")
+    return 1 if failures else 0
+
+
+def proposal_commands(areas):
+    area = areas.add_parser("proposal", help="the promotion queue: lab work offered to the spec or a reader").add_subparsers(
+        dest="action", required=True)
+    listing = area.add_parser("list", help="each proposal's current state")
+    listing.add_argument("--state", choices=proposals.STATES)
+    listing.set_defaults(handler=proposal_list)
+    state = area.add_parser("state", help="move a proposal; earlier rows stay")
+    state.add_argument("id")
+    state.add_argument("state", choices=proposals.STATES)
+    state.add_argument("--by", required=True)
+    state.add_argument("--in", dest="adopted_in", default="", help="for adopted: <version>@<revision> or r<n>")
+    state.add_argument("--note", default="")
+    state.add_argument("--evidence", action="append", default=[], help="a passing run id from the lab; repeatable")
+    state.add_argument("--date", default=date.today().isoformat())
+    state.set_defaults(handler=proposal_move)
+    area.add_parser("check", help="run every proposal rule; writes nothing").set_defaults(handler=proposal_check)
+    return area
+
+
 def reader_commands(areas):
     area = areas.add_parser("reader", help="the readers: versions, revisions and recorded test runs").add_subparsers(
         dest="action", required=True)
@@ -184,6 +231,16 @@ def lab_commands(areas):
     state.add_argument("--learned", default="")
     state.add_argument("--date", default=date.today().isoformat())
     state.set_defaults(handler=lab_status)
+    promote = lab.add_parser("promote", help="offer something this lab found to the spec or a reader; the lab does not change")
+    promote.add_argument("lab")
+    promote.add_argument("ref", help="what in the lab, e.g. file:experiments/v01b-reader/stream01b/kernel.py")
+    promote.add_argument("--kind", required=True, choices=proposals.KINDS)
+    promote.add_argument("--target", required=True, help="spec:<version>[#section] or reader:<variant>")
+    promote.add_argument("--summary", required=True)
+    promote.add_argument("--by", required=True)
+    promote.add_argument("--evidence", action="append", default=[], help="a passing run id from this lab; repeatable")
+    promote.add_argument("--date", default=date.today().isoformat())
+    promote.set_defaults(handler=lab_promote)
     lab.add_parser("index", help="rewrite the generated lab tables").set_defaults(handler=lab_index)
     check = lab.add_parser("check", help="run every rule; writes nothing")
     check.add_argument("lab", nargs="?")
@@ -205,6 +262,7 @@ def parser():
     element.set_defaults(handler=elements_command)
     lab_commands(areas)
     reader_commands(areas)
+    proposal_commands(areas)
     return top
 
 
