@@ -25,16 +25,20 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   `notes/reader-demand-frick-baldwin.md`, with BQ-30 and BQ-31. It separates
   transition history from snapshot delta/concurrency claims and flags which
   historical constructs are not established by v0.1b.
+- The Pacioli/Felt/Dey/Cooper/Grant time-series comparison is documented in
+  `notes/reader-demand-time-series.md`, with BQ-32 through BQ-34. It separates
+  balance, density/rate, signal feature, timezone mapping and finite-difference
+  demands and cache dependencies.
 
 ## Next slice
 
-Develop the next reader-demand pass over Pacioli, Felt, Dey, Cooper and Grant:
-separate balances, bucket counts, rates, signal features, timezone projection
-and finite differences; identify which series and units are recorded versus
-derived, and compare retention/index needs. Add findings and questions to the
-lab, run the lab check, commit and push to the existing branch. Then proceed
-through the remaining families in the sequence in
-`notes/reader-demand-survey.md` unless user steering changes the priority.
+Develop the next Reader-demand pass over Burroughs and Hollerith: distinguish
+source-addressed event listing from matrix/group indexes, and analyze stable
+ordering, pagination, sparse/dense axes and retained event references. Add
+findings and questions to the lab, run the lab check, commit and push to the
+existing branch. Then proceed through queue/plan/process candidates and
+Regeneration per `notes/reader-demand-survey.md` unless user steering changes
+the priority.
 
 ## Continuity and limits
 

@@ -17,6 +17,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Continuation checkpoint](notes/continuation-checkpoint.md) — active goal state and the restart point for the ongoing lens-by-lens Reader demand review.
 - [Board and Sessions comparison](notes/reader-demand-board-sessions.md) — detailed contrast between point-in-time open state, liveness evidence and gap-inferred sessions, with Reader query shapes and distinguishing cases.
 - [Frick and Baldwin comparison](notes/reader-demand-frick-baldwin.md) — state-transition history versus version/field comparison, with current-spec caveats, prefix/snapshot demands and concurrency questions.
+- [Time-series lens comparison](notes/reader-demand-time-series.md) — Pacioli, Felt, Dey, Cooper and Grant: units, buckets, signal features, time-zone projection, finite differences and cache dependencies.
 
 ## What was done
 
