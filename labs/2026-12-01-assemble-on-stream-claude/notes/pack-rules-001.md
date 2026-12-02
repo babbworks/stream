@@ -15,22 +15,29 @@ meaning. A coordinate alone does not authorize or validate an Assemble act.
   content hash. The grant names the permitted action and validity.
 - **Guard:** a grant for revision R does not authorize R+1. Rejection records
   the claim outcome and creates no selection grant.
-- **Still needed:** define reviewer eligibility and the root/granter boundary
-  in Assemble's own roles and permissions.
+- **Source status:** Preparation records accept/rework/reject with the exact
+  question content hash on the authoritative question record; bundle readiness
+  also requires a separate review of the exact composition. ATTEST + GRANT is
+  the confirmed Stream mapping, not two existing Assemble records. Keep
+  reviewer eligibility and who may grant selection explicit in the Pack.
 
 ## C-B1 — bind Preparation Bundle members
 
 - **Sequence:** CREATE c2 registers the bundle identity and composition hash;
   ADMIT c8 records each selected member and its snapshot hash; SUPERSEDE c3
   records replacement when membership changes.
-- **Required binding:** the composition hash must be reproducible from the
-  exact member snapshot hashes and ordering rules. Each member entry cites its
-  bundle and immutable snapshot.
+- **Required binding:** hash the complete canonical bundle document, including
+  request, title/framing/outcomes, ordered members and snapshot hashes,
+  references and comments. The current serializer sorts object keys but keeps
+  list order; the composition hash is not merely a hash of member hashes.
 - **Guard:** any change to membership, ordering, or member revision changes the
-  composition hash and requires a new bundle review. Do not use ACCEPT c6 for
+  composition hash and requires a new bundle review. Duplicate question IDs
+  are refused. The suggestion planner sorts its proposed list by ID, while a
+  composed document preserves its submitted order. Do not use ACCEPT c6 for
   hash binding; it is quantity-specific.
-- **Still needed:** settle canonical ordering, duplicate-member handling and
-  the hash algorithm in the Pack.
+- **Source status:** these rules match the imported Preparation Bundle contract
+  and the checked `preparation.py` snapshot. The record harness tests full
+  document hashing, order sensitivity, member mutation and duplicate refusal.
 
 ## C-D1 — receive a frozen Dispatch artifact
 
@@ -41,8 +48,10 @@ meaning. A coordinate alone does not authorize or validate an Assemble act.
 - **Guard:** capture only after equality. A mismatch is a refusal with evidence,
   not an arrival record. The physical copy is outside the log; do not represent
   it as a conserved `to` quantity.
-- **Still needed:** specify the mismatch record and how a worker obtains the
-  trusted expected hash.
+- **Source status:** regional-routing says the receive command checks native
+  Dispatch identity, input hashes and typed sealed-return validation before
+  copying bytes. The Pack mapping must cite that verified source Dispatch and
+  retain mismatch handling; it does not imply that Stream performed the copy.
 
 ## C-J1 — approve an exact Join proposal against a baseline
 
@@ -52,23 +61,34 @@ meaning. A coordinate alone does not authorize or validate an Assemble act.
 - **Required binding:** the claim cites the proposal hash. The grant scope cites
   both proposal hash and baseline hash, plus the permitted staging action.
 - **Guard:** Join compares the current baseline at commit and refuses if it no
-  longer matches the grant. This is a Join-service guard, not a coordinate or
-  kernel guarantee.
-- **Still needed:** define reviewer authority and the atomic boundary of the
-  baseline check plus stage write.
+  longer matches the grant. The reviewer cannot approve their own proposal.
+  This is a Join-service guard, not a coordinate or kernel guarantee.
+- **Source status:** regional-routing describes the commit-time comparison and
+  separate isolated stage. Pack rules must preserve human record review and
+  must not turn proposal acceptance into production authority.
 
 ## C-S1 — promote a staged change into production
 
 - **Sequence:** GRANT c12 authorizes promotion; JOIN c72
-  (world/sign/fact/other/in/into) records the production membership effect;
+  (world/sign/fact/other/in/into) maps to the production membership effect;
   SUPERSEDE c3 retains the prior production standing for recovery.
-- **Required binding:** promotion grant and result cite the stage receipt,
-  distinct promotion id, target store set and exact accepted changes.
-- **Guard:** stage receipt id and promotion id are distinct. All named stores
-  apply the promotion atomically or leave the prior standing in place. Preserve
-  the draft-id to production-id mapping as evidence.
-- **Still needed:** cross-store atomicity and rollback are domain protocol; the
-  kernel's single-log batch does not establish them.
+- **Required binding:** promotion grant and result cite the accepted Join,
+  exact proposal and plan hash, distinct promotion id, optional stage receipt,
+  and named store state. The design takes the accepted Join as input; a staged
+  Bay is an optional cross-check, not the promotion's authority. Approval
+  remains separate from digest/Join acceptance and staging. The source plan
+  records reviewer names as unverified until reviewer authentication exists.
+- **Guard:** use the documented Store Promote protocol: exclusive lock and
+  database transaction; verify base and proposal; record the promotion with
+  exports pending; commit the database; then write CSV exports and Git. A crash
+  after database commit leaves visible pending state that `store sync`
+  completes idempotently. Rollback is latest-promotion-only and records
+  history. Preserve draft-id to production-id mapping and origin lineage.
+- **Source status:** Plan 29 says this was built and rehearsed on a clone, not
+  run on the live store; its AT8 pending-export recovery and AT9 rollback are
+  recorded as passing. This is recoverable multi-store publication, not
+  simultaneous atomic visibility across database, CSV and Git. Owner cutover
+  remains a separate authority decision.
 
 ## C-P1 — release and acknowledge delivery
 
@@ -83,9 +103,12 @@ meaning. A coordinate alone does not authorize or validate an Assemble act.
 - **Guard:** the P1 harness in `traces/publish-delivery-001/` refuses a wrong
   destination, changed hash, changed request id and wrong acknowledgement
   target.
-- **Still needed:** A-089 must define the externally observable delivery effect
-  and receipt fields. The harness has not run the r3 reader; its c10
-  acknowledgement carrier is a probe, not a confirmed coordinate.
+- **Source status:** this is a future composition, not current Publish behavior.
+  The imported Publish contract says the product builds unpublished drafts and
+  does not send, deploy or supply editorial approval; A-089 is proposed with
+  no delivery contract. A-089 must define the observable effect and receipt
+  fields. The harness has not run the r3 reader; its c10 acknowledgement
+  carrier is a probe, not a confirmed coordinate.
 
 ## X1 — retry and reconcile an uncertain external effect
 
@@ -110,7 +133,22 @@ was applied once. Those remain contract and implementation tests.
 ## Review boundary
 
 The six compositions were owner-confirmed; these Pack interpretations and
-guards are drafts derived from them. Review the required evidence, authority,
-rejection records and transition boundaries before implementing a Pack. The
-next concrete tests are a C-B1 member-order/hash case, a C-S1 multi-store
-failure/recovery case, and r3 reader acceptance for the C-P1 acknowledgement.
+guards are drafts derived from them. Review required evidence, authority,
+rejection records and transition boundaries against current Assemble service
+contracts before implementing a Pack. The B1 order/hash test matches the
+source's full-document fingerprint and ordered member list. The S1 in-memory
+model is only an illustration; Plan 29 already records pending-export recovery
+and latest-only rollback on a rehearsal clone. P1 remains unimplemented; r3
+acceptance and a defined effect/receipt protocol are prerequisites for claiming
+it executes.
+
+## Source basis
+
+- MAKE Preparation Bundle contract: imported `reference/make/docs/preparation-bundles.md`.
+- Read-only code check of `make/assembly/preparation.py` at MAKE commit `f670eb4`.
+- Regional route and Join boundaries: imported `reference/make/docs/regional-routing.md`.
+- Store Promote v1 design and rehearsal record: imported
+  `reference/machine-plans/plans/29-store-promote-design.md`.
+- Publish's current draft-only boundary: imported
+  `reference/publish/README.md` and `reference/publish/docs/desk-edition-v1.md`.
+- Imported Assemble documentation snapshot is Stream commit `0de5399`.

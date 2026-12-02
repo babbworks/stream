@@ -24,8 +24,8 @@ def header(c):
 
 
 def hash_json(value):
-    return 'sha256:' + hashlib.sha256(json.dumps(value, sort_keys=True,
-                       separators=(',', ':')).encode()).hexdigest()
+    encoded = (json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2) + '\n').encode('utf-8')
+    return 'sha256:' + hashlib.sha256(encoded).hexdigest()
 
 
 def rec(step, c, subject, obj, evidence):
@@ -33,68 +33,100 @@ def rec(step, c, subject, obj, evidence):
             'subject':subject,'object':obj,'evidence':evidence}
 
 
-# B1 — test reproducibility and mutation sensitivity without choosing whether
-# member order is semantically significant.
-members = [('question:q1@1', 'sha256:q1-v1'), ('source:s1@2', 'sha256:s1-v2')]
-order_sensitive = hash_json(members)
-same_order = hash_json(list(members))
-changed = hash_json(members + [('source:s2@1', 'sha256:s2-v1')])
-reversed_order = hash_json(list(reversed(members)))
-deduplicated = hash_json(members + [members[0]])
+# B1 — hash the complete revisioned document. Source code retains the submitted
+# members list; its canonical JSON fingerprint therefore preserves that order.
+members = [{'question_id':'question:q2@2','content_sha256':'sha256:q2-v2'},
+           {'question_id':'question:q1@1','content_sha256':'sha256:q1-v1'}]
+bundle_doc = {'schema':1,'request_id':'request:prep-1','title':'Regional inquiry',
+              'framing':'Current regional coverage','outcomes':'Reviewed facts',
+              'members':members,'references':[],'comments':[]}
+order_sensitive = hash_json(bundle_doc)
+same_order = hash_json(dict(bundle_doc))
+changed_doc = dict(bundle_doc, members=members +
+                   [{'question_id':'question:q3@1','content_sha256':'sha256:q3-v1'}])
+changed = hash_json(changed_doc)
+reversed_doc = dict(bundle_doc, members=list(reversed(members)))
+reversed_order = hash_json(reversed_doc)
+duplicate_refused = False
+try:
+    ids = [m['question_id'] for m in members + [members[0]]]
+    if len(set(ids)) != len(ids):
+        raise ValueError('A question may appear only once in a bundle')
+except ValueError:
+    duplicate_refused = True
 assert order_sensitive == same_order
 assert order_sensitive != changed
-assert order_sensitive != deduplicated
 assert order_sensitive != reversed_order
-unordered_hash = hash_json(sorted(members))
-unordered_reversed_hash = hash_json(sorted(reversed(members)))
+assert duplicate_refused
+review_hash = order_sensitive
+review_stale_after_reorder = review_hash != reversed_order
+assert review_stale_after_reorder
+unordered_hash = hash_json(dict(bundle_doc, members=sorted(members,key=lambda m:m['question_id'])))
+unordered_reversed_hash = hash_json(dict(bundle_doc, members=sorted(reversed(members),key=lambda m:m['question_id'])))
 assert unordered_hash == unordered_reversed_hash
+assert order_sensitive != unordered_hash
 
 bundle_old, bundle_new = 'bundle:b1@1', 'bundle:b1@2'
 bundle_records = [rec('create-bundle',2,bundle_new,bundle_new,
-                      {'composition_hash':order_sensitive,'hash_policy':'ordered-probe'})]
-for member, snapshot_hash in members:
-    bundle_records.append(rec('admit-member',8,member,bundle_new,
-                              {'membership':'selected','snapshot_hash':snapshot_hash}))
+                      {'composition_hash':order_sensitive,'hash_policy':'canonical full document',
+                       'request_id':bundle_doc['request_id']})]
+for member in members:
+    bundle_records.append(rec('admit-member',8,member['question_id'],bundle_new,
+                              {'membership':'selected','snapshot_hash':member['content_sha256']}))
 bundle_records.append(rec('supersede-composition',3,bundle_old,bundle_new,
                           {'old_hash':'sha256:bundle-v1','new_hash':order_sensitive}))
 
-# S1 — an in-memory coordinator stages all participant writes, then commits
-# only after every participant prepares. Failure during prepare leaves all
-# stores unchanged. This does not prove atomicity under a crash during commit.
-baseline = {'catalogue':'cat-v1','exports':'exp-v1'}
-proposal = {'catalogue':'cat-v2','exports':'exp-v2'}
+# S1 — mirror the documented storage boundary: database commit is atomic and
+# authoritative; CSV/git exports follow and can be left pending for `sync`.
+baseline = {'database':'db-v1','csv':'csv-v1','git':'git-v1'}
+proposal = {'database':'db-v2','csv':'csv-v2','git':'git-v2'}
 stage_receipt, promotion_id = 'receipt:stage-7', 'promotion:prod-3'
 assert stage_receipt != promotion_id
 
 
-def promote(stores, fail_prepare=None):
+def sync(stores, state):
+    if state != 'pending':
+        return deepcopy(stores), state
+    synced = deepcopy(stores)
+    synced['csv'], synced['git'] = proposal['csv'], proposal['git']
+    return synced, 'done'
+
+
+def promote(stores, crash=None):
     before = deepcopy(stores)
-    prepared = {}
-    for store, value in proposal.items():
-        if store == fail_prepare:
-            return False, before, 'prepare failed: '+store
-        prepared[store] = value
+    if crash == 'before_commit':
+        return before, 'none', 'aborted before database commit'
     committed = deepcopy(before)
-    committed.update(prepared)
-    return True, committed, 'all participants prepared'
+    committed['database'] = proposal['database']
+    if crash == 'after_commit':
+        return committed, 'pending', 'database committed; exports pending'
+    final, state = sync(committed, 'pending')
+    return final, state, 'exports and git synchronized'
 
 
-before_stores = {'catalogue':'cat-v1','exports':'exp-v1'}
-ok, unchanged, failure = promote(before_stores, fail_prepare='exports')
-assert not ok and unchanged == before_stores
-ok, promoted, success = promote(before_stores)
-assert ok and promoted == proposal
-assert before_stores == {'catalogue':'cat-v1','exports':'exp-v1'}
+before_stores = {'database':'db-v1','csv':'csv-v1','git':'git-v1'}
+unchanged, state_before, failure = promote(before_stores, crash='before_commit')
+assert unchanged == before_stores and state_before == 'none'
+pending, state_pending, after_commit = promote(before_stores, crash='after_commit')
+assert state_pending == 'pending' and pending == {'database':'db-v2','csv':'csv-v1','git':'git-v1'}
+synced_once, sync_state = sync(pending, state_pending)
+synced_twice, sync_state_again = sync(synced_once, sync_state)
+assert sync_state == sync_state_again == 'done' and synced_once == synced_twice == proposal
+synced, state_done, success = promote(before_stores)
+assert state_done == 'done' and synced == proposal
+assert before_stores == {'database':'db-v1','csv':'csv-v1','git':'git-v1'}
 
 promotion_records = [
     rec('grant-promotion',12,'owner:root','bay:bay7',
         {'action':'promote','stage_receipt':stage_receipt,
-         'promotion_id':promotion_id,'stores':sorted(proposal)}),
+         'promotion_id':promotion_id,'plan_sha256':hash_json(proposal),
+         'reviewer':'owner:typed-name-unverified','stores':['database','csv','git']}),
     rec('join-production',72,'bay:bay7','store:owning',
         {'stage_receipt':stage_receipt,'promotion_id':promotion_id,
-         'proposal_hash':hash_json(proposal),'applied_stores':sorted(promoted)}),
+         'proposal_hash':hash_json(proposal),'database_state':'db-v2',
+         'export_state':'done'}),
     rec('supersede-old-standing',3,'store:owning','store:owning',
-        {'old_hash':hash_json(baseline),'new_hash':hash_json(promoted),
+        {'old_hash':hash_json(baseline),'new_hash':hash_json(proposal),
          'promotion_id':promotion_id}),
 ]
 
@@ -106,16 +138,19 @@ results = {
     'scope':'synthetic record and domain-harness probes',
     'B1':{
         'same_order_reproducible':True,'member_change_changes_hash':True,
-        'duplicate_member_changes_hash':True,
-        'order_policy':'unresolved: ordered and unordered policies produce different outcomes',
-        'ordered_hash':order_sensitive,'unordered_hash':unordered_hash,
+        'duplicate_member_refused':duplicate_refused,
+        'reorder_changes_hash_and_stales_review':review_stale_after_reorder,
+        'order_policy':'source-backed: the submitted members list order is retained and changes the canonical full-document hash; the planner separately sorts its generated proposal list',
+        'whole_document_hash':order_sensitive,'counterfactual_sorted_members_hash':unordered_hash,
     },
     'S1':{
         'promotion_id_distinct_from_stage_receipt':True,
-        'prepare_failure_refused_without_store_changes':True,
-        'successful_promotion_updates_all_named_stores':True,
+        'failure_before_database_commit_leaves_no_changes':True,
+        'crash_after_database_commit_leaves_recoverable_pending_exports':True,
+        'sync_completes_exports_and_git_idempotently':True,
         'previous_production_standing_retained':True,
-        'limit':'in-memory prepare/commit harness; crash during multi-store commit and rollback protocol not tested',
+        'source_context':'Plan 29 documents database transaction, pending export recovery, and latest-only rollback; built and rehearsed on a clone, not run on the live store.',
+        'limit':'this in-memory harness does not execute store promote, store sync, or store rollback.',
     },
 }
 (OUT/'results.json').write_text(json.dumps(results,indent=2)+'\n',encoding='utf-8')
@@ -123,8 +158,8 @@ page = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewp
 body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-serif}header{background:#163b3a;color:white;padding:24px max(20px,calc((100vw - 1150px)/2))}header a{color:#a7dec4}main{max-width:1150px;margin:auto;padding:24px}h1,h2{font-family:Georgia,serif}.note{background:#fff3dc;padding:14px;border-left:4px solid #c47f35}section{background:white;border:1px solid #d8e0db;border-radius:8px;padding:16px;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #d8e0db;padding:9px;text-align:left;vertical-align:top}th{background:#eaf1ec}.pass{color:#176b58;font-weight:700}.open{color:#9b3c27;font-weight:700}code{font:12px ui-monospace,monospace;overflow-wrap:anywhere}</style>
 <header><a href="matrix.html">← 128-position matrix</a> · <a href="compositions.html">Confirmed compositions</a> · <a href="crosswalk.html">Event crosswalk</a></header><main><h1>Bundle hash and production promotion probes</h1>
 <p class="note"><b>Synthetic record and service-harness test.</b> It does not run a Stream reader or prove distributed transaction guarantees.</p>
-<section><h2>B1 · Bundle composition hash</h2><table><tr><th>Probe</th><th>Result</th><th>Interpretation</th></tr><tr><td>Same member sequence</td><td class="pass">Stable</td><td>Repeated hashing of identical members is reproducible.</td></tr><tr><td>Add or duplicate a member</td><td class="pass">Hash changes</td><td>Composition identity reflects membership.</td></tr><tr><td>Reverse member order</td><td class="open">Policy open</td><td>Ordered hashing changes; sorted-set hashing does not. Assemble must define whether member order matters.</td></tr></table></section>
-<section><h2>S1 · Promotion across stores</h2><table><tr><th>Probe</th><th>Result</th><th>Limit</th></tr><tr><td>Fail during participant prepare</td><td class="pass">No store changes</td><td>In-memory coordinator only.</td></tr><tr><td>All participants prepare</td><td class="pass">Both stores update</td><td>One simulated commit, not production storage.</td></tr><tr><td>Previous standing</td><td class="pass">Retained</td><td>Rollback and crash recovery protocol remains undefined.</td></tr><tr><td>Crash during multi-store commit</td><td class="open">Not tested</td><td>Requires a durable coordinator or an equivalent recovery contract.</td></tr></table></section>
+<section><h2>B1 · Bundle composition hash</h2><table><tr><th>Probe</th><th>Result</th><th>Interpretation</th></tr><tr><td>Same full document</td><td class="pass">Stable</td><td>The source canonical JSON hash covers the whole composition document, including ordered member snapshots, references and framing fields.</td></tr><tr><td>Add a member</td><td class="pass">Hash changes</td><td>Membership is part of the composed document hash.</td></tr><tr><td>Duplicate a member</td><td class="pass">Refused</td><td>Preparation rejects repeated question IDs.</td></tr><tr><td>Reverse member order</td><td class="pass">Hash changes; review stale</td><td>Composition preserves submitted order. The suggestion planner sorts its proposed list before composition; it is a separate stage.</td></tr></table></section>
+<section><h2>S1 · Promotion and recoverable exports</h2><table><tr><th>Probe</th><th>Result</th><th>Limit</th></tr><tr><td>Failure before database commit</td><td class="pass">No changes</td><td>Model of the documented SQLite transaction boundary.</td></tr><tr><td>Crash after database commit</td><td class="pass">Export state pending</td><td>Plan 29 specifies status and idempotent store sync to complete CSV and git.</td></tr><tr><td>Successful sync</td><td class="pass">Database, CSV and git align</td><td>In-memory model only; it does not run store sync.</td></tr><tr><td>Rollback</td><td class="open">Not run here</td><td>Plan 29 specifies latest-only rollback and records AT9 pass on a rehearsal clone.</td></tr></table></section>
 <p>Record forms use CREATE c2 + ADMIT c8 per member + SUPERSEDE c3 for B1, and GRANT c12 + JOIN c72 + SUPERSEDE c3 for S1. Phase is separate and unassigned here.</p></main></html>'''
 (ROOT.parent/'view'/'bundle-promotion.html').write_text(page,encoding='utf-8')
 print(json.dumps(results,indent=2))
