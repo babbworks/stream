@@ -1,0 +1,20 @@
+{
+  "dataset": "handoffs",
+  "entries": 2327,
+  "sampled_prefixes": [
+    300,
+    700,
+    1200,
+    1800,
+    2327
+  ],
+  "queries": 5,
+  "incremental_seconds": 0.3735,
+  "full_replay_seconds": 0.8322,
+  "python_allocation_peak_bytes": {
+    "incremental": 10034269,
+    "full_replay": 11546992
+  },
+  "scope": "single warm same-process run per path; full replay reads file for each query, incremental reads lines once; tracemalloc is not RSS; snapshots recompute all aggregates; no concurrent clients, cold I/O or independent implementation",
+  "equivalence": "each selected prefix: all intervals, open spans, excluded items, totals and prefix digest match"
+}

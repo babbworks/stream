@@ -1,0 +1,139 @@
+{
+  "id": "2026-12-01-mixed-synthetic-stream-workload-codex",
+  "title": "Mixed synthetic stream workload",
+  "question": "How can a reproducible mixed human, agent, tool and machine workload produce a substantial replayable STREAM log useful across lens research?",
+  "author": "codex",
+  "created": "2026-12-01",
+  "kind": "changes",
+  "base": {
+    "commit": "2e8acaecd5c1be37bdad68f303e6ff434b730042",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:reader/python/stream01b/kernel.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/mixed-workload/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/build_cases.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/cases/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/cases/answer-key/answer-key.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/cases/answer-key/case.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/cases/answer-key/case.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/cases/answer-key/manifest.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/cases/edge-scenarios.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/cases/handoffs/case.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/cases/handoffs/case.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/cases/handoffs/manifest.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/check_cases.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/check_reproducibility.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/data/manifest.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/data/workshop.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/data/workshop.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/generate.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/public-sample/LICENSE",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/public-sample/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/public-sample/compare.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/public-sample/eventlog.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/verify.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/verify_cases.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/mixed-workload/verify_edges.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}

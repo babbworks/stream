@@ -33,7 +33,8 @@ implementation must judge the same way.
 Every spec version, from the v0a kernel descriptor to the v0.1b draft, is listed in
 [`spec/versions/`](spec/versions/); its README explains versions, subversions and
 revisions, and how lab findings are promoted into the next revision. Readers live in
-[`reader/`](reader/), each with its own register, tests and recorded runs.
+[`reader/`](reader/), each with its own register, tests and recorded runs. The [lens register](spec/lenses/)
+traces the view families and how to specify their methods against STREAM.
 
 ## Crates
 

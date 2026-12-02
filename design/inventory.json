@@ -38,7 +38,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "5b9ee4702eeb890b2aaa42e27460145bf2a77cab226df3e53f64e59b9dfeceb4",
+      "sha256": "8726756b5ac3a66e04f04c8b7079f9bf573b28fbdb56fd0ce8e46362d1f9171b",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -2001,6 +2001,20 @@
         "action": "source-data",
         "reason": "Code, lockfiles, machine-readable evidence, conformance fixtures, or canonical descriptor; cite from explanatory notes."
       }
+    },
+    {
+      "path": "spec/lenses/README.md",
+      "sha256": "1a08a5a784e034bf01e27a6f7f4d899c1ec913e9cbe13adc3b6fa4622e0f7d39",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "spec/lenses/bundy/draft.md",
+      "sha256": "40b8bd5bc72ef5bdc9cf4a6b8aadee06ebe0d178956f73f04e547014733fc774",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
     },
     {
       "path": "spec/loom/LOOM-PACK-FORMAT.md",

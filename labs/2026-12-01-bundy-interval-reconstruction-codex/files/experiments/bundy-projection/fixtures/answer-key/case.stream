@@ -1,0 +1,17 @@
+STREAM/1 kernel=sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708
+AGAAA {"genesis":{"clock":"synthetic","log":"log:answer-key","policy":"sha256:fdf6235879d7e60b4f8a3053140fe45b8cff4b17c37bf26a8cb9603f4b95fc43","roots":["actor:human","actor:agent","actor:tool","actor:machine"],"seed":"sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708","time-unit":"1s","tz":"UTC"},"rec":"actor:human"}
+STREAM/1 time t=1767225600
+AHgAA {"o":"boundary:ready","rec":"actor:human","s":"thing:c0000-human"}
+AXgAK {"cites":2,"o":"boundary:ready","rec":"actor:human","s":"thing:c0000-human"}
+Al4AA {"k":"text","m":"assign","o":"activity","rec":"actor:human","s":"thing:c0000-human"}
+An4AK {"k":"text","m":"agent:c0000","o":"assignment","rec":"actor:human","s":"thing:c0000-human"}
+Al4AU {"k":"text","m":"execute","o":"activity","rec":"actor:agent","s":"thing:c0000-agent"}
+An4AF {"k":"text","m":"thing:c0000-human","o":"parent","rec":"actor:agent","s":"thing:c0000-agent"}
+Al4AF {"k":"text","m":"inspect","o":"activity","rec":"actor:tool","s":"thing:c0000-tool"}
+An4AF {"k":"text","m":"thing:c0000-agent","o":"parent","rec":"actor:tool","s":"thing:c0000-tool"}
+Aj4AF {"cites":8,"k":"text","m":"inspect","o":"activity","rec":"actor:tool","s":"thing:c0000-tool"}
+Aj4AK {"cites":4,"k":"text","m":"assign","o":"activity","rec":"actor:human","s":"thing:c0000-human"}
+Al4AK {"k":"text","m":"monitor","o":"activity","rec":"actor:machine","s":"thing:c0000-machine"}
+Aj4AU {"cites":6,"k":"text","m":"execute","o":"activity","rec":"actor:agent","s":"thing:c0000-agent"}
+Bn4AP {"k":"credit","m":"10","o":"book:funds","rec":"actor:human","s":"outside:credit"}
+Bn4AB {"k":"credit","m":"3","o":"book:spent","rec":"actor:human","s":"book:funds"}
