@@ -13,5 +13,13 @@
   },
   "acknowledges_targets_capture": true,
   "duplicate_ack_refused_611": true,
+  "c72_resultant_membership_report": {
+    "coordinate": 72,
+    "entry_position": 8,
+    "observed_membership": [
+      "book:production"
+    ],
+    "authoritative_membership_unchanged": true
+  },
   "scope": "synthetic reader conformance probe; no Publish effect occurred"
 }

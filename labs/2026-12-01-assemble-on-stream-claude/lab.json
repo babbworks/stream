@@ -64,6 +64,18 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/position-enforcement-001.csv",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/position-enforcement.html",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/build_position_enforcement.py",
+      "how": "uses"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -442,18 +454,6 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
-    },
-    {
-      "ref": "file:experiments/assemble-map/traces/position-enforcement-001.csv",
-      "how": "demonstrates"
-    },
-    {
-      "ref": "file:experiments/assemble-map/view/position-enforcement.html",
-      "how": "demonstrates"
-    },
-    {
-      "ref": "file:experiments/assemble-map/traces/build_position_enforcement.py",
-      "how": "uses"
     }
   ]
 }

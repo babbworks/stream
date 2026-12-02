@@ -1,0 +1,25 @@
+{
+  "stream_main_commit": "0a26d6c25a8579cb57e16969f0564df8c49bc1f6",
+  "reader_revision": "r3",
+  "conformance_vectors": "27/27",
+  "reader_unit_tests": 46,
+  "capture": {
+    "coordinate": 64,
+    "entry_position": 5
+  },
+  "acknowledgement": {
+    "coordinate": 10,
+    "entry_position": 6
+  },
+  "acknowledges_targets_capture": true,
+  "duplicate_ack_refused_611": true,
+  "c72_resultant_membership_report": {
+    "coordinate": 72,
+    "entry_position": 8,
+    "observed_membership": [
+      "book:production"
+    ],
+    "authoritative_membership_unchanged": true
+  },
+  "scope": "synthetic reader conformance probe; no Publish effect occurred"
+}

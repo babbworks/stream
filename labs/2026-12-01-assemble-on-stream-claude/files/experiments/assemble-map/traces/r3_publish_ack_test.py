@@ -58,6 +58,19 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-') as temp:
     duplicate = log.append([dict(ack, s='receipt:site-002')])[-1]
     assert not duplicate.accepted and duplicate.code == 611, (duplicate.code, duplicate.reason)
 
+    # c72 is a world-side membership report about another boundary. Confirm
+    # that it lands in the observed projection and cannot itself mutate the
+    # authoritative membership projection that Store Promote owns.
+    reported_membership = append({'R': 'in', 'D': 0, 'M': 0, 'phase': 'instant',
+                                  'rec': destination, 's': 'receipt:site-001',
+                                  'o': 'book:production', 'src': owner})
+    assert reported_membership.c == 72, (reported_membership.c, reported_membership.reason)
+    replayed, _ = log.reader()
+    observed_members = replayed.members['obs'].get('receipt:site-001', {})
+    authoritative_members = replayed.members['auth'].get('receipt:site-001', {})
+    assert 'book:production' in observed_members, observed_members
+    assert 'book:production' not in authoritative_members, authoritative_members
+
     result = {
         'stream_main_commit': commit,
         'reader_revision': 'r3',
@@ -67,6 +80,12 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-') as temp:
         'acknowledgement': {'coordinate': acknowledgement.c, 'entry_position': acknowledgement.pos},
         'acknowledges_targets_capture': capture.pos in ack['ev']['acknowledges'],
         'duplicate_ack_refused_611': duplicate.code == 611,
+        'c72_resultant_membership_report': {
+            'coordinate': reported_membership.c,
+            'entry_position': reported_membership.pos,
+            'observed_membership': sorted(observed_members),
+            'authoritative_membership_unchanged': 'book:production' not in authoritative_members,
+        },
         'scope': 'synthetic reader conformance probe; no Publish effect occurred',
     }
     out = ROOT / 'r3-publish-ack-001'
@@ -75,8 +94,8 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-') as temp:
     page = f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P1 acknowledgement on Stream r3</title><style>
 body{{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-serif}}header{{background:#163b3a;color:white;padding:20px max(20px,calc((100vw - 900px)/2))}}header a{{color:#a7dec4}}main{{max-width:900px;margin:auto;padding:24px}}h1,h2{{font-family:Georgia,serif}}table{{border-collapse:collapse;width:100%;background:white}}th,td{{border:1px solid #d8e0db;padding:10px;text-align:left}}th{{background:#eaf1ec}}.ok{{padding:14px;background:#e7efe9;border-left:4px solid #34866a}}.note{{padding:14px;background:#fff3dc;border-left:4px solid #c47f35}}code{{color:#12675f}}</style>
 <header><a href="./">← Architecture map</a> · <a href="publish-delivery.html">P1 contract probe</a> · <a href="log-volume.html">Volume model</a></header><main><h1>P1 arrival acknowledgement on r3</h1>
-<p class="ok">Reader r3 accepted the synthetic CAPTURE at c{capture.c} (entry #{capture.pos}) and its c{acknowledgement.c} acknowledgement (entry #{acknowledgement.pos}), which targets that capture. Repeating the acknowledgement was refused with 611.</p>
-<table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Stream main revision</td><td><code>{commit[:7]}</code> / reader r3</td></tr><tr><td>Shared conformance vectors</td><td>27/27</td></tr><tr><td>Reader unit tests</td><td>{test_match.group(1)}</td></tr><tr><td>CAPTURE matrix coordinate</td><td>c{capture.c}; entry #{capture.pos}</td></tr><tr><td>Acknowledgement carrier</td><td>c{acknowledgement.c}; entry #{acknowledgement.pos}</td></tr><tr><td>Evidence reference</td><td><code>acknowledges → #{capture.pos}</code></td></tr><tr><td>Duplicate acknowledgement</td><td>Refused with 611</td></tr></tbody></table>
-<h2>Scope</h2><p class="note">This checks reader acceptance of the matrix-position and evidence-link form using synthetic IDs. It does not execute Publish or deliver an artifact. The c10 carrier is only the tested form; the <code>acknowledges</code> evidence kind itself has no assigned coordinate. A-089 still needs the external effect and receipt contract.</p></main></html>'''
+<p class="ok">Reader r3 accepted the synthetic CAPTURE at c{capture.c} (entry #{capture.pos}) and its c{acknowledgement.c} acknowledgement (entry #{acknowledgement.pos}), which targets that capture. Repeating the acknowledgement was refused with 611. It also accepted c{reported_membership.c} as an observed membership report while authoritative membership stayed unchanged.</p>
+<table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Stream main revision</td><td><code>{commit[:7]}</code> / reader r3</td></tr><tr><td>Shared conformance vectors</td><td>27/27</td></tr><tr><td>Reader unit tests</td><td>{test_match.group(1)}</td></tr><tr><td>CAPTURE matrix coordinate</td><td>c{capture.c}; entry #{capture.pos}</td></tr><tr><td>Acknowledgement carrier</td><td>c{acknowledgement.c}; entry #{acknowledgement.pos}</td></tr><tr><td>Evidence reference</td><td><code>acknowledges → #{capture.pos}</code></td></tr><tr><td>Duplicate acknowledgement</td><td>Refused with 611</td></tr><tr><td>c72 membership report</td><td>entry #{reported_membership.pos}; observed projection only; authoritative membership unchanged</td></tr></tbody></table>
+<h2>Scope</h2><p class="note">This checks reader acceptance of the matrix-position and evidence-link form using synthetic IDs. It does not execute Publish or deliver an artifact. The c10 carrier is only the tested form; the <code>acknowledges</code> evidence kind itself has no assigned coordinate. The c72 entry reports resulting membership in observed state; it cannot perform the Store database/CSV/Git promotion. A-089 still needs the external effect and receipt contract.</p></main></html>'''
     (ROOT.parent / 'view' / 'publish-delivery-r3.html').write_text(page, encoding='utf-8')
     print(json.dumps(result, indent=2))
