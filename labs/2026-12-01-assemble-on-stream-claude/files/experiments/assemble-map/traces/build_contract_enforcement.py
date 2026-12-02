@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Build a source/evidence coverage view for the seven confirmed Assemble seams."""
+import csv
+import html
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / 'contract-enforcement-001.csv'
+rows = [
+    {
+        'seam': 'Q2 · exact question approval',
+        'composition': 'c10 claim + c12 revision-scoped grant',
+        'reader_evidence': 'Generic c10 acknowledgement carrier and c12 grant forms are exercised on r3; not this exact review composition.',
+        'assemble_contract': 'Question review is bound to revision/content hash; bundle selection authorization must name the same revision and action.',
+        'domain_evidence': 'preparation-matrix-001: independent question/bundle reviews, stale content and stale review cases pass in a synthetic model.',
+        'open': 'Run the actual review/finalize path with exact hash scope and authority; confirm revision R cannot authorize R+1.',
+        'evidence_level': 'Synthetic domain test + generic r3 forms',
+    },
+    {
+        'seam': 'B1 · bind Preparation Bundle members',
+        'composition': 'c2 bundle identity + c8 per-member admission + c3 cited supersession',
+        'reader_evidence': 'B1 generic c2/c8/c3 accepted on r3; c8 requires a c12 boundary grant. c3 leaves an undefined property value, with history retained.',
+        'assemble_contract': 'Canonical full-document hash; ordered exact question snapshots; duplicate-member refusal; separate bundle review freshness.',
+        'domain_evidence': 'bundle-promotion-001 and preparation-matrix-001 cover hash reproducibility, mutation/reorder staleness, duplicate refusal and independent review freshness.',
+        'open': 'Run service-level composition/review/finalize against the real implementation, including retries and simultaneous revisions.',
+        'evidence_level': 'Synthetic domain tests + generic r3 positions',
+    },
+    {
+        'seam': 'D1 · receive frozen Dispatch artifact',
+        'composition': 'c64 arrival + records evidence link to frozen Dispatch',
+        'reader_evidence': 'r3 accepts a sourced c64 arrival; P1 fixture does not test the Dispatch provenance link or byte transfer.',
+        'assemble_contract': 'Worker verifies Dispatch identity and artifact hash before capture; mismatch is refused; record carries source and provenance.',
+        'domain_evidence': 'dispatch-transfer-001 tests synthetic copy-once, recipient, tamper and same-key conflict guards; no live provider/Mach path.',
+        'open': 'Check exact r3 records-link typing and the real inbox/adopt/arrival lifecycle, including lost or duplicate transport.',
+        'evidence_level': 'Synthetic domain test + adjacent r3 c64',
+    },
+    {
+        'seam': 'J1 · approve proposal against baseline',
+        'composition': 'c10 proposal claim + c12 proposal/baseline grant + commit-time baseline check; c80 is later stage',
+        'reader_evidence': 'Generic c10/c12 pass in other fixtures; no exact J1 claim/grant scope run against r3.',
+        'assemble_contract': 'Grant names exact proposal and baseline hashes; Join rechecks baseline atomically at commit; stage remains distinct from production.',
+        'domain_evidence': 'join-commit-001 passes stale-baseline, changed proposal, missing claim/grant and isolated-stage guards in a synthetic model.',
+        'open': 'Exercise actual proposal review and stage command with a concurrent baseline change; verify no stage is created on refusal.',
+        'evidence_level': 'Synthetic domain test + generic r3 positions',
+    },
+    {
+        'seam': 'S1 · promote stage to owning store',
+        'composition': 'c12 promotion grant + c72 resultant membership report + c3 prior-standing supersession',
+        'reader_evidence': 'r3 c72 changes observed membership only; c12 and c3 generic forms pass in B1. No reader coordinate performs Store writes.',
+        'assemble_contract': 'Store owns DB transaction, ID mapping, export/git recovery, promotion receipt and latest-only rollback; cross-store atomicity is a service protocol.',
+        'domain_evidence': 'bundle-promotion-001 models pre-commit failure, pending exports after commit, idempotent sync and prior standing; not the Store command.',
+        'open': 'Run the bounded service acceptance path on a disposable clone; tie c72 report to the authoritative commit and define report timing while exports are pending.',
+        'evidence_level': 'Synthetic domain harness + r3 c72 state split',
+    },
+    {
+        'seam': 'P1 · release, deliver and acknowledge',
+        'composition': 'c12 artifact-scoped release grant + c64 destination arrival + acknowledges evidence on c10',
+        'reader_evidence': 'r3 accepts c64 then c10 acknowledges; duplicate acknowledgement is refused with 611. Wrong-party rejection and release-scope binding are not negatively exercised here.',
+        'assemble_contract': 'Publish defines the effect, destination identity, request ID and what evidence counts as a receipt; destination owner acknowledges once.',
+        'domain_evidence': 'publish-delivery-001 rejects wrong destination, artifact hash and request ID synthetically; no effect was executed.',
+        'open': 'Specify and test one real adapter effect plus lost-ack reconciliation; decide receipt contents and whether provider lookup is available.',
+        'evidence_level': 'Synthetic domain guards + r3 acknowledgement conformance',
+    },
+    {
+        'seam': 'X1 · retry identical request after uncertain result',
+        'composition': 'No position resolves the protocol; records may carry a stable key and receipt.',
+        'reader_evidence': 'r3 refuses duplicate acknowledgement with 611; this only prevents recording one acknowledgement twice.',
+        'assemble_contract': 'Gateway compares stable request key and payload, returns prior result for an exact replay, and records changed payload as conflict.',
+        'domain_evidence': 'gateway-001 returns applied/replay/key-conflict in a sequential prototype.',
+        'open': 'Make effect and append atomic under concurrent retries; recover lost provider receipts and establish authenticated actor identity.',
+        'evidence_level': 'Sequential protocol prototype; no full reader/service integration',
+    },
+]
+
+fields = list(rows[0])
+with OUT.open('w', encoding='utf-8', newline='') as f:
+    w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
+    w.writeheader()
+    w.writerows(rows)
+
+headers = {
+    'seam': 'Assemble seam', 'composition': 'Confirmed position relationship',
+    'reader_evidence': 'What r3 has demonstrated', 'assemble_contract': 'What the service contract must enforce',
+    'domain_evidence': 'Existing domain probe', 'open': 'Remaining evidence needed',
+    'evidence_level': 'Evidence class',
+}
+thead = ''.join(f'<th>{html.escape(headers[k])}</th>' for k in fields)
+tbody = ''.join('<tr>' + ''.join(f'<td>{html.escape(row[k])}</td>' for k in fields) + '</tr>' for row in rows)
+page = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assemble contract and enforcement coverage</title><style>
+body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-serif}header{background:#163b3a;color:white;padding:20px max(20px,calc((100vw - 1550px)/2))}header a{color:#a7dec4}main{max-width:1600px;margin:auto;padding:24px}h1,h2{font-family:Georgia,serif}.intro{max-width:1000px;color:#425951}.scroll{overflow:auto;background:white;border:1px solid #d8e0db;border-radius:8px}table{border-collapse:collapse;min-width:1500px;width:100%;font-size:13px}th,td{border:1px solid #d8e0db;padding:10px;text-align:left;vertical-align:top}th{background:#eaf1ec;position:sticky;top:0}td:first-child{font-weight:700;color:#12675f;min-width:170px}td:nth-child(2){min-width:190px}td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6){min-width:220px}.note{margin:16px 0;padding:14px;background:#fff3dc;border-left:4px solid #c47f35}.legend{background:#e7efe9;border-left-color:#34866a}</style>
+<header><a href="./">← Architecture map</a> · <a href="compositions.html">Confirmed compositions</a> · <a href="position-enforcement.html">Position enforcement</a> · <a href="log-topology.html">Log topology</a></header><main><h1>Contract and enforcement coverage</h1>
+<p class="intro">This view keeps the owner-confirmed compositions intact and asks what each layer actually enforces. An r3 reader pass proves generic record acceptance and reader state changes. Synthetic service probes test domain rules separately. Neither is evidence that a live Assemble effect ran.</p>
+<p class="note legend"><b>Reading the matrix:</b> confirmed positions are relationships in Assemble’s seam composition. Reader evidence is limited to Stream r3. Domain evidence is source-backed synthetic logic unless the row says otherwise. “Remaining evidence needed” is the next experiment, not a claim that the feature is absent.</p>
+<div class="scroll"><table><thead><tr>'''+thead+'''</tr></thead><tbody>'''+tbody+'''</tbody></table></div>
+<h2>Cross-cutting result</h2><p class="intro">The 128-position matrix provides record shapes and generic reader rules. Assemble still owns content hashes, revision/baseline scope, transport verification, provider effects, database writes, export recovery, retry identity and cross-store coordination. The next ASM-002 closeout should test the lifecycle transitions and failure ordering at those service boundaries before any topology or authority recommendation.</p></main></html>'''
+(ROOT.parent / 'view' / 'contract-enforcement.html').write_text(page, encoding='utf-8')
+print(f'Wrote {OUT} and view/contract-enforcement.html ({len(rows)} seams)')

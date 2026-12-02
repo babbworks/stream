@@ -58,6 +58,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/assemble-128-crosswalk.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_compositions.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_contract_enforcement.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_crosswalk.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_log_volume.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_matrix.py,changes
@@ -65,6 +66,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/bundle-promotion-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/bundle-promotion-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/bundle_promotion_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/contract-enforcement-001.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-authority-001/dispatch-authority-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-authority-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-transfer-001/dispatch-transfer-records.jsonl,changes
@@ -112,6 +114,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/build.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/bundle-promotion.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/compositions.html,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/contract-enforcement.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/crosswalk.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/index.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/join.html,changes

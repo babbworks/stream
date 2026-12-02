@@ -96,6 +96,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/build_contract_enforcement.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/build_crosswalk.py",
       "how": "changes",
       "auto": true
@@ -127,6 +132,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/bundle_promotion_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/contract-enforcement-001.csv",
       "how": "changes",
       "auto": true
     },
@@ -362,6 +372,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/view/compositions.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/contract-enforcement.html",
       "how": "changes",
       "auto": true
     },
