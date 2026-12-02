@@ -67,16 +67,20 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   Reader acceptance, Bundy eligibility and user selection are separate; cites
   pairing is tested, but the authoritative/observed population and promotion
   rule remain open. BQ-01 through BQ-03 were refreshed with this evidence.
+- `notes/bundy-window-open-time-semantics.md` separates replay cutoff,
+  half-open report window and evaluation instant. BQ-50 now tracks endpoint
+  contact, zero-duration source intervals, open age beyond the window, and the
+  time-coordinate guard. A hand case shows closed-only values 12 run-s, 12
+  actor-s (or 6 for one actor), 10 wall-s, peak 2; counting one open span
+  through E instead yields 20, 16 (or 10), 10 and 3. No rule was selected.
 
 ## Next slice
 
-Next, create a written endpoint/open-state and filter-stage analysis: decide
-which cases can be answered from existing fixtures and list alternatives for
-the rest. Then define provisional interpretations of each of the four Bundy
-measures, showing how open intervals, overlapping actors and boundary ties
-affect them. Keep all unresolved choices labeled and make no adoption or code
-change. Continue broader lens review when user steering or the open questions
-call for it.
+Next, hand-check the equality cases `E == begin`, `E == lo`, `begin == hi`,
+and later E with a fixed report window. Then examine Bundy's actor filter and
+actor attribution around handoffs, keeping inclusion of open spans in the
+four measures unresolved. Make no adoption or code change. Continue broader
+lens review when user steering or the open questions call for it.
 
 ## Continuity and limits
 
