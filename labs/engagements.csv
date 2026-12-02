@@ -58,6 +58,9 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gateway-001/assemble-gateway.log.policy.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gateway-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gateway_lab.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-commit-001/join-records.jsonl,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-commit-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join_commit_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/positions-128.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/preparation-matrix-001/preparation-matrix-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/preparation-matrix-001/results.json,changes
@@ -76,6 +79,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/build.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/crosswalk.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/index.html,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/join.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/matrix.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/positions.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/preparation.html,changes

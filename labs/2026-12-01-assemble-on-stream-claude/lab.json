@@ -112,6 +112,21 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/join-commit-001/join-records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/join-commit-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/join_commit_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/positions-128.csv",
       "how": "changes",
       "auto": true
@@ -198,6 +213,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/view/index.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/join.html",
       "how": "changes",
       "auto": true
     },
