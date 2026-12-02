@@ -16,10 +16,19 @@ Handoff for the next agent. The lab is open and unpublished; its work is already
 
 Run everything: `python3 -I kernel/v0.1c/tests/test_laws.py`, then in `reader/python`: `python3 -I run_vectors.py` and `python3 -I -m unittest discover -s tests`. Then `record.py reader check`, `proposal check`, `lab check`.
 
+### Evidence contract follow-up
+
+The lab overlay consolidates all five evidence contracts into one table. The reader tests enumerate
+the 16,384 ordered header pairs and replay one accepted same-target example each for `realises`
+and `under`. Both examples also passed before the refactor. See
+[`HARDENING.md`](files/kernel/v0.1c/HARDENING.md#evidence-contracts) for the results and the
+limits of the header-only counts. This work is available for review through the lab. The reader
+register still identifies r2 as the current revision.
+
 ### Still to do, in this order
 
 1. **Owner decisions needed before code:** F3 (recorder-chosen time deltas move the authority clock; options in `HARDENING.md`) and F4 (does an authorised other-side line post again or only acknowledge; probe in `evidence/notes.jsonl`). Do not change the kernel for either until the owner decides.
-2. **Evidence contracts as one declarative table** in the kernel (they are separate branches in `kernel.py`, `610`/`611`), and a test that no pair of positions is legal both as a continuation and as an evidence link.
+2. **Decide whether shared targets need a spec rule.** The evidence contract table and tests are in the lab overlay. The tests show that `realises` and `under` can share a target with `cites` today. Both checks run, and the field names make the two roles explicit.
 3. **Another review pass** over guards, effects and batches: authority, accounting and replay determinism. Write the failing test and a vector first, as for F1 and F2.
 4. **Associativity tests** for the register's override maps; needs segment summaries, which do not exist yet.
 5. **Unbuilt:** checkpoints at seals; `ownership.for-without-grant = offer`.
