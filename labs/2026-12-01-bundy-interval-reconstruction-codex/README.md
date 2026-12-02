@@ -12,6 +12,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Initial comparison](notes/initial-comparison.md) — historical methods as optional design evidence.
 - [Agent self-observation proposal](notes/agent-self-observation.md) — an opt-in, observable STREAM trace of lens-development work.
 - [Lens data-access choices](notes/lens-data-access.md) — when to replay source logs or reuse reader projections and caches.
+- [Reader–Lens operating model](notes/reader-lens-operating-model.md) — implementation-neutral source/projection boundaries, access modes, lens demand map, cache rules, operating modes, and prioritized experiments. It explicitly keeps detailed Bundy mechanics open.
 
 ## What was done
 
@@ -91,3 +92,21 @@ Bundy formulas have not been adopted; the next check is to rerun the same
 25 tests against an explicit reader occurrence-time field. The method record
 from round 2 is historical; its reader version and test counts are superseded
 by this compatibility check.
+
+## Reader–Lens operating model and remaining Bundy mechanics
+
+The lab now has an implementation-neutral model of source evidence, validated
+Reader interpretations, snapshots, shared projections, disposable caches and
+live access. It maps the current lens register to candidate data demands and
+separates paced human playback from live service and unpaced benchmarks. The
+model is exploratory; it does not define a Reader API or select lens methods.
+
+This broader model does not close Bundy's detailed design. Pair identity and
+eligibility, event-time continuity, corrections/refusals, endpoint and
+clipping rules, actor-time attribution, filter stages and incremental update
+conditions still need distinguishing cases and explicit expected answers.
+These are tracked separately as BQ-27, with the occurrence-time trace first.
+The next experiments can proceed without kernel or Reader code changes by
+documenting traces and answer-key fixtures against existing logs and fixtures.
+No agent activity recording has started, and playback is not benchmark
+evidence.

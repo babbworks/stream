@@ -54,6 +54,7 @@ lab,ref,how
 2026-12-01-bundy-interval-reconstruction-codex,file:experiments/bundy-projection/incremental.py,changes
 2026-12-01-bundy-interval-reconstruction-codex,file:experiments/bundy-projection/test_bundy.py,changes
 2026-12-01-bundy-interval-reconstruction-codex,file:experiments/bundy-projection/test_incremental.py,changes
+2026-12-01-bundy-interval-reconstruction-codex,lab:2026-12-01-bundy-interval-reconstruction-codex,changes
 2026-12-01-mixed-synthetic-stream-workload-codex,file:reader/python/stream01b/kernel.py,uses
 2026-12-01-mixed-synthetic-stream-workload-codex,file:experiments/mixed-workload/README.md,changes
 2026-12-01-mixed-synthetic-stream-workload-codex,file:experiments/mixed-workload/build_cases.py,changes
