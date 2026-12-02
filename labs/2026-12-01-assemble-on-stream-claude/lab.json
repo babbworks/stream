@@ -20,6 +20,22 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/publish-delivery-001/records.jsonl",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/publish-delivery.html",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/bundle-promotion-001/records.jsonl",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/bundle-promotion.html",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -46,6 +62,21 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/build_matrix.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/bundle-promotion-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/bundle-promotion-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/bundle_promotion_test.py",
       "how": "changes",
       "auto": true
     },
@@ -175,6 +206,21 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/publish-delivery-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/publish-delivery-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/publish_delivery_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/release_note.py",
       "how": "changes",
       "auto": true
@@ -220,6 +266,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/view/bundle-promotion.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/view/compositions.html",
       "how": "changes",
       "auto": true
@@ -251,6 +302,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/view/preparation.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/publish-delivery.html",
       "how": "changes",
       "auto": true
     },
