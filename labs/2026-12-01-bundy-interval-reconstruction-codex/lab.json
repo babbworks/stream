@@ -16,6 +16,10 @@
       "how": "uses"
     },
     {
+      "ref": "lab:2026-12-01-bundy-interval-reconstruction-codex",
+      "how": "changes"
+    },
+    {
       "ref": "file:experiments/bundy-projection/README.md",
       "how": "changes",
       "auto": true
@@ -89,10 +93,6 @@
       "ref": "file:experiments/bundy-projection/test_incremental.py",
       "how": "changes",
       "auto": true
-    },
-    {
-      "ref": "lab:2026-12-01-bundy-interval-reconstruction-codex",
-      "how": "changes"
     }
   ]
 }
