@@ -84,6 +84,18 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/publish_receipt_test.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/publish-receipt-001/records.jsonl",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/publish-receipt-001/results.json",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -279,7 +291,32 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/log-topology-failure-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log-topology-failure-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log-topology-failure-002/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log-topology-failure-002/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/log-volume-001.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log_topology_failure_test.py",
       "how": "changes",
       "auto": true
     },
@@ -559,15 +596,15 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/traces/publish_receipt_test.py",
+      "ref": "file:experiments/assemble-map/traces/log_topology_failure_test.py",
       "how": "tests"
     },
     {
-      "ref": "file:experiments/assemble-map/traces/publish-receipt-001/records.jsonl",
+      "ref": "file:experiments/assemble-map/traces/log-topology-failure-002/records.jsonl",
       "how": "demonstrates"
     },
     {
-      "ref": "file:experiments/assemble-map/traces/publish-receipt-001/results.json",
+      "ref": "file:experiments/assemble-map/traces/log-topology-failure-002/results.json",
       "how": "demonstrates"
     }
   ]
