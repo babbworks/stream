@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Frozen Dispatch transfer · Assemble matrix test</title>
+<style>
+body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.55 system-ui,sans-serif}header{background:#163b3a;color:white;padding:24px max(20px,calc((100vw - 1050px)/2))}header a{color:#a7dec4}main{max-width:1050px;margin:auto;padding:24px}h1,h2{font-family:Georgia,serif}.box{background:white;border:1px solid #d8e0db;border-radius:8px;padding:16px;margin:12px 0}.c{font:700 22px ui-monospace,monospace;color:#12675f}.tuple{font:13px ui-monospace,monospace;color:#52635c}.table{border-collapse:collapse;width:100%;background:white}.table th,.table td{border:1px solid #d8e0db;padding:9px;text-align:left;vertical-align:top}.table th{background:#eaf1ec}.pass{color:#176b58;font-weight:bold}.gap{color:#9b3c27;font-weight:bold}.small{font-size:13px;color:#687770}code{background:#eef1ed;padding:2px 4px}
+</style>
+<header><a href="./">← Architecture map</a> · <a href="matrix.html">128-position matrix</a> · <a href="authorization.html">Assignment/permission test</a> · <a href="preparation.html">Question/bundle test</a></header>
+<main><h1>Frozen Dispatch: membership, claims and transfer effects</h1>
+<p>This next trace follows the frozen Dispatch payload into its transfer envelope. It uses coordinates only where their relationships fit the documented records, and leaves the external file effect unassigned where conservation/idempotence is not defined by the matrix.</p>
+<section class="box"><div class="c">c=8</div><p class="tuple">frame · sign · fact · other · in · into</p><p>Candidate for the frozen Dispatch's actual membership: exact question revisions, recipe, scope and linked preparation revision are included as hash-bound members. The coordinate does not supply the hash verification; the native contract does.</p></section>
+<section class="box"><div class="c">c=10</div><p class="tuple">frame · sign · fact · other · is · into</p><p>Candidate for attributed claims about the Dispatch: an envelope states the Dispatch ID/hash, recipient, scope, window, budget and input hashes. Comparing the claims to the pinned bytes verifies equality; the actor label alone does not authenticate who made the claim.</p></section>
+<h2>Persistent record test</h2><table class="table"><thead><tr><th>Attempt</th><th>Input</th><th>Result</th></tr></thead><tbody>
+<tr><td>First publish</td><td>Exact Dispatch and envelope, intended worker, matching fixture file hashes</td><td class="pass">One publication receipt</td></tr>
+<tr><td>Retry with same execution identity and payload</td><td>Simulates an uncertain/lost reply</td><td class="pass">Reuses the original receipt</td></tr>
+<tr><td>Wrong worker</td><td>Envelope recipient differs from receiver</td><td class="gap">Refused</td></tr>
+<tr><td>Tampered recipe bytes</td><td>Hash differs from frozen envelope</td><td class="gap">Refused</td></tr>
+<tr><td>Changed approval text under same identity</td><td>Same execution key, changed payload</td><td class="gap">Conflict; no second publication</td></tr>
+<tr><td>Publish/copy effect as a matrix relation</td><td>Artifacts are copied; no conserved-unit law is stated</td><td class="gap">Unassigned</td></tr>
+</tbody></table>
+<p>The envelope's approval statement remains an attributed claim, not proof of identity or current Mach authorization. Execution approval is separately checked against the actual Mach run. Likewise, external file publication is not automatically a <code>to</code> quantity: that relation needs a declared unit and conservation rule.</p>
+<p class="small">Trace: <code>experiments/assemble-map/traces/dispatch-transfer-001/dispatch-transfer-records.jsonl</code>; result: <code>experiments/assemble-map/traces/dispatch-transfer-001/results.json</code>. Sources: <code>reference/autos/docs/dispatch-transfer.md</code> and <code>reference/make/docs/regional-routing.md</code>, sanitized imported snapshot captured 2026-12-01. This fixture test does not use GitHub, a live provider, credentials or a Mach API.</p>
+</main></html>

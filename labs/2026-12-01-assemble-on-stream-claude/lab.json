@@ -12,14 +12,6 @@
   "removed": [],
   "engages": [
     {
-      "ref": "file:experiments/assemble-map/traces/gaps_test.py",
-      "how": "tests"
-    },
-    {
-      "ref": "file:experiments/assemble-map/traces/gaps-001/records.jsonl",
-      "how": "demonstrates"
-    },
-    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -55,7 +47,22 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/dispatch-transfer-001/dispatch-transfer-records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/dispatch-transfer-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/dispatch_authority_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/dispatch_transfer_test.py",
       "how": "changes",
       "auto": true
     },
@@ -211,6 +218,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/view/template.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/transfer.html",
       "how": "changes",
       "auto": true
     },
