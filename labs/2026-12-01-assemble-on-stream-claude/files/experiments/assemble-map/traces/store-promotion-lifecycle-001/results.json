@@ -1,5 +1,5 @@
 {
-  "scope": "synthetic S1 ordering model using invented identifiers; no Assemble service or real data ran",
+  "scope": "synthetic S1 ordering model using invented identifiers; one illustrative log namespace shows order, not topology; no Assemble service or real data ran",
   "confirmed_position_order": [
     "c12",
     "c72",

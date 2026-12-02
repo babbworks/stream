@@ -5,7 +5,8 @@
 show a synthetic failure-order model for the owner-confirmed c12 → c72 → c3
 composition. All identifiers and hashes are invented. This is a proposed
 adapter/recovery contract for review, not an approved Pack rule or deployment
-recommendation.
+recommendation. The fixture uses one illustrative log namespace to show
+position order; it does not choose the shared or grouped topology.
 
 ## Native service source inspected
 

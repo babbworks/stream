@@ -126,7 +126,7 @@ for row in scenarios:
     row['stage_receipt'] = STAGE
 
 result = {
-    'scope': 'synthetic S1 ordering model using invented identifiers; no Assemble service or real data ran',
+    'scope': 'synthetic S1 ordering model using invented identifiers; one illustrative log namespace shows order, not topology; no Assemble service or real data ran',
     'confirmed_position_order': ['c12', 'c72', 'c3'],
     'checks': {
         'pre_commit_failure_has_no_effect_or_result_records': True,
