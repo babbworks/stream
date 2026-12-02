@@ -24,6 +24,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Lens-demand manifest sketch](notes/lens-demand-manifest-sketch.md) — a research-only declaration shape that separates semantic requirements, serving preferences, common filter vocabulary, method dials and presentation.
 - [Manifest evaluation](notes/lens-demand-manifest-evaluation.md) — field-by-field comparison across Bundy, Board, Sessions and Shewhart, plus candidate common result basis and cache invalidation cases.
 - [Occurrence-time trace](notes/occurrence-time-trace.md) — decoded round-14 fixture values, candidate event-time calculation, Reader output comparison and unresolved anchor/refusal edge cases.
+- [Bundy rule coverage matrix](notes/bundy-rule-coverage-matrix.md) — what the existing experiment tests, what its code currently does, and which method decisions remain open.
 
 ## What was done
 

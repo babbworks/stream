@@ -60,13 +60,18 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   fixture and multi-day anchors, and lists the still-unknown reset, refusal,
   batch and overflow rules. BQ-04 and BQ-27 point to those findings; this is
   hand analysis, not a reader test or a selected spec rule.
+- `notes/bundy-rule-coverage-matrix.md` audits the existing candidate code and
+  25 tests by design topic, tracked under BQ-48. It separates fixture-pinned
+  behavior from provisional implementation choices and uncovered cases.
 
 ## Next slice
 
-Review the occurrence-time trace with the owner before any spec/method choice.
-Continue with Bundy's cites/eligibility and correction/refusal distinctions
-as written expected-answer tables, still without changing Reader/kernel code.
-Then resume lens-specific work according to the register and user steering.
+Use the coverage matrix to work Bundy's remaining questions in dependency
+order: evidence-part/eligibility and citations; endpoint/open-state behavior;
+open-versus-closed measure definitions; then correction/promotion. Create
+answer-key examples for unresolved rules and mark exactly which need owner or
+spec decisions. Continue without Reader/kernel code changes; resume broader
+lens passes as user steering and Bundy readiness warrant.
 
 ## Continuity and limits
 
