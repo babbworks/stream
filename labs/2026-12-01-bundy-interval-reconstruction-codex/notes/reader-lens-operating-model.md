@@ -77,6 +77,9 @@ free to plan how to serve it:
 8. **Result provenance:** method identity, input log/prefix digests, Reader and
    spec identity, parameters, evaluation time, coverage, and references back
    to contributing source evidence.
+9. **Access boundary:** authorized source/log scope and the policy/authority
+   basis under which the result was produced. This is distinct from the lens's
+   selectable actor/object filters.
 
 This is a design checklist, not a proposed wire format. General user filters
 and lens-specific dials belong to consumers of the same semantic controls;
@@ -101,6 +104,14 @@ portion. A moving “now” changes open-age or live status even when the source
 prefix does not change. If a budget stops work, return an explicit partial
 result and covered prefix; never label an incomplete cache exact. Cache entries
 may be evicted at any time, and consumers should be able to recompute them.
+
+Authorization scope is separate from a user's lens filters. A view filter may
+choose which authorized records contribute to a result; it must not serve as
+the security boundary. In multi-log or multi-machine use, shared projections
+and cache entries can be reused only across compatible visibility scopes.
+Grant/revocation or redaction changes may require invalidation even when the
+log prefix is unchanged. If an access boundary hides evidence needed by a
+lens, report limited coverage rather than treating hidden records as absent.
 
 Potential Reader preparation should be demand-led. Replaying once to build
 small shared, commonly useful structures can avoid repeating parsing and

@@ -45,6 +45,7 @@ scope:
   logs: <set or saved selection>
   prefix: <per-log cutoff or explicit live tail>
   time: <coordinate, range, zone/calendar, evaluation instant>
+  visibility: <authorized source scope and authority/policy basis>
 selection:
   eligibility: <before reconstruction>
   reconstruction: <history needed to derive correct outputs>
@@ -201,6 +202,8 @@ A candidate result basis includes:
 5. time coordinate, timezone/calendar rules and evaluation instant if used;
 6. supplemental source identity/version/validity/mapping;
 7. result coverage and whether it is exact, partial, stale or unsupported.
+8. authorization/visibility scope and policy basis; a view filter is not an
+   access-control boundary.
 
 The cache key need not expose every field as a string, but reuse must respect
 them. Any field that changes the answer belongs in result basis. Memory/work

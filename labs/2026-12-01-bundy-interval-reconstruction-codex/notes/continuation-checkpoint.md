@@ -49,21 +49,30 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   `notes/lens-demand-manifest-sketch.md`, with BQ-43/BQ-44. It separates
   semantic requirements from service preferences and presentation, and
   demonstrates filter stages for Bundy, Sessions and an external-baseline case.
+- BQ-45 now tracks access scope separately from user filters: shared caches
+  must respect authorization/policy basis, and hidden evidence must not be
+  mistaken for absent evidence.
+- `notes/lens-demand-manifest-evaluation.md` compares the draft fields across
+  Bundy, Board, Sessions and Shewhart, with BQ-46/BQ-47 for the remaining
+  common-envelope and invalidation questions. It recommends a compact shared
+  basis and lens-owned demand details, without freezing a schema.
 
 ## Next slice
 
 Review the full family map and detailed notes together for omissions or
-overclaims, then fill/classify the manifest for Board and Shewhart alongside
-the partial Bundy/Sessions examples. Resolve which fields are genuinely
-cross-cutting and which are lens-specific; do not turn the sketch into a
-schema. Maintain the active question register, lab-check, commit and push each
-bounded slice. Leave the detailed Bundy method work queued in BQ-27 until the
-occurrence-time trace and distinguishing fixtures are next on priority.
+overclaims. Then take the first concrete experimental slice: construct the
+round-14 occurrence-time trace table and a minimal answer-key fixture from
+existing v0.1b evidence, without changing Reader/kernel code. This is the
+highest-dependency Bundy question and tests the manifest's time/provenance
+fields. Continue to retain later lens review questions in the register.
 
 ## Continuity and limits
 
-No further approval is needed for local research, note edits, the lab check,
-commits, or pushing this branch under the existing authorization. This
-checkpoint supports resuming from the next slice; it does not guarantee the
-host can run continuously while the user is away, or that a quota reset will
-automatically start a new execution. Resume from this file if execution stops.
+No further approval is needed for local research, note edits, the lab check or
+commits. The branch has been pushed through the latest completed slice. The
+restricted sandbox may still require a network escalation for a future push;
+batch local commits and push at review boundaries to avoid interrupting each
+slice. This checkpoint supports resuming from the next slice; it does not
+guarantee the host can run continuously while the user is away, or that a
+quota reset will automatically start a new execution. Resume from this file
+if execution stops.
