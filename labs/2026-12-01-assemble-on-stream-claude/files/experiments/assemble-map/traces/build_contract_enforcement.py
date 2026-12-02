@@ -48,8 +48,8 @@ rows = [
         'composition': 'c12 promotion grant + c72 resultant membership report + c3 prior-standing supersession',
         'reader_evidence': 'r3 c72 changes observed membership only; c12 and c3 generic forms pass in B1. No reader coordinate performs Store writes.',
         'assemble_contract': 'Store owns DB transaction, ID mapping, export/git recovery, promotion receipt and latest-only rollback; cross-store atomicity is a service protocol.',
-        'domain_evidence': 'bundle-promotion-001 models pre-commit failure, pending exports after commit, idempotent sync and prior standing; not the Store command.',
-        'open': 'Run the bounded service acceptance path on a disposable clone; tie c72 report to the authoritative commit and define report timing while exports are pending.',
+        'domain_evidence': 'bundle-promotion-001 models Store failures; store-promotion-lifecycle-001 models a lost c72/c3 append, promotion-ID reconciliation and pending exports. Both are synthetic, not Store command runs.',
+        'open': 'Owner decision: should c72 report the authoritative DB commit before CSV/Git converge? Then validate reconciliation against Store history on disposable state.',
         'evidence_level': 'Synthetic domain harness + r3 c72 state split',
     },
     {
@@ -88,7 +88,7 @@ thead = ''.join(f'<th>{html.escape(headers[k])}</th>' for k in fields)
 tbody = ''.join('<tr>' + ''.join(f'<td>{html.escape(row[k])}</td>' for k in fields) + '</tr>' for row in rows)
 page = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assemble contract and enforcement coverage</title><style>
 body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-serif}header{background:#163b3a;color:white;padding:20px max(20px,calc((100vw - 1550px)/2))}header a{color:#a7dec4}main{max-width:1600px;margin:auto;padding:24px}h1,h2{font-family:Georgia,serif}.intro{max-width:1000px;color:#425951}.scroll{overflow:auto;background:white;border:1px solid #d8e0db;border-radius:8px}table{border-collapse:collapse;min-width:1500px;width:100%;font-size:13px}th,td{border:1px solid #d8e0db;padding:10px;text-align:left;vertical-align:top}th{background:#eaf1ec;position:sticky;top:0}td:first-child{font-weight:700;color:#12675f;min-width:170px}td:nth-child(2){min-width:190px}td:nth-child(3),td:nth-child(4),td:nth-child(5),td:nth-child(6){min-width:220px}.note{margin:16px 0;padding:14px;background:#fff3dc;border-left:4px solid #c47f35}.legend{background:#e7efe9;border-left-color:#34866a}</style>
-<header><a href="./">← Architecture map</a> · <a href="compositions.html">Confirmed compositions</a> · <a href="position-enforcement.html">Position enforcement</a> · <a href="log-topology.html">Log topology</a></header><main><h1>Contract and enforcement coverage</h1>
+<header><a href="./">← Architecture map</a> · <a href="compositions.html">Confirmed compositions</a> · <a href="position-enforcement.html">Position enforcement</a> · <a href="store-promotion-lifecycle.html">S1 failure order</a> · <a href="log-topology.html">Log topology</a></header><main><h1>Contract and enforcement coverage</h1>
 <p class="intro">This view keeps the owner-confirmed compositions intact and asks what each layer actually enforces. An r3 reader pass proves generic record acceptance and reader state changes. Synthetic service probes test domain rules separately. Neither is evidence that a live Assemble effect ran.</p>
 <p class="note legend"><b>Reading the matrix:</b> confirmed positions are relationships in Assemble’s seam composition. Reader evidence is limited to Stream r3. Domain evidence is source-backed synthetic logic unless the row says otherwise. “Remaining evidence needed” is the next experiment, not a claim that the feature is absent.</p>
 <div class="scroll"><table><thead><tr>'''+thead+'''</tr></thead><tbody>'''+tbody+'''</tbody></table></div>

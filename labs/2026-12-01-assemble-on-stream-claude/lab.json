@@ -356,6 +356,21 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/store-promotion-lifecycle-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/store-promotion-lifecycle-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/store_promotion_lifecycle_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/view/authorization.html",
       "how": "changes",
       "auto": true
@@ -442,6 +457,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/view/seams.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/store-promotion-lifecycle.html",
       "how": "changes",
       "auto": true
     },
