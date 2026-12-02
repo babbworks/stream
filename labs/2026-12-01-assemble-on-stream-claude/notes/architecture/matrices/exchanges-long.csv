@@ -1,0 +1,81 @@
+from,to,count,contracts
+C-ABC,C-ABC,1,abc123-plan/v1
+C-ABC,C-MAKE,2,ABC-to-MAKE handoff | ABC/MAKE native work request and preparation contracts
+C-ABC,C-OPERATIONS,1,ABC provider connection declaration
+C-ABC,C-OPERATOR,1,abc-export/v1
+C-ABC,C-OPERATOR-INDEX,1,abc-export/v1
+C-ABC,C-WORK,1,(no contract)
+C-AUTOS,C-ABC,1,assemble-operator-exchange/v1
+C-AUTOS,C-AUTOS,1,Autos assignment transfer envelope
+C-AUTOS,C-MACH,1,Autos deployment
+C-AUTOS,C-MAKE,3,(no contract) | assemble-operator-exchange/v1
+C-AUTOS,C-MAKE-DISPATCH,1,Autos assignment transfer envelope; autos-dispatch-job/v1
+C-AUTOS,C-OPERATIONS,2,(no contract) | autos-plan/v1
+C-AUTOS,C-SERVICE-DATA,1,Autos system manifest
+C-BAY-LOG,C-MAKE-NARRATIVES,1,make-issue-item-decision-plan/v1
+C-BAY-LOG,C-OPERATIONS,1,(no contract)
+C-INTEL-STORE,C-SERVICE-DATA,1,(no contract)
+C-MACH,C-MACH-ACTIVITY,1,assemble.activity/v1
+C-MACH,C-MAKE,1,(no contract)
+C-MACH,C-OPERATIONS,3,(no contract) | assemble.activity/v1
+C-MACH-ACTIVITY,C-OPERATIONS,2,assemble.activity/v1
+C-MACHINE-FLOWS,C-MAKE,1,handoff v0
+C-MAKE,C-ABC,4,(no contract) | Contract Modification Request path | question-bank contract (proposed)
+C-MAKE,C-INTEL-STORE,1,Plan 29 store promote preview/apply on plan hash
+C-MAKE,C-MACH,2,(no contract)
+C-MAKE,C-MACHINE-FLOWS,1,handoff v0
+C-MAKE,C-MAKE-DISPATCH,1,(no contract)
+C-MAKE,C-MAKE-REVIEW,1,(no contract)
+C-MAKE,C-OPERATIONS,4,(no contract) | Operations service v1 (also written ww-operations-v1) | Scoped operations request/receipt contracts | operations-service/v1
+C-MAKE,C-OPERATOR,1,make-service/v1
+C-MAKE,C-OPERATOR-INDEX,1,make-export/v1
+C-MAKE,C-SITESICAL,1,Sitesical projection of Assemble
+C-MAKE,C-WORK,1,(no contract)
+C-MAKE,C-WORKWARRIOR,1,(no contract)
+C-MAKE-DISPATCH,C-MACH,2,mach v0 (final v1 pending) | native frozen Dispatch schema 1
+C-MAKE-DISPATCH,C-MAKE-NEWS-RESEARCHER,1,make-service/v1; frozen Dispatch schema 1
+C-MAKE-DISPATCH,C-MAKE-REVIEW,1,regional-harness/v1
+C-MAKE-JOIN,C-BAY-LOG,1,MAKE native Bay event kinds
+C-MAKE-JOIN,C-MAKE,1,Join proposal and authorization
+C-MAKE-JOIN,C-MAKE-JOIN,2,join-service v1 | make-bay-event/v1
+C-MAKE-JOIN,C-PUBLISH,2,desk-edition/v1 | make-bay-event/v1; make-artifact-index/v2
+C-MAKE-JOIN,C-RECORDS,1,(no contract)
+C-MAKE-NARRATIVES,C-OPERATOR,1,make-artifact-index/v2
+C-MAKE-NEWS-RESEARCHER,C-MAKE-DISPATCH,1,(no contract)
+C-MAKE-NEWS-RESEARCHER,C-MAKE-JOIN,2,assemble.fetch-article-link/v2
+C-MAKE-NEWS-RESEARCHER,C-MAKE-REVIEW,1,regional-harness/v1
+C-MAKE-NEWS-RESEARCHER,C-OPERATIONS,3,(no contract) | assemble.activity/v1
+C-MAKE-OPERATIONS-ADAPTER,C-OPERATIONS,1,operations-service/v1
+C-MAKE-PREPARATION,C-MAKE-DISPATCH,3,MAKE native preparation/recipe contracts | assemble-basics-selection/v1 | native frozen Dispatch schema 1
+C-MAKE-REVIEW,C-MAKE,1,(no contract)
+C-MAKE-REVIEW,C-MAKE-JOIN,2,(no contract) | join-service/v1; exact native Join authorization schema 1
+C-MAKE-REVIEW,C-TASKTIVITY,1,assemble-basics-assessment/v1
+C-OPERATIONS,C-ABC,1,ABC provider connection declaration
+C-OPERATIONS,C-TASKTIVITY,5,(no contract) | Tasktivity and Operations contract | tasktivity-service/v1
+C-OPERATIONS,C-WORKWARRIOR,1,(no contract)
+C-OPERATOR,C-ABC,1,abc123-plan/v1
+C-OPERATOR,C-MAKE,1,operator-make-request/v1
+C-OPERATOR,C-MAKE-PREPARATION,1,make-preparation-request/v1
+C-OPERATOR,C-TASKTIVITY,1,tasktivity-service/v1
+C-PUBLISH,C-MAKE-JOIN,1,dependencies.csv: reviewed edition export
+C-PUBLISH,C-PUBLISH,1,desk-edition/v1
+C-PUBLISH,C-RECORDS,1,(no contract)
+C-PUBLISH,C-SITESICAL,1,desk-edition/v1
+C-PUBLISH,C-WORK,1,internal publication target (proposed)
+C-REPOS,C-WORK-PUBLIC-EXPORT,1,make-private-identifiers/v1
+C-SERVICE-DATA,C-AUTOS,1,autos-plan/v1
+C-SITESICAL,C-MAKE,1,(no contract)
+C-TASKTIVITY,C-ISSUES,2,(no contract)
+C-TASKTIVITY,C-MAKE,1,tasktivity-basics-handoff/v1
+C-TASKTIVITY,C-MAKE-PREPARATION,2,assemble-basics-selection/v1 | tasktivity-basics-handoff/v1
+C-TASKTIVITY,C-OPERATIONS,2,Operations service v1 | operations-service/v1
+C-TASKTIVITY,C-SERVICE-DATA,1,tasktivity-export/v1
+C-WORK,C-ABC,1,(no contract)
+C-WORK,C-AUTOS,2,(no contract) | work-integration-lock/v1
+C-WORK,C-MAKE-NEWS-RESEARCHER,1,(no contract)
+C-WORK,C-SERVICE-DATA,1,(no contract)
+C-WORKWARRIOR,C-ISSUES,1,(no contract)
+C-WORKWARRIOR,C-OPERATIONS,2,Operations service v1 | operations-service/v1
+C-WORKWARRIOR,C-WORKWARRIOR,1,(no contract)
+C-WW-STREAM,C-OPERATIONS,1,(no contract)
+C-ZAKO,C-SITESICAL,1,ZAKO codebook and wire conventions

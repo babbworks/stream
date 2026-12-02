@@ -1,0 +1,209 @@
+record,id,owner,writers,readers,store_format,revision_rule
+question (Q) native kind,REC-B-001,C-MAKE,,,not stated in these files (native profile; content at external pointer),revisioned (supersedes link; source_question; stale snapshots exposed)
+goal (G) native kind,REC-B-002,C-MAKE,,,not stated in these files (native profile; content at external pointer),not stated
+service (S) native kind,REC-B-003,C-MAKE,,,not stated in these files (native profile; content at external pointer),not stated
+unit (U) native kind,REC-B-004,C-MAKE,,,not stated in these files (native profile; content at external pointer),not stated
+repo (R) native kind (pointer only),REC-B-005,C-MAKE,,,not stated in these files (native profile; content at external pointer),not stated
+dataset (D) native kind (pointer only),REC-B-006,C-MAKE,,,not stated in these files (native profile; content at external pointer),not stated
+bay (B) native kind: time-limited accumulation branch,REC-B-007,C-MAKE-JOIN,,,not stated in these files (native profile; content at external pointer),not stated
+dispatch (DP) native kind,REC-B-008,C-MAKE-DISPATCH,,,not stated in these files (native profile; content at external pointer); manifest and sha256 fields,immutable once frozen; changed occurrence inputs create a new attempt
+digest (DG) native kind,REC-B-009,C-MAKE-REVIEW,,,not stated in these files (native profile; content at external pointer); manifest and sha256 fields,not stated
+join (JN) native kind: review record pointing to an exact change proposal,REC-B-010,C-MAKE-JOIN,,,not stated in these files (native profile; content at external pointer); manifest and sha256 fields,bound to proposal bytes
+bundle_request (BR) native kind,REC-B-011,C-MAKE-PREPARATION,,,not stated in these files (native profile; content at external pointer); original text at immutable external artifact,immutable original (original text and actor preserved)
+preparation_bundle (PB) native kind,REC-B-012,C-MAKE-PREPARATION,,,not stated in these files (native profile; content at external pointer); revisioned composition content at external artifact pointers,revisioned composition; comments anchored to exact revision/hash
+ABC original capture,REC-B-013,C-ABC,,,ABC native store (format not stated),immutable original apart from interpretation
+"ABC organizational record (entity, arrangement, mandate, contract, decision)",REC-B-014,C-ABC,,,"ABC native transactions (events, receipts); format not stated",revisioned; events and receipts retained
+capture starting point entry family,REC-B-015,C-ABC,,,JSON (inside general.spec.json),regenerated
+execution journal and checkpoints,REC-B-016,C-MAKE-NEWS-RESEARCHER,,,not stated,"appended attempts, actions, reservations, outcomes"
+sealed execution report and arrival,REC-B-017,C-MAKE-NEWS-RESEARCHER,,,packet plus artifact manifest (file layout not stated),sealed (immutable)
+"record-level review decisions (record, field-evidence, identity, editorial)",REC-B-018,C-MAKE-REVIEW,,,not stated,decision per exact target and revision
+Join request (propose-only),REC-B-019,C-MAKE-JOIN,,,not stated,bound to digest lineage
+Join proposal and exact authorization,REC-B-020,C-MAKE-JOIN,,,machine-readable writes plus readable review; format not stated,bound to reviewed bytes; changed baseline needs renewed proposal
+staged bay (information Join),REC-B-021,C-MAKE-JOIN,,,"filesystem: staged CSVs, local SQLite mirror, provenance, receipts",new separate state per stage; replay checks output hashes
+deferred output pool,REC-B-022,C-MAKE-JOIN,,,not stated,retained explicitly when no approved adapter
+reviewed regional edition export / Desk export,REC-B-023,C-PUBLISH,,,not stated,read projection; fingerprint verified
+"edition (draft, review, release)",REC-B-024,C-MAKE-REGIONAL-NEWS,,,not stated,versioned releases; corrections retain original
+Operator Index export (records-named),REC-B-025,C-OPERATOR-INDEX,,,export files; contract assemble-record-export/v1 / assemble-record-index/v1,regenerated read projection; stale or missing exports shown honestly
+Service Data checkpoint / selected export,REC-B-026,C-SERVICE-DATA,,,private repository of content-addressed objects; bulk spatial data outside Git,versioned consistent copies
+"operations request, assignment, attempt, event, receipt",REC-B-027,C-OPERATIONS,,,not stated,replay keeps original basis; appended events
+stream actor event and lens,REC-B-028,C-WW-STREAM,,,append-only,appended
+technical agreement observation,REC-B-029,C-OPS-TELEMETRY,,,not stated,bound to exact agreement revision and check
+installation provenance receipt,REC-B-030,C-AUTOS,,,receipt (format not stated),one per installation; installed vs checkout revision kept distinct
+component specification bundle (eight resources),REC-B-031,C-ASSEMBLE-SPECS,,,"JSON files (component, terms, interfaces, commands, layout, reconstruction, evidence) plus README.md",edited in place in owner repo; collected copies regenerated and hashed
+registry and collection lock,REC-B-032,C-ASSEMBLE-SPECS,,,"JSON (registry.json, collection-lock.json)",explicit set of new source_revision for update
+general specification (generated master),REC-B-033,C-ASSEMBLE-SPECS,,,"GENERAL-SPEC.md plus general.spec.json (generated), REFERENCE.md, GLOSSARY.md",regenerated; never hand-edited
+organization profile and effective specification,REC-B-034,C-ASSEMBLE-SPECS,,,JSON (profile.json; effective spec with difference ledger),add or replace by dictionary path; baseline unchanged
+extension manifest,REC-B-035,C-ASSEMBLE-EXTENSION,,,JSON (extension.json),versioned; incompatible changes need new version
+spatial output classes (proposed),REC-B-036,C-SPATIAL-WORK,,,typed artifact manifest (format not stated),content-addressed
+WORK decision register / handoff / registers,REC-B-037,C-WORK,,,not stated,not stated
+Bundle Request,REC-C1-001,C-MAKE-PREPARATION,C-MAKE-PREPARATION,C-MAKE-PREPARATION,immutable external artifact,immutable original request and actor
+Preparation Bundle,REC-C1-002,C-MAKE-PREPARATION,C-MAKE-PREPARATION,C-MAKE-PREPARATION C-MAKE-DISPATCH,profile and external composition artifacts,revisioned composition and prior profile backups
+Native question request receipt,REC-C1-003,C-MAKE,C-MAKE,C-OPERATOR,JSON file,recover identical request receipt
+Issue item decision,REC-C1-004,,,,append-only Bay journal,append; supersede earlier decisions
+Question adjustment context,REC-C1-005,C-MAKE,C-MAKE,,per-question JSONL,append-only hash-linked chain
+Preparation review receipt,REC-C1-006,C-MAKE,C-MAKE,C-OPERATOR,native review receipt,historical receipt; replay recovers original
+Bay lifecycle event,REC-C1-007,C-MAKE,C-MAKE,,per-Bay JSONL,append-only hash-linked journal
+Narrative artifact index,REC-C1-008,C-MAKE,C-MAKE,,JSON index and Markdown narratives,superseding artifacts retain earlier lineage
+Gap register,REC-C1-009,C-MAKE,C-MAKE,,SQLite,ingest derived sightings; retain explicit closures and parkings
+Performance ledger,REC-C1-010,C-MAKE,C-MAKE,,SQLite,derived from digest execution reports; unchanged reports skipped and changed reports refused
+Dispatch profile,REC-C1-011,C-MAKE-DISPATCH,C-MAKE-DISPATCH,C-MAKE-NEWS-RESEARCHER,native profile and frozen external artifacts,identical occurrence replay reuses ID; changed inputs require new attempt
+Digest profile,REC-C1-012,C-MAKE-REVIEW,C-MAKE-REVIEW,C-MAKE-JOIN,profile and immutable digest,immutable digest; interrupted registration resumes with same ID
+Activity observation,REC-C1-013,C-MAKE-NEWS-RESEARCHER,C-MAKE-NEWS-RESEARCHER C-MACH,C-OPERATIONS,private JSONL,append; duplicate IDs may occur on replay
+profile (profiles/<kind>/<ID>.json),REC-C2-001,C-MAKE-ASSEMBLY-CORE,,,"JSON file per record (schema, id, kind, fields, status, rev, history)",revisioned: rev bumped on set; nothing deleted; history events appended
+creation record (creations/<ID>.json),REC-C2-002,C-MAKE-ASSEMBLY-CORE,,,JSON file,overwritten after each step so a crash leaves true state
+registry/counters.json and .lock,REC-C2-003,C-MAKE-ASSEMBLY-CORE,,,JSON counter plus O_EXCL lock file,overwritten under lock
+handoff task document (machine-flows prompt document),REC-C2-004,C-MAKE-ASSEMBLY-CORE,,,"Markdown with frontmatter (mach: 1; keys mach,type,title,goal,tool,output; optional permission,path,machine,due,approval,tags,model)","immutable per filename: identical content is a no-op, different content at same name is an error"
+run record (machine-flows files/runs/YYYY/MM/<id>/run.md and input.md),REC-C2-005,C-MACH,,,Markdown with frontmatter,mach-owned
+question (kind Q),REC-C2-006,C-MAKE-PREPARATION,,,"profile JSON; fields include text, lens, region, horizon, trust, sensitivity, intake, cadence, effort, review_decision, review_sha256, service_ref (urn:abc123:...), work_type",revisioned (rev); superseded via supersedes link
+goal (kind G),REC-C2-007,C-MAKE-PREPARATION,,,profile JSON,revisioned
+service (kind S),REC-C2-008,C-MAKE-ASSEMBLY-CORE,,,profile JSON (direction internal|external),revisioned
+unit (kind U),REC-C2-009,C-MAKE-ASSEMBLY-CORE,,,"profile JSON (unit_kind pillar|service|product|publication|pipeline|event; stage; promises view,read,make,save,acts; verified)",revisioned
+repo (kind R),REC-C2-010,C-MAKE-ASSEMBLY-CORE,,,"profile JSON pointer (remote, visibility)",revisioned
+dataset (kind D),REC-C2-011,C-MAKE-ASSEMBLY-CORE,,,"profile JSON pointer (store_kind database|csv|files|api; location, never data)",revisioned
+"bay (kind B, time-limited accumulation branch)",REC-C2-012,C-MAKE-ASSEMBLY-CORE,,,"profile JSON (name, period e.g. 2026-W44, branch, opens, closes, state, store)",revisioned
+bundle request (kind BR),REC-C2-013,C-MAKE-PREPARATION,,,"control record JSON; original request text lives at an external artifact pointer (key, input_sha256, manifest, sha256)",immutable external artifact; control record carries hashes
+preparation bundle (kind PB),REC-C2-014,C-MAKE-PREPARATION,,,"control record JSON; revisioned composition at external artifact; review_decision accept|reject|rework with review_sha256, review_actor, review_note",revisioned composition; review excluded from question content
+dispatch (kind DP),REC-C2-015,C-MAKE-DISPATCH,,,"control record JSON (key, input_sha256, manifest, sha256, digest link); planned design adds bundle_key, period, questions, pools, frozen library versions, surround, handoffs, state, assessment",frozen at emit; rework creates a new dispatch revision linked to original (extra run key)
+digest (kind DG),REC-C2-016,C-MAKE-REVIEW,,,"control record JSON (key, dispatch link, manifest, sha256, input_sha256)",hash-bound
+Join (kind JN),REC-C2-017,C-MAKE-JOIN,,,"control record JSON (key, digest link, manifest, sha256)",proposal bound to exact baseline and hashes
+treatment block (rec.treatment),REC-C2-018,C-MAKE-DISPATCH,,,"JSON block {state, labels[{name,value,source,rule}], gaps[]}","overwritten by treat; answer fills only a gap, never overrides a label"
+"library files (library/vocab, rules, prompts, templates, join, formats, timers, notify)",REC-C2-019,C-MAKE-DISPATCH,,,versioned JSON/Markdown/CSV in the Assembly repo,versioned; each use recorded on dispatch with its version
+vocabulary term (library/vocab/terms.json),REC-C2-020,C-MAKE-DISPATCH,,,JSON,versioned; deprecated needs alias_of an active term
+decision card (outbox/cards/<Q-ID>-<n>.md),REC-C2-021,C-MAKE-DISPATCH,,,"Markdown, one numbered question per gap, text flattened to one line",new card per treat
+result-manifest.json,REC-C2-022,C-MAKE-DISPATCH,,,"JSON {dispatch, bundle_key, window, files[{path,sha256,rows}], counts, started, finished, status, notes, cost?}",one per run
+surround.json,REC-C2-023,C-MAKE-DISPATCH,,,JSON frozen artifact with its prompt version,frozen at emit
+"party / arrangement / pool / region kinds (P, A, PL, RG)",REC-C2-024,C-MAKE-DISPATCH,,,profile JSON,revisioned
+intel store database,REC-C2-025,C-MAKE-INTEL-STORE,,,SQLite (WAL); CSV export folder tracked in its own git repo,append by promotion (earlier rows never edited); rollback removes latest promotion; exact text values
+"store promotion record, id map, _meta, _history, PROVENANCE.json",REC-C2-026,C-MAKE-INTEL-STORE,,,rows in SQLite and JSON file,appended; restore adds restored_from/restored_at
+review_decisions.csv (with basis and reason_code columns),REC-C2-027,C-MAKE-REVIEW,,,CSV,append-only; old files keep old header until rewritten; backup copied before each write to ~/backups/machine-flows/review-decisions/
+packet-stage.json and packet files,REC-C2-028,C-MAKE-REVIEW,,,"JSON plus CSV (new_entity_candidates.csv, entity-assignment.csv)",staged workspace freezes its own copy of the schema; manual additions logged
+backpressure.json (~/.config/assembly),REC-C2-029,C-MAKE-REVIEW,,,"JSON (mode, caps, per-region overrides, override, history)",copy saved to ~/backups/machine-flows/ before every change
+news packet (packet.schema.json 1.0 and 1.1),REC-C2-030,C-MAKE-NEWS-RESEARCHER,,,JSON in research/news/packets/<week>/<region>/<UTC>-<tool>.json,1.0 files stay valid; 1.1 adds optional run fields; historical packets not rewritten
+"ID mint ledger (research/news/ids/event_ids.csv, claim ledger)",REC-C2-031,C-MAKE-SCAN-PIPELINE,,,"CSV event_id,packet_path,local_ref,region_id,story_id",append-only; never reuse an event_id
+match record (match_records.csv),REC-C2-032,C-MAKE-SCAN-PIPELINE,,,"CSV (match_id, story_id, event_id, region_id, field, grok_ref, chatgpt_ref, label, packet paths)",appended per run
+story ledger (story_ids.csv),REC-C2-033,C-MAKE-SCAN-PIPELINE,,,"CSV story_id,url,packet_path,article_ref,source_id",appended
+location pre-pass (geo/prepass.csv),REC-C2-034,C-MAKE-SCAN-PIPELINE,,,CSV,"one row per site, never collapsed"
+fact log (ledger/fact_log.csv),REC-C2-035,C-MAKE-SCAN-PIPELINE,,,"CSV (fact_id, entity_id, event_id, claim_id, packet_path, fact_type, value, normalized_value, unit_or_currency, valid_date, superseded_by)",append-only; correction sets superseded_by; does not overwrite intel/entities.csv
+decisions log (ledger/decisions.csv),REC-C2-036,C-MAKE-SCAN-PIPELINE,,,"CSV (decision_id, event_id, field, packet_path, decision accept|edit|reject, reason_code, reviewer, decided_at)",append-only; CSV is source of truth
+"domain reliability and cost rows (ledger/domain_reliability.csv, cost_rows.csv)",REC-C2-037,C-MAKE-SCAN-PIPELINE,,,CSV,recomputed per week
+judgment queue (review/judgment_queue.csv),REC-C2-038,C-MAKE-REVIEW,,,CSV,"queue rows, packet not edited"
+adapter item log and event_type_primaries.csv,REC-C2-039,C-MAKE-SCAN-PIPELINE,,,git CSV of metadata (bytes out of git; snapshot_hash into NA_ARCHIVE_DIR),append per fetch
+"scan_controls.csv, controlled-values.json, region_counties.csv, region_profiles.csv, follow_up_tasks.csv (na-research sheets)",REC-C2-040,C-NA-RESEARCH,,,CSV/JSON sheets,changes need a Batch 0 change request for new control_id or names
+roll-up page (research/news/rollups/<week>/<region_id>.md),REC-C2-041,C-PUBLISH,,,generated Markdown in git,regenerated; not a second packet schema
+original role matrix (66 roles) and Markdown archive,REC-C2-042,C-WORK,,,"CSV (66 rows, 6 groups) plus Markdown tables plus manifest.json with sha256","frozen reference, never silently rewritten"
+role coverage crosswalk (role-coverage.csv),REC-C2-043,C-WORK,,,CSV (66 rows),editable; requires actual references to leave unmapped
+"ABC route catalog, contract, adoption, invocation, receipt (proposed)",REC-C2-044,C-ABC,,,not decided,catalog has revisions and organization namespaces; retired codes keep tombstones
+"workspace files (drafts, snapshots, events, changesets, queue, receipts, sync-state, indexes)",REC-C2-045,C-WORK,,,"Markdown/schema source, CSV sheet sets with index.csv, JSON requests, append-only event artifacts, content-addressed snapshots, rebuildable read models",drafts autosaved with base revision; immutable originals; conflicts preserve both entries
+"Operations store (assignment, attempt, return, observation, event, request receipt)",REC-D1-001,C-OPERATIONS,,,SQLite,revisioned (retained versions); events appended
+"Operations outbox (task-create-request, recommendation, handoff-ack)",REC-D1-002,C-OPERATIONS,,,SQLite,appended
+source.identity-conflict event,REC-D1-003,C-OPERATIONS,,,SQLite,appended (idempotent)
+assemble.activity/v1 event,REC-D1-004,C-MACH,,,JSONL,appended (appender accepts repeated stable IDs; consumers deduplicate by ID)
+Tasktivity task and revisions,REC-D1-005,C-TASKTIVITY,,,SQLite,revisioned (expected_revision checked); event history append-only
+BASICS selection (assemble-basics-selection/v1),REC-D1-006,C-TASKTIVITY,,,JSON,revisioned with the task revision (earlier selections stay in event history)
+BASICS assessment (assemble-basics-assessment/v1),REC-D1-007,C-TASKTIVITY,,,JSON,appended as a task reference; a new artifact hash needs a new assessment
+Preparation Bundle (profile with BASICS selection hash),REC-D1-008,C-MAKE-PREPARATION,,,document,revisioned
+Frozen Dispatch (DP),REC-D1-009,C-MAKE-DISPATCH,,,document,immutable after freeze (rerun creates new execution lineage)
+Digest (DG),REC-D1-010,C-MAKE-REVIEW,,,document,revisioned; separate review event
+Join record (JN) and proposal manifest,REC-D1-011,C-MAKE-JOIN,,,document,revisioned; exact proposal bytes bound by hash
+Bay event journal (make-bay-event/v1),REC-D1-012,C-MAKE-JOIN,,,JSONL,appended
+"Issue package (issue-package.json, artifact-index.json, issue Markdown)",REC-D1-013,C-MAKE,,,JSON,immutable per revision; new revision pins prior package/index hash and source Bay head
+Narrative artifact (make-narrative-artifact/v1) and artifact index (make-artifact-index/v2),REC-D1-014,C-MAKE,,,JSON,overwritten on re-export; metadata marks final
+Harness journal (regional-harness/v1),REC-D1-015,C-MAKE-NEWS-RESEARCHER,,,JSONL,appended
+Fetch-article link sidecar (assemble.fetch-article-link/v2),REC-D1-016,C-MAKE-NEWS-RESEARCHER,,,JSON,immutable once placed in a return receipt (hash recorded in packet-stage.json)
+Question (bank record) and linked proposal,REC-D1-017,C-MAKE,,,document,revisioned; proposals immutable and linked to source revision
+Question refinement guidance (assemble-question-guidance/v1),REC-D1-018,C-ABC,,,JSON,revisioned (monotonically increasing)
+Contract Modification Request (CMR),REC-D1-019,C-ABC,,,not stated,approval creates a new contract revision; prior preserved
+"ABC contract, adoption and provider binding",REC-D1-020,C-ABC,,,not stated,"revisioned; definition, adoption, binding and invocation kept distinct"
+Service-data snapshot (snapshots/2026-11-05-v2.json) and snapshot objects,REC-D1-021,C-SERVICE-DATA,,,git,immutable snapshot bytes
+Company-layer gap register (registers/company-layer-gaps),REC-D1-022,C-WORK,,,CSV,revisioned in git
+Original role matrix (66 roles) and role coverage,REC-D1-023,C-WORK,,,CSV,overwritten only by explicit versioned correction (matrix); coverage evolves
+assemble-module-ownership/v1 map and assemble-research-file-map/v1,REC-D1-024,C-WORK,,,JSON,overwritten
+Operations transfer history map,REC-D1-025,C-WORK,,,CSV,immutable (SHA-256 recorded in the receipt)
+Assemble architecture proposal map (assemble-architecture-proposal/v1),REC-D1-026,C-WORK,,,JSON,overwritten (dated 2026-11-07)
+Standards and research source register,REC-D1-027,C-WORK,,,CSV,appended and extended
+"Assemble source model, instance Log and evolved source seed",REC-D1-028,C-GENERATIVE-MODEL,,,"not selected (compact lines, constrained YAML/TOML, graph, or generated JSON)","export is a projection, not an inverse of the Log"
+Task record,REC-D2-001,C-TASKTIVITY,,,SQLite,revisioned (expected_revision guard; revision N+1 per change)
+Task event history,REC-D2-002,C-TASKTIVITY,,,SQLite,appended
+"Provenance facets (origin, authorization, actor, timestamp)",REC-D2-003,C-TASKTIVITY,,,SQLite,appended (immutable facets; free-form tags cannot rewrite)
+Task suggestion,REC-D2-004,C-TASKTIVITY,,,SQLite,appended (review events; stale flag recorded)
+Idempotency receipt (request_key),REC-D2-005,C-TASKTIVITY,,,SQLite,immutable (same key and payload returns original; changed payload refused)
+BASICS selection reference,REC-D2-006,C-TASKTIVITY,,,SQLite,revisioned (change creates ordinary task revision)
+BASICS assessment reference,REC-D2-007,C-TASKTIVITY,,,SQLite,appended (old assessments stay interpretable against historical selections)
+tasktivity-export snapshot,REC-D2-008,C-TASKTIVITY,,,JSON,immutable
+SQLite checkpoint,REC-D2-009,C-TASKTIVITY,,,SQLite,immutable
+Operations assignment,REC-D2-010,C-OPERATIONS,,,SQLite,revisioned (pinned; link-task adds a link through plan/apply)
+Operations attempt,REC-D2-011,C-OPERATIONS,,,SQLite,"appended (start, heartbeat, finish)"
+Agent disposition recommendation,REC-D2-012,C-OPERATIONS,,,SQLite,immutable
+Operations outbox record (task-create-request and delivery receipts),REC-D2-013,C-OPERATIONS,,,SQLite,appended (pending until handoff-ack)
+Operations source event and receipt,REC-D2-014,C-OPERATIONS,,,SQLite,immutable (identical replay returns receipt; changed content raises source.identity-conflict event)
+Operations store schema (operations-v1),REC-D2-015,C-OPERATIONS,,,SQLite,revisioned (schema v1)
+Operations history map,REC-D2-016,C-OPERATIONS,,,CSV,immutable
+Task cards (TASK-OPS-NNN) and TASKS.md,REC-D2-017,C-WORK,,,document (markdown),revisioned (git)
+WORK task intake file,REC-D2-018,C-WORK,,,document (markdown),revisioned (git)
+Company-layer gap register,REC-D2-019,C-WORK,,,CSV,revisioned (git)
+service-hierarchy.json,REC-D2-020,C-WORK,,,JSON,overwritten
+services/packages.json,REC-D2-021,C-WORK,,,JSON,revisioned (git)
+WORK integration lock,REC-D2-022,C-WORK,,,JSON,overwritten
+Bay event journal,REC-D2-023,C-BAY-LOG,,,JSONL,appended
+"Issue package (snapshot, index, drafts)",REC-D2-024,C-BAY-LOG,,,JSON,revisioned (new package per revision; no overwrite)
+Issue-item adjustment artifact,REC-D2-025,C-BAY-LOG,,,JSON,revisioned (supersedes)
+join-receipt.json,REC-D2-026,C-MAKE-JOIN,,,JSON,immutable
+Question-adjustment context journal,REC-D2-027,C-QUESTION-CONTEXT,,,JSONL,appended (interrupted tail preserved in private sidecar before truncation)
+Question-bank hygiene report,REC-D2-028,C-QUESTION-BANK,,,JSON,overwritten
+Mach activity journal (activity.jsonl),REC-D2-029,C-MACH-ACTIVITY,,,JSONL,appended (first row canonical; identical stable envelopes counted as duplicates; same-ID conflict quarantined)
+Private provider transcript,REC-D2-030,C-MACH-ACTIVITY,,,JSONL,appended (cap with truncation marker)
+"MAKE fetch activity journals (fetch-events.jsonl, request-urls.jsonl, article-links.jsonl)",REC-D2-031,C-MAKE-NEWS-RESEARCHER,,,JSONL,appended (article-links regenerated on resume)
+Workwarrior stream log,REC-D2-032,C-WW-STREAM,,,JSONL,appended (physical append order; chronological timestamp-sorted views)
+Stream snapshot archive,REC-D2-033,C-WW-STREAM,,,document (archive),immutable
+MAKE narrative and make-artifact-index/v2,REC-D2-034,C-MAKE-NARRATIVES,,,document (markdown plus JSON index),immutable (final lifecycle wording)
+Frozen Dispatch (manifest with BASICS projection),REC-D2-035,C-MAKE-DISPATCH,,,JSON,immutable
+Private-identifier policy (make-private-identifiers/v1),REC-D2-036,C-WORK-PUBLIC-EXPORT,,,JSON,overwritten
+History scan and export reports,REC-D2-037,C-WORK-PUBLIC-EXPORT,,,JSON,immutable
+Autos system manifest pins,REC-D2-038,C-AUTOS,,,JSON,revisioned (git)
+service-data snapshot (private GitHub portability),REC-D2-039,C-SERVICE-DATA,,,SQLite,immutable (new reviewed checkpoint and Autos manifest update for new activity)
+Original capture,REC-E-001,C-ABC,C-ABC,,"SQLite (workspace db): record, version, receipt, event",immutable (new submission is a new capture)
+Entity draft / contract draft / architecture proposal (batch),REC-E-002,C-ABC,C-ABC,,SQLite (workspace db),revisioned (editable metadata by expected revision; immutable batch proposals)
+Relationship (relate) record,REC-E-003,C-ABC,C-ABC,,SQLite,revisioned
+Annotation (nested commentary),REC-E-004,C-ABC,C-ABC,,SQLite,immutable (separate record per comment; replies nest)
+Plan (abc123-plan/v1) and request receipt,REC-E-005,C-ABC,C-ABC,,SQLite; exportable JSON plan file,immutable (identical retry replays original receipt; changed payload under same key is a conflict)
+Event chain (append-only linked events),REC-E-006,C-ABC,C-ABC,,SQLite,appended
+Preparation Bundle (ABC retained packet),REC-E-007,C-ABC,C-ABC,,SQLite,immutable once retained
+Mandate,REC-E-008,C-ABC,,,SQLite,revisioned (revoke blocks new use; history stays)
+Decision (internal exact-version disposition),REC-E-009,C-ABC,,,SQLite,appended (accepted version stays pinned while working definition changes)
+Checkpoint,REC-E-010,C-ABC,C-ABC,,SQLite,immutable
+Report (observed activity),REC-E-011,C-ABC,,,SQLite,appended
+Route (typed ABC / 123 address),REC-E-012,C-ABC,,,SQLite,revisioned (retired codes stay reserved)
+Work request / work result (handoff receipt),REC-E-013,C-ABC,C-ABC,,SQLite,"immutable (recorded, then delivered)"
+ABC export generation (abc-export/v1),REC-E-014,C-ABC,C-ABC,,JSON files + manifest in an immutable generation directory,immutable per generation; stable convenience files; manifest written last
+Private connections.json (owner configuration),REC-E-015,C-ABC,,C-ABC,JSON outside Git,overwritten (restart process after edit)
+Operations store (operational provider store),REC-E-016,C-OPERATIONS,C-OPERATIONS,,Operations store (private dir); Workwarrior stream journal,appended
+Stream journal and lens result,REC-E-017,C-WW-STREAM,,,Operations store,"appended; lens results carry method, scope, input hash/cursor, clock"
+System manifest,REC-E-018,C-AUTOS,,,JSON,revisioned (new reviewed checkpoints update pins)
+Install plan,REC-E-019,C-AUTOS,,,JSON file,immutable (re-run resumes; changed checkouts refused)
+Installation receipt (INSTALL.json),REC-E-020,C-AUTOS,,,JSON in installed release,immutable (one per release)
+Dispatch job (autos-dispatch-job/v1),REC-E-021,C-AUTOS,,,"JSON {contract, bundle, recipe, start, end, period}",overwritten (revised by MAKE operator/agent)
+Assignment envelope (assignments/UUID/envelope.json + input/),REC-E-022,C-AUTOS,,,files on a Git branch of the private data repository,immutable (URL pins a full commit)
+Worker return (incoming/<execution-uuid>/ ... HANDOFF.md),REC-E-023,C-AUTOS,,,files on codex/scan-<worker>-<uuid> branch,appended (separate paths per execution)
+Portable worker-return envelope,REC-E-024,C-AUTOS,,,append-only inbox with idempotent receipts,appended
+Machine report and refresh receipt,REC-E-025,C-AUTOS,,,JSON (assemble-operator-exchange/v1 config),overwritten per refresh
+Record export (assemble-record-export/v1),REC-E-026,C-AUTOS,,,JSON index,overwritten per refresh from verified ABC/MAKE generations
+Qualification record,REC-E-027,C-AUTOS,,,JSON,overwritten
+Assemble spec bundle (assemble-specs/resource/v1 files),REC-E-028,C-ASSEMBLE-SPECS,,,"JSON files: component, terms, interfaces, commands, layout, reconstruction, evidence",revisioned (edit in owning repo; aggregated copies generated)
+"Desk edition manifest (desk-edition/v1, edition.json)",REC-E-029,C-PUBLISH,,,JSON outside Git,immutable (refuses to overwrite)
+Baseline site and source manifest,REC-E-030,C-PUBLISH,,,files in Git,immutable
+Channel build output and inventory,REC-E-031,C-PUBLISH,,,"web, Reader, email, print HTML/PDF drafts outside Git",overwritten per new draft directory
+"Intel store (15 tables, SQLite with CSV exports)",REC-E-032,C-INTEL-STORE,C-MAKE,,SQLite plus derived CSV/JSON exports in its own git repo,appended (promotions with history and rollback of latest)
+"Promotion tables (_promotions, _idmap, _origin, _history, _migrations, _meta)",REC-E-033,C-INTEL-STORE,,,SQLite tables,appended
+Join proposal changes.json (writes[] with whole-table after-state),REC-E-034,C-MAKE-JOIN,,,JSON with source_hashes,"immutable (write-once, hash-bound)"
+Gap register (gaps.sqlite),REC-E-035,C-MAKE,,,SQLite,"revisioned (last_seen, attempts)"
+"Ledger (ledger.sqlite: question_runs, yields, page_events, budget_proposals, experiments)",REC-E-036,C-MAKE,,,SQLite,appended; backfilled rows labelled reconstructed
+Evidence cache and blocked-domain registry (evidence.sqlite),REC-E-037,C-MAKE,,,SQLite plus content-addressed artifacts,overwritten with TTL; conditional revalidation
+"Coverage ledger, monitors, watch-lists (coverage.sqlite)",REC-E-038,C-MAKE,,,SQLite,revisioned
+Dispatch template and recipe,REC-E-039,C-MAKE,,,hash-bound files,revisioned (new version; old Dispatches keep theirs)
+Doubt (generalized doubts table) and analysis_level column,REC-E-040,C-MAKE,,,store table,appended with history row per level change
+Autos worker run directory,REC-E-041,C-AUTOS,,,external runtime dir,overwritten
+"Workwarrior profile data (TaskWarrior, Timewarrior, jrnl, hledger)",REC-E-042,C-WORKWARRIOR,,,native tool stores under profile base,revisioned
+Per-task sync state file (.task/github-sync/<uuid>.json),REC-E-043,C-WORKWARRIOR,,,JSON per task,overwritten
+config/models.yaml and config/groups.yaml,REC-E-044,C-WORKWARRIOR,,,YAML,overwritten
+Question template (YAML),REC-E-045,C-WORKWARRIOR,,,YAML,overwritten
+Instance registry manifest (~/.config/ww/registry/*.json),REC-E-046,C-WORKWARRIOR,,,JSON,overwritten

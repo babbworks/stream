@@ -1,0 +1,65 @@
+path,words,read,why,state_changes,one_line
+reference/abc/README.md,790,full,,8,"ABC overview: local company architecture and drafting tool, commands, workspace setup, plan/apply flow."
+reference/abc/docs/agent-protocol.md,680,full,,16,"Agent protocol for ABC operations, plan protocol, historical 0.1 notes and 0.3 additions."
+reference/abc/docs/architecture.md,970,full,,8,"Foundation decisions: storage authority, identity, plans, history, local authority."
+reference/abc/docs/development-sequence.md,207,full,,0,Four-step development sequence and acceptance for ABC123.
+reference/abc/docs/implementation-status.md,590,full,,3,Table of implemented ABC 0.3 capabilities and what is still outside.
+reference/abc/docs/operational-providers.md,823,full,,9,"ABC with MAKE and scoped Workwarrior: connections, work request, delivery, recovery, lenses."
+reference/abc/docs/operational-roadmap.md,915,full,,8,"Dependency matrix of services with owner, status and execution order."
+reference/abc/docs/operator-exchange.md,270,full,,2,ABC export manifest and receive-plan exchange between hosts.
+reference/abc/docs/preparation-and-lifecycle.md,1199,full,,13,"Preparation, commentary, recipes, mandates, decisions, reports, routes and browser boundary."
+reference/abc/specs/assemble/README.md,127,full,,1,ABC spec bundle readme (same text as autos and publish bundles).
+reference/abc/specs/assemble/commands.json,39,full,,0,ABC command inventory stub (one invocation).
+reference/abc/specs/assemble/component.json,191,full,,0,"ABC component spec: purpose, responsibility, authority boundaries."
+reference/abc/specs/assemble/evidence.json,46,full,,1,ABC spec evidence review record.
+reference/abc/specs/assemble/interfaces.json,70,full,,1,"ABC interfaces: prepares-work to MAKE, export read model."
+reference/abc/specs/assemble/layout.json,83,full,,0,ABC file layout roles and paths.
+reference/abc/specs/assemble/reconstruction.json,82,full,,1,ABC describe-only reconstruction recipe via Autos.
+reference/abc/specs/assemble/terms.json,272,full,,4,"ABC term definitions (native identity, mandate, supersession and others)."
+reference/autos-current/README.md,991,skimmed,read as a diff against autos/README.md (two paragraphs differ); rest identical,1,"Current Autos README; differs from autos copy in two paragraphs (organs list, tracking authority)."
+reference/autos-current/docs/dispatch-transfer.md,827,skimmed,byte-identical to autos copy (cmp),0,Copy of autos/docs/dispatch-transfer.md.
+reference/autos-current/docs/distributed-scan-boundary.md,889,skimmed,byte-identical to autos copy (cmp),0,Copy of autos/docs/distributed-scan-boundary.md.
+reference/autos-current/docs/organ-contract.md,351,skimmed,byte-identical to autos copy (cmp),0,Copy of autos/docs/organ-contract.md.
+reference/autos/README.md,939,full,,7,"Autos README: install plans, Muse pickup, checkpoint, dispatch."
+reference/autos/docs/dispatch-transfer.md,827,full,,8,Operator path for sending and receiving distributed Dispatch assignments.
+reference/autos/docs/distributed-scan-boundary.md,889,full,,8,Rules for parallel scans and worker return branches with one native writer.
+reference/autos/docs/operator-exchange.md,509,full,,5,"Autos exchange report/refresh, records export, launcher preservation, technical checks."
+reference/autos/docs/organ-contract.md,351,full,,3,Organ ownership table and installation contract.
+reference/autos/specs/assemble/README.md,127,full,,1,Autos spec bundle readme (title and purpose lines differ from abc copy).
+reference/autos/specs/assemble/commands.json,39,full,,0,Autos command inventory stub.
+reference/autos/specs/assemble/component.json,173,full,,1,Autos component spec.
+reference/autos/specs/assemble/evidence.json,46,full,,1,Autos spec evidence review record.
+reference/autos/specs/assemble/interfaces.json,49,full,,0,Autos installs-code interface to Mach.
+reference/autos/specs/assemble/layout.json,62,full,,0,Autos file layout roles and paths.
+reference/autos/specs/assemble/reconstruction.json,80,full,,1,Autos describe-only reconstruction recipe.
+reference/autos/specs/assemble/terms.json,218,full,,0,"Autos term definitions (provenance, installation receipt, idempotent replay)."
+reference/machine-plans/files/inbox/prompts/20261119-assemble-autos-and-universal-make.md,1005,full,,5,"Mach task handoff: repair Autos, record WORK gaps, prepare scrubbed MAKE export."
+reference/machine-plans/plans/27-make-scale-up-and-intel-store.md,4767,full,,21,"MAKE scale-up backlog (batches A to D), phases, Layer 1 status, open data work."
+reference/machine-plans/plans/28-make-dispatch-and-scanning-specs.md,4422,full,,40,"Specs S1 to S11 for gaps, sweeps, templates, ledgers, budgets, cache, coverage, lifecycle."
+reference/machine-plans/plans/29-store-promote-design.md,4600,full,,27,"Design and rehearsal record for store promote, rollback, cutover."
+reference/machine-plans/plans/30-analysis-levels.md,603,full,,5,"Four analysis levels (stated, derived, inferred, question) and build order."
+reference/publish/README.md,508,full,,5,Publish repo overview: Desk edition build and preview commands.
+reference/publish/docs/desk-edition-v1.md,524,full,,6,desk-edition/v1 draft-only contract and public projection rules.
+reference/publish/docs/extraction.md,105,full,,1,Provenance of the extracted Issue One baseline.
+reference/publish/docs/verification.md,442,full,,3,"Desk foundation verification record, 2026-11-05."
+reference/publish/specs/assemble/README.md,127,skimmed,read as a diff against autos spec README (title and purpose lines differ),1,Publish spec bundle readme.
+reference/publish/specs/assemble/commands.json,39,full,,0,Publish command inventory stub.
+reference/publish/specs/assemble/component.json,172,full,,1,Publish component spec.
+reference/publish/specs/assemble/evidence.json,46,full,,1,Publish spec evidence review record.
+reference/publish/specs/assemble/interfaces.json,13,full,,0,Publish interfaces (empty list).
+reference/publish/specs/assemble/layout.json,62,full,,0,Publish file layout roles and paths.
+reference/publish/specs/assemble/reconstruction.json,82,full,,1,Publish describe-only reconstruction recipe.
+reference/publish/specs/assemble/terms.json,220,full,,3,"Publish term definitions (publication, release, correction and others)."
+reference/sitesical-boundary/docs/assemble-projection-lineage.md,578,full,,5,Design note: Goal to publication lineage and projection rules.
+reference/sitesical-boundary/docs/design-assemble-profile-groups.md,540,full,,2,Design note: stage and type navigation profiles.
+reference/sitesical-boundary/docs/design-zako-projection.md,992,full,,4,Design note: ZAKO records as a Sitesical projection source.
+reference/work-drafts/docs/assemble-system-copy/01-assemble-system-overview.md,485,full,,5,Draft narrative overview of Assemble and its main flow.
+reference/work-drafts/docs/assemble-system-copy/02-work-tasktivity-operations.md,497,full,,16,Draft narrative on MAKE versus Join records and WORK/Tasktivity/Operations.
+reference/work-drafts/docs/assemble-system-copy/README.md,124,full,,2,Index of the narrative copy archive.
+reference/workwarrior/docs/guides/architecture.md,215,full,,2,"Workwarrior mode split, instance registry and unlock."
+reference/workwarrior/docs/guides/services/service-development.md,235,full,,1,How to create and register Workwarrior services.
+reference/workwarrior/docs/guides/services/services.md,491,full,,8,Workwarrior service registry and issue-sync engines.
+reference/workwarrior/docs/overviews/cross-cutting/sync-engine/overview.md,493,full,,6,"GitHub two-way sync engine map, cycle, state files, fixes, error categories."
+reference/workwarrior/docs/overviews/services/groups/groups.md,288,full,,1,Profile groups service and data store.
+reference/workwarrior/docs/overviews/services/models/models.md,336,full,,1,LLM provider and model registry service.
+reference/workwarrior/docs/overviews/services/questions.md,298,full,,2,Question template service and handlers.

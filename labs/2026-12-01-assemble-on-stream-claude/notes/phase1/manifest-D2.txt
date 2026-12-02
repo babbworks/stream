@@ -1,0 +1,9 @@
+reference/work/docs/service-boundaries.md
+reference/work/docs/service-hierarchy.json
+reference/work/docs/sync-policy.md
+reference/work/docs/tasktivity-operations-contract.md
+reference/work/docs/tasktivity-operations-gap-map.md
+reference/work/registers/company-layer-gaps/company-layer-gaps.csv
+reference/work/registers/company-layer-gaps/index.csv
+reference/work/tasks/2026-11-19-initial-make-and-work-items.md
+reference/work/tasks/cards/TASK-OPS-002.md

@@ -1,0 +1,136 @@
+{
+  "reader": "python/r2",
+  "synthetic": true,
+  "note": "Placeholder hashes; all writes use a single asserted root. Acceptance does not enforce Assemble domain rules.",
+  "steps": [
+    {
+      "step": "question",
+      "subject": "question:q1",
+      "predicate": "thing:content",
+      "value": {
+        "text": "What changed in the monthly product release?",
+        "revision": 1
+      },
+      "accepted": true
+    },
+    {
+      "step": "question-review",
+      "subject": "question:q1",
+      "predicate": "thing:review",
+      "value": {
+        "decision": "accept",
+        "content_hash": "sha256:question-v1"
+      },
+      "accepted": true
+    },
+    {
+      "step": "bundle",
+      "subject": "bundle:b1",
+      "predicate": "thing:composition",
+      "value": {
+        "question": "question:q1",
+        "question_hash": "sha256:question-v1",
+        "revision": 1
+      },
+      "accepted": true
+    },
+    {
+      "step": "bundle-review",
+      "subject": "bundle:b1",
+      "predicate": "thing:review",
+      "value": {
+        "decision": "accept",
+        "composition_hash": "sha256:bundle-v1"
+      },
+      "accepted": true
+    },
+    {
+      "step": "dispatch",
+      "subject": "dispatch:d1",
+      "predicate": "thing:assignment",
+      "value": {
+        "bundle": "bundle:b1",
+        "bundle_hash": "sha256:bundle-v1",
+        "attempt": 1
+      },
+      "accepted": true
+    },
+    {
+      "step": "execution",
+      "subject": "attempt:a1",
+      "predicate": "thing:outcome",
+      "value": {
+        "dispatch": "dispatch:d1",
+        "outcome": "completed",
+        "report_hash": "sha256:report-v1"
+      },
+      "accepted": true
+    },
+    {
+      "step": "digest",
+      "subject": "digest:g1",
+      "predicate": "thing:receipt",
+      "value": {
+        "dispatch": "dispatch:d1",
+        "report_hash": "sha256:report-v1",
+        "status": "in-review"
+      },
+      "accepted": true
+    },
+    {
+      "step": "digest-review",
+      "subject": "digest:g1",
+      "predicate": "thing:review",
+      "value": {
+        "decision": "accept",
+        "digest_hash": "sha256:digest-v1"
+      },
+      "accepted": true
+    },
+    {
+      "step": "join",
+      "subject": "join:j1",
+      "predicate": "thing:proposal",
+      "value": {
+        "digest": "digest:g1",
+        "proposal_hash": "sha256:proposal-v1",
+        "baseline": "sha256:baseline-v1"
+      },
+      "accepted": true
+    },
+    {
+      "step": "join-review",
+      "subject": "join:j1",
+      "predicate": "thing:review",
+      "value": {
+        "decision": "accept",
+        "proposal_hash": "sha256:proposal-v1",
+        "baseline": "sha256:baseline-v1"
+      },
+      "accepted": true
+    },
+    {
+      "step": "stage",
+      "subject": "bay:bay1",
+      "predicate": "thing:stage",
+      "value": {
+        "join": "join:j1",
+        "proposal_hash": "sha256:proposal-v1",
+        "baseline": "sha256:baseline-v1"
+      },
+      "accepted": true
+    },
+    {
+      "step": "draft",
+      "subject": "edition:e1",
+      "predicate": "thing:draft",
+      "value": {
+        "bay": "bay:bay1",
+        "artifact_hash": "sha256:draft-v1",
+        "status": "draft"
+      },
+      "accepted": true
+    }
+  ],
+  "replay_verified": true
+}

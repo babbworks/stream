@@ -1,0 +1,123 @@
+path,words,read,why,state_changes,one_line
+reference/foundation/README.md,654,full,,8,"Overview of assemble-specs: bundle format, rebuild commands, naming and authority"
+reference/foundation/build/GENERAL-SPEC.md,12970,full,,65,"Generated 15-chapter general architecture, component accounts, terminology and entry catalogues"
+reference/foundation/build/GLOSSARY.md,3369,skimmed,"Generated glossary; first part read, remainder duplicates the Defined terminology section of GENERAL-SPEC.md which was read in full",0,
+reference/foundation/build/REFERENCE.md,1200,skimmed,"Generated component reference; first and last portions read, middle follows the same generated pattern",0,
+reference/foundation/build/SPATIAL-WORK-EXTENSION.md,938,full,,4,Design-only Spatial Work extension worked example
+reference/foundation/build/general.spec.json,25747,skimmed,"Machine-readable form of the general specification; same chapters, definitions and interfaces as GENERAL-SPEC.md and the bundles; shape inspected by key and section, interfaces list read in full",1,
+reference/foundation/collected/make.join/README.md,125,full,,0,Human pickup guide for the component bundle for make.join
+reference/foundation/collected/make.join/commands.json,39,full,,0,Command inventory for the component for make.join
+reference/foundation/collected/make.join/component.json,192,full,,0,Component identity and operating account for make.join
+reference/foundation/collected/make.join/evidence.json,64,full,,3,"Dated evidence, source commit and known gaps for make.join"
+reference/foundation/collected/make.join/interfaces.json,46,full,,0,Directed relationships and authority boundaries for make.join
+reference/foundation/collected/make.join/layout.json,83,full,,0,"Source, installed, configuration and state roles for make.join"
+reference/foundation/collected/make.join/reconstruction.json,82,full,,2,Describe-only setup and qualification limits for make.join
+reference/foundation/collected/make.join/terms.json,434,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for make.join"
+reference/foundation/collected/make.news-researcher/README.md,126,full,,0,Human pickup guide for the component bundle for make.news-researcher
+reference/foundation/collected/make.news-researcher/commands.json,39,full,,0,Command inventory for the component for make.news-researcher
+reference/foundation/collected/make.news-researcher/component.json,176,full,,0,Component identity and operating account for make.news-researcher
+reference/foundation/collected/make.news-researcher/evidence.json,46,full,,0,"Dated evidence, source commit and known gaps for make.news-researcher"
+reference/foundation/collected/make.news-researcher/interfaces.json,47,full,,0,Directed relationships and authority boundaries for make.news-researcher
+reference/foundation/collected/make.news-researcher/layout.json,83,full,,0,"Source, installed, configuration and state roles for make.news-researcher"
+reference/foundation/collected/make.news-researcher/reconstruction.json,82,full,,0,Describe-only setup and qualification limits for make.news-researcher
+reference/foundation/collected/make.news-researcher/terms.json,293,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for make.news-researcher"
+reference/foundation/collected/make.regional-news/README.md,129,full,,0,Human pickup guide for the component bundle for make.regional-news
+reference/foundation/collected/make.regional-news/commands.json,65,full,,0,Command inventory for the component for make.regional-news
+reference/foundation/collected/make.regional-news/component.json,171,full,,0,Component identity and operating account for make.regional-news
+reference/foundation/collected/make.regional-news/evidence.json,46,full,,0,"Dated evidence, source commit and known gaps for make.regional-news"
+reference/foundation/collected/make.regional-news/interfaces.json,13,full,,0,Directed relationships and authority boundaries for make.regional-news
+reference/foundation/collected/make.regional-news/layout.json,52,full,,0,"Source, installed, configuration and state roles for make.regional-news"
+reference/foundation/collected/make.regional-news/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for make.regional-news
+reference/foundation/collected/make.regional-news/terms.json,316,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for make.regional-news"
+reference/foundation/collected/make.sector-research/README.md,126,full,,0,Human pickup guide for the component bundle for make.sector-research
+reference/foundation/collected/make.sector-research/commands.json,13,full,,0,Command inventory for the component for make.sector-research
+reference/foundation/collected/make.sector-research/component.json,156,full,,1,Component identity and operating account for make.sector-research
+reference/foundation/collected/make.sector-research/evidence.json,45,full,,0,"Dated evidence, source commit and known gaps for make.sector-research"
+reference/foundation/collected/make.sector-research/interfaces.json,13,full,,0,Directed relationships and authority boundaries for make.sector-research
+reference/foundation/collected/make.sector-research/layout.json,52,full,,0,"Source, installed, configuration and state roles for make.sector-research"
+reference/foundation/collected/make.sector-research/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for make.sector-research
+reference/foundation/collected/make.sector-research/terms.json,13,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for make.sector-research"
+reference/foundation/collected/work/README.md,123,full,,0,Human pickup guide for the component bundle for work
+reference/foundation/collected/work/commands.json,13,full,,0,Command inventory for the component for work
+reference/foundation/collected/work/component.json,162,full,,0,Component identity and operating account for work
+reference/foundation/collected/work/evidence.json,46,full,,0,"Dated evidence, source commit and known gaps for work"
+reference/foundation/collected/work/interfaces.json,80,full,,2,Directed relationships and authority boundaries for work
+reference/foundation/collected/work/layout.json,52,full,,0,"Source, installed, configuration and state roles for work"
+reference/foundation/collected/work/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for work
+reference/foundation/collected/work/terms.json,207,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for work"
+reference/foundation/components/assemble-extension/README.md,67,full,,0,Human pickup guide for the component bundle for assemble-extension
+reference/foundation/components/assemble-extension/commands.json,13,full,,0,Command inventory for the component for assemble-extension
+reference/foundation/components/assemble-extension/component.json,1285,full,,1,Component identity and operating account for assemble-extension
+reference/foundation/components/assemble-extension/evidence.json,41,full,,0,"Dated evidence, source commit and known gaps for assemble-extension"
+reference/foundation/components/assemble-extension/interfaces.json,541,full,,0,Directed relationships and authority boundaries for assemble-extension
+reference/foundation/components/assemble-extension/layout.json,22,full,,0,"Source, installed, configuration and state roles for assemble-extension"
+reference/foundation/components/assemble-extension/reconstruction.json,36,full,,0,Describe-only setup and qualification limits for assemble-extension
+reference/foundation/components/assemble-extension/terms.json,185,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for assemble-extension"
+reference/foundation/components/assemble/README.md,131,full,,0,Human pickup guide for the component bundle for assemble
+reference/foundation/components/assemble/commands.json,13,full,,0,Command inventory for the component for assemble
+reference/foundation/components/assemble/component.json,3979,skimmed,architecture_chapters duplicate the 15 chapters of GENERAL-SPEC.md which was read in full; keys and metadata inspected,0,Component identity and operating account for assemble
+reference/foundation/components/assemble/evidence.json,45,full,,0,"Dated evidence, source commit and known gaps for assemble"
+reference/foundation/components/assemble/interfaces.json,13,full,,0,Directed relationships and authority boundaries for assemble
+reference/foundation/components/assemble/layout.json,42,full,,0,"Source, installed, configuration and state roles for assemble"
+reference/foundation/components/assemble/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for assemble
+reference/foundation/components/assemble/terms.json,507,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",2,"Definitions owned by the component, with adoption states for assemble"
+reference/foundation/components/explore/README.md,131,full,,0,Human pickup guide for the component bundle for explore
+reference/foundation/components/explore/commands.json,13,full,,0,Command inventory for the component for explore
+reference/foundation/components/explore/component.json,192,full,,0,Component identity and operating account for explore
+reference/foundation/components/explore/evidence.json,76,full,,0,"Dated evidence, source commit and known gaps for explore"
+reference/foundation/components/explore/interfaces.json,13,full,,0,Directed relationships and authority boundaries for explore
+reference/foundation/components/explore/layout.json,42,full,,0,"Source, installed, configuration and state roles for explore"
+reference/foundation/components/explore/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for explore
+reference/foundation/components/explore/terms.json,66,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for explore"
+reference/foundation/components/issues/README.md,129,full,,0,Human pickup guide for the component bundle for issues
+reference/foundation/components/issues/commands.json,13,full,,0,Command inventory for the component for issues
+reference/foundation/components/issues/component.json,156,full,,1,Component identity and operating account for issues
+reference/foundation/components/issues/evidence.json,58,full,,0,"Dated evidence, source commit and known gaps for issues"
+reference/foundation/components/issues/interfaces.json,13,full,,0,Directed relationships and authority boundaries for issues
+reference/foundation/components/issues/layout.json,42,full,,0,"Source, installed, configuration and state roles for issues"
+reference/foundation/components/issues/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for issues
+reference/foundation/components/issues/terms.json,45,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for issues"
+reference/foundation/components/records/README.md,132,full,,0,Human pickup guide for the component bundle for records
+reference/foundation/components/records/commands.json,13,full,,0,Command inventory for the component for records
+reference/foundation/components/records/component.json,173,full,,1,Component identity and operating account for records
+reference/foundation/components/records/evidence.json,58,full,,0,"Dated evidence, source commit and known gaps for records"
+reference/foundation/components/records/interfaces.json,43,full,,0,Directed relationships and authority boundaries for records
+reference/foundation/components/records/layout.json,42,full,,0,"Source, installed, configuration and state roles for records"
+reference/foundation/components/records/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for records
+reference/foundation/components/records/terms.json,55,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for records"
+reference/foundation/components/repos/README.md,129,full,,0,Human pickup guide for the component bundle for repos
+reference/foundation/components/repos/commands.json,13,full,,0,Command inventory for the component for repos
+reference/foundation/components/repos/component.json,159,full,,1,Component identity and operating account for repos
+reference/foundation/components/repos/evidence.json,58,full,,0,"Dated evidence, source commit and known gaps for repos"
+reference/foundation/components/repos/interfaces.json,13,full,,0,Directed relationships and authority boundaries for repos
+reference/foundation/components/repos/layout.json,42,full,,0,"Source, installed, configuration and state roles for repos"
+reference/foundation/components/repos/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for repos
+reference/foundation/components/repos/terms.json,45,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for repos"
+reference/foundation/docs/ASSEMBLE-EXTENSION-V1.md,906,full,,7,Extension v1 method and 15-touchpoint map
+reference/foundation/docs/COVERAGE.md,453,full,,6,Architecture coverage account dated 2026-11-09
+reference/foundation/docs/DECISIONS.md,264,full,,3,Owner decisions of 2026-11-09 carried into the foundation
+reference/foundation/docs/GENERAL-AND-PROFILES.md,332,full,,5,How the general baseline and organization profiles compose
+reference/foundation/docs/MAINTENANCE.md,396,full,,6,"How to update bundles, pins and qualification records"
+reference/foundation/docs/REVIEW-GUIDE.md,237,full,,2,Guide to reviewing the architecture and extension draft
+reference/foundation/docs/SELF-ASSEMBLY.md,290,full,,5,Self-assembly contract and three layers of truth
+reference/foundation/docs/STORY-BRIEF.md,2339,full,,13,Website narrative with system map and worked journey
+reference/foundation/extensions/spatial-work/README.md,70,full,,0,Human pickup guide for the component bundle for spatial-work
+reference/foundation/extensions/spatial-work/commands.json,13,full,,0,Command inventory for the component for spatial-work
+reference/foundation/extensions/spatial-work/component.json,139,full,,1,Component identity and operating account for spatial-work
+reference/foundation/extensions/spatial-work/evidence.json,41,full,,0,"Dated evidence, source commit and known gaps for spatial-work"
+reference/foundation/extensions/spatial-work/extension.json,1803,full,,8,Spatial Work extension manifest with 15 touchpoints and qualification scenarios
+reference/foundation/extensions/spatial-work/interfaces.json,13,full,,0,Directed relationships and authority boundaries for spatial-work
+reference/foundation/extensions/spatial-work/layout.json,22,full,,0,"Source, installed, configuration and state roles for spatial-work"
+reference/foundation/extensions/spatial-work/reconstruction.json,36,full,,0,Describe-only setup and qualification limits for spatial-work
+reference/foundation/extensions/spatial-work/terms.json,185,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for spatial-work"
+reference/foundation/schemas/extension.schema.json,233,full,,1,JSON schema for extension.json (assemble-extension/v1)
+reference/foundation/schemas/organization-profile.schema.json,91,full,,1,JSON schema for organization profile changes
+reference/foundation/schemas/resource.schema.json,209,full,,0,JSON schema for component resource files
+reference/foundation/specs/assemble/README.md,130,full,,0,Human pickup guide for the component bundle for assemble
+reference/foundation/specs/assemble/commands.json,40,full,,0,Command inventory for the component for assemble
+reference/foundation/specs/assemble/component.json,68,full,,0,Component identity and operating account for assemble
+reference/foundation/specs/assemble/evidence.json,45,full,,0,"Dated evidence, source commit and known gaps for assemble"
+reference/foundation/specs/assemble/interfaces.json,13,full,,0,Directed relationships and authority boundaries for assemble
+reference/foundation/specs/assemble/layout.json,42,full,,0,"Source, installed, configuration and state roles for assemble"
+reference/foundation/specs/assemble/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for assemble
+reference/foundation/specs/assemble/terms.json,371,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for assemble"

@@ -1,0 +1,4 @@
+id,topic,claimants,what_overlaps,kind,evidence,source,redesign_note
+OVL-C1-001,Issue item decision owner,,Issue-item decisions are recorded in the Bay journal; this source does not identify a sole component owner.,gap,Determine ownership from Join and Publish contracts before assigning REC-C1-004.,reference/make/docs/issue-item-review-contract.md,
+OVL-C1-002,MAKE service write boundary,C-MAKE,README calls the interface read-only; service-interface says native records are read-only but export writes a bounded projection.,ambiguity,Distinguish native record mutations from export writes.,reference/make/README.md | reference/make/docs/service-interface.md,
+OVL-C1-003,Gap register rebuildability,C-MAKE,"Ingested sightings are derived from digests, but closure and parking decisions live in the same SQLite register.",ambiguity,A rebuild of sightings alone does not recover those decisions.,reference/make/docs/gaps.md,
