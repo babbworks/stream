@@ -63,15 +63,20 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
 - `notes/bundy-rule-coverage-matrix.md` audits the existing candidate code and
   25 tests by design topic, tracked under BQ-48. It separates fixture-pinned
   behavior from provisional implementation choices and uncovered cases.
+- `notes/bundy-boundary-evidence-pairing.md` details the first priority layer:
+  Reader acceptance, Bundy eligibility and user selection are separate; cites
+  pairing is tested, but the authoritative/observed population and promotion
+  rule remain open. BQ-01 through BQ-03 were refreshed with this evidence.
 
 ## Next slice
 
-Use the coverage matrix to work Bundy's remaining questions in dependency
-order: evidence-part/eligibility and citations; endpoint/open-state behavior;
-open-versus-closed measure definitions; then correction/promotion. Create
-answer-key examples for unresolved rules and mark exactly which need owner or
-spec decisions. Continue without Reader/kernel code changes; resume broader
-lens passes as user steering and Bundy readiness warrant.
+Next, create a written endpoint/open-state and filter-stage analysis: decide
+which cases can be answered from existing fixtures and list alternatives for
+the rest. Then define provisional interpretations of each of the four Bundy
+measures, showing how open intervals, overlapping actors and boundary ties
+affect them. Keep all unresolved choices labeled and make no adoption or code
+change. Continue broader lens review when user steering or the open questions
+call for it.
 
 ## Continuity and limits
 
