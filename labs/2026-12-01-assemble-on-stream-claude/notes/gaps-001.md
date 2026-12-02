@@ -109,6 +109,34 @@ What it needs: a domain rule that the worker verifies the hash on
 arrival and records the capture only on a match (a mismatch is a
 rejection, not a capture).
 
+### r3 compatibility addendum (2026-12-02)
+
+The owner-confirmed c64 + `records` relationship has now been tested directly
+against Stream main's archived r3 reader (`0a26d6c25a8579cb57e16969f0564df8c49bc1f6`)
+using synthetic entries. The reader refused it with 610: `records` links a
+reported entry to an enacted entry with the same relation and class; the
+current c64 arrival is F=world, so it does not meet that polarity. A c64 with
+`acknowledges` targeting the framed Dispatch was accepted under a party grant,
+but this records acknowledgement rather than provenance and is not an
+equivalent fix. This finding does not alter the owner-confirmed composition;
+it flags a real reader-compatibility question for owner review before D1 can
+be represented as an r3-compatible Pack rule. Evidence run:
+`20261202T172003587125Z`; result file:
+`experiments/assemble-map/traces/r3-publish-ack-001/results.json`.
+
+### Q2/J1 reader-scope addendum (2026-12-02)
+
+Direct r3 probes accepted both Q2/J1 c10 claim + c12 grant pairs when the
+candidate revision and grant-boundary labels aligned and when they deliberately
+did not. The reader stores the positions but does not interpret or correlate
+those IDs. A hash in c12 `m` is refused with 710 because c12 has S=sign and
+`m` is a quantity slot. A separate c80 header was accepted as a possible
+pending entry without changing observed or authoritative membership; this did
+not test the Join guard or the exact c10/c12-to-c80 relationship. These are
+reader/service-boundary findings, not changes to the owner-confirmed Q2/J1
+compositions. Corrected reader run `20261202T173636229772Z`; the failed hash-in-
+`m` attempt is retained as `20261202T172824272217Z`.
+
 ## Gap 4 — J1: approve exact proposal against baseline
 
 Source acts: A-081, Join "prepare an exact typed Join proposal and

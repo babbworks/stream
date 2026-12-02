@@ -53,7 +53,7 @@ readings = {
         'structural':'A world-side possible membership, distinct from actual production membership.',
         'kernel':'The reader records a possible/pending form; it does not create an isolated writable Bay or promote production.',
         'domain':'Join owns the stage, receipt, baseline check and promotion boundary. The stage remains separate from production.',
-        'conformance':'The synthetic Join harness checks production membership remains unchanged; no direct c80 composition run against current r3 in this lab.'},
+        'conformance':'A direct r3 c80 header probe is accepted as pending and leaves both observed and authoritative membership unchanged. It does not exercise the c10/c12 authorization pair, baseline guard or live Join stage.'},
 }
 assert set(uses) == set(readings) - {80}, (sorted(uses), sorted(readings))
 uses[80] = ['Adjacent J1 stage trace; not part of the six owner-confirmed compositions']

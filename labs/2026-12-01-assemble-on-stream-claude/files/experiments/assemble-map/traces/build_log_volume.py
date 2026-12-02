@@ -28,11 +28,11 @@ rows = [
  {'id':'D1','composition_id':'C-D1','boundary':'Worker / News Researcher arrival',
   'events':'CAPTURE c64 + records link','formula':'A','variables':'A = verified Dispatch artifact arrivals',
   'basis':'One arrival record after Dispatch identity and artifact hash verification; the copy itself is outside the log.',
-  'confidence':'Confirmed composition; wrong-hash refusals and transfer attempts are not captures.'},
+  'confidence':'Owner-confirmed count, but r3 refuses c64 + records with 610. The link adds no row; the provenance relationship needs owner review before an r3-compatible count is claimed.'},
  {'id':'J1','composition_id':'C-J1','boundary':'MAKE Join / reviewer authority',
   'events':'ATTEST c10 + GRANT c12 + STAGE c80','formula':'3 × J','variables':'J = accepted proposals staged once',
   'basis':'Two approval entries and one separate possible-stage entry per matching proposal/baseline.',
-  'confidence':'Confirmed composition exercised by the Join commit trace; rework/reject paths excluded.'},
+  'confidence':'Owner-confirmed count; synthetic Join guard passes. r3 accepts c80 as pending without membership change, but does not enforce Q2/J1 hash scope or the c10/c12-to-c80 relationship. Rework/reject paths excluded.'},
  {'id':'S1','composition_id':'C-S1','boundary':'Store owner / promotion service',
   'events':'GRANT c12 + JOIN c72 + SUPERSEDE c3','formula':'2P + ΣKₚ','variables':'P = promotions; Kₚ = membership assertions represented by JOIN for promotion p',
   'basis':'One grant and one supersede per promotion; JOIN may be one batch record or one entry per joined native record.',
@@ -40,7 +40,7 @@ rows = [
  {'id':'P1','composition_id':'C-P1','boundary':'Release owner + destination',
   'events':'GRANT c12 + CAPTURE c64 + acknowledges evidence entry','formula':'3 × D','variables':'D = destination deliveries; final entry has no assigned coordinate',
   'basis':'Two positioned entries plus one acknowledgement record referring to arrival; no `to` quantity for copying.',
-  'confidence':'Owner-confirmed future composition; current Publish does not deliver. Current Stream main has r3 acknowledges support, but this lab has not run the composition through r3.'},
+  'confidence':'Owner-confirmed future composition; current Publish does not deliver. r3 accepts c64 plus c10 acknowledges and refuses a duplicate with 611; c10 is only the tested evidence carrier, not an owner-confirmed coordinate for acknowledgement.'},
  {'id':'X1','composition_id':'X1','boundary':'External-effect adapter + provider',
   'events':'Domain retry/reconciliation protocol; no position assigned','formula':'not countable from the 128 table','variables':'Attempts, conflicts and provider reconciliations are not enumerated in the source contract.',
   'basis':'Stable key, same-content replay, changed-content conflict, lost-ack lookup and durable receipt.',
@@ -80,6 +80,7 @@ body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-seri
 <h2>Two log topologies to keep testable</h2><div class="alternatives"><section><b>One shared log</b><p>All components append to one ordered stream. It gives a straightforward global sequence and shared references. It also concentrates write coordination and access boundaries; its record count is the same sum of the formulas above.</p></section><section><b>Owner-scoped logs plus a read index</b><p>Each component/authority boundary appends its own records; links cite source log and entry IDs. A read index joins the streams without copying source events. This follows the current writer/record ownership table, while cross-log ordering and multi-store commit remain domain contracts.</p></section></div>
 <h2>Worked symbolic path</h2><p>For Q reviewed questions, one bundle identity with member snapshots Mᵥ, A verified arrivals, J accepted Join stages, P promotions with Kₚ membership entries, and D deliveries, the confirmed-position rows count as <code>2Q + 1 + ΣMᵥ + R + A + 3J + 2P + ΣKₚ + 2D</code>. Add one acknowledgement evidence entry per delivery; its <code>acknowledges</code> evidence kind has no confirmed coordinate. The P1 harness carries it on c10 only as a test carrier. Treat bundle review as a separate candidate <code>+2B</code> only if its c10+c12 mapping is confirmed. X1 retries, executions, refusal records, edits to native artifacts and byte volume are not included.</p>
 <p class="muted">No topology is selected here. Confirmed compositions fix relationship combinations; they do not settle log count, cross-log causal ordering, whether JOIN is one record per row, or storage for artifact bytes.</p></main></html>'''
+page=page.replace('<a href="publish-delivery-r3.html">P1 r3 acknowledgement test</a>', '<a href="publish-delivery-r3.html">P1 r3 acknowledgement test</a> · <a href="r3-approval-stage.html">Q2/J1 r3 composition probe</a>')
 (ROOT.parent/'view'/'log-volume.html').write_text(page,encoding='utf-8')
 assert len(rows)==8
 print(f'Wrote {out} and view/log-volume.html ({len(rows)} rows)')

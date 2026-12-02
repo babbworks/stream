@@ -101,7 +101,9 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish-delivery-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish-delivery-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish_delivery_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/r3-approval-stage-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/r3-publish-ack-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/r3_approval_stage_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/r3_publish_ack_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/release_note.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/seam_lab.py,changes
@@ -129,6 +131,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/preparation.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/publish-delivery-r3.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/publish-delivery.html,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/r3-approval-stage.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/release-note.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/seams.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/store-promotion-lifecycle.html,changes

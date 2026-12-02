@@ -106,6 +106,38 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-') as temp:
     assert bundle_reader.members['auth']['thing:question-q1']['book:bundle-b1'] == member.pos
     assert bundle_reader.reg['auth'][('thing:question-q1', 'kind:content-hash')] is None
 
+    # Check D1's confirmed c64 + records proposal against the actual r3 link
+    # polarity. The accepted acknowledges form is only a syntax comparison;
+    # it does not establish provenance and is not a replacement.
+    dispatch_log = LogFile(temp_path / 'd1.log')
+    dispatch_log.init(owner, log_name='log:d1')
+
+    def append_dispatch(fields):
+        result = dispatch_log.append([fields])[-1]
+        if not result.accepted:
+            raise AssertionError(f'{result.code}: {result.reason}')
+        return result
+
+    append_dispatch({'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant',
+                     'rec': owner, 's': 'actor:worker', 'o': 'log:d1',
+                     'k': ['record']})
+    dispatch_entry = append_dispatch({'R': 'in', 'D': 0, 'M': 0, 'phase': 'instant',
+                                      'rec': owner, 's': 'thing:dispatch-file',
+                                      'o': 'book:dispatch'})
+    append_dispatch({'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant',
+                     'rec': owner, 's': 'actor:worker', 'o': 'thing:dispatch-file',
+                     'k': ['record']})
+    d1_capture = {'R': 'in', 'D': 0, 'M': 0, 'phase': 'instant',
+                  'rec': 'actor:worker', 's': 'record:dispatch-copy',
+                  'o': 'book:worker', 'src': owner}
+    bad_records_link = dispatch_log.append([
+        dict(d1_capture, ev={'records': [dispatch_entry.pos]})])[-1]
+    assert not bad_records_link.accepted and bad_records_link.code == 610, (
+        bad_records_link.code, bad_records_link.reason)
+    ack_capture = append_dispatch(dict(d1_capture,
+                                       ev={'acknowledges': [dispatch_entry.pos]}))
+    assert ack_capture.c == 64, ack_capture.c
+
     result = {
         'stream_main_commit': commit,
         'reader_revision': 'r3',
@@ -130,6 +162,18 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-') as temp:
             'withdrawn_property_undefined': True,
             'scope': 'generic reader behavior; bundle hash, ordered snapshot and review freshness are domain rules',
         },
+        'd1_link_polarity': {
+            'owner_confirmed_c64_records_form': 'refused',
+            'refusal_code': bad_records_link.code,
+            'refusal_reason': bad_records_link.reason,
+            'candidate_c64_acknowledges_form': {
+                'coordinate': ack_capture.c,
+                'entry_position': ack_capture.pos,
+                'target_entry': dispatch_entry.pos,
+                'accepted_with_party_grant': True,
+            },
+            'status': 'owner-confirmed records composition is refused by r3 link polarity; acknowledges is accepted syntax but semantically non-equivalent and not a substitute',
+        },
         'scope': 'synthetic reader conformance probe; no Publish effect occurred',
     }
     out = ROOT / 'r3-publish-ack-001'
@@ -140,6 +184,7 @@ body{{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-ser
 <header><a href="./">← Architecture map</a> · <a href="publish-delivery.html">P1 contract probe</a> · <a href="log-volume.html">Volume model</a></header><main><h1>P1 arrival acknowledgement on r3</h1>
 <p class="ok">Reader r3 accepted the synthetic CAPTURE at c{capture.c} (entry #{capture.pos}) and its c{acknowledgement.c} acknowledgement (entry #{acknowledgement.pos}), which targets that capture. Repeating the acknowledgement was refused with 611. It also accepted c{reported_membership.c} as an observed membership report while authoritative membership stayed unchanged, and accepted B1's generic c2+c12+c8+c3 forms.</p>
 <table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Stream main revision</td><td><code>{commit[:7]}</code> / reader r3</td></tr><tr><td>Shared conformance vectors</td><td>27/27</td></tr><tr><td>Reader unit tests</td><td>{test_match.group(1)}</td></tr><tr><td>CAPTURE matrix coordinate</td><td>c{capture.c}; entry #{capture.pos}</td></tr><tr><td>Acknowledgement carrier</td><td>c{acknowledgement.c}; entry #{acknowledgement.pos}</td></tr><tr><td>Evidence reference</td><td><code>acknowledges → #{capture.pos}</code></td></tr><tr><td>Duplicate acknowledgement</td><td>Refused with 611</td></tr><tr><td>c72 membership report</td><td>entry #{reported_membership.pos}; observed projection only; authoritative membership unchanged</td></tr><tr><td>B1 generic forms</td><td>c{identity.c} identity · c{member_grant.c} permission · c{member.c} membership · c{withdrawal.c} withdrawal accepted</td></tr></tbody></table>
+<h2>D1 evidence-link polarity</h2><p class="note">The owner-confirmed c64 + <code>records</code> form was refused with {bad_records_link.code}: r3 requires <code>records</code> to attach a framed entry to a matching reported entry, while c64 itself is F=world. A synthetic c64 with <code>acknowledges</code> targeting the framed Dispatch entry was accepted under a party grant. This is a compatibility finding and candidate only; it does not silently change the owner-confirmed composition. The owner must review the link relationship.</p>
 <h2>Scope</h2><p class="note">This checks reader acceptance of matrix positions and evidence-link forms using synthetic IDs. It does not execute Publish, deliver an artifact, or execute Preparation. The c10 carrier is only the tested form; the <code>acknowledges</code> evidence kind itself has no assigned coordinate. B1's exact document hash, ordered snapshots and review freshness are still domain rules. The c72 entry reports resulting membership in observed state; it cannot perform the Store database/CSV/Git promotion. A-089 still needs the external effect and receipt contract.</p></main></html>'''
     (ROOT.parent / 'view' / 'publish-delivery-r3.html').write_text(page, encoding='utf-8')
     print(json.dumps(result, indent=2))

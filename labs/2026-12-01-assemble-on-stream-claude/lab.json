@@ -311,7 +311,17 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/r3-approval-stage-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/r3-publish-ack-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/r3_approval_stage_test.py",
       "how": "changes",
       "auto": true
     },
@@ -447,6 +457,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/view/publish-delivery.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/r3-approval-stage.html",
       "how": "changes",
       "auto": true
     },

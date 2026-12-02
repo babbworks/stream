@@ -42,5 +42,17 @@
     "withdrawn_property_undefined": true,
     "scope": "generic reader behavior; bundle hash, ordered snapshot and review freshness are domain rules"
   },
+  "d1_link_polarity": {
+    "owner_confirmed_c64_records_form": "refused",
+    "refusal_code": 610,
+    "refusal_reason": "records: turns a reported entry into an enacted one of the same relation and class",
+    "candidate_c64_acknowledges_form": {
+      "coordinate": 64,
+      "entry_position": 6,
+      "target_entry": 3,
+      "accepted_with_party_grant": true
+    },
+    "status": "owner-confirmed records composition is refused by r3 link polarity; acknowledges is accepted syntax but semantically non-equivalent and not a substitute"
+  },
   "scope": "synthetic reader conformance probe; no Publish effect occurred"
 }

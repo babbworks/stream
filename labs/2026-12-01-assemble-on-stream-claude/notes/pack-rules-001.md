@@ -12,7 +12,10 @@ meaning. A coordinate alone does not authorize or validate an Assemble act.
   claim; GRANT c12 (frame/sign/fact/other/may/into) records permission to
   select the revision.
 - **Required binding:** both entries cite the question revision and its
-  content hash. The grant names the permitted action and validity.
+  content hash. The grant names the permitted action and validity. A candidate
+  encoding is for c10 to name the immutable revision identity and c12 to name
+  a revision-scoped selection boundary; the Pack/service must prove those
+  identities commit to the same content hash.
 - **Guard:** a grant for revision R does not authorize R+1. Rejection records
   the claim outcome and creates no selection grant.
 - **Source status:** Preparation records accept/rework/reject with the exact
@@ -20,6 +23,10 @@ meaning. A coordinate alone does not authorize or validate an Assemble act.
   also requires a separate review of the exact composition. ATTEST + GRANT is
   the confirmed Stream mapping, not two existing Assemble records. Keep
   reviewer eligibility and who may grant selection explicit in the Pack.
+- **r3 compatibility:** the Reader accepts the c10+c12 coordinates but also
+  accepts deliberately mismatched claim and grant-boundary labels. It does not
+  validate the identity-to-hash relationship. A hash cannot be put in c12 `m`
+  (r3 refuses it with 710 because this is a sign-class quantity slot).
 
 ## C-B1 — bind Preparation Bundle members
 
@@ -52,6 +59,13 @@ meaning. A coordinate alone does not authorize or validate an Assemble act.
   Dispatch identity, input hashes and typed sealed-return validation before
   copying bytes. The Pack mapping must cite that verified source Dispatch and
   retain mismatch handling; it does not imply that Stream performed the copy.
+- **r3 compatibility:** the exact owner-confirmed c64 + `records(Dispatch)`
+  form was refused with 610 by the archived r3 reader because `records` requires
+  reported→enacted polarity with matching relation/class, while c64 is F=world.
+  A reader-accepted c64 + `acknowledges(Dispatch)` probe is semantically
+  different and does not establish provenance. Keep the confirmed mapping
+  unchanged; do not present this draft as r3-compatible until the owner reviews
+  the conflict and the required relationship is tested.
 
 ## C-J1 — approve an exact Join proposal against a baseline
 
@@ -60,6 +74,12 @@ meaning. A coordinate alone does not authorize or validate an Assemble act.
   event (world/sign/possible/self/in/into).
 - **Required binding:** the claim cites the proposal hash. The grant scope cites
   both proposal hash and baseline hash, plus the permitted staging action.
+- **r3 compatibility:** c10+c12 record forms are accepted even when the
+  candidate proposal and stage-boundary labels disagree. The Reader does not
+  enforce proposal/baseline binding. c12 `m` is not a hash slot; use an
+  explicit identity/evidence representation and require Join to validate it.
+  A separate c80 header probe is accepted as pending with no membership effect;
+  the full c10+c12-to-c80 authorization composition has not been exercised.
 - **Guard:** Join compares the current baseline at commit and refuses if it no
   longer matches the grant. The reviewer cannot approve their own proposal.
   This is a Join-service guard, not a coordinate or kernel guarantee.
