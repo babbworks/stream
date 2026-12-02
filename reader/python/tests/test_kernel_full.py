@@ -86,6 +86,14 @@ class Time(Base):
         self.log.anchor(1_000_200)
         self.refused(705, to("book:ops", "book:alice", "10.00", rec="actor:alice"))
 
+    def test_delta_does_not_move_the_clock(self):
+        """Round 14 (d-020): time for authority comes only from time anchors."""
+        self.ok(may("actor:alice", "log:t", ["record"]))
+        self.ok(may("actor:alice", "book:ops", [14], m="50.00", valid={"until": 1_000_100}))
+        self.ok(to("book:ops", "book:acme", "1.00", delta=200))
+        self.assertEqual(str(self.state().time), "1000000")
+        self.ok(to("book:ops", "book:alice", "10.00", rec="actor:alice"))
+
 
 class Packs(Base):
     def test_tighten_alias_invalid(self):
@@ -141,6 +149,24 @@ class Evidence(Base):
         self.ok(to("outside:EUR", "book:ops", "100.00", src="bank"))           # 3 reported
         self.refused(610, to("outside:EUR", "book:ops", "99.00", ev={"records": [3]}))
         self.ok(to("outside:EUR", "book:ops", "99.00", ev={"records": [3]}, adjust=True, reason="fee"))
+
+
+class Acknowledges(Base):
+    """Round 14 (d-021): an other-side line is an acknowledgement and posts nothing."""
+
+    def test_acknowledgement_posts_nothing_and_is_recorded_once(self):
+        self.ok(may("actor:acme", "log:t", ["record"]))
+        self.ok(may("actor:acme", "book:ops", ["pull"]))
+        x = self.ok(to("book:ops", "book:acme", "10.00"))[0].pos
+        ack = {"R": "is", "D": 0, "M": 0, "phase": "instant", "rec": "actor:acme",
+               "s": "thing:receipt-1", "o": "thing:acknowledged", "m": "true",
+               "ev": {"acknowledges": [x]}}
+        self.ok(ack)
+        self.assertEqual(self.state().balances()["book:ops/EUR"], Decimal("490"))
+        self.assertEqual(self.state().balances()["book:acme/EUR"], Decimal("10"))
+        self.refused(611, dict(ack, s="thing:receipt-2"))
+        self.ok(may("actor:mallory", "log:t", ["record"]))
+        self.refused(610, dict(ack, s="thing:receipt-3", rec="actor:mallory"))
 
 
 class Chains(Base):
