@@ -1617,15 +1617,29 @@
       "disposition": null
     },
     {
+      "path": "reader/evidence/python/20261202T055652204823Z.stderr",
+      "sha256": "8d6d4adecefbe52a3e810c59020e15da3a629dee5e390c31d675c7ee87a5975e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/evidence/python/20261202T055652204823Z.stdout",
+      "sha256": "8493731ca9f81f2dd5b3d31aa6bdc6c599a5b1b2b3ebba3f7b476d4584acf74e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "reader/evidence/python/runs.jsonl",
-      "sha256": "fee0165d36daa529c2e02303bd15075bb4ebdd3c7a73427af9e983181ef1c4fa",
+      "sha256": "1d1494d689a84fa5a352d459aacff6298bc5ff927ba688aaf0eeaafcd39df4ab",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "reader/index.json",
-      "sha256": "63b194c71213eca505a1868ea7d6c6d50898255f5c569c8b22568c5f77886b99",
+      "sha256": "a26106bc25ea1a591f3ad526c823418ee5cec9950252d9018d8c6ddad329c2ed",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1646,7 +1660,7 @@
     },
     {
       "path": "reader/python/spec/SOURCES.sha256",
-      "sha256": "59723b35fb7024447c265c36b96041a8ff4be1b79997de3da1875f86b31c6351",
+      "sha256": "0b2826866a5a5ccfa2eb2921f2805c4e2fcaedfa51c0abc6abb378829865b2ab",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1674,7 +1688,7 @@
     },
     {
       "path": "reader/python/spec/spec-v0.1b.md",
-      "sha256": "332fc38b89e1b0375ab3a724c7b1a8b6aa4b2560ea49a935d2044dd727c4f6cc",
+      "sha256": "d2cd1fe6714221c2b44b905a8cef69c37846f83cc2811f5d52884cebd1caa8a5",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1937,6 +1951,27 @@
       }
     },
     {
+      "path": "spec/decisions/README.md",
+      "sha256": "c2e60988ddb080697b8a59f3730d01a5d199233cddbe659901f747da69c1b9c3",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "spec/decisions/decisions.csv",
+      "sha256": "bb39d211ab8f08dd296a34a438c030f76c3998c5a72480ef8a08909d91c6bd17",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "spec/decisions/options.csv",
+      "sha256": "385528c10ccf1b182c7cae964d6df96d7df2a8e912358564684f47dd6d8fec45",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "spec/kernel.descriptor",
       "sha256": "fed5b36e80bad10c0545aa82ad5996175cebeb56e0af166162ddb5ff0c09202b",
       "status": "classified-not-published",
@@ -2000,14 +2035,14 @@
     },
     {
       "path": "spec/versions/proposals.csv",
-      "sha256": "0ddc8d81e9055207666b26399ca17eb7f1895b0d443bb43b44cf0c0232f6ec10",
+      "sha256": "d11cd53c9cdab0bd29ce310cdbf5fbcc74113237d916eecf040eeabfdfc0c6b3",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "spec/versions/v0.1b.md",
-      "sha256": "332fc38b89e1b0375ab3a724c7b1a8b6aa4b2560ea49a935d2044dd727c4f6cc",
+      "sha256": "d2cd1fe6714221c2b44b905a8cef69c37846f83cc2811f5d52884cebd1caa8a5",
       "status": "unreviewed",
       "posts": [],
       "disposition": null

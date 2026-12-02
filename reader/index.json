@@ -49,13 +49,13 @@
           "targets": [
             {
               "spec": "v0.1b",
-              "spec_sha256": "332fc38b89e1b0375ab3a724c7b1a8b6aa4b2560ea49a935d2044dd727c4f6cc"
+              "spec_sha256": "d2cd1fe6714221c2b44b905a8cef69c37846f83cc2811f5d52884cebd1caa8a5"
             }
           ],
           "conformance": [
             {
               "spec": "v0.1b",
-              "run": "20261201T204313207224Z",
+              "run": "20261202T055652204823Z",
               "vectors": "27 of 27",
               "tests": 44
             }
