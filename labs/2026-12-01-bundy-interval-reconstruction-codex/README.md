@@ -19,6 +19,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Frick and Baldwin comparison](notes/reader-demand-frick-baldwin.md) — state-transition history versus version/field comparison, with current-spec caveats, prefix/snapshot demands and concurrency questions.
 - [Time-series lens comparison](notes/reader-demand-time-series.md) — Pacioli, Felt, Dey, Cooper and Grant: units, buckets, signal features, time-zone projection, finite differences and cache dependencies.
 - [Burroughs and Hollerith comparison](notes/reader-demand-burroughs-hollerith.md) — source-addressed listing, retry identity, ordering/pagination, sparse time/object grouping and provenance.
+- [Queue, plan, process and Regeneration analysis](notes/reader-demand-queue-plan-process-regeneration.md) — proposed Erlang/Gantt/Shewhart joins and baselines, plus qualification requirements for the upstream Regeneration candidate.
 
 ## What was done
 

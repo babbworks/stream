@@ -34,16 +34,23 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   `notes/reader-demand-burroughs-hollerith.md`, with BQ-35 and BQ-36. It
   separates event listing from matrix grouping and covers identity, order,
   pagination, sparse storage and drill-down provenance.
+- The Erlang/Gantt/Shewhart/Regeneration pass is documented in
+  `notes/reader-demand-queue-plan-process-regeneration.md`, with BQ-37 through
+  BQ-40. It identifies cross-source join and baseline needs and keeps
+  Regeneration unqualified. The cited upstream synthesis was inspected through
+  GitHub on 2026-12-02; its formulas are treated as illustrative claims, not
+  validated measurement rules.
 
 ## Next slice
 
-Develop the next Reader-demand pass over Erlang, Gantt and Shewhart: identify
-their event joins and dependencies on queue identity, plan versions,
-measurements and baselines; state what STREAM may supply versus external
-inputs, and analyze query/caching pressure. Then qualify Regeneration's
-observation model. Add findings and questions to the lab, run the lab check,
-commit and push to the existing branch, unless user steering changes the
-priority.
+Review the all-family demand map against the new detailed notes for missing
+dependencies or overclaims, then examine remaining common/inventory candidates
+(resource-class analysis, provenance/replay, exact-fact dependency, coverage,
+authority, reconciliation, valuation and obligation). Identify which are true
+new lens families and which are cross-cutting inputs/controls. Maintain the
+active question register, lab-check, commit and push each bounded slice. Leave
+the detailed Bundy method work queued in BQ-27 until the occurrence-time trace
+and distinguishing fixtures are next on priority.
 
 ## Continuity and limits
 
