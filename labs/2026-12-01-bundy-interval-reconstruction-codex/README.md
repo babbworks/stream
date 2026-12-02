@@ -71,3 +71,21 @@ at submission time, because the refusal line does not record it.
 Details: [round-3 note](notes/bq03-refusals.md). Adopting the handling
 as the method is still the owner's decision; the `records` promotion
 path and the basis-part declaration are still open.
+
+## Round 14 reader compatibility check (2026-12-02)
+
+The latest v0.1b target is round 14 at `200385c`. The Python reader r3
+passes 27/27 conformance vectors and 46/46 unit tests. The Bundy experiment
+was run against that reader; 10/25 tests pass and 15 time-dependent tests
+fail. Round 14 separates the authority clock from entry deltas, but r3
+exposes only the anchor clock as `Item.time`. Bundy needs the per-entry
+occurrence-time coordinate to calculate interval duration and open age.
+See the [compatibility finding](notes/round14-reader-compatibility.md).
+
+This is a reader-interface finding. The candidate reader contract should
+expose occurrence time separately from authority time and state what happens
+to occurrence time across journaled refusals, which carry no delta. The
+Bundy formulas have not been adopted; the next check is to rerun the same
+25 tests against an explicit reader occurrence-time field. The method record
+from round 2 is historical; its reader version and test counts are superseded
+by this compatibility check.

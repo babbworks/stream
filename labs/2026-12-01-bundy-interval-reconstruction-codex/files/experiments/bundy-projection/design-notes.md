@@ -35,6 +35,14 @@ Incremental state is a candidate optimization, not current behavior. It might ma
 
 See the recorded `baseline.py` run in the lab evidence. It measures three warm same-process replays and one Python `tracemalloc` peak for each synthetic file. These are local exploratory observations, not system-wide memory, cold I/O, a scale model, or a performance guarantee. Separate benchmarks should vary actor count, concurrent open sets, record mix, windows, updates and readers, measure RSS and I/O as well as Python allocations, and compare cold and warm runs on constrained machines.
 
+## Reader access modes (candidate)
+
+The interactive Reader is a useful place to inspect entries, state transitions and lens outputs together. It should consume the same reader contract as command-line and headless consumers, rather than becoming the only way a lens can run. A future reader service may expose both (a) a sequential stream of validated entry/refusal events with stable positions and (b) replayed snapshots at an explicit prefix. A lens can choose one-pass processing or snapshot queries while the reader owns the interpretation of headers, authority, corrections and clock basis.
+
+Playback speed is presentation pacing over recorded events. It may make a replay easier to observe, but it does not change recorded occurrence times or measure compute load. A separate deterministic benchmark should vary record count, concurrency, update pattern and reader count without UI pacing. Common filters need stage contracts: a Bundy reporting window is applied after pairing, since a begin before the window can have an end inside it. Any early filter or index pushdown must preserve the same answer as full-prefix replay.
+
+The round-14 probe found that the current reader output does not yet supply Bundy's needed occurrence-time coordinate; it supplies the anchor-based authority time. See the [compatibility finding](../../../../notes/round14-reader-compatibility.md). This is a service-interface requirement to bring back to the reader design, not a lens rule to guess timestamps independently.
+
 ## Round 2 (2026-12-02, Muse)
 
 The open questions were worked in `notes/bq-round-2.md`. Two findings
