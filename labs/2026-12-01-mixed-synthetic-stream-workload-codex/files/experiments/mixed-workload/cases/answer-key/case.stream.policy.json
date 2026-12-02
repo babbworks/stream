@@ -1,0 +1,1 @@
+{"policy":"stream/0.1b","values":{"births.books":"allow","births.kinds":"allow","births.objects":"allow","births.principals":"allow","births.units":"allow","class.inference":"location","issuer":"declared-only","ownership.for-without-grant":"offer","resource.second-place":"refuse","step.limit":100000,"time.unit":"1s","verbose-genesis":"off","wire.type":"7-bit-checked"}}

@@ -1,0 +1,20 @@
+{
+  "activity_counts": {
+    "a": 3,
+    "b": 3,
+    "c": 1,
+    "d": 2,
+    "e": 2,
+    "f": 2,
+    "g": 2,
+    "h": 2
+  },
+  "cases": 3,
+  "meaning_of_timestamp": "not established by sample alone",
+  "observed_elapsed_seconds": 1807475,
+  "resource_labels": 8,
+  "rows": 17,
+  "sha256": "807c88b8547963ff2fc7723e1bf185bbbd3fb1599896527d7f524dfb4e493e55",
+  "timezone": "not specified in file",
+  "upstream_revision": "318d605b971c5e016c69c57ef15445ad922c4f1f"
+}

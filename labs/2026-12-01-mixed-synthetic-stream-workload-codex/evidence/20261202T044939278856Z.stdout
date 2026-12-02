@@ -1,0 +1,1 @@
+PASS: same seed regenerates identical log; a different seed changes it
