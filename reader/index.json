@@ -18,7 +18,7 @@
             "2026-12-01-v0-1b-reference-reader-claude",
             "2026-12-01-v0-1b-reader-authority-fix-claude"
           ],
-          "tag": null,
+          "tag": "reader-python/r1",
           "targets": [
             {
               "spec": "v0.1b",
