@@ -41,7 +41,7 @@
           "id": "r2",
           "date": "2026-12-01",
           "summary": "Kernel v0.1c hardening: other-side lines and `under` grants can no longer bypass authority; 27 of 27 vectors, hardening vectors and law tests ship in kernel/v0.1c.",
-          "status": "current",
+          "status": "superseded",
           "labs": [
             "2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude"
           ],
@@ -63,6 +63,33 @@
           "issues": [],
           "discussions": [],
           "supersedes": "r1"
+        },
+        {
+          "id": "r3",
+          "date": "2026-12-02",
+          "summary": "Round 14: the authority clock comes only from time anchors (d-020) and an other-side line is an acknowledgement via a new acknowledges evidence kind (d-021). 27 of 27 vectors, 46 tests.",
+          "status": "current",
+          "labs": [
+            "2026-12-02-f3-f4-probe-muse"
+          ],
+          "tag": null,
+          "targets": [
+            {
+              "spec": "v0.1b",
+              "spec_sha256": "cf899584dc1612424491f1093acbf138dd1931277ec057ec169729dc1b99c571"
+            }
+          ],
+          "conformance": [
+            {
+              "spec": "v0.1b",
+              "run": "20261202T064610261719Z",
+              "vectors": "27 of 27",
+              "tests": 46
+            }
+          ],
+          "issues": [],
+          "discussions": [],
+          "supersedes": "r2"
         }
       ]
     }

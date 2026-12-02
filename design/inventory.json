@@ -1631,15 +1631,29 @@
       "disposition": null
     },
     {
+      "path": "reader/evidence/python/20261202T064610261719Z.stderr",
+      "sha256": "0520e95c225a31cc3b7ef19abf5ae9439d14f31213a145a2201280bc27a56e9f",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/evidence/python/20261202T064610261719Z.stdout",
+      "sha256": "8493731ca9f81f2dd5b3d31aa6bdc6c599a5b1b2b3ebba3f7b476d4584acf74e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "reader/evidence/python/runs.jsonl",
-      "sha256": "1d1494d689a84fa5a352d459aacff6298bc5ff927ba688aaf0eeaafcd39df4ab",
+      "sha256": "f6704199c60ca28df908215ae89a061ec00e65c3a9b2ddbd6bc8530f44747407",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "reader/index.json",
-      "sha256": "a26106bc25ea1a591f3ad526c823418ee5cec9950252d9018d8c6ddad329c2ed",
+      "sha256": "10fdaa4d86242e02fd69588bfcd8adde60f46da5a370d05869b562fa7fa245fe",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1660,7 +1674,7 @@
     },
     {
       "path": "reader/python/spec/SOURCES.sha256",
-      "sha256": "0b2826866a5a5ccfa2eb2921f2805c4e2fcaedfa51c0abc6abb378829865b2ab",
+      "sha256": "d188fb6c7bce959ed5d581d7425df7eb25a84301fe97dd94a148868dc9d9d310",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1688,7 +1702,7 @@
     },
     {
       "path": "reader/python/spec/spec-v0.1b.md",
-      "sha256": "d2cd1fe6714221c2b44b905a8cef69c37846f83cc2811f5d52884cebd1caa8a5",
+      "sha256": "cf899584dc1612424491f1093acbf138dd1931277ec057ec169729dc1b99c571",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1723,7 +1737,7 @@
     },
     {
       "path": "reader/python/stream01b/kernel.py",
-      "sha256": "5984b7d03f655a4de29781e93e2c25cbd2cf7736da29a91d37c550c20fd06ce2",
+      "sha256": "31fb8431656144e17c488a4f49a1ab5425e59d63c6338e67e673e91576642cc0",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1814,7 +1828,7 @@
     },
     {
       "path": "reader/python/tests/test_kernel_full.py",
-      "sha256": "dec944c64dba82766ba971e2db70347c16b9a6048d3dcb561aa66fce708c9a2e",
+      "sha256": "2250b83a5530c4943ed39e2d646cc379c6526c423ba92260ae5050331445d6a8",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1951,6 +1965,13 @@
       }
     },
     {
+      "path": "spec/conformance/t1-expected.jsonl",
+      "sha256": "0715aee89e3118527885c12e613a5ef9d420eded992d454d8b6224349356de15",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "spec/decisions/README.md",
       "sha256": "78c485f0d1f415328af51d625af806698cd502bacc1b18eb65caf61402f05ba7",
       "status": "unreviewed",
@@ -1959,14 +1980,14 @@
     },
     {
       "path": "spec/decisions/decisions.csv",
-      "sha256": "df2e4253beeb3f8c4de3a6ba8146c093fd9ecc114ff1ec5cb2d8c233c96fe704",
+      "sha256": "273b59102105ea59b62ab77610310912f86b2b3a0e187b49aa693ea41a525434",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "spec/decisions/options.csv",
-      "sha256": "385528c10ccf1b182c7cae964d6df96d7df2a8e912358564684f47dd6d8fec45",
+      "sha256": "a6a7cf98e511c3e8d563ba21a97fd3f7bbcb14f3acb790b0fe450c61daaa99df",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -2035,14 +2056,14 @@
     },
     {
       "path": "spec/versions/proposals.csv",
-      "sha256": "d11cd53c9cdab0bd29ce310cdbf5fbcc74113237d916eecf040eeabfdfc0c6b3",
+      "sha256": "d298dfd449652d95d0d5a951f52290ab844ef2a7e7c2d82168eb4e9767ad430c",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "spec/versions/v0.1b.md",
-      "sha256": "d2cd1fe6714221c2b44b905a8cef69c37846f83cc2811f5d52884cebd1caa8a5",
+      "sha256": "cf899584dc1612424491f1093acbf138dd1931277ec057ec169729dc1b99c571",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
