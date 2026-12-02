@@ -10,6 +10,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Question register](notes/question-register.md) — status, evidence and next steps.
 - [Candidate lens design template](notes/lens-design-template.md) — reusable questions tested through Bundy.
 - [Initial comparison](notes/initial-comparison.md) — historical methods as optional design evidence.
+- [Agent self-observation proposal](notes/agent-self-observation.md) — an opt-in, observable STREAM trace of lens-development work.
 
 ## What was done
 
