@@ -1,0 +1,105 @@
+{
+  "scope": "minimum Publish receipt contract (P1): domain guards + r3 record form; no delivery effect performed",
+  "reader": {
+    "stream_main_commit": "0a26d6c25a8579cb57e16969f0564df8c49bc1f6",
+    "revision": "r3",
+    "conformance_vectors": "27/27",
+    "reader_unit_tests": 46
+  },
+  "accepted_path": true,
+  "release_grant": {
+    "coordinate": 12,
+    "entry_position": 4,
+    "valid_until": "2000000",
+    "uses": 10,
+    "note": "artifact hash and request id are NOT log keys (101); they live in the domain record"
+  },
+  "capture": {
+    "coordinate": 64,
+    "entry_position": 5,
+    "note": "no log link to the grant; the grant is the adapter check"
+  },
+  "acknowledgement": {
+    "coordinate": 10,
+    "entry_position": 6,
+    "outcome": "delivered",
+    "acknowledges_targets_capture": true
+  },
+  "refusals": [
+    {
+      "case": "wrong source",
+      "refused": true,
+      "reason": "G1 source authenticity: arrival source is not the grant releaser"
+    },
+    {
+      "case": "tampered artifact hash",
+      "refused": true,
+      "reason": "G2 artifact hash: arrival hash differs from the grant"
+    },
+    {
+      "case": "grant revoked",
+      "refused": true,
+      "reason": "release grant is not live (revoked)"
+    },
+    {
+      "case": "grant expired",
+      "refused": true,
+      "reason": "release grant expired"
+    },
+    {
+      "case": "wrong destination",
+      "refused": true,
+      "reason": "G4 destination: arrival destination differs from the grant"
+    },
+    {
+      "case": "wrong request id",
+      "refused": true,
+      "reason": "G5 request id: arrival request id differs from the grant"
+    },
+    {
+      "case": "ack by non-destination-owner",
+      "refused": true,
+      "reason": "party: the acknowledger must be the destination owner"
+    },
+    {
+      "case": "ack cites wrong arrival",
+      "refused": true,
+      "reason": "acknowledgement must cite the exact arrival record"
+    },
+    {
+      "case": "ack receipt id differs",
+      "refused": true,
+      "reason": "acknowledgement receipt_id differs from arrival"
+    }
+  ],
+  "r3_checks": {
+    "duplicate_ack_refused_611": true,
+    "wrong_party_ack_refused_610": {
+      "code": 610,
+      "reason": "acknowledges: the acknowledger is not a party to the entry"
+    },
+    "records_link_to_grant_refused_610": {
+      "code": 610,
+      "reason": "records: turns a reported entry into an enacted one of the same relation and class",
+      "note": "the C-P1 draft arrival form is r3-incompatible; see contract note section 6"
+    },
+    "arrival_without_release_grant": {
+      "accepted": true,
+      "coordinate": 64,
+      "observed_membership_changed": true,
+      "authoritative_membership_changed": false,
+      "note": "the release grant is invisible to r3; reader acceptance is not delivery proof"
+    },
+    "windowed_grant_without_anchor": {
+      "refused": true,
+      "code": 705,
+      "reason": "actor:destination has no authority over site:docs",
+      "note": "a validity window is dead without a time anchor (d-020); the log was anchored at t=1500000 for the accepted path"
+    }
+  },
+  "limits": [
+    "The harness asserts domain guards; it does not prove kernel enforcement.",
+    "The receipt fields request_id and artifact_hash are domain-record evidence, bound to the log by position (receipt id = ack subject, arrival = acknowledges target).",
+    "The hash representation question (where a content hash lives if not in m) is still open; this contract does not settle it."
+  ]
+}

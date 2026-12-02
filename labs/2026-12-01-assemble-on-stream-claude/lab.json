@@ -339,7 +339,22 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/publish-receipt-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/publish-receipt-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/publish_delivery_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/publish_receipt_test.py",
       "how": "changes",
       "auto": true
     },
@@ -494,6 +509,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/view/publish-receipt.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/view/r3-approval-stage.html",
       "how": "changes",
       "auto": true
@@ -537,6 +557,18 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/publish_receipt_test.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/publish-receipt-001/records.jsonl",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/publish-receipt-001/results.json",
+      "how": "demonstrates"
     }
   ]
 }

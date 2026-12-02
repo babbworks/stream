@@ -107,7 +107,10 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/proposed_128_seam_records.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish-delivery-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish-delivery-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish-receipt-001/records.jsonl,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish-receipt-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish_delivery_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish_receipt_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/r3-approval-stage-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/r3-publish-ack-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/r3_approval_stage_test.py,changes
@@ -138,6 +141,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/preparation.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/publish-delivery-r3.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/publish-delivery.html,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/publish-receipt.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/r3-approval-stage.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/release-note.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/seams.html,changes
@@ -147,6 +151,9 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/README.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/index.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/serve.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish_receipt_test.py,tests
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish-receipt-001/records.jsonl,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish-receipt-001/results.json,demonstrates
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/HARDENING.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/README.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/tests/test_laws.py,changes

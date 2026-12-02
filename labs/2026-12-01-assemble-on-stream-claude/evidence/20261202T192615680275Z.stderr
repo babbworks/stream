@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/publish_receipt_test.py", line 114, in <module>
+    assert apply_receipt_contract(grant, arrival, ack, log_time=LOG_TIME)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/publish_receipt_test.py", line 95, in apply_receipt_contract
+    if a['ev']:
+       ~^^^^^^
+KeyError: 'ev'
