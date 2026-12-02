@@ -21,16 +21,19 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   remaining rules. It distinguishes open-at-prefix state from liveness, and
   gap-inferred grouping from STREAM's recorder Session context and Bundy's
   explicit intervals.
+- The Frick/Baldwin comparison is documented in
+  `notes/reader-demand-frick-baldwin.md`, with BQ-30 and BQ-31. It separates
+  transition history from snapshot delta/concurrency claims and flags which
+  historical constructs are not established by v0.1b.
 
 ## Next slice
 
-Develop a comparative Frick and Baldwin analysis around transitions, versions
-and concurrent changes, while preserving separate family/method identities.
-Examine the difference between replay-derived before/after state and explicit
-base/version links, what evidence Reader must retain for historical lookup,
-and the cost of comparing large object/version graphs. Add findings and
-questions to the lab, run the lab check, commit and push to the existing
-branch. Then proceed through the remaining families in the sequence in
+Develop the next reader-demand pass over Pacioli, Felt, Dey, Cooper and Grant:
+separate balances, bucket counts, rates, signal features, timezone projection
+and finite differences; identify which series and units are recorded versus
+derived, and compare retention/index needs. Add findings and questions to the
+lab, run the lab check, commit and push to the existing branch. Then proceed
+through the remaining families in the sequence in
 `notes/reader-demand-survey.md` unless user steering changes the priority.
 
 ## Continuity and limits
