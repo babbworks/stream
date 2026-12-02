@@ -1,6 +1,6 @@
 # STREAM v0.1b specification (coding baseline)
 
-**Version:** 0.1b, working draft, 2026-12-01 (revised round 12: authority is checked on the target; time rules tightened. Round 11 findings from the reference build are included) · **Status:** the baseline for the first v0.1b build of the kernel and a reference reader. Not frozen.
+**Version:** 0.1b, working draft, 2026-12-02 (revised round 13: §10.1 items 12–16 accepted by the owner; F1/F2 rules and hardening vectors H01–H03 adopted (proposals p-001–p-008); F3 and F4 added as proposed items 17–18. Revised round 12: authority is checked on the target; time rules tightened. Round 11 findings from the reference build are included) · **Status:** the baseline for the first v0.1b build of the kernel and a reference reader. Not frozen.
 **Home:** `spec/versions/v0.1b.md` in the Stream repository, shown on the Spec tab of the Stream section of the website. The version register `spec/versions/index.json` records its state, lab, release, issues and discussions. Drafted in lab `2026-11-30-v0-1b-direction-claude`; the authority rules of §5.6.1 come from lab `2026-12-01-v0-1b-reader-authority-fix-claude`.
 
 When the build disagrees with this page, the disagreement is settled in writing here first.
@@ -250,30 +250,32 @@ A v0.1b reader must pass every vector in `vectors/core-v0.1b.jsonl`. Expected T1
 
 ## 10. Choices made on this page
 
-These were not settled in earlier rounds. This page proposed them so the first build could start, and the owner **accepted all ten on 2026-12-01**. Each can still change before the freeze.
+These were not settled in earlier rounds. This page proposed them so the first build could start, and the owner **accepted all ten on 2026-12-01**. Each can still change before the freeze. Each choice is recorded with its alternatives in the Decisions log (`spec/decisions/`, decisions d-001–d-011).
 
 | # | Choice | Section |
 |---|---|---|
-| 1 | Phase written as (opens, closes) bits in the v0.1b header | §3.1 |
-| 2 | T1 check bits: two parities, even and odd bit positions. **Superseded by item 11.** | §3.2 |
-| 3 | Kernel bookkeeping as **framing lines** (`STREAM/1 …`): segment open, seal, time anchor, bind, refusal | §2.1 |
-| 4 | Refused entries take a position; their refusal line records it | §2.3 |
-| 5 | Batches marked by a shared `batch` field; all or nothing | §2.4 |
-| 6 | Closing a pending or in-progress item by a `retire` field on an entry of the same position | §4.1 |
-| 7 | Unknown body keys refused; `sig` reserved | §4.1 |
-| 8 | Value types for `is` (string, integer, decimal string) and the form of `may`'s action list | §4.2 |
-| 9 | GENESIS as an entry with c = 0 and no role bits | §6 |
-| 10 | Maximum line length 65,536 bytes | §2 |
-| 11 | **Open, found by the reference build:** with the 14-bit delta the header is 30 bits and has no room for check bits. Choose: 14-bit delta and no short-header check (as v0.1, and as built), or 12-bit delta plus two parity bits. | §3.1–3.2 |
+| 1 | Phase written as (opens, closes) bits in the v0.1b header | §3.1 (d-001) |
+| 2 | T1 check bits: two parities, even and odd bit positions. **Superseded by item 11.** | §3.2 (d-002) |
+| 3 | Kernel bookkeeping as **framing lines** (`STREAM/1 …`): segment open, seal, time anchor, bind, refusal | §2.1 (d-003) |
+| 4 | Refused entries take a position; their refusal line records it | §2.3 (d-004) |
+| 5 | Batches marked by a shared `batch` field; all or nothing | §2.4 (d-005) |
+| 6 | Closing a pending or in-progress item by a `retire` field on an entry of the same position | §4.1 (d-006) |
+| 7 | Unknown body keys refused; `sig` reserved | §4.1 (d-007) |
+| 8 | Value types for `is` (string, integer, decimal string) and the form of `may`'s action list | §4.2 (d-008) |
+| 9 | GENESIS as an entry with c = 0 and no role bits | §6 (d-009) |
+| 10 | Maximum line length 65,536 bytes | §2 (d-010) |
+| 11 | **Open, found by the reference build:** with the 14-bit delta the header is 30 bits and has no room for check bits. Choose: 14-bit delta and no short-header check (as v0.1, and as built), or 12-bit delta plus two parity bits. | §3.1–3.2 (d-011) |
 
-### 10.1 Proposed in round 12 (not yet decided)
+### 10.1 Accepted in round 13 (2026-12-02); two further choices proposed
 
-Found by automated security review of the reference reader and fixed in lab `2026-12-01-v0-1b-reader-authority-fix-claude` (40 tests and all 24 vectors pass). They are written into §2.1 and §5.6.1 as the baseline. The owner has not yet accepted them.
+Found by automated security review of the reference reader and fixed in lab `2026-12-01-v0-1b-reader-authority-fix-claude` (40 tests and all 24 vectors pass). They are written into §2.1 and §5.6.1 as the baseline. The owner accepted items 12–16 on 2026-12-02 (proposals p-001–p-005 adopted into v0.1b@13; decisions d-012–d-016). The F1/F2 rules and hardening vectors H01–H03 were adopted with them (proposals p-006–p-008; decisions d-017–d-019). Two further choices from the hardening record are proposed in round 13 and not yet decided: F3 (item 17) and F4 (item 18); their options are in the Decisions log (d-020, d-021).
 
 | # | Choice | Section |
 |---|---|---|
-| 12 | Authority is checked on the target of the act, independently of O; O flips for settlements only | §5.6.1 |
-| 13 | Time anchors cannot go backwards (203); a validity window is not live until the log knows the time | §2.1 |
-| 14 | Re-granting needs the `grant` action and is capped by the parent's uses and validity; child uses are carved out of the parent | §5.6.1 |
-| 15 | Only a root may declare an issuer | §5.6.1 |
-| 16 | Reversals and revocations need authority over the thing they undo; a reversal spends a use | §5.6.1 |
+| 12 | Authority is checked on the target of the act, independently of O; O flips for settlements only | §5.6.1 (d-012) |
+| 13 | Time anchors cannot go backwards (203); a validity window is not live until the log knows the time | §2.1 (d-013) |
+| 14 | Re-granting needs the `grant` action and is capped by the parent's uses and validity; child uses are carved out of the parent | §5.6.1 (d-014) |
+| 15 | Only a root may declare an issuer | §5.6.1 (d-015) |
+| 16 | Reversals and revocations need authority over the thing they undo; a reversal spends a use | §5.6.1 (d-016) |
+| 17 | **Proposed in round 13 (not yet decided):** the authority clock. Whether entry deltas may move it: time for authority comes only from time anchors; or each delta is bounded by a policy maximum; or validity windows trust the recorder's clock. | §5.6.1 (d-020) |
+| 18 | **Proposed in round 13 (not yet decided):** an authorised other-side line. Whether it posts again, or is an acknowledgement that posts nothing. | §5.6.1 (d-021) |
