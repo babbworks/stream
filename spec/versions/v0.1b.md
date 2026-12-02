@@ -1,7 +1,7 @@
 # STREAM v0.1b specification (coding baseline)
 
-**Version:** 0.1b, working draft, 2026-12-01 (revised round 12: authority is checked on the target; time rules tightened. Round 11 findings from the reference build are included) · **Status:** the baseline for the first v0.1b build of the kernel and a reference reader. Not frozen.
-**Home:** `spec/versions/v0.1b.md` in the Stream repository, shown on the Spec tab of the Stream section of the website. The version register `spec/versions/index.json` records its state, lab, release, issues and discussions. Drafted in lab `2026-11-30-v0-1b-direction-claude`; the authority rules of §5.6.1 come from lab `2026-12-01-v0-1b-reader-authority-fix-claude`.
+**Version:** 0.1b, working draft, 2026-12-02 (revised round 14: §10.1 items 17–18 decided by the owner — F3 anchors-only, F4 acknowledgement via a new `acknowledges` evidence kind (proposals p-009–p-010 adopted); the anchor-authority rule is open (item 19, d-038); §9 expected T1 encodings and state hashes added. Revised round 13: §10.1 items 12–16 accepted by the owner; F1/F2 rules and hardening vectors H01–H03 adopted (proposals p-001–p-008); F3 and F4 added as proposed items 17–18. Revised round 12: authority is checked on the target; time rules tightened. Round 11 findings from the reference build are included) · **Status:** the baseline for the first v0.1b build of the kernel and a reference reader. Not frozen.
+**Home:** `spec/versions/v0.1b.md` in the Stream repository, shown on the Spec tab of the Stream section of the website. The version register `spec/versions/index.json` records its state, lab, release, issues and discussions. Drafted in lab `2026-11-30-v0-1b-direction-claude`; the authority rules of §5.6.1 come from lab `2026-12-01-v0-1b-reader-authority-fix-claude`; the F3/F4 rules come from lab `2026-12-02-f3-f4-probe-muse`.
 
 When the build disagrees with this page, the disagreement is settled in writing here first.
 
@@ -46,7 +46,7 @@ v0.1b defines: the log file, the header, the line body, names and quantities, th
 
 Framing lines are covered by seals like any other bytes. Hex is lowercase.
 
-**Time rules.** A time anchor must not be earlier than the previous anchor: the log is refused with error 203. A permission with a validity window (`valid`) is not live until the log knows the time, that is, until its first time anchor.
+**Time rules.** A time anchor must not be earlier than the previous anchor: the log is refused with error 203. A permission with a validity window (`valid`) is not live until the log knows the time, that is, until its first time anchor. **Time for authority comes only from time anchors (d-020, decided round 14).** An entry's delta orders entries but does not move the authority clock; the clock moves only when an anchor line is read. Who may write an anchor is open (d-038): as written, a framing line names no recorder and the reader applies no authority check to it.
 
 ### 2.2 Seals and chain (unchanged from v1)
 
@@ -80,7 +80,7 @@ Consecutive entries with the same `batch` field (§4) form a batch. A batch comm
 (That is bytes 1 and 2 of design note §1.3.1, followed by the 14-bit delta.)
 
 - **Phase** bits are (opens, closes): sample = 00, begin = 10, end = 01, instant = 11. *Decided (§10, item 1):* the v0.1b header is a new layout with new vectors, so writing the bits directly costs nothing that the earlier "lookup table for now" decision was avoiding.
-- **Delta** is in the GENESIS `time-unit`. A gap that doesn't fit must be preceded by a time-anchor line (§2.1), else refusal 302.
+- **Delta** is in the GENESIS `time-unit`. A gap that doesn't fit must be preceded by a time-anchor line (§2.1), else refusal 302. The delta records the gap between entries; it does not move the authority clock (§2.1, d-020).
 
 ### 3.2 Text form T1 (stored)
 
@@ -108,7 +108,7 @@ Canonical JSON, v1 rules: keys in byte order, no duplicate keys, no whitespace, 
 | `s` `o` `k` `m` | see §4.2 | the four slots; present exactly when the header's role-presence bit is 1 |
 | `src` | name | source of a reported line (F = 1) |
 | `cites` | integer | a continuation link: the cited entry's position |
-| `ev` | object | evidence links: `{"records":[41]}`; values are lists of positions, sorted |
+| `ev` | object | evidence links: `{"records":[41]}`; values are lists of positions, sorted. Kinds: `records`, `actuates`, `anticipates`, `realises`, `under`, `acknowledges` (§5.5) |
 | `valid` | object | `{"from":t,"until":t}` in seconds since 1970 (either may be absent) |
 | `uses` | integer | use count of a permission |
 | `adjust` | boolean | on a `records` link: the amount differs from the observation |
@@ -175,7 +175,7 @@ The reader must check the move laws (μ, ν, σ on all 128 positions) and these 
 ### 5.5 Links
 
 - **Continuation** (`cites`): the cited entry is live and not already undone or settled, and `c ⊕ c_cited` has no bits outside {1, 8, 16}, with bit 16 set only from pending to committed (600–602). An `end` cites an in-progress `begin` with the same c (603).
-- **Evidence** (`ev`): each kind's contract (`build-specs.md` §5; 610, 611).
+- **Evidence** (`ev`): each kind's contract (`build-specs.md` §5; 610, 611). **Acknowledges** (`acknowledges`, d-021, decided round 14): the cited entry is a live establishment; the acknowledger is its actor or holds a grant over what it moves (its s or o); it is recorded once (a second acknowledgement of the same entry is refused 611); it posts nothing -- it does not move the books. The contract as probed is loose (any grant over s or o qualifies as a party); tightening it is an implementation detail of the selected option, not a further decision.
 - **Retire** (`retire`): closes a pending or in-progress item without effect. The entry must have the same position and the same subject as the item it closes (601), and its actor must be the item's actor, the item's owner, or a root (705).
 
 ### 5.6 Guards, in order
@@ -244,36 +244,39 @@ A paced runner advances one event at a time. Pacing must not change any result.
 
 ## 9. Conformance
 
-A v0.1b reader must pass every vector in `vectors/core-v0.1b.jsonl`. Expected T1 encodings and state hashes are added once the reference reader produces them, and then checked by every later implementation.
+A v0.1b reader must pass every vector in `vectors/core-v0.1b.jsonl`. The expected T1 encodings and state hashes are in `spec/conformance/t1-expected.jsonl`, produced by the reference reader (r3) in lab `2026-12-02-f3-f4-probe-muse` (27 vectors, 0 failures); every later implementation must reproduce them. Each row names its vector file in `source`, because the ids are not unique across the two files (core H01/H02 and hardening H01/H02 are different vectors). The state hash is the SHA-256 of the canonical JSON of {books (auth), observed (obs), reserved, reg (auth), members (auth), in-progress (live positions), grants (live), time}, with decimals as strings and keys sorted. One vector, X01, has no T1 line: it is the delta-overflow vector and its line is unencodable (302).
 
 ---
 
 ## 10. Choices made on this page
 
-These were not settled in earlier rounds. This page proposed them so the first build could start, and the owner **accepted all ten on 2026-12-01**. Each can still change before the freeze.
+These were not settled in earlier rounds. This page proposed them so the first build could start, and the owner **accepted all ten on 2026-12-01**. Each can still change before the freeze. Each choice is recorded with its alternatives in the Decisions log (`spec/decisions/`, decisions d-001–d-011).
 
 | # | Choice | Section |
 |---|---|---|
-| 1 | Phase written as (opens, closes) bits in the v0.1b header | §3.1 |
-| 2 | T1 check bits: two parities, even and odd bit positions. **Superseded by item 11.** | §3.2 |
-| 3 | Kernel bookkeeping as **framing lines** (`STREAM/1 …`): segment open, seal, time anchor, bind, refusal | §2.1 |
-| 4 | Refused entries take a position; their refusal line records it | §2.3 |
-| 5 | Batches marked by a shared `batch` field; all or nothing | §2.4 |
-| 6 | Closing a pending or in-progress item by a `retire` field on an entry of the same position | §4.1 |
-| 7 | Unknown body keys refused; `sig` reserved | §4.1 |
-| 8 | Value types for `is` (string, integer, decimal string) and the form of `may`'s action list | §4.2 |
-| 9 | GENESIS as an entry with c = 0 and no role bits | §6 |
-| 10 | Maximum line length 65,536 bytes | §2 |
-| 11 | **Open, found by the reference build:** with the 14-bit delta the header is 30 bits and has no room for check bits. Choose: 14-bit delta and no short-header check (as v0.1, and as built), or 12-bit delta plus two parity bits. | §3.1–3.2 |
+| 1 | Phase written as (opens, closes) bits in the v0.1b header | §3.1 (d-001) |
+| 2 | T1 check bits: two parities, even and odd bit positions. **Superseded by item 11.** | §3.2 (d-002) |
+| 3 | Kernel bookkeeping as **framing lines** (`STREAM/1 …`): segment open, seal, time anchor, bind, refusal | §2.1 (d-003) |
+| 4 | Refused entries take a position; their refusal line records it | §2.3 (d-004) |
+| 5 | Batches marked by a shared `batch` field; all or nothing | §2.4 (d-005) |
+| 6 | Closing a pending or in-progress item by a `retire` field on an entry of the same position | §4.1 (d-006) |
+| 7 | Unknown body keys refused; `sig` reserved | §4.1 (d-007) |
+| 8 | Value types for `is` (string, integer, decimal string) and the form of `may`'s action list | §4.2 (d-008) |
+| 9 | GENESIS as an entry with c = 0 and no role bits | §6 (d-009) |
+| 10 | Maximum line length 65,536 bytes | §2 (d-010) |
+| 11 | **Open, found by the reference build:** with the 14-bit delta the header is 30 bits and has no room for check bits. Choose: 14-bit delta and no short-header check (as v0.1, and as built), or 12-bit delta plus two parity bits. | §3.1–3.2 (d-011) |
 
-### 10.1 Proposed in round 12 (not yet decided)
+### 10.1 Accepted in round 13 (2026-12-02); items 17–18 decided in round 14 (2026-12-02); one further choice open
 
-Found by automated security review of the reference reader and fixed in lab `2026-12-01-v0-1b-reader-authority-fix-claude` (40 tests and all 24 vectors pass). They are written into §2.1 and §5.6.1 as the baseline. The owner has not yet accepted them.
+Found by automated security review of the reference reader and fixed in lab `2026-12-01-v0-1b-reader-authority-fix-claude` (40 tests and all 24 vectors pass). They are written into §2.1 and §5.6.1 as the baseline. The owner accepted items 12–16 on 2026-12-02 (proposals p-001–p-005 adopted into v0.1b@13; decisions d-012–d-016). The F1/F2 rules and hardening vectors H01–H03 were adopted with them (proposals p-006–p-008; decisions d-017–d-019). Two further choices from the hardening record were proposed in round 13 and decided in round 14, on the probe lab's evidence (lab `2026-12-02-f3-f4-probe-muse`; proposals p-009–p-010 adopted into v0.1b@14; decisions d-020–d-021): F3 (item 17) and F4 (item 18). One further choice from the F3 decision is open: who may write a time anchor (item 19, d-038).
 
 | # | Choice | Section |
 |---|---|---|
-| 12 | Authority is checked on the target of the act, independently of O; O flips for settlements only | §5.6.1 |
-| 13 | Time anchors cannot go backwards (203); a validity window is not live until the log knows the time | §2.1 |
-| 14 | Re-granting needs the `grant` action and is capped by the parent's uses and validity; child uses are carved out of the parent | §5.6.1 |
-| 15 | Only a root may declare an issuer | §5.6.1 |
-| 16 | Reversals and revocations need authority over the thing they undo; a reversal spends a use | §5.6.1 |
+| 12 | Authority is checked on the target of the act, independently of O; O flips for settlements only | §5.6.1 (d-012) |
+| 13 | Time anchors cannot go backwards (203); a validity window is not live until the log knows the time | §2.1 (d-013) |
+| 14 | Re-granting needs the `grant` action and is capped by the parent's uses and validity; child uses are carved out of the parent | §5.6.1 (d-014) |
+| 15 | Only a root may declare an issuer | §5.6.1 (d-015) |
+| 16 | Reversals and revocations need authority over the thing they undo; a reversal spends a use | §5.6.1 (d-016) |
+| 17 | **Decided in round 14:** the authority clock. Time for authority comes only from time anchors; entry deltas order entries but do not move it. Who may write an anchor is open (item 19). | §2.1 (d-020) |
+| 18 | **Decided in round 14:** an authorised other-side line is an acknowledgement and posts nothing. The record form is a new evidence kind, `acknowledges` (§5.5). | §5.5 (d-021) |
+| 19 | **Open:** who may write a time anchor. Anchors-only moves the clock's trust to whoever writes anchors, and a framing line names no recorder. Options in the Decisions log. | §2.1 (d-038) |

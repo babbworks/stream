@@ -34,7 +34,7 @@ POLICY_ORDER = {
 }
 BODY_KEYS = {"rec", "for", "s", "o", "k", "m", "src", "cites", "ev", "valid", "uses", "adjust",
              "reason", "outcome", "model", "horizon", "batch", "retire", "genesis"}
-EV_KINDS = {"records", "actuates", "anticipates", "realises", "under"}
+EV_KINDS = {"records", "actuates", "anticipates", "realises", "under", "acknowledges"}
 QTY_RE = re.compile(r"(0|[1-9][0-9]*)(\.[0-9]+)?")
 MAX_LINE = 65536
 CONTINUATION_BITS = 0b0011001   # D, O, M
@@ -585,8 +585,9 @@ class Reader:
         for who in {rec, actor}:
             if not self._lookup(who, births):
                 raise Refusal(403, f"{who} is not known to this log")
-        if self.time is not None:
-            self.time += h.delta * self.unit_seconds
+        # The authority clock moves only on a time anchor (§2.1, d-020,
+        # decided round 14). An entry's delta orders entries; it does not
+        # move the clock.
         self._ev("time", delta=h.delta)
 
         # names and births ------------------------------------------------
@@ -753,6 +754,24 @@ class Reader:
                     if tR != 2 or t.state != "live":
                         raise Refusal(610, "under: cites a live grant")
                     under = t.pos
+                elif kind == "acknowledges":
+                    # §5.5, d-021 (decided round 14): an acknowledgement posts
+                    # nothing. The cited entry is a live establishment, the
+                    # acknowledger is its actor or holds a grant over what it
+                    # moves (its s or o), and it is recorded once (a second
+                    # acknowledgement of the same entry is refused 611). The
+                    # contract as probed is loose (any grant over s or o
+                    # qualifies as a party); tightening it is an
+                    # implementation detail of the selected option.
+                    if t.kind == "genesis" or t.state != "live":
+                        raise Refusal(610, "acknowledges: cites a live entry")
+                    party = actor == t.actor or any(
+                        self._holds(actor, t.slots.get(slot), [], None, {})[0] != "none"
+                        for slot in ("s", "o"))
+                    if not party:
+                        raise Refusal(610, "acknowledges: the acknowledger is not a party to the entry")
+                    if ("acknowledges", p) in self.used:
+                        raise Refusal(611, f"#{p} is already acknowledged")
         self._under_pos = under
         self._ev("link.evidence", kinds=sorted(ev))
 
@@ -886,6 +905,8 @@ class Reader:
                     self.used.add(("records", p, slots.get("o") or slots["s"]))
                 if kind_ == "actuates":
                     self.used.add(("actuates", p))
+                if kind_ == "acknowledges":
+                    self.used.add(("acknowledges", p))
         if used_grant is not None and used_grant.get("uses") is not None:
             if rel == "may" and D == 0 and M == 0 and h.phase in ("instant", "end"):
                 # re-granting carves the child's uses out of the parent: uses are never multiplied

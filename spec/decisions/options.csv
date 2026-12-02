@@ -1,0 +1,66 @@
+decision,option,date,status,grounding,summary,evidence,note
+d-001,a,2026-12-01,selected,established,"Phase bits are (opens, closes), written directly in the header",spec:v0.1b#3.1; reader r2 27/27 vectors,Direct bits cost nothing: the v0.1b header is a new layout with new vectors.
+d-001,b,2026-12-01,set-aside,supported,"Lookup table for phase now; renumber to (opens, closes) at the freeze",direction lab §15 Q10,The decided position in iteration 7; set aside when the spec wrote the bits directly.
+d-002,a,2026-12-01,superseded,supported,"T1 check bits: two parities, even and odd, covering the 32 type bits",spec:v0.1b round 10,"Decided, then superseded by d-011: round 11 found the 30-bit header has no room for check bits."
+d-003,a,2026-12-01,selected,established,"Kernel bookkeeping as STREAM/1 framing lines (segment open, seal, time anchor, bind, refusal)",spec:v0.1b#2.2,
+d-004,a,2026-12-01,selected,established,A refused entry takes a position; a refusal line records it,spec:v0.1b#2.3,
+d-005,a,2026-12-01,selected,established,Batches share a batch field; a batch is all or nothing,spec:v0.1b#2.4,
+d-006,a,2026-12-01,selected,established,Closing by a retire field on a same-position entry,spec:v0.1b#5.6,
+d-007,a,2026-12-01,selected,established,Unknown body keys refused (101); sig is reserved,spec:v0.1b#2.5,
+d-008,a,2026-12-01,selected,established,"Value types for is, plus the form of may's action list","spec:v0.1b#5.2,#5.4",
+d-009,a,2026-12-01,selected,established,GENESIS is an entry (c=0) with no role bits,spec:v0.1b#4.1,
+d-010,a,2026-12-01,selected,established,"A line is at most 65,536 bytes, the largest a 14-bit delta can name",spec:v0.1b#2.1,
+d-011,a,2026-12-01,proposed,supported,"14-bit delta, no short-header check (as v0.1, as built)",reader r2 27/27 vectors,The built behaviour; the open question is whether the missing check is acceptable.
+d-011,b,2026-12-01,proposed,potential,12-bit delta + two parity bits,spec:v0.1b#3.2,"Defined, not built; needs a new vector set."
+d-012,a,2026-12-02,selected,established,"Authority is checked on the target, independently of O; O flips for settlements only",reader-authority-fix lab run 20261201T191151533512Z; reader r2 27/27 vectors,
+d-012,b,2026-12-02,set-aside,supported,O decides authority (the holder's O bit is the check),hardening lab F1 probe,"The pre-fix behaviour: the guard exempted other-side lines, so a record-only principal could move another book's money. Set aside by F1."
+d-013,a,2026-12-02,selected,established,Time anchors cannot go backwards (203); a validity window is not live until the log knows the time,reader-authority-fix lab run 20261201T191151533512Z,
+d-014,a,2026-12-02,selected,established,"Re-granting needs the grant action, capped by the parent's uses and validity; child uses are carved out of the parent",reader-authority-fix lab run 20261201T191151533512Z,
+d-014,b,2026-12-02,set-aside,supported,Child uses are not carved out; delegation multiplies uses,hardening lab F2 probe; vector H03,The pre-fix behaviour: a one-use grant became unlimited. Set aside by F2.
+d-015,a,2026-12-02,selected,established,Only a root may declare an issuer,reader-authority-fix lab run 20261201T191151533512Z,
+d-015,b,2026-12-02,set-aside,possible,No restriction on who declares an issuer,,The pre-fix behaviour; no argument for keeping it is on record.
+d-016,a,2026-12-02,selected,established,Reversals and revocations need authority over the thing they undo; a reversal spends a use,reader-authority-fix lab run 20261201T191151533512Z,
+d-016,b,2026-12-02,set-aside,supported,Reversals need no authority over the target,hardening lab F1/F2 probes,The pre-fix behaviour; the probes show it lets a principal undo what it has no authority over.
+d-017,a,2026-12-02,selected,established,An other-side continuation gets no exemption from the authority guard,"hardening lab run 20261201T204234247988Z; vectors H01, H02",
+d-017,b,2026-12-02,set-aside,supported,Other-side lines skip the guard (the F1 exemption),hardening lab F1,The pre-fix guard; set aside because it let a record-only principal move money or rewrite a property.
+d-018,a,2026-12-02,selected,established,"A line citing under draws its authority from that grant alone, and spends it; recorder rights are checked separately",hardening lab run 20261201T204234247988Z; vector H03,
+d-018,b,2026-12-02,set-aside,supported,under replaces the authorising grant,hardening lab F2,"The pre-fix behaviour: a limited grant was never spent, so a one-use grant became unlimited."
+d-019,a,2026-12-02,selected,established,Ship hardening vectors H01-H03 with the kernel,hardening lab run 20261201T204234247988Z,
+d-019,b,2026-12-02,set-aside,possible,Keep the vectors in the lab only,,The status quo ante; shipping them makes the fix checkable by every reader.
+d-020,a,2026-12-01,proposed,supported,Time for authority comes only from time anchors; entry deltas order entries but do not move the authority clock,HARDENING.md F3 options,"Strongest; makes item 13 load-bearing: with no anchors no window is ever live, and someone must write anchors."
+d-020,b,2026-12-01,proposed,potential,Bound each delta by a policy maximum (time.max-delta) and refuse beyond it,HARDENING.md F3 options,"Bounds the hole instead of closing it: a recorder can still push time forward, just slower; the bound is a policy value."
+d-020,c,2026-12-01,proposed,potential,Leave it; state in the spec that validity windows trust the recorder's clock,HARDENING.md F3 options,"Honest but weak; its safety depends on the threat model: fine for a single-writer log, a real hole for many writers."
+d-021,a,2026-12-01,proposed,supported,An other-side line posts again (the current behaviour),hardening lab F4 probe,The probe: one logical transfer of 10.00 ends at 480 and 20. The double-post shape.
+d-021,b,2026-12-01,proposed,potential,An other-side line is an acknowledgement and posts nothing,HARDENING.md F4,"The hardening note points this way, but a pure acknowledgement cannot be a state write at all, so it needs a new record form."
+d-021,c,2026-12-02,proposed,possible,An other-side re-post of the same legs is idempotent by citation (a no-op),,"Suggested by Muse 2026-12-02, not from the lab record; needs the kernel to dedupe by citation."
+d-022,a,2026-12-01,selected,established,"Option 9 maps onto existing fields: normal D 0, reversal D 1, edge phase, compound linked entries",direction lab §14 D-01; corpus,"No widening, no extra bit."
+d-022,b,2026-12-01,set-aside,supported,D1b: direction per relation,direction-bit test 4/5,Fails the ACT end: corpus and preset disagree.
+d-022,c,2026-12-01,set-aside,possible,Widen the header with a dedicated direction bit,,Ruled out by the mapping: the existing fields already carry the four modes.
+d-023,a,2026-12-01,selected,established,"ACT end: D 0, phase end (the corpus wins)",direction lab §14 D-02; corpus 75 entries,
+d-023,b,2026-12-01,set-aside,supported,ACT end: D 1 (preset QToB4),bitpack header preset QToB4,Would read as an undo; the corpus says D 0.
+d-024,a,2026-12-01,selected,established,Honest: 7 bits stored and checked; the 6-bit form survives only as a compact profile; no verb-table lookup,direction lab §14 D-03; derive_context v2 6/75,
+d-024,b,2026-12-01,set-aside,supported,6 stored bits + a verb table (the original claim),Stage D: derive_context v2 best 6/75; verb-keyed control 75/75,The stored form is really 6 bits plus a verb table; the table is not a derivation.
+d-025,a,2026-12-01,selected,established,"Book key is (boundary, unit); unit symbols cannot collide across kinds",direction lab §14 D-11; §7.1,
+d-025,b,2026-12-01,set-aside,supported,"Book key is (boundary, kind)",Nov 29 approval,The Nov 29 decision (d-026); superseded because unit is the quantity's kind.
+d-026,a,2026-11-29,superseded,supported,"Book key is (boundary, kind), with the canonical-unit rule as the book-explosion prevention",Nov 29 decision,Approved 2026-11-29; superseded by d-025 on 2026-12-01.
+d-027,a,2026-12-01,proposed,potential,Trait set as specified in §7.4 (a kind's role signature),direction lab §7.4,Optional before the first build.
+d-028,a,2026-12-01,selected,established,v1 logs stay under v1 for now; a converter comes later,direction lab §15 Q15,
+d-029,a,2026-12-01,selected,established,F = enacted vs reported; O = the affected party is not the actor,direction lab §15 Q1; spec §5.2,
+d-030,a,2026-12-01,selected,established,Class rule (§7.3) and intake from outside:<unit> (§7.2),direction lab §15 Q2; spec §5.3,
+d-031,a,2026-12-01,selected,established,The kernel knows assign (A) and offer (B); retain (C) and standing acceptance (D) are policy,direction lab §15 Q4; spec §5.7,
+d-032,a,2026-12-01,selected,established,Each line in a batch is typed against the state before the batch,direction lab §15 Q6; spec §2.4,
+d-033,a,2026-12-01,selected,established,resource.second-place is refused,direction lab §15 Q7,
+d-033,b,2026-12-01,set-aside,possible,Allow a resource a second place,,The alternative the question names; no argument for it is on record.
+d-034,a,2026-12-01,selected,established,"Bootstrap transcript published per kernel; printing into a log is an audit option, off by default",direction lab §15 Q8; spec §11,
+d-035,a,2026-12-01,selected,established,"may's operation is named self-apply; DIGEST's grid is kept (may is about a crossing, works by self-application)",direction lab §15 Q9; spec §5.4,
+d-036,a,2026-12-01,selected,established,"T1 stays the stored form; readers offer compact (T4c) and complete (T4f) text headers alongside T2, T3 and the glyph sets",direction lab §15 Q12; spec §3.2,
+d-037,a,2026-12-01,selected,established,14-bit delta; the unit is fixed in GENESIS; overflow is refused and the writer inserts a time anchor,direction lab §15 Q13; spec §3.1,
+d-020,a,2026-12-02,selected,supported,Time for authority comes only from time anchors; entry deltas order entries but do not move the authority clock,probe lab 2026-12-02-f3-f4-probe-muse (runs 20261202T063325195634Z),Selected by the owner 2026-12-02. The option as written needs an anchor-authority rule; that is d-038.
+d-020,b,2026-12-02,set-aside,potential,Bound each delta by a policy maximum (time.max-delta) and refuse beyond it,probe lab 2026-12-02-f3-f4-probe-muse,"Set aside 2026-12-02: the owner chose anchors-only. The probe showed the bound is a rate limit (two entries, not one) that leaves the anchor path open."
+d-020,c,2026-12-02,set-aside,potential,Leave it; state in the spec that validity windows trust the recorder's clock,probe lab 2026-12-02-f3-f4-probe-muse,Set aside 2026-12-02: the owner chose anchors-only. The probe showed one accepted entry (delta=200) or one anchor expires a 100-second window.
+d-021,a,2026-12-02,set-aside,supported,An other-side line posts again (the current behaviour),probe lab 2026-12-02-f3-f4-probe-muse (runs 20261202T063434311250Z),Set aside 2026-12-02: the owner chose the acknowledgement form. The probe reproduced the double-post exactly (480/20 after one logical 10.00).
+d-021,b,2026-12-02,selected,supported,An other-side line is an acknowledgement and posts nothing,probe lab 2026-12-02-f3-f4-probe-muse (runs 20261202T063434311250Z),"Selected by the owner 2026-12-02. The record form is the `acknowledges` evidence kind (spec §5.5, round 14). The contract as probed is loose (any grant over s or o qualifies as a party); tightening it is an implementation detail of the selected option."
+d-021,c,2026-12-02,set-aside,possible,An other-side re-post of the same legs is idempotent by citation (a no-op),probe lab 2026-12-02-f3-f4-probe-muse,Set aside 2026-12-02: the owner chose the acknowledgement form. The probe showed idempotence caps exact duplicates at one double-post and does not prevent it; a different amount still posts.
+d-038,a,2026-12-02,proposed,possible,Only roots may write time anchors,spec §5.6.1 item 7 pattern (only a root may declare an issuer),"Candidate from Muse 2026-12-02, from the spec's existing patterns, not a lab finding."
+d-038,b,2026-12-02,proposed,possible,Anchors need a grant over the log,spec §2.1 bind pattern (root or holder of 'bind'),"Candidate from Muse 2026-12-02, from the spec's existing patterns, not a lab finding."
+d-038,c,2026-12-02,proposed,possible,Any recorder may write anchors (the current behaviour),reader as built; framing lines carry no authority check,"Candidate from Muse 2026-12-02, from the spec's existing patterns, not a lab finding."

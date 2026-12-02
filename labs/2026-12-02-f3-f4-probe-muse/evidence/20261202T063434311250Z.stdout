@@ -1,0 +1,32 @@
+F4-1  reproduce: one logical transfer, posted twice
+  ok   owner moves 10.00 (pos 5)
+  ok   ops 490, acme 10 after the transfer ({'outside:EUR/EUR': Decimal('-500.00'), 'book:ops/EUR': Decimal('490.00'), 'book:acme/EUR': Decimal('10.00')})
+  ok   acme's other-side line is accepted (got 0)
+  ok   its link is 'other side' (link other side)
+  ok   ops 480, acme 20 after ONE logical transfer ({'outside:EUR/EUR': Decimal('-500.00'), 'book:ops/EUR': Decimal('480.00'), 'book:acme/EUR': Decimal('20.00')})
+F4-2  form 1: a report (F=1) -- the acknowledgement lives in obs, not auth
+  ok   owner moves 10.00 
+  ok   acme's report is accepted (got 0)
+  ok   auth books unchanged: ops 490, acme 10 ({'outside:EUR/EUR': Decimal('-500.00'), 'book:ops/EUR': Decimal('490.00'), 'book:acme/EUR': Decimal('10.00')})
+  ok   obs books show the report as an observation: ops -10, acme 10 ({'book:ops/EUR': Decimal('-10.00'), 'book:acme/EUR': Decimal('10.00')})
+  ok   recording the report into auth is accepted (got 0)
+  ok   auth now reads ops 480, acme 20 -- the report was double-posted ({'outside:EUR/EUR': Decimal('-500.00'), 'book:ops/EUR': Decimal('480.00'), 'book:acme/EUR': Decimal('20.00')})
+  ok   recording the same report twice is refused 611 (got 611)
+F4-3  form 2: a framing line -- posts nothing, and leaves no state
+  ok   auth books unchanged after the ack line ({'outside:EUR/EUR': Decimal('-500.00'), 'book:ops/EUR': Decimal('490.00'), 'book:acme/EUR': Decimal('10.00')})
+  ok   the ack leaves no entry in the fold (no pos, no item) (last item pos 5)
+  ok   the ack line is in the file 
+F4-4  form 3: ev acknowledges -- posts nothing, is recorded once
+  ok   acme's acknowledgement is accepted (got 0)
+  ok   auth books unchanged: ops 490, acme 10 ({'outside:EUR/EUR': Decimal('-500.00'), 'book:ops/EUR': Decimal('490.00'), 'book:acme/EUR': Decimal('10.00')})
+  ok   the acknowledgement is an item in the fold (a fact about a thing) 
+  ok   a second ack of the same entry is refused 611 (got 611)
+  ok   a non-party's ack is refused 610 (got 610)
+F4-5  option (c): idempotent re-post -- the first still double-posts
+  ok   the first other-side line posts 
+  ok   ops 480, acme 20 after the first re-post ({'outside:EUR/EUR': Decimal('-500.00'), 'book:ops/EUR': Decimal('480.00'), 'book:acme/EUR': Decimal('20.00')})
+  ok   a second identical other-side line is refused 611 (got 611)
+  ok   the books did not move again ({'outside:EUR/EUR': Decimal('-500.00'), 'book:ops/EUR': Decimal('480.00'), 'book:acme/EUR': Decimal('20.00')})
+  ok   a different amount is accepted -- the continuation rule checks s/o/k, not m (got 0)
+  ok   it posts 5.00 more: ops 475, acme 25 (dedup is by exact legs only) ({'outside:EUR/EUR': Decimal('-500.00'), 'book:ops/EUR': Decimal('475.00'), 'book:acme/EUR': Decimal('25.00')})
+F4: all probes passed
