@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/f3-f4-probe/f3_clock.py", line 17, in <module>
+    from stream01b.logfile import LogFile  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'stream01b'

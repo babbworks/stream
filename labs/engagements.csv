@@ -75,3 +75,12 @@ lab,ref,how
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/tests/test_kernel_full.py,changes
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/tests/test_pacing.py,changes
 2026-12-01-v0-1b-reference-reader-claude,file:experiments/v01b-reader/tests/test_reader.py,changes
+2026-12-02-f3-f4-probe-muse,file:experiments/f3-f4-probe/f3_clock.py,tests
+2026-12-02-f3-f4-probe-muse,file:reader/python/stream01b/kernel.py,changes
+2026-12-02-f3-f4-probe-muse,file:experiments/f3-f4-probe/f4_ack.py,tests
+2026-12-02-f3-f4-probe-muse,file:experiments/f3-f4-probe/t1_encodings.py,tests
+2026-12-02-f3-f4-probe-muse,file:experiments/f3-f4-probe/t1-expected.jsonl,demonstrates
+2026-12-02-f3-f4-probe-muse,file:experiments/f3-f4-probe/f3_clock.py,changes
+2026-12-02-f3-f4-probe-muse,file:experiments/f3-f4-probe/f4_ack.py,changes
+2026-12-02-f3-f4-probe-muse,file:experiments/f3-f4-probe/t1-expected.jsonl,changes
+2026-12-02-f3-f4-probe-muse,file:experiments/f3-f4-probe/t1_encodings.py,changes

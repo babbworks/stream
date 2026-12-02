@@ -1,0 +1,26 @@
+F3-1  option (c), as built: deltas move the clock, anchors free
+  ok   alice acts while the window is live (pos 5)
+  ok   clock starts at 1,000,000 (time 1000000)
+  ok   an entry with delta=200 is accepted 
+  ok   the clock moved to 1,000,200 (time 1000200)
+  ok   alice is now refused 705 (window expired) (got 705)
+  ok   delta=16383 is accepted 
+  ok   one entry jumps ~4.5 hours (time 1016383)
+  ok   delta=16384 is refused 302 (14-bit cap) (got 302)
+  ok   one anchor to 2,000,000 expires the window (got 705)
+F3-2  option (a): anchors only -- deltas order entries, never move the clock
+  ok   an entry with delta=200 is accepted 
+  ok   the clock did not move (time 1000000)
+  ok   alice's window is still live (got 0)
+  ok   no anchor: alice's windowed grant is refused 705 from birth (got 705)
+  ok   one anchor makes the grant live (got 0)
+  ok   one anchor to 2,000,000 expires the window (got 705)
+  ok   an anchor from a low-privilege recorder moves the clock (time 2000000)
+F3-3  option (b): max-delta 60 -- a rate limit, not a fix
+  ok   delta=200 is refused 204 (got 204)
+  ok   delta=60 is accepted 
+  ok   a second delta=60 is accepted 
+  ok   two 60s entries moved the clock to 1,000,120 (time 1000120)
+  ok   alice is refused 705 after two entries, not one (got 705)
+  ok   one anchor still expires the window under the bound (got 705)
+F3: all probes passed

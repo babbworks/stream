@@ -1,0 +1,55 @@
+{
+  "id": "2026-12-02-f3-f4-probe-muse",
+  "title": "F3/F4 probe",
+  "question": "For F3, what breaks under each authority-clock option — and for F4, what does a non-posting acknowledgement look like in a log — so the owner can decide both from evidence rather than argument?",
+  "author": "muse",
+  "created": "2026-12-02",
+  "kind": "changes",
+  "base": {
+    "commit": "271400cc2dc54323a3fd879dd2cc28911617c223",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:experiments/f3-f4-probe/f3_clock.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:reader/python/stream01b/kernel.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f3-f4-probe/f4_ack.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/f3-f4-probe/t1_encodings.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/f3-f4-probe/t1-expected.jsonl",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/f3-f4-probe/f3_clock.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f3-f4-probe/f4_ack.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f3-f4-probe/t1-expected.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f3-f4-probe/t1_encodings.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
