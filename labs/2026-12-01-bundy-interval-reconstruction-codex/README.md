@@ -13,6 +13,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Agent self-observation proposal](notes/agent-self-observation.md) — an opt-in, observable STREAM trace of lens-development work.
 - [Lens data-access choices](notes/lens-data-access.md) — when to replay source logs or reuse reader projections and caches.
 - [Reader–Lens operating model](notes/reader-lens-operating-model.md) — implementation-neutral source/projection boundaries, access modes, lens demand map, cache rules, operating modes, and prioritized experiments. It explicitly keeps detailed Bundy mechanics open.
+- [Reader demand survey](notes/reader-demand-survey.md) — semithorough pass across all registered families, including query shapes, likely Reader pressure, evidence gaps, shared capabilities, and an order for deeper lens studies.
 
 ## What was done
 
