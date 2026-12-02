@@ -37,11 +37,11 @@ rows = [
     {
         'seam': 'J1 · approve proposal against baseline',
         'composition': 'c10 proposal claim + c12 proposal/baseline grant + commit-time baseline check; c80 is later stage',
-        'reader_evidence': 'Direct r3 tests accept c10+c12 with matching and mismatched proposal/stage-boundary labels; the Reader does not relate or validate those labels. A separate c80 header probe is accepted as pending and leaves both membership projections unchanged; no full Join guard was exercised.',
+        'reader_evidence': 'Direct r3 tests accept c10+c12 with matching and mismatched proposal/stage-boundary labels. A c80 possible entry is also accepted under an `under` grant with a different boundary and no action 80; it stays pending and changes no membership. Reader does not bind claim, proposal, baseline, action and boundary.',
         'assemble_contract': 'Grant names exact proposal and baseline hashes; Join rechecks baseline atomically at commit; stage remains distinct from production.',
         'domain_evidence': 'join-commit-001 passes stale-baseline, changed proposal, missing claim/grant and isolated-stage guards in a synthetic model.',
-        'open': 'Prove Pack/service binds proposal claim, scoped grant and baseline at commit; compose c80 with exact authorization and claim; exercise the real stage command under a concurrent baseline change and verify refusal creates no stage.',
-        'evidence_level': 'Synthetic domain test + direct r3 c10/c12 scope-mismatch and c80 header probes',
+        'open': 'Prove the Pack/Join service validates proposal claim, exact proposal and baseline against the grant before accepting c80; exercise the real stage command under a concurrent baseline change and verify refusal creates no stage.',
+        'evidence_level': 'Synthetic domain test + direct r3 c10/c12/c80 mismatch probe',
     },
     {
         'seam': 'S1 · promote stage to owning store',
@@ -55,11 +55,11 @@ rows = [
     {
         'seam': 'P1 · release, deliver and acknowledge',
         'composition': 'c12 artifact-scoped release grant + c64 destination arrival + acknowledges evidence on c10',
-        'reader_evidence': 'r3 accepts c64 then c10 acknowledges; duplicate acknowledgement is refused with 611. Wrong-party rejection and release-scope binding are not negatively exercised here.',
+        'reader_evidence': 'r3 accepts c64 then c10 acknowledges and refuses a duplicate with 611. A non-party with log and receipt-property grants is refused with 610. Conversely, it accepts sourced c64 naming an unapproved destination and wrong-bytes artifact; source/hash/release verification is service-owned.',
         'assemble_contract': 'Publish defines the effect, destination identity, request ID and what evidence counts as a receipt; destination owner acknowledges once.',
         'domain_evidence': 'publish-delivery-001 rejects wrong destination, artifact hash and request ID synthetically; no effect was executed.',
-        'open': 'Specify and test one real adapter effect plus lost-ack reconciliation; decide receipt contents and whether provider lookup is available.',
-        'evidence_level': 'Synthetic domain guards + r3 acknowledgement conformance',
+        'open': 'Validate artifact hash, recipient and release grant in the adapter before c64; test one real effect plus lost-ack reconciliation; decide receipt contents and provider lookup.',
+        'evidence_level': 'Synthetic domain guards + direct r3 positive, duplicate, wrong-party and unverified-arrival probes',
     },
     {
         'seam': 'X1 · retry identical request after uncertain result',

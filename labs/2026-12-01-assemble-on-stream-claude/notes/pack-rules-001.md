@@ -78,8 +78,11 @@ meaning. A coordinate alone does not authorize or validate an Assemble act.
   candidate proposal and stage-boundary labels disagree. The Reader does not
   enforce proposal/baseline binding. c12 `m` is not a hash slot; use an
   explicit identity/evidence representation and require Join to validate it.
-  A separate c80 header probe is accepted as pending with no membership effect;
-  the full c10+c12-to-c80 authorization composition has not been exercised.
+  A c10/c12/c80 sequence citing `under` was accepted even with a live grant for
+  another boundary and action 10 rather than 80; c80 remained pending and did
+  not change membership. `under` alone does not enforce the proposal, baseline,
+  action or boundary relationship. Join must validate those before treating
+  the possible entry as an accepted stage.
 - **Guard:** Join compares the current baseline at commit and refuses if it no
   longer matches the grant. The reviewer cannot approve their own proposal.
   This is a Join-service guard, not a coordinate or kernel guarantee.

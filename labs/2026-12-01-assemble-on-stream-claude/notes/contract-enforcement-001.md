@@ -23,13 +23,19 @@ with `build_contract_enforcement.py`.
   their hash meaning. A c12 attempt to carry a hash in `m` was refused with
   710: c12 is S=sign and its `m` is a quantity. The exact hash binding therefore
   needs an explicit Pack/service representation and comparison rule. These
-  tests do not run question review or Join commit. A separate c80 header probe
-  is accepted as a pending possible entry and leaves both membership
-  projections unchanged; the c10/c12-to-c80 authorization composition remains
-  untested.
-- The P1 r3 probe establishes one-time acknowledgement behavior, including a
-  duplicate refusal with 611. It does not test wrong-party rejection, exact
-  release scope or a real Publish effect.
+  tests do not run question review or Join commit. A direct c10/c12/c80
+  under-grant probe accepts a pending c80 even when the cited live grant names
+  another boundary and omits action 80; both membership projections remain
+  unchanged. The Reader does not bind proposal subject/hash, baseline, grant
+  action and boundary. Join must enforce those conditions before accepting the
+  possible entry as a valid stage.
+- The P1 r3 probe accepts the c64 arrival and c10 `acknowledges` carrier,
+  refuses duplicates with 611, and refuses a non-party with log and
+  receipt-property grants with 610. It also accepts a sourced c64 naming an
+  unapproved destination and synthetic wrong-bytes record in observed state;
+  r3 does not validate source authenticity, release scope, recipient or bytes.
+  The Publish adapter must enforce those before recording arrival. No real
+  Publish effect ran.
 - D1 now has a direct r3 link-polarity test. The owner-confirmed c64 plus
   `records(Dispatch)` form is refused with 610: `records` requires a reported
   target and an enacted current entry of the same relation and class, whereas

@@ -58,6 +58,23 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-') as temp:
     duplicate = log.append([dict(ack, s='receipt:site-002')])[-1]
     assert not duplicate.accepted and duplicate.code == 611, (duplicate.code, duplicate.reason)
 
+    # Even an actor with permission to record and to write the receipt is not
+    # a party to this capture unless it holds a grant over the capture's s/o.
+    impostor = 'actor:impostor'
+    append({'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': owner,
+            's': impostor, 'o': 'log:p1', 'k': ['record']})
+    append({'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': owner,
+            's': impostor, 'o': 'receipt:site-001', 'k': [10]})
+    wrong_party_ack = log.append([dict(ack, rec=impostor, s='receipt:site-003')])[-1]
+    assert not wrong_party_ack.accepted and wrong_party_ack.code == 610, (
+        wrong_party_ack.code, wrong_party_ack.reason)
+
+    # A c64 source declaration alone does not prove release scope or bytes.
+    unverified_arrival = append({'R': 'in', 'D': 0, 'M': 0, 'phase': 'instant',
+                                 'rec': impostor, 's': 'record:wrong-bytes',
+                                 'o': 'site:unapproved', 'src': 'actor:unknown-source'})
+    assert unverified_arrival.c == 64, unverified_arrival.c
+
     # c72 is a world-side membership report about another boundary. Confirm
     # that it lands in the observed projection and cannot itself mutate the
     # authoritative membership projection that Store Promote owns.
@@ -70,6 +87,11 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-') as temp:
     authoritative_members = replayed.members['auth'].get('receipt:site-001', {})
     assert 'book:production' in observed_members, observed_members
     assert 'book:production' not in authoritative_members, authoritative_members
+    replayed, _ = log.reader()
+    unverified_observed = replayed.members['obs'].get('record:wrong-bytes', {})
+    unverified_authoritative = replayed.members['auth'].get('record:wrong-bytes', {})
+    assert 'site:unapproved' in unverified_observed, unverified_observed
+    assert 'site:unapproved' not in unverified_authoritative, unverified_authoritative
 
     # Exercise B1's generic create, member admission and withdrawal forms on a
     # second isolated log. Bundle hash/order/review rules remain domain logic.
@@ -147,6 +169,18 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-') as temp:
         'acknowledgement': {'coordinate': acknowledgement.c, 'entry_position': acknowledgement.pos},
         'acknowledges_targets_capture': capture.pos in ack['ev']['acknowledges'],
         'duplicate_ack_refused_611': duplicate.code == 611,
+        'wrong_party_acknowledgement': {
+            'refused': True, 'code': wrong_party_ack.code,
+            'reason': wrong_party_ack.reason,
+            'actor_had_log_and_receipt_record_grants': True,
+            'actor_was_not_a_party_to_capture': True,
+        },
+        'unverified_c64_arrival': {
+            'coordinate': unverified_arrival.c, 'source': 'actor:unknown-source',
+            'destination': 'site:unapproved', 'artifact_subject': 'record:wrong-bytes',
+            'reader_accepted_without_hash_or_release_proof': True,
+            'observed_membership_changed': True, 'authoritative_membership_changed': False,
+        },
         'c72_resultant_membership_report': {
             'coordinate': reported_membership.c,
             'entry_position': reported_membership.pos,
@@ -183,8 +217,9 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-') as temp:
 body{{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-serif}}header{{background:#163b3a;color:white;padding:20px max(20px,calc((100vw - 900px)/2))}}header a{{color:#a7dec4}}main{{max-width:900px;margin:auto;padding:24px}}h1,h2{{font-family:Georgia,serif}}table{{border-collapse:collapse;width:100%;background:white}}th,td{{border:1px solid #d8e0db;padding:10px;text-align:left}}th{{background:#eaf1ec}}.ok{{padding:14px;background:#e7efe9;border-left:4px solid #34866a}}.note{{padding:14px;background:#fff3dc;border-left:4px solid #c47f35}}code{{color:#12675f}}</style>
 <header><a href="./">← Architecture map</a> · <a href="publish-delivery.html">P1 contract probe</a> · <a href="log-volume.html">Volume model</a></header><main><h1>P1 arrival acknowledgement on r3</h1>
 <p class="ok">Reader r3 accepted the synthetic CAPTURE at c{capture.c} (entry #{capture.pos}) and its c{acknowledgement.c} acknowledgement (entry #{acknowledgement.pos}), which targets that capture. Repeating the acknowledgement was refused with 611. It also accepted c{reported_membership.c} as an observed membership report while authoritative membership stayed unchanged, and accepted B1's generic c2+c12+c8+c3 forms.</p>
-<table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Stream main revision</td><td><code>{commit[:7]}</code> / reader r3</td></tr><tr><td>Shared conformance vectors</td><td>27/27</td></tr><tr><td>Reader unit tests</td><td>{test_match.group(1)}</td></tr><tr><td>CAPTURE matrix coordinate</td><td>c{capture.c}; entry #{capture.pos}</td></tr><tr><td>Acknowledgement carrier</td><td>c{acknowledgement.c}; entry #{acknowledgement.pos}</td></tr><tr><td>Evidence reference</td><td><code>acknowledges → #{capture.pos}</code></td></tr><tr><td>Duplicate acknowledgement</td><td>Refused with 611</td></tr><tr><td>c72 membership report</td><td>entry #{reported_membership.pos}; observed projection only; authoritative membership unchanged</td></tr><tr><td>B1 generic forms</td><td>c{identity.c} identity · c{member_grant.c} permission · c{member.c} membership · c{withdrawal.c} withdrawal accepted</td></tr></tbody></table>
-<h2>D1 evidence-link polarity</h2><p class="note">The owner-confirmed c64 + <code>records</code> form was refused with {bad_records_link.code}: r3 requires <code>records</code> to attach a framed entry to a matching reported entry, while c64 itself is F=world. A synthetic c64 with <code>acknowledges</code> targeting the framed Dispatch entry was accepted under a party grant. This is a compatibility finding and candidate only; it does not silently change the owner-confirmed composition. The owner must review the link relationship.</p>
+<table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Stream main revision</td><td><code>{commit[:7]}</code> / reader r3</td></tr><tr><td>Shared conformance vectors</td><td>27/27</td></tr><tr><td>Reader unit tests</td><td>{test_match.group(1)}</td></tr><tr><td>CAPTURE matrix coordinate</td><td>c{capture.c}; entry #{capture.pos}</td></tr><tr><td>Acknowledgement carrier</td><td>c{acknowledgement.c}; entry #{acknowledgement.pos}</td></tr><tr><td>Evidence reference</td><td><code>acknowledges → #{capture.pos}</code></td></tr><tr><td>Duplicate acknowledgement</td><td>Refused with 611</td></tr><tr><td>Wrong-party acknowledgement</td><td>Refused with {wrong_party_ack.code}</td></tr><tr><td>Unverified sourced arrival</td><td>c{unverified_arrival.c}; accepted in observed projection, not authoritative</td></tr><tr><td>c72 membership report</td><td>entry #{reported_membership.pos}; observed projection only; authoritative membership unchanged</td></tr><tr><td>B1 generic forms</td><td>c{identity.c} identity · c{member_grant.c} permission · c{member.c} membership · c{withdrawal.c} withdrawal accepted</td></tr></tbody></table>
+<h2>P1 negative reader checks</h2><p class="note">A non-party with both log-record and receipt-property grants was refused as an acknowledger with {wrong_party_ack.code}. Separately, r3 accepted a sourced c64 naming an unapproved destination and synthetic wrong-bytes record without release proof or hash validation; the result changed only the observed membership projection. The Publish adapter must enforce exact artifact, recipient and release scope before recording arrival.</p>
+<h2>D1 evidence-link polarity</h2><p class="note">The owner-confirmed c64 + <code>records</code> form was refused with {bad_records_link.code}: r3 requires <code>records</code> to attach a framed entry to a matching reported entry, while c64 itself is F=world. A synthetic c64 with <code>acknowledges</code> targeting the framed Dispatch entry was accepted syntactically, but that records acknowledgement rather than provenance and is not a replacement. The owner must review the link relationship.</p>
 <h2>Scope</h2><p class="note">This checks reader acceptance of matrix positions and evidence-link forms using synthetic IDs. It does not execute Publish, deliver an artifact, or execute Preparation. The c10 carrier is only the tested form; the <code>acknowledges</code> evidence kind itself has no assigned coordinate. B1's exact document hash, ordered snapshots and review freshness are still domain rules. The c72 entry reports resulting membership in observed state; it cannot perform the Store database/CSV/Git promotion. A-089 still needs the external effect and receipt contract.</p></main></html>'''
     (ROOT.parent / 'view' / 'publish-delivery-r3.html').write_text(page, encoding='utf-8')
     print(json.dumps(result, indent=2))

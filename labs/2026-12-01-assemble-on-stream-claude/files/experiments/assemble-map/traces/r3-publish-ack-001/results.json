@@ -13,9 +13,25 @@
   },
   "acknowledges_targets_capture": true,
   "duplicate_ack_refused_611": true,
+  "wrong_party_acknowledgement": {
+    "refused": true,
+    "code": 610,
+    "reason": "acknowledges: the acknowledger is not a party to the entry",
+    "actor_had_log_and_receipt_record_grants": true,
+    "actor_was_not_a_party_to_capture": true
+  },
+  "unverified_c64_arrival": {
+    "coordinate": 64,
+    "source": "actor:unknown-source",
+    "destination": "site:unapproved",
+    "artifact_subject": "record:wrong-bytes",
+    "reader_accepted_without_hash_or_release_proof": true,
+    "observed_membership_changed": true,
+    "authoritative_membership_changed": false
+  },
   "c72_resultant_membership_report": {
     "coordinate": 72,
-    "entry_position": 8,
+    "entry_position": 12,
     "observed_membership": [
       "book:production"
     ],

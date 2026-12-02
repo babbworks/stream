@@ -68,18 +68,40 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-q2-j1-') as temp:
 
     stage_log = LogFile(temp_path / 'c80.log')
     stage_log.init('actor:owner', log_name='log:c80')
-    append(stage_log, {'R': 'is', 'D': 0, 'M': 0, 'phase': 'instant',
-                       'rec': 'actor:owner', 's': 'thing:proposal-c80',
-                       'o': 'kind:revision', 'm': 'sha256:proposal-c80'})
-    stage = append(stage_log, {'R': 'in', 'D': 0, 'M': 1, 'phase': 'instant',
-                               'rec': 'actor:owner', 's': 'thing:proposal-c80',
-                               'o': 'book:isolated-stage', 'src': 'actor:origin'})
+    root, selector, reviewer = 'actor:owner', 'actor:selector', 'actor:reviewer'
+    stage_boundary = 'book:stage-proposal-v1-baseline-v1'
+    for actor in (selector, reviewer):
+        append(stage_log, {'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': root,
+                           's': actor, 'o': 'log:c80', 'k': ['record']})
+    for revision in ('v1', 'v2'):
+        append(stage_log, {'R': 'is', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': selector,
+                           's': f'thing:proposal-{revision}', 'o': 'kind:revision',
+                           'm': f'sha256:proposal-{revision}'})
+    append(stage_log, {'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': selector,
+                       's': reviewer, 'o': 'thing:proposal-v1', 'k': [10]})
+    claim = append(stage_log, {'R': 'is', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': reviewer,
+                               's': 'thing:proposal-v1', 'o': 'kind:review-result', 'm': 'accepted'})
+    stage_grant = append(stage_log, {'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': root,
+                                     's': selector, 'o': stage_boundary, 'k': [80]})
+    stage = append(stage_log, {'R': 'in', 'D': 0, 'M': 1, 'phase': 'instant', 'rec': selector,
+                               's': 'thing:proposal-v1', 'o': stage_boundary,
+                               'src': root, 'ev': {'under': [stage_grant.pos]}})
+    wrong_scope_grant = append(stage_log, {'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant',
+                                           'rec': root, 's': selector,
+                                           'o': 'book:other-boundary', 'k': [10]})
+    mismatch_stage = append(stage_log, {'R': 'in', 'D': 0, 'M': 1, 'phase': 'instant', 'rec': selector,
+                                       's': 'thing:proposal-v2', 'o': 'book:other-boundary',
+                                       'src': root, 'ev': {'under': [wrong_scope_grant.pos]}})
     stage_reader, _ = stage_log.reader()
     stage_item = stage_reader.items[stage.pos]
+    mismatch_item = stage_reader.items[mismatch_stage.pos]
     assert stage.c == 80, stage.c
     assert stage_item.kind == 'pending', stage_item.kind
-    assert 'book:isolated-stage' not in stage_reader.members['auth'].get('thing:proposal-c80', {})
-    assert 'book:isolated-stage' not in stage_reader.members['obs'].get('thing:proposal-c80', {})
+    assert mismatch_stage.c == 80, mismatch_stage.c
+    assert mismatch_item.kind == 'pending', mismatch_item.kind
+    for proposal in ('thing:proposal-v1', 'thing:proposal-v2'):
+        assert stage_boundary not in stage_reader.members['auth'].get(proposal, {})
+        assert stage_boundary not in stage_reader.members['obs'].get(proposal, {})
 
     results = {
         'stream_main_commit': commit,
@@ -96,18 +118,31 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-q2-j1-') as temp:
                                     'book:stage-proposal-rev-v1-baseline-v1', True),
         'J1_mismatched_labels': probe('j1-mismatch', 'thing:proposal-rev-v1',
                                       'book:stage-proposal-rev-v2-baseline-v2', False),
-        'c80_stage_header': {'coordinate': stage.c, 'entry_position': stage.pos,
-                             'possible_entry_kind': stage_item.kind,
-                             'authoritative_membership_unchanged': True,
-                             'observed_membership_unchanged': True},
-        'scope': 'synthetic c10/c12 acceptance and c80 header projection; grant boundary IDs carry candidate scope labels, but Reader does not validate their hash meaning or relate them to the claim. No review, Join service or production effect occurred.',
+        'c80_grant_and_subject': {
+            'claim_coordinate': claim.c,
+            'grant_coordinate': stage_grant.c,
+            'grant_action': 80,
+            'matching_proposal': {'coordinate': stage.c, 'position': stage.pos,
+                                  'possible_entry_kind': stage_item.kind,
+                                  'under_grant': stage_grant.pos},
+            'mismatched_proposal_accepted_under_same_grant': {
+                'coordinate': mismatch_stage.c, 'position': mismatch_stage.pos,
+                'possible_entry_kind': mismatch_item.kind, 'subject': 'thing:proposal-v2',
+                    'grant_boundary': 'book:other-boundary', 'grant_action': 10,
+                    'under_grant': wrong_scope_grant.pos,
+            },
+            'authoritative_membership_unchanged': True,
+            'observed_membership_unchanged': True,
+        },
+        'scope': 'synthetic c10/c12/c80 reader acceptance and projection only; under validates a live grant held by the actor but does not bind the stage action, subject/hash or target boundary to that grant. No Join service or production effect occurred.',
     }
     for name in ('Q2_matching_labels', 'Q2_mismatched_labels',
                  'J1_matching_labels', 'J1_mismatched_labels'):
         assert results[name]['claim_coordinate'] == 10
         assert results[name]['grant_coordinate'] == 12
         assert results[name]['reader_accepted_claim_and_grant']
-    assert results['c80_stage_header']['coordinate'] == 80
+    assert results['c80_grant_and_subject']['matching_proposal']['coordinate'] == 80
+    assert results['c80_grant_and_subject']['mismatched_proposal_accepted_under_same_grant']['coordinate'] == 80
     out = ROOT / 'r3-approval-stage-001'
     out.mkdir(exist_ok=True)
     (out / 'results.json').write_text(json.dumps(results, indent=2) + '\n', encoding='utf-8')
@@ -125,7 +160,7 @@ body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-seri
 <p class="ok">Stream main <code>''' + html.escape(commit[:12]) + '''</code> · reader r3 · ''' + html.escape(results['conformance_vectors']) + ''' · ''' + str(results['reader_unit_tests']) + ''' reader tests pass. The exact c10 claim and c12 grant coordinates were accepted in all four synthetic cases.</p>
 <div class="scroll"><table><thead><tr><th>Case</th><th>Coordinates</th><th>Claim subject</th><th>Grant boundary</th><th>Scope labels align?</th><th>Accepted?</th></tr></thead><tbody>''' + ''.join(cases) + '''</tbody></table></div>
 <p class="warn">The Reader accepts deliberately mismatched labels as well as matching ones; it does not validate hash meaning or bind the grant boundary to the claim. A hash in c12 <code>m</code> is invalid (710), since c12 is sign-class and <code>m</code> is a quantity. The Pack/service must define and check the exact scope identity.</p>
-<h2>c80 header check</h2><p>Coordinate <code>c80</code> was accepted as a pending possible entry. Neither authoritative nor observed membership changed. This validates only the header/state effect; it does not run Join's claim/grant/baseline guard or a live stage command.</p>
+<h2>c80 under-grant check</h2><p>Coordinate <code>c80</code> was accepted as a pending possible entry under a live c12 grant. A second c80 with a different proposal subject, a different target boundary and a grant whose action list omitted 80 was also accepted when it cited that live grant with <code>under</code>. The Reader validates that the grant is live and held by the actor, but does not bind the stage action, proposal subject/hash or target boundary to that grant. Neither authoritative nor observed membership changed; this is not Join's commit guard or a live stage command.</p>
 <p>All IDs and hashes are synthetic. No Question review, Join service, or production effect ran. Raw evidence is in <code>traces/r3-approval-stage-001/results.json</code>.</p></main></html>'''
     (ROOT.parent / 'view' / 'r3-approval-stage.html').write_text(page, encoding='utf-8')
     print(json.dumps(results, indent=2))

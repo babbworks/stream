@@ -130,12 +130,28 @@ Direct r3 probes accepted both Q2/J1 c10 claim + c12 grant pairs when the
 candidate revision and grant-boundary labels aligned and when they deliberately
 did not. The reader stores the positions but does not interpret or correlate
 those IDs. A hash in c12 `m` is refused with 710 because c12 has S=sign and
-`m` is a quantity slot. A separate c80 header was accepted as a possible
-pending entry without changing observed or authoritative membership; this did
-not test the Join guard or the exact c10/c12-to-c80 relationship. These are
+`m` is a quantity slot. A c10/c12/c80 synthetic under-grant sequence was
+accepted as a pending possible entry even when `under` cited a live grant for
+another boundary and action 10 rather than 80. Neither observed nor
+authoritative membership changed. The Reader validates that the cited grant is
+live and held by the actor, but does not bind proposal subject/hash, baseline,
+grant action and target boundary; Join must apply that service guard. These are
 reader/service-boundary findings, not changes to the owner-confirmed Q2/J1
-compositions. Corrected reader run `20261202T173636229772Z`; the failed hash-in-
-`m` attempt is retained as `20261202T172824272217Z`.
+compositions. Corrected reader run `20261202T174431677496Z`; the prior basic
+probe is `20261202T173636229772Z`; the failed hash-in-`m` attempt is retained as
+`20261202T172824272217Z`.
+
+### P1 reader-boundary addendum (2026-12-02)
+
+The current r3 probe accepted c64 followed by c10 `acknowledges`, refused a
+duplicate with 611 and refused a non-party acknowledger with 610 even though
+that actor had log-record and receipt-property grants. It also accepted a
+sourced c64 naming an unapproved destination and a synthetic wrong-bytes
+artifact; that entry changed only the observed membership projection. Thus the
+Reader checks acknowledgement party and replay, but cannot establish source
+authenticity, artifact hash, release grant or destination correctness. Those
+guards belong to the Publish adapter before c64. No Publish effect occurred.
+Evidence run `20261202T174840742290Z`.
 
 ## Gap 4 — J1: approve exact proposal against baseline
 

@@ -40,12 +40,27 @@
     "scope_labels_align": false,
     "reader_accepted_claim_and_grant": true
   },
-  "c80_stage_header": {
-    "coordinate": 80,
-    "entry_position": 3,
-    "possible_entry_kind": "pending",
+  "c80_grant_and_subject": {
+    "claim_coordinate": 10,
+    "grant_coordinate": 12,
+    "grant_action": 80,
+    "matching_proposal": {
+      "coordinate": 80,
+      "position": 9,
+      "possible_entry_kind": "pending",
+      "under_grant": 8
+    },
+    "mismatched_proposal_accepted_under_same_grant": {
+      "coordinate": 80,
+      "position": 11,
+      "possible_entry_kind": "pending",
+      "subject": "thing:proposal-v2",
+      "grant_boundary": "book:other-boundary",
+      "grant_action": 10,
+      "under_grant": 10
+    },
     "authoritative_membership_unchanged": true,
     "observed_membership_unchanged": true
   },
-  "scope": "synthetic c10/c12 acceptance and c80 header projection; grant boundary IDs carry candidate scope labels, but Reader does not validate their hash meaning or relate them to the claim. No review, Join service or production effect occurred."
+  "scope": "synthetic c10/c12/c80 reader acceptance and projection only; under validates a live grant held by the actor but does not bind the stage action, subject/hash or target boundary to that grant. No Join service or production effect occurred."
 }
