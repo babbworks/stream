@@ -56,6 +56,14 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/r3-publish-ack-001/results.json",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/publish-delivery-r3.html",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -87,6 +95,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/build_matrix.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/build_position_enforcement.py",
       "how": "changes",
       "auto": true
     },
@@ -217,6 +230,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/log_topology_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/position-enforcement-001.csv",
       "how": "changes",
       "auto": true
     },
@@ -366,6 +384,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/view/position-enforcement.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/view/positions.html",
       "how": "changes",
       "auto": true
@@ -421,12 +444,16 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/traces/r3-publish-ack-001/results.json",
+      "ref": "file:experiments/assemble-map/traces/position-enforcement-001.csv",
       "how": "demonstrates"
     },
     {
-      "ref": "file:experiments/assemble-map/view/publish-delivery-r3.html",
+      "ref": "file:experiments/assemble-map/view/position-enforcement.html",
       "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/build_position_enforcement.py",
+      "how": "uses"
     }
   ]
 }

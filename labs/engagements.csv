@@ -49,6 +49,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-001/owner-logs.jsonl,demonstrates
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/log-volume.html,demonstrates
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/log-topology.html,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/r3-publish-ack-001/results.json,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/publish-delivery-r3.html,demonstrates
 2026-12-01-assemble-on-stream-claude,file:design/register/authors.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/assemble-128-crosswalk.csv,changes
@@ -56,6 +58,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_crosswalk.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_log_volume.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_matrix.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_position_enforcement.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/bundle-promotion-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/bundle-promotion-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/bundle_promotion_test.py,changes
@@ -82,6 +85,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-001/shared-log.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-volume-001.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log_topology_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/position-enforcement-001.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/positions-128.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/preparation-matrix-001/preparation-matrix-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/preparation-matrix-001/results.json,changes
@@ -111,6 +115,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/log-topology.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/log-volume.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/matrix.html,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/position-enforcement.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/positions.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/preparation.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/publish-delivery-r3.html,changes
@@ -122,8 +127,9 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/README.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/index.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/serve.py,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/r3-publish-ack-001/results.json,demonstrates
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/publish-delivery-r3.html,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/position-enforcement-001.csv,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/position-enforcement.html,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_position_enforcement.py,uses
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/HARDENING.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/README.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/tests/test_laws.py,changes
