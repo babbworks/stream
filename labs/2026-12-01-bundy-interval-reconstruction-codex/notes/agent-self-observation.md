@@ -4,7 +4,7 @@ Proposal captured as BQ-24. No recording is enabled by this note.
 
 ## Potential value
 
-An explicitly started STREAM recording of lens-development work could supply a real event sequence for Bundy and future lenses: task/session boundaries, tool-call starts and results, file edits, test runs, waits and resumptions. That would complement fictional workload fixtures with a trace of actual development activity. It could also make project state easier to resume if a later tool can query a concise, authorized history.
+An explicitly started STREAM recording of lens-development work could supply a real event sequence for Bundy and future lenses: task/session boundaries, tool-call starts and results, file edits, test runs, waits and resumptions. Recording captures the timing and sequence of work we actually do, avoiding the effort of inventing that same activity as synthetic data. It complements synthetic fixtures, which remain valuable because their edge cases and expected answers can be controlled. A real trace is natural but noisy, private and not necessarily representative of other workloads. It could also make project state easier to resume if a later tool can query a concise, authorized history.
 
 ## Boundaries
 
