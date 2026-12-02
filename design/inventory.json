@@ -1952,14 +1952,14 @@
     },
     {
       "path": "spec/decisions/README.md",
-      "sha256": "c2e60988ddb080697b8a59f3730d01a5d199233cddbe659901f747da69c1b9c3",
+      "sha256": "78c485f0d1f415328af51d625af806698cd502bacc1b18eb65caf61402f05ba7",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "spec/decisions/decisions.csv",
-      "sha256": "bb39d211ab8f08dd296a34a438c030f76c3998c5a72480ef8a08909d91c6bd17",
+      "sha256": "df2e4253beeb3f8c4de3a6ba8146c093fd9ecc114ff1ec5cb2d8c233c96fe704",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
