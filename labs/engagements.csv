@@ -54,6 +54,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/position-enforcement-001.csv,demonstrates
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/position-enforcement.html,demonstrates
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_position_enforcement.py,uses
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch_payload_test.py,tests
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-payload-001/records.jsonl,demonstrates
 2026-12-01-assemble-on-stream-claude,file:design/register/authors.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/assemble-128-crosswalk.csv,changes
@@ -69,12 +71,12 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/contract-enforcement-001.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-authority-001/dispatch-authority-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-authority-001/results.json,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-transfer-001/dispatch-transfer-records.jsonl,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-payload-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-transfer-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-transfer-002/dispatch-transfer-records.jsonl,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-transfer-002/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-payload-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch_authority_test.py,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch_transfer_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch_payload_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps_test.py,changes
