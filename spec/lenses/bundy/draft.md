@@ -5,7 +5,7 @@ The STREAM [kernel descriptor](../../kernel.descriptor) and [v0.1b
 draft](../../versions/v0.1b.md) are evidence for the input contract.
 Each supported spec needs a reader mapping and its own fixtures before a
 compatibility claim. The [Rust span fold](../../../crates/stream-books/src/lib.rs)
-and the [Operations interval method](https://github.com/babbworks/workwarrior/blob/main/dev/schemas/lens-mathematics-v1.md)
+and the [Operations interval method](https://github.com/babbworks/workwarrior/blob/master/dev/schemas/lens-mathematics-v1.md)
 are separate precedents.
 
 ## Inputs and computation

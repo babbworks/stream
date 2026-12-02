@@ -64,5 +64,5 @@ method they implement. For executable methods, pin the method and runtime
 identity when publishing a reproducible result.
 
 [ww-cli]: https://github.com/babbworks/workwarrior/tree/ce7379f488d01e5e3f9e351d3e014b4529e3892e/services/stream
-[ops]: https://github.com/babbworks/workwarrior/blob/main/dev/schemas/lens-mathematics-v1.md
+[ops]: https://github.com/babbworks/workwarrior/blob/master/dev/schemas/lens-mathematics-v1.md
 [synthesis]: https://github.com/babbworks/ww-standard/blob/main/times-research/times-synthesis-one.md#regeneration--long-term-adaptive-state

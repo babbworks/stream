@@ -34,3 +34,41 @@ Incremental state is a candidate optimization, not current behavior. It might ma
 ## Resource observation
 
 See the recorded `baseline.py` run in the lab evidence. It measures three warm same-process replays and one Python `tracemalloc` peak for each synthetic file. These are local exploratory observations, not system-wide memory, cold I/O, a scale model, or a performance guarantee. Separate benchmarks should vary actor count, concurrent open sets, record mix, windows, updates and readers, measure RSS and I/O as well as Python allocations, and compare cold and warm runs on constrained machines.
+
+## Round 2 (2026-12-02, Muse)
+
+The open questions were worked in `notes/bq-round-2.md`. Two findings
+changed the experiment. First, duplicate begins are not ambiguous under
+cites pairing: the kernel accepts two begins on one subject, an end
+cites one of them by position, and the other stays open — the two cite
+orders give different totals (20 s vs 30 s) because they are different
+histories. The draft's "exclude ambiguous pairs" rule belongs to
+identity pairing (the Rust fold's Reopen), not to this method. Second,
+the adapter silently dropped completed zero-length intervals and open
+spans outside the window; both are now reported (zero-length as closed
+with length 0; an open span outside the window as excluded with a
+reason), and a closed interval entirely outside the window is excluded
+with a reason. The overlap test for open spans changed from
+`evaluation >= lo` to `evaluation > lo`, since at evaluation == lo the
+overlap is empty. Output gains a `summary` of closed/open/excluded
+counts. Disposition rule: every begin that passes the actor filter lands
+in exactly one of `intervals`, `open_spans`, `excluded`. The Bundy actor
+is the kernel-derived actor, authority-backed by the 706 grant check; a
+begin/end recorded `for` someone else is attributed to them. Reported
+(F=1) boundaries are currently included without distinction — pinned by
+a test as a known limitation, not yet decided.
+
+## Round 3: per-position refusal handling (2026-12-02, Muse)
+
+A log with a refused entry used to fail the whole projection. Now a
+refused entry is reported per position — `{position, code, reason,
+digest}` in a new top-level `refused` list — and the rest of the log
+still projects. A refused begin is not a selected begin, so it appears
+in `refused`, not in `excluded`; a refused end leaves its begin open. A
+failed batch refuses every entry with the first failing entry's code.
+Prefix replay accepts refusal framing: the refusal line stands in for
+the refused entry and advances the prefix counter to its recorded
+position. Prefixes inside an atomic batch are still refused. One limit
+found while building it: a journaled refusal carries code and digest
+only — the reason exists only at submission time, because the refusal
+line does not record it. See `notes/bq03-refusals.md`.

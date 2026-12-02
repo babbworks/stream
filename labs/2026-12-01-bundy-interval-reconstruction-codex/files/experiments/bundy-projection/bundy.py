@@ -31,8 +31,10 @@ def union_length(intervals):
 def replay_prefix(log, prefix):
     """Replay through a single-journal position, excluding subsequent framing.
 
-    Experimental restriction: batch-bearing logs and refusal framing are refused;
-    this avoids treating the middle of an atomic batch as an observable prefix.
+    Experimental restriction: batch-bearing logs are refused; this avoids
+    treating the middle of an atomic batch as an observable prefix.
+    Refusal framing is accepted: a refused entry takes a position, and
+    the refusal is reported per position by project().
     """
     lines=log.lines()
     if prefix is None:
@@ -43,7 +45,17 @@ def replay_prefix(log, prefix):
     selected=[]; position=0
     for line in lines:
         if line.startswith('STREAM/1 refused '):
-            raise ValueError('prefix replay does not support refusal framing')
+            # A refused entry takes a position: the refusal line stands in
+            # for it, so it advances the prefix counter to its recorded
+            # position. Refusals are reported per position (see project),
+            # not treated as a failure of the whole replay.
+            fields=dict(p.split('=',1) for p in line.split(' ')[2:] if '=' in p)
+            try: position=max(position,int(fields.get('pos',0)))
+            except ValueError: pass
+            selected.append(line)
+            if position==prefix:
+                break
+            continue
         if not line.startswith('STREAM/1 '):
             if _batch_id(line) is not None:
                 raise ValueError('prefix replay does not support atomic batches')
@@ -69,9 +81,14 @@ def project(path,window,evaluation,actors=None,prefix=None):
     if hi<=lo: raise ValueError('window must have positive length')
     log=LogFile(path)
     reader,results,prefix_sha256=replay_prefix(log,prefix)
-    refused=[{'position':x.pos,'code':x.code} for x in results if not x.accepted]
-    if refused or reader.refusals:
-        raise ValueError('log contains refused records; this experiment does not interpret refusal framing')
+    # Per-position refusal handling (BQ-03): a refused entry is reported
+    # with its position, code, reason and digest, and the rest of the log
+    # still projects. Journaled refusals carry code and digest only — the
+    # reason is empty because the refusal line does not record it. A
+    # refused begin is not a selected begin, so it appears here, not in
+    # `excluded`; a refused end leaves its begin open, as it should.
+    refused=[{'position':pos,'code':r['code'],'reason':r.get('reason',''),'digest':r.get('digest')}
+             for pos,r in sorted(reader.refusals.items())]
     items=reader.items
     timed=[exact_second(item.time) for item in items.values() if item.time is not None]
     if timed and evaluation<max(timed):
@@ -93,13 +110,22 @@ def project(path,window,evaluation,actors=None,prefix=None):
             if finish<start:
                 excluded.append({'begin':pos,'end':end.pos,'reason':'negative duration'});continue
             a,b=max(lo,start),min(hi,finish)
-            if a<b: closed.append({'actor':begin.actor,'subject':begin.slots['s'],'begin':pos,'end':end.pos,'start':a,'finish':b})
+            if a>b:
+                excluded.append({'begin':pos,'end':end.pos,'reason':'closed interval outside window'});continue
+            # A zero-length interval (a == b) is a completed interval of
+            # length 0: it is reported, contributes 0 to every total, and
+            # cannot raise the peak (half-open, empty). It used to vanish.
+            closed.append({'actor':begin.actor,'subject':begin.slots['s'],'begin':pos,'end':end.pos,'start':a,'finish':b})
         elif begin.state=='live':
             if evaluation<start:
                 excluded.append({'begin':pos,'reason':'evaluation before begin'});continue
-            # Report open items that overlap the query window before evaluation.
-            if start<hi and evaluation>=lo:
+            # Report an open span only when [start, evaluation) overlaps the
+            # window; otherwise record why it is not reported instead of
+            # dropping it silently.
+            if start<hi and evaluation>lo:
                 opens.append({'actor':begin.actor,'subject':begin.slots['s'],'begin':pos,'start':start,'age':evaluation-start})
+            else:
+                excluded.append({'begin':pos,'reason':'open span does not overlap window at evaluation'})
         else:
             excluded.append({'begin':pos,'reason':'not live and no matching accepted end','state':begin.state})
     groups={}
@@ -116,7 +142,9 @@ def project(path,window,evaluation,actors=None,prefix=None):
             'run_time':sum(x['finish']-x['start'] for x in closed),
             'actor_time':sum(union_length(v) for v in groups.values()),
             'wall_coverage':union_length([(x['start'],x['finish']) for x in closed]),
-            'peak_concurrency':peak,'intervals':closed,'open_spans':opens,'excluded':excluded}
+            'peak_concurrency':peak,'intervals':closed,'open_spans':opens,'excluded':excluded,
+            'refused':refused,
+            'summary':{'closed':len(closed),'open':len(opens),'excluded':len(excluded),'refused':len(refused)}}
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
