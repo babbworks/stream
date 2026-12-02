@@ -47,6 +47,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-authority-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-transfer-001/dispatch-transfer-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-transfer-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-transfer-002/dispatch-transfer-records.jsonl,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-transfer-002/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch_authority_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch_transfer_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps-001/records.jsonl,changes

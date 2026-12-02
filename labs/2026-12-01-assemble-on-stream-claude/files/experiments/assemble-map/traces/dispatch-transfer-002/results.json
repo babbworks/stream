@@ -1,0 +1,21 @@
+{
+  "experiment": "dispatch-transfer-002",
+  "status": "synthetic test of source-described transfer rules",
+  "matrix_reading": {
+    "c8": "actual membership for exact bound Dispatch members",
+    "c10": "attributed claims about Dispatch properties; evidence comparison authenticates the hash content, not the actor",
+    "c64": "verified worker-side arrival with a records provenance link to the frozen Dispatch",
+    "external_effect": "the copy happens outside the log; no conserved quantity is assumed; retry remains a domain contract"
+  },
+  "checks": {
+    "initial_publish_once": true,
+    "same_identity_and_payload_reuses_receipt": true,
+    "wrong_recipient_refused": true,
+    "tampered_file_refused": true,
+    "changed_content_same_identity_refused": true,
+    "verified_arrival_captured_with_dispatch_provenance": true,
+    "identical_retry_did_not_create_second_arrival": true,
+    "operator_approval_label_does_not_authenticate": true
+  },
+  "limitations": "Synthetic IDs, commits and bytes; no real Git provider, credentials, Mach service, transport or concurrent writers."
+}

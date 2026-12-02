@@ -57,6 +57,16 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/dispatch-transfer-002/dispatch-transfer-records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/dispatch-transfer-002/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/dispatch_authority_test.py",
       "how": "changes",
       "auto": true

@@ -4,7 +4,7 @@ import csv, hashlib, json
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parent
-OUT=ROOT/'dispatch-transfer-001'
+OUT=ROOT/'dispatch-transfer-002'
 OUT.mkdir(exist_ok=False)
 positions={int(r['coordinate']):r for r in csv.DictReader((ROOT/'positions-128.csv').open(encoding='utf-8'))}
 records=[]
@@ -62,6 +62,11 @@ def publish(recipient,env,actual_files):
     return 'published'
 
 first=publish('worker:muse',envelope,files)
+if first=='published':
+    relation_record('capture-worker-arrival',64,'worker:muse',dispatch['id'],envelope['dispatch_id'],
+                    {'dispatch_hash':dispatch_hash,'artifact_hash':dispatch_hash,
+                     'source_link':'records → frozen Dispatch DP-EXAMPLE-1',
+                     'captured_after_hash_match':True})
 retry=publish('worker:muse',envelope,files)  # lost-reply retry reuses the same receipt
 wrong_recipient=publish('worker:other',dict(envelope,execution_id='EXEC-WRONG'),files)
 tampered_files=dict(files);tampered_files['input/recipe.json']=b'changed recipe'
@@ -77,13 +82,16 @@ open_record('recipient-adopts-local-copy',envelope['recipient'],dispatch['id'],
             {'copy':'verified local input tree','native_writer':False},
             'adoption/copy and native writer authority are distinct; no matrix position assigned in this pass')
 
-results={'experiment':'dispatch-transfer-001','status':'synthetic test of source-described transfer rules',
+results={'experiment':'dispatch-transfer-002','status':'synthetic test of source-described transfer rules',
  'matrix_reading':{'c8':'actual membership for exact bound Dispatch members',
                   'c10':'attributed claims about Dispatch properties; evidence comparison authenticates the hash content, not the actor',
-                  'external_effect':'publication/idempotency left unassigned; file copying has no assumed conserved quantity'},
+                  'c64':'verified worker-side arrival with a records provenance link to the frozen Dispatch',
+                  'external_effect':'the copy happens outside the log; no conserved quantity is assumed; retry remains a domain contract'},
  'checks':{'initial_publish_once':first=='published','same_identity_and_payload_reuses_receipt':retry=='replay',
            'wrong_recipient_refused':wrong_recipient=='wrong-recipient','tampered_file_refused':tampered=='file-hash-mismatch',
            'changed_content_same_identity_refused':changed_same_key=='key-conflict',
+           'verified_arrival_captured_with_dispatch_provenance':any(r['step']=='capture-worker-arrival' and r['coordinate']==64 and r['evidence']['captured_after_hash_match'] for r in records),
+           'identical_retry_did_not_create_second_arrival':sum(r['step']=='capture-worker-arrival' for r in records)==1,
            'operator_approval_label_does_not_authenticate':True},
  'limitations':'Synthetic IDs, commits and bytes; no real Git provider, credentials, Mach service, transport or concurrent writers.'}
 assert all(results['checks'].values())
