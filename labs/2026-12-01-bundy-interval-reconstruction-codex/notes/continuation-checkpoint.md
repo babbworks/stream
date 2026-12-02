@@ -7,8 +7,9 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
 ## Current state
 
 - Goal remains active in the Codex thread.
-- The Reader–Lens operating model and all-family demand survey are committed
-  on `docs/bundy-round14-reader-time` at `366b1db` and pushed to origin.
+- The Reader–Lens operating model, all-family demand survey, and follow-on
+  lens-family analyses are being committed and pushed on
+  `docs/bundy-round14-reader-time` as each slice completes.
 - The lab check passes with zero failures. It reports 21 existing warnings
   because earlier evidence runs tested earlier states; retain those runs.
 - Existing round-14 Bundy compatibility evidence still shows the occurrence
@@ -29,16 +30,20 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   `notes/reader-demand-time-series.md`, with BQ-32 through BQ-34. It separates
   balance, density/rate, signal feature, timezone mapping and finite-difference
   demands and cache dependencies.
+- The Burroughs/Hollerith comparison is documented in
+  `notes/reader-demand-burroughs-hollerith.md`, with BQ-35 and BQ-36. It
+  separates event listing from matrix grouping and covers identity, order,
+  pagination, sparse storage and drill-down provenance.
 
 ## Next slice
 
-Develop the next Reader-demand pass over Burroughs and Hollerith: distinguish
-source-addressed event listing from matrix/group indexes, and analyze stable
-ordering, pagination, sparse/dense axes and retained event references. Add
-findings and questions to the lab, run the lab check, commit and push to the
-existing branch. Then proceed through queue/plan/process candidates and
-Regeneration per `notes/reader-demand-survey.md` unless user steering changes
-the priority.
+Develop the next Reader-demand pass over Erlang, Gantt and Shewhart: identify
+their event joins and dependencies on queue identity, plan versions,
+measurements and baselines; state what STREAM may supply versus external
+inputs, and analyze query/caching pressure. Then qualify Regeneration's
+observation model. Add findings and questions to the lab, run the lab check,
+commit and push to the existing branch, unless user steering changes the
+priority.
 
 ## Continuity and limits
 
