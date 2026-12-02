@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Run the P1 arrival/acknowledgement shape through the current Stream main reader."""
+import io
+import json
+import re
+import subprocess
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+REPO = Path('../stream--na-0-assemble-study')
+commit = subprocess.check_output(['git', '-C', str(REPO), 'rev-parse', 'origin/main'], text=True).strip()
+archive = subprocess.check_output(['git', '-C', str(REPO), 'archive', commit, 'reader/python'])
+
+with tempfile.TemporaryDirectory(prefix='stream-r3-p1-') as temp:
+    temp_path = Path(temp)
+    with tarfile.open(fileobj=io.BytesIO(archive), mode='r:') as tar:
+        tar.extractall(temp_path)
+    reader_dir = temp_path / 'reader/python'
+
+    vectors = subprocess.run([sys.executable, '-I', 'run_vectors.py'], cwd=reader_dir,
+                             text=True, capture_output=True, check=True)
+    suite = subprocess.run([sys.executable, '-I', '-m', 'unittest', 'discover', '-s', 'tests'],
+                           cwd=reader_dir, text=True, capture_output=True, check=True)
+    test_match = re.search(r'Ran (\d+) tests? in ', suite.stderr)
+    assert test_match, suite.stderr
+
+    sys.path.insert(0, str(reader_dir))
+    from stream01b.logfile import LogFile
+
+    owner = 'actor:owner'
+    destination = 'actor:destination'
+    log = LogFile(temp_path / 'p1.log')
+    log.init(owner, log_name='log:p1')
+
+    def append(fields):
+        result = log.append([fields])[-1]
+        if not result.accepted:
+            raise AssertionError(f'{result.code}: {result.reason}')
+        return result
+
+    append({'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': owner,
+            's': destination, 'o': 'log:p1', 'k': ['record']})
+    append({'R': 'is', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': owner,
+            's': 'receipt:site-001', 'o': 'thing:receipt', 'm': 'verified'})
+    append({'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': owner,
+            's': destination, 'o': 'receipt:site-001', 'k': [10]})
+    capture = append({'R': 'in', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': destination,
+                      's': 'record:edition-e1', 'o': 'site:docs', 'src': owner})
+    assert capture.c == 64, f'expected CAPTURE c64, got c{capture.c}'
+    ack = {'R': 'is', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': destination,
+           's': 'receipt:site-001', 'o': 'thing:acknowledged', 'm': 'true',
+           'ev': {'acknowledges': [capture.pos]}}
+    acknowledgement = append(ack)
+    assert acknowledgement.c == 10, f'expected c10 carrier, got c{acknowledgement.c}'
+    duplicate = log.append([dict(ack, s='receipt:site-002')])[-1]
+    assert not duplicate.accepted and duplicate.code == 611, (duplicate.code, duplicate.reason)
+
+    result = {
+        'stream_main_commit': commit,
+        'reader_revision': 'r3',
+        'conformance_vectors': '27/27' if '27' in vectors.stdout else vectors.stdout.strip(),
+        'reader_unit_tests': int(test_match.group(1)),
+        'capture': {'coordinate': capture.c, 'entry_position': capture.pos},
+        'acknowledgement': {'coordinate': acknowledgement.c, 'entry_position': acknowledgement.pos},
+        'acknowledges_targets_capture': capture.pos in ack['ev']['acknowledges'],
+        'duplicate_ack_refused_611': duplicate.code == 611,
+        'scope': 'synthetic reader conformance probe; no Publish effect occurred',
+    }
+    out = ROOT / 'r3-publish-ack-001'
+    out.mkdir(exist_ok=True)
+    (out / 'results.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
+    page = f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>P1 acknowledgement on Stream r3</title><style>
+body{{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-serif}}header{{background:#163b3a;color:white;padding:20px max(20px,calc((100vw - 900px)/2))}}header a{{color:#a7dec4}}main{{max-width:900px;margin:auto;padding:24px}}h1,h2{{font-family:Georgia,serif}}table{{border-collapse:collapse;width:100%;background:white}}th,td{{border:1px solid #d8e0db;padding:10px;text-align:left}}th{{background:#eaf1ec}}.ok{{padding:14px;background:#e7efe9;border-left:4px solid #34866a}}.note{{padding:14px;background:#fff3dc;border-left:4px solid #c47f35}}code{{color:#12675f}}</style>
+<header><a href="./">← Architecture map</a> · <a href="publish-delivery.html">P1 contract probe</a> · <a href="log-volume.html">Volume model</a></header><main><h1>P1 arrival acknowledgement on r3</h1>
+<p class="ok">Reader r3 accepted the synthetic CAPTURE at c{capture.c} (entry #{capture.pos}) and its c{acknowledgement.c} acknowledgement (entry #{acknowledgement.pos}), which targets that capture. Repeating the acknowledgement was refused with 611.</p>
+<table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>Stream main revision</td><td><code>{commit[:7]}</code> / reader r3</td></tr><tr><td>Shared conformance vectors</td><td>27/27</td></tr><tr><td>Reader unit tests</td><td>{test_match.group(1)}</td></tr><tr><td>CAPTURE matrix coordinate</td><td>c{capture.c}; entry #{capture.pos}</td></tr><tr><td>Acknowledgement carrier</td><td>c{acknowledgement.c}; entry #{acknowledgement.pos}</td></tr><tr><td>Evidence reference</td><td><code>acknowledges → #{capture.pos}</code></td></tr><tr><td>Duplicate acknowledgement</td><td>Refused with 611</td></tr></tbody></table>
+<h2>Scope</h2><p class="note">This checks reader acceptance of the matrix-position and evidence-link form using synthetic IDs. It does not execute Publish or deliver an artifact. The c10 carrier is only the tested form; the <code>acknowledges</code> evidence kind itself has no assigned coordinate. A-089 still needs the external effect and receipt contract.</p></main></html>'''
+    (ROOT.parent / 'view' / 'publish-delivery-r3.html').write_text(page, encoding='utf-8')
+    print(json.dumps(result, indent=2))

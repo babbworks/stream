@@ -36,6 +36,26 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/log-topology-001/shared-log.jsonl",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log-volume-001.csv",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log-topology-001/owner-logs.jsonl",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/log-volume.html",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/log-topology.html",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -57,6 +77,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/build_crosswalk.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/build_log_volume.py",
       "how": "changes",
       "auto": true
     },
@@ -171,6 +196,31 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/log-topology-001/owner-logs.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log-topology-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log-topology-001/shared-log.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log-volume-001.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log_topology_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/positions-128.csv",
       "how": "changes",
       "auto": true
@@ -217,6 +267,16 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/publish_delivery_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/r3-publish-ack-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/r3_publish_ack_test.py",
       "how": "changes",
       "auto": true
     },
@@ -291,6 +351,16 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/view/log-topology.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/log-volume.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/view/matrix.html",
       "how": "changes",
       "auto": true
@@ -302,6 +372,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/view/preparation.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/publish-delivery-r3.html",
       "how": "changes",
       "auto": true
     },
@@ -344,6 +419,14 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/r3-publish-ack-001/results.json",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/publish-delivery-r3.html",
+      "how": "demonstrates"
     }
   ]
 }

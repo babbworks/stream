@@ -1,0 +1,41 @@
+{
+  "scope": "synthetic projection of the frozen Dispatch to verified arrival seam",
+  "same_semantic_events": true,
+  "event_count_each_layout": 3,
+  "shared_log": {
+    "logs": 1,
+    "local_sequences": [
+      1,
+      2,
+      3
+    ],
+    "global_order": "explicit"
+  },
+  "owner_scoped": {
+    "logs": 2,
+    "local_sequences": [
+      1,
+      2,
+      1
+    ],
+    "global_order": "not asserted; causal reference is explicit"
+  },
+  "references": {
+    "shared": {
+      "relation": "records",
+      "log_id": "assemble-shared",
+      "entry_id": "e0001"
+    },
+    "owner_scoped": {
+      "relation": "records",
+      "log_id": "make-preparation",
+      "entry_id": "dispatch-1"
+    }
+  },
+  "read_index": "would merge rows by explicit causal links; this sketch does not define conflict resolution or concurrent ordering",
+  "limits": [
+    "No production Stream log or Assemble service was run.",
+    "Synthetic IDs and hashes; no real artifact was read.",
+    "This tests reference shape, not append concurrency, authorization, retention, or atomic effects."
+  ]
+}

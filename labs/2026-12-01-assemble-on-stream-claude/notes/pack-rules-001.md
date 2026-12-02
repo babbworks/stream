@@ -107,8 +107,11 @@ meaning. A coordinate alone does not authorize or validate an Assemble act.
   The imported Publish contract says the product builds unpublished drafts and
   does not send, deploy or supply editorial approval; A-089 is proposed with
   no delivery contract. A-089 must define the observable effect and receipt
-  fields. The harness has not run the r3 reader; its c10 acknowledgement
-  carrier is a probe, not a confirmed coordinate.
+  fields. Stream main includes r3 (`acknowledges`, Round 14; commit
+  `0a26d6c`). `r3_publish_ack_test.py` accepts the synthetic c64 arrival and
+  c10 carrier, and refuses a duplicate with 611; this confirms reader behavior
+  for that form. The c10 carrier is still a probe, not an owner-confirmed
+  coordinate, and no delivery effect occurred.
 
 ## X1 — retry and reconcile an uncertain external effect
 
@@ -138,9 +141,9 @@ rejection records and transition boundaries against current Assemble service
 contracts before implementing a Pack. The B1 order/hash test matches the
 source's full-document fingerprint and ordered member list. The S1 in-memory
 model is only an illustration; Plan 29 already records pending-export recovery
-and latest-only rollback on a rehearsal clone. P1 remains unimplemented; r3
-acceptance and a defined effect/receipt protocol are prerequisites for claiming
-it executes.
+and latest-only rollback on a rehearsal clone. P1 remains unimplemented; a
+direct r3 run of the other selected coordinates and a defined effect/receipt
+protocol are still needed before claiming it executes.
 
 ## Source basis
 
