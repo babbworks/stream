@@ -18,7 +18,7 @@ import csv, hashlib, json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / 'dispatch-payload-001'
+OUT = ROOT / 'dispatch-payload-002'
 OUT.mkdir(exist_ok=False)
 positions = {int(r['coordinate']): r for r in csv.DictReader((ROOT / 'positions-128.csv').open(encoding='utf-8'))}
 records = []
@@ -123,7 +123,7 @@ assert records[-1]['ev'] == {'records': [freeze_pos]}
 assert records[-1]['header']['R'] == 'in'
 assert not any(r['header'] and r['header']['R'] == 'to' for r in records), \
     'no quantity position is used for transport'
-results['transfer'] = 'CAPTURE c64 + records link to the freeze; the envelope carries the manifest SHA and the DP id is stable across the transfer; no `to` used'
+results['transfer'] = 'CAPTURE c64 + records link to the freeze; the envelope carries the manifest SHA and the DP id is stable across the transfer; no `to` used. Caveat (owner decision 2026-12-02): r3 refuses this c64 + records form with 610 (records polarity); the composition is kept as the record form with the reader gap noted, not presented as r3-compatible'
 
 # --- 6. Mismatch on arrival: the envelope is rejected, not captured ------
 tampered = h('tampered dispatch payload')

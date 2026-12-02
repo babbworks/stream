@@ -77,8 +77,12 @@ The "bind" is not one act but the bundle's identity plus its members'
 hashes. c6 is not used at all.
 
 What it needs: a domain rule that the composition hash in evidence is
-the hash of the member snapshot hashes. The kernel cannot compute it;
-the composer must, and a reader can verify it.
+the hash of the full canonical bundle document — which includes the
+member snapshot hashes and their order — not merely a hash of the member
+hashes. (Correction 2026-12-02, from the Pack rules review: the
+bundle-promotion harness hashes the complete canonical document and the
+hash changes on member mutation or reorder.) The kernel cannot compute
+it; the composer must, and a reader can verify it.
 
 ## Gap 3 — D1: transport Dispatch artifact
 
@@ -123,6 +127,8 @@ it flags a real reader-compatibility question for owner review before D1 can
 be represented as an r3-compatible Pack rule. Evidence run:
 `20261202T172003587125Z`; result file:
 `experiments/assemble-map/traces/r3-publish-ack-001/results.json`.
+
+Owner decision 2026-12-02: keep c64 + `records` as the record form and note the reader gap. D1 is not r3-compatible; the D1 Pack rule is written as a record-form rule, not a reader rule.
 
 ### Q2/J1 reader-scope addendum (2026-12-02)
 

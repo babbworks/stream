@@ -83,7 +83,8 @@
       "ref": "file:experiments/assemble-map/traces/dispatch-payload-001/records.jsonl",
       "how": "demonstrates"
     },
-    {      "ref": "file:design/register/authors.csv",
+    {
+      "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
     },
@@ -158,8 +159,28 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/dispatch-payload-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/dispatch-payload-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/dispatch-payload-002/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/dispatch-payload-002/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/dispatch-transfer-001/dispatch-transfer-records.jsonl",
-      "ref": "file:experiments/assemble-map/traces/dispatch-payload-001/records.jsonl",      "how": "changes",
+      "how": "changes",
       "auto": true
     },
     {
@@ -174,7 +195,7 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/dispatch-transfer-002/results.json",
-      "ref": "file:experiments/assemble-map/traces/dispatch-payload-001/results.json",      "how": "changes",
+      "how": "changes",
       "auto": true
     },
     {
@@ -183,8 +204,13 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/dispatch_payload_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/dispatch_transfer_test.py",
-      "ref": "file:experiments/assemble-map/traces/dispatch_payload_test.py",      "how": "changes",
+      "how": "changes",
       "auto": true
     },
     {

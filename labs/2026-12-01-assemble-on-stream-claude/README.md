@@ -42,7 +42,8 @@ What would Assemble's services record in Stream logs, how much would that be, wh
 - Crosswalk validation caught a mistaken one-bit treatment of relation: the proposed coordinate formula gives relation four values (`in/is/may/to`) and direction one bit. The generator now checks all 128 full headers. The failed first record attempt is retained in evidence run `20261202T063057129735Z`; the corrected proposed-position record test passed as `20261202T063131019913Z`.
 - The first matrix-view test (`20261202T063616430717Z`) failed because its generator counted CSV fields instead of positions. That invalid assertion was removed; the generator checks the 128 distinct coordinate keys and emits exactly 128 cells.
 - Working the seven gaps showed a pattern: an approval is a claim plus a scoped permission (ATTEST c10 + GRANT c12), because the claim (`is`) and the permission (`may`) are different relations and no single position carries both. The same shape holds for question review (Q2) and Join approval (J1), with J1 adding the baseline hash to the grant's scope. A copy is not a conserved quantity, so transport and delivery record arrivals (CAPTURE c64), not sendings — no `to` is used. Promotion's recovery comes from SUPERSEDE (c3): the old production standing stays and can be restored.
-- The Dispatch payload test showed the manifest SHA is the thread through freeze, gate, assignment and capture — and that a grant and an assignment are closer than they look: both are `may` for `other`, and the difference is F/S/M (fact/frame/sign permission vs possible/world/substance invitation). The first failed run caught exactly that mistake.
+- The Dispatch payload test showed the manifest SHA is the thread through freeze, gate, assignment and capture — and that a grant and an assignment are closer than they look: both are `may` for `other`, and the difference is F/S/M (fact/frame/sign permission vs possible/world/substance invitation). The first failed run caught exactly that mistake. The test was re-run 2026-12-02 (evidence run `20261202T190447021302Z`) with the D1 r3 caveat in its results text: r3 refuses the c64 + `records` form with 610, and the composition is kept as the record form with the reader gap noted, per the owner's decision.
+- The Pack rules review (`notes/pack-rules-review-001.md`, 2026-12-02) checked the six draft Pack rules against the r3 findings. It holds as a draft: B1 holds most fully, Q2/J1/S1 hold as shapes with service guards, X1 holds as a domain contract. The corrections are to claims, not compositions: reader acceptance is not binding, a hash never goes in c12 `m`, reader acceptance is not staging acceptance or delivery proof. One correction fell out of it: the B1 composition hash is the hash of the full canonical bundle document, not merely a hash of member hashes (corrected in `notes/gaps-001.md`).
 
 ## Next
 
@@ -50,8 +51,11 @@ What would Assemble's services record in Stream logs, how much would that be, wh
 
 - D1's owner-confirmed `c64 + records(Dispatch)` composition is preserved, but
   current r3 rejects it with 610. `acknowledges` parses as a different
-  relationship and cannot replace provenance. Owner review is required before
-  D1 can be called r3-compatible.
+  relationship and cannot replace provenance. **Owner decision 2026-12-02:
+  keep c64 + `records` as the record form and note the reader gap.** D1 is
+  not r3-compatible; the D1 Pack rule is written as a record-form rule, not a
+  reader rule. See `notes/gaps-001.md` (D1 r3 addendum) and
+  `notes/pack-rules-review-001.md`.
 - Q2/J1 c10+c12 pairs parse as r3 records, but matching versus mismatched
   revision/grant-boundary labels produce the same acceptance. Hash binding is
   outside the generic reader. c12 `m` is a quantity and cannot directly carry
