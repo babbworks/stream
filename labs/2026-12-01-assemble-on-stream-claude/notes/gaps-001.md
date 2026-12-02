@@ -256,6 +256,14 @@ applies here too) and the owner's confirmation that "retry = replay,
 not re-apply" is the rule. Until that contract exists, this gap stays
 open.
 
+## Owner confirmation
+
+2026-12-02: the owner confirmed the six compositions as correct
+("Looks correct"). They are confirmed readings, not selections of a
+position and not an adopted Verb Pack — each still needs its Pack rule
+written before it can be claimed to run. The X1 retry contract is still
+open.
+
 ## Summary
 
 | Gap | Seam | Verdict | Composition |
