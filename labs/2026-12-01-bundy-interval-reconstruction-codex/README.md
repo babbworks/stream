@@ -21,6 +21,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Burroughs and Hollerith comparison](notes/reader-demand-burroughs-hollerith.md) — source-addressed listing, retry identity, ordering/pagination, sparse time/object grouping and provenance.
 - [Queue, plan, process and Regeneration analysis](notes/reader-demand-queue-plan-process-regeneration.md) — proposed Erlang/Gantt/Shewhart joins and baselines, plus qualification requirements for the upstream Regeneration candidate.
 - [Adjacent candidate classification](notes/reader-demand-adjacent-candidates.md) — separates possible lens families from Reader-wide provenance, coverage and authority capabilities or method primitives.
+- [Lens-demand manifest sketch](notes/lens-demand-manifest-sketch.md) — a research-only declaration shape that separates semantic requirements, serving preferences, common filter vocabulary, method dials and presentation.
 
 ## What was done
 

@@ -45,16 +45,20 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   It separates potential user-facing calculations (e.g. coverage analysis or
   valuation) from the provenance/coverage/authority basis that every result
   should expose, and from primitives like entropy and ordering.
+- A research-only manifest sketch is in
+  `notes/lens-demand-manifest-sketch.md`, with BQ-43/BQ-44. It separates
+  semantic requirements from service preferences and presentation, and
+  demonstrates filter stages for Bundy, Sessions and an external-baseline case.
 
 ## Next slice
 
 Review the full family map and detailed notes together for omissions or
-overclaims, then design a compact example lens-demand manifest and result
-basis against Bundy, Board, Sessions and one external-baseline case. Keep the
-manifest as a research artifact, not a standard/API. Maintain the active
-question register, lab-check, commit and push each bounded slice. Leave the
-detailed Bundy method work queued in BQ-27 until the occurrence-time trace and
-distinguishing fixtures are next on priority.
+overclaims, then fill/classify the manifest for Board and Shewhart alongside
+the partial Bundy/Sessions examples. Resolve which fields are genuinely
+cross-cutting and which are lens-specific; do not turn the sketch into a
+schema. Maintain the active question register, lab-check, commit and push each
+bounded slice. Leave the detailed Bundy method work queued in BQ-27 until the
+occurrence-time trace and distinguishing fixtures are next on priority.
 
 ## Continuity and limits
 
