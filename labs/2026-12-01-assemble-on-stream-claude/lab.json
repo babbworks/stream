@@ -12,6 +12,14 @@
   "removed": [],
   "engages": [
     {
+      "ref": "file:experiments/assemble-map/traces/assemble-128-compositions.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/compositions.html",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -23,6 +31,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/assemble-128-crosswalk.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/build_compositions.py",
       "how": "changes",
       "auto": true
     },
@@ -203,6 +216,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/view/build.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/compositions.html",
       "how": "changes",
       "auto": true
     },
