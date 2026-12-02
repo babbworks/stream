@@ -18,17 +18,17 @@ readings = {
       'structural':'A framed factual property assertion by its subject owner, directed into the record.',
       'kernel':'The reader derives F/S/O and applies generic property, birth and authority rules.',
       'domain':'No built-in bundle schema or canonical full-document hash. Preparation supplies the content and ordered member list; the contract checks its hash.',
-      'conformance':'No direct c2 composition run against current r3 in this lab.'},
+      'conformance':'B1 synthetic r3 probe accepted c2 as question identity at entry #2. This is generic property behavior; canonical bundle hashing remains domain logic.'},
   3: {'dimensions':'frame · sign · fact · self · is · out of',
       'structural':'A framed factual property relation directed out of the record; the replacement/supersession link is additional domain meaning.',
       'kernel':'The reader applies its generic undo/removal rules; it does not infer which bundle or store version supersedes which.',
       'domain':'Bind old and new hashes, preserve the old standing, and define rollback and correction separately from a claim retraction.',
-      'conformance':'No direct B1/S1 composition run against current r3 in this lab.'},
+      'conformance':'B1 synthetic r3 probe accepted cited c3 withdrawal at entry #7. The reader retains the property key with an undefined value; domain supersession and rollback remain separate.'},
   8: {'dimensions':'frame · sign · fact · other · in · into',
       'structural':'A framed factual membership relation to another boundary.',
       'kernel':'The reader applies generic membership and boundary-authority rules.',
       'domain':'Identify the exact question revision and snapshot hash; enforce duplicate-member policy and composition order.',
-      'conformance':'No direct B1 composition run against current r3 in this lab.'},
+      'conformance':'B1 synthetic r3 probe accepted c8 membership at entry #6 under c12 membership grant #5. This does not test bundle duplicate/order/hash rules.'},
   10: {'dimensions':'frame · sign · fact · other · is · into',
        'structural':'A framed factual property claim concerning another-side subject.',
        'kernel':'The reader applies generic claim authority. In r3, `acknowledges` can be attached as evidence and is checked for a live target, party relationship and one-time use.',
@@ -38,7 +38,7 @@ readings = {
        'structural':'A framed factual permission grant directed to another holder.',
        'kernel':'The reader checks generic grant authority, target, actions and supported limits/validity.',
        'domain':'Interpret the action and bind permission to exact question/proposal/baseline/artifact hashes and one transition.',
-       'conformance':'The P1 contract harness checks scope mutations outside the reader; no exact c12 composition run against current r3 in this lab.'},
+       'conformance':'B1 synthetic r3 probe accepted c12 log-append and membership grants at entries #3 and #5. Exact Q2/J1/S1/P1 scope bindings remain domain rules.'},
   64: {'dimensions':'world · sign · fact · self · in · into',
         'structural':'A world-side factual membership report about the recorder-owned subject.',
         'kernel':'The reader requires a source for a world-side entry and stores it as an observation; it does not verify copied bytes.',
@@ -48,7 +48,7 @@ readings = {
         'structural':'A world-side factual membership report concerning another boundary.',
         'kernel':'The reader requires a source for a world-side entry and treats it as a report; c72 does not enact an authoritative store write.',
         'domain':'Store Promote commits DB state and later materializes CSV/Git exports under its recovery protocol. A c72 record can report verified resulting membership; cross-store effect and atomicity remain external.',
-        'conformance':'No direct c72 S1 composition run against current r3 in this lab.'},
+        'conformance':'S1-shaped c72 accepted at entry #8 on r3; observed membership changed while authoritative membership stayed unchanged. No Store service integration was run.'},
   80: {'dimensions':'world · sign · possible · self · in · into',
         'structural':'A world-side possible membership, distinct from actual production membership.',
         'kernel':'The reader records a possible/pending form; it does not create an isolated writable Bay or promote production.',
@@ -81,6 +81,6 @@ body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-seri
 <h2>Two distinctions that change the service design</h2>
 <p class="callout ok"><b>c72 is world-side.</b> Its combination is world · sign · fact · other · in · into. It can record a sourced report that staged items became members of the owning store; it does not itself perform Store Promote's database transaction or CSV/Git materialization. Keep that real effect and its recovery contract in the owning service.</p>
 <p class="callout"><b>c64 is also world-side, while c80 is possible.</b> c64 can record a sourced arrival after the worker verifies the artifact; it does not move or hash-check the bytes. c80 expresses possible membership for staging and does not change production membership. These are materially different record combinations even when their English labels are similar.</p>
-<p>The only exact composition run against current r3 so far is P1's c64 arrival followed by a c10 acknowledgement carrier. The other coordinates have source-backed domain probes or earlier-reader evidence, but still need exact r3 composition tests. This audit does not amend the owner-confirmed coordinate sequences or choose log topology.</p></main></html>'''
+<p>Current r3 probes exercise generic B1 positions c2, c12, c8 and c3, plus P1's c64 arrival and c10 acknowledgement and an S1-shaped c72 report. They do not execute Assemble Preparation, Publish or Store services. Domain hash/snapshot/review checks and external effects still require service-level evidence. This audit does not amend the owner-confirmed coordinate sequences or choose log topology.</p></main></html>'''
 (ROOT.parent/'view'/'position-enforcement.html').write_text(page,encoding='utf-8')
 print(f'Wrote {out} and view/position-enforcement.html ({len(readings)} positions)')

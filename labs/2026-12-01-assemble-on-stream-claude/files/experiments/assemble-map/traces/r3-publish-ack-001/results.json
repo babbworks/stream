@@ -21,5 +21,26 @@
     ],
     "authoritative_membership_unchanged": true
   },
+  "b1_generic_positions": {
+    "question_identity": {
+      "coordinate": 2,
+      "entry_position": 2
+    },
+    "member_permission": {
+      "coordinate": 12,
+      "entry_position": 5
+    },
+    "member_admission": {
+      "coordinate": 8,
+      "entry_position": 6
+    },
+    "property_withdrawal": {
+      "coordinate": 3,
+      "entry_position": 7
+    },
+    "member_is_authoritative": true,
+    "withdrawn_property_undefined": true,
+    "scope": "generic reader behavior; bundle hash, ordered snapshot and review freshness are domain rules"
+  },
   "scope": "synthetic reader conformance probe; no Publish effect occurred"
 }

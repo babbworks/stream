@@ -33,7 +33,10 @@ its source CSV is `experiments/assemble-map/traces/position-enforcement-001.csv`
 - **c2, c3 and c8 retain their generic property, out-of and membership
   behavior.** Their use for full-document fingerprints, ordered snapshots,
   supersession and duplicate-member policy still depends on Preparation or
-  Store service contracts.
+  Store service contracts. The synthetic r3 B1 fixture now accepts c2
+  question identity, c8 membership under a c12 boundary grant, and a cited c3
+  property withdrawal. c12 also grants the contributor permission to append to
+  the log; that is a distinct permission from admission to the bundle.
 
 The S1 sequence remains the owner's confirmed GRANT c12 + JOIN c72 +
 SUPERSEDE c3. This audit refines how to read its middle record: c72 reports the
@@ -47,12 +50,14 @@ coordinate sequence.
 
 The direct current-r3 run covers P1's c64 arrival followed by c10
 `acknowledges`; it passed at Stream main `0a26d6c` (27/27 vectors, 46 reader
-tests, duplicate acknowledgement refused with 611). It now also tests a
-synthetic c72 membership report and confirms the observed/authoritative state
-split. This is reader conformance, not an S1 Store service integration test.
-Other coordinates have source-backed synthetic domain probes or earlier r2
-behavior evidence, but the exact composition forms have not all been run
-against r3. The matrix page keeps phase separate from the six header dimensions.
+tests, duplicate acknowledgement refused with 611). The separate B1 fixture
+accepts generic c2, c12, c8 and c3 forms, with the member grant distinct from
+the log-append grant. It confirms reader acceptance and the generic state
+effects, not Preparation's complete bundle contract. The c72 fixture confirms
+the observed/authoritative state split, but does not integrate Store Promote.
+Exact question/proposal/baseline/artifact hash bindings, duplicate/order rules,
+and real service effects remain open. The matrix page keeps phase separate
+from the six header dimensions.
 
 The generator initially expected c80 in the confirmed J1 composition. Its
 failed run `20261202T164707869302Z` caught the difference between the
