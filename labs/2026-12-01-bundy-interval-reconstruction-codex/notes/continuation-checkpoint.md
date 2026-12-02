@@ -40,17 +40,21 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   Regeneration unqualified. The cited upstream synthesis was inspected through
   GitHub on 2026-12-02; its formulas are treated as illustrative claims, not
   validated measurement rules.
+- Adjacent candidates are classified in
+  `notes/reader-demand-adjacent-candidates.md`, tracked by BQ-41 and BQ-42.
+  It separates potential user-facing calculations (e.g. coverage analysis or
+  valuation) from the provenance/coverage/authority basis that every result
+  should expose, and from primitives like entropy and ordering.
 
 ## Next slice
 
-Review the all-family demand map against the new detailed notes for missing
-dependencies or overclaims, then examine remaining common/inventory candidates
-(resource-class analysis, provenance/replay, exact-fact dependency, coverage,
-authority, reconciliation, valuation and obligation). Identify which are true
-new lens families and which are cross-cutting inputs/controls. Maintain the
-active question register, lab-check, commit and push each bounded slice. Leave
-the detailed Bundy method work queued in BQ-27 until the occurrence-time trace
-and distinguishing fixtures are next on priority.
+Review the full family map and detailed notes together for omissions or
+overclaims, then design a compact example lens-demand manifest and result
+basis against Bundy, Board, Sessions and one external-baseline case. Keep the
+manifest as a research artifact, not a standard/API. Maintain the active
+question register, lab-check, commit and push each bounded slice. Leave the
+detailed Bundy method work queued in BQ-27 until the occurrence-time trace and
+distinguishing fixtures are next on priority.
 
 ## Continuity and limits
 
