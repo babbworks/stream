@@ -56,15 +56,17 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   Bundy, Board, Sessions and Shewhart, with BQ-46/BQ-47 for the remaining
   common-envelope and invalidation questions. It recommends a compact shared
   basis and lens-owned demand details, without freezing a schema.
+- `notes/occurrence-time-trace.md` now works through the round-14 answer-key
+  fixture and multi-day anchors, and lists the still-unknown reset, refusal,
+  batch and overflow rules. BQ-04 and BQ-27 point to those findings; this is
+  hand analysis, not a reader test or a selected spec rule.
 
 ## Next slice
 
-Review the full family map and detailed notes together for omissions or
-overclaims. Then take the first concrete experimental slice: construct the
-round-14 occurrence-time trace table and a minimal answer-key fixture from
-existing v0.1b evidence, without changing Reader/kernel code. This is the
-highest-dependency Bundy question and tests the manifest's time/provenance
-fields. Continue to retain later lens review questions in the register.
+Review the occurrence-time trace with the owner before any spec/method choice.
+Continue with Bundy's cites/eligibility and correction/refusal distinctions
+as written expected-answer tables, still without changing Reader/kernel code.
+Then resume lens-specific work according to the register and user steering.
 
 ## Continuity and limits
 
