@@ -360,3 +360,31 @@ never by copy.
   table" after all, with the no-label-lookup constraint lifted. v2's
   derive_context.py untouched; the probe derives its refusal breakdown
   from v2's trace text. Lab check 0/0.
+
+- 2026-12-03 (owner direction, forward design from the B probe — filed
+  in `notes/owner-direction-batch1-005.md`): design forward, ignoring
+  the old corpus as a constraint — the probe verdict is about old entries
+  built under old assumptions; the corpus gets rebuilt/re-read under the
+  new design. Redesigned entry: R is the act (already carried); S from
+  the kind definition in the Register (no act table); F from the
+  anchor-relation (or `source`); O from the O-relevant party, leading
+  candidate the existing framing field `for` (probe spec already defines
+  it so for QUERY); an entry needing O but naming no party is refused or
+  defaults by a stated rule. No verb table: the verb is the reading,
+  computed from roles + kind definitions. The 128 from the 64: O
+  function — O=0 iff the affected thing is inside the actor's ownership
+  boundary (per Struct), O=1 iff outside or addressed to another party
+  (per `for`) — the doubling is a function of the operands; 16×8 is the
+  storage factoring, the doubling is the meaning. Test: earn-its-bit per
+  position (64 self/other pairs); positions that fail do not double and
+  are marked invalid. Register vs Books: four structures, one per
+  operation (Struct/Reg/Books/Auth); Register one map keyed by name
+  (singular), Books one map keyed by (boundary, kind) with many books as
+  entries; plurality in keys, not structures; emergence order GENESIS →
+  in → is → to → may (Register before Books, by derivation); Register
+  order-dependent, Books commutative — that difference is why they are
+  separate structures. Maximum derivable from unfoldment: the four
+  structures, key shapes, emergence order, contents (folded by replay),
+  singular/plural answer, kind registry as a book, O function, required
+  entry roles; not derivable: the four operations, trust, measure, time,
+  and the names.
