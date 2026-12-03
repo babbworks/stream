@@ -686,3 +686,31 @@ never by copy.
   header codec, Mathlib), not built. The probe's README entry landed in
   the parent's commit `d88029a`; the subagent's commit `38f0131` holds
   the Lean project (10 files) and the results note.
+
+- 2026-12-03 (owner direction 007 — the 128 is not built before the
+  laws are computed, filed in `notes/owner-direction-batch1-007.md`):
+  the laws are computed first; the 128 is generated from them — not
+  built as a table beforehand and then checked against the laws. The
+  current order inverts this twice: in Z2 (Z2.3 builds the table, Z2.4/
+  Z2.5 then check the laws against it) and in the Lean probe (Phase 1
+  defines `Stream.Coordinate` and the 128, then proves the move laws
+  over it). The direction inverts both: the laws are primary, the 128
+  is derived (the table is a cache of the generated positions, the
+  encoding c is the *naming* of the generated positions). Generative
+  reading (mine, not decided): the laws are generators; start from c=0
+  (the mark) and apply them, and the reachable set is the 128; the
+  768-comparison check becomes redundant as a check (the generation *is*
+  the proof) and what remains is a generation check (the generated set
+  has 128 positions). Open: which laws generate the 128 — the move laws
+  (μ/ν/σ) as generators produce the 8-element link monoid, not the 128
+  directly; the 128 is produced by the *splits* (derivation steps 6–9,
+  each doubling 16 → 32 → 64 → 128). So the "laws etc" are the splits
+  *plus* the move laws, and the exact generative construction (the orbit
+  from the mark) is the design work to be done. Consequences: (a) Z2 is
+  reordered (law computation before table build; Z2.3 becomes
+  "generate the positions from the laws"); (b) the Lean Phase 1 order is
+  inverted (the theorems still hold; the rework is structural, a new
+  phase); (c) the derivation's order is the construction's order. Next
+  step offered (not yet selected): rework Lean to the new order and/or
+  update the zone map's Z2; the generative mechanism needs settling
+  first, or the rework will encode a guess.
