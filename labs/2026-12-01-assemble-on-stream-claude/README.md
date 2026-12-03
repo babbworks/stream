@@ -115,8 +115,11 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   The full trace now composes Dispatch membership c8 with a c12 execution
   grant bound to the exact Run and frozen Dispatch. These positions match on
   F/S/M/O/D and differ only on R; assignment alone does not start execution,
-  and the grant does not confer Join authority. Run lifecycle and Digest/review
-  events remain unpositioned. Digest receipt and review now bind the run,
+  and the grant does not confer Join authority. The native Mach Run lifecycle
+  remains unpositioned. One nested provider-process lifecycle is now modeled
+  as candidate c98 START → c99 FINISH, with the same process ID and only D
+  changing; success and failure remain separate outcomes. Digest/review
+  events remain unpositioned. Digest receipt and review bind the run,
   Dispatch, returned bytes, typed-return schema and exact reviewed digest hash;
   changed content or unsupported schema is refused, and review is explicitly
   not a factual-truth claim. Publish's c12 grant now leads into an unpositioned
@@ -144,12 +147,22 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   checks the bit nature on the actual composed rows as well as the complete
   128-coordinate round trip; it does not establish that candidate prose
   semantically earns those facets. Evidence: `20261203T045314258211Z`.
-- Rendered the 26-step Genero trace as a self-contained HTML workflow diagram
-  and searchable event table at `experiments/assemble-map/view/genero-work-cycle.html`.
-  It labels candidate names/verdicts beside the six encoded header facets and
-  keeps service effects and unpositioned lifecycle steps visible. The main
-  architecture map links to the page. Build evidence:
-  `20261203T043823948160Z`.
+- Source-grounded a nested provider-process lifecycle in Assemble: active,
+  exact-run native approval precedes the process's c98 START; c99 FINISH is
+  the same process ending, with its succeeded/failed outcome carried
+  separately. The outer native Mach Run remains unpositioned. The fixture
+  refuses start without the exact grant/active status and refuses finish
+  before start or for a different process identity. Evidence:
+  `20261203T050345946193Z` and `20261203T050532803035Z`; focused records are in
+  `experiments/assemble-map/traces/run-lifecycle-001/`. The primary Mach event
+  schema is not in the local checkout, so its field details are backed by the
+  source map's D2-067 row and remain a limitation.
+- Regenerated `experiments/assemble-map/view/genero-work-cycle.html` with 28
+  rows. Positioned entries show
+  `instant` as the default phase; unpositioned domain/service steps show no
+  assigned phase. The page now shows c98/c99 with the full six-facet header.
+  The main architecture map links to it. Build evidence:
+  `20261203T050759887884Z`.
 - Reproduced a Stream Pack replay-integrity defect with an isolated Rust probe:
   after changing a valid Pack blob's bytes while leaving it at the original
   SHA-256 filename, `Log::open` rebuilt the Register from the substituted

@@ -67,7 +67,7 @@ prove that. Phase remains separate from these six axes. This preserves the
 user's explicit requirement that the 128 positions remain the primary
 calculus for Genero.
 
-The 26-row synthetic work-cycle now independently decodes the header facets
+The 28-row synthetic work-cycle now independently decodes the header facets
 from each positioned coordinate and asserts that each trace row preserves
 all six exact values, in addition to checking the 128-coordinate round trip
 and the candidate label/verdict. This is a structural invariant test; it
@@ -174,6 +174,41 @@ contract, not an owner-confirmed mapping of every Dispatch operation or a live
 Mach API result. Evidence `20261203T042007243823Z`; the earlier composed 20-row trace
 is in `experiments/assemble-map/traces/genero-work-cycle-001/`.
 
+### Nested provider-process lifecycle: candidate c98 → c99
+
+The next source-backed seam is narrower than the native Run lifecycle.
+Assemble's `make/docs/regional-routing.md` says the applied route creates an
+actual Mach Run and stops at its before-run gate; the approval check requires
+that exact native Run to be active and running, and the immutable submission
+receipt's cached `waiting-approval` status is not current authority. The
+architecture map's D2-067 record says Mach separately emits
+`agent.process.started` and `.completed` or `.failed` events, each with an
+event ID, Run ID, and opaque process ID. The primary Mach event-schema source
+was not present in the local checkout, so those process-event fields remain
+source-map-backed rather than independently reverified here.
+
+The harness therefore leaves the outer native Run lifecycle unpositioned and
+models one provider process nested within that Run. After the exact c12 grant
+and active native Run observation, the process starts at candidate c98 START;
+the same process ID finishes at c99 FINISH. Both are instant lifecycle claims
+in this candidate table. Their full nature is `world · substance · fact · self
+· is · into` and `world · substance · fact · self · is · out of`: only D
+changes, moving this process from underway to ended. The parent Run ID and
+Dispatch hash remain attached as operands. A failed process also reaches c99,
+with `outcome=failed`; FINISH records that the process ended, not that the
+research objective succeeded or the returned evidence was accepted. The
+separate phase field remains explicit as `instant`; interval begin/end phases
+are not inferred from START/FINISH.
+
+The transition fixture refuses process start without the exact approved
+grant or before native Run status is active, refuses finish before start or
+for a different process ID, and distinguishes succeeded from failed terminal
+outcomes at the same c99. This is a candidate mapping, not an owner-adopted
+definition or real Mach trace. The Run, Digest receipt, and Digest review
+remain separate lifecycle/contract questions. Evidence:
+`20261203T050345946193Z` and `20261203T050532803035Z`; the focused branch
+fixture is `experiments/assemble-map/traces/run-lifecycle-001/`.
+
 ### Digest receipt and review
 
 The Assemble worked-path note says MAKE verifies the returned package and
@@ -219,17 +254,19 @@ makes the current proposal vocabulary visible in the composition without
 turning an open name into an adopted operation definition. The underlying
 published table remains `2026-11-30-primitives-verbs-lineage-muse`.
 
-Current 26-row trace evidence: `20261203T043330322446Z` (prior promotion
+Current 28-row trace evidence: `20261203T050532803035Z` (prior 26-row trace:
+`20261203T043330322446Z`; prior promotion
 recovery pass: `20261203T043109705394Z`; prior Publish recovery pass:
 `20261203T042744584346Z`; prior Digest-bound pass:
 `20261203T042518039871Z`; initial Digest-shape pass:
 `20261203T042352743249Z`).
 
 For review, `experiments/assemble-map/view/genero-work-cycle.html` renders the
-26 steps as a six-lane causal diagram and searchable table, with coordinate,
+28 steps as a six-lane causal diagram and searchable table, with coordinate,
 candidate label/verdict, full header nature, phase, operands, and evidence.
-The main architecture map links to it. The standalone builder and generation
-run are `view/build_genero_work_cycle.py` and `20261203T043823948160Z`.
+The main architecture map links to it. The standalone builder and latest
+generation run are `view/build_genero_work_cycle.py` and
+`20261203T050759887884Z`.
 
 P1's `acknowledges` remains an unpositioned evidence kind in the confirmed
 composition. The c10 row in P1 is the acknowledgement fact/carrier; the

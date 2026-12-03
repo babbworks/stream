@@ -12,7 +12,8 @@ OUTPUT = VIEW / "genero-work-cycle.html"
 rows = [json.loads(line) for line in TRACE.read_text(encoding="utf-8").splitlines() if line.strip()]
 groups = [
     ("Intent & preparation", lambda s: s.startswith(("question", "bundle"))),
-    ("Dispatch & run", lambda s: s.startswith(("Dispatch", "Run", "verified worker"))),
+    ("Dispatch & run", lambda s: s.startswith(("Dispatch", "Run", "Native Mach",
+                                                   "provider process", "verified worker"))),
     ("Return & review", lambda s: s.startswith("Digest")),
     ("Join & stage", lambda s: s.startswith(("Join", "isolated Join"))),
     ("Promote & reconcile", lambda s: s.startswith(("promotion", "Store", "replace prior"))),
@@ -59,7 +60,10 @@ for index, row in enumerate(rows, 1):
         position = f'<strong>c{coordinate} · {esc(row["candidate_name"])}</strong>'
         header = " · ".join(esc(row["header"][axis]) for axis in ("F", "S", "M", "O", "R", "D"))
         verdict = esc(row["candidate_verdict"])
-    phase = esc(row.get("phase") if row.get("phase") is not None else "unassigned (separate field)")
+    phase_value = row.get("phase")
+    if phase_value is None:
+        phase_value = "instant (default)" if coordinate is not None else "unassigned (no position)"
+    phase = esc(phase_value)
     detail = {
         "subject": row.get("subject"), "operands": row.get("operands"),
         "evidence": row.get("evidence"), "status": row.get("status"),
@@ -88,11 +92,11 @@ table{{border-collapse:collapse;width:100%;min-width:1080px;font-size:13px}}th{{
 </style></head><body>
 <header><a href="index.html">← Architecture map</a> · <a href="crosswalk.html">128-position Assemble crosswalk</a> · <a href="compositions.html">Confirmed compositions</a>
 <h1>Genero · composed work-cycle trace</h1><p>One source-grounded workflow explored through Stream's proposed 128-position table. Candidate names are shown with the six header facets that define their coordinates; service effects and unassigned lifecycle steps stay visible outside the positioned records.</p></header>
-<main><p class="note"><b>Study status:</b> synthetic composition model, not a running Genero system, adopted Pack, or end-to-end Assemble execution. The 128 candidate table is published but still open. The F/S/M/O/R/D facets define each position; phase is an independent field and remains unassigned in this trace. Reader/interface architecture stays deferred.</p>
+<main><p class="note"><b>Study status:</b> synthetic composition model, not a running Genero system, adopted Pack, or end-to-end Assemble execution. The 128 candidate table is published but still open. The F/S/M/O/R/D facets define each position; phase is independent. Positioned records without an explicit marker are instant; unpositioned service and domain steps have no phase assignment. Reader/interface architecture stays deferred.</p>
 <div class="stats"><div class="stat"><b>{len(rows)}</b> trace steps</div><div class="stat"><b>{positioned}</b> positioned candidate records</div><div class="stat"><b>{unpositioned}</b> unpositioned lifecycle/effect steps</div><div class="stat"><b>0</b> phases inferred from coordinates</div></div>
 <section><h2>Workflow overview</h2><p>Arrows show causal progression, not one transaction or one log. The Store and provider effects happen outside Stream; later records report or acknowledge their outcomes.</p><div class="flow-wrap">{flow_html}</div></section>
 <section><h2>Trace records</h2><p>For positioned records, the header column is always ordered F · S · M · O · R · D. Candidate names and verdicts are reference metadata from the fresh table, not adopted semantics.</p><div class="table-tools"><input id="filter" type="search" placeholder="Filter stage, candidate, IDs, evidence…" aria-label="Filter trace records"><span id="count" aria-live="polite"></span></div><div class="scroll"><table><thead><tr><th>#</th><th>Workflow section</th><th>Event</th><th>Coordinate and candidate</th><th>F · S · M · O · R · D</th><th>Phase</th><th>Operands and evidence</th></tr></thead><tbody id="rows">{''.join(table_rows)}</tbody></table></div></section>
-<footer>Source package: <code>experiments/assemble-map/traces/genero-work-cycle-001/</code>. Validation evidence: `20261203T043330322446Z` plus the separately recorded S1, Publish-recovery, and r3 P1 probes. Domain hashes and effects are synthetic.</footer></main>
+<footer>Source package: <code>experiments/assemble-map/traces/genero-work-cycle-001/</code>. Validation details and recorded run evidence are in the lab's trace results and evidence register. Domain hashes and effects are synthetic.</footer></main>
 <script>const input=document.getElementById('filter'),rows=[...document.querySelectorAll('#rows tr')],count=document.getElementById('count');function update(){{const q=input.value.trim().toLowerCase();let shown=0;for(const row of rows){{const match=row.dataset.search.toLowerCase().includes(q);row.hidden=!match;if(match)shown++}}count.textContent=shown+' of '+rows.length+' records'}}input.addEventListener('input',update);update();</script>
 </body></html>'''
 OUTPUT.write_text(page, encoding="utf-8")

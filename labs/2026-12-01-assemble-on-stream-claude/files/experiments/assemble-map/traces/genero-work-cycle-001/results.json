@@ -3,15 +3,30 @@
   "status": "synthetic domain calculus; not Stream reader conformance",
   "candidate_table_source": "2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-127.html",
   "candidate_table_status": "published proposal; open and not owner-adopted",
-  "trace_records": 26,
+  "trace_records": 28,
   "stages_without_confirmed_coordinate": [
-    "Run attempt lifecycle",
-    "Run active lifecycle",
+    "Native Mach Run lifecycle",
     "Digest package receipt",
     "Digest package review",
     "Publish request/effect/recovery",
     "Store effect and export recovery"
   ],
+  "run_lifecycle_candidate": {
+    "candidate_coordinates": [
+      98,
+      99
+    ],
+    "candidate_names": [
+      "START",
+      "FINISH"
+    ],
+    "subject": "one provider process ID nested in a separately identified native Run",
+    "phase": "instant for both paired lifecycle claims",
+    "native_run_lifecycle_coordinate": "unassigned",
+    "success_outcome": "succeeded",
+    "failure_outcome": "failed",
+    "finish_means_process_ended_not_business_success": true
+  },
   "checks": {
     "128_coordinate_round_trip": true,
     "positioned_rows_keep_exact_candidate_name_and_verdict": true,
@@ -23,6 +38,10 @@
     "assignment_alone_does_not_authorize_execution": true,
     "run_permission_binds_exact_dispatch_run_and_recipient": true,
     "run_can_activate_after_exact_grant": true,
+    "provider_process_start_and_finish_use_c98_c99": true,
+    "provider_process_requires_active_native_run_and_exact_grant": true,
+    "provider_process_finish_requires_prior_start_and_same_process": true,
+    "failed_process_uses_finish_without_claiming_success": true,
     "mismatched_run_or_dispatch_refused": true,
     "execution_permission_does_not_grant_join": true,
     "arrival_binds_frozen_dispatch_and_exact_bytes": true,

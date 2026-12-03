@@ -1,0 +1,35 @@
+{
+  "experiment": "run-process-lifecycle-001",
+  "status": "source-grounded candidate composition; not an adopted mapping",
+  "candidate_table": "2026-11-30-primitives-verbs-lineage-muse",
+  "coordinates": {
+    "start": 98,
+    "finish": 99
+  },
+  "candidate_names": {
+    "98": "START",
+    "99": "FINISH"
+  },
+  "subject_identity": "provider process ID; nested within native Mach Run ID",
+  "header_nature": {
+    "98": "world \u00b7 substance \u00b7 fact \u00b7 self \u00b7 is \u00b7 into",
+    "99": "world \u00b7 substance \u00b7 fact \u00b7 self \u00b7 is \u00b7 out of",
+    "changed_axis": "D only"
+  },
+  "phase": "instant for both paired lifecycle claims",
+  "native_run_lifecycle": "left unassigned",
+  "outcome_examples": {
+    "agent.process.completed": "ended / succeeded",
+    "agent.process.failed": "ended / failed"
+  },
+  "checks": {
+    "grant_and_native_active_status_required_before_process_start": true,
+    "finish_requires_prior_start_and_matching_process_and_run": true,
+    "finish_does_not_mean_business_success": true
+  },
+  "limits": [
+    "native Mach Run lifecycle itself remains unpositioned",
+    "primary Mach event schema is represented by the Assemble source map's D2-067 row; direct Mach source was not in the local checkout",
+    "synthetic IDs and event payloads; no real Mach run was observed"
+  ]
+}

@@ -531,6 +531,16 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/run-lifecycle-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/run-lifecycle-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/seam_lab.py",
       "how": "changes",
       "auto": true

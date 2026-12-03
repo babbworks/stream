@@ -35,13 +35,14 @@ def fingerprint(value):
 
 def entry(stage, coordinate, subject, operands, evidence, phase=None):
     row = POSITIONS[coordinate]
+    phase_value = "instant" if phase is None else phase
     return {"stage": stage, "coordinate": coordinate,
             "candidate_name": row["proposed_name"],
             "candidate_verdict": row["verdict"],
             "header": {"F": row["frame_world"], "S": row["sign_substance"],
                        "M": row["fact_possible"], "O": row["self_other"],
                        "R": row["relation"], "D": row["direction"]},
-            "phase": phase, "subject": subject, "operands": operands,
+            "phase": phase_value, "subject": subject, "operands": operands,
             "evidence": evidence}
 
 
@@ -79,10 +80,18 @@ dispatch = {"id": "dispatch:regional-1", "bundle_hash": b_hash,
             "recipient": "agent:researcher-1", "request_id": "request:regional-1"}
 d_hash = fingerprint(dispatch)
 run = {"id": "run:regional-1:attempt-1", "dispatch_hash": d_hash,
-       "phase": "begin/end are domain lifecycle markers; coordinate unassigned"}
+       "phase": "native Mach lifecycle is unpositioned here; paired process claims are instant"}
+provider_process = {"id": "process:regional-1:provider-1", "run_id": run["id"]}
 execution_grant = {"run_id": run["id"], "recipient": dispatch["recipient"],
                    "dispatch_hash": d_hash, "actions": ["execute"],
                    "status": "approved", "validity": "this run only"}
+run_started_event = {"event_id": "mach-event:process-started-1",
+                     "kind": "agent.process.started", "run_id": run["id"],
+                     "process_id": provider_process["id"]}
+run_completed_event = {"event_id": "mach-event:process-completed-1",
+                       "kind": "agent.process.completed", "run_id": run["id"],
+                       "process_id": provider_process["id"],
+                       "exit_code": 0}
 report_bytes = b"synthetic regional return; source citations attached"
 report_bytes_hash = "sha256:" + hashlib.sha256(report_bytes).hexdigest()
 typed_return = {"schema": "genero.return/v1", "artifact_hash": report_bytes_hash,
@@ -191,9 +200,27 @@ trace = [
            "dispatch_hash": execution_grant["dispatch_hash"],
            "validity": execution_grant["validity"]},
           {"approved_by": "operator:owner", "status": execution_grant["status"]}),
-    {"stage": "Run active", "coordinate": None, "phase": None,
+    {"stage": "Native Mach run active", "coordinate": None, "phase": None,
      "operands": {"run_id": run["id"], "dispatch_hash": d_hash},
-     "status": "active only after exact scoped grant; lifecycle coordinate unassigned"},
+     "evidence": {"native_status": "running", "before_run_approval": "approved"},
+     "status": "current native state observed only after approval; run lifecycle remains unpositioned"},
+    # Proposed c98/c99 apply to one provider process within the native Run,
+    # not to the Run ID itself. The Run binding is inherited through event.run_id.
+    # D alone changes the process from underway into ended. These are instant
+    # lifecycle claims; neither FINISH nor event phase means business success.
+    entry("provider process begins", 98, provider_process["id"],
+          {"under_run": provider_process["run_id"], "dispatch_hash": d_hash,
+           "recipient": dispatch["recipient"]},
+          {"native_run_status": "running", "before_run_approval": "approved",
+           "mach_event": run_started_event["kind"],
+           "event_id": run_started_event["event_id"],
+           "run_id": run_started_event["run_id"]}),
+    entry("provider process ends successfully", 99, provider_process["id"],
+          {"under_run": provider_process["run_id"], "dispatch_hash": d_hash},
+          {"mach_event": run_completed_event["kind"],
+           "event_id": run_completed_event["event_id"],
+           "run_id": run_completed_event["run_id"],
+           "exit_code": run_completed_event["exit_code"], "outcome": "succeeded"}),
     entry("verified worker arrival", 64, artifact["id"],
           {"recipient": artifact["recipient"]},
           {"bytes_hash": artifact["bytes_hash"], "dispatch_hash": d_hash}),
@@ -299,6 +326,12 @@ positioned_trace_nature_valid = all(
 )
 require(positioned_trace_nature_valid,
         "each positioned work-cycle row must preserve its complete bit-derived header nature")
+positioned_phases_valid = all(
+    row.get("phase") in {"instant", "begin", "end", "sample"}
+    for row in trace if row.get("coordinate") is not None
+)
+require(positioned_phases_valid,
+        "every positioned record must state its independent phase, including the instant default")
 
 def verify_digest_receipt(receipt, returned, expected_run, expected_artifact):
     """Candidate MAKE-side check; no Stream coordinate is assigned."""
@@ -308,6 +341,117 @@ def verify_digest_receipt(receipt, returned, expected_run, expected_artifact):
         receipt["artifact_hash"] == expected_artifact["bytes_hash"] and
         receipt["typed_return_hash"] == fingerprint(returned) and
         receipt["return_schema"] in {"genero.return/v1"})
+
+
+def advance_provider_process(state, event, grant, expected_process,
+                             expected_run, expected_dispatch, native_run_status):
+    """Fold process events inside an authorized native run."""
+    exact = (event.get("run_id") == expected_run and
+             event.get("process_id") == expected_process)
+    if state["status"] == "not-started":
+        permitted = (grant.get("status") == "approved" and
+                     grant.get("run_id") == expected_run and
+                     grant.get("dispatch_hash") == expected_dispatch and
+                     grant.get("actions") == ["execute"] and
+                     native_run_status == "running")
+        if permitted and exact and event.get("kind") == "agent.process.started":
+            return {"status": "running", "process_id": expected_process,
+                    "run_id": expected_run,
+                    "dispatch_hash": expected_dispatch,
+                    "start_event_id": event["event_id"]}
+        return None
+    if (state["status"] == "running" and exact and
+            state.get("run_id") == expected_run and
+            state.get("dispatch_hash") == expected_dispatch):
+        if event.get("kind") == "agent.process.completed":
+            outcome = "succeeded" if event.get("exit_code") == 0 else "failed"
+        elif event.get("kind") == "agent.process.failed":
+            outcome = "failed"
+        else:
+            return None
+        return {"status": "ended", "process_id": expected_process,
+                "run_id": expected_run,
+                "dispatch_hash": expected_dispatch,
+                "start_event_id": state["start_event_id"],
+                "end_event_id": event["event_id"], "outcome": outcome}
+    return None
+
+
+def run_event_coordinate_contract(start_event, end_event):
+    """Check a proposed lifecycle pair without conflating end with success."""
+    return (start_event["coordinate"] == 98 and
+            start_event["candidate_name"] == "START" and
+            end_event["coordinate"] == 99 and
+            end_event["candidate_name"] == "FINISH" and
+            start_event["phase"] == "instant" and end_event["phase"] == "instant" and
+            start_event["header"] == {"F": "world", "S": "substance",
+                                      "M": "fact", "O": "self", "R": "is", "D": "into"} and
+            end_event["header"] == {"F": "world", "S": "substance",
+                                    "M": "fact", "O": "self", "R": "is", "D": "out of"} and
+            (start_event["coordinate"] ^ end_event["coordinate"]) == 1)
+
+
+success_start_row = next(row for row in trace if row["stage"] == "provider process begins")
+success_finish_row = next(row for row in trace if row["stage"] == "provider process ends successfully")
+failed_process = {"id": "process:regional-1:provider-failed-2",
+                  "run_id": "run:regional-1:attempt-2"}
+failed_grant = dict(execution_grant, run_id=failed_process["run_id"])
+failed_start_event = {"event_id": "mach-event:process-started-2",
+                      "kind": "agent.process.started",
+                      "run_id": failed_process["run_id"],
+                      "process_id": failed_process["id"]}
+failed_end_event = {"event_id": "mach-event:process-failed-2",
+                    "kind": "agent.process.failed",
+                    "run_id": failed_process["run_id"],
+                    "process_id": failed_process["id"]}
+failed_start_row = entry(
+    "alternate provider process begins", 98, failed_process["id"],
+    {"under_run": failed_process["run_id"], "dispatch_hash": d_hash},
+    {"mach_event": failed_start_event["kind"],
+     "event_id": failed_start_event["event_id"]})
+failed_finish_row = entry(
+    "alternate provider process fails and ends", 99, failed_process["id"],
+    {"under_run": failed_process["run_id"], "dispatch_hash": d_hash},
+    {"mach_event": failed_end_event["kind"],
+     "event_id": failed_end_event["event_id"], "outcome": "failed"})
+
+not_started = {"status": "not-started"}
+started_process = advance_provider_process(
+    not_started, run_started_event, execution_grant, provider_process["id"],
+    run["id"], d_hash, native_run_status="running")
+finished_process = advance_provider_process(
+    started_process, run_completed_event, execution_grant, provider_process["id"],
+    run["id"], d_hash, native_run_status="running")
+start_without_approval_refused = advance_provider_process(
+    not_started, run_started_event, dict(execution_grant, status="waiting-approval"),
+    provider_process["id"], run["id"], d_hash, native_run_status="running") is None
+start_before_native_run_active_refused = advance_provider_process(
+    not_started, run_started_event, execution_grant, provider_process["id"],
+    run["id"], d_hash, native_run_status="waiting-approval") is None
+finish_before_start_refused = advance_provider_process(
+    not_started, run_completed_event, execution_grant, provider_process["id"],
+    run["id"], d_hash, native_run_status="running") is None
+wrong_process_finish_refused = advance_provider_process(
+    started_process, dict(run_completed_event, process_id="process:other"),
+    execution_grant, provider_process["id"], run["id"], d_hash,
+    native_run_status="running") is None
+failed_started_process = advance_provider_process(
+    not_started, failed_start_event, failed_grant, failed_process["id"],
+    failed_process["run_id"], d_hash, native_run_status="running")
+failed_ended_process = advance_provider_process(
+    failed_started_process, failed_end_event, failed_grant, failed_process["id"],
+    failed_process["run_id"], d_hash, native_run_status="running")
+run_lifecycle_coordinate_valid = (
+    run_event_coordinate_contract(success_start_row, success_finish_row) and
+    run_event_coordinate_contract(failed_start_row, failed_finish_row))
+run_lifecycle_contract_valid = (
+    started_process is not None and started_process["status"] == "running" and
+    finished_process is not None and finished_process["status"] == "ended" and
+    finished_process["outcome"] == "succeeded" and
+    failed_started_process is not None and failed_started_process["status"] == "running" and
+    failed_ended_process is not None and failed_ended_process["status"] == "ended" and
+    failed_ended_process["outcome"] == "failed" and
+    run_lifecycle_coordinate_valid)
 
 
 def verify_digest_review(review, receipt):
@@ -350,7 +494,8 @@ exact_run_grant = (execution_grant["run_id"] == run["id"] and
 wrong_run_refused = "run:other" != execution_grant["run_id"]
 wrong_dispatch_refused = "sha256:other-dispatch" != execution_grant["dispatch_hash"]
 join_not_granted = "join" not in execution_grant["actions"]
-run_active_after_grant = exact_run_grant and execution_grant["status"] == "approved"
+run_active_after_grant = (exact_run_grant and execution_grant["status"] == "approved" and
+                          started_process is not None and started_process["status"] == "running")
 valid_join = (proposal["baseline_hash"] == stage_receipt["baseline_hash"] and
               fingerprint(proposal) == stage_receipt["proposal_hash"] and
               not stage_receipt["production_membership_changed"] and
@@ -387,6 +532,10 @@ require(same_dispatch_axes and different_relation,
 require(assignment_does_not_authorize and exact_run_grant and run_active_after_grant and wrong_run_refused and
         wrong_dispatch_refused and join_not_granted,
         "execution permission must be exact-run scoped and least-privilege")
+require(run_lifecycle_contract_valid and start_without_approval_refused and
+        start_before_native_run_active_refused and finish_before_start_refused and
+        wrong_process_finish_refused,
+        "provider-process START/FINISH must be scoped, ordered, and independent of outcome")
 require(valid_arrival and tampered_arrival_refused, "arrival must bind bytes and frozen Dispatch")
 require(valid_digest_receipt and wrong_run_digest_refused and tampered_return_refused and
         unknown_schema_refused and current_digest_review and stale_digest_review_refused and
@@ -406,10 +555,20 @@ results = {
     "candidate_table_source": "2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-127.html",
     "candidate_table_status": "published proposal; open and not owner-adopted",
     "trace_records": len(trace),
-    "stages_without_confirmed_coordinate": ["Run attempt lifecycle", "Run active lifecycle",
+    "stages_without_confirmed_coordinate": ["Native Mach Run lifecycle",
                                             "Digest package receipt", "Digest package review",
                                             "Publish request/effect/recovery",
                                             "Store effect and export recovery"],
+    "run_lifecycle_candidate": {
+        "candidate_coordinates": [98, 99],
+        "candidate_names": ["START", "FINISH"],
+        "subject": "one provider process ID nested in a separately identified native Run",
+        "phase": "instant for both paired lifecycle claims",
+        "native_run_lifecycle_coordinate": "unassigned",
+        "success_outcome": finished_process["outcome"],
+        "failure_outcome": failed_ended_process["outcome"],
+        "finish_means_process_ended_not_business_success": True,
+    },
     "checks": {
         "128_coordinate_round_trip": True,
         "positioned_rows_keep_exact_candidate_name_and_verdict": True,
@@ -421,6 +580,14 @@ results = {
         "assignment_alone_does_not_authorize_execution": assignment_does_not_authorize,
         "run_permission_binds_exact_dispatch_run_and_recipient": exact_run_grant,
         "run_can_activate_after_exact_grant": run_active_after_grant,
+        "provider_process_start_and_finish_use_c98_c99": run_lifecycle_coordinate_valid,
+        "provider_process_requires_active_native_run_and_exact_grant": (
+            start_without_approval_refused and start_before_native_run_active_refused),
+        "provider_process_finish_requires_prior_start_and_same_process": (
+            finish_before_start_refused and wrong_process_finish_refused),
+        "failed_process_uses_finish_without_claiming_success": (
+            failed_ended_process["status"] == "ended" and
+            failed_ended_process["outcome"] == "failed"),
         "mismatched_run_or_dispatch_refused": wrong_run_refused and wrong_dispatch_refused,
         "execution_permission_does_not_grant_join": join_not_granted,
         "arrival_binds_frozen_dispatch_and_exact_bytes": valid_arrival,
@@ -441,7 +608,7 @@ results = {
         "promotion_commit_recovers_c72_then_c3_from_store_history": promotion_recovery_valid,
         "promotion_replay_adds_no_duplicate_reports": replayed_promotion_reports == promotion_report_rows,
         "changed_promotion_plan_conflicts": changed_promotion_conflicts,
-        "phase_kept_separate": all("phase" in row for row in trace),
+        "phase_kept_separate": positioned_phases_valid and all("phase" in row for row in trace),
     },
     "limitations": [
         "synthetic identifiers and hashes",
@@ -453,4 +620,42 @@ results = {
 (TRACE_DIR / "records.jsonl").write_text(
     "".join(json.dumps(row, sort_keys=True) + "\n" for row in trace), encoding="utf-8")
 (TRACE_DIR / "results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+RUN_TRACE_DIR = ROOT / "run-lifecycle-001"
+RUN_TRACE_DIR.mkdir(exist_ok=True)
+run_lifecycle_rows = [success_start_row, success_finish_row,
+                      failed_start_row, failed_finish_row]
+(RUN_TRACE_DIR / "records.jsonl").write_text(
+    "".join(json.dumps(row, sort_keys=True) + "\n" for row in run_lifecycle_rows),
+    encoding="utf-8")
+(RUN_TRACE_DIR / "results.json").write_text(json.dumps({
+    "experiment": "run-process-lifecycle-001",
+    "status": "source-grounded candidate composition; not an adopted mapping",
+    "candidate_table": "2026-11-30-primitives-verbs-lineage-muse",
+    "coordinates": {"start": 98, "finish": 99},
+    "candidate_names": {"98": "START", "99": "FINISH"},
+    "subject_identity": "provider process ID; nested within native Mach Run ID",
+    "header_nature": {
+        "98": "world · substance · fact · self · is · into",
+        "99": "world · substance · fact · self · is · out of",
+        "changed_axis": "D only",
+    },
+    "phase": "instant for both paired lifecycle claims",
+    "native_run_lifecycle": "left unassigned",
+    "outcome_examples": {
+        "agent.process.completed": "ended / succeeded",
+        "agent.process.failed": "ended / failed",
+    },
+    "checks": {
+        "grant_and_native_active_status_required_before_process_start": (
+            start_without_approval_refused and start_before_native_run_active_refused),
+        "finish_requires_prior_start_and_matching_process_and_run": (
+            finish_before_start_refused and wrong_process_finish_refused),
+        "finish_does_not_mean_business_success": run_lifecycle_contract_valid,
+    },
+    "limits": [
+        "native Mach Run lifecycle itself remains unpositioned",
+        "primary Mach event schema is represented by the Assemble source map's D2-067 row; direct Mach source was not in the local checkout",
+        "synthetic IDs and event payloads; no real Mach run was observed",
+    ],
+}, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(results, indent=2))
