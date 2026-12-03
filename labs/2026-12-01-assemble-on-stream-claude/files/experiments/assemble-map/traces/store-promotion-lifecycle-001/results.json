@@ -11,6 +11,7 @@
     "c72_reports_database_result_while_exports_are_pending": true,
     "c3_follows_c72_and_names_old_and_new_standing": true,
     "reconciliation_is_idempotent": true,
+    "shared_log_prefix_after_interrupted_batch_is_repaired_without_duplicate": true,
     "store_export_sync_is_idempotent": true,
     "changed_plan_is_conflict": true
   },
@@ -24,7 +25,7 @@
   "open_questions": [
     "Is c72 the database commit result while exports may still be pending, or must the report wait for full DB/CSV/Git convergence?",
     "Which service response/history query is the authoritative idempotency lookup after a lost result?",
-    "Can append of the Stream c72+c3 batch be retried safely with a stable external effect key?"
+    "Does a production append API provide durable atomic batch writes, or must each missing member be reconciled by promotion ID?"
   ],
   "scenarios": [
     {
@@ -40,6 +41,14 @@
       "store_effect": "committed; exports pending",
       "stream_positions": "c12 only until reconciliation",
       "recovery": "query stable promotion ID, verify plan/result, append c72 then c3 once, run export sync",
+      "promotion_id": "promotion:demo-001",
+      "stage_receipt": "receipt:stage-demo-001"
+    },
+    {
+      "scenario": "first line of Stream batch persists, then crash",
+      "store_effect": "committed; exports pending",
+      "stream_positions": "c12 \u2192 c72; c3 absent in the illustrative shared log",
+      "recovery": "reopen and inspect by promotion ID; verify the present c72, append only missing c3, then sync",
       "promotion_id": "promotion:demo-001",
       "stage_receipt": "receipt:stage-demo-001"
     },

@@ -77,6 +77,15 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   patterns. No topology is chosen. Next: ASM-004 — prepare the authority
   decision (rebuildable derived index vs coordination journal vs
   authoritative consolidated ledger) on this evidence.
+- Durability addendum: the archived Python `LogFile` validates the full batch
+  before writing, but its append loop writes each line separately without an
+  explicit transaction or `fsync`. The supplemental c72-only prefix model
+  confirms why recovery should inspect present promotion members and append
+  only missing ones. This is a source-path observation and injected cut, not a
+  durability guarantee or a second ASM-003 topology comparison; see
+  `notes/store-promotion-lifecycle-001.md` and runs
+  `20261203T021953616561Z`, `20261203T022027045991Z`,
+  `20261203T022031246063Z`.
 - Preserve the D1 and hash-binding conflicts as owner decisions; do not edit
   `notes/gaps-001.md`'s original owner-confirmed resolutions to hide them.
 
@@ -84,7 +93,7 @@ What would Assemble's services record in Stream logs, how much would that be, wh
 
 The present investigation closes when the owner can review the native architecture map, confirmed composition register, source-backed seam probes, volume formulas, and paired topology trace together. It does not choose a log topology or claim a production Stream deployment.
 
-The Assemble repository's refreshed task register makes the larger sequence explicit. ASM-001 is complete; ASM-002 and ASM-005 are in progress, and ASM-003 through ASM-007 remain open. The current lab contributes evidence to ASM-002/003; it does not replace those tasks.
+The Assemble repository's task register remains the authority for project status. The lab now contains the comparative ASM-003 evidence and authority-decision input, but this does not itself change the register. ASM-002 and ASM-005 still have work beyond this study; ASM-004 through ASM-007 remain subsequent work.
 
 1. **ASM-007 — finish source completeness.** Check remote-only and other-machine records without importing native or personal data. This pass fetched Assemble `main` (`6582fd6`) and `study/stream-reader` (`0de5399`), and Stream `main` (`0a26d6c`). The imported Assemble source remains the same; the new main commit records ASM-001 completion. Keep exact revisions and distinguish source claims from implementation checks.
 2. **ASM-002 — reconcile semantics and service contracts.** Complete the coverage/enforcement gap matrix and both lifecycle experiments. Use the six owner-confirmed coordinate compositions as typed relationships with separate phase, operands, authority, evidence and domain transition rules. Keep the 64 verbs as history; test the 128 combinations themselves. The Round 14 r3 reader now directly accepts the P1 c64→c10 `acknowledges` test, but directly rejects D1's confirmed c64 + `records` link and does not enforce Q2/J1 hash scope; these remain visible review/Pack contract gaps. A Publish effect still does not exist.

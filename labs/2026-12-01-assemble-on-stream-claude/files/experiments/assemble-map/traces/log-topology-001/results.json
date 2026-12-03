@@ -32,10 +32,38 @@
       "entry_id": "dispatch-1"
     }
   },
+  "paired_failure_cut": [
+    {
+      "topology": "shared",
+      "fault_cut": "after c72 line, before c3 line",
+      "durable_members": [
+        "c72"
+      ],
+      "missing_members": [
+        "c3"
+      ],
+      "recovery_lookup": "one log by promotion_id",
+      "recovery_action": "verify c72 against Store history; append c3 once"
+    },
+    {
+      "topology": "owner-scoped",
+      "fault_cut": "after Store log c72, before standing log c3",
+      "durable_members": [
+        "c72"
+      ],
+      "missing_members": [
+        "c3"
+      ],
+      "recovery_lookup": "Store log and standing log by promotion_id",
+      "recovery_action": "verify c72 against Store history; append c3 to its owner log once"
+    }
+  ],
+  "recovery_invariant": "promotion_id + member kind identify each expected report; verify present members against Store history and append missing members only",
   "read_index": "would merge rows by explicit causal links; this sketch does not define conflict resolution or concurrent ordering",
   "limits": [
     "No production Stream log or Assemble service was run.",
     "Synthetic IDs and hashes; no real artifact was read.",
-    "This tests reference shape, not append concurrency, authorization, retention, or atomic effects."
+    "The paired S1 prefix is an injected failure model based on source inspection; no production crash was observed.",
+    "This tests reference and recovery-key shape, not append concurrency, authorization, retention, or atomic effects."
   ]
 }

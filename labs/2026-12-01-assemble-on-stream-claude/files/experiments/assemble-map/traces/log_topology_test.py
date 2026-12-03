@@ -54,6 +54,24 @@ scoped_ref = scoped[-1]['references'][0]
 assert shared_ref == {'relation': 'records', 'log_id': 'assemble-shared', 'entry_id': 'e0001'}
 assert scoped_ref == {'relation': 'records', 'log_id': 'make-preparation', 'entry_id': 'dispatch-1'}
 
+# Paired S1 promotion fault cut. This is a failure model, not a production
+# crash: the reader validates c72+c3 together, while LogFile writes each line
+# separately. The same committed Store result can leave a prefix in either
+# topology; topology changes where recovery searches, not the effect key.
+fault_pair = [
+    {'topology': 'shared', 'fault_cut': 'after c72 line, before c3 line',
+     'durable_members': ['c72'], 'missing_members': ['c3'],
+     'recovery_lookup': 'one log by promotion_id',
+     'recovery_action': 'verify c72 against Store history; append c3 once'},
+    {'topology': 'owner-scoped', 'fault_cut': 'after Store log c72, before standing log c3',
+     'durable_members': ['c72'], 'missing_members': ['c3'],
+     'recovery_lookup': 'Store log and standing log by promotion_id',
+     'recovery_action': 'verify c72 against Store history; append c3 to its owner log once'},
+]
+for case in fault_pair:
+    assert case['durable_members'] == ['c72'] and case['missing_members'] == ['c3']
+    assert 'promotion_id' in case['recovery_lookup']
+
 shared_path = OUT / 'shared-log.jsonl'
 scoped_path = OUT / 'owner-logs.jsonl'
 shared_path.write_text(''.join(json.dumps(row, sort_keys=True) + '\n' for row in shared), encoding='utf-8')
@@ -66,11 +84,14 @@ summary = {
     'owner_scoped': {'logs': 2, 'local_sequences': [1, 2, 1],
                      'global_order': 'not asserted; causal reference is explicit'},
     'references': {'shared': shared_ref, 'owner_scoped': scoped_ref},
+    'paired_failure_cut': fault_pair,
+    'recovery_invariant': 'promotion_id + member kind identify each expected report; verify present members against Store history and append missing members only',
     'read_index': 'would merge rows by explicit causal links; this sketch does not define conflict resolution or concurrent ordering',
     'limits': [
         'No production Stream log or Assemble service was run.',
         'Synthetic IDs and hashes; no real artifact was read.',
-        'This tests reference shape, not append concurrency, authorization, retention, or atomic effects.',
+        'The paired S1 prefix is an injected failure model based on source inspection; no production crash was observed.',
+        'This tests reference and recovery-key shape, not append concurrency, authorization, retention, or atomic effects.',
     ],
 }
 (OUT / 'results.json').write_text(json.dumps(summary, indent=2) + '\n', encoding='utf-8')
@@ -94,6 +115,7 @@ body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-seri
 <div class="cols"><section class="card"><h2>One shared log</h2><p>One namespace and an explicit global sequence.</p><table><thead><tr><th>Log</th><th>Entry</th><th>Seq</th><th>Writer</th><th>Event</th><th>Position</th></tr></thead><tbody>'''+table+'''</tbody></table></section>
 <section class="card"><h2>Owner-scoped logs</h2><p>Local sequences reset by owner. Cross-log causal references use <code>(log_id, entry_id)</code>.</p><table><thead><tr><th>Log</th><th>Entry</th><th>Seq</th><th>Writer</th><th>Event</th><th>Position</th></tr></thead><tbody>'''+scoped_table+'''</tbody></table></section></div>
 <h2>What changed</h2><p>The worker arrival points to <code>(assemble-shared, e0001)</code> in the shared layout and <code>(make-preparation, dispatch-1)</code> in the scoped layout. Both views contain exactly three semantic events. The shared layout supplies total order directly; owner-scoped logs supply only local order, with the Dispatch reference establishing the cross-boundary dependency. A read index may join those references without copying owner records, but this sketch leaves concurrent ordering, conflict resolution and access rules open.</p>
+<h2>Paired Store promotion failure cut</h2><p>After a Store database commit, interrupting persistence after the c72 line leaves c3 absent in either arrangement. The shared layout searches one log by the promotion ID; the owner-scoped layout searches the Store and standing logs. Both verify any present member against Store history and append only the missing member. This recovery rule is a candidate and depends on each report carrying the same stable promotion ID.</p>
 <p>IDs, hashes and events are synthetic. The paired trace tests reference and sequence shape only; it does not test the Stream kernel, live Assemble services, storage durability or provider effects.</p></main></html>'''
 (ROOT.parent / 'view' / 'log-topology.html').write_text(html, encoding='utf-8')
 print('Paired the same 3 semantic events across 1 shared log and 2 owner-scoped logs.')

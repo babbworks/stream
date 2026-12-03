@@ -321,11 +321,6 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/traces/log_topology_test.py",
-      "how": "changes",
-      "auto": true
-    },
-    {
       "ref": "file:experiments/assemble-map/traces/position-enforcement-001.csv",
       "how": "changes",
       "auto": true
@@ -457,11 +452,6 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/store-promotion-lifecycle-001/results.json",
-      "how": "changes",
-      "auto": true
-    },
-    {
-      "ref": "file:experiments/assemble-map/traces/store_promotion_lifecycle_test.py",
       "how": "changes",
       "auto": true
     },
@@ -606,6 +596,18 @@
     {
       "ref": "file:experiments/assemble-map/traces/log-topology-failure-002/results.json",
       "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log_topology_test.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/store_promotion_lifecycle_test.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:reader/python/stream01b/logfile.py",
+      "how": "uses"
     }
   ]
 }
