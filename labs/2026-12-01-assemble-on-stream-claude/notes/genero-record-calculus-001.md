@@ -65,6 +65,56 @@ SUPERSEDE with CREATE. The owner's confirmed c3 mapping stays the study's
 confirmed coordinate composition; the candidate table's `Split` verdict is
 kept visible and is not resolved here.
 
+### Candidate operation contract: CREATE + SUPERSEDE
+
+The next domain harness tests the c2/c3 split. They share F/S/M/O/R and differ
+only in D (into versus out of). The fresh candidate table reads c2 as a new
+identity with properties and c3 as an existing claim leaving current standing.
+It proposes AMEND as their composition; WITHDRAW is a still-open c3 reading
+when no successor exists.
+
+The harness assumes the design page's candidate Register rule: one current
+value per property, retained history, supersession rather than deletion. Under
+that proposed contract, AMEND must target the current claim, preserve its
+subject/property, introduce a new claim identity/value, and move current
+standing to the successor while retaining the prior claim and link. A CREATE
+for a different property succeeds independently; a competing value for an
+already-current property is refused outside the replacement composition.
+Missing or stale targets, mismatched subject/property, and duplicate successor
+identity refuse without changing state. The no-successor case is exercised as
+candidate WITHDRAW only; no adopted name or contract is inferred.
+
+The grouped c2+c3 operation replays from the same prefix to the same standing.
+An injected failure between its constituents returns no partial group in the
+harness. This is a required Pack or service composition rule, **not** evidence
+that Stream's current storage appends the two entries atomically. Their visible
+prefix and storage guarantees remain open. Phase is left unassigned. Evidence:
+`20261203T040655901083Z`; source and records are in
+`experiments/assemble-map/traces/candidate_state_calculus_test.py` and
+`candidate-state-ops-001/`. The first run (`20261203T040630693582Z`) exposed
+guard-order ambiguity; the corrected model checks target signature before
+current-standing status.
+
+### X1: retries across an external effect
+
+The next synthetic service/provider harness uses the owner-confirmed X1 gap,
+which remains a domain contract with no coordinate assignment. A stable key
+binds the destination and canonical payload hash. After a provider applies an
+effect but its acknowledgement is lost, a restarted service looks up the
+provider's durable receipt before any re-application. An identical request
+returns that receipt; changed payload or destination under the same key is a
+conflict. If the provider supports neither idempotency nor lookup, the safe
+result is an unresolved/manual-reconciliation state rather than another
+attempt. The experiment yields one effect under lookup support and stops with
+an explicit uncertainty under a weak provider.
+
+This is a single-threaded in-memory protocol model. It does not prove atomic
+request persistence, concurrent check-and-append, or a real provider's receipt
+durability. Exactly-once external behavior depends on provider contracts; no
+Stream verb supplies it. Evidence `20261203T041052938104Z`; see
+`experiments/assemble-map/traces/external_effect_retry_test.py` and
+`external-effect-retry-001/`.
+
 P1's `acknowledges` remains an unpositioned evidence kind in the confirmed
 composition. An earlier synthetic Reader fixture used c10 as a carrier, but
 that was only a test carrier and must not be promoted into a position for the

@@ -132,6 +132,10 @@
       "how": "tests"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/candidate_state_calculus_test.py",
+      "how": "tests"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -188,6 +192,21 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/bundle_promotion_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/candidate-state-ops-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/candidate-state-ops-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/candidate_state_calculus_test.py",
       "how": "changes",
       "auto": true
     },
@@ -258,6 +277,21 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/dispatch_transfer_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/external-effect-retry-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/external-effect-retry-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/external_effect_retry_test.py",
       "how": "changes",
       "auto": true
     },

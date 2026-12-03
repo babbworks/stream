@@ -145,6 +145,22 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   table's internal alignment and makes the intended differences inspectable;
   it does not by itself prove the proposed operation meanings. Current run:
   `20261203T040147371505Z`.
+- Exercised c2/c3 as a candidate state operation: AMEND = CREATE a successor
+  plus SUPERSEDE the current claim. New identity, one-current-value,
+  subject/property, stale-target and retained-history guards pass; replay
+  rebuilds the same standing. A no-successor c3 is explored as candidate
+  WITHDRAW, still open. The injected between-step failure returns no partial
+  group in the domain harness, but this does not prove Stream storage atomicity;
+  the Pack/service grouping boundary remains an open contract. Phase stays
+  unassigned. Evidence: `20261203T040655901083Z`; first guard-order attempt is
+  retained at `20261203T040630693582Z`.
+- Exercised X1 external-effect retry and recovery with a stable request key.
+  A lost acknowledgement is recovered from a provider receipt after restart;
+  a changed payload or destination under the same key conflicts. A provider
+  without idempotency or lookup leaves an explicit uncertain/manual-reconcile
+  outcome. This is an in-memory protocol model, not evidence from a real
+  provider or atomic request store. Exactly-once behavior depends on provider
+  guarantees. Evidence: `20261203T041052938104Z`.
 
 ## Remaining investigation and work after it
 
@@ -153,7 +169,7 @@ The present investigation closes when the owner can review the native architectu
 The Assemble repository's task register remains the authority for project status. This lab now has a reviewable ASM-003 comparison and an ASM-004 authority-options brief; neither changes the register or makes an owner decision. The current review package is source-grounded but still identifies the open evidence below.
 
 1. **ASM-007 — finish source completeness.** Check remote-only and other-machine records without importing native or personal data. This pass fetched Assemble `main` (`6582fd6`) and `study/stream-reader` (`0de5399`), and Stream `main` (`0a26d6c`). The imported Assemble source remains the same; the new main commit records ASM-001 completion. Keep exact revisions and distinguish source claims from implementation checks.
-2. **Genero record-calculus corpus (active).** The 128-position candidate names and full header nature now align across all 128 table rows, and the six owner-confirmed compositions are reconciled to that vocabulary. Next, test the candidate earning behaviors and operation signatures for coordinate contrasts, especially c3's SUPERSEDE/AMEND split, then extend the full Question → Preparation → Dispatch → Run → Digest/review → Join → promotion → release/receipt trace with authority, retry, partial-effect, replay and recovery cases. Preserve open table decisions and thin corpus evidence. See `notes/genero-record-calculus-001.md`.
+2. **Genero record-calculus corpus (active).** The 128-position candidate names and full header nature align across all 128 table rows; six owner-confirmed compositions are reconciled. The c2/c3 candidate state contract passes in a domain harness, including replay and refusal cases, while atomicity remains unproved. X1 stable retry identity, changed-payload conflict, restart recovery, and weak-provider uncertainty also pass in a synthetic protocol harness. Next, extend the full Question → Preparation → Dispatch → Run → Digest/review → Join → promotion → release/receipt trace with authority, partial-effect and recovery cases. Preserve unresolved table decisions and thin corpus evidence. See `notes/genero-record-calculus-001.md`.
 3. **ASM-002 — reconcile semantics and service contracts.** Complete the coverage/enforcement gap matrix and both lifecycle experiments. Use the six owner-confirmed coordinate compositions as typed relationships with separate phase, operands, authority, evidence and domain transition rules. Keep the 64 verbs as history; test the 128 combinations themselves. The Round 14 r3 reader now directly accepts the P1 c64→c10 `acknowledges` test, but directly rejects D1's confirmed c64 + `records` link and does not enforce Q2/J1 hash scope; these remain visible review/Pack contract gaps. A Publish effect still does not exist.
 4. **ASM-003 — topology under failure.** The lab now compares ten failure cases and identifies the conditions that distinguish shared from grouped/owner-scoped logs. It does not choose a topology. A representative measured workflow, append concurrency, durability, availability and restore evidence remain open.
 5. **ASM-004 — authority decision.** The lab now has a three-option decision brief and a readable page. Owner decisions remain open: which record classes Stream may own, what readers should show during disagreement, and what operational evidence is required before a writer changes.

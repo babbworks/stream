@@ -68,6 +68,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/authority-boundary-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/authority-boundary.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_record_calculus_test.py,tests
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/candidate_state_calculus_test.py,tests
 2026-12-01-assemble-on-stream-claude,file:design/register/authors.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/assemble-128-crosswalk.csv,changes
@@ -80,6 +81,9 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/bundle-promotion-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/bundle-promotion-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/bundle_promotion_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/candidate-state-ops-001/records.jsonl,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/candidate-state-ops-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/candidate_state_calculus_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/contract-enforcement-001.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-authority-001/dispatch-authority-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-authority-001/results.json,changes
@@ -94,6 +98,9 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch_authority_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch_payload_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch_transfer_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/external-effect-retry-001/records.jsonl,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/external-effect-retry-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/external_effect_retry_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps_test.py,changes
