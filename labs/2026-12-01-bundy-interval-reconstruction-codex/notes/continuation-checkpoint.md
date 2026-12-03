@@ -72,15 +72,24 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   contact, zero-duration source intervals, open age beyond the window, and the
   time-coordinate guard. A hand case shows closed-only values 12 run-s, 12
   actor-s (or 6 for one actor), 10 wall-s, peak 2; counting one open span
-  through E instead yields 20, 16 (or 10), 10 and 3. No rule was selected.
+  through E instead yields 20, 16 (or 10), 10 and 3. Endpoint equality cases
+  are hand-checked in a separate table; no rule was selected.
+- `notes/bundy-actor-attribution.md` analyzes BQ-51. Reader's derived actor
+  differs from recorder; the adapter attributes a pair to its begin actor and
+  filters after pairing. The handoff workload has overlapping spans on
+  distinct actor-specific subjects, not validated delegation or a cross-actor
+  close. Its first case is hand-calculated for all actors and human+agent.
+  The existing one-actor overlap fixture further distinguishes 150 run-s,
+  120 actor/wall-s, peak 2 simultaneous intervals versus one distinct actor.
 
 ## Next slice
 
-Next, hand-check the equality cases `E == begin`, `E == lo`, `begin == hi`,
-and later E with a fixed report window. Then examine Bundy's actor filter and
-actor attribution around handoffs, keeping inclusion of open spans in the
-four measures unresolved. Make no adoption or code change. Continue broader
-lens review when user steering or the open questions call for it.
+Next, investigate whether the round-14 reader supports a cited interval on a
+shared subject whose begin/end actors differ under valid authority, and
+separately analyze simultaneous spans attributed to one actor. Keep actor
+attribution and concurrency meaning open; make no adoption or Reader/kernel
+code change. Then revisit any remaining Bundy mechanics and broader lens
+questions as user steering calls for them.
 
 ## Continuity and limits
 

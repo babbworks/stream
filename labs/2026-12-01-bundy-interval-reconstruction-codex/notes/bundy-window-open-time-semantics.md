@@ -151,3 +151,38 @@ window” need separately stated predicates.
 These examples confirm an important separation: a span can be selected for
 display, have an age, and still be excluded from duration aggregates. UI
 selection must not silently rewrite the metric population.
+
+## Endpoint equality hand-check
+
+Keep the report window fixed at `[10,20)`. The following cases separate the
+three coordinates and show why a single phrase such as “current at time T”
+does not fully describe the query:
+
+| Case | Prefix evidence / begin | E | Window relation | Consequence under positive-overlap test |
+| --- | --- | ---: | --- | --- |
+| Pinned prefix ends after begin | open begin at 12 | 11 | evaluation precedes begin | invalid future begin for this evaluation; do not report a negative age |
+| At begin | open begin at 12 | 12 | `[12,12)` is empty | age 0 is a point state, not positive elapsed overlap |
+| Just after begin | open begin at 12 | 13 | `[12,13)` overlaps window | age 1; eligible if open work is shown by overlap |
+| At window start | open begin at 10 | 10 | `[10,10)` is empty | equality exception can emit age 0; positive-overlap policy excludes |
+| At window end | open begin at 20 | 20 | begins at excluded `hi` | age 0, but no overlap with `[10,20)` |
+| After window end | open begin at 20 | 21 | `[20,21)` is outside window | positive-overlap policy still excludes; begin-in-window policy also excludes |
+| Later evaluation, same prefix | open begin at 12 | 25 | `[12,25)` overlaps `[10,20)` | age 13; selection can be window-intersection based while age extends past `hi` |
+| End arrives in later prefix | begin 12, later end 20 | 25 | completed `[12,20)` intersects window | earlier prefix remains open; later prefix is closed, with result basis changed |
+
+The last row is the key replay distinction: `E` does not close a boundary;
+only later accepted evidence in the replay prefix does. Conversely, a later
+`E` can change open age without changing the prefix's open set. An API or
+saved view should state whether `E` defaults to the wall clock, the report
+window end, or an explicitly supplied instant. “Now” must be frozen into a
+reproducible evaluation value in each result.
+
+For a completed span `[10,20)` and the same window, clipping retains duration
+10; for `[5,10)` or `[20,25)`, the current adapter's `a == b` rule emits a
+zero-duration row at the touching edge. A positive-overlap policy excludes
+both. Half-open interval algebra makes the touching spans contribute no
+coverage under either policy, but output row counts and disposition differ.
+At a shared internal endpoint, `[10,15)` followed by `[15,20)` has wall
+coverage 10 and peak concurrency 1 when ends are processed before begins.
+Thus the current end-before-begin convention is supported by the intended
+half-open interpretation, while the emission of a zero row for boundary-only
+contact remains a separate question.

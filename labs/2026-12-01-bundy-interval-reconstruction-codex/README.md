@@ -27,6 +27,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Bundy rule coverage matrix](notes/bundy-rule-coverage-matrix.md) — what the existing experiment tests, what its code currently does, and which method decisions remain open.
 - [Boundary evidence and citation pairing](notes/bundy-boundary-evidence-pairing.md) — separates Reader validity, Bundy eligibility and user selection; records cites evidence and unresolved evidence-part rules.
 - [Bundy window and open-time semantics](notes/bundy-window-open-time-semantics.md) — separates replay cutoff, half-open report window and evaluation instant, with unresolved endpoint and open-span cases.
+- [Bundy actor attribution and handoff filters](notes/bundy-actor-attribution.md) — distinguishes Reader actor from recorder, interval attribution from actor filtering, and overlap from real handoff evidence.
 
 ## What was done
 
