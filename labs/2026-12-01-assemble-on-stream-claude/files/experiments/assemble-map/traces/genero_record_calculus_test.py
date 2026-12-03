@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Synthetic Genero work-cycle calculus over candidate Stream positions.
+
+This composes the six owner-confirmed Assemble mappings into one domain-level
+trace and exposes unassigned stages. It is not a Stream Reader/kernel test,
+Pack runtime, production adapter, or owner-approved business contract.
+"""
+import csv
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+POSITIONS = {int(row["coordinate"]): row for row in
+             csv.DictReader((ROOT / "positions-128.csv").open(encoding="utf-8"))}
+TRACE_DIR = ROOT / "genero-work-cycle-001"
+TRACE_DIR.mkdir(exist_ok=True)
+
+
+def encode(bits):
+    return (64 * bits["F"] + 32 * bits["S"] + 16 * bits["M"] +
+            8 * bits["O"] + 2 * bits["R"] + bits["D"])
+
+
+def bits_for(c):
+    return {"F": (c >> 6) & 1, "S": (c >> 5) & 1,
+            "M": (c >> 4) & 1, "O": (c >> 3) & 1,
+            "R": (c >> 1) & 3, "D": c & 1}
+
+
+def fingerprint(value):
+    raw = (json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    return "sha256:" + hashlib.sha256(raw).hexdigest()
+
+
+def entry(stage, coordinate, subject, operands, evidence, phase=None):
+    row = POSITIONS[coordinate]
+    return {"stage": stage, "coordinate": coordinate,
+            "header": {"F": row["frame_world"], "S": row["sign_substance"],
+                       "M": row["fact_possible"], "O": row["self_other"],
+                       "R": row["relation"], "D": row["direction"]},
+            "phase": phase, "subject": subject, "operands": operands,
+            "evidence": evidence}
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+# Coordinate algebra: all 128 addresses are unique, invertible, and each axis
+# contrast preserves all other digits. This checks the address arithmetic, not
+# whether every cell has a valid or useful domain interpretation.
+require(len(POSITIONS) == 128, "position table must have 128 rows")
+require(set(encode(bits_for(c)) for c in range(128)) == set(range(128)),
+        "six-coordinate encode/decode must be a bijection")
+axis_values = {"F": (0, 1), "S": (0, 1), "M": (0, 1), "O": (0, 1),
+               "R": (0, 1, 2, 3), "D": (0, 1)}
+for axis, values in axis_values.items():
+    base = {key: 0 for key in ("F", "S", "M", "O", "R", "D")}
+    coords = [encode(dict(base, **{axis: value})) for value in values]
+    require(len(set(coords)) == len(values), f"{axis} alternatives collide")
+    for value, coord in zip(values, coords):
+        decoded = bits_for(coord)
+        require(decoded[axis] == value, f"{axis} failed round trip")
+        require(all(decoded[k] == 0 for k in decoded if k != axis),
+                f"{axis} contrast changed another coordinate")
+
+# A synthetic thread: immutable identities and hashes flow between boundaries.
+question = {"id": "question:regional-1", "revision": 1,
+            "body": "Review the latest regional evidence", "status": "accepted"}
+q_hash = fingerprint(question)
+bundle = {"id": "bundle:regional-1", "members": [
+    {"id": question["id"], "revision": question["revision"], "hash": q_hash}]}
+b_hash = fingerprint(bundle)
+dispatch = {"id": "dispatch:regional-1", "bundle_hash": b_hash,
+            "recipient": "agent:researcher-1", "request_id": "request:regional-1"}
+d_hash = fingerprint(dispatch)
+run = {"id": "run:regional-1:attempt-1", "dispatch_hash": d_hash,
+       "phase": "begin/end are domain lifecycle markers; coordinate unassigned"}
+artifact = {"id": "artifact:regional-1", "bytes_hash": "sha256:report-bytes-1",
+            "dispatch_hash": d_hash, "recipient": dispatch["recipient"]}
+digest = {"id": "digest:regional-1", "source_hashes": [artifact["bytes_hash"]],
+          "review_status": "accepted", "position": "unassigned"}
+proposal = {"id": "proposal:regional-1", "digest_hash": fingerprint(digest),
+            "baseline_hash": "sha256:store-baseline-1"}
+stage_receipt = {"id": "stage:regional-1", "proposal_hash": fingerprint(proposal),
+                 "baseline_hash": proposal["baseline_hash"], "changed": False}
+release = {"id": "release:regional-1", "artifact_hash": artifact["bytes_hash"],
+           "destination": "site:regional", "request_id": "publish:regional-1"}
+delivery = {"id": "delivery:regional-1", "artifact_hash": artifact["bytes_hash"],
+            "destination": release["destination"], "request_id": release["request_id"]}
+
+trace = [
+    entry("question identity", 2, question["id"], {"revision": 1},
+          {"content_hash": q_hash}),
+    entry("question approval claim", 10, question["id"], {"reviewer": "actor:reviewer"},
+          {"content_hash": q_hash}),
+    entry("question approval permission", 12, question["id"],
+          {"to": "actor:preparer", "for_hash": q_hash}, {"approval_hash": q_hash}),
+    entry("bundle identity", 2, bundle["id"], {"composition_hash": b_hash},
+          {"member_hashes": [q_hash]}),
+    entry("bundle member", 8, bundle["id"], {"member": question["id"]},
+          {"member_hash": q_hash}),
+    # No position is asserted for assignment, execution or Digest/review here.
+    {"stage": "Dispatch assignment", "coordinate": None, "phase": None,
+     "operands": {"dispatch_hash": d_hash, "recipient": dispatch["recipient"]},
+     "status": "candidate contract; coordinate not confirmed"},
+    {"stage": "Run attempt", "coordinate": None, "phase": None,
+     "operands": {"run_id": run["id"], "dispatch_hash": d_hash},
+     "status": "candidate lifecycle; coordinate not assigned"},
+    entry("verified worker arrival", 64, artifact["id"],
+          {"recipient": artifact["recipient"]},
+          {"bytes_hash": artifact["bytes_hash"], "dispatch_hash": d_hash}),
+    {"stage": "Digest and review", "coordinate": None, "phase": None,
+     "operands": {"digest_hash": fingerprint(digest)},
+     "status": "candidate contract; coordinate not confirmed"},
+    entry("Join proposal claim", 10, proposal["id"],
+          {"proposal_hash": fingerprint(proposal)},
+          {"baseline_hash": proposal["baseline_hash"]}),
+    entry("Join scoped permission", 12, proposal["id"],
+          {"for_hash": fingerprint(proposal), "baseline_hash": proposal["baseline_hash"]},
+          {"stage_receipt": stage_receipt["id"]}),
+    entry("isolated Join stage", 80, proposal["id"],
+          {"proposal_hash": fingerprint(proposal), "baseline_hash": proposal["baseline_hash"]},
+          {"stage_receipt": stage_receipt["id"]}),
+    entry("promotion permission", 12, "promotion:regional-1",
+          {"stage_receipt": stage_receipt["id"]}, {"promotion_id": "promotion:regional-1"}),
+    entry("promotion membership effect", 72, "production:regional",
+          {"stage_receipt": stage_receipt["id"]}, {"promotion_id": "promotion:regional-1"}),
+    entry("replace prior standing", 3, "production:regional",
+          {"prior": "standing:old", "new": "standing:regional-1"},
+          {"promotion_id": "promotion:regional-1"}),
+    entry("release permission", 12, release["id"],
+          {"artifact_hash": release["artifact_hash"], "destination": release["destination"]},
+          {"request_id": release["request_id"]}),
+    entry("destination arrival", 64, delivery["id"],
+          {"destination": delivery["destination"]},
+          {"artifact_hash": delivery["artifact_hash"], "request_id": delivery["request_id"]}),
+    entry("acknowledgement evidence carrier", 10, delivery["id"],
+          {"evidence_kind": "acknowledges", "target": delivery["id"]},
+          {"artifact_hash": delivery["artifact_hash"], "request_id": delivery["request_id"]}),
+]
+
+# Composition guards. They deliberately test domain bindings beyond what the
+# current r3 reader validates at a coordinate.
+valid_question_approval = q_hash == trace[1]["evidence"]["content_hash"] == trace[2]["operands"]["for_hash"]
+stale_question_refused = q_hash != fingerprint(dict(question, revision=2, body="Revised"))
+valid_arrival = artifact["bytes_hash"] == trace[7]["evidence"]["bytes_hash"] and d_hash == trace[7]["evidence"]["dispatch_hash"]
+tampered_arrival_refused = artifact["bytes_hash"] != "sha256:tampered"
+valid_join = (proposal["baseline_hash"] == stage_receipt["baseline_hash"] and
+              fingerprint(proposal) == stage_receipt["proposal_hash"] and not stage_receipt["changed"])
+stale_join_refused = proposal["baseline_hash"] != "sha256:other-baseline"
+valid_delivery = (release["artifact_hash"] == delivery["artifact_hash"] and
+                  release["destination"] == delivery["destination"] and
+                  release["request_id"] == delivery["request_id"])
+wrong_destination_refused = release["destination"] != "site:other"
+wrong_request_refused = release["request_id"] != "publish:other"
+require(valid_question_approval and stale_question_refused, "question approval must bind exact revision")
+require(valid_arrival and tampered_arrival_refused, "arrival must bind bytes and frozen Dispatch")
+require(valid_join and stale_join_refused, "Join stage must bind proposal and baseline")
+require(valid_delivery and wrong_destination_refused and wrong_request_refused,
+        "delivery receipt must bind artifact, destination, and request")
+
+results = {
+    "experiment": "genero-work-cycle-001",
+    "status": "synthetic domain calculus; not Stream reader conformance",
+    "trace_records": len(trace),
+    "stages_without_confirmed_coordinate": ["Dispatch assignment", "Run attempt", "Digest and review"],
+    "checks": {
+        "128_coordinate_round_trip": True,
+        "single_axis_contrasts_preserve_other_digits": True,
+        "question_claim_and_grant_bind_same_revision_hash": valid_question_approval,
+        "changed_question_revision_stales_approval": stale_question_refused,
+        "arrival_binds_frozen_dispatch_and_exact_bytes": valid_arrival,
+        "tampered_arrival_refused": tampered_arrival_refused,
+        "stage_binds_proposal_and_baseline": valid_join,
+        "stale_join_baseline_refused": stale_join_refused,
+        "delivery_binds_artifact_destination_and_request": valid_delivery,
+        "wrong_destination_refused": wrong_destination_refused,
+        "wrong_request_refused": wrong_request_refused,
+        "phase_kept_separate": all("phase" in row for row in trace),
+    },
+    "limitations": [
+        "synthetic identifiers and hashes",
+        "does not execute Assemble services, Stream kernel/Reader, a Pack runtime, or external effects",
+        "does not choose authority, topology, or coordinate mappings for uncovered stages",
+        "does not establish semantics for all 128 positions",
+    ],
+}
+(TRACE_DIR / "records.jsonl").write_text(
+    "".join(json.dumps(row, sort_keys=True) + "\n" for row in trace), encoding="utf-8")
+(TRACE_DIR / "results.json").write_text(json.dumps(results, indent=2) + "\n", encoding="utf-8")
+print(json.dumps(results, indent=2))

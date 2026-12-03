@@ -1,0 +1,178 @@
+# Genero record calculus — first composition program
+
+Date: 2026-12-02
+Status: working analysis; not a Stream design decision, Pack implementation, or owner-approved architecture.
+
+## Naming and scope
+
+**Genero** is the codename for the alternate work system. **Stream** remains
+the name of the record system. Genero is being explored as a system whose
+operational core is Stream's proposed 128-position relation table, evaluated
+through typed operands and compositions. The table is proposed design work;
+the current 24 November Rust build does not implement its 128 positions.
+
+This inquiry asks how operations can be calculated from record relations and
+how compositions preserve identity, authority, evidence, and effects. It does
+not assign a business verb to every cell. The Stream design explicitly says a
+coordinate is not enough to determine meaning: operands, active definitions,
+frame, and evidence contribute. Phase remains separate from F/S/M/O/R/D.
+
+## Which 128 table is the current comparison baseline?
+
+The latest complete re-asking found in the fetched local Stream refs is the
+published lab `2026-11-30-primitives-verbs-lineage-muse`, especially
+`artifacts/verb-table-0-127.html` and `notes/verb-batch-4-11.md`,
+`notes/verb-batch-12-63.md`, and `notes/verb-batch-64-127.md`. It asks each of
+the 128 coordinate positions afresh, with a candidate verb, earning behaviour,
+scene, and draft orchestration rule. Its verdict totals are 51 agree, 65 fill
+open, 7 differ, 3 split, and 2 rename. The lab remains **open**: these names
+are proposals, not owner-adopted Stream definitions. It records six unresolved
+frame/world re-asks and three homonym-versus-one-act decisions. Its stated
+empirical support is thin (only two GRANT and one ACK frame-half entries in
+the corpus; no world-half verb in the corpus).
+
+The registered design page's `DIGEST.md` table is an earlier baseline (51
+ZAKO verbs at positions, 35 names proposed there, 42 open). The new lab's
+freshly re-asked table is the better primary candidate vocabulary for Genero
+analysis, while the DIGEST table remains lineage and comparison evidence. The
+coordinate system itself is shared; names, status, and orchestration rules
+must be taken from the chosen table revision. The current synthetic trace
+tests coordinate arithmetic and six already-confirmed Assemble compositions;
+it does **not** yet attach the new table's candidate names or test its earning
+rules. The next pass must import/reconcile the 128 candidate rows and preserve
+their open decisions before extending the Genero composition corpus.
+
+## Working system model
+
+- A **Genero system** is an identified, versioned collection of compatible
+  domain definitions, Packs, services, and presentation declarations. It has
+  explicit dependencies and authority boundaries; it is not itself one Pack.
+- A **Pack** is an immutable, hash-identified unit of declarations and, when
+  the relevant language/runtime exists, rules and other definitions. Packs
+  declare which system and capability set they belong to, their dependencies,
+  compatibility, and activation conditions. A system can compose multiple
+  Packs; a Pack can be reused only where its declared compatibility permits.
+- **Stream** records adoption/activation and the work whose meaning those
+  definitions govern. The exact record shape for system membership, Pack
+  dependency, version selection, and activation must be tested rather than
+  assumed from the current BIND mechanism.
+- A **Reader** loads and interprets the active declarations for reading. It
+  should not be treated as a service that executes arbitrary Pack code. The
+  current Rust Reader folds the log and adopted declarations; Loom's language
+  and runtime are proposals, not built behavior.
+- **Lenses** are attributed projections or analyses of records. **Views** are
+  user-facing workspaces that can compose Lens results and present controls.
+  A command from a View is submitted to the service that owns the effect; the
+  Lens does not own or route the action.
+- A simple log-reading Reader and a responsive, malleable system interface
+  could share the same parsing, validation, fold, and Pack-resolution core.
+  Whether the latter is an extension, a separate shell, or a fork is a later
+  architecture decision. Reader/interface design is deliberately deferred
+  until the high-priority record compositions have been exercised.
+
+This is a proposed Genero architecture, not a claim about current Stream Pack
+semantics. Current packs are hash-addressed declaration files adopted by a
+log; Loom's proposed application language compiles to Packs but is not built.
+
+## First end-to-end composition to test
+
+Use one synthetic work item with stable identities and content hashes. Carry
+its causal links from an exact question revision through a delivered artifact.
+For each step, record the candidate coordinate, phase, operands, input prefix,
+authority, evidence, expected state change, refusal cases, and external effect
+boundary.
+
+| Stage | Current Assemble seam | Candidate Stream operation(s) | Contract or test obligation |
+|---|---|---|---|
+| Define intent | Question revision | c2 CREATE; c3 SUPERSEDE on revision | Stable question identity; exact revision hash |
+| Approve intent | Question review | c10 ATTEST + c12 GRANT | Both records bind the same exact revision hash and reviewer scope |
+| Compose work | Preparation bundle | c2 CREATE + c8 ADMIT per member; c3 SUPERSEDE on changed composition | Canonical member identity/order; old approval becomes stale after change |
+| Authorize dispatch | Dispatch assignment | candidate c12 scoped to exact Dispatch, actor, and task | Assignment is not execution authority by itself; enforce active grant and exact target |
+| Execute and observe | Run/worker | Not yet mapped in the confirmed composition set | Distinguish request, attempt, tool outcome, observed result, and accepted result; test phases independently |
+| Transfer result | Worker arrival | c64 CAPTURE + provenance link to frozen Dispatch | Verify recipient, bytes/hash, request identity, retry key, and receipt |
+| Summarize and review | Digest/review | Not yet mapped in the confirmed composition set | Preserve sources and uncertainty; review exact Digest content; separate model output from human decision |
+| Propose integration | Join proposal and review | c10 ATTEST + c12 GRANT scoped to proposal and baseline + c80 STAGE | Join commit rule must compare proposal hash, baseline hash, live grant, and isolated stage |
+| Promote | Store promotion | c12 GRANT + c72 JOIN + c3 SUPERSEDE | JOIN membership/effect and prior standing are separate; cross-store atomicity needs a recovery protocol |
+| Release and receipt | Publish | c12 GRANT + c64 CAPTURE + acknowledgement evidence | Exact artifact, destination, request, arrival, and acknowledgement linkage; external effect is not a log append |
+
+The table combines the six compositions confirmed by the owner with additional
+candidate seams that remain unconfirmed. Confirmed coordinates do not imply
+that a current Pack enforces their domain contract. Dispatch assignment,
+execution, Digest, and review are intentionally visible gaps in this full-flow
+trace rather than filled by analogy.
+
+## Calculus test method
+
+For each composition, model a state as a verified log prefix plus active
+definitions, authority, and external-effect receipts. Define each operation as
+a typed guard and update:
+
+```text
+op(state, operands, evidence) =
+  refuse(reason)                         if guard fails
+  accept(entry, next_state, effects)     if guard passes
+```
+
+Composition `B ∘ A` is valid only when A's typed output satisfies B's input
+signature and B's preconditions hold against the resulting state. The test
+corpus should include:
+
+1. A valid trace through the full work cycle, with a source link at every
+   service boundary and exact identities/hashes carried forward.
+2. One-coordinate-at-a-time contrasts for F, S, M, O, R, and D. Each contrast
+   must show a calculable consequence or record the bit as not yet earned for
+   that operation; a changed label alone is not evidence.
+3. Phase contrasts for instant, begin, end, and sample where applicable,
+   separate from matrix coordinates.
+4. Near-miss mutations: stale question, reordered bundle, wrong recipient,
+   reused idempotency key with changed payload, expired/wrong-scope grant,
+   mismatched Join baseline, partial Store promotion, wrong destination, and
+   acknowledgement of another artifact.
+5. Replay and prefix-cut checks. Replaying records may rebuild projections;
+   it must not repeat effects. Recovery after a partial external effect must
+   reconcile by stable identity and receipt.
+6. Explicit unknown, conflict, refusal, and missing-evidence results. Lack of
+   a record is not proof of a negative unless the scope is declared complete.
+
+The first pass will use small synthetic fixtures derived from the existing
+confirmed-composition probes, then extend them to the uncovered workflow
+stages. A successful fixture demonstrates only its stated domain rule; it
+does not prove universal 128-cell coverage or production readiness.
+
+## Order of work
+
+1. Complete the composition corpus and typed operation signatures for
+   question, Preparation, Dispatch, run, Digest/review, Join, promotion, and
+   release/receipt. Preserve the six owner decisions and mark every new mapping
+   proposed until reviewed.
+2. Test the relational/mathematical consequences of the 128 coordinates and
+   phase, including combinations and invalid compositions. Do not optimize for
+   labels or visual table coverage.
+3. Tighten identity, authority, evidence, idempotency, effect receipts, replay,
+   and recovery rules exposed by the corpus. Keep Stream-core requirements
+   separate from Genero Pack contracts and service adapter responsibilities.
+4. Revisit Genero's Pack/system model and log scope against the now-tested
+   compositions and failure cases.
+5. Only then scope the simple log Reader and the more adaptable system
+   interface. They may share a Reader engine; user interface composition and
+   Pack activation are separate questions.
+
+## Source basis and limits
+
+- Stream `design/stream/relations-and-matrix.md`: six coordinate axes, phase,
+  operand/definition/frame/evidence interpretation, and open proof obligations.
+- Stream published lab `2026-11-30-primitives-verbs-lineage-muse`: freshest
+  full 128-position re-asking located so far; complete as a candidate table,
+  open and not owner-adopted. `origin/main`'s DIGEST is older vocabulary.
+- Stream `design/stream/authority-and-packs.md`, current Rust Pack code, and
+  `docs/loom/README.md`: current hash-addressed declaration Packs and BIND
+  adoption versus proposed Loom language/runtime.
+- Assemble lab `notes/gaps-001.md`, `notes/pack-rules-001.md`,
+  `notes/contract-enforcement-001.md`, and the six owner-confirmed compositions.
+- Assemble lab `notes/log-boundaries-and-volume-001.md` and
+  `notes/log-topology-failure-001.md`: candidate boundaries, unresolved
+  topology, failure cases, and absent representative production-volume data.
+
+All mappings beyond the six confirmed compositions remain candidates. No
+production authority, topology, service migration, or Reader architecture is
+chosen here.

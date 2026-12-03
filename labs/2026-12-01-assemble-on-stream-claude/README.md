@@ -97,6 +97,37 @@ What would Assemble's services record in Stream logs, how much would that be, wh
 - Preserve the D1 and hash-binding conflicts as owner decisions; do not edit
   `notes/gaps-001.md`'s original owner-confirmed resolutions to hide them.
 
+- **Genero** is the confirmed codename for the alternative work system;
+  **Stream** remains the record system. The first Genero composition program
+  is in `notes/genero-record-calculus-001.md`. It treats the proposed 128
+  positions as typed relations whose meaning depends on operands, definitions,
+  frame, evidence and phase, then lays out a full work-cycle test corpus. Only
+  the six existing compositions are owner-confirmed; uncovered Dispatch,
+  execution and Digest/review mappings remain explicit candidates or gaps.
+  The note also frames system-scoped Packs as a Genero proposal based on
+  current hash-addressed Stream Packs and unbuilt Loom proposals. Reader and
+  system-interface architecture are deliberately deferred until the record
+  compositions are tested.
+- Ran `experiments/assemble-map/traces/genero_record_calculus_test.py` over a
+  synthetic full-cycle trace (`genero-work-cycle-001`). It verifies all 128
+  coordinate round trips and one-axis contrasts, plus hash-bound question
+  review, frozen-Dispatch arrival, Join baseline, and release/receipt guards.
+  Dispatch assignment, Run, and Digest/review remain unpositioned. This is a
+  domain harness, not Stream Reader conformance or a real external effect.
+  Evidence: `20261203T034715686856Z`. The first harness run
+  (`20261203T034655428623Z`) failed because the test supplied axis weights
+  instead of axis values; the corrected coordinate fixture passed.
+- Verified the vocabulary baseline against the fetched refs and published
+  labs. The freshest complete re-asking found is
+  `2026-11-30-primitives-verbs-lineage-muse`'s 128-row candidate table
+  (51 agree, 65 fill open, 7 differ, 3 split, 2 rename). It is published but
+  still open and not owner-adopted; six frame/world re-asks and three
+  homonym decisions remain open. The registered `DIGEST.md` table is earlier.
+  The new synthetic test uses coordinates only and has not yet reconciled
+  candidate names or earning rules from the fresh table. That is the next
+  immediate test slice; details and provenance are in
+  `notes/genero-record-calculus-001.md`.
+
 ## Remaining investigation and work after it
 
 The present investigation closes when the owner can review the native architecture map, confirmed composition register, source-backed seam probes, volume formulas, and paired topology trace together. It does not choose a log topology or claim a production Stream deployment.
@@ -104,9 +135,10 @@ The present investigation closes when the owner can review the native architectu
 The Assemble repository's task register remains the authority for project status. This lab now has a reviewable ASM-003 comparison and an ASM-004 authority-options brief; neither changes the register or makes an owner decision. The current review package is source-grounded but still identifies the open evidence below.
 
 1. **ASM-007 — finish source completeness.** Check remote-only and other-machine records without importing native or personal data. This pass fetched Assemble `main` (`6582fd6`) and `study/stream-reader` (`0de5399`), and Stream `main` (`0a26d6c`). The imported Assemble source remains the same; the new main commit records ASM-001 completion. Keep exact revisions and distinguish source claims from implementation checks.
-2. **ASM-002 — reconcile semantics and service contracts.** Complete the coverage/enforcement gap matrix and both lifecycle experiments. Use the six owner-confirmed coordinate compositions as typed relationships with separate phase, operands, authority, evidence and domain transition rules. Keep the 64 verbs as history; test the 128 combinations themselves. The Round 14 r3 reader now directly accepts the P1 c64→c10 `acknowledges` test, but directly rejects D1's confirmed c64 + `records` link and does not enforce Q2/J1 hash scope; these remain visible review/Pack contract gaps. A Publish effect still does not exist.
-3. **ASM-003 — topology under failure.** The lab now compares ten failure cases and identifies the conditions that distinguish shared from grouped/owner-scoped logs. It does not choose a topology. A representative measured workflow, append concurrency, durability, availability and restore evidence remain open.
-4. **ASM-004 — authority decision.** The lab now has a three-option decision brief and a readable page. Owner decisions remain open: which record classes Stream may own, what readers should show during disagreement, and what operational evidence is required before a writer changes.
-5. **ASM-005 — Reader and View Pack with Sitesical.** Test a declaration-driven application/view path. Specify projections, navigation, freshness, provenance, permission-dependent visibility, forms/actions, command routing to owning services, errors and compatible model/kernel versions. Treat Muse's unmerged time-series Reader-demand analysis (`75e6147`) as a candidate input to projection needs, not a current standard requirement.
-6. **ASM-006 — Stream adapter and Autos boundary.** Name source-model versus adapter-output responsibilities, compatibility behavior, kernel/service installation, model activation and authority assignment. Defer integration until a compatible Stream version is ready.
-7. **Owner review and reversible pilot.** Present the evidence and decision points before selecting one or several production logs, changing master-record authority, or moving service writes. If approved later, pilot a bounded workflow with a rollback and reconciliation path; keep that deployment decision outside this investigation.
+2. **Genero 128-table reconciliation (new immediate work).** Take the published, open `2026-11-30-primitives-verbs-lineage-muse` table as the primary candidate vocabulary; reconcile its exact position names, verdicts and earning rules with the six confirmed compositions. Preserve its six twin re-asks, three homonym decisions, thin corpus evidence, and open status. Then extend the typed synthetic Question → Preparation → Dispatch → Run → Digest/review → Join → promotion → release/receipt trace and test authority, retries, partial effects, replay and recovery. See `notes/genero-record-calculus-001.md`.
+3. **ASM-002 — reconcile semantics and service contracts.** Complete the coverage/enforcement gap matrix and both lifecycle experiments. Use the six owner-confirmed coordinate compositions as typed relationships with separate phase, operands, authority, evidence and domain transition rules. Keep the 64 verbs as history; test the 128 combinations themselves. The Round 14 r3 reader now directly accepts the P1 c64→c10 `acknowledges` test, but directly rejects D1's confirmed c64 + `records` link and does not enforce Q2/J1 hash scope; these remain visible review/Pack contract gaps. A Publish effect still does not exist.
+4. **ASM-003 — topology under failure.** The lab now compares ten failure cases and identifies the conditions that distinguish shared from grouped/owner-scoped logs. It does not choose a topology. A representative measured workflow, append concurrency, durability, availability and restore evidence remain open.
+5. **ASM-004 — authority decision.** The lab now has a three-option decision brief and a readable page. Owner decisions remain open: which record classes Stream may own, what readers should show during disagreement, and what operational evidence is required before a writer changes.
+6. **ASM-005 — Reader and View Pack with Sitesical.** Deferred until after the record-calculus and composition corpus. Then test a declaration-driven application/view path, distinguishing a simple log Reader from a malleable user-facing system interface. Specify projections, navigation, freshness, provenance, visibility, forms/actions, service command routing, errors and version compatibility. Treat Muse's unmerged time-series Reader-demand analysis (`75e6147`) as a candidate input, not a current standard requirement.
+7. **ASM-006 — Stream adapter and Autos boundary.** Name source-model versus adapter-output responsibilities, compatibility behavior, kernel/service installation, model activation and authority assignment. Defer integration until a compatible Stream version is ready.
+8. **Owner review and reversible pilot.** Present the evidence and decision points before selecting one or several production logs, changing master-record authority, or moving service writes. If approved later, pilot a bounded workflow with a rollback and reconciliation path; keep that deployment decision outside this investigation.

@@ -120,6 +120,14 @@
       "how": "uses"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/authority-boundary-001.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/authority-boundary.html",
+      "how": "changes"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -281,6 +289,21 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/gateway_lab.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero-work-cycle-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero-work-cycle-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero_record_calculus_test.py",
       "how": "changes",
       "auto": true
     },
@@ -610,12 +633,8 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/notes/authority-boundary-001.md",
-      "how": "changes"
-    },
-    {
-      "ref": "file:experiments/assemble-map/view/authority-boundary.html",
-      "how": "changes"
+      "ref": "file:experiments/assemble-map/traces/genero_record_calculus_test.py",
+      "how": "tests"
     }
   ]
 }

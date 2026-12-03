@@ -65,6 +65,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log_topology_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/store_promotion_lifecycle_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:reader/python/stream01b/logfile.py,uses
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/authority-boundary-001.md,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/authority-boundary.html,changes
 2026-12-01-assemble-on-stream-claude,file:design/register/authors.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/assemble-128-crosswalk.csv,changes
@@ -98,6 +100,9 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gateway-001/assemble-gateway.log.policy.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gateway-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gateway_lab.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/records.jsonl,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_record_calculus_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-commit-001/join-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-commit-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join_commit_test.py,changes
@@ -163,8 +168,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/README.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/index.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/serve.py,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/authority-boundary-001.md,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/authority-boundary.html,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_record_calculus_test.py,tests
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/HARDENING.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/README.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/tests/test_laws.py,changes
