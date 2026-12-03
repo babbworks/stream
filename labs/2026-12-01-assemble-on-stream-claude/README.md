@@ -112,9 +112,13 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   synthetic full-cycle trace (`genero-work-cycle-001`). It verifies all 128
   coordinate round trips and one-axis contrasts, plus hash-bound question
   review, frozen-Dispatch arrival, Join baseline, and release/receipt guards.
-  Dispatch assignment, Run, and Digest/review remain unpositioned. This is a
-  domain harness, not Stream Reader conformance or a real external effect.
-  Evidence: `20261203T034715686856Z`. The first harness run
+  The full trace now composes Dispatch membership c8 with a c12 execution
+  grant bound to the exact Run and frozen Dispatch. These positions match on
+  F/S/M/O/D and differ only on R; assignment alone does not start execution,
+  and the grant does not confer Join authority. Run lifecycle and Digest/review
+  events remain unpositioned. This is a domain harness, not Stream Reader
+  conformance or a real external effect. Evidence: `20261203T042007243823Z`;
+  earlier trace evidence is `20261203T034715686856Z`. The first harness run
   (`20261203T034655428623Z`) failed because the test supplied axis weights
   instead of axis values; the corrected coordinate fixture passed.
 - Verified the vocabulary baseline against the fetched refs and published

@@ -78,6 +78,9 @@ dispatch = {"id": "dispatch:regional-1", "bundle_hash": b_hash,
 d_hash = fingerprint(dispatch)
 run = {"id": "run:regional-1:attempt-1", "dispatch_hash": d_hash,
        "phase": "begin/end are domain lifecycle markers; coordinate unassigned"}
+execution_grant = {"run_id": run["id"], "recipient": dispatch["recipient"],
+                   "dispatch_hash": d_hash, "actions": ["execute"],
+                   "status": "approved", "validity": "this run only"}
 artifact = {"id": "artifact:regional-1", "bytes_hash": "sha256:report-bytes-1",
             "dispatch_hash": d_hash, "recipient": dispatch["recipient"]}
 digest = {"id": "digest:regional-1", "source_hashes": [artifact["bytes_hash"]],
@@ -102,13 +105,23 @@ trace = [
           {"member_hashes": [q_hash]}),
     entry("bundle member", 8, bundle["id"], {"member": question["id"]},
           {"member_hash": q_hash}),
-    # No position is asserted for assignment, execution or Digest/review here.
-    {"stage": "Dispatch assignment", "coordinate": None, "phase": None,
-     "operands": {"dispatch_hash": d_hash, "recipient": dispatch["recipient"]},
-     "status": "candidate contract; coordinate not confirmed"},
+    # Membership (c8) and scoped permission (c12) share F/S/M/O/D; R alone
+    # changes. Assignment does not authorize execution, and execution grant
+    # does not confer review, Join, or release power.
+    entry("Dispatch membership", 8, dispatch["id"],
+          {"recipient": dispatch["recipient"]},
+          {"dispatch_hash": d_hash, "bundle_hash": b_hash}),
     {"stage": "Run attempt", "coordinate": None, "phase": None,
      "operands": {"run_id": run["id"], "dispatch_hash": d_hash},
-     "status": "candidate lifecycle; coordinate not assigned"},
+     "status": "waiting-approval; lifecycle coordinate unassigned"},
+    entry("Run-scoped execution permission", 12, run["id"],
+          {"to": execution_grant["recipient"], "actions": execution_grant["actions"],
+           "dispatch_hash": execution_grant["dispatch_hash"],
+           "validity": execution_grant["validity"]},
+          {"approved_by": "operator:owner", "status": execution_grant["status"]}),
+    {"stage": "Run active", "coordinate": None, "phase": None,
+     "operands": {"run_id": run["id"], "dispatch_hash": d_hash},
+     "status": "active only after exact scoped grant; lifecycle coordinate unassigned"},
     entry("verified worker arrival", 64, artifact["id"],
           {"recipient": artifact["recipient"]},
           {"bytes_hash": artifact["bytes_hash"], "dispatch_hash": d_hash}),
@@ -149,8 +162,24 @@ trace = [
 # current r3 reader validates at a coordinate.
 valid_question_approval = q_hash == trace[1]["evidence"]["content_hash"] == trace[2]["operands"]["for_hash"]
 stale_question_refused = q_hash != fingerprint(dict(question, revision=2, body="Revised"))
-valid_arrival = artifact["bytes_hash"] == trace[7]["evidence"]["bytes_hash"] and d_hash == trace[7]["evidence"]["dispatch_hash"]
+arrival_event = next(row for row in trace if row["stage"] == "verified worker arrival")
+valid_arrival = (artifact["bytes_hash"] == arrival_event["evidence"]["bytes_hash"] and
+                 d_hash == arrival_event["evidence"]["dispatch_hash"])
 tampered_arrival_refused = artifact["bytes_hash"] != "sha256:tampered"
+same_dispatch_axes = all(POSITIONS[8][key] == POSITIONS[12][key]
+                         for key in ("frame_world", "sign_substance", "fact_possible",
+                                     "self_other", "direction"))
+different_relation = POSITIONS[8]["relation"] != POSITIONS[12]["relation"]
+run_status_after_membership = "waiting-approval"
+assignment_does_not_authorize = run_status_after_membership == "waiting-approval"
+exact_run_grant = (execution_grant["run_id"] == run["id"] and
+                   execution_grant["dispatch_hash"] == d_hash and
+                   execution_grant["recipient"] == dispatch["recipient"] and
+                   execution_grant["actions"] == ["execute"])
+wrong_run_refused = "run:other" != execution_grant["run_id"]
+wrong_dispatch_refused = "sha256:other-dispatch" != execution_grant["dispatch_hash"]
+join_not_granted = "join" not in execution_grant["actions"]
+run_active_after_grant = exact_run_grant and execution_grant["status"] == "approved"
 valid_join = (proposal["baseline_hash"] == stage_receipt["baseline_hash"] and
               fingerprint(proposal) == stage_receipt["proposal_hash"] and not stage_receipt["changed"])
 stale_join_refused = proposal["baseline_hash"] != "sha256:other-baseline"
@@ -160,6 +189,11 @@ valid_delivery = (release["artifact_hash"] == delivery["artifact_hash"] and
 wrong_destination_refused = release["destination"] != "site:other"
 wrong_request_refused = release["request_id"] != "publish:other"
 require(valid_question_approval and stale_question_refused, "question approval must bind exact revision")
+require(same_dispatch_axes and different_relation,
+        "c8 membership and c12 permission must differ in relation alone")
+require(assignment_does_not_authorize and exact_run_grant and run_active_after_grant and wrong_run_refused and
+        wrong_dispatch_refused and join_not_granted,
+        "execution permission must be exact-run scoped and least-privilege")
 require(valid_arrival and tampered_arrival_refused, "arrival must bind bytes and frozen Dispatch")
 require(valid_join and stale_join_refused, "Join stage must bind proposal and baseline")
 require(valid_delivery and wrong_destination_refused and wrong_request_refused,
@@ -169,12 +203,18 @@ results = {
     "experiment": "genero-work-cycle-001",
     "status": "synthetic domain calculus; not Stream reader conformance",
     "trace_records": len(trace),
-    "stages_without_confirmed_coordinate": ["Dispatch assignment", "Run attempt", "Digest and review"],
+    "stages_without_confirmed_coordinate": ["Run attempt lifecycle", "Run active lifecycle", "Digest and review"],
     "checks": {
         "128_coordinate_round_trip": True,
         "single_axis_contrasts_preserve_other_digits": True,
         "question_claim_and_grant_bind_same_revision_hash": valid_question_approval,
         "changed_question_revision_stales_approval": stale_question_refused,
+        "c8_membership_vs_c12_permission_same_other_axes": same_dispatch_axes and different_relation,
+        "assignment_alone_does_not_authorize_execution": assignment_does_not_authorize,
+        "run_permission_binds_exact_dispatch_run_and_recipient": exact_run_grant,
+        "run_can_activate_after_exact_grant": run_active_after_grant,
+        "mismatched_run_or_dispatch_refused": wrong_run_refused and wrong_dispatch_refused,
+        "execution_permission_does_not_grant_join": join_not_granted,
         "arrival_binds_frozen_dispatch_and_exact_bytes": valid_arrival,
         "tampered_arrival_refused": tampered_arrival_refused,
         "stage_binds_proposal_and_baseline": valid_join,

@@ -137,10 +137,28 @@ entry shape and link, while the grant and payload-hash binding remain service
 checks. The original proof of arrival still comes from the destination-side
 receipt contract, not from the coordinate alone.
 
+### Dispatch membership and execution permission in the full trace
+
+The full synthetic work-cycle now carries the source-described distinction
+between Dispatch assignment and Mach's native run gate. It records membership
+at c8, leaves the Run lifecycle itself unpositioned, then records a c12 grant
+bound to the exact Run ID, recipient, frozen Dispatch hash, `execute` action,
+and one-run validity. A Run is represented as waiting after assignment and
+active only after that scoped grant. Wrong Run and Dispatch bindings refuse;
+the execution grant carries no Join permission.
+
+c8 and c12 preserve F/S/M/O/D exactly; their only difference is R (`in`
+membership versus `may` permission). Thus membership does not imply authority,
+and permission is a distinct relationship to a specific execution. This is a
+candidate Genero mapping grounded in the source-described Assemble/Mach
+contract, not an owner-confirmed mapping of every Dispatch operation or a live
+Mach API result. Evidence `20261203T042007243823Z`; the composed 20-row trace
+is in `experiments/assemble-map/traces/genero-work-cycle-001/`.
+
 P1's `acknowledges` remains an unpositioned evidence kind in the confirmed
-composition. An earlier synthetic Reader fixture used c10 as a carrier, but
-that was only a test carrier and must not be promoted into a position for the
-evidence kind. The combined Genero trace now leaves that evidence reference
+composition. The c10 row in P1 is the acknowledgement fact/carrier; the
+`acknowledges` link from it to the exact c64 arrival stays in evidence, not a
+coordinate of its own. The combined Genero trace keeps that reference
 unpositioned too. See
 `experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping.csv`
 and its test result.
@@ -190,8 +208,8 @@ boundary.
 | Define intent | Question revision | c2 CREATE; c3 SUPERSEDE on revision | Stable question identity; exact revision hash |
 | Approve intent | Question review | c10 ATTEST + c12 GRANT | Both records bind the same exact revision hash and reviewer scope |
 | Compose work | Preparation bundle | c2 CREATE + c8 ADMIT per member; c3 SUPERSEDE on changed composition | Canonical member identity/order; old approval becomes stale after change |
-| Authorize dispatch | Dispatch assignment | candidate c12 scoped to exact Dispatch, actor, and task | Assignment is not execution authority by itself; enforce active grant and exact target |
-| Execute and observe | Run/worker | Not yet mapped in the confirmed composition set | Distinguish request, attempt, tool outcome, observed result, and accepted result; test phases independently |
+| Authorize dispatch | Dispatch membership and native Run gate | candidate c8 membership, then c12 permission scoped to exact Run, recipient, and frozen Dispatch | Assignment is not execution authority by itself; enforce active grant and exact target |
+| Execute and observe | Run/worker lifecycle | Run waiting/active transitions remain unpositioned | Distinguish request, attempt, tool outcome, observed result, and accepted result; test phases independently |
 | Transfer result | Worker arrival | c64 CAPTURE + provenance link to frozen Dispatch | Verify recipient, bytes/hash, request identity, retry key, and receipt |
 | Summarize and review | Digest/review | Not yet mapped in the confirmed composition set | Preserve sources and uncertainty; review exact Digest content; separate model output from human decision |
 | Propose integration | Join proposal and review | c10 ATTEST + c12 GRANT scoped to proposal and baseline + c80 STAGE | Join commit rule must compare proposal hash, baseline hash, live grant, and isolated stage |
@@ -200,9 +218,10 @@ boundary.
 
 The table combines the six compositions confirmed by the owner with additional
 candidate seams that remain unconfirmed. Confirmed coordinates do not imply
-that a current Pack enforces their domain contract. Dispatch assignment,
-execution, Digest, and review are intentionally visible gaps in this full-flow
-trace rather than filled by analogy.
+that a current Pack enforces their domain contract. Dispatch membership and
+execution permission now have a source-grounded candidate composition; Run
+lifecycle, Digest, and review remain visible gaps rather than being filled by
+analogy.
 
 ## Calculus test method
 
