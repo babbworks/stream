@@ -42,7 +42,13 @@ assembler's own check confirms 13. (2) The CS family's "8 fail" means 8
 spelling-only failures; N01 is a 9th failure — the intended inversion, not
 a spelling mismatch. (3) The L and O cost measurements agree in magnitude
 but differ in method (L: interpreter start ~110 ms wall; O: Z0 77 ms) —
-the cost model should carry ranges, not single constants.
+the cost model should carry ranges, not single constants. (4) The V
+family's V-A2 setup counts were re-measured during assembly (script over
+both vector files, entry JSON plus its list separator): setup is **48/91
+lines (52.7%), 7,740/21,700 bytes (35.7%)**, and **45 lines** collapse to
+the fixture — not 50 lines / 8,050 bytes / 47 lines as the V report
+said. The note's V-A2 section carries the corrected numbers; the CSV's
+muse-F2 row records the verification.
 
 **Verification corrections (Batch 1, 2026-12-03, by muse — independent
 re-runs).** Baseline re-run: 27/27 vectors pass, 46 reader tests pass
@@ -138,30 +144,38 @@ In the same pass, de-duplicate `STARTER` (single source, imported by both
 (build-specs.md added), `reader/python/stream01b/vectors.py`,
 `reader/python/stream01b/logfile.py`. No vector content changes.
 
+**Owner direction (2026-12-03, `notes/owner-direction-batch1-001.md`
+§2):** Design 3 is sensible. It depends on the build-specs home question
+(muse-F44): the profile definition needs a canonical home, and
+build-specs.md has none today.
+
 **Still unknown:** whether the owner wants the profile in the spec or in
 build-specs.md. What would settle it: the owner's call on where normative
 policy definitions live.
 
 ## V-A2 — The GENESIS tax
 
-**muse-F2 (major).** Setup is 50/91 lines (54.9%) and 8,050/21,673 bytes
-(37.1%) of the vector files; a named funded fixture collapses 47 lines to
-one definition.
+**muse-F2 (major).** Setup is 48/91 lines (52.7%) and 7,740/21,700 bytes
+(35.7%) of the vector files; a named funded fixture collapses 45 lines to
+one definition. (Numbers as re-measured during assembly — see the
+correction note in the header. Entry bytes count each entry's JSON plus
+its list separator.)
 
 **Verification (measured, script over both vector files).** 91 lines total,
-21,673 bytes. Genesis: 27 lines in 26 vectors (G02 has none; G03 has
-two), 29.7% of lines, 4,159 bytes (19.2%). Of those, 25 are the standard
+21,700 bytes. Genesis: 27 lines in 26 vectors (G02 has none; G03 has
+two), 29.7% of lines, 4,186 bytes (19.3%). Of those, 25 are the standard
 genesis (in 24 vectors: 21 core + 3 hardening); 2 are non-standard (G04's
 `<starter-profile-missing-births.books>`, B02's
-`births.objects=declare-first`). Intake-as-setup: 16 lines in 16 vectors
-(G01, N01, T01–T07, D01, P02, P03, E01, E02, H01, H03-hardening); 15 are
-pure setup, E02's line is the test itself. Record-grant lines: 7 (4 core:
-T06, P01, P02, P03; 3 hardening). Setup total: **50/91 lines (54.9%),
-8,050/21,673 bytes (37.1%)**. Lines shaped exactly like the intake
-anywhere: 20 (E01 contributes 3, G02 and X01 one each that is not setup).
-(Correction to the critique: "roughly 40%" was right by bytes, understated
-by lines; "24 lines need editing" is actually 27 genesis lines in 26
-vectors; "intake in 15 vectors" is 16, with E02's as the test itself.)
+`births.objects=declare-first`). Intake-as-setup: 14 lines in 14 vectors
+(G01, N01, T01–T07, D01, P02, P03, H01, H03-hardening). Record-grant
+lines: 7 (4 core: T06, P01, P02, P03; 3 hardening). Setup total: **48/91
+lines (52.7%), 7,740/21,700 bytes (35.7%)**. Lines shaped exactly like
+the intake anywhere: 20 (E01 contributes 3, and E02's, G02's and X01's
+one each is the test itself, not setup).
+(Correction to the critique: "roughly 40%" was close by bytes (35.7%) and
+understated by lines; "24 lines need editing" is actually 27 genesis
+lines in 26 vectors; "intake in 15 vectors" is 14 vectors as pure setup —
+18 vectors carry an intake-shaped line, 20 lines in all.)
 
 **Fixture design (proposed).** A named fixture expanded by the runner
 before the vector's own lines; positions in `expect` count from the
@@ -190,14 +204,25 @@ becomes the fixture's canonical example and should keep its inline lines
 as the fixture's documentation, or be rewritten as `"fixture": "funded"`
 with no further lines — either way it stays the minimal log.
 
-**Measured saving:** 47 lines collapse to one fixture definition (25
-standard geneses + 15 intake-as-setup + 7 record-grants), i.e. 52% of the
-file's lines; ≈7,570 bytes, ≈35% of the file's bytes. Without the
+**Measured saving:** 45 lines collapse to one fixture definition (24
+standard geneses + 14 intake-as-setup + 7 record-grants), i.e. 49% of the
+file's lines; 7,226 bytes, ≈33% of the file's bytes. Without the
 parameterised record-grant (if vectors keep their own record-grant lines),
-40 lines / ≈6,400 bytes. Harness files named:
+38 lines / ≈6,050 bytes. Harness files named:
 `reader/python/stream01b/vectors.py` (`run_vector` expansion + fixture
 loading); the vector files themselves (mechanical rewrite, no semantic
 change — every vector's expanded log is byte-identical to today's).
+
+**Owner direction (2026-12-03, `notes/owner-direction-batch1-001.md`
+§1, §3):** the 500 EUR funding line is rejected as not universal enough —
+the amount is forced only into [120, 600) by T01/T02 and EUR is fully
+arbitrary. Open: parameterise the fixture (unit + amount as fixture
+parameters, proposed neutral default `unit:u`, amounts unchanged) vs seed
+initial balances in GENESIS instead (a spec change, no funding line at
+all). Dense, simplified, standardised naming is also requested (profile
+`"pr"` suggested; the genesis token undecided; scope — fixture layer
+only vs wire-deep — open). The fixture design above is therefore the
+shape, not the final tokens.
 
 **Still unknown:** whether the fixture lives in the vector file or a
 separate file. What would settle it: the owner's preference; the design
@@ -1255,7 +1280,10 @@ folding; two books merge (500 + 300 − 1 = 799), totals conserved (−800 +
 `book:Ops` symbol remains. Display changes: the unit shows as `eur`. No
 migration step is needed for old logs; the interpretive question is grants
 over the merged book. Unknown: whether any real log outside the vectors
-holds both spellings with separate balances/grants.
+holds both spellings with separate balances/grants. Qualification added
+during assembly: the merge arithmetic was not independently reproduced —
+no old log with both spellings exists outside the vectors to test
+against.
 
 **muse-F34 (minor).** Fold-first changes the kind parse: `Book:Ops` →
 `book:ops` (an uppercase head becomes a kind after folding),
@@ -1320,11 +1348,11 @@ in EXPECTED — not run under the folded reader.
 ## CS-3 — The alphabet distinction
 
 **muse-F40 (note).** The header alphabet's case distinction is
-unaffected by the names decision. `header.py:15` `ALPHABET` has 64
+unaffected by the names decision. `header.py:12` `ALPHABET` has 64
 symbols, `A`→0, `a`→26; collapsing case leaves 38 symbols, which cannot
 encode 6 bits/symbol; `header_length` reads bit 3 of the 2nd symbol (case
 decides it); the XOR-fold 10th symbol depends on exact symbol values;
-pinned by `test_reader.py:30–31` (len 64, encode → `"AAAAA"`) and a
+pinned by `test_reader.py:28–31` (len 64, encode → `"AAAAA"`) and a
 5,000-case round-trip. Names live in the JSON body; the header is code;
 no header path calls `names.py`, no name path calls the alphabet. A guard
 sentence for the spec round is drafted (see muse-F43).
@@ -2004,3 +2032,256 @@ precedes the slot-match check, so an S-differing continuation fires 601
 before the slot difference is examined. Proposed: record the three as
 vector-authoring rules; generate expects from runner results rather than
 hand-numbering where possible.
+
+## O-3 — Cost model
+
+**muse-F96 (major).** Per-zone cost table, measured on this VM (CPython
+3.12, 2026-12-03): Z0.1 process spawn sub-ms; Z0.2 interpreter start
+(`-I`) 25.6 ms median (bare `python3 -I -c pass`); Z0.3 import graph ≈52
+ms (77.3 ms with `stream01b.cli` imported, minus 25.6 ms bare); Z0.4 argv
++ dispatch negligible; Z1 per line (`_parse`) 0.0232 ms/line (header
+decode 0.0093 ms, canonical JSON parse + shape ≈0.014 ms); Z2 construction
+0.319 ms per process (descriptor load + SHA-256 0.0074 ms for 6,134 bytes
++ tables + 768-comparison law check + op laws + state init); Z3.1 file
+read + split 0.00012 ms/line; Z3.3 seal verification 0.086 ms per segment
+(SHA-256 over 77 KB) + 1 chain hash; Z3 replay 0.078–0.092 ms/line (3
+trials, N=1000; one disk-read trial gave 0.040 ms/line — unexplained
+variance, reported as a range), of which Z1 ≈0.023, Z4.1–4.8 ≈0.057; Z4.0
+derive probe (`complete`) 1.10 ms @ N=10, 7.34 ms @ N=100, 83.1 ms @
+N=1000 (≈0.083 ms per state item); Z4.1–4.8 pipeline ≈0.057 ms; Z4.9
+journal negligible; Z4.10 line assembly negligible; Z4.11 append ≈0.0007
+ms/line (no fsync); Z4.12 seal 0.086 ms per segment + 1 chain hash; Z5.1
+render (`model.build`) ≈0.011 ms/entry on top of replay; Z5.4 serve one
+full replay + render per GET request (`server.py:80` calls
+`model.build(app.log)` per request; no caching). Per-command totals
+(exhaustive, measured baseline): `init` ≈78 ms; `add` (1 entry, log of N)
+≈77 + 0.16N ms — N=100 → ≈93 ms, N=1000 → ≈237 ms; `show` ≈77 + 0.09N
+ms; `state`/`trace` ≈77 + 0.08N ms; `anchor`/`seal`/`bind` ≈77 + 0.08N ms
++ one append/seal hash; `serve` start ≈77 ms, then ≈0.09N ms per request.
+
+**muse-F97 (major).** Z0 dominates every profile: every profile costs
+≈77 ms per command because Z0 (interpreter 25.6 ms + imports ≈52 ms)
+dominates; the profile choice changes cost only at large N and changes
+risk everywhere. Projected per-profile totals (labelled projected — the
+non-exhaustive paths do not exist in code): verified ≈77.5 ms, fast
+≈77.5 ms, minimal ≈77.4 ms for a 1000-line single-segment log — the four
+profiles differ by <1 ms on a short command and by the whole 0.16N ms on
+a large log. A compiled init utility changes Z0 entirely — the only thing
+moving the ≈77 ms floor. Proposed: state the profile trade-off as
+cost-at-N plus risk, not as latency; do not sell profiles as making short
+commands faster on CPython. (The L and O cost measurements agree in
+magnitude but differ in method — L: interpreter start ~110 ms wall; O:
+Z0 77 ms — the cost model should carry ranges, not single constants.)
+
+**muse-F98 (note).** Machine parameters: SHA-256 throughput 845 MB/s
+(whether hardware-accelerated is **not** established — the
+`algorithms_available` check was inconclusive); page cache warm/cold
+(unmeasured — the cold-read cost is unknown; Z3.1 warm read 0.00012
+ms/line); disk fsync cost (unmeasurable here — 100 appends with per-line
+fsync 0.13 ms vs 0.07 ms without, i.e. noise; `/tmp` is likely tmpfs);
+CPU speed and shared-vCPU variance (replay 0.040–0.092 ms/line);
+interpreter version (CPython 3.12; the 77 ms startup is version- and
+import-dependent); memory (the probe cost scales with state size in RAM).
+Proposed: the cost model is the table plus a calibration procedure — a
+script measuring six constants on the target machine (Z0, Z2, per-line
+replay, per-line parse, per-item probe, per-segment seal) and recording
+them — not a set of constants.
+
+**muse-F99 (major).** X-O-1 — the derive probe doubles the per-add cost
+at scale, and it is load-bearing: at N=1000 the probe costs 83.1 ms per
+add — essentially as much as replaying the whole log — so every `add`
+pays roughly twice the replay; the probe cannot be skipped by a profile
+without changing who picks F/S/O: `logfile.py:complete` says "a person
+never picks them". Proposed: Track C must treat the probe as a fixed cost
+of `add`, not a deferrable check — or the spec must change who picks F/S/O
+(an owner decision, not a profile choice).
+
+## O-4 — Multi-language contract
+
+**muse-F100 (major).** The 17 items every init utility and reader, in
+every language, must satisfy (sources cited in the O family report;
+"open" marks unsettled): **1 Identity** (descriptor hash K; preamble
+`STREAM/1 kernel=sha256:<K>`; a log naming another kernel is not opened,
+200); **2 Pipeline order** (bytes → chain → header → names/births →
+derive → links → guards → effect → commit-or-refusal; submission and
+replay run the same pipeline, P3); **3 Header** (30-bit layout MSB-first;
+T1 alphabet; extended header with XOR fold; delta 14 bits, 302; absence
+codes, 301 reserved); **4 Canonical body** (JSON v1; unknown keys refused
+101; `sig` reserved); **5 Names** ([kind:]local, NFC, kind regex, local
+1–256 bytes, no control/whitespace, 400; births by first mention per
+policy, 401; **case-sensitivity DROPPED by the owner decision 2026-12-03**
+— the contract must carry the decision, the folding rule open CS-1, not
+the spec's old "exact, case-sensitive comparison"); **6 Derivation**
+(F=[src], S=[class=resource], O=[owner≠actor]; stored must equal derived,
+500); **7 Links** (continuation arithmetic 601/602/603, evidence contracts
+per kind 610/611 exactly as in `kernel.py:_entry`, the D1 record-form
+decision); **8 Guards in order** — spec §5.6 lists
+700·701·702·703·704·705·709·706·707·708·policy(800); the code's order
+differs in places (e.g. `_guard_rights` 709/706 runs after the authority
+guards; 708 sits inside the `_grant_live` recursion) — the contract must
+state the order as implemented or as specified, flagging the difference
+rather than picking a side silently. **Open.** **9 Effects** (the
+per-phase/relation table; observed vs authoritative partitions;
+conservation per (book, unit)); **10 Framing** (six framing lines;
+seal/chain §2.2; positions and digests §2.3; batches §2.4 — **with the
+batch-typing discrepancy flagged**; unknown framing kinds are traced, not
+refused — the contract must say so, or decide otherwise); **11 Refusal
+vocabulary** — three kinds, not one (see muse-F102); **12 Trace events**
+— the canonical list is the measured 28 fixed names + the `framing.{kind}`
+template; pacing is part of the contract; **13 GENESIS and policy** — the
+starter profile's 13 policies and values; a policy pack named by hash;
+`wire.type` as the spelling hook (currently unenforced — the contract must
+define what its values mean); **14 Packs (PACK/1)** — the pack format,
+bind admission (213/709/801/402), invalid positions (700); **15 The test**
+— (a) pass the 27 vectors with the runner's semantics (including `<K>`
+and policy-placeholder resolution, part of the harness and must be
+specified, not assumed); (b) reproduce the T1 encodings and state hashes
+(27 rows, X01 marker row included); (c) the 6 conformance cases — **which
+cannot be run as written**; **16 Versioning** — implementations indexed
+against the spec version they work with (P8); a build is not a version;
+the descriptor hash is identity; **17 What the contract does not contain**
+— the derivation's justification (by reference), the identity design (by
+reference to the other conversation — Track D), the packs' contents (by
+reference to the pack files). Open parts named: item 11, d-038, the
+batch-typing discrepancy, the spelling-refusal code, the identity gate's
+content, the profile definitions (L-PROF), the word's framing-line form,
+the trace vocabulary's canonical list, code 800 (named, never raised —
+what raises it?), the `chain.check` event (named in §8, never emitted —
+drop it or implement it?). Proposed: write the contract from this list;
+resolve the open parts in order: batch typing, trace list, refusal kinds,
+spelling code, then the rest.
+
+**muse-F101 (major).** Trace vocabulary is stale in both directions
+(agrees with L X-L-1, muse-F78): spec §8 names 23 events (including
+`chain.check`, never emitted) and omits 7 the code emits; the code emits
+28 fixed names plus the `framing.{kind}` template; the CSV's "26 events"
+matches neither. Spec §8 itself says the vocabulary is "to be finished
+with the first build" — it was never finished.
+
+**muse-F102 (major).** The refusal vocabulary conflates three kinds: the
+vocabulary as named has 40 codes; as raised it has three kinds the naming
+does not distinguish: entry Refusals (37 codes: 35 `Refusal(` sites +
+301/302 via `HeaderError`), log LogErrors (102/200/201/202/203),
+named-but-unraised (800 — `Refusal(800` appears nowhere in
+`reader/python/`). `model.py:REFUSALS` names 40 codes — it adds 201, 202
+(raised as LogError, not Refusal) and 800. Spec §5.6's guard order ends
+with "policy (800)" — a code no implementation raises. Proposed: the
+contract names the three kinds separately with their codes and meanings
+(entry-level journaled refusal vs log-level stop vs unraised), and either
+assigns 800 a raiser or removes it.
+
+**muse-F103 (major).** The 6 conformance cases are v0a and cannot be run
+by a v0.1b implementation (agrees with L, muse-F77): the cases are v0a
+logs against the v0a kernel, judged by verbs (`open:`, `verify:`) that do
+not exist in the r3 CLI; spec §9's conformance sentence names only the
+core vector file while the T1 file covers 27 rows. Proposed: either
+rewrite the 6 cases for v0.1b or drop them and fold framing coverage into
+the vector format; reword §9 to name both vector files.
+
+## O-5 — Launch contract
+
+**muse-F104 (major).** Contents: 12 sections. Files:
+`spec/launch-contract.md` (normative prose, versioned with the spec) plus
+machine-readable `spec/launch-profiles.json` (the profile selections the
+CLI reads at launch). The launch-paths CSV and zones CSV are the
+contract's working indexes, not the contract itself. Table of contents
+(proposed): **1 Purpose and scope** (what "launching" means, P1;
+operational profiles industrial/agricultural/military/deep space); **2
+The math path as the fixed root** (Z2 runs before any log line is read; a
+launch that cannot build its tables cannot trust anything it reads, P5;
+the derivation itself lives by reference, not in the contract — this
+answers parts-001's open question: start from the contract inward, with
+the math path as the fixed root the contract builds on); **3 Profiles**
+(named selections once L-PROF defines them: per profile, which sub-zones
+run, which are deferred, the risk of each deferral); **4 Admission rules**
+(per sub-zone, trigger, what it admits, what it refuses, P2; the refusal
+vocabulary); **5 Deferrals** (every deferred check named as a path of its
+own, with cost and risk, P6; a skipped check is only skipped by naming
+the skip, so the skip appears in the record, P7); **6 Identity gate
+(interface)** (trigger, admission-rule slot, what an unaffirmed opening
+records; content by reference to the other conversation's
+authority/identity design, Track D); **7 Cost model** (the O-3 table plus
+machine parameters and the calibration procedure); **8 Multi-language
+contract** (by reference to O-4's 17 items); **9 Time** (anchors, deltas,
+time units, system vs NTP; the anchors-only clock d-020; who may write an
+anchor d-038, open); **10 Transport** (how logs move between machines;
+the kernel doesn't move logs, something else does — currently unnamed as
+a part); **11 Operator** (the human or agent running it, the
+approval/attestation path — currently unnamed as a part); **12 Versioning
+and indexing** (the contract versioned with the spec it constrains;
+implementations indexed against the spec version, P8; the refusal
+vocabulary, trace events, and T1 file referenced, never copied, P9).
+Proposed: create the two files; the profiles-as-data file is what the CLI
+reads at launch, so the contract is executable, not only prose. Unknown:
+whether the owner wants profiles as data alongside prose, or prose only.
+
+## O-X — New issues found during probing
+
+**muse-F105 (major).** X-O-4 — `wire.type` is declared but unenforced:
+grep finds it only in POLICIES/POLICY_ORDER/STARTER; no code reads
+`policy["wire.type"]` outside those lists. Proposed: define what each
+value means and enforce it at parse time (Z1.4). (Agrees with muse-F81's
+oracle gap (b).)
+
+**muse-F106 (minor).** X-O-5 — two `STARTER` literals:
+`logfile.py:STARTER` and `vectors.py:STARTER` are separate dicts with
+identical values (13 policies); nothing pins them. Proposed: one canonical
+`STARTER` imported by the other, or a check that they agree. (Agrees with
+V-A1, muse-F1.)
+
+**muse-F107 (major).** X-O-8 — the extended (10-symbol) header is
+untested by the 27 and by the T1 file: grep finds `absent` 0 times in both
+vector files; the T1 header lengths are 90× 5-symbol + the X01 marker.
+Proposed: at least one absence vector with a T1 row before the spelling
+oracle runs.
+
+---
+
+## Cross-cutting: agreements, corrections, consolidation
+
+**Findings reached independently by two families (agreement, not
+duplication):** the trace vocabulary mismatch (L X-L-1, muse-F78; O
+X-O-6, muse-F101); the 6 conformance cases are v0a-era (L, muse-F77; O,
+muse-F103); `wire.type` declared but unenforced (L-SPELL, muse-F63; O
+X-O-4, muse-F105); the `STARTER` duplication (V-A1, muse-F1; O X-O-5,
+muse-F106); the batch spec/code disagreement (V-C4, muse-F21; O X-O-7,
+muse-F87); the build-specs absence (V-A1, muse-F1; CS X-CS-3, muse-F44).
+
+**Corrections to the brief and to the lab's own files:** the CSV's R1
+"35 codes" counts only the `Refusal(` sites in `kernel.py` (verified:
+35); the full Refusal vocabulary is 37 (plus 301/302 via `HeaderError`);
+the named vocabulary is 40 (`model.py:REFUSALS`). The CSV is right on its
+own terms; the contract must use the full count. The CSV's T1 "26 events"
+is wrong — the code emits 28 fixed names plus the template; spec §8 names
+23. Spec §9's "X01 has no T1 line" is loose (see muse-F84). The brief's
+O-2 premise ("the format cannot carry them") is half wrong: the format
+**can** carry all entry-level new vectors and spelling vectors; the limits
+are the runner (framing, batches, profiles) and the subject matter (the
+word). `notes/vectors-001.md` says "6 conformance cases are v0a-era" —
+verified true, and stronger (they cannot be run at all under v0.1b).
+
+**Consolidation (O side):** two consolidations, neither losing anything:
+(1) no separate spelling vector set is needed — the 27 re-run per spelling
+**are** the spelling vectors; (2) profile vectors reuse the existing
+format with an additive `profile` field rather than a new format. No
+diagnosability is lost.
+
+**What is still unknown, across all four families:** V-A1 (where normative
+policy definitions live); V-A3/CS-1 (fold-at-parse vs compare-folded, and
+(a) vs (c)); V-A8 (the seed-kind set for the pack-only ladder); V-C1
+(whether a live pending item may be acknowledged, §5.5 wording); V-C2 /
+V-C8b (the framing-line format, string vs dict); V-C4 (batch semantics,
+sequential vs snapshot, + the runner path); V-C9 (double-begin and
+failed-end decisions); V-C11 (whether the anchor should bound the delta —
+a kernel change); V-ID (owner approval for the rename); V-C3 (the D1 Pack
+rule); L-D038 (the anchor-authority mechanism — format change vs identity
+gate); L-PROF (bind in `verified`, and where the skip is recorded);
+L-IDENT (the per-profile trigger flags); L-WORD (the budget-breach
+outcome, refuse vs degrade, and the framing-line format); O-5 (profiles
+as data vs prose only); the trace-vocabulary reconciliation (spec §8 table
+brought to code); the `verify` subcommand (add it, or rewrite EXPECTED);
+code 800 (assign a raiser or remove it); the O-2 draft-vector texts (in
+the O family report — recover before reuse); whether any real log outside
+the vectors holds both spellings of a name with separate balances/grants;
+whether the 6 v0a-era conformance cases embed uppercase unit spellings in
+EXPECTED.

@@ -189,3 +189,44 @@ never by copy.
   `traces/muse-findings-001.csv` carries Batch 1's 18 findings
   (muse-F1–F4, muse-F31–F44); it grows per batch. Work is on branch
   `lab/launch-vectors-muse` off 0a26d6c, committed locally, not pushed.
+- 2026-12-03 (owner direction, Batch 1 first two elements — filed in
+  `notes/owner-direction-batch1-001.md`): the arbitrary 500 EUR at GENESIS
+  is rejected as not universal enough (the amount is forced only into the
+  range [120, 600) by T01/T02; EUR is fully arbitrary). Design 3 for V-A1
+  (name a spec-defined profile) is sensible. Dense, simplified,
+  standardised naming requested: the start of things could be a letter or
+  a symbol, profile could be `"pr"` or similarly dense, or further into
+  bitpacking, so instructions and hex codes almost collapse and simplify
+  processing. Open: fixture parameterisation + neutral default unit
+  (proposed `unit:u`, amounts unchanged) vs seeding balances in GENESIS;
+  naming scope (fixture layer only vs wire-deep spec change) and the
+  actual tokens. The rest of Batch 1 (V-A3 to F44) is NOT yet reviewed by
+  the owner; each point is to be restated and expanded when visited
+  individually.
+- 2026-12-03 (muse, Brief 001 assembly complete — Muse half done): the
+  findings file `notes/muse-findings-001.md` is now complete: all 50
+  issues, muse-F1–F107 (V 30, CS 14, L 36, O 27), 135,038 bytes, plus the
+  cross-cutting section (agreements reached independently by two families,
+  corrections to the brief and the lab's own files, O-side consolidation,
+  the still-unknown list). `traces/muse-findings-001.csv` is complete too:
+  107 rows, no duplicate ids, severities 1 blocks / 61 major / 19 minor /
+  26 note, status open throughout. The V family (muse-F5–F30: merges
+  B1–B7, gap vectors C1–C11 with verified drafts, non-merges D1, the
+  H01/H02 collision ID) and the L and O families (muse-F45–F107: profiles,
+  identity gate, spellings probe, instruction word, zone verdicts, hardware
+  return addresses, conformance suites, oracles, 19 new draft vectors, cost
+  model, 17-item multi-language contract, 12-section launch contract) were
+  assembled from the four parallel family reports. Assembly corrections
+  carried into the note: F2 re-measured (48/91 lines, 7,740/21,700 bytes,
+  45 collapsible — the V report's 50/8,050/47 was wrong); F33 qualified
+  (the merge arithmetic was not independently reproduced); F40 citation
+  ALPHABET is header.py:12. One gap recorded in the note: the full texts
+  of the O family's 19 draft vectors live in the O family report as
+  delivered and must be read back before reuse. Owner direction from
+  Batch 1 (first two elements) is annotated onto muse-F1 and muse-F2 (the
+  500 EUR rejection, the parameterised fixture / unit:u proposal, dense
+  naming). `record.py lab check`: 0 failures, 43 warnings (all
+  pre-existing, other labs). Work is on branch `lab/launch-vectors-muse`
+  off 0a26d6c, committed locally, not pushed. What remains: Claude's half
+  (handoff is the owner's step), then the comparison phase (merge table,
+  disagreements stated with both sides' evidence, never averaged away).
