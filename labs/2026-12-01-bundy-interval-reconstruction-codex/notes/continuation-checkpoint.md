@@ -103,14 +103,21 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   method is adopted. A working addendum to `notes/lens-design-template.md`
   makes these cross-cutting source-to-result questions explicit for review
   across future lens families.
+- `notes/bundy-boundary-predicate-walkthrough.md` applies the stages to the
+  existing 15-position hand answer key. It accounts for 3 closed and 1 open
+  activity starts, plus 7 accepted records outside the `is/activity` selector.
+  The current result omits those ineligible records and lacks per-boundary
+  actor/recorder, slot, source and original-time detail; the saved-view example
+  also lacks the concrete prefix digest. BQ-54 was sharpened and BQ-55 tracks
+  full-position accounting versus a compact queryable provenance service.
 
 ## Next slice
 
-Next, audit the sketch against the Bundy draft and method design template,
-especially whether every begin/end has exactly one explainable disposition
-under evidence-part, slot-mismatch and coverage cases. Keep slot and source
-mismatches open until their contracts are reviewed; do not turn this static
-audit into a conformance claim or modify Reader/kernel code.
+Next, compare the full per-position disposition idea with a compact summary
+plus queryable provenance path, including its memory, access-scope and
+reproducibility implications. Keep selector-ineligible records distinct
+from hidden/unknown coverage, and do not add a result ledger or code before
+the tradeoff is understood.
 
 ## Continuity and limits
 
