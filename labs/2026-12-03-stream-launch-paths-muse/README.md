@@ -302,3 +302,30 @@ never by copy.
   Decided: book key (boundary, kind), mirror as consistency check.
   The DIGEST document itself was not located in this checkout; gradings
   are as quoted in the design record and direction lab.
+
+- 2026-12-03 (owner direction, kinds/units + law-based genesis + leaning
+  B + kernel strategy — filed in `notes/owner-direction-batch1-004.md`):
+  kinds/units conflation corrected — the kind universal named at genesis
+  is "kind" (the kind of kinds, the root); the unit is less clear,
+  perhaps a word describing the primitives ("cross" for the crossing
+  primitive; chain mark → kind "kind" → kind "unit" → unit "cross" →
+  first quantity 1). Kind registry as a book: strongest reading is the
+  Books' (boundary, kind) key + the Register's kind definitions (is
+  facts); the book "becomes kind" in that the book is organized by kind;
+  which book and the precise sense stay open. Law-based genesis is the
+  preferred mode and the baseline for kernel analysis/design: genesis
+  carries the laws, everything else derives; minimal declarations are
+  identity, roots, kernel hash, policy by reference, time source, first
+  quantity, kind "kind". Leaning B: F/S/O computed at read time from
+  roles; O is an operand relation (naming map), the corpus is wrong not
+  the map; cost is the corpus re-read; stored form becomes honestly 6
+  bits; 128 becomes 16 types × 8 readings; B subsumes the
+  construction-order verb-mapping benefit (to check). Step 9's weakness
+  recorded (newest, corpus L2/L3 against its reading, earn-its-bit unmet
+  as an operand relation; under B sidestepped by definition). Strategy:
+  kernel shape (descriptor + four operations with laws + B derive
+  function + 8-stage pipeline + log); sequencing B-confirm → derive
+  function → genesis format → corpus re-read → vectors in the new form
+  (Batch 2) → kernel/reader build → launch profiles; unfoldment applied
+  at each decision with compromises recorded openly (trust anchor and
+  clock are the known necessary declarations).
