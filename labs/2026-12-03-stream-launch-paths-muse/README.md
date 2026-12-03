@@ -467,3 +467,28 @@ never by copy.
   log's unfolding begins with the first `is` entries; the general rule
   governs the whole system (verb names confirm computed positions —
   which is why the verb table as a lookup is the wrong shape).
+
+- 2026-12-03 (workshop answers continued — filed in
+  `notes/unfoldment-workshop-answers-002.md`): root book explored freely
+  — existence is a Register fact, the *count* is the root book's
+  quantity; the root book is derived (computed by folding), not written,
+  which is why it is once-written/rarely-written; the boundary is prior
+  to the root book (the mark, not an entry in it); the root book has two
+  phases (holds the first quantity at genesis, empties into the working
+  books, accumulates the counts — the log's self-account). BitLedger 14
+  pairs revisited and read (v3 §6.1 + §7; Custom Domain Extension Block
+  is Universal Domain §9.2 — the pairs are the financial enumeration,
+  the extension is the mechanism for a domain to supply its own):
+  0000–1101 the 14 pairs, 1110 correction/netting, 1111 compound
+  continuation; bits 37–40 (Direction, Status, Completeness, Extension);
+  mapping to STREAM drafted (pairs ↔ valid (kind1, kind2) for a `to`,
+  enumerated per domain from the kind system; Direction ↔ D; Status ↔
+  hold/posted; Completeness ↔ phase; Extension ↔ extended-follows;
+  1110 ↔ SUPERSEDE; 1111 ↔ batch/continuation links; the extension ↔
+  the kind system as the general form). Q5 acknowledged (well outlined,
+  no action). Two unfoldings — kernel and leg (my reading, to confirm):
+  the kernel's unfolding (laws → structures → log) and the leg's
+  unfolding (each `to`'s two legs into the Books — the first quantity's
+  journey); in both, supplemental things aggressively discarded; the
+  owner's message cut off at "supplememtanr" — the unfinished thought
+  is open for them to finish.
