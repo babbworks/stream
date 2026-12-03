@@ -135,15 +135,24 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   duration classes plus jitter, explicitly not fitted to measured traces.
   BQ-56 now tracks timing representativeness/provenance. Existing data was
   not altered.
+- `notes/synthetic-fixture-measured-shapes.md` measures the two existing
+  large fixtures using the historical pre-round-14 reader: mixed duration
+  median 903 s (range 10–7,230; 1,107 closed / 93 open), handoff median 45 s
+  (range 10–60; 600 closed). The resulting mixed totals match the experiment
+  README; handoffs yield 24,000 run-s, 23,882 actor-s, 14,595 wall-s, peak 5.
+  These are fixture descriptions, not independent or empirical validation.
+  Running the current round-14 reader instead yields zero durations because
+  its authority `Item.time` does not expose occurrence time. BQ-56 now
+  captures this constraint explicitly.
 
 ## Next slice
 
-Next, compare the coverage vector against exact/partial/unsupported states in
-the broader Reader contract and verify how the proposed compact result names
-each denominator without leaking hidden counts. Separately consider what
-additional timing profiles would be useful after distinguishing semantic
-edge fixtures from load stress assumptions; do not generate or recalibrate
-data until that design is clear.
+Next, return to the Reader–Lens contract: compare exact/partial/unsupported
+coverage with the compact result basis, including visibility-sensitive
+counts. Keep timing-profile work at the design-question level until the
+occurrence-time contract is defined; the existing measurements are historical
+adapter output, not round-14-compatible results. Do not generate or
+recalibrate data until that design is clear.
 
 ## Continuity and limits
 

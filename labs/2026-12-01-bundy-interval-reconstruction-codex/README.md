@@ -34,6 +34,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Boundary predicate walkthrough](notes/bundy-boundary-predicate-walkthrough.md) — hand-applies the stages to the 15-position answer key and audits result coverage and provenance gaps.
 - [Disposition delivery tradeoff](notes/bundy-disposition-delivery-tradeoff.md) — compares a full per-position ledger with compact results, streamed pages and queryable provenance across Bundy and other lens families.
 - [Coverage denominators](notes/bundy-coverage-denominators.md) — explains the source, Reader, eligibility, pairing, selection and measure denominators using the existing answer key.
+- [Measured synthetic fixture shapes](notes/synthetic-fixture-measured-shapes.md) — describes duration and overlap results from the two larger fixtures, with the pre-round-14 time-basis limitation.
 - [Synthetic timing assumptions](notes/synthetic-timing-assumption-audit.md) — identifies why example times are rounded and which generator distributions are authored rather than empirically calibrated.
 
 ## What was done
