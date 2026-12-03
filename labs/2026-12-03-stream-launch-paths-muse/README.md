@@ -433,3 +433,37 @@ never by copy.
   CGNAT space, TLS handshake fails with wrong-version — the path is
   intercepted, so no reliable cert reading is possible here); the expiry
   is the owner's own tracked item (GoDaddy + powerbook1), no message sent.
+
+- 2026-12-03 (workshop answers Q1–Q7 — filed in
+  `notes/unfoldment-workshop-answers-001.md`; correction pointer
+  appended to the workshop note): Q1 agreed — kind "kind" enters the
+  Register on the first `is` entry (maximally consistent; GENESIS does
+  one thing, the mark; first `is` is self-referential, root kind
+  self-parented, no regress; unit "cross" likewise via `is`; first
+  quantity created by the mark, placed by the first `to` from the
+  genesis as source). Root book defined — the log's own book, keyed by
+  (L, unit), holding the first quantity and the system's essence,
+  written once at genesis and rarely after; the root-actor's-book
+  reading set aside. Q3 agreed — GENESIS's O is ⊥ (established symbol
+  for undefined; ⊥-before-birth rule applied to O; occurs exactly once;
+  later no-party entries are refused, not ⊥). Q4 agreed — counterparty
+  is a reading, not a second entry: one entry per act (position scheme),
+  double-entry principle (one record, both sides, BitLedger spirit;
+  directional indicators D/R say which side is which), and under B it
+  is forced (stored form has no O bit to differ in); the exact
+  BitLedger 14 pairs not verified against the spec here. Q5 — the
+  fine-grained considerations: effect lands on the beneficiary (the
+  grant changes the holder's authority, not the object); beneficiary
+  rule gives a natural counterparty (giver ↔ receiver); O tracks where
+  the effect lands (grant → beneficiary, `to` → destination, `is` →
+  named thing's owner, NOTE → noted work's owner); the disagreeing case
+  (grant over own book to another) resolves to the beneficiary rule;
+  conclusion (mine, not decided) the beneficiary rule is stronger. Q6
+  re-explained from the floor (F = whose distinction, O = whose side;
+  the correlation question; the auditor case F=1/O=0 as the independence
+  test; the probe's NOTE rule as evidence it is genuine). Q7 agreed —
+  unfold from operations, labels confirm: genesis ends at the mark +
+  minimal declarations (no "unit"/"cross" as established facts); the
+  log's unfolding begins with the first `is` entries; the general rule
+  governs the whole system (verb names confirm computed positions —
+  which is why the verb table as a lookup is the wrong shape).

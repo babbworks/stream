@@ -171,3 +171,13 @@ quantity, kind "kind") and the laws themselves.
   before the log's first entry, so the log's unfolding starts with
   book:ops? (Where the genesis process ends and the log's unfolding
   begins.)
+
+## Correction (2026-12-03, O probe)
+
+The O formulation in the walkthrough above ("the affected thing inside
+the actor's ownership boundary") is superseded by the O probe's per-act
+O rule (O-relevant principal per act; comparator = the owner boundary
+declared in GENESIS). The walkthrough's conclusions mostly survive; the
+reasoning is superseded. See `notes/derive-function-o-results-001.md`
+and the workshop answers in `notes/unfoldment-workshop-answers-001.md`
+(Q1–Q7).
