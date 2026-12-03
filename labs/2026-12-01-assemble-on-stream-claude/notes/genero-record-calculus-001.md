@@ -227,6 +227,42 @@ guards; the 128 table has not supplied a confirmed coordinate composition for
 Digest receipt or package review, so both remain unpositioned. It uses
 synthetic bytes and hashes and does not run MAKE or authenticate the reviewer.
 
+#### Candidate placements checked against the source contract
+
+Every candidate placement must preserve the full bit-defined F/S/M/O/R/D
+nature, including who owns the subject. A useful workflow label or a matching
+verb name cannot compensate for an axis mismatch.
+
+MAKE's `receive` verifies the frozen Dispatch and returned result, creates an
+immutable Digest manifest, and updates its native control records. The
+manifest is authored by MAKE about its own intake and verification work. This
+makes c66 JOURNAL (`world · sign · fact · self · is · into`) a plausible
+candidate for the service-authored Digest report. It is not the external
+returned artifact, whose arrival is already modeled at c64 CAPTURE. Whether
+the Digest has JOURNAL's “standing until superseded” character, or is better
+understood as an immutable receipt/event requiring another position or an
+unpositioned service object, remains open. The source establishes immutable
+bytes and replay binding, but does not settle the table's earning rule.
+
+MAKE's `review` records a named reviewer, a decision, and the exact Digest
+hash reviewed. That resembles c10 ATTEST (`frame · sign · fact · other · is ·
+into`) if the reviewer asserts a fact about a Digest owned by another actor,
+with the hash as evidence. This is only a candidate: the code requires a
+nonempty reviewer string but does not itself authenticate that identity, and
+the reviewer-to-Digest ownership relation must be explicit before `other` is
+earned. Also, `accept`, `rework`, and `reject` are workflow outcomes. c10
+could carry an attributed review claim, but cannot by itself define the
+status transition or authorize a later effect. An accepted Digest enables a
+proposal-only Join request; it does not approve individual facts or grant
+Store writes, so this source does not justify adding c12 GRANT to the review
+composition.
+
+The next experiment should supply explicit recorder, subject owner, reviewer
+identity, and evidence operands, then check whether c66 and c10 still fit
+across replay, changed bytes, and each review outcome. Keep receipt and review
+unpositioned until that operand-level contract is tested. The Assemble code
+supports the hash and decision guards, not a Stream position assignment.
+
 The full trace then carries Publish through the uncertain external-effect
 boundary: the c12 grant scopes the destination, artifact hash, and request
 identity; the service records the stable key and payload hash; a simulated

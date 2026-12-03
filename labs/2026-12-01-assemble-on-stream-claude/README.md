@@ -119,10 +119,17 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   remains unpositioned. One nested provider-process lifecycle is now modeled
   as candidate c98 START → c99 FINISH, with the same process ID and only D
   changing; success and failure remain separate outcomes. Digest/review
-  events remain unpositioned. Digest receipt and review bind the run,
-  Dispatch, returned bytes, typed-return schema and exact reviewed digest hash;
-  changed content or unsupported schema is refused, and review is explicitly
-  not a factual-truth claim. Publish's c12 grant now leads into an unpositioned
+  events remain unpositioned. Source review now identifies c66 JOURNAL as a
+  candidate for MAKE's own immutable Digest report and c10 ATTEST as a
+  candidate for a reviewer's claim about another owner's exact Digest, subject
+  to proving ownership and reviewer identity. Neither is assigned: a receipt
+  may not earn JOURNAL's standing-fact nature, and the review API only checks a
+  nonempty reviewer string. Review outcome also remains distinct from later
+  authority; acceptance permits only proposal-mode Join, so no c12 is inferred.
+  The harness binds receipt to run, Dispatch, returned bytes and typed-return
+  schema, then review to exact Digest hash; changed content or unsupported
+  schema is refused, and review is not a claim that returned facts are true.
+  Publish's c12 grant now leads into an unpositioned
   retry protocol: the simulated provider applies once, loses its reply,
   recovers the same receipt after restart, and that receipt flows into c64
   arrival and the unpositioned acknowledgement reference. Promotion now
@@ -133,6 +140,7 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   Each positioned row also carries the exact candidate name and verdict from
   the fresh 128 table, beside its bit-derived F/S/M/O/R/D nature. The names
   remain proposed labels, not adopted semantics. Latest evidence:
+  `20261203T050532803035Z`; prior 26-row pass:
   `20261203T043330322446Z`; prior promotion-recovery pass:
   `20261203T043109705394Z`; prior Publish-recovery pass:
   `20261203T042744584346Z`; prior Digest-bound pass:
