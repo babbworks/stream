@@ -128,6 +128,10 @@
       "how": "changes"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/genero_record_calculus_test.py",
+      "how": "tests"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -293,6 +297,16 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping-results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/genero-work-cycle-001/records.jsonl",
       "how": "changes",
       "auto": true
@@ -454,6 +468,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/r3_publish_ack_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/reconcile_genero_128_table.py",
       "how": "changes",
       "auto": true
     },
@@ -631,10 +650,6 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
-    },
-    {
-      "ref": "file:experiments/assemble-map/traces/genero_record_calculus_test.py",
-      "how": "tests"
     }
   ]
 }

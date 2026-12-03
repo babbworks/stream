@@ -137,9 +137,12 @@ trace = [
     entry("destination arrival", 64, delivery["id"],
           {"destination": delivery["destination"]},
           {"artifact_hash": delivery["artifact_hash"], "request_id": delivery["request_id"]}),
-    entry("acknowledgement evidence carrier", 10, delivery["id"],
-          {"evidence_kind": "acknowledges", "target": delivery["id"]},
-          {"artifact_hash": delivery["artifact_hash"], "request_id": delivery["request_id"]}),
+    {"stage": "acknowledgement evidence reference", "coordinate": None,
+     "phase": None,
+     "operands": {"evidence_kind": "acknowledges", "target": delivery["id"]},
+     "evidence": {"artifact_hash": delivery["artifact_hash"],
+                  "request_id": delivery["request_id"]},
+     "status": "P1 evidence kind remains unpositioned; no coordinate assigned"},
 ]
 
 # Composition guards. They deliberately test domain bindings beyond what the

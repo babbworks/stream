@@ -36,11 +36,37 @@ ZAKO verbs at positions, 35 names proposed there, 42 open). The new lab's
 freshly re-asked table is the better primary candidate vocabulary for Genero
 analysis, while the DIGEST table remains lineage and comparison evidence. The
 coordinate system itself is shared; names, status, and orchestration rules
-must be taken from the chosen table revision. The current synthetic trace
-tests coordinate arithmetic and six already-confirmed Assemble compositions;
-it does **not** yet attach the new table's candidate names or test its earning
-rules. The next pass must import/reconcile the 128 candidate rows and preserve
-their open decisions before extending the Genero composition corpus.
+must be taken from the chosen table revision. The candidate names have now
+been joined to the confirmed composition coordinates, with open verdicts and
+unresolved decisions preserved. Testing the earning behavior and complete
+operation signatures remains ahead.
+
+### Reconciliation against the confirmed Assemble positions
+
+The follow-up reconciliation parses all 128 candidate rows and recomputes
+each row's expected frame/world, sign/substance, fact/possible, self/other,
+relation, and direction from its numeric coordinate. All 128 position strings
+match the encoded bits. This verifies that the published table retains the
+header nature for every candidate; it does not prove each proposed behavior
+earns those bits.
+
+Across the 13 positioned rows in the six owner-confirmed Assemble compositions,
+the candidate vocabulary aligns as follows: 10 `Agree`, 1 `Fills open`, and 2
+`Split`. c2 CREATE, c10 ATTEST, c12 GRANT, c64 CAPTURE, and c72 JOIN are all
+`Agree`; c8 ADMIT fills a formerly open position; c3 SUPERSEDE is marked
+`Split` against AMEND. That split is useful for Genero: it proposes that a
+claim leaving current standing is a pure supersession, while AMEND may combine
+SUPERSEDE with CREATE. The owner's confirmed c3 mapping stays the study's
+confirmed coordinate composition; the candidate table's `Split` verdict is
+kept visible and is not resolved here.
+
+P1's `acknowledges` remains an unpositioned evidence kind in the confirmed
+composition. An earlier synthetic Reader fixture used c10 as a carrier, but
+that was only a test carrier and must not be promoted into a position for the
+evidence kind. The combined Genero trace now leaves that evidence reference
+unpositioned too. See
+`experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping.csv`
+and its test result.
 
 ## Working system model
 
