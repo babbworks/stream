@@ -1,0 +1,191 @@
+# Stream launch paths
+
+## Question
+
+What are the rock-solid, language-agnostic principles for launching Stream, and what is the complete named map of every alternate path the kernel and the CLI can take from the moment of launch — with the admission rule at each step, the cost in steps and compute, and the derivation (the math path from the mark to the 128 positions) given pride of place — so that opening sequences can be controlled at a fine-tuned level for industrial, agricultural, military and deep-space operation?
+
+## What was done
+
+2026-12-03 (muse, seeding): surveyed the existing index-like files before
+creating any new tracking set — see `notes/existing-indexes.md` (S1–S14:
+spec v0.1b, the r3 reader, both CLI surfaces, build-specs, the 128 table,
+design prose, decisions log, elements register, descriptor, conformance,
+reader register, inventory, lab tooling). Drafted ten launch principles in
+`notes/principles-001.md` (draft, proposed, nothing adopted). Seeded the
+tracking set `traces/launch-paths.csv` with 24 rows: the launch root, the
+math path at construction (L0.1, the 768-comparison law check), init, open /
+replay with its five framing lines and batch grouping, the eight pipeline
+stages P1–P8 with their refusal codes, the refusal-code set (35 codes), the
+trace-event set (26 events), and the v0a CLI path as a generational contrast
+(V0). Every row names its source index by reference (file + section/line),
+never by copy.
+
+## What was learned
+
+- The launch path is already specified twice (spec prose + r3 code) but never
+  as a tracked set of named paths with triggers, admission rules and costs —
+  that is the gap this lab fills.
+- The v0a CLI and the v0.1b terminal disagree about what "opening" means:
+  v0a rebuilds derived state without verifying seals or calling
+  `Entry::check()`; v0.1b replays every line through the full pipeline. A
+  difference between generations is a finding, not a detail to smooth over.
+- One path has no refusal code at all: what happens if the reader's
+  construction-time law check fails (L0.1). It is a kernel defect, not an
+  entry refusal — the map must name that path.
+- The math path is not an appendix: it runs at construction, before any log
+  line is read (768 comparisons), which is why it holds pride of place in
+  the map (P5).
+- 2026-12-03 (muse, zone map — first step of the fresh-design plan): mapped
+  the r3 reader into five zones of execution (`notes/zones-001.md`) with a
+  tracking set `traces/zones.csv`: Z1 decode (stateless, no I/O), Z2
+  construction (the math path, 768-comparison law check, once per process),
+  Z3 replay (O(N), every command), Z4 submit (O(N) replay + O(1) pipeline),
+  Z5 view/render (read-only but replays too). Six borders named (B1–B6),
+  including the cheapest — B6, a decoded header alone renders with no state
+  — and the fattest — B3, the folded state into submit. Negative space
+  recorded (what never crosses a border). Constraints stated for the dense
+  instruction word (decodes in Z1, must never need Z3/Z4) and the body
+  spellings (decode must be stateless). Open questions Q-Z1–Q-Z4 filed
+  (law-check failure ownership; the derive probe as a zone; serve replay
+  caching; step.limit 708 enforcement).
+
+## What was learned
+
+- The launch path is already specified twice (spec prose + r3 code) but never
+  as a tracked set of named paths with triggers, admission rules and costs —
+  that is the gap this lab fills.
+- The v0a CLI and the v0.1b terminal disagree about what "opening" means:
+  v0a rebuilds derived state without verifying seals or calling
+  `Entry::check()`; v0.1b replays every line through the full pipeline. A
+  difference between generations is a finding, not a detail to smooth over.
+- One path has no refusal code at all: what happens if the reader's
+  construction-time law check fails (L0.1). It is a kernel defect, not an
+  entry refusal — the map must name that path.
+- Every `add` pays a full replay before it writes one line, and every `show`
+  pays another — the hidden cost of the exhaustive default. Any profile
+  cheaper than exhaustive is a profile that runs less of Z3, and the risk it
+  takes is exactly the checks Z3 would have run.
+- 2026-12-03 (muse, quiet filing after the chat): the parts list from the
+  fresh-design pass filed as `notes/parts-001.md` — 9 running-system parts
+  (CLI, kernel, reader, header codec, canonical body, store, packs, books,
+  genesis/policy), 7 record parts, 6 implicit/missing parts (launch
+  contract, cost model, multi-language contract, time, transport, operator),
+  each running part mapped to its path rows. The launch contract is named as
+  the new centre. Open question recorded, not answered: start from the
+  launch contract inward, or from the math path outward?
+- 2026-12-03 (muse, zone map — granular, owner asked "yes zone map" with
+  sub-zones especially at the start): two parallel drafts of the zone map
+  existed — the coarse five-zone map in `notes/zones-001.md` (filed 08:12)
+  and a seven-zone granular draft written in chat. Reconciled into one
+  numbering rather than leaving two maps: the filed five zones stand, Z0
+  Invocation added in front, write/commit sits as sub-zones Z4.10–Z4.12
+  inside Z4. The granular note `notes/zone-map-001.md` extends the coarse
+  map (it does not replace it): 38 sub-zones (Z0 has 4, Z1 has 6, Z2 has 6
+  — the start is the most subdivided part), borders B0/B7/B8 added to the
+  coarse map's B1–B6, infra-vs-inter table, and the granularity ladder
+  L1–L7 (L4 bit level is rock bottom for the design; L5 byte, L6
+  OS/syscall, L7 hardware/chip flagged for agents with hardware knowledge,
+  not decided). `traces/zones.csv` extended in its own schema to 44 rows
+  (6 top-level zones + 38 sub-zones). New findings: `_check` parity defined
+  but unused (item 11, in code); no fsync, no locking on append; chain
+  starts as 64 zero hex characters; header length from one bit of the 2nd
+  symbol. The derive probe recorded as candidate sub-zone Z4.0 (Q-Z2).
+  Q-Z3 (serve replay caching) and Q-Z4 (step.limit 708) carried over from
+  the coarse map, unanswered.
+- 2026-12-03 (muse, hardware dividing line — owner asked where research
+  returns to deal with hardware particularities): filed
+  `notes/hardware-line-001.md`. The line is the byte boundary: the design
+  owns everything down to the bit pattern (L4), and the contract across it
+  is three choices the kernel already made — headers as ASCII, hashes as
+  hex text, lines as UTF-8 text. Below the line (byte order, disk commit
+  order, page cache, SHA-256 acceleration, instruction ordering) belongs
+  to hardware/OS work. Return addresses in order of consequence: Z4.11 +
+  Z4.12 durability (no fsync, no locking), Z3.1 read path, Z2.2 SHA-256
+  cost, Z1.3 bit order meeting a little-endian machine, Z0.2 interpreter
+  start. Decision rule: a hardware fact belongs in the launch contract
+  only if it changes a profile's choices; otherwise it is invisible above
+  L4. The seal is the verification — bytes that come back must hash the
+  same and decode to the same header.
+- 2026-12-03 (muse, the 27 vectors — owner asked whether they are worth
+  pouring over): filed `notes/vectors-001.md`. Answer: yes, but as an
+  oracle, not as reading material. Each vector is a frozen decision in
+  executable form (D01 = stored-vs-derived, P03 = the authority cap, H03
+  = the F2 fix, X01 = the delta limit); if one is wrong, everything built
+  on it inherits the error. Honest limit: they test behaviour, not the
+  derivation's necessity (steps 6–9 are graded strong/promising, not
+  forced). Time well spent three ways: use the 27 as the oracle for
+  Tracks A/B/C; fix the H01/H02 id collision as a spec proposal (not
+  unilaterally); write the missing vectors for launch profiles, spellings
+  and the instruction word in the same format.
+- 2026-12-03 (muse, vectors critique — owner asked what rests on weak
+  assumptions or could be consolidated): filed
+  `notes/vectors-critique-001.md` after reading all 27 in full. Weak
+  assumptions: placeholders put meaning in the harness (`<K>` seed, policy
+  names G04/B02); the same genesis body in 21 core vectors + 3 hardening
+  (the GENESIS tax — fix is a runner-supplied default genesis, a harness
+  change); N01 proves case-sensitivity indirectly via a 703; D01 tests the
+  500 check for O only; core H02 cites itself; H03 never explains action
+  14; T07 assumes its starting scale; B01 asserts three births at once.
+  Consolidation: T03+T04, hardening H01+H02 (also heals half the id
+  collision), D01 expanded to three bits in one vector, P01+P02+P03,
+  E01+E02, T01+T02, shared genesis fixture — 27 → ~20 without losing a
+  code. Do not merge: G02/G03/G04 (different codes), G01 (the minimal
+  log), B01/B02 (different policies). Gaps (the more important work): no
+  vector for `acknowledges` or the anchors-only clock, no framing line in
+  any vector, no vector for the D1 `records` polarity (610), no batches,
+  no `actuates`/`anticipates`/`realises`, continuation tested for R only,
+  F1 for two relations only, 707 for amount only, only H03 has an entry
+  after a refusal.
+- 2026-12-03 (muse, owner decision + three-agent briefing package):
+  **Case sensitivity dropped** (owner, "it's a trap") — names must not be
+  case-sensitive; N01 is the vector to remove/rework; the header
+  alphabet's case distinction is unaffected (it is the code, not names).
+  Recorded in MEMORY.md and in the critique note's A3 (annotated as
+  superseded as a live question). Brief 001 issued for a three-agent
+  operation (Muse + Claude + Codex, findings to be compared): `notes/
+  brief-001-mission.md` (mission, scope, ground rules, parallel-work
+  rules learned from the Assemble rebase, comparison protocol),
+  `notes/brief-001-issues.md` + `traces/brief-issues.csv` (50 issues:
+  V 28, CS 4, L 13, O 5 — the vectors critique, the case-sensitivity
+  decision and blast radius, the launch/zone open questions, the
+  opportunities), `notes/brief-001-references.md` (every source, canonical
+  copies named), `notes/brief-001-method.md` (findings format, evidence
+  rules, severity scale, comparison phase), `notes/brief-001-decisions.md`
+  (standing owner decisions). Each agent works its own branch off 0a26d6c
+  and writes only its own findings files; the brief files are read-only
+  for all three. Handoff to Claude and Codex is the owner's step — Muse cannot reach
+  them directly.
+- 2026-12-03 (muse, Brief 001 reference — owner asked what an article
+  about agent memory says in light of STREAM, then said file it as a
+  reference that changes nothing about execution): filed
+  `notes/brief-001-reference-memory.md`. Source: Arjun's X post
+  2128150195246661867 (X blocked Muse's browser with 403 on both cloud
+  environments; read from the owner's pasted excerpt, which ends before
+  the benchmark results). The reading: STREAM already is the article's
+  proposed substrate (immutable event log + derived views); Leonard's
+  system fails twice (lossy and unauthenticated — the seal is STREAM's
+  addition, a gap in the article's frame); deferring compression to query
+  time is the replay, taken literally, and the profiles are the hierarchy
+  of derived views; the Bitter Lesson cuts for the derivation and against
+  the verb table; the Decisions log is the STREAM-side version of "never
+  let a summary be the only copy of a decision". Framed explicitly as a
+  reference only: it adds no issue, changes no method, decides nothing —
+  the brief files were not edited.
+- 2026-12-03 (muse, Brief 001 Batch 1 — owner said go): the findings
+  file `notes/muse-findings-001.md` (all 50 issues, muse-F1–F107,
+  assembled from four parallel family reports V/CS/L/O) was already in
+  the lab when Batch 1 started; Batch 1's sections (V-A1–V-A4, CS-1–CS-4)
+  were independently verified by re-running the evidence, not taken on
+  the file's word. Baseline re-run: 27/27 vectors pass, 46 reader tests
+  pass. Fold-at-parse probe reproduced exactly (18/27 pass, 8
+  spelling-only failures + N01 inversion); expanded D01 draft runs 0
+  failures; draft N01 fails as predicted (pos-3 703). Corrections filed
+  in the note's header: F2 setup is 48/91 lines (52.7%), 7,740 bytes,
+  collapsible 45 lines — not 50/8,050 and 47; F3 is 3 failures incl. the
+  state cascade, not 1; F37 qualified (no case-colliding pairs in the
+  si-units pack today); F40 citation ALPHABET is header.py:12, not :15.
+  Not re-run: (c) "only N01 changes" (inferred from the (a) probe),
+  F33's migration arithmetic, the 5,000-case header round-trip. CSV
+  `traces/muse-findings-001.csv` carries Batch 1's 18 findings
+  (muse-F1–F4, muse-F31–F44); it grows per batch. Work is on branch
+  `lab/launch-vectors-muse` off 0a26d6c, committed locally, not pushed.
