@@ -4,6 +4,22 @@
 answer-key fixture. The names below are explanatory labels, not a schema or
 selected coverage contract.
 
+**Scope clarification:** the 15-position case is only the tiny hand-worked
+arithmetic fixture. It is not the larger synthetic corpus and does not
+replace it. The Bundy lab also contains the mixed workload (9,108 positions
+including GENESIS, 1,200 jobs, 26 actors, 1,107 closed begins, 93 open
+begins, 0 replay refusals) and the handoff workload (2,327 positions,
+150 episodes, 600 closed activity intervals, 0 open begins). The current
+Bundy experiment includes tests that replay both large fixtures. Those tests
+check interval counts and basic inequalities; they do not independently
+verify every duration against a hand-calculated oracle. Thus this note's
+denominator ladder is scoped to the 15-position answer key, not a claim that
+the overall test set is small or that the larger files were omitted.
+
+The fixture inventory and limits are listed in
+[`bundy-projection/README.md`](../files/experiments/bundy-projection/README.md)
+and the source workload manifest/README in the synthetic-data lab.
+
 Coverage should not be compressed into one percentage. The denominator
 changes at each stage, and each count answers a different question:
 

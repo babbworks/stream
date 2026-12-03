@@ -123,6 +123,11 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   It separates source/visibility, Reader replay, method eligibility,
   pairing, post-pair selection, measure population and semantic validity.
   Exact replay coverage does not repair an unsupported occurrence-time basis.
+  Scope clarification from the user: this 15-position hand fixture is only the
+  arithmetic example. The larger synthetic fixtures remain included and are
+  exercised by the Bundy suite: mixed 9,108 positions (1,107 closed/93 open)
+  and handoffs 2,327 positions (600 closed). Current large-fixture assertions
+  check counts/invariants rather than independent duration oracles.
 - User asked why times such as 60, 90 and 120 are so rounded. The answer is
   recorded in `notes/synthetic-timing-assumption-audit.md`: hand-answer
   durations and windows are selected for easy arithmetic; the handoff
