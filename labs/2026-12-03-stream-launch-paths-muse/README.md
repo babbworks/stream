@@ -780,3 +780,30 @@ never by copy.
   code**, `tables.build` is a trace event; the 128 is implicit as
   `range(128)`, the seed kinds are `SEED_KINDS` in `self.sym`), K
   (Z2.2), the empty state (Z2.6), the trace — all within-command.
+
+- 2026-12-03 (the log records acts, not calculations — owner-stated
+  principle, candidate for P12, filed in
+  `notes/log-records-acts-not-calculations-001.md`): if we wrote each
+  calculation to the log, we would need a precoded understanding — a
+  statement, decided in advance, of what that format should be (what a
+  calculation looks like in the log: its type, its fields, its
+  encoding). That precoded format would be a stipulation (an imported
+  structure, decided outside the unfolding), and it would undermine the
+  intention: to *create* the logic of the log and system (by the
+  unfolding, from the monoid through the steps), not to *impose* it by a
+  precoded format. It would also create a circle (the log depending on
+  the format, the format on the logic, the logic on the format) instead
+  of an unfolding. What the log records: entries (the acts) and framing
+  lines (the preamble, the seals, the segments, the time anchors, the
+  binds, the refused lines) — the *outcomes* (data), not the *functions*
+  (the derive, the guards, the effect, the law checks, the monoid, the
+  steps are performed by the kernel and re-performed on replay — that is
+  why replay works: the calculations are derived from the log, not read
+  from it). Where the calculations live instead: in the kernel (the
+  code), in the derivation (the math path), in the Lean proofs (the
+  verification), and in the trace (Z5.3 — a view and evidence, derived
+  and ephemeral, not a part of the log; the lab's evidence is a
+  different log, the lab's record, not the Stream log). The test (P11):
+  can the logic be derived from what came before, or does it need a
+  precoded format from outside? If the latter, it is a stipulation — and
+  the log must not record it. Adoption as P12 is the owner's call.
