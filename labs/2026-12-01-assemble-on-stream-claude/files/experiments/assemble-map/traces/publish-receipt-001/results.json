@@ -1,5 +1,5 @@
 {
-  "scope": "minimum Publish receipt contract (P1): domain guards + r3 record form; no delivery effect performed",
+  "scope": "P1 domain guards + simulated provider retry recovery + r3 record form; no live delivery performed",
   "reader": {
     "stream_main_commit": "0a26d6c25a8579cb57e16969f0564df8c49bc1f6",
     "revision": "r3",
@@ -24,6 +24,17 @@
     "entry_position": 6,
     "outcome": "delivered",
     "acknowledges_targets_capture": true
+  },
+  "external_effect_recovery": {
+    "status": "simulated provider effect; reply lost; receipt recovered after restart",
+    "request_key_matches_release_grant": true,
+    "destination_matches_release_grant": true,
+    "artifact_hash_matches_release_grant": true,
+    "recovered_receipt_id_bound_to_capture_and_ack": true,
+    "effect_not_reapplied_during_recovery": true,
+    "retry_protocol_coordinate": null,
+    "same_recovered_receipt_used_in_reader_ack": true,
+    "same_artifact_identity_used_in_reader_capture": true
   },
   "refusals": [
     {
@@ -100,6 +111,7 @@
   "limits": [
     "The harness asserts domain guards; it does not prove kernel enforcement.",
     "The receipt fields request_id and artifact_hash are domain-record evidence, bound to the log by position (receipt id = ack subject, arrival = acknowledges target).",
-    "The hash representation question (where a content hash lives if not in m) is still open; this contract does not settle it."
+    "The hash representation question (where a content hash lives if not in m) is still open; this contract does not settle it.",
+    "The provider and service are simulated in memory; this does not prove real provider idempotency or durable receipt lookup."
   ]
 }

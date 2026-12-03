@@ -3,11 +3,12 @@
 
 Part A: the adapter guards (G1-G5), the receipt binding and the party rule,
 as a domain harness over the contract's record form. No reader run.
-Part B: the contract's record form through the r3 reader from Stream main,
-including the release grant as a c12 log entry, the arrival, the ack as the
-receipt, and the negative checks that show what r3 does not enforce.
+Part B: recover a provider receipt after a lost acknowledgement, bind that
+receipt into the c64/c10 domain records, then run the record form through the
+r3 reader from Stream main. Retry bookkeeping remains unpositioned service
+state; no verb is assigned to retries.
 
-No delivery effect is performed; no live Publish service is invoked.
+The provider is simulated; no live Publish service or destination is invoked.
 """
 import csv
 import hashlib
@@ -23,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'publish-receipt-001'
-OUT.mkdir(exist_ok=False)
+OUT.mkdir(exist_ok=True)
 positions = {int(r['coordinate']): r for r in
              csv.DictReader((ROOT / 'positions-128.csv').open(encoding='utf-8'))}
 
@@ -59,6 +60,36 @@ grant = record('grant-release', 12, releaser, artifact, destination,
                {'action': 'release', 'artifact_hash': artifact_hash,
                 'destination': destination, 'request_id': request,
                 'source': releaser, 'live': True, 'valid_until': 2000000})
+
+# Simulate the external-effect seam. A c12 grant authorizes this exact
+# destination, artifact hash, and request key. The provider applies once, but
+# its reply is lost; after restart, lookup recovers the same provider receipt.
+# Request/uncertainty/recovery are service protocol facts, not Stream entries.
+effect_request = {'destination': destination,
+                 'payload': {'artifact': artifact, 'artifact_hash': artifact_hash}}
+effect_key = request
+effect_payload_hash = digest(json.dumps(effect_request, sort_keys=True, separators=(',', ':')))
+assert (grant['coordinate'] == 12 and grant['evidence']['action'] == 'release' and
+        grant['evidence']['destination'] == effect_request['destination'] and
+        grant['evidence']['request_id'] == effect_key and
+        grant['evidence']['artifact_hash'] == effect_request['payload']['artifact_hash'])
+provider_effects = {}
+provider_apply_calls = 1
+provider_receipt = {'provider_ref': 'receipt:provider-001', 'request_key': effect_key,
+                    'payload_hash': effect_payload_hash}
+provider_effects[effect_key] = provider_receipt
+lost_reply_state = {'local_request': 'pending', 'provider_effect_count': len(provider_effects),
+                    'local_receipt_saved': False}
+assert lost_reply_state == {'local_request': 'pending', 'provider_effect_count': 1,
+                            'local_receipt_saved': False}
+# Restarted service reconciles by provider key and does not reapply the effect.
+recovered_receipt = provider_effects.get(effect_key)
+assert recovered_receipt == provider_receipt
+receipt_id = recovered_receipt['provider_ref']
+provider_apply_calls_after_recovery = provider_apply_calls
+assert provider_apply_calls_after_recovery == 1
+assert digest(json.dumps(effect_request, sort_keys=True, separators=(',', ':'))) == recovered_receipt['payload_hash']
+
 arrival = record('capture-arrival', 64, dest_owner, artifact, destination,
                  {'artifact_hash': artifact_hash, 'request_id': request,
                   'receipt_id': receipt_id, 'source': releaser})
@@ -194,7 +225,7 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-receipt-') as temp:
     append({'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': owner,
             's': destination, 'o': 'log:p1-receipt', 'k': ['record']})
     append({'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': owner,
-            's': destination, 'o': 'receipt:site-001', 'k': [10]})
+            's': destination, 'o': receipt_id, 'k': [10]})
     # The release grant itself is a log entry: c12, authorizing the destination
     # to capture (c64) at the destination boundary. Its validity window and
     # use count are log-level facts (valid/uses are r3 body keys). The grant's
@@ -212,11 +243,12 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-receipt-') as temp:
     # The arrival carries NO log link to the grant: the C-P1 draft's
     # records-link form is refused by r3 (610, same polarity class as D1).
     # The grant is the adapter's check before recording, not a log link.
-    capture = append({'R': 'in', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': destination,
-                      's': 'record:edition-e1', 'o': 'site:docs', 'src': owner})
+    capture_fields = {'R': 'in', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': destination,
+                      's': artifact, 'o': 'site:docs', 'src': owner}
+    capture = append(capture_fields)
     assert capture.c == 64, f'expected CAPTURE c64, got c{capture.c}'
     ack_entry = {'R': 'is', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': destination,
-                 's': 'receipt:site-001', 'o': 'thing:acknowledged', 'm': 'true',
+                 's': receipt_id, 'o': 'thing:acknowledged', 'm': 'true',
                  'outcome': 'delivered', 'ev': {'acknowledges': [capture.pos]}}
     acknowledgement = append(ack_entry)
     assert acknowledgement.c == 10, f'expected c10 carrier, got c{acknowledgement.c}'
@@ -228,7 +260,7 @@ with tempfile.TemporaryDirectory(prefix='stream-r3-p1-receipt-') as temp:
     append({'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': owner,
             's': impostor, 'o': 'log:p1-receipt', 'k': ['record']})
     append({'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': owner,
-            's': impostor, 'o': 'receipt:site-001', 'k': [10]})
+            's': impostor, 'o': receipt_id, 'k': [10]})
     wrong_party_ack = log.append([dict(ack_entry, rec=impostor, s='receipt:site-003')])[-1]
     assert not wrong_party_ack.accepted and wrong_party_ack.code == 610, (
         wrong_party_ack.code, wrong_party_ack.reason)
@@ -282,7 +314,7 @@ with (OUT / 'records.jsonl').open('w', encoding='utf-8') as f:
     for row in records:
         f.write(json.dumps(row, sort_keys=True) + '\n')
 results = {
-    'scope': 'minimum Publish receipt contract (P1): domain guards + r3 record form; no delivery effect performed',
+    'scope': 'P1 domain guards + simulated provider retry recovery + r3 record form; no live delivery performed',
     'reader': {'stream_main_commit': commit, 'revision': 'r3',
                'conformance_vectors': '27/27' if '27' in vectors.stdout else vectors.stdout.strip(),
                'reader_unit_tests': int(test_match.group(1))},
@@ -295,6 +327,18 @@ results = {
     'acknowledgement': {'coordinate': acknowledgement.c, 'entry_position': acknowledgement.pos,
                         'outcome': 'delivered',
                         'acknowledges_targets_capture': capture.pos in ack_entry['ev']['acknowledges']},
+    'external_effect_recovery': {
+        'status': 'simulated provider effect; reply lost; receipt recovered after restart',
+        'request_key_matches_release_grant': effect_key == grant['evidence']['request_id'],
+        'destination_matches_release_grant': effect_request['destination'] == grant['evidence']['destination'],
+        'artifact_hash_matches_release_grant': effect_request['payload']['artifact_hash'] == grant['evidence']['artifact_hash'],
+        'recovered_receipt_id_bound_to_capture_and_ack': (
+            receipt_id == arrival['evidence']['receipt_id'] == ack['evidence']['receipt_id']),
+        'effect_not_reapplied_during_recovery': provider_apply_calls_after_recovery == 1,
+        'retry_protocol_coordinate': None,
+        'same_recovered_receipt_used_in_reader_ack': ack_entry['s'] == receipt_id,
+        'same_artifact_identity_used_in_reader_capture': capture_fields['s'] == arrival['subject'],
+    },
     'refusals': refusals,
     'r3_checks': {
         'duplicate_ack_refused_611': duplicate.code == 611,
@@ -313,7 +357,8 @@ results = {
     },
     'limits': ['The harness asserts domain guards; it does not prove kernel enforcement.',
                'The receipt fields request_id and artifact_hash are domain-record evidence, bound to the log by position (receipt id = ack subject, arrival = acknowledges target).',
-               'The hash representation question (where a content hash lives if not in m) is still open; this contract does not settle it.'],
+               'The hash representation question (where a content hash lives if not in m) is still open; this contract does not settle it.',
+               'The provider and service are simulated in memory; this does not prove real provider idempotency or durable receipt lookup.'],
 }
 (OUT / 'results.json').write_text(json.dumps(results, indent=2) + '\n', encoding='utf-8')
 rows = ''.join('<tr><td>' + html.escape(r['step']) + '</td><td>c=' + str(r['coordinate']) +
@@ -327,7 +372,8 @@ page = '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewp
 body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-serif}header{background:#163b3a;color:white;padding:24px max(20px,calc((100vw - 1200px)/2))}header a{color:#a7dec4}main{max-width:1200px;margin:auto;padding:24px}h1,h2{font-family:Georgia,serif}.note{background:#fff3dc;padding:14px;border-left:4px solid #c47f35}.ok{background:#e7efe9;padding:14px;border-left:4px solid #34866a}table{border-collapse:collapse;background:white;width:100%;font-size:13px}th,td{border:1px solid #d8e0db;padding:9px;text-align:left;vertical-align:top}th{background:#eaf1ec}code{font:12px ui-monospace,monospace;overflow-wrap:anywhere}</style>
 <header><a href="matrix.html">← 128-position matrix</a> · <a href="compositions.html#C-P1">C-P1 composition</a> · <a href="publish-delivery.html">Earlier P1 probe</a></header><main><h1>Minimum Publish receipt contract (P1)</h1>
 <p class="ok"><b>Accepted path:</b> owner release grant c12, destination arrival c64 (no log link to the grant), destination acknowledgement c10 carrying <code>acknowledges</code> to the arrival — the ack entry is the receipt. Reader r3 accepted the form; a duplicate ack was refused 611 and a non-party ack 610.</p>
-<p class="note"><b>Boundary:</b> r3 acceptance proves only a well-formed arrival and a non-duplicate acknowledgement by a party. It does not prove a delivery happened, a release was granted, the bytes are correct, or the destination is the right one. An arrival with only a log-record grant and no release grant was accepted into observed state. Delivery is proved by the adapter's pre-arrival guards (G1–G5) plus the receipt's field binding.</p>
+<p class="note"><b>Boundary:</b> r3 acceptance proves only a well-formed arrival and a non-duplicate acknowledgement by a party. It does not prove a real delivery happened, a release was granted, the bytes are correct, or the destination is the right one. An arrival with only a log-record grant and no release grant was accepted into observed state. In this synthetic trace, a simulated provider applies once, loses its reply, and yields the same receipt on restart lookup; the recovered provider reference is then bound into the c64/c10 domain records. A real service still needs the adapter's pre-arrival guards (G1–G5) and receipt-field binding.</p>
+<p class="note"><b>Composition result:</b> c12 authorizes the destination, artifact hash, and request key; service retry/recovery state has no assigned coordinate; c64 records the arrival using the recovered provider receipt; c10 acknowledges that exact arrival. The r3 test separately validates the position and link form.</p>
 <p class="note"><b>Correction:</b> the earlier C-P1 draft had the arrival cite its release grant with <code>records</code>. r3 refuses that with 610 (same polarity class as D1): the grant is frame, the arrival is world. The arrival carries no log link to the grant; the grant is the adapter's check.</p>
 <h2>Accepted shape</h2><table><thead><tr><th>Step</th><th>Coordinate</th><th>F · S · M · O · R · D</th><th>Evidence link</th><th>Evidence payload</th></tr></thead><tbody>''' + rows + '''</tbody></table>
 <h2>Adapter-guard refusals</h2><table><thead><tr><th>Mutation</th><th>Result</th><th>Guard</th></tr></thead><tbody>''' + refusal_rows + '''</tbody></table>

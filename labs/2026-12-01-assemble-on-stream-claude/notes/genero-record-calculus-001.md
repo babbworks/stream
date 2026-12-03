@@ -115,6 +115,28 @@ Stream verb supplies it. Evidence `20261203T041052938104Z`; see
 `experiments/assemble-map/traces/external_effect_retry_test.py` and
 `external-effect-retry-001/`.
 
+### P1 composed with provider recovery
+
+The P1 receipt experiment now joins that retry seam to the published c12 →
+c64 → c10 composition. The c12 grant binds destination, artifact hash, and
+request key. A simulated provider applies once and loses its reply; service
+restart recovers the provider receipt by the same key. Its provider reference
+then supplies the receipt ID carried in the domain c64 arrival and c10
+acknowledgement. The same receipt and artifact identity are used in the r3 log
+form, which still passes 27/27 conformance vectors and 46 Reader unit tests.
+Retry bookkeeping stays unpositioned; the evidence kind `acknowledges` remains
+an unpositioned link to the c64 arrival. Evidence:
+`20261203T041749292987Z`; outputs are in
+`experiments/assemble-map/traces/publish-receipt-001/`.
+
+This composition proves consistency across the synthetic provider contract,
+domain receipt guards, and the exercised r3 record form. It does not prove a
+real Publish effect, provider idempotency, atomic service persistence, or
+end-to-end execution by Assemble. In particular, the Reader validates the
+entry shape and link, while the grant and payload-hash binding remain service
+checks. The original proof of arrival still comes from the destination-side
+receipt contract, not from the coordinate alone.
+
 P1's `acknowledges` remains an unpositioned evidence kind in the confirmed
 composition. An earlier synthetic Reader fixture used c10 as a carrier, but
 that was only a test carrier and must not be promoted into a position for the
