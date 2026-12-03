@@ -94,14 +94,23 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   does not compare end property/value/source; the property selector itself is
   applied to begins. BQ-53 now asks for a field-by-field boundary identity and
   filter-stage declaration. This is static source analysis, not a new test.
+- `notes/bundy-boundary-predicate-sketch.md` consolidates the staged model:
+  source access, Reader replay, Bundy eligibility, exact cite pairing,
+  boundary consistency, post-pair selection, measures and presentation. It
+  distinguishes accepted-but-ineligible, not-selected, open, refused, retired
+  and inaccessible states and proposes a compact result-basis inventory.
+  BQ-54 tracks whether the predicates and provenance are complete; no API or
+  method is adopted. A working addendum to `notes/lens-design-template.md`
+  makes these cross-cutting source-to-result questions explicit for review
+  across future lens families.
 
 ## Next slice
 
-Next, derive a compact candidate boundary predicate for the initial Bundy
-method, labeling every term as Reader validity, lens eligibility, pairing,
-post-pair selection or presentation. Keep slot and source mismatches open
-until their contracts are reviewed; do not turn this static audit into a
-conformance claim or modify Reader/kernel code.
+Next, audit the sketch against the Bundy draft and method design template,
+especially whether every begin/end has exactly one explainable disposition
+under evidence-part, slot-mismatch and coverage cases. Keep slot and source
+mismatches open until their contracts are reviewed; do not turn this static
+audit into a conformance claim or modify Reader/kernel code.
 
 ## Continuity and limits
 

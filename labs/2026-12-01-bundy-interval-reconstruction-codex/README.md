@@ -30,6 +30,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Bundy actor attribution and handoff filters](notes/bundy-actor-attribution.md) — distinguishes Reader actor from recorder, interval attribution from actor filtering, and overlap from real handoff evidence.
 - [Cross-actor cited-end audit](notes/bundy-cross-actor-citation-audit.md) — compares v0.1b same-`c` end semantics with actor and slot equality; records the untested Reader/Bundy boundary.
 - [Boundary identity and slot matrix](notes/bundy-boundary-slot-matrix.md) — maps what `cites` and same-`c` do and do not establish across boundary fields, Reader validation and Bundy filtering.
+- [Boundary predicate and result basis sketch](notes/bundy-boundary-predicate-sketch.md) — separates Reader replay, Bundy eligibility, cite pairing, selection, measures and presentation, with candidate provenance and dispositions.
 
 ## What was done
 
