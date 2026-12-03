@@ -29,6 +29,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Bundy window and open-time semantics](notes/bundy-window-open-time-semantics.md) — separates replay cutoff, half-open report window and evaluation instant, with unresolved endpoint and open-span cases.
 - [Bundy actor attribution and handoff filters](notes/bundy-actor-attribution.md) — distinguishes Reader actor from recorder, interval attribution from actor filtering, and overlap from real handoff evidence.
 - [Cross-actor cited-end audit](notes/bundy-cross-actor-citation-audit.md) — compares v0.1b same-`c` end semantics with actor and slot equality; records the untested Reader/Bundy boundary.
+- [Boundary identity and slot matrix](notes/bundy-boundary-slot-matrix.md) — maps what `cites` and same-`c` do and do not establish across boundary fields, Reader validation and Bundy filtering.
 
 ## What was done
 

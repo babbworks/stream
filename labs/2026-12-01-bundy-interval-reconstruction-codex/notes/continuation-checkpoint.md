@@ -88,15 +88,20 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   mismatch exclusion. No vector/test was found; BQ-05, BQ-51 and new BQ-52
   track the distinction and the need to settle Reader validity versus lens
   eligibility.
+- `notes/bundy-boundary-slot-matrix.md` extends the audit to `s/o/k/m`,
+  recorder versus derived actor, source/evidence, end metadata and time. It
+  finds the current adapter checks actor and subject after exact citation but
+  does not compare end property/value/source; the property selector itself is
+  applied to begins. BQ-53 now asks for a field-by-field boundary identity and
+  filter-stage declaration. This is static source analysis, not a new test.
 
 ## Next slice
 
-Next, get owner/spec direction on whether cited `end` must repeat the begin's
-subject and other slots. Until resolved, keep the adapter's additional
-actor/subject equality as a candidate Bundy eligibility rule, not a Reader
-fact. Then define a distinguishing conformance case only after that contract
-is chosen, and continue the remaining Bundy mechanics without adopting a
-method or changing Reader/kernel code in this research slice.
+Next, derive a compact candidate boundary predicate for the initial Bundy
+method, labeling every term as Reader validity, lens eligibility, pairing,
+post-pair selection or presentation. Keep slot and source mismatches open
+until their contracts are reviewed; do not turn this static audit into a
+conformance claim or modify Reader/kernel code.
 
 ## Continuity and limits
 
