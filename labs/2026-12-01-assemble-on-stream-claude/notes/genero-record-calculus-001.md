@@ -48,7 +48,12 @@ each row's expected frame/world, sign/substance, fact/possible, self/other,
 relation, and direction from its numeric coordinate. All 128 position strings
 match the encoded bits. This verifies that the published table retains the
 header nature for every candidate; it does not prove each proposed behavior
-earns those bits.
+earns those bits. A further six-pair probe checks that a single-axis change
+has a different candidate and earning description: F c0 OPEN → c64 CAPTURE;
+S c64 CAPTURE → c96 ACT; M c64 CAPTURE → c80 STAGE; O c64 CAPTURE → c72 JOIN;
+R c64 CAPTURE → c66 JOURNAL; and D c2 CREATE → c3 SUPERSEDE. Each pair differs
+in exactly the named coordinate bit. These are reviewable candidate
+distinctions, not proof that the proposed meanings are formally sufficient.
 
 Across the 13 positioned rows in the six owner-confirmed Assemble compositions,
 the candidate vocabulary aligns as follows: 10 `Agree`, 1 `Fills open`, and 2

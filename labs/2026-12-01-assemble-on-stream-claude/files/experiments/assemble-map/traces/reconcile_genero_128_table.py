@@ -40,6 +40,27 @@ for c, candidate in fresh.items():
         raise AssertionError(
             f"c{c} candidate header {candidate['pos']!r} != {expected_position!r}")
 
+# Inspect a representative contrast for each header dimension. These examples
+# differ in exactly one bit; distinct proposed names and earning descriptions
+# make the table's stated consequence reviewable without claiming that prose
+# alone proves a formal operation semantics.
+axis_pairs = {"F": (0, 64), "S": (64, 96), "M": (64, 80),
+              "O": (64, 72), "R": (64, 66), "D": (2, 3)}
+axis_weight = {"F": 64, "S": 32, "M": 16, "O": 8, "R": 2, "D": 1}
+axis_examples = {}
+for axis, (left, right) in axis_pairs.items():
+    if left ^ right != axis_weight[axis]:
+        raise AssertionError(f"{axis} contrast changes more than its own bit")
+    before, after = fresh[left], fresh[right]
+    if before["proposal"] == after["proposal"] or before["earn"] == after["earn"]:
+        raise AssertionError(f"{axis} contrast lacks a distinct candidate behavior")
+    axis_examples[axis] = {
+        "from": {"coordinate": left, "position": before["pos"],
+                 "candidate": before["proposal"], "earning_behavior": before["earn"]},
+        "to": {"coordinate": right, "position": after["pos"],
+               "candidate": after["proposal"], "earning_behavior": after["earn"]},
+    }
+
 source_rows = list(csv.DictReader(COMPOSITIONS.open(encoding="utf-8", newline="")))
 mapped = []
 for row in source_rows:
@@ -96,11 +117,13 @@ result = {
     "source": "published lab 2026-11-30-primitives-verbs-lineage-muse, verb-table-0-127.html",
     "table_rows": len(rows),
     "header_nature_matches_coordinate": "128/128",
+    "single_dimension_contrasts": axis_examples,
     "composition_coordinate_rows": len(mapped),
     "fresh_verdicts_for_composition_rows": dict(sorted(counts.items())),
     "confirmed_compositions": {
         "candidate_names_match_expected_at_c2_c8_c10_c12_c64_c72_c3": True,
         "all_six_header_dimensions_match_numeric_coordinates": True,
+        "six_representative_single_bit_contrasts_have_distinct_candidate_behaviors": True,
         "c8_admit_is_a_fresh_fill_of_an_open_cell": True,
         "c3_supersede_is_marked_split_against_amend": True,
         "ten_rows_agree_one_fills_open_two_are_split": counts == Counter(

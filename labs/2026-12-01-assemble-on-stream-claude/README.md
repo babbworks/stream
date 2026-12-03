@@ -138,6 +138,13 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   reconciliation generator, table, and result are in
   `experiments/assemble-map/traces/reconcile_genero_128_table.py` and
   `genero-work-cycle-001/`. Evidence: `20261203T035610658363Z`.
+- Checked one-bit candidate contrasts for each axis: OPEN→CAPTURE (F),
+  CAPTURE→ACT (S), CAPTURE→STAGE (M), CAPTURE→JOIN (O), CAPTURE→JOURNAL (R),
+  and CREATE→SUPERSEDE (D). Each pair differs in only the stated coordinate
+  and has a distinct candidate earning description. This validates the
+  table's internal alignment and makes the intended differences inspectable;
+  it does not by itself prove the proposed operation meanings. Current run:
+  `20261203T040147371505Z`.
 
 ## Remaining investigation and work after it
 
