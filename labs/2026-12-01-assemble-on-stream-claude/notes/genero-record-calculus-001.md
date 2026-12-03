@@ -331,10 +331,14 @@ is the subject and a distinct grant actor preserves c12's full
 `frame · sign · fact · other · is · into`. Seven refusal cases cover an
 unaccepted Digest, stale reviewed bytes, missing or mismatched stage
 authority, stage-grant reuse for production, and missing log-write or
-record-for rights. Corrected evidence: `20261203T053649259116Z`; records and
+record-for rights. Corrected evidence:
+`20261203T054035790210Z` (prior corrected pass
+`20261203T053649259116Z`); records and
 results are in `experiments/assemble-map/traces/digest-join-composition-001/`,
 with the fixture at `experiments/assemble-map/traces/digest_join_composition_test.py`.
 The earlier five-refusal pass remains `20261203T052854324541Z`.
+Phase is an independent header field; this focused probe deliberately leaves
+it unassigned instead of deriving it from any coordinate bit or candidate name.
 
 The result is a proposed-bay stage only. It carries no production Store-write
 authority and performs no write. S1 remains a distinct promotion contract
@@ -354,7 +358,8 @@ composition remain distinct, as listed in `notes/gaps-001.md` §§4–5.
 The readable sequence and position table are generated at
 `experiments/assemble-map/view/digest-join-composition.html` by
 `view/build_digest_join_composition.py` (generation evidence
-`20261203T053709081221Z`; previous build `20261203T053015536139Z`). The
+`20261203T054047099791Z`; previous builds
+`20261203T053709081221Z` and `20261203T053015536139Z`). The
 native local account principal can be carried
 as the proposed Stream `for` actor and the configured writer as a candidate
 `rec`; the open identity question is how these map to registered Stream

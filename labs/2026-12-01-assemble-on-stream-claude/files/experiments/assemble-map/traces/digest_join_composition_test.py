@@ -36,6 +36,7 @@ def row(identifier, coordinate, recorder, actor, subject_owner, subject, operand
     return {"id": identifier, "coordinate": coordinate,
             "candidate_name": POSITIONS[coordinate]["proposed_name"],
             "nature": nature(coordinate), "recorder": recorder,
+            "phase": "unassigned in this probe",
             "actor": actor, "subject_owner": subject_owner, "subject": subject,
             "operands": operands, "evidence": evidence}
 
@@ -220,7 +221,8 @@ summary = {
         "A non-root service recorder acting for the authenticated reviewer first needs separate c12 log-write (709) and record-for (706) authority.",
         "J1 c10 ATTEST and its c12 GRANT are distinct positions with their full bit-defined natures; the stage grant binds proposal and baseline hashes and is separate from the two recorder grants.",
         "J1 c12 permits only isolated-bay staging in this contract; production Store promotion is S1 and requires a separate c12 scope/grant.",
-        "The proposal's planned writes remain proposals; no writes are executed by this fixture."
+        "The proposal's planned writes remain proposals; no writes are executed by this fixture.",
+        "Phase is kept separate from F/S/M/O/R/D and remains unassigned in this probe."
     ]
 }
 (OUT / "results.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

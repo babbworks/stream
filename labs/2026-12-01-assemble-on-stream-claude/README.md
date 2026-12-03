@@ -148,10 +148,12 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   hash-bound proposal-only request; the separate J1 c10+c12 composition binds
   the exact proposal and baseline and authorizes isolated-bay staging. Reusing
   that stage grant for S1 production Store promotion is refused. Seven
-  mutation/refusal cases; updated evidence `20261203T053649259116Z` (previous
-  five-case pass `20261203T052854324541Z`). Readable page:
+  mutation/refusal cases; updated evidence `20261203T054035790210Z` (prior
+  corrected pass `20261203T053649259116Z`; earlier five-case pass
+  `20261203T052854324541Z`). Phase is displayed separately and remains
+  unassigned in this fixture. Readable page:
   `experiments/assemble-map/view/digest-join-composition.html` (built in
-  `20261203T053709081221Z`). The fixtures are synthetic; no live Join, Store,
+  `20261203T054047099791Z`). The fixtures are synthetic; no live Join, Store,
   Reader or Pack ran. Stream principal/owner mapping remains open.
   Reader and View architecture remains deferred.
   Publish's c12 grant now leads into an unpositioned
