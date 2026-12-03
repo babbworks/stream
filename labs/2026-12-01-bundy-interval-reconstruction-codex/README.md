@@ -42,6 +42,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Bundy result status and freshness](notes/bundy-result-status-and-freshness.md) — separates target freshness, scope completeness, visibility, semantic support and per-record disposition.
 - [Reader versus Bundy status responsibility](notes/bundy-reader-status-responsibility.md) — maps current Reader evidence to lens-owned eligibility, pairing, selection and measure claims.
 - [Bundy saved-view audit](notes/bundy-saved-view-audit.md) — checks reproducibility, method/Reader/spec identity, visibility and the current time mismatch in the existing proposal.
+- [Bundy lab synthesis checklist](notes/bundy-lab-synthesis-checklist.md) — groups evidence, owner decisions, Reader dependencies and possible later implementation/verification work.
 - [Synthetic timing assumptions](notes/synthetic-timing-assumption-audit.md) — identifies why example times are rounded and which generator distributions are authored rather than empirically calibrated.
 
 ## What was done

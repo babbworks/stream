@@ -191,13 +191,19 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   descriptor lacks an immutable spec digest/visibility basis and mixes
   `candidate 0.1` with `unversioned`; its JSON was not changed. BQ-12/57 now
   track these gaps.
+- `notes/bundy-lab-synthesis-checklist.md` groups descriptive facts,
+  method/owner decisions, Reader/system dependencies and possible later
+  implementation/verification work. It recommends occurrence time first,
+  then method decisions, independent oracle, implementation and resource
+  study. This is not a method adoption, public-draft change or external task
+  queue.
 
 ## Next slice
 
-Next, carry the saved-view findings into a lab synthesis checklist: which
-findings are ready for implementation, which need an owner decision, and
-which depend on the Reader occurrence-time contract. Do not finalize the
-public Bundy draft as a consequence of this lab-only review.
+Next, review the synthesis checklist for any claim that overstates evidence,
+then identify which open BQ items need owner decisions before proposing a
+worked implementation plan. Keep method choices and public-draft promotion
+pending.
 
 ## Continuity and limits
 
