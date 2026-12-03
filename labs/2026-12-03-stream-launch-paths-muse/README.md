@@ -807,3 +807,21 @@ never by copy.
   can the logic be derived from what came before, or does it need a
   precoded format from outside? If the latter, it is a stipulation — and
   the log must not record it. Adoption as P12 is the owner's call.
+
+- 2026-12-03 (the monoid at work — a walkthrough, filed in
+  `notes/monoid-walkthrough-001.md`): a companion block of explanatory
+  text to sit alongside the monoid explanation (the plain semi-technical
+  account of the 8-element link monoid) when making a video — for
+  example, as a second source in NotebookLM. It gives the video its
+  setup (why a monoid at all: the rule is a structure you compute from,
+  not a table you look up), its worked example (from position 0, the
+  eight moves collapse into four destinations — 0, 1, 8, 9 — because σ
+  does nothing when M is already clear; from position 16, all eight
+  destinations are distinct — 16, 17, 24, 0, 25, 1, 8, 9 — because M
+  was set; the asymmetry: 16 → 0 is legal (settle) but 0 → 16 is not
+  (you can't unsettle); 0 → 2 is not allowed at all), the 768 count
+  (64 positions with M clear × 4 + 64 with M set × 8 = 256 + 512 =
+  768), and its payoff (the seed unfolds: the monoid generates the 128
+  positions and the 768-pair rule, co-derived; the log starts from one
+  unit of kind, c = 0, and the first entries follow by the monoid's
+  moves). Checked against `kernel.py` and `test_laws.py`.
