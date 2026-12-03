@@ -230,3 +230,43 @@ never by copy.
   off 0a26d6c, committed locally, not pushed. What remains: Claude's half
   (handoff is the owner's step), then the comparison phase (merge table,
   disagreements stated with both sides' evidence, never averaged away).
+
+- 2026-12-03 (owner direction, Batch 1 funding + genesis-as-quantity —
+  filed in `notes/owner-direction-batch1-002.md`): the funding range
+  [120, 600) explained as an artifact of the test amounts (T01 sends
+  120, accepted; T02 sends 600, refused 703; funding must sit between
+  them — the range is forced by 120/600, which are themselves arbitrary).
+  Genesis as the first quantity: the first mark/cut IS the first
+  quantity, unit named at genesis ("cross" or the like), first quantity
+  one — quantities derived from the genesis quantity by the math, not by
+  fiat. Relational amounts follow: send half the balance (accepted),
+  double the balance (refused), grant holdings + 1 (refused) — the
+  relations are the content, the numbers are scaffolding. Open: the scale
+  question (multi-unit exchange from a total quantity of 1) and whether
+  amounts-as-expressions live in the vector format or the runner.
+  Density/parity: single letters questioned (they characterize the
+  header); the braille lab (Set B: a byte IS a cell, U+2800 + n, the
+  two-byte header is two cells, the laws are dot toggles) is the parity
+  model — one value, rendered as alphabet symbol, braille cell, and
+  instruction field. `"pr"` stands (two letters, no collision); the token
+  registry is sharpened to one value with its renderings. Braille cells
+  are valid JSON/data tokens but not Python identifiers.
+
+- 2026-12-03 (owner direction, unfoldment — filed in
+  `notes/owner-direction-batch1-003.md`, recorded as P11 in
+  `notes/principles-001.md`, owner-stated): pull books and kinds out of
+  genesis into sequential development — a kind named, then a book named
+  based on the kind, each naming depending on the namings before it.
+  Unfoldment governs the whole system, not just genesis: continually
+  return to it to compress processes and eliminate dependencies. The test
+  for any design decision: can this be derived from what came before, or
+  does it need something from outside? Genesis weighed against the
+  principle is the smallest declaration the rest can unfold from:
+  identity, trust anchor (roots), kernel hash, policy by reference,
+  time source, first quantity (1, unit named at genesis). Everything else
+  unfolds sequentially. The derivation itself is the model (steps 1–13
+  unfold from the mark, nothing imported). Consequence for the operation:
+  Batch 2's vector drafts should be written in the new form
+  (genesis-as-quantity, relational amounts, sequential naming) once the
+  kernel direction is settled enough — the kernel thread and the vector
+  thread stay together.
