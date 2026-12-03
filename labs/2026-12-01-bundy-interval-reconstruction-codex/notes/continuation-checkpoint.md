@@ -153,15 +153,24 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   begin with hidden close from confirmed open-at-prefix; compact summaries
   and detail pages must bind to a permitted scope. BQ-45/BQ-55 capture the
   split; no result API or cache policy chosen.
+- `notes/bundy-resource-cost-map.md` statically maps current pipeline cost:
+  approximately O(N + K log K) time and O(N + K + O + R) retained/temporary
+  data, with full-file read/replay and full-detail output. It interprets the
+  existing 15 / 2,327 / 9,108 baseline runs and five-prefix handoff
+  observation; no new benchmark was run. The local 9,108-position run shows
+  about 41.4 MB Python `tracemalloc` peak for an 851 KB input, explicitly not
+  RSS or a scale forecast. BQ-20 remains open for profiles, independent
+  oracles and stage-specific constrained-machine evidence.
 
 ## Next slice
 
-Next, compare the result-basis requirements with compact/paged detail delivery
-and test the reasoning against one visibility-limited hypothetical. Keep
-timing-profile work at the design-question level until the occurrence-time
-contract is defined; existing measurements are historical adapter output,
-not round-14-compatible results. Do not generate or recalibrate data until
-that design is clear.
+Next, examine which Bundy aggregations can be updated from appended boundary
+events without rescanning retained intervals, and which require sorting or
+historical correction replay. Keep this as a dependency/cost analysis; do not
+implement a cache or incremental algorithm until semantics, correctness
+oracles, visibility and resource measurements are settled. Existing timing
+observations remain local synthetic evidence, not a production capacity
+claim.
 
 ## Continuity and limits
 

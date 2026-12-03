@@ -36,6 +36,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Coverage denominators](notes/bundy-coverage-denominators.md) — explains the source, Reader, eligibility, pairing, selection and measure denominators using the existing answer key.
 - [Measured synthetic fixture shapes](notes/synthetic-fixture-measured-shapes.md) — describes duration and overlap results from the two larger fixtures, with the pre-round-14 time-basis limitation.
 - [Coverage status against the current Reader contract](notes/bundy-coverage-contract-status.md) — separates exact structural counts from unsupported time measures and visibility-sensitive source totals.
+- [Bundy resource-cost map](notes/bundy-resource-cost-map.md) — traces current memory/time growth and interprets previously recorded local observations without making a scale claim.
 - [Synthetic timing assumptions](notes/synthetic-timing-assumption-audit.md) — identifies why example times are rounded and which generator distributions are authored rather than empirically calibrated.
 
 ## What was done
