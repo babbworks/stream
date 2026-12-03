@@ -492,3 +492,22 @@ never by copy.
   journey); in both, supplemental things aggressively discarded; the
   owner's message cut off at "supplememtanr" — the unfinished thought
   is open for them to finish.
+
+- 2026-12-03 (sidebar — Lean formalization, filed in
+  `notes/lean-formalization-001.md`; a possibility, not a direction):
+  what putting the kernel in a Lean-testable form would mean — the
+  derivation's grades become proof statuses (forced = proved, strong =
+  proved under assumptions, promising = conjectured); the stipulations
+  become an explicit axiom list (the purity, made checkable — Lean makes
+  "smuggled" impossible to hide); the 768-comparison law check becomes a
+  proof by computation; the concrete theorems listed (monoid laws,
+  conservation, O well-defined, emergence order forced, 128 = 64 × 2 via
+  O, header round-trip, fold homomorphism, refusal completeness); two
+  forms (kernel in Lean — code and proof one artifact; Lean model of the
+  Rust/Python kernel — with a correspondence gap); pragmatic shape (Lean
+  for the math core, Rust/Python for the implementation, the 27 vectors
+  as the bridge); honest limits (Lean proves the model not the world,
+  axioms still stipulated but explicit, cannot prove the names — Q7,
+  weeks of work, not a systems language); launch connection (P5 — law
+  checks move from every launch to build time). Open: a probe (formalize
+  the move laws + the 128) or a sidebar to keep in mind.
