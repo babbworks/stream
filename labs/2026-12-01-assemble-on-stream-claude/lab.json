@@ -216,6 +216,21 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/digest-review-position-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/digest-review-position-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/digest_review_position_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/dispatch-authority-001/dispatch-authority-records.jsonl",
       "how": "changes",
       "auto": true

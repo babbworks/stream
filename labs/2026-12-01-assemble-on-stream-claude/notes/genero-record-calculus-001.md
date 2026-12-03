@@ -257,11 +257,28 @@ proposal-only Join request; it does not approve individual facts or grant
 Store writes, so this source does not justify adding c12 GRANT to the review
 composition.
 
-The next experiment should supply explicit recorder, subject owner, reviewer
-identity, and evidence operands, then check whether c66 and c10 still fit
-across replay, changed bytes, and each review outcome. Keep receipt and review
-unpositioned until that operand-level contract is tested. The Assemble code
-supports the hash and decision guards, not a Stream position assignment.
+The operand-level fixture supplies explicit recorder, subject owner,
+authenticated reviewer, exact evidence hash, and outcome. It finds that c66's
+`self` bit requires the reporting service to own the Digest subject; c10's
+`other` bit requires the authenticated reviewer to differ from that owner.
+Accept, rework, and reject all pass the candidate c10 shape as attributed
+review claims, with required reasons on rework/reject kept as decision
+operands. Five mutations refuse: unauthenticated reviewer, self-review,
+changed Digest bytes, reasonless rejection, and c66 writer not equal to owner.
+Evidence: `20261203T051822930731Z`; records and results are in
+`experiments/assemble-map/traces/digest-review-position-001/`, with the
+fixture at `experiments/assemble-map/traces/digest_review_position_test.py`.
+
+This strengthens the candidate composition but does not establish its
+semantic earning rule or assign either position. In particular, the fixture
+requires authentication that the current MAKE `pipeline.review` function does
+not perform itself; it only checks a nonempty reviewer string. The test also
+does not decide whether an immutable Digest manifest earns JOURNAL's proposed
+standing-fact behavior, and it does not model a Stream Reader or Pack. Keep
+receipt/review unpositioned in the composed cycle until an owner and identity
+contract is tied to the exact native actors and the candidate earning rules
+are reviewed. No c12 is inferred: acceptance only enables a proposal-mode
+Join request, not a Store write or factual acceptance of each return.
 
 The full trace then carries Publish through the uncertain external-effect
 boundary: the c12 grant scopes the destination, artifact hash, and request

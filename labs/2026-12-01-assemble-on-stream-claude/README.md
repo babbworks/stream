@@ -129,6 +129,12 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   The harness binds receipt to run, Dispatch, returned bytes and typed-return
   schema, then review to exact Digest hash; changed content or unsupported
   schema is refused, and review is not a claim that returned facts are true.
+  A focused candidate test now supplies ownership and authenticated-reviewer
+  operands: c66's `self` requires MAKE to own the Digest subject; c10's
+  `other` requires a distinct reviewer. Accept/rework/reject fit as decision
+  operands, with five mutation refusals, but current MAKE review does not
+  authenticate the reviewer. Both positions remain candidates, not
+  assignments; evidence `20261203T051822930731Z`.
   Publish's c12 grant now leads into an unpositioned
   retry protocol: the simulated provider applies once, loses its reply,
   recovers the same receipt after restart, and that receipt flows into c64
@@ -140,7 +146,8 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   Each positioned row also carries the exact candidate name and verdict from
   the fresh 128 table, beside its bit-derived F/S/M/O/R/D nature. The names
   remain proposed labels, not adopted semantics. Latest evidence:
-  `20261203T050532803035Z`; prior 26-row pass:
+  `20261203T051822930731Z` for the Digest position probe;
+  `20261203T050532803035Z` for the 28-row trace; prior 26-row pass:
   `20261203T043330322446Z`; prior promotion-recovery pass:
   `20261203T043109705394Z`; prior Publish-recovery pass:
   `20261203T042744584346Z`; prior Digest-bound pass:

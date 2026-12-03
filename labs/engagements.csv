@@ -85,6 +85,9 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/candidate-state-ops-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/candidate_state_calculus_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/contract-enforcement-001.csv,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/digest-review-position-001/records.jsonl,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/digest-review-position-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/digest_review_position_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-authority-001/dispatch-authority-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-authority-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/dispatch-payload-001/records.jsonl,changes
