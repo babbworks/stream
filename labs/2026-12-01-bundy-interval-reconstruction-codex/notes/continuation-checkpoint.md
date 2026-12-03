@@ -149,7 +149,10 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   can be exact for a complete supplied fixture and pinned interpretation;
   per-entry time-window selection and duration measures are unsupported on
   round-14 r3, and caller-global counts remain unknown without a visibility
-  basis. BQ-55 now captures that split; no result API or cache policy chosen.
+  basis. Its visibility-limited thought experiment distinguishes a visible
+  begin with hidden close from confirmed open-at-prefix; compact summaries
+  and detail pages must bind to a permitted scope. BQ-45/BQ-55 capture the
+  split; no result API or cache policy chosen.
 
 ## Next slice
 

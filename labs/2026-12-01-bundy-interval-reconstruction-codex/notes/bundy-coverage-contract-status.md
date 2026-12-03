@@ -77,6 +77,28 @@ The example is intentionally not a proposed output schema. Its point is to
 allow structural coverage to be exact while the time-derived values are
 unsupported, and to avoid turning one status into a blanket “100% complete.”
 
+## Visibility-limited delivery thought experiment
+
+Suppose an operator can inspect a prefix containing a visible begin at
+position 4 but cannot inspect the later position that closes it. The result
+must not relabel the missing visible close as a confirmed open interval: the
+operator may be seeing an access-limited projection of a longer prefix. The
+safe statement is that the begin is visible and its closure is unresolved
+within this query's permitted scope. This says nothing about whether a hidden
+close exists.
+
+| Delivery | What it can state | What it must avoid |
+|---|---|---|
+| Compact summary | Visible source scope, its pinned cut/interpretation, counts actually computed within that scope, visible contributing refs, and separate Reader-time unsupported status. | A whole-log accepted/eligible/closed count or “open at prefix” claim if the prefix/positions needed to establish that state are outside the caller's scope. Do not emit global totals that reveal hidden records unless policy allows it. |
+| Paged detail | Explanations for rows the caller is currently allowed to read, tied to the same result basis; a visible begin can say closure is unresolved in this scope. | A cursor must not preserve access after revocation, disclose hidden position numbers via gaps/totals, or silently move page boundaries when the source grows. Recheck authorization when a page is requested. |
+
+In either delivery, exactness is scoped: exact among the examined and
+authorized records is different from exact for the entire log. The result can
+therefore carry exact visible counts and an incomplete/global-unknown status
+at once. The current local experiment does not implement this visibility
+filter; this is a contract thought experiment, not an observed behavior or
+security review.
+
 ## Remaining issue
 
 The future common Reader result basis needs to say whether every stage was
