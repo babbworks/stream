@@ -357,7 +357,7 @@ does not prove universal 128-cell coverage or production readiness.
 | Atomicity | A single Pack's declarations are applied through one BIND. Several independently adopted Packs create several positions; no all-or-none multi-Pack activation contract has been demonstrated. | Test interrupted installation and recovery. A single meta-Pack makes adoption atomic but reduces independent reuse; multiple Packs need a dependency closure and a distinct activation boundary. |
 | Declarations vs behavior | Current Pack rows are declarations (units, profiles, views). Loom's rules/acts/screens remain proposals and the current log does not enforce them. | Pack presence must not imply that a service, rule, Lens, or screen is running. Define which service owns each effect and how its version/configuration is bound. |
 | Lenses and Views | Built-in Books are pure folds. View declaration activation/registry and general execution are not established by current code. | Keep Lenses as attributed, versioned analyses/projections with method identity, input scope/prefix, parameters, and interpretation. Views are user-facing workspaces that may compose Lens outputs and offer commands; command execution still belongs to the authorized service. Reader implementation remains deferred. |
-| Identity integrity | The Pack specification calls for a conformance case where Pack bytes are altered, but the current described test corpus does not establish this case. Source inspection suggests BIND replay should be checked for equality between the requested blob hash and the parsed bytes' computed hash. | Record this as a Stream-core integrity question, not a Genero design fact. Reproduce it in an isolated test before treating it as a confirmed defect; adoption and replay should reject mismatched bytes. |
+| Identity integrity | An isolated probe verified the stored blob filename equals the original Pack hash, substituted different valid bytes whose SHA-256 does not match that filename, then reopened the log. `Log::open` rebuilt the Register from the substituted declaration, while `verify()` returned no segment errors. | This is a reproduced Stream-core integrity defect: BIND replay does not verify that fetched bytes hash to the BIND's requested hash, and segment verification does not cover Pack blobs. Require hash equality on every Pack read, report missing/mismatched referenced blobs from `verify()`, and add conformance cases for substituted, missing, and malformed blobs. Evidence: `20261203T045125672109Z` (initial reproduction `20261203T044806258911Z`); probe source is `experiments/assemble-map/traces/pack-hash-replay-probe/`. |
 
 Do not equate current kernel **BIND** with proposed 128-table c6 **ACCEPT**.
 The candidate table labels c6 `ACCEPT` (verdict `Rename` from existing BIND)
@@ -371,8 +371,10 @@ similarity.
 This boundary note is based on `design/stream/authority-and-packs.md`,
 `design/stream/one-log.md`, `crates/stream-log/src/pack.rs`,
 `crates/stream-log/src/lib.rs`, the published 128-position candidate table,
-and its coordinate decoder. Source claims describe intended/current
-contracts; executable integrity claims require the planned isolated probe.
+and its coordinate decoder. The hash-mismatch result is specifically a
+reproduced behavior of the current Rust implementation under the isolated
+fixture, not merely a document claim. The probe does not test concurrent
+mutation or establish a broader storage threat model.
 
 ## Source basis and limits
 

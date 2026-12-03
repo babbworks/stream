@@ -416,6 +416,21 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/pack-hash-replay-probe/Cargo.lock",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/pack-hash-replay-probe/Cargo.toml",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/pack-hash-replay-probe/src/main.rs",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/position-enforcement-001.csv",
       "how": "changes",
       "auto": true

@@ -145,6 +145,18 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   keeps service effects and unpositioned lifecycle steps visible. The main
   architecture map links to the page. Build evidence:
   `20261203T043823948160Z`.
+- Reproduced a Stream Pack replay-integrity defect with an isolated Rust probe:
+  after changing a valid Pack blob's bytes while leaving it at the original
+  SHA-256 filename, `Log::open` rebuilt the Register from the substituted
+  declaration and `verify()` reported no segment errors; the probe confirms
+  the substituted bytes' SHA-256 differs from the referenced blob name.
+  Evidence: `20261203T045125672109Z` (initial reproduction:
+  `20261203T044806258911Z`); probe source:
+  `experiments/assemble-map/traces/pack-hash-replay-probe/`. The first run
+  (`20261203T044739982522Z`) only exposed that Cargo treated the probe as part
+  of the parent workspace; adding an isolated `[workspace]` fixed the harness.
+  This finding is now a reproduced Stream-core integrity defect, separate from
+  the Genero Pack/system design.
 - Verified the vocabulary baseline against the fetched refs and published
   labs. The freshest complete re-asking found is
   `2026-11-30-primitives-verbs-lineage-muse`'s 128-row candidate table
