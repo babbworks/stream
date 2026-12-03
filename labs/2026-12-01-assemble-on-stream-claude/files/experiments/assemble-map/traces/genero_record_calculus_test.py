@@ -102,8 +102,27 @@ stage_receipt = {"id": "stage:regional-1", "proposal_hash": fingerprint(proposal
                  "baseline_hash": proposal["baseline_hash"], "changed": False}
 release = {"id": "release:regional-1", "artifact_hash": artifact["bytes_hash"],
            "destination": "site:regional", "request_id": "publish:regional-1"}
+delivery_request = {"destination": release["destination"],
+                    "payload": {"artifact": artifact["id"],
+                                "artifact_hash": release["artifact_hash"]}}
+delivery_key = release["request_id"]
+delivery_payload_hash = fingerprint(delivery_request)
+# Provider applies once, then loses its reply. The service restarts and looks
+# up the durable provider reference before it appends the arrival record.
+provider_effects = {delivery_key: {"provider_ref": "provider-receipt:regional-1",
+                                   "payload_hash": delivery_payload_hash}}
+provider_apply_calls = 1
+lost_publish_reply = {"request_key": delivery_key, "status": "pending",
+                      "provider_effect_count": len(provider_effects)}
+recovered_provider_receipt = provider_effects.get(delivery_key)
+same_publish_retry = provider_effects.get(delivery_key)
+changed_publish_payload_conflicts = (
+    fingerprint({"destination": delivery_request["destination"],
+                 "payload": {"artifact": artifact["id"],
+                             "artifact_hash": "sha256:tampered"}}) != delivery_payload_hash)
 delivery = {"id": "delivery:regional-1", "artifact_hash": artifact["bytes_hash"],
-            "destination": release["destination"], "request_id": release["request_id"]}
+            "destination": release["destination"], "request_id": release["request_id"],
+            "receipt_id": recovered_provider_receipt["provider_ref"]}
 
 trace = [
     entry("question identity", 2, question["id"], {"revision": 1},
@@ -166,12 +185,30 @@ trace = [
     entry("release permission", 12, release["id"],
           {"artifact_hash": release["artifact_hash"], "destination": release["destination"]},
           {"request_id": release["request_id"]}),
+    {"stage": "Publish request persisted", "coordinate": None, "phase": None,
+     "operands": {"request_key": delivery_key,
+                  "payload_hash": delivery_payload_hash,
+                  "destination": delivery_request["destination"]},
+     "status": "service protocol record; coordinate unassigned"},
+    {"stage": "Provider effect with lost reply", "coordinate": None, "phase": None,
+     "operands": {"request_key": delivery_key,
+                  "payload_hash": delivery_payload_hash},
+     "evidence": {"provider_effect_count": lost_publish_reply["provider_effect_count"],
+                  "local_status": lost_publish_reply["status"]},
+     "status": "external effect happened; acknowledgement uncertain"},
+    {"stage": "Provider receipt recovered", "coordinate": None, "phase": None,
+     "operands": {"request_key": delivery_key,
+                  "provider_ref": recovered_provider_receipt["provider_ref"],
+                  "payload_hash": recovered_provider_receipt["payload_hash"]},
+     "status": "lookup after restart; no re-application; coordinate unassigned"},
     entry("destination arrival", 64, delivery["id"],
           {"destination": delivery["destination"]},
-          {"artifact_hash": delivery["artifact_hash"], "request_id": delivery["request_id"]}),
+          {"artifact_hash": delivery["artifact_hash"], "request_id": delivery["request_id"],
+           "receipt_id": delivery["receipt_id"]}),
     {"stage": "acknowledgement evidence reference", "coordinate": None,
      "phase": None,
-     "operands": {"evidence_kind": "acknowledges", "target": delivery["id"]},
+     "operands": {"evidence_kind": "acknowledges", "target": delivery["id"],
+                  "receipt_id": delivery["receipt_id"]},
      "evidence": {"artifact_hash": delivery["artifact_hash"],
                   "request_id": delivery["request_id"]},
      "status": "P1 evidence kind remains unpositioned; no coordinate assigned"},
@@ -237,6 +274,17 @@ valid_delivery = (release["artifact_hash"] == delivery["artifact_hash"] and
                   release["request_id"] == delivery["request_id"])
 wrong_destination_refused = release["destination"] != "site:other"
 wrong_request_refused = release["request_id"] != "publish:other"
+valid_publish_recovery = (
+    lost_publish_reply["provider_effect_count"] == 1 and
+    recovered_provider_receipt == same_publish_retry and
+    recovered_provider_receipt["payload_hash"] == delivery_payload_hash and
+    delivery["receipt_id"] == recovered_provider_receipt["provider_ref"] and
+    provider_apply_calls == 1 and changed_publish_payload_conflicts)
+receipt_flows_to_arrival_and_ack = (
+    delivery["receipt_id"] == next(row for row in trace
+                                  if row["stage"] == "destination arrival")["evidence"]["receipt_id"] ==
+    next(row for row in trace if row["stage"] == "acknowledgement evidence reference")
+        ["operands"]["receipt_id"])
 require(valid_question_approval and stale_question_refused, "question approval must bind exact revision")
 require(same_dispatch_axes and different_relation,
         "c8 membership and c12 permission must differ in relation alone")
@@ -251,13 +299,16 @@ require(valid_digest_receipt and wrong_run_digest_refused and tampered_return_re
 require(valid_join and stale_join_refused, "Join stage must bind proposal and baseline")
 require(valid_delivery and wrong_destination_refused and wrong_request_refused,
         "delivery receipt must bind artifact, destination, and request")
+require(valid_publish_recovery and receipt_flows_to_arrival_and_ack,
+        "publish recovery must reuse one effect receipt and carry it through arrival and acknowledgement")
 
 results = {
     "experiment": "genero-work-cycle-001",
     "status": "synthetic domain calculus; not Stream reader conformance",
     "trace_records": len(trace),
     "stages_without_confirmed_coordinate": ["Run attempt lifecycle", "Run active lifecycle",
-                                            "Digest package receipt", "Digest package review"],
+                                            "Digest package receipt", "Digest package review",
+                                            "Publish request/effect/recovery"],
     "checks": {
         "128_coordinate_round_trip": True,
         "single_axis_contrasts_preserve_other_digits": True,
@@ -282,6 +333,8 @@ results = {
         "delivery_binds_artifact_destination_and_request": valid_delivery,
         "wrong_destination_refused": wrong_destination_refused,
         "wrong_request_refused": wrong_request_refused,
+        "publish_receipt_recovered_without_reapplying_effect": valid_publish_recovery,
+        "recovered_receipt_bound_to_arrival_and_ack_reference": receipt_flows_to_arrival_and_ack,
         "phase_kept_separate": all("phase" in row for row in trace),
     },
     "limitations": [

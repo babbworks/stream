@@ -119,8 +119,13 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   events remain unpositioned. Digest receipt and review now bind the run,
   Dispatch, returned bytes, typed-return schema and exact reviewed digest hash;
   changed content or unsupported schema is refused, and review is explicitly
-  not a factual-truth claim. This is a domain harness, not Stream Reader
+  not a factual-truth claim. Publish's c12 grant now leads into an unpositioned
+  retry protocol: the simulated provider applies once, loses its reply,
+  recovers the same receipt after restart, and that receipt flows into c64
+  arrival and the unpositioned acknowledgement reference. This is a domain
+  harness, not Stream Reader
   conformance or a real external effect. Current evidence:
+  `20261203T042744584346Z`; prior Digest-bound pass:
   `20261203T042518039871Z`; initial Digest-bound pass:
   `20261203T042352743249Z`; Dispatch-only integration evidence:
   `20261203T042007243823Z`;

@@ -172,8 +172,21 @@ schema, and review of a changed Digest. These are candidate service/Pack
 guards; the 128 table has not supplied a confirmed coordinate composition for
 Digest receipt or package review, so both remain unpositioned. It uses
 synthetic bytes and hashes and does not run MAKE or authenticate the reviewer.
-Current 21-row trace evidence: `20261203T042518039871Z` (the earlier Digest
-shape pass is retained as `20261203T042352743249Z`).
+
+The full trace then carries Publish through the uncertain external-effect
+boundary: the c12 grant scopes the destination, artifact hash, and request
+identity; the service records the stable key and payload hash; a simulated
+provider applies once but loses its reply; restart lookup recovers the same
+provider reference; and c64 arrival records that receipt. The `acknowledges`
+reference points to the arrival and carries the same receipt ID without
+assigning a position to the evidence relation. Changed payload under the same
+key conflicts; the separate X1 probe covers providers that cannot support
+safe lookup or idempotency. This is still an in-memory protocol model, not a
+real Publish effect or provider guarantee.
+
+Current 24-row trace evidence: `20261203T042744584346Z` (the earlier Digest
+shape passes are retained as `20261203T042518039871Z` and
+`20261203T042352743249Z`).
 
 P1's `acknowledges` remains an unpositioned evidence kind in the confirmed
 composition. The c10 row in P1 is the acknowledgement fact/carrier; the
