@@ -1,13 +1,14 @@
 {
   "experiment": "genero-work-cycle-001",
   "status": "synthetic domain calculus; not Stream reader conformance",
-  "trace_records": 24,
+  "trace_records": 26,
   "stages_without_confirmed_coordinate": [
     "Run attempt lifecycle",
     "Run active lifecycle",
     "Digest package receipt",
     "Digest package review",
-    "Publish request/effect/recovery"
+    "Publish request/effect/recovery",
+    "Store effect and export recovery"
   ],
   "checks": {
     "128_coordinate_round_trip": true,
@@ -35,6 +36,9 @@
     "wrong_request_refused": true,
     "publish_receipt_recovered_without_reapplying_effect": true,
     "recovered_receipt_bound_to_arrival_and_ack_reference": true,
+    "promotion_commit_recovers_c72_then_c3_from_store_history": true,
+    "promotion_replay_adds_no_duplicate_reports": true,
+    "changed_promotion_plan_conflicts": true,
     "phase_kept_separate": true
   },
   "limitations": [

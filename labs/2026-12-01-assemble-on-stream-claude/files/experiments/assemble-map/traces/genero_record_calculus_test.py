@@ -99,7 +99,8 @@ digest_review = {"review_id": "review:digest-regional-1",
 proposal = {"id": "proposal:regional-1", "digest_hash": fingerprint(digest),
             "baseline_hash": "sha256:store-baseline-1"}
 stage_receipt = {"id": "stage:regional-1", "proposal_hash": fingerprint(proposal),
-                 "baseline_hash": proposal["baseline_hash"], "changed": False}
+                 "baseline_hash": proposal["baseline_hash"],
+                 "production_membership_changed": False}
 release = {"id": "release:regional-1", "artifact_hash": artifact["bytes_hash"],
            "destination": "site:regional", "request_id": "publish:regional-1"}
 delivery_request = {"destination": release["destination"],
@@ -123,6 +124,45 @@ changed_publish_payload_conflicts = (
 delivery = {"id": "delivery:regional-1", "artifact_hash": artifact["bytes_hash"],
             "destination": release["destination"], "request_id": release["request_id"],
             "receipt_id": recovered_provider_receipt["provider_ref"]}
+promotion = {"id": "promotion:regional-1", "stage_receipt": stage_receipt["id"],
+             "plan_hash": fingerprint(proposal), "baseline_hash": proposal["baseline_hash"],
+             "result_hash": fingerprint({"store": "production:regional",
+                                         "proposal_hash": fingerprint(proposal)})}
+store_history = {promotion["id"]: {"plan_hash": promotion["plan_hash"],
+                                   "baseline_hash": promotion["baseline_hash"],
+                                   "result_hash": promotion["result_hash"],
+                                   "status": "database-committed"}}
+promotion_report_rows = [
+    entry("promotion membership result report", 72, "production:regional",
+          {"stage_receipt": promotion["stage_receipt"],
+           "promotion_id": promotion["id"], "plan_hash": promotion["plan_hash"],
+           "baseline_hash": promotion["baseline_hash"]},
+          {"database_hash": promotion["result_hash"], "export_state": "pending"}),
+    entry("replace prior production standing", 3, "production:regional",
+          {"prior": "standing:old", "new": promotion["result_hash"]},
+          {"promotion_id": promotion["id"], "plan_hash": promotion["plan_hash"]}),
+]
+
+
+def reconcile_promotion(existing, history, promotion):
+    """Repair c72/c3 reports from Store history after a lost append."""
+    committed = history.get(promotion["id"])
+    if not committed or any(committed[key] != promotion[value_key] for key, value_key in (
+            ("plan_hash", "plan_hash"), ("baseline_hash", "baseline_hash"),
+            ("result_hash", "result_hash"))):
+        return None
+    known_stages = {row["stage"]: row for row in promotion_report_rows}
+    for row in existing:
+        if row.get("stage") not in known_stages or row != known_stages[row["stage"]]:
+            return None
+    return existing + [row for row in promotion_report_rows if row not in existing]
+
+
+recovered_promotion_reports = reconcile_promotion([], store_history, promotion)
+partial_promotion_reports = reconcile_promotion(
+    [promotion_report_rows[0]], store_history, promotion)
+replayed_promotion_reports = reconcile_promotion(
+    recovered_promotion_reports, store_history, promotion)
 
 trace = [
     entry("question identity", 2, question["id"], {"revision": 1},
@@ -175,13 +215,24 @@ trace = [
     entry("isolated Join stage", 80, proposal["id"],
           {"proposal_hash": fingerprint(proposal), "baseline_hash": proposal["baseline_hash"]},
           {"stage_receipt": stage_receipt["id"]}),
-    entry("promotion permission", 12, "promotion:regional-1",
-          {"stage_receipt": stage_receipt["id"]}, {"promotion_id": "promotion:regional-1"}),
-    entry("promotion membership effect", 72, "production:regional",
-          {"stage_receipt": stage_receipt["id"]}, {"promotion_id": "promotion:regional-1"}),
-    entry("replace prior standing", 3, "production:regional",
-          {"prior": "standing:old", "new": "standing:regional-1"},
-          {"promotion_id": "promotion:regional-1"}),
+    entry("promotion permission", 12, promotion["id"],
+          {"stage_receipt": promotion["stage_receipt"],
+           "plan_hash": promotion["plan_hash"], "baseline_hash": promotion["baseline_hash"]},
+          {"promotion_id": promotion["id"]}),
+    {"stage": "Store database effect committed before Stream report", "coordinate": None,
+     "phase": None,
+     "operands": {"promotion_id": promotion["id"], "plan_hash": promotion["plan_hash"],
+                  "baseline_hash": promotion["baseline_hash"],
+                  "result_hash": promotion["result_hash"]},
+     "evidence": {"status": "database-committed", "stream_reports": 0,
+                  "exports": "pending"},
+     "status": "external Store effect; crash before report append; coordinate unassigned"},
+    *recovered_promotion_reports,
+    {"stage": "Store CSV/Git export sync", "coordinate": None, "phase": None,
+     "operands": {"promotion_id": promotion["id"],
+                  "result_hash": promotion["result_hash"]},
+     "evidence": {"export_state": "done", "retry_is_idempotent": True},
+     "status": "derived export recovery; coordinate unassigned"},
     entry("release permission", 12, release["id"],
           {"artifact_hash": release["artifact_hash"], "destination": release["destination"]},
           {"request_id": release["request_id"]}),
@@ -266,7 +317,8 @@ wrong_dispatch_refused = "sha256:other-dispatch" != execution_grant["dispatch_ha
 join_not_granted = "join" not in execution_grant["actions"]
 run_active_after_grant = exact_run_grant and execution_grant["status"] == "approved"
 valid_join = (proposal["baseline_hash"] == stage_receipt["baseline_hash"] and
-              fingerprint(proposal) == stage_receipt["proposal_hash"] and not stage_receipt["changed"] and
+              fingerprint(proposal) == stage_receipt["proposal_hash"] and
+              not stage_receipt["production_membership_changed"] and
               digest_review["digest_hash"] == proposal["digest_hash"])
 stale_join_refused = proposal["baseline_hash"] != "sha256:other-baseline"
 valid_delivery = (release["artifact_hash"] == delivery["artifact_hash"] and
@@ -285,6 +337,15 @@ receipt_flows_to_arrival_and_ack = (
                                   if row["stage"] == "destination arrival")["evidence"]["receipt_id"] ==
     next(row for row in trace if row["stage"] == "acknowledgement evidence reference")
         ["operands"]["receipt_id"])
+promotion_recovery_valid = (
+    recovered_promotion_reports == promotion_report_rows and
+    partial_promotion_reports == promotion_report_rows and
+    replayed_promotion_reports == promotion_report_rows and
+    [row["coordinate"] for row in recovered_promotion_reports] == [72, 3] and
+    recovered_promotion_reports[0]["evidence"]["export_state"] == "pending" and
+    store_history[promotion["id"]]["status"] == "database-committed")
+changed_promotion_conflicts = reconcile_promotion(
+    [], store_history, dict(promotion, plan_hash="sha256:changed-plan")) is None
 require(valid_question_approval and stale_question_refused, "question approval must bind exact revision")
 require(same_dispatch_axes and different_relation,
         "c8 membership and c12 permission must differ in relation alone")
@@ -301,6 +362,8 @@ require(valid_delivery and wrong_destination_refused and wrong_request_refused,
         "delivery receipt must bind artifact, destination, and request")
 require(valid_publish_recovery and receipt_flows_to_arrival_and_ack,
         "publish recovery must reuse one effect receipt and carry it through arrival and acknowledgement")
+require(promotion_recovery_valid and changed_promotion_conflicts,
+        "promotion reporting must recover c72 then c3 from stable Store history without duplicates")
 
 results = {
     "experiment": "genero-work-cycle-001",
@@ -308,7 +371,8 @@ results = {
     "trace_records": len(trace),
     "stages_without_confirmed_coordinate": ["Run attempt lifecycle", "Run active lifecycle",
                                             "Digest package receipt", "Digest package review",
-                                            "Publish request/effect/recovery"],
+                                            "Publish request/effect/recovery",
+                                            "Store effect and export recovery"],
     "checks": {
         "128_coordinate_round_trip": True,
         "single_axis_contrasts_preserve_other_digits": True,
@@ -335,6 +399,9 @@ results = {
         "wrong_request_refused": wrong_request_refused,
         "publish_receipt_recovered_without_reapplying_effect": valid_publish_recovery,
         "recovered_receipt_bound_to_arrival_and_ack_reference": receipt_flows_to_arrival_and_ack,
+        "promotion_commit_recovers_c72_then_c3_from_store_history": promotion_recovery_valid,
+        "promotion_replay_adds_no_duplicate_reports": replayed_promotion_reports == promotion_report_rows,
+        "changed_promotion_plan_conflicts": changed_promotion_conflicts,
         "phase_kept_separate": all("phase" in row for row in trace),
     },
     "limitations": [

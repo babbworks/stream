@@ -184,8 +184,19 @@ key conflicts; the separate X1 probe covers providers that cannot support
 safe lookup or idempotency. This is still an in-memory protocol model, not a
 real Publish effect or provider guarantee.
 
-Current 24-row trace evidence: `20261203T042744584346Z` (the earlier Digest
-shape passes are retained as `20261203T042518039871Z` and
+The same trace now exercises Store promotion recovery. c12 grants a specific
+promotion ID, stage receipt, plan hash, and baseline hash. The database effect
+commits before the Stream report, leaving exports pending; after a simulated
+crash, Store history repairs missing c72 and c3 reports in order. c72 reports
+the committed database result (it does not perform the Store write), and c3
+updates prior standing. Replaying the repair creates no duplicates, a
+changed plan conflicts, and CSV/Git sync completes separately. This follows
+the S1 recovery experiment's protocol and keeps all external actions and
+lifecycle markers unpositioned.
+
+Current 26-row trace evidence: `20261203T043109705394Z` (prior Publish
+recovery pass: `20261203T042744584346Z`; prior Digest-bound pass:
+`20261203T042518039871Z`; initial Digest-shape pass:
 `20261203T042352743249Z`).
 
 P1's `acknowledges` remains an unpositioned evidence kind in the confirmed

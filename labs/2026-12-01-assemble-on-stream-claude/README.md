@@ -122,9 +122,12 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   not a factual-truth claim. Publish's c12 grant now leads into an unpositioned
   retry protocol: the simulated provider applies once, loses its reply,
   recovers the same receipt after restart, and that receipt flows into c64
-  arrival and the unpositioned acknowledgement reference. This is a domain
-  harness, not Stream Reader
-  conformance or a real external effect. Current evidence:
+  arrival and the unpositioned acknowledgement reference. Promotion now
+  models a committed Store DB effect followed by a lost Stream report; stable
+  Store history repairs c72 then c3 without duplicates, with CSV/Git sync
+  remaining a separate retryable step. This is a domain harness, not Stream
+  Reader conformance or a real external effect. Current evidence:
+  `20261203T043109705394Z`; prior Publish-recovery pass:
   `20261203T042744584346Z`; prior Digest-bound pass:
   `20261203T042518039871Z`; initial Digest-bound pass:
   `20261203T042352743249Z`; Dispatch-only integration evidence:
@@ -138,10 +141,10 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   (51 agree, 65 fill open, 7 differ, 3 split, 2 rename). It is published but
   still open and not owner-adopted; six frame/world re-asks and three
   homonym decisions remain open. The registered `DIGEST.md` table is earlier.
-  The new synthetic test uses coordinates only and has not yet reconciled
-  candidate names or earning rules from the fresh table. That is the next
-  immediate test slice; details and provenance are in
-  `notes/genero-record-calculus-001.md`.
+  Candidate names and earning rules remain proposals; the tests preserve the
+  bit-derived header nature and compare exact coordinates, while the six
+  owner-confirmed compositions retain their separate crosswalk. Details and
+  table provenance are in `notes/genero-record-calculus-001.md`.
 - Reconciled all 13 positioned rows in the six owner-confirmed compositions
   against the published table's candidate verbs and checked every position
   string against its numeric F/S/M/O/R/D coordinate: 128/128 match. Of the 13
