@@ -117,14 +117,28 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   summary lenses. The candidate is summary + exact basis/coverage/counts and
   contributing refs inline, with paged detail on demand; no API/cache contract
   was adopted.
+- `notes/bundy-coverage-denominators.md` turns the hand-case into an
+  illustrative coverage vector: 15 positions incl. GENESIS, 14 ordinary
+  entries, 7 `is/activity` boundary records, 4 begins, 3 closes + 1 open.
+  It separates source/visibility, Reader replay, method eligibility,
+  pairing, post-pair selection, measure population and semantic validity.
+  Exact replay coverage does not repair an unsupported occurrence-time basis.
+- User asked why times such as 60, 90 and 120 are so rounded. The answer is
+  recorded in `notes/synthetic-timing-assumption-audit.md`: hand-answer
+  durations and windows are selected for easy arithmetic; the handoff
+  generator uses fixed role durations; the larger generator uses authored
+  duration classes plus jitter, explicitly not fitted to measured traces.
+  BQ-56 now tracks timing representativeness/provenance. Existing data was
+  not altered.
 
 ## Next slice
 
-Next, sharpen BQ-55 by tracing what “coverage counts” can honestly claim when
-Reader replay, lens eligibility and user filters scan different populations.
-Then draft a small query/result example for summary plus paginated provenance,
-without defining an API or changing code. Keep selector-ineligible distinct
-from hidden/unknown coverage.
+Next, compare the coverage vector against exact/partial/unsupported states in
+the broader Reader contract and verify how the proposed compact result names
+each denominator without leaking hidden counts. Separately consider what
+additional timing profiles would be useful after distinguishing semantic
+edge fixtures from load stress assumptions; do not generate or recalibrate
+data until that design is clear.
 
 ## Continuity and limits
 
