@@ -74,6 +74,20 @@ the 128 unfolding from them), not invert it. This is the same principle
 as direction 006 (the 1 unit of kind as the start): the start is the
 laws (and the mark), and everything unfolds from them.
 
+## Refinement — the monoid through steps (owner-confirmed 2026-12-03)
+
+The owner confirmed: "the monoid through steps gets us laws and the
+128." This settles the open question above and refines 007's mechanism.
+The laws and the 128 are *co-derived* from the monoid via the steps —
+not one derived from the other. The monoid (the generators + their
+relations, compressed) through the steps (the derivation, including the
+splits) yields *both* the laws (explicit rules, including the
+continuation rule with its 768 pairs — the monoid's image, a consequence
+not a check) and the 128 (the positions). 007's *order* stands (neither
+is built as a table before the other; both come after the monoid and the
+steps); the *mechanism* is the monoid through steps. Full restatement:
+`notes/monoid-steps-laws-128-001.md`.
+
 ## Next step (offered, not yet selected)
 
 Rework the Lean project to the new order (laws first, generate the 128,

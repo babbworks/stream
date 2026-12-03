@@ -714,3 +714,34 @@ never by copy.
   step offered (not yet selected): rework Lean to the new order and/or
   update the zone map's Z2; the generative mechanism needs settling
   first, or the rework will encode a guess.
+
+- 2026-12-03 (the monoid through steps — owner-confirmed restatement,
+  filed in `notes/monoid-steps-laws-128-001.md`; direction 007 refined):
+  the monoid through steps gets us the laws and the 128. The generative
+  chain, in order: (1) the mark — c=0, 1 unit of kind (006, the seed
+  position); (2) the operations — in/is/may/to with their laws (the
+  starting rules); (3) the monoid — the 8-element link monoid, generated
+  by μ, ν, σ (the compressed seed structure: the generators + their
+  relations); (4) the steps — the derivation steps (1–13), the splits
+  (16 → 32 → 64 → 128), the phase, the crossings, the roles, the kind
+  trees (the unfolding process); (5) the laws and the 128 — *both*
+  products of the monoid through the steps (the laws are the unfolded
+  rules, the 128 the unfolded set; neither built before the other; the
+  continuation rule *is* the monoid's image, 768 pairs — a consequence,
+  not a check); (6) the table — a cache of the generated positions;
+  (7) the encoding (c) — the naming of the generated positions, after
+  the generation. Refinement of 007: the laws and the 128 are
+  *co-derived* from the monoid via the steps (not one derived from the
+  other); 007's order stands, the mechanism is the monoid through steps
+  (the open question — which laws generate the 128 — is answered: the
+  splits *and* the move laws, together, as the monoid unfolded through
+  the derivation). Consequences: Z2 becomes "generate the positions from
+  the monoid through the steps" (Z2.3 is the cached result; Z2.4/Z2.5
+  state the laws, not check a pre-built table); the Lean order is the
+  monoid first, then the steps generating the 128, then the encoding
+  (the theorems still hold; the rework is structural). The 1 unit of
+  kind and the monoid are the two seeds (the thing and the structure);
+  everything unfolds from them through the steps. Next step offered
+  (not yet selected): rework Lean to the new order and/or update the
+  zone map's Z2; the mechanism is now settled, so the rework no longer
+  risks encoding a guess.
