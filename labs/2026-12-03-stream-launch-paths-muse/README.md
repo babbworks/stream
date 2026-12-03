@@ -567,3 +567,26 @@ never by copy.
   pass). Run notes: `lab test` needs an absolute script path (a literal
   `<lab>` is treated as relative under `<work>`); two failed invocations
   recorded in runs.jsonl, changed nothing.
+
+- 2026-12-03 (unfolding narrative — filed in
+  `notes/unfolding-narrative.html`, an HTML doc for iteration): narrates
+  the unfolding from the exact moment after a command is given in the
+  CLI (`add`, a transfer of half the balance from `book:ops` to
+  `book:acme`) — §0 the keypress (Z0 spawn/interpreter/imports/dispatch),
+  §1 Z1 Decode (the pure zone: byte gate, header, canonical body, name
+  folding), §2 Z2 Construction (the laws unfold first: descriptor hash
+  → K, 128 tables, 768-comparison move-law check, operation laws, state
+  init; a construction law-check failure has no refusal code, L0.1),
+  §3 Z3 Replay (preamble K check, framing dispatch, batch grouping,
+  every line re-proved through the same pipeline; O computed fresh at
+  read time), §4 Z4 Submit (P5 derive — F from the anchor-relation, S
+  from the kind definition, O from the destination, 1 other; P7 guards —
+  authority on the target, 705 without a grant; P8 effect — legs sum to
+  zero, balances ops 0.5 / acme 0.5 / root book 0, total 1 conserved;
+  line assembly, append with no fsync, seal), §5 Z5 View (model, state,
+  trace, receipt), §6 cost and profiles (unfoldings of different depths;
+  trust named as the profile's risk), §7 refusals (302/500/703/705/203/
+  210-213/611), §8 six open points for iteration (argv form, profile
+  selection, O function/coordinate-grid test, root-book count keys,
+  durability, construction failure). Self-contained, theme-aware,
+  responsive.

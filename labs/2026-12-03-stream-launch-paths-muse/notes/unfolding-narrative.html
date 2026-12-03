@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unfolding — from the moment after a command is given</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --muted: #5a5a5a;
+    --line: #d9d9d9;
+    --accent: #1a5fb4;
+    --code-bg: #f2f2f2;
+    --card: #f7f7f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414;
+      --text: #e8e8e8;
+      --muted: #a8a8a8;
+      --line: #3a3a3a;
+      --accent: #7fb3e8;
+      --code-bg: #242424;
+      --card: #1e1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 680px;
+    padding: 24px 20px 64px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Optimistic AI VF", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 20px; line-height: 1.3; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p { margin: 0 0 12px; }
+  .sub { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+  .status {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 0 0 24px;
+    font-size: 15px;
+  }
+  .status b { color: var(--accent); }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 14px;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 12px 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .step {
+    border-left: 3px solid var(--accent);
+    padding: 2px 0 2px 14px;
+    margin: 0 0 16px;
+  }
+  .step .t { color: var(--muted); font-size: 14px; }
+  .open { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; }
+  .open b { color: var(--accent); }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<h1>The Unfolding</h1>
+<p class="sub">From the exact moment after a command is given in the CLI — a narrative of what Stream does, step by step, from the keypress to the result.</p>
+
+<div class="status">
+<b>Working draft, for iteration.</b> This document is part of the launch-paths lab. It narrates one command — <code>add</code>, a transfer of half the balance from <code>book:ops</code> to <code>book:acme</code> — through the zones (Z0–Z5), the pipeline (P1–P8), and the O function. Sections are numbered so you can say “change §3” or “expand §5” and I will. Open points are listed at the end.
+</div>
+
+<h2>§0 · t = 0 — the keypress</h2>
+<p>The command is given. One entry is to be added: a transfer of half the balance — 0.5 unit:cross — from <code>book:ops</code> to <code>book:acme</code>. (The exact argv form is the CLI’s own; the path is the same for any <code>add</code>.) The shell reads the line and the process spawns (Z0.1). The interpreter starts in isolated mode (Z0.2, <code>-I</code> — no user site, no <code>PYTHONPATH</code> — so the launch is reproducible on any machine). The import graph loads (Z0.3): the kernel, the reader, the header codec, the canonical body, the store, the packs, the books, genesis and policy. Then argv is parsed and dispatched (Z0.4): the command is <code>add</code>.</p>
+<p>Nothing has been read yet. No log line, no state, no clock. The command is a request, not yet an entry.</p>
+
+<h2>§1 · Z1 — Decode: the pure zone</h2>
+<p>Before anything is believed, the candidate entry is decoded. The bytes are gated (Z1.1: at most 65,536 bytes — a line longer than that is refused before it is read). The header is scanned (Z1.2: five symbols or ten, decided from one bit of the second symbol) and decoded (Z1.3: 30 bits, most-significant-bit first — change 1, verb code 7, extended-follows 1, opens 1, closes 1, roles 4, estimate 1, time delta 14). The canonical body is parsed (Z1.4: JSON v1 — sorted keys, no whitespace, integers only, no floats, no duplicate keys, and re-dumping must equal the input byte for byte). The body shape is checked (Z1.5). The names are canonicalised (Z1.6: names fold to a canonical case, so <code>book:Ops</code> and <code>book:ops</code> are the same book — a typo cannot strand value in an empty book).</p>
+<p>Z1 never touches the disk, the clock, or the state. It is the pure zone: bytes in, a parsed entry out — or a refusal. A refusal here is cheap, because nothing has been read yet.</p>
+
+<h2>§2 · Z2 — Construction: the laws unfold first</h2>
+<p>Now the kernel is built. The descriptor loads (Z2.1) and its hash is computed (Z2.2) — the hash <em>is</em> the kernel’s identity, K. The tables build (Z2.3: the 128 positions). The move-law check runs (Z2.4: μ, ν and σ over all 128 values — 768 comparisons). The operation-law check runs (Z2.5: enclose is transitive and irreflexive; call is idempotent; cross is involutive with legs summing to zero; self-apply is a least fixed point). The state initialises (Z2.6: empty Struct, Register, Books and Auth; the chain starting as 64 zero characters).</p>
+<p>This is the math path, and it runs at launch — before any log line is read. The laws unfold first, and the log unfolds after them. If a law check fails there is no refusal code for it (an open finding, L0.1); it raises an assertion, because a law failing at construction is not a bad entry — it is a broken kernel.</p>
+
+<h2>§3 · Z3 — Replay: the unfolding is re-run</h2>
+<p>Now the log is opened. The file is read (Z3.1 — the cost lives here: the exhaustive full-replay default re-reads the whole log on every command). The preamble is checked (Z3.2: the log names this kernel’s K — a log naming another kernel is not opened). The framing lines are dispatched (Z3.3): a seal has its segment hash and chain recomputed; a segment’s <code>prev</code> must continue the chain; a backwards time anchor is a log error (203); a bind has its pack re-checked; a refused entry has its refusal re-recorded and the position counter advanced. The batches are grouped (Z3.4: consecutive same-batch lines replay as one batch, all or nothing).</p>
+<p>Then every entry line is submitted through the same pipeline that accepted it when it was written (Z3.5). The unfolding is re-run: the state is re-derived by folding, not loaded. And the O function runs at read time — O is computed fresh from the roles, the kind definitions and the containment, because the stored form carries no O bit. The log is the only store; everything else is derived from it, on every opening.</p>
+
+<h2>§4 · Z4 — Submit: the new entry</h2>
+<p>The candidate entry now goes through the eight-stage pipeline (P1–P8): bytes → chain → header → names/births → derive → links → guards → effect → commit-or-refusal.</p>
+
+<div class="step">
+<p><span class="t">P5 · Derive.</span> F, S and O are computed at read time from the roles. F comes from the anchor-relation (the anchor is the log itself, so F = 0 — this entry is about the record, not a report from outside). S comes from the kind definition (<code>unit:cross</code> has a conserved unit, so S is substance). O comes from the O-relevant principal — for a transfer, the destination (the legs rule): <code>book:acme</code> is outside the actor’s boundary, so O = 1, other. The same transfer to the actor’s own book would be O = 0, self. The 128 follows the 64 here: the same transfer, written from two sides.</p>
+</div>
+
+<div class="step">
+<p><span class="t">P7 · Guards.</span> Authority is checked on the target. The actor’s own authority covers <code>book:ops</code> — the source is the actor’s own book — so no grant is needed. Had the source been another’s book, the entry would need a grant from that book’s owner, and without one it would be refused (705). A grant’s O, by contrast, is set by the beneficiary (<code>for</code>), not the object — the permission is held by the beneficiary, and that is where the effect lands.</p>
+</div>
+
+<div class="step">
+<p><span class="t">P8 · Effect.</span> The Books change: <code>book:ops</code> −0.5, <code>book:acme</code> +0.5. The legs sum to zero — that is the cross law, not a check added on top. Struct, Register and Auth are unchanged: a transfer names nothing and grants nothing. After this entry the balances are <code>book:ops</code> 0.5, <code>book:acme</code> 0.5, the root book 0 — total 1, conserved. (The root book held the first quantity at genesis and emptied into the working books; it now holds the counts of what the unfolding has produced, computed by folding.)</p>
+</div>
+
+<p>Then the commit-or-refusal journal (Z4.9): the entry is accepted — or refused. The line is assembled (Z4.10: the header encoded as five symbols, the body canonicalised), appended to the file (Z4.11: no fsync, single-writer assumed, no locking — the durability caveat, and the first thing a hardware fact would change), and the seal is computed (Z4.12: the chain hash).</p>
+
+<h2>§5 · Z5 — View: the result</h2>
+<p>The model builds from the replayed state (Z5.1), and the result is rendered (Z5.2): the new balances, the receipt — the position (the line number), the digest, the O bit (1, other), the header symbols. The trace is available (Z5.3: the 26 trace events, one per step the command took). A server, if running, serves it on port 8765 (Z5.4).</p>
+<p>The command is done. What was added to the world is one line in the log — and everything that line means (the balances, the authority, the receipt) is derived from the log by replay, not stored anywhere else.</p>
+
+<h2>§6 · The cost, and the profiles</h2>
+<p>The whole path costs one full replay (exhaustive) plus the law checks plus the append plus the seal. The profiles are unfoldings of different depths: minimal (the preamble only), fast (preamble + genesis + last seal), verified (seal and chain only), exhaustive (full replay). A profile that unfolds less trusts more — and the trust is named as the profile’s risk, not hidden. The exhaustive full-replay default is pricey, and is better as an option or a secondary setting than as the only way to open a log.</p>
+<p>At every step the admission rule is explicit (P2): each step admits only what it can verify — the byte gate, the header check, the preamble’s K, the derive check, the guards, the seal. Nothing is admitted on trust except what the profile names as trusted.</p>
+
+<h2>§7 · What if it fails</h2>
+<p>A refused entry takes a position: the refusal is recorded, the position counter advances, and the same digest gets the same receipt. The refusal is part of the log, not an absence from it.</p>
+
+<table>
+<tr><th>Code</th><th>Where</th><th>What it means</th></tr>
+<tr><td>302</td><td>Z1 / header</td><td>Time delta overflow — the gap does not fit in 14 bits.</td></tr>
+<tr><td>500</td><td>P5 · derive</td><td>A stored bit disagrees with the derived one.</td></tr>
+<tr><td>703</td><td>P7 · guards</td><td>Overdraw — or the book has nothing available (an empty book a typo stranded value in).</td></tr>
+<tr><td>705</td><td>P7 · guards</td><td>No authority over the target.</td></tr>
+<tr><td>203</td><td>Z3 · framing</td><td>A time anchor goes backwards.</td></tr>
+<tr><td>210 / 211 / 213</td><td>Z3 · genesis</td><td>First entry not GENESIS / second GENESIS / GENESIS policy pack missing a policy.</td></tr>
+<tr><td>611</td><td>P1 · bytes</td><td>Exact duplicate — the same entry already recorded.</td></tr>
+</table>
+
+<h2>§8 · Open points (to iterate on)</h2>
+<div class="open"><b>1. The exact argv form.</b> The narrative uses <code>add</code> for a transfer of half the balance. The real CLI syntax (flags vs a JSON entry) should be written in once it is settled — the path does not depend on it.</div>
+<div class="open"><b>2. The profile selection.</b> Which profile opens by default, and how the user selects one? The narrative assumes exhaustive; the fast and minimal profiles change §3 (what is replayed) and §6 (what is trusted).</div>
+<div class="open"><b>3. The O function.</b> §4 states the per-act O rule (accepted as the working O function). The 64-pair test exhibits it for the 64 (R, D, M, phase) cells and 16/64 coordinate pairs; the coordinate-grid test would cover the remaining 48.</div>
+<div class="open"><b>4. The root book.</b> §4 states the root book holds the first quantity at genesis, empties into the working books, and accumulates the counts. The exact key shape for the counts is open.</div>
+<div class="open"><b>5. Durability.</b> §4 notes no fsync, single-writer assumed, no locking. The launch contract should say what durability each profile promises.</div>
+<div class="open"><b>6. The construction failure.</b> §2 notes a law-check failure at construction has no refusal code (L0.1). The narrative should say what the CLI does then — the answer is part of the launch contract, not yet written.</div>
+
+<footer>
+Part of the launch-paths lab (<code>2026-12-03-stream-launch-paths-muse</code>), branch <code>lab/launch-vectors-muse</code>. Sources drawn by reference, never copied: the zone map (<code>notes/zone-map-001.md</code>, <code>traces/zones.csv</code>), the launch paths (<code>traces/launch-paths.csv</code>), the O probe and the 64-pair test, the unfoldment workshop (Q1–Q7). Working draft, 2026-12-03.
+</footer>
+
+</body>
+</html>
