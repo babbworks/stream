@@ -1,11 +1,12 @@
 {
   "experiment": "genero-work-cycle-001",
   "status": "synthetic domain calculus; not Stream reader conformance",
-  "trace_records": 20,
+  "trace_records": 21,
   "stages_without_confirmed_coordinate": [
     "Run attempt lifecycle",
     "Run active lifecycle",
-    "Digest and review"
+    "Digest package receipt",
+    "Digest package review"
   ],
   "checks": {
     "128_coordinate_round_trip": true,
@@ -20,6 +21,12 @@
     "execution_permission_does_not_grant_join": true,
     "arrival_binds_frozen_dispatch_and_exact_bytes": true,
     "tampered_arrival_refused": true,
+    "digest_receipt_binds_run_dispatch_bytes_and_typed_return": true,
+    "wrong_run_digest_refused": true,
+    "changed_return_payload_stales_digest_receipt": true,
+    "unsupported_return_schema_refused": true,
+    "review_binds_exact_digest_revision": true,
+    "digest_review_is_not_a_factual_truth_claim": true,
     "stage_binds_proposal_and_baseline": true,
     "stale_join_baseline_refused": true,
     "delivery_binds_artifact_destination_and_request": true,

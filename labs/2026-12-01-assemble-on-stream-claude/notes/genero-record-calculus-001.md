@@ -152,8 +152,28 @@ membership versus `may` permission). Thus membership does not imply authority,
 and permission is a distinct relationship to a specific execution. This is a
 candidate Genero mapping grounded in the source-described Assemble/Mach
 contract, not an owner-confirmed mapping of every Dispatch operation or a live
-Mach API result. Evidence `20261203T042007243823Z`; the composed 20-row trace
+Mach API result. Evidence `20261203T042007243823Z`; the earlier composed 20-row trace
 is in `experiments/assemble-map/traces/genero-work-cycle-001/`.
+
+### Digest receipt and review
+
+The Assemble worked-path note says MAKE verifies the returned package and
+records a separate package review; it calls for checking file bytes and typed
+returns, while distinguishing receipt validity from factual acceptance
+(`notes/release-note-model.md`). The full synthetic trace now represents those
+as two unpositioned records. The receipt binds the exact Run, frozen Dispatch,
+artifact bytes hash, typed-return hash, and schema version. The review binds
+the complete Digest hash and records `accepted-for-Join`, a downstream
+eligibility decision rather than a claim that every returned fact is true.
+Join's proposal hash must equal the reviewed Digest hash.
+
+The harness refuses a different Run, changed typed return, unsupported return
+schema, and review of a changed Digest. These are candidate service/Pack
+guards; the 128 table has not supplied a confirmed coordinate composition for
+Digest receipt or package review, so both remain unpositioned. It uses
+synthetic bytes and hashes and does not run MAKE or authenticate the reviewer.
+Current 21-row trace evidence: `20261203T042518039871Z` (the earlier Digest
+shape pass is retained as `20261203T042352743249Z`).
 
 P1's `acknowledges` remains an unpositioned evidence kind in the confirmed
 composition. The c10 row in P1 is the acknowledgement fact/carrier; the

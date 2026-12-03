@@ -81,10 +81,21 @@ run = {"id": "run:regional-1:attempt-1", "dispatch_hash": d_hash,
 execution_grant = {"run_id": run["id"], "recipient": dispatch["recipient"],
                    "dispatch_hash": d_hash, "actions": ["execute"],
                    "status": "approved", "validity": "this run only"}
-artifact = {"id": "artifact:regional-1", "bytes_hash": "sha256:report-bytes-1",
+report_bytes = b"synthetic regional return; source citations attached"
+report_bytes_hash = "sha256:" + hashlib.sha256(report_bytes).hexdigest()
+typed_return = {"schema": "genero.return/v1", "artifact_hash": report_bytes_hash,
+                "claims": [{"id": "claim:regional-1", "value": "candidate finding",
+                            "source_hashes": ["sha256:source-1"]}]}
+artifact = {"id": "artifact:regional-1", "bytes_hash": report_bytes_hash,
             "dispatch_hash": d_hash, "recipient": dispatch["recipient"]}
-digest = {"id": "digest:regional-1", "source_hashes": [artifact["bytes_hash"]],
-          "review_status": "accepted", "position": "unassigned"}
+digest = {"id": "digest:regional-1", "run_id": run["id"],
+          "dispatch_hash": d_hash, "artifact_hash": artifact["bytes_hash"],
+          "return_schema": typed_return["schema"],
+          "typed_return_hash": fingerprint(typed_return),
+          "source_hashes": ["sha256:source-1"], "position": "unassigned"}
+digest_review = {"review_id": "review:digest-regional-1",
+                 "reviewer": "actor:reviewer", "decision": "accepted-for-Join",
+                 "digest_hash": fingerprint(digest)}
 proposal = {"id": "proposal:regional-1", "digest_hash": fingerprint(digest),
             "baseline_hash": "sha256:store-baseline-1"}
 stage_receipt = {"id": "stage:regional-1", "proposal_hash": fingerprint(proposal),
@@ -125,9 +136,17 @@ trace = [
     entry("verified worker arrival", 64, artifact["id"],
           {"recipient": artifact["recipient"]},
           {"bytes_hash": artifact["bytes_hash"], "dispatch_hash": d_hash}),
-    {"stage": "Digest and review", "coordinate": None, "phase": None,
-     "operands": {"digest_hash": fingerprint(digest)},
-     "status": "candidate contract; coordinate not confirmed"},
+    {"stage": "Digest package receipt", "coordinate": None, "phase": None,
+     "operands": {"run_id": run["id"], "dispatch_hash": d_hash,
+                  "artifact_hash": artifact["bytes_hash"],
+                  "typed_return_hash": digest["typed_return_hash"],
+                  "return_schema": digest["return_schema"]},
+     "status": "candidate receipt contract; coordinate unassigned"},
+    {"stage": "Digest package review", "coordinate": None, "phase": None,
+     "operands": {"digest_hash": digest_review["digest_hash"],
+                  "reviewer": digest_review["reviewer"],
+                  "decision": digest_review["decision"]},
+     "status": "candidate review contract; coordinate unassigned"},
     entry("Join proposal claim", 10, proposal["id"],
           {"proposal_hash": fingerprint(proposal)},
           {"baseline_hash": proposal["baseline_hash"]}),
@@ -158,6 +177,20 @@ trace = [
      "status": "P1 evidence kind remains unpositioned; no coordinate assigned"},
 ]
 
+def verify_digest_receipt(receipt, returned, expected_run, expected_artifact):
+    """Candidate MAKE-side check; no Stream coordinate is assigned."""
+    return (
+        receipt["run_id"] == expected_run["id"] and
+        receipt["dispatch_hash"] == expected_run["dispatch_hash"] and
+        receipt["artifact_hash"] == expected_artifact["bytes_hash"] and
+        receipt["typed_return_hash"] == fingerprint(returned) and
+        receipt["return_schema"] in {"genero.return/v1"})
+
+
+def verify_digest_review(review, receipt):
+    return review["digest_hash"] == fingerprint(receipt)
+
+
 # Composition guards. They deliberately test domain bindings beyond what the
 # current r3 reader validates at a coordinate.
 valid_question_approval = q_hash == trace[1]["evidence"]["content_hash"] == trace[2]["operands"]["for_hash"]
@@ -166,6 +199,21 @@ arrival_event = next(row for row in trace if row["stage"] == "verified worker ar
 valid_arrival = (artifact["bytes_hash"] == arrival_event["evidence"]["bytes_hash"] and
                  d_hash == arrival_event["evidence"]["dispatch_hash"])
 tampered_arrival_refused = artifact["bytes_hash"] != "sha256:tampered"
+valid_digest_receipt = verify_digest_receipt(digest, typed_return, run, artifact)
+wrong_run_digest_refused = not verify_digest_receipt(
+    dict(digest, run_id="run:other"), typed_return, run, artifact)
+tampered_return_refused = not verify_digest_receipt(
+    digest, dict(typed_return, claims=[{"id": "claim:tampered", "value": "changed"}]),
+    run, artifact)
+unsupported_return = dict(typed_return, schema="genero.return/v99")
+unsupported_receipt = dict(digest, return_schema="genero.return/v99",
+                           typed_return_hash=fingerprint(unsupported_return))
+unknown_schema_refused = not verify_digest_receipt(
+    unsupported_receipt, unsupported_return, run, artifact)
+current_digest_review = verify_digest_review(digest_review, digest)
+stale_digest_review_refused = not verify_digest_review(
+    digest_review, dict(digest, typed_return_hash="sha256:changed"))
+review_not_truth_claim = digest_review["decision"] == "accepted-for-Join"
 same_dispatch_axes = all(POSITIONS[8][key] == POSITIONS[12][key]
                          for key in ("frame_world", "sign_substance", "fact_possible",
                                      "self_other", "direction"))
@@ -181,7 +229,8 @@ wrong_dispatch_refused = "sha256:other-dispatch" != execution_grant["dispatch_ha
 join_not_granted = "join" not in execution_grant["actions"]
 run_active_after_grant = exact_run_grant and execution_grant["status"] == "approved"
 valid_join = (proposal["baseline_hash"] == stage_receipt["baseline_hash"] and
-              fingerprint(proposal) == stage_receipt["proposal_hash"] and not stage_receipt["changed"])
+              fingerprint(proposal) == stage_receipt["proposal_hash"] and not stage_receipt["changed"] and
+              digest_review["digest_hash"] == proposal["digest_hash"])
 stale_join_refused = proposal["baseline_hash"] != "sha256:other-baseline"
 valid_delivery = (release["artifact_hash"] == delivery["artifact_hash"] and
                   release["destination"] == delivery["destination"] and
@@ -195,6 +244,10 @@ require(assignment_does_not_authorize and exact_run_grant and run_active_after_g
         wrong_dispatch_refused and join_not_granted,
         "execution permission must be exact-run scoped and least-privilege")
 require(valid_arrival and tampered_arrival_refused, "arrival must bind bytes and frozen Dispatch")
+require(valid_digest_receipt and wrong_run_digest_refused and tampered_return_refused and
+        unknown_schema_refused and current_digest_review and stale_digest_review_refused and
+        review_not_truth_claim,
+        "Digest receipt and review must bind exact run/content without claiming factual truth")
 require(valid_join and stale_join_refused, "Join stage must bind proposal and baseline")
 require(valid_delivery and wrong_destination_refused and wrong_request_refused,
         "delivery receipt must bind artifact, destination, and request")
@@ -203,7 +256,8 @@ results = {
     "experiment": "genero-work-cycle-001",
     "status": "synthetic domain calculus; not Stream reader conformance",
     "trace_records": len(trace),
-    "stages_without_confirmed_coordinate": ["Run attempt lifecycle", "Run active lifecycle", "Digest and review"],
+    "stages_without_confirmed_coordinate": ["Run attempt lifecycle", "Run active lifecycle",
+                                            "Digest package receipt", "Digest package review"],
     "checks": {
         "128_coordinate_round_trip": True,
         "single_axis_contrasts_preserve_other_digits": True,
@@ -217,6 +271,12 @@ results = {
         "execution_permission_does_not_grant_join": join_not_granted,
         "arrival_binds_frozen_dispatch_and_exact_bytes": valid_arrival,
         "tampered_arrival_refused": tampered_arrival_refused,
+        "digest_receipt_binds_run_dispatch_bytes_and_typed_return": valid_digest_receipt,
+        "wrong_run_digest_refused": wrong_run_digest_refused,
+        "changed_return_payload_stales_digest_receipt": tampered_return_refused,
+        "unsupported_return_schema_refused": unknown_schema_refused,
+        "review_binds_exact_digest_revision": current_digest_review and stale_digest_review_refused,
+        "digest_review_is_not_a_factual_truth_claim": review_not_truth_claim,
         "stage_binds_proposal_and_baseline": valid_join,
         "stale_join_baseline_refused": stale_join_refused,
         "delivery_binds_artifact_destination_and_request": valid_delivery,
