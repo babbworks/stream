@@ -635,3 +635,54 @@ never by copy.
   the model, not the world — the correspondence to the Python reader is
   checked by the 27 vectors, not by Lean. Follow-on work recorded
   (O function, conservation, fold/replay, full header codec, Mathlib).
+
+- 2026-12-03 (zone walkthrough for first activation — filed in
+  `notes/zone-walkthrough-first-activation-001.md`, journey-ordered
+  checklist, the zone-ordered record stays `notes/zone-map-001.md`):
+  Stage 1 Z0 Invocation (spawn, `-I` interpreter start, import graph,
+  argv dispatch `init`); Stage 2 Z1 Decode of the genesis request (byte
+  gate, header, canonical body, name folding — the pure zone); Stage 3
+  Z2 Construction (descriptor hash → K, 128 tables, 768-comparison
+  move-law check, operation laws, state init; F-Z2 law-check failure has
+  no refusal code, L0.1; Lean Phase 1 now proves the move laws and the
+  coordinate round-trip, so the construction math is proved not only
+  checked); Stage 4 the mark — GENESIS position 0, 1 unit of kind (S₀:
+  Struct L, Register empty, root book 1, Auth roots; 210/211/213);
+  Stage 5 the first `is` entries (Z3 replay now applies — preamble,
+  framing, batch grouping, per-line submit; kind "kind" self-parented,
+  kind "cross" a member of it; Q-Z2 the derive probe Z4.0); Stage 6 the
+  first `to` (first quantity placed; guards on the target; F-Z4.11 no
+  fsync, single-writer, no locking); Stage 7 the first `may` (first
+  grant; O by beneficiary `for`; 64-pair `may` cells 16/16); Stage 8
+  ready state (sealed and verified via Z5; the kernel is ready to create
+  new arbitrary logs — `init` repeatable with any name/roots/policy/time
+  source; Q-Z3 replay caching, Q-Z4 step.limit 708). Borders B0–B8 as
+  the disciplined checkpoints (B2 construction→replay is the one that
+  matters most for the launch contract). Granularity ladder L1–L7
+  (L2 is this walkthrough; L4 bit level is rock bottom for the design).
+- 2026-12-03 (Lean Phase 1 probe COMPLETE — subagent, commit `38f0131`,
+  not pushed; `notes/lean-probe-001.md`): elan installed, Lean 4.36.0
+  stable, Lake 5.0.0, core Lean only, no Mathlib. `lake build` exit 0
+  (verified by the parent by re-running the build, 10 jobs). 25 theorems,
+  no `sorry` anywhere (verified by `#print axioms`). Proved: the
+  coordinate (`c = 64F + 32S + 16M + 8O + 2R + D`, encode/decode
+  round-trip, bit views); the move laws (μ, ν, σ; the 8-element link
+  monoid; the continuation rule is exactly the monoid's image; 768
+  verified three ways — Lean count, Python test, formula 128×8 − 64×4;
+  widened 1536, double); phase as a separate 2-bit header field
+  (phase_independent: decoding a coordinate is unaffected by the phase
+  bits). Honest limit: `decide` theorems depend on no axioms or
+  `propext` only; `native_decide` theorems depend on `propext` plus a
+  per-theorem trust axiom (the compiled evaluation is trusted, not
+  kernel-checked); `monoid_closed` additionally on `Classical.choice`
+  and `Quot.sound`. Lean proves the model, not the world — the
+  correspondence to the Python reader is checked by the 27 vectors, not
+  by Lean; the derivation is not proved forced; the names are not proved
+  right. Design decisions recorded (lakefile.toml, ∀ inside the
+  proposition, `/- -/` comments, `List.eraseDups`, `native_decide` for
+  big computations, σ as `c &&& 111`, the legal mask corrected 104→102
+  by `native_decide` refuting the 768 count). Follow-on recorded in the
+  results note (O function, conservation, fold/replay, full 30-bit
+  header codec, Mathlib), not built. The probe's README entry landed in
+  the parent's commit `d88029a`; the subagent's commit `38f0131` holds
+  the Lean project (10 files) and the results note.
