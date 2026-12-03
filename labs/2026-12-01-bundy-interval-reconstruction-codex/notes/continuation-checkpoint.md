@@ -172,13 +172,19 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   prefix changes pair state; window/filter change measure selection. Current
   round-14 r3 still cannot support the illustrated durations. BQ-10/11/12/50
   link the result-basis distinctions; no method/API/cache choice is made.
+- `notes/bundy-result-status-and-freshness.md` separates target freshness,
+  scope completeness, visibility, semantic support and per-record disposition.
+  It audits the saved-view example: the prefix digest is still a placeholder,
+  expected durations use a historical time basis, and caller visibility is
+  not represented. A fresh result may remain unsupported. BQ-57 tracks the
+  open status vocabulary and numeric-display implications.
 
 ## Next slice
 
-Next, examine how saved views and live dashboards should communicate stale,
-partial and unsupported outputs when their prefix, evaluation instant or
-visibility scope changes. Keep UI and result contracts undecided; occurrence
-time and independent correctness evidence remain prerequisites.
+Next, compare these status dimensions with the common Reader result basis and
+identify which states Reader can supply versus which require Bundy semantic
+support. Keep UI/result contracts undecided; occurrence time and independent
+correctness evidence remain prerequisites.
 
 ## Continuity and limits
 
