@@ -150,8 +150,13 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   that stage grant for S1 production Store promotion is refused. Seven
   mutation/refusal cases; updated evidence `20261203T054035790210Z` (prior
   corrected pass `20261203T053649259116Z`; earlier five-case pass
-  `20261203T052854324541Z`). Phase is displayed separately and remains
-  unassigned in this fixture. Readable page:
+  `20261203T052854324541Z`). Phase is displayed separately from the position
+  bits. A source-grounded follow-up classifies the four c10/c12 grant and
+  attestation entries as proposed `instant` events; grant validity is a
+  separate authority window, and the isolated-bay service effect remains
+  unpositioned and unphased. Evidence runs `20261203T061003743248Z` and
+  `20261203T061013432981Z`; stable combined rerun:
+  `20261203T061231252746Z`. Readable page:
   `experiments/assemble-map/view/digest-join-composition.html` (built in
   `20261203T054047099791Z`). The fixtures are synthetic; no live Join, Store,
   Reader or Pack ran. Stream principal/owner mapping remains open.

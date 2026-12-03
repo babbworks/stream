@@ -33,10 +33,15 @@ def nature(c):
 
 
 def row(identifier, coordinate, recorder, actor, subject_owner, subject, operands, evidence):
+    phase_basis = {
+        10: "proposed instant: a discrete factual claim; v0.1b §5.7 says is sets or withdraws",
+        12: "proposed instant: a discrete grant; v0.1b §5.7 says may opens or closes a grant",
+    }.get(coordinate, "not assessed")
     return {"id": identifier, "coordinate": coordinate,
             "candidate_name": POSITIONS[coordinate]["proposed_name"],
             "nature": nature(coordinate), "recorder": recorder,
-            "phase": "unassigned in this probe",
+            "phase": "instant", "phase_status": "proposed",
+            "phase_basis": phase_basis,
             "actor": actor, "subject_owner": subject_owner, "subject": subject,
             "operands": operands, "evidence": evidence}
 
@@ -201,6 +206,9 @@ for label, call, expected in [
 # It carries no direct production Store write, no effect happens in this probe,
 # and S1 needs another grant tied to the exact stage result.
 records = [write_log_grant, record_for_grant, proposal_claim, stage_grant]
+require(all(r["phase"] == "instant" and r["phase_status"] == "proposed"
+            for r in records),
+        "phase must remain a separate, explicitly proposed field")
 (OUT / "records.jsonl").write_text("".join(
     json.dumps(item, sort_keys=True) + "\n" for item in records), encoding="utf-8")
 summary = {
@@ -222,7 +230,7 @@ summary = {
         "J1 c10 ATTEST and its c12 GRANT are distinct positions with their full bit-defined natures; the stage grant binds proposal and baseline hashes and is separate from the two recorder grants.",
         "J1 c12 permits only isolated-bay staging in this contract; production Store promotion is S1 and requires a separate c12 scope/grant.",
         "The proposal's planned writes remain proposals; no writes are executed by this fixture.",
-        "Phase is kept separate from F/S/M/O/R/D and remains unassigned in this probe."
+        "Phase is kept separate from F/S/M/O/R/D; discrete c10 claims and c12 grants carry proposed instant phase, not an assigned Stream implementation value."
     ]
 }
 (OUT / "results.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")

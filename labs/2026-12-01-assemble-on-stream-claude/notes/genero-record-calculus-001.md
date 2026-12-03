@@ -339,8 +339,38 @@ record-for rights. Corrected evidence:
 results are in `experiments/assemble-map/traces/digest-join-composition-001/`,
 with the fixture at `experiments/assemble-map/traces/digest_join_composition_test.py`.
 The earlier five-refusal pass remains `20261203T052854324541Z`.
-Phase is an independent header field; this focused probe deliberately leaves
-it unassigned instead of deriving it from any coordinate bit or candidate name.
+
+### Phase assessment for the Digest → Join composition
+
+Phase remains independent of F/S/M/O/R/D. The fixture now carries a separate
+`phase=instant` field, marked **proposed**, on each of its four positioned
+rows. This is a semantic classification for Genero, not a claim that the
+current 64-verb kernel implements the proposed 128-position table or its
+header layout. Stream v0.1b §3.1 defines phase separately from `c`; §5.7 says
+`is` sets or withdraws a property at an instant and `may` opens or closes a
+grant at an instant or end. For these new factual claims and grants, the
+candidate phase is instant.
+
+The 706/709 recorder grants and J1's stage grant each describe a discrete
+permission event. A grant's `valid` window constrains how long its authority
+is live; it does not make the grant entry itself a begin/end interval. The
+c10 proposal attestation is likewise a point claim about an exact proposal,
+not the duration of the human review process. If review duration matters, it
+belongs to a separately modelled activity; the attestation remains its own
+instant claim. The 128-table batch notes also suggest that a sample-phase c10
+could be called VERIFY. That is not this operation: these entries assert one
+decision, rather than record a repeated verification series.
+
+The actual isolated-bay staging effect remains a service boundary without a
+positioned Stream record in this fixture; it remains unphased. No phase is
+inferred from the verb label or coordinate bits. The trace stores
+`phase_status=proposed` and each row's source-based rationale so the proposal
+is visible apart from its bit-defined position. Final stable rerun:
+`20261203T061231252746Z` (composition plus HTML generation; exit 0 with no
+lab-file changes). Initial edit-and-build runs, whose output changed the lab,
+are retained as historical evidence:
+`20261203T061003743248Z` (composition) and `20261203T061013432981Z`
+(readable page).
 
 The result is a proposed-bay stage only. It carries no production Store-write
 authority and performs no write. S1 remains a distinct promotion contract
@@ -569,6 +599,12 @@ mutation or establish a broader storage threat model.
 - Stream published lab `2026-11-30-primitives-verbs-lineage-muse`: freshest
   full 128-position re-asking located so far; complete as a candidate table,
   open and not owner-adopted. `origin/main`'s DIGEST is older vocabulary.
+- Stream `spec/versions/v0.1b.md` §§3.1 and 5.7: current 64-verb phase
+  reference used to assess discrete claims and grants; it is not an
+  implementation of the proposed 128-position header.
+- Stream published 128-table candidate, `notes/verb-batch-4-11.md`: its c10
+  discussion names VERIFY as a possible sample-phase interpretation; this is
+  a candidate distinction, not an adopted phase mapping.
 - Stream `design/stream/authority-and-packs.md`, current Rust Pack code, and
   `docs/loom/README.md`: current hash-addressed declaration Packs and BIND
   adoption versus proposed Loom language/runtime.

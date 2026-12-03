@@ -11,7 +11,7 @@ records = [json.loads(line) for line in (DATA / "records.jsonl").read_text(encod
 rows = "\n".join(
     "<tr><td>c{}</td><td>{}</td><td>{}</td><td>{}</td><td><code>{}</code></td><td>{}</td><td><code>{}</code></td></tr>".format(
         row["coordinate"], escape(row["candidate_name"]), escape(" · ".join(row["nature"])),
-        escape(row["phase"]), escape(row["subject"]),
+        escape(row["phase"] + " (" + row.get("phase_status", "unassigned") + ")"), escape(row["subject"]),
         escape(json.dumps(row["operands"], sort_keys=True)),
         escape(json.dumps(row["evidence"], sort_keys=True))) for row in records)
 refusals = "\n".join(
@@ -41,7 +41,7 @@ ul.failures li{{padding:11px;background:#fff5f4;border:1px solid #efd1cf;border-
 .foot{{font-size:.85rem;border-top:1px solid var(--line);margin-top:28px;padding-top:16px}} @media(max-width:700px){{main{{padding:24px 14px}}.flow{{grid-template-columns:repeat(7,145px)}}}}
 </style></head><body><main>
 <div class="eyebrow">Genero · Stream record calculus</div><h1>Digest acceptance leads to a proposal, not a production write</h1>
-<p class="lede">This source-grounded synthetic example carries an accepted Digest into a proposal-only Join request, then separates Join review and scoped bay staging from production Store promotion. Phase is displayed separately from the six position bits and is unassigned in this probe.</p>
+<p class="lede">This source-grounded synthetic example carries an accepted Digest into a proposal-only Join request, then separates Join review and scoped bay staging from production Store promotion. Phase is displayed independently from the six position bits; the discrete grants and attestations carry a proposed instant phase.</p>
 <div class="legend"><span class="key candidate">Candidate placement from the proposed 128 table</span><span class="key confirmed">Owner-confirmed composition</span><span class="key service">Service handoff or effect boundary</span></div>
 <section class="flow" aria-label="Digest to production workflow">
 <article class="step cand"><small>Intake report</small><span class="position">c66 · JOURNAL</span><h3>Digest report</h3><p>Candidate: service actor owns its own report subject.</p></article>
@@ -54,6 +54,7 @@ ul.failures li{{padding:11px;background:#fff5f4;border:1px solid #efd1cf;border-
 </section>
 <div class="notice"><strong>Key distinction:</strong> accepting a Digest enables proposal generation. The c10+c12 J1 composition can authorize staging into an isolated bay. It does not provide S1 production Store authority.</div>
 <section class="panel"><h2>Two grants the recorder needs before an attributed claim</h2><p>When the native writer records a human review with <code>for</code> set to the authenticated reviewer, Stream's v0.1b authority rules require both:</p><ul><li><strong>709 · write right to this log</strong> — the service recorder may append here.</li><li><strong>706 · record for this actor</strong> — the service recorder may write on behalf of this reviewer.</li></ul><p>In the fixture each is a c12 GRANT with its own subject and scope. They are setup authority, separate from J1's later c12 permission to stage the exact proposal.</p></section>
+<section class="panel"><h2>Phase is a separate field</h2><p>The four positioned rows are proposed as <strong>instant</strong>: c10 ATTEST records one factual claim, and c12 GRANT records one grant. This follows the current v0.1b reference semantics (§3.1, §5.7), where <code>is</code> sets a property and <code>may</code> opens a grant. It does not derive phase from any F/S/M/O/R/D bit or from the proposed verb name.</p><p>A grant's validity window describes when authority is live; it does not make the grant record a begin/end interval. Begin/end should describe an operation that itself spans time, and sample a reading in a series. The isolated-bay stage is a service effect without a positioned Stream record here, so it remains unphased. This is a proposed classification for the Genero model, not a claim that the current 64-verb kernel implements the 128-position table.</p></section>
 <section class="panel"><h2>What the positioned rows carry</h2><div class="scroll"><table><thead><tr><th>Position</th><th>Name</th><th>Bit-defined nature</th><th>Phase</th><th>Subject</th><th>Operands</th><th>Evidence</th></tr></thead><tbody>{rows}</tbody></table></div></section>
 <section class="panel"><h2>Refusal cases</h2><p>The fixture refuses stale or unaccepted inputs, missing or mismatched stage scope, and reuse of staging permission for production.</p><ul class="failures">{refusals}</ul></section>
 <section class="panel"><h2>Evidence and limits</h2><p class="good">{escape(result['status'])} · {len(refusals)} refusal cases</p><p>{escape(result['scope'])}.</p><p>Both c66/c10 Digest placements remain candidates. The J1 c10+c12 pair is the owner-confirmed composition; this fixture checks its operand contract and bit nature, not a live Reader or Pack.</p></section>
