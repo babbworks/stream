@@ -178,13 +178,19 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   expected durations use a historical time basis, and caller visibility is
   not represented. A fresh result may remain unsupported. BQ-57 tracks the
   open status vocabulary and numeric-display implications.
+- `notes/bundy-reader-status-responsibility.md` maps current Reader evidence
+  (`n`, accepted items, item state, targets and refusals) to Reader-owned
+  replay claims and Bundy-owned eligibility, pairing, selection and measures.
+  Visibility and consumer target freshness are not exposed by current Reader
+  output; occurrence time is unsupported under round 14. BQ-57 captures this
+  division without choosing an API boundary.
 
 ## Next slice
 
-Next, compare these status dimensions with the common Reader result basis and
-identify which states Reader can supply versus which require Bundy semantic
-support. Keep UI/result contracts undecided; occurrence time and independent
-correctness evidence remain prerequisites.
+Next, review the saved-view descriptor for the minimum evidence needed to
+reproduce a supported result, keeping its current placeholder digest and
+historical time basis explicit. Keep UI/result contracts undecided;
+occurrence time and independent correctness evidence remain prerequisites.
 
 ## Continuity and limits
 

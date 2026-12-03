@@ -40,6 +40,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Bundy incremental dependency map](notes/bundy-incremental-dependency-map.md) — distinguishes append updates, moving windows and evaluation, and invalidation from corrections or visibility changes.
 - [Bundy dashboard query-basis walkthrough](notes/bundy-dashboard-query-basis-walkthrough.md) — hand-calculates what changes with a new close, a moving evaluation instant, a wider window and an actor filter.
 - [Bundy result status and freshness](notes/bundy-result-status-and-freshness.md) — separates target freshness, scope completeness, visibility, semantic support and per-record disposition.
+- [Reader versus Bundy status responsibility](notes/bundy-reader-status-responsibility.md) — maps current Reader evidence to lens-owned eligibility, pairing, selection and measure claims.
 - [Synthetic timing assumptions](notes/synthetic-timing-assumption-audit.md) — identifies why example times are rounded and which generator distributions are authored rather than empirically calibrated.
 
 ## What was done
