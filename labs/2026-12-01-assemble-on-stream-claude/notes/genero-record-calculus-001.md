@@ -293,16 +293,18 @@ and the Digest subject's owner in the Register. The fixture also does not
 decide whether an immutable Digest manifest earns JOURNAL's proposed
 standing-fact behavior, and it does not model a Stream Reader or Pack. Keep
 receipt/review unpositioned in the composed cycle until those actors and the
-candidate earning rules are reviewed. No c12 is inferred: acceptance only
-enables a proposal-mode Join request, not a Store write or factual acceptance
-of each return.
+candidate earning rules are reviewed. No J1 stage c12 is inferred: acceptance
+only enables a proposal-mode Join request, not authority to stage, write the
+Store or factually accept each return. Independent c12 grants that let the service
+write to Stream and record for the authenticated actor are recorder
+prerequisites, not authority to stage or promote business data.
 
-**Next work:** carry the source-verified Returns Console principal through an
-accepted Digest into the proposal-only Join request, then test J1's distinct
-c10 proposal claim and c12 stage grant against exact proposal and baseline
-hashes. Assert that staging authority does not imply S1 production Store-write
-authority. The Stream-side `rec`/`for` and subject-owner mapping remains a
-design question. Reader and View architecture stays deferred.
+**Next work:** resolve the Stream principal mapping for MAKE's configured
+`writer_host`/native writer and the Digest/Join owners in the Register; then
+decide the Pack/setup contract for the 706/709 recorder grants and keep them
+separate from J1/S1 business grants. Determine phase independently from all
+position bits, using the source events and current v0.1b phase rules. Reader
+and View architecture stays deferred.
 
 ### Digest → Join → staged bay → production boundary
 
