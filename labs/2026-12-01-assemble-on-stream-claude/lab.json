@@ -608,6 +608,14 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/authority-boundary-001.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/authority-boundary.html",
+      "how": "changes"
     }
   ]
 }

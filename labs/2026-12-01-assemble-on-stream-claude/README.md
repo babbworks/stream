@@ -86,6 +86,14 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   `notes/store-promotion-lifecycle-001.md` and runs
   `20261203T021953616561Z`, `20261203T022027045991Z`,
   `20261203T022031246063Z`.
+- Drafted ASM-004's authority options in
+  `experiments/assemble-map/notes/authority-boundary-001.md` and the linked
+  review page `view/authority-boundary.html`. It distinguishes a rebuildable
+  derived index, a coordination journal, and an authoritative consolidated
+  ledger; applies each to S1 and P1; and records the owner questions, source
+  gaps, and operational evidence needed before a writer moves. It makes no
+  authority or topology choice. The Assemble task register remains the status
+  authority; this draft is ready for review.
 - Preserve the D1 and hash-binding conflicts as owner decisions; do not edit
   `notes/gaps-001.md`'s original owner-confirmed resolutions to hide them.
 
@@ -93,12 +101,12 @@ What would Assemble's services record in Stream logs, how much would that be, wh
 
 The present investigation closes when the owner can review the native architecture map, confirmed composition register, source-backed seam probes, volume formulas, and paired topology trace together. It does not choose a log topology or claim a production Stream deployment.
 
-The Assemble repository's task register remains the authority for project status. The lab now contains the comparative ASM-003 evidence and authority-decision input, but this does not itself change the register. ASM-002 and ASM-005 still have work beyond this study; ASM-004 through ASM-007 remain subsequent work.
+The Assemble repository's task register remains the authority for project status. This lab now has a reviewable ASM-003 comparison and an ASM-004 authority-options brief; neither changes the register or makes an owner decision. The current review package is source-grounded but still identifies the open evidence below.
 
 1. **ASM-007 — finish source completeness.** Check remote-only and other-machine records without importing native or personal data. This pass fetched Assemble `main` (`6582fd6`) and `study/stream-reader` (`0de5399`), and Stream `main` (`0a26d6c`). The imported Assemble source remains the same; the new main commit records ASM-001 completion. Keep exact revisions and distinguish source claims from implementation checks.
 2. **ASM-002 — reconcile semantics and service contracts.** Complete the coverage/enforcement gap matrix and both lifecycle experiments. Use the six owner-confirmed coordinate compositions as typed relationships with separate phase, operands, authority, evidence and domain transition rules. Keep the 64 verbs as history; test the 128 combinations themselves. The Round 14 r3 reader now directly accepts the P1 c64→c10 `acknowledges` test, but directly rejects D1's confirmed c64 + `records` link and does not enforce Q2/J1 hash scope; these remain visible review/Pack contract gaps. A Publish effect still does not exist.
-3. **ASM-003 — compare log topologies under failure.** Expand the paired trace into the proposed lifecycle under one shared log and grouped/owner-scoped logs. Include causal cuts, duplicate and out-of-order delivery, coordinator crash, unavailable service, effect committed before acknowledgement, replay, revoked authority, schema changes and partial access. Compare coordination and resultant views; include the newly refreshed formula model and any measured workflow sample. Event count alone cannot choose a topology.
-4. **ASM-004 — prepare the authority decision for the owner.** After the topology evidence, distinguish a rebuildable derived index, a coordination journal, and an authoritative consolidated ledger. State failure, conflict, ordering, recovery and writer-ownership consequences. Preserve native writers until the owner decides.
-5. **ASM-005 — specify Reader and View Pack with Sitesical.** Test a declaration-driven application/view path. Specify projections, navigation, freshness, provenance, permission-dependent visibility, forms/actions, command routing to owning services, errors and compatible model/kernel versions. Treat Muse's unmerged time-series Reader-demand analysis (`75e6147`) as a candidate input to projection needs, not a current standard requirement.
-6. **ASM-006 — define the Stream adapter and Autos boundary.** Name source-model versus adapter-output responsibilities, compatibility behavior, kernel/service installation, model activation and authority assignment. Defer integration until a compatible Stream version is ready.
+3. **ASM-003 — topology under failure.** The lab now compares ten failure cases and identifies the conditions that distinguish shared from grouped/owner-scoped logs. It does not choose a topology. A representative measured workflow, append concurrency, durability, availability and restore evidence remain open.
+4. **ASM-004 — authority decision.** The lab now has a three-option decision brief and a readable page. Owner decisions remain open: which record classes Stream may own, what readers should show during disagreement, and what operational evidence is required before a writer changes.
+5. **ASM-005 — Reader and View Pack with Sitesical.** Test a declaration-driven application/view path. Specify projections, navigation, freshness, provenance, permission-dependent visibility, forms/actions, command routing to owning services, errors and compatible model/kernel versions. Treat Muse's unmerged time-series Reader-demand analysis (`75e6147`) as a candidate input to projection needs, not a current standard requirement.
+6. **ASM-006 — Stream adapter and Autos boundary.** Name source-model versus adapter-output responsibilities, compatibility behavior, kernel/service installation, model activation and authority assignment. Defer integration until a compatible Stream version is ready.
 7. **Owner review and reversible pilot.** Present the evidence and decision points before selecting one or several production logs, changing master-record authority, or moving service writes. If approved later, pilot a bounded workflow with a rollback and reconciliation path; keep that deployment decision outside this investigation.

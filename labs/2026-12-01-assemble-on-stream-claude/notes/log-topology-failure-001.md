@@ -187,7 +187,10 @@ it, in the order they bite:
    topology must guarantee: a derived index can be rebuilt from scoped
    logs and tolerates dangling references; an authoritative ledger cannot
    tolerate a reader seeing an effect without its grant. The topology
-   choice follows the authority decision, not the other way round.
+   choice follows the authority decision, not the other way round. The
+   separate options brief is now `experiments/assemble-map/notes/authority-boundary-001.md`
+   with a linked browser view at `experiments/assemble-map/view/authority-boundary.html`;
+   it prepares the question but does not select an option.
 
 ## 7. Limits and what remains open
 
