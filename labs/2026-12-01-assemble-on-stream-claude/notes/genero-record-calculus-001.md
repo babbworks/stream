@@ -285,6 +285,12 @@ contract is tied to the exact native actors and the candidate earning rules
 are reviewed. No c12 is inferred: acceptance only enables a proposal-mode
 Join request, not a Store write or factual acceptance of each return.
 
+**Next work:** map the actual MAKE service and human reviewer identities onto
+Stream `rec` and `for`, including where authenticated reviewer identity enters
+the native call path; then extend the fixture through accepted Digest →
+proposal-only Join request and assert that no Store write authority follows.
+Reader and View architecture stays deferred.
+
 The full trace then carries Publish through the uncertain external-effect
 boundary: the c12 grant scopes the destination, artifact hash, and request
 identity; the service records the stable key and payload hash; a simulated

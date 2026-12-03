@@ -138,6 +138,9 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   authenticate the reviewer. Both positions remain candidates, not
   assignments; corrected evidence `20261203T052101397692Z` (the earlier
   pass is retained as a less explicit fixture).
+  Next: trace authenticated reviewer identity into Stream's `for` actor, then
+  compose accepted Digest into proposal-only Join and verify it grants no
+  Store write authority. Reader and View architecture remains deferred.
   Publish's c12 grant now leads into an unpositioned
   retry protocol: the simulated provider applies once, loses its reply,
   recovers the same receipt after restart, and that receipt flows into c64
