@@ -139,6 +139,11 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   earlier trace evidence is `20261203T034715686856Z`. The first harness run
   (`20261203T034655428623Z`) failed because the test supplied axis weights
   instead of axis values; the corrected coordinate fixture passed.
+- Strengthened the full-cycle harness to decode F/S/M/O/R/D directly from each
+  positioned record's coordinate and assert all six header facets match. This
+  checks the bit nature on the actual composed rows as well as the complete
+  128-coordinate round trip; it does not establish that candidate prose
+  semantically earns those facets. Evidence: `20261203T045314258211Z`.
 - Rendered the 26-step Genero trace as a self-contained HTML workflow diagram
   and searchable event table at `experiments/assemble-map/view/genero-work-cycle.html`.
   It labels candidate names/verdicts beside the six encoded header facets and

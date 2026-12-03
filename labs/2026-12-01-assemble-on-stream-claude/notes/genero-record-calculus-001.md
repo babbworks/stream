@@ -67,6 +67,13 @@ prove that. Phase remains separate from these six axes. This preserves the
 user's explicit requirement that the 128 positions remain the primary
 calculus for Genero.
 
+The 26-row synthetic work-cycle now independently decodes the header facets
+from each positioned coordinate and asserts that each trace row preserves
+all six exact values, in addition to checking the 128-coordinate round trip
+and the candidate label/verdict. This is a structural invariant test; it
+does not prove that the proposed earning prose or a real workflow behavior
+semantically earns those facets. Evidence: `20261203T045314258211Z`.
+
 Across the 13 positioned rows in the six owner-confirmed Assemble compositions,
 the candidate vocabulary aligns as follows: 10 `Agree`, 1 `Fills open`, and 2
 `Split`. c2 CREATE, c10 ATTEST, c12 GRANT, c64 CAPTURE, and c72 JOIN are all

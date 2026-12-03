@@ -272,6 +272,34 @@ require(all(row.get("candidate_name") == POSITIONS[row["coordinate"]]["proposed_
             for row in trace if row.get("coordinate") is not None),
         "each positioned trace row must retain its exact 128-table candidate label and verdict")
 
+HEADER_VALUES = {
+    "F": ("frame", "world"),
+    "S": ("sign", "substance"),
+    "M": ("fact", "possible"),
+    "O": ("self", "other"),
+    "R": ("in", "is", "may", "to"),
+    "D": ("into", "out of"),
+}
+
+
+def header_for_coordinate(coordinate):
+    return {
+        "F": HEADER_VALUES["F"][(coordinate >> 6) & 1],
+        "S": HEADER_VALUES["S"][(coordinate >> 5) & 1],
+        "M": HEADER_VALUES["M"][(coordinate >> 4) & 1],
+        "O": HEADER_VALUES["O"][(coordinate >> 3) & 1],
+        "R": HEADER_VALUES["R"][(coordinate >> 1) & 3],
+        "D": HEADER_VALUES["D"][coordinate & 1],
+    }
+
+
+positioned_trace_nature_valid = all(
+    row["header"] == header_for_coordinate(row["coordinate"])
+    for row in trace if row.get("coordinate") is not None
+)
+require(positioned_trace_nature_valid,
+        "each positioned work-cycle row must preserve its complete bit-derived header nature")
+
 def verify_digest_receipt(receipt, returned, expected_run, expected_artifact):
     """Candidate MAKE-side check; no Stream coordinate is assigned."""
     return (
@@ -385,6 +413,7 @@ results = {
     "checks": {
         "128_coordinate_round_trip": True,
         "positioned_rows_keep_exact_candidate_name_and_verdict": True,
+        "positioned_work_cycle_rows_preserve_all_header_axes": positioned_trace_nature_valid,
         "single_axis_contrasts_preserve_other_digits": True,
         "question_claim_and_grant_bind_same_revision_hash": valid_question_approval,
         "changed_question_revision_stales_approval": stale_question_refused,

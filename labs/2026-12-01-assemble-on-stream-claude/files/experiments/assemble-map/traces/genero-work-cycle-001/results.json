@@ -15,6 +15,7 @@
   "checks": {
     "128_coordinate_round_trip": true,
     "positioned_rows_keep_exact_candidate_name_and_verdict": true,
+    "positioned_work_cycle_rows_preserve_all_header_axes": true,
     "single_axis_contrasts_preserve_other_digits": true,
     "question_claim_and_grant_bind_same_revision_hash": true,
     "changed_question_revision_stales_approval": true,
