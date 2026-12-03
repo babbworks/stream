@@ -126,7 +126,11 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   models a committed Store DB effect followed by a lost Stream report; stable
   Store history repairs c72 then c3 without duplicates, with CSV/Git sync
   remaining a separate retryable step. This is a domain harness, not Stream
-  Reader conformance or a real external effect. Current evidence:
+  Reader conformance or a real external effect.
+  Each positioned row also carries the exact candidate name and verdict from
+  the fresh 128 table, beside its bit-derived F/S/M/O/R/D nature. The names
+  remain proposed labels, not adopted semantics. Latest evidence:
+  `20261203T043330322446Z`; prior promotion-recovery pass:
   `20261203T043109705394Z`; prior Publish-recovery pass:
   `20261203T042744584346Z`; prior Digest-bound pass:
   `20261203T042518039871Z`; initial Digest-bound pass:

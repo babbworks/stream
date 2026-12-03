@@ -194,8 +194,15 @@ changed plan conflicts, and CSV/Git sync completes separately. This follows
 the S1 recovery experiment's protocol and keeps all external actions and
 lifecycle markers unpositioned.
 
-Current 26-row trace evidence: `20261203T043109705394Z` (prior Publish
-recovery pass: `20261203T042744584346Z`; prior Digest-bound pass:
+Each positioned row now carries its exact candidate name and verdict from the
+reconciled `positions-128.csv` beside the six bit-derived header facets. This
+makes the current proposal vocabulary visible in the composition without
+turning an open name into an adopted operation definition. The underlying
+published table remains `2026-11-30-primitives-verbs-lineage-muse`.
+
+Current 26-row trace evidence: `20261203T043330322446Z` (prior promotion
+recovery pass: `20261203T043109705394Z`; prior Publish recovery pass:
+`20261203T042744584346Z`; prior Digest-bound pass:
 `20261203T042518039871Z`; initial Digest-shape pass:
 `20261203T042352743249Z`).
 

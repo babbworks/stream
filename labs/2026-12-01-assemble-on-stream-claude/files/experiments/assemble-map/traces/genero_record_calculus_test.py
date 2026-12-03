@@ -36,6 +36,8 @@ def fingerprint(value):
 def entry(stage, coordinate, subject, operands, evidence, phase=None):
     row = POSITIONS[coordinate]
     return {"stage": stage, "coordinate": coordinate,
+            "candidate_name": row["proposed_name"],
+            "candidate_verdict": row["verdict"],
             "header": {"F": row["frame_world"], "S": row["sign_substance"],
                        "M": row["fact_possible"], "O": row["self_other"],
                        "R": row["relation"], "D": row["direction"]},
@@ -265,6 +267,11 @@ trace = [
      "status": "P1 evidence kind remains unpositioned; no coordinate assigned"},
 ]
 
+require(all(row.get("candidate_name") == POSITIONS[row["coordinate"]]["proposed_name"] and
+            row.get("candidate_verdict") == POSITIONS[row["coordinate"]]["verdict"]
+            for row in trace if row.get("coordinate") is not None),
+        "each positioned trace row must retain its exact 128-table candidate label and verdict")
+
 def verify_digest_receipt(receipt, returned, expected_run, expected_artifact):
     """Candidate MAKE-side check; no Stream coordinate is assigned."""
     return (
@@ -368,6 +375,8 @@ require(promotion_recovery_valid and changed_promotion_conflicts,
 results = {
     "experiment": "genero-work-cycle-001",
     "status": "synthetic domain calculus; not Stream reader conformance",
+    "candidate_table_source": "2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-127.html",
+    "candidate_table_status": "published proposal; open and not owner-adopted",
     "trace_records": len(trace),
     "stages_without_confirmed_coordinate": ["Run attempt lifecycle", "Run active lifecycle",
                                             "Digest package receipt", "Digest package review",
@@ -375,6 +384,7 @@ results = {
                                             "Store effect and export recovery"],
     "checks": {
         "128_coordinate_round_trip": True,
+        "positioned_rows_keep_exact_candidate_name_and_verdict": True,
         "single_axis_contrasts_preserve_other_digits": True,
         "question_claim_and_grant_bind_same_revision_hash": valid_question_approval,
         "changed_question_revision_stales_approval": stale_question_refused,

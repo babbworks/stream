@@ -1,6 +1,8 @@
 {
   "experiment": "genero-work-cycle-001",
   "status": "synthetic domain calculus; not Stream reader conformance",
+  "candidate_table_source": "2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-127.html",
+  "candidate_table_status": "published proposal; open and not owner-adopted",
   "trace_records": 26,
   "stages_without_confirmed_coordinate": [
     "Run attempt lifecycle",
@@ -12,6 +14,7 @@
   ],
   "checks": {
     "128_coordinate_round_trip": true,
+    "positioned_rows_keep_exact_candidate_name_and_verdict": true,
     "single_axis_contrasts_preserve_other_digits": true,
     "question_claim_and_grant_bind_same_revision_hash": true,
     "changed_question_revision_stales_approval": true,
