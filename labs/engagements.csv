@@ -59,6 +59,12 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish_receipt_test.py,tests
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish-receipt-001/records.jsonl,demonstrates
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/publish-receipt-001/results.json,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log_topology_failure_test.py,tests
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-failure-002/records.jsonl,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-failure-002/results.json,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log_topology_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/store_promotion_lifecycle_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:reader/python/stream01b/logfile.py,uses
 2026-12-01-assemble-on-stream-claude,file:design/register/authors.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/assemble-128-crosswalk.csv,changes
@@ -104,7 +110,6 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-failure-002/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-volume-001.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log_topology_failure_test.py,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log_topology_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/position-enforcement-001.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/positions-128.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/preparation-matrix-001/preparation-matrix-records.jsonl,changes
@@ -132,7 +137,6 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/seams-002/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/store-promotion-lifecycle-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/store-promotion-lifecycle-001/results.json,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/store_promotion_lifecycle_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/authorization.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/build.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/bundle-promotion.html,changes
@@ -159,9 +163,6 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/README.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/index.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/serve.py,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log_topology_failure_test.py,tests
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-failure-002/records.jsonl,demonstrates
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-failure-002/results.json,demonstrates
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/HARDENING.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/README.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/tests/test_laws.py,changes
