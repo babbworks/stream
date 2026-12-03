@@ -511,3 +511,11 @@ never by copy.
   weeks of work, not a systems language); launch connection (P5 — law
   checks move from every launch to build time). Open: a probe (formalize
   the move laws + the 128) or a sidebar to keep in mind.
+
+- 2026-12-03 (O rule ACCEPTED as the working O function — filed in
+  `notes/o-rule-accepted-001.md`; owner decision, working decision not
+  spec adoption): the per-act O rule from the O probe is the working O
+  function; Q5 settled (a grant's O is set by the beneficiary `for`);
+  the O rule's correctness is not settled (20/20 confirms satisfiability,
+  not truth); the 64-pair earn-its-bit test is the next step
+  (owner-directed); spec adoption is separate work, not decided.
