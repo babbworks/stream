@@ -28,23 +28,25 @@ def nature(c):
             row["self_other"], row["relation"], row["direction"])
 
 
-def digest_report(*, writer, subject_owner, digest_id, digest_hash, run_id,
+def digest_report(*, recorder, actor, subject_owner, digest_id, digest_hash, run_id,
                   dispatch_hash, returned_hash, schema):
-    # c66 JOURNAL's proposed O=self nature is represented explicitly by
-    # making the service that writes its intake report its subject owner.
-    if writer != subject_owner:
-        raise ValueError("c66 requires recorder to own the reported subject")
-    return {"id": digest_id, "coordinate": 66, "writer": writer,
+    # Stream defines O from actor = for, else rec, compared with owner(s).
+    # A service-authored self fact has the service as both actor and owner;
+    # the recorder can be represented separately from that actor.
+    if actor != subject_owner:
+        raise ValueError("c66 requires actor to own the reported subject")
+    return {"id": digest_id, "coordinate": 66, "recorder": recorder,
+            "actor": actor,
             "subject_owner": subject_owner, "digest_hash": digest_hash,
             "run_id": run_id, "dispatch_hash": dispatch_hash,
             "returned_hash": returned_hash, "schema": schema}
 
 
-def review_claim(*, review_id, reviewer, reviewer_authenticated, subject_owner,
+def review_claim(*, review_id, recorder, actor, reviewer_authenticated, subject_owner,
                  digest, reviewed_hash, decision, reason_code=""):
     if not reviewer_authenticated:
         raise ValueError("reviewer identity is not authenticated")
-    if reviewer == subject_owner:
+    if actor == subject_owner:
         raise ValueError("c10 requires an other-owned subject")
     if reviewed_hash != digest["digest_hash"]:
         raise ValueError("reviewed Digest hash does not match the subject")
@@ -52,7 +54,8 @@ def review_claim(*, review_id, reviewer, reviewer_authenticated, subject_owner,
         raise ValueError("unsupported Digest decision")
     if decision in {"rework", "reject"} and not reason_code:
         raise ValueError("rework and reject require a reason")
-    return {"id": review_id, "coordinate": 10, "reviewer": reviewer,
+    return {"id": review_id, "coordinate": 10, "recorder": recorder,
+            "actor": actor,
             "reviewer_authenticated": reviewer_authenticated,
             "subject_owner": subject_owner, "subject": digest["id"],
             "reviewed_hash": reviewed_hash, "decision": decision,
@@ -72,7 +75,8 @@ require(nature(66) == ("world", "sign", "fact", "self", "is", "into"),
 require(nature(10) == ("frame", "sign", "fact", "other", "is", "into"),
         "c10 must retain its full bit-defined header nature")
 
-digest = digest_report(writer="service:make", subject_owner="service:make",
+digest = digest_report(recorder="service:make", actor="service:make",
+                       subject_owner="service:make",
                        digest_id="digest:attempt-1", digest_hash="sha256:digest-1",
                        run_id="mach-run:1", dispatch_hash="sha256:dispatch-1",
                        returned_hash="sha256:return-1", schema="typed-return/v1")
@@ -80,7 +84,8 @@ digest = digest_report(writer="service:make", subject_owner="service:make",
 # The review attests the Digest's exact bytes. The decision is an operand;
 # c10 remains the claim position for every valid disposition. It does not
 # itself cause the follow-on proposal or an external write.
-reviews = [review_claim(review_id=f"review:{decision}", reviewer="person:operator",
+reviews = [review_claim(review_id=f"review:{decision}", recorder="service:make",
+                        actor="person:operator",
                         reviewer_authenticated=True, subject_owner="service:make",
                         digest=digest, reviewed_hash=digest["digest_hash"],
                         decision=decision,
@@ -91,11 +96,12 @@ reviews = [review_claim(review_id=f"review:{decision}", reviewer="person:operato
 refusals = []
 for label, args, expected in [
     ("unauthenticated reviewer", {"reviewer_authenticated": False}, "not authenticated"),
-    ("self-review violates O=other", {"reviewer": "service:make"}, "other-owned"),
+    ("self-review violates O=other", {"actor": "service:make"}, "other-owned"),
     ("changed reviewed bytes", {"reviewed_hash": "sha256:changed"}, "does not match"),
     ("reject without reason", {"decision": "reject", "reason_code": ""}, "require a reason"),
 ]:
-    kwargs = dict(review_id="review:mutant", reviewer="person:operator",
+    kwargs = dict(review_id="review:mutant", recorder="service:make",
+                  actor="person:operator",
                   reviewer_authenticated=True, subject_owner="service:make",
                   digest=digest, reviewed_hash=digest["digest_hash"],
                   decision="accept", reason_code="")
@@ -109,16 +115,17 @@ for label, args, expected in [
         raise AssertionError(f"{label}: invalid review was accepted")
 
 try:
-    digest_report(writer="service:other", subject_owner="service:make",
+    digest_report(recorder="service:other", actor="service:other",
+                  subject_owner="service:make",
                   digest_id="digest:wrong-writer", digest_hash="sha256:x",
                   run_id="mach-run:1", dispatch_hash="sha256:dispatch-1",
                   returned_hash="sha256:return-1", schema="typed-return/v1")
 except ValueError as exc:
-    require("recorder to own" in str(exc), "wrong c66 writer refused for ownership")
-    refusals.append({"case": "c66 writer is not subject owner", "result": "refused",
+    require("actor to own" in str(exc), "wrong c66 actor refused for ownership")
+    refusals.append({"case": "c66 actor is not subject owner", "result": "refused",
                      "reason": str(exc)})
 else:
-    raise AssertionError("c66 candidate accepted a subject with a different owner")
+    raise AssertionError("c66 candidate accepted an actor distinct from subject owner")
 
 rows = [claim(digest), *(claim(row) for row in reviews)]
 (OUT / "records.jsonl").write_text("".join(json.dumps(row, sort_keys=True) + "\n"
@@ -130,8 +137,8 @@ result = {
     "review_decisions": [row["decision"] for row in reviews],
     "refusal_count": len(refusals), "refusals": refusals,
     "interpretation": [
-        "c66 fits only when the reporting writer owns the reported Digest/intake fact; immutable receipt semantics still need an earning-rule decision.",
-        "c10 fits only when the reviewer is authenticated and distinct from the subject owner; MAKE's current function accepts a reviewer string but does not authenticate it here.",
+        "c66 fits only when the entry actor (for, else rec) owns the reported Digest/intake fact; immutable receipt semantics still need an earning-rule decision.",
+        "c10 fits only when the reviewer actor (for, else rec) is authenticated and distinct from the subject owner; MAKE's current function accepts a reviewer string but does not authenticate it here.",
         "accept/rework/reject remain decision operands; none alone grants Join writes or factual truth.",
         "The test checks that candidate names do not override their bit-defined nature."
     ]

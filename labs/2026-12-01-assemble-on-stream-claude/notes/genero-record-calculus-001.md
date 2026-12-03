@@ -257,15 +257,20 @@ proposal-only Join request; it does not approve individual facts or grant
 Store writes, so this source does not justify adding c12 GRANT to the review
 composition.
 
-The operand-level fixture supplies explicit recorder, subject owner,
-authenticated reviewer, exact evidence hash, and outcome. It finds that c66's
-`self` bit requires the reporting service to own the Digest subject; c10's
-`other` bit requires the authenticated reviewer to differ from that owner.
-Accept, rework, and reject all pass the candidate c10 shape as attributed
-review claims, with required reasons on rework/reject kept as decision
-operands. Five mutations refuse: unauthenticated reviewer, self-review,
-changed Digest bytes, reasonless rejection, and c66 writer not equal to owner.
-Evidence: `20261203T051822930731Z`; records and results are in
+The operand-level fixture supplies `rec`, `for`/actor, subject owner,
+authenticated reviewer, exact evidence hash, and outcome. The Stream kernel
+defines actor as `for`, else `rec`, and O as whether `owner(s) != actor`
+(`spec/versions/v0.1b.md` §5.2; owner decision d-029). Thus c66's `self` bit
+requires the actor performing the Digest report to own its subject; c10's
+`other` bit requires the review actor to differ from that owner. Recorder and
+actor are represented separately in the fixture. Accept, rework, and reject
+all pass the candidate c10 shape as attributed review claims, with required
+reasons on rework/reject kept as decision operands. Five mutations refuse:
+unauthenticated reviewer, self-review, changed Digest bytes, reasonless
+rejection, and c66 actor not equal to owner. The first fixture pass
+(`20261203T051822930731Z`) tested the comparisons without explicit `rec` and
+actor fields; the corrected, spec-grounded pass is
+`20261203T052101397692Z`. Records and results are in
 `experiments/assemble-map/traces/digest-review-position-001/`, with the
 fixture at `experiments/assemble-map/traces/digest_review_position_test.py`.
 

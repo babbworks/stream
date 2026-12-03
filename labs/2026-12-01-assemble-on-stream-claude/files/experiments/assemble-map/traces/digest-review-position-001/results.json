@@ -47,14 +47,14 @@
       "reason": "rework and reject require a reason"
     },
     {
-      "case": "c66 writer is not subject owner",
+      "case": "c66 actor is not subject owner",
       "result": "refused",
-      "reason": "c66 requires recorder to own the reported subject"
+      "reason": "c66 requires actor to own the reported subject"
     }
   ],
   "interpretation": [
-    "c66 fits only when the reporting writer owns the reported Digest/intake fact; immutable receipt semantics still need an earning-rule decision.",
-    "c10 fits only when the reviewer is authenticated and distinct from the subject owner; MAKE's current function accepts a reviewer string but does not authenticate it here.",
+    "c66 fits only when the entry actor (for, else rec) owns the reported Digest/intake fact; immutable receipt semantics still need an earning-rule decision.",
+    "c10 fits only when the reviewer actor (for, else rec) is authenticated and distinct from the subject owner; MAKE's current function accepts a reviewer string but does not authenticate it here.",
     "accept/rework/reject remain decision operands; none alone grants Join writes or factual truth.",
     "The test checks that candidate names do not override their bit-defined nature."
   ]
