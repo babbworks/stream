@@ -144,15 +144,21 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   Running the current round-14 reader instead yields zero durations because
   its authority `Item.time` does not expose occurrence time. BQ-56 now
   captures this constraint explicitly.
+- `notes/bundy-coverage-contract-status.md` carries the coverage ladder into
+  the Reader contract. Structural source/replay/eligibility/pairing counts
+  can be exact for a complete supplied fixture and pinned interpretation;
+  per-entry time-window selection and duration measures are unsupported on
+  round-14 r3, and caller-global counts remain unknown without a visibility
+  basis. BQ-55 now captures that split; no result API or cache policy chosen.
 
 ## Next slice
 
-Next, return to the Reader–Lens contract: compare exact/partial/unsupported
-coverage with the compact result basis, including visibility-sensitive
-counts. Keep timing-profile work at the design-question level until the
-occurrence-time contract is defined; the existing measurements are historical
-adapter output, not round-14-compatible results. Do not generate or
-recalibrate data until that design is clear.
+Next, compare the result-basis requirements with compact/paged detail delivery
+and test the reasoning against one visibility-limited hypothetical. Keep
+timing-profile work at the design-question level until the occurrence-time
+contract is defined; existing measurements are historical adapter output,
+not round-14-compatible results. Do not generate or recalibrate data until
+that design is clear.
 
 ## Continuity and limits
 
