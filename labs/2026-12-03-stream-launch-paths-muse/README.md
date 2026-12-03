@@ -745,3 +745,38 @@ never by copy.
   (not yet selected): rework Lean to the new order and/or update the
   zone map's Z2; the mechanism is now settled, so the rework no longer
   risks encoding a guess.
+
+- 2026-12-03 (chain items 2–4 analyzed — filed in
+  `notes/chain-2-4-operations-monoid-steps-001.md`, grounded in
+  `reader/python/stream01b/kernel.py` and
+  `kernel/v0.1c/tests/test_laws.py`): taking 2–4 as the chain's items
+  2–4 (the operations, the monoid, the steps). The distinction: a coded
+  calculation is a function (run per entry or per construction, then
+  discarded); a live cached result is a value (computed once, stored,
+  carried forward and used). Overall fact: in the current kernel,
+  *nothing* is cached across commands except the log file (and the
+  descriptor) — the folded state, the tables, the chain and the trace
+  are within-command live results, rebuilt by replay on the next
+  command. Item 2 (operations): coded — `_check_operation_laws` (the
+  four laws on toy data, at construction), the derive (P5, per entry),
+  the guards `_holds`/`_grant_live` (P7, per entry), `_apply` (P8, the
+  four state updates, per accepted entry), `_resolve`/`_ensure_kind`
+  (P4, per new name); cached — `books`, `reg`, `members`, `grants`,
+  `sym`, `items`, `chain`, `time` (the folded state, within-command).
+  Item 3 (monoid): coded — `_check_move_laws` (six relations over 128
+  c, 768 comparisons, at construction) and the continuation bitmask
+  `d & ~CONTINUATION_BITS` (P6, per cited entry); cached — **none in
+  the kernel** (the monoid and the 768-pair image are not built or
+  cached — implicit; the cached form lives in the law tests
+  (`image`/`rule` sets) and in Lean (the 8 maps, the image, the 768
+  count, proved); `CONTINUATION_BITS` as a coded constant). Implication:
+  under the monoid-through-steps order the kernel *should* build the
+  monoid and carry it. Item 4 (steps): coded — the construction (Z2),
+  which enacts the derivation's result at launch (not the derivation
+  itself); the phase (header decode), the roles (slots per entry), the
+  kind trees (`_ensure_kind`/`_resolve`); under the new order the
+  *generation* (the splits as a generative function); cached — the
+  tables (Z2.3 — **correction to the zone map: no table is built in the
+  code**, `tables.build` is a trace event; the 128 is implicit as
+  `range(128)`, the seed kinds are `SEED_KINDS` in `self.sym`), K
+  (Z2.2), the empty state (Z2.6), the trace — all within-command.
