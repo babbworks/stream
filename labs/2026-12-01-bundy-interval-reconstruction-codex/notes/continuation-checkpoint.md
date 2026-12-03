@@ -184,13 +184,20 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   Visibility and consumer target freshness are not exposed by current Reader
   output; occurrence time is unsupported under round 14. BQ-57 captures this
   division without choosing an API boundary.
+- `notes/bundy-saved-view-audit.md` replays saved-view prefix 15 against its
+  historical Reader commit: expected 130/130/90/3, open age 40 s, and a
+  prefix digest equal to the full-file digest. Current round-14 r3 preserves
+  counts but gives zero duration totals/peak and open age 120 s. The
+  descriptor lacks an immutable spec digest/visibility basis and mixes
+  `candidate 0.1` with `unversioned`; its JSON was not changed. BQ-12/57 now
+  track these gaps.
 
 ## Next slice
 
-Next, review the saved-view descriptor for the minimum evidence needed to
-reproduce a supported result, keeping its current placeholder digest and
-historical time basis explicit. Keep UI/result contracts undecided;
-occurrence time and independent correctness evidence remain prerequisites.
+Next, carry the saved-view findings into a lab synthesis checklist: which
+findings are ready for implementation, which need an owner decision, and
+which depend on the Reader occurrence-time contract. Do not finalize the
+public Bundy draft as a consequence of this lab-only review.
 
 ## Continuity and limits
 
