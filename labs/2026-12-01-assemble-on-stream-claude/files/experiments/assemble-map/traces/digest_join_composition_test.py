@@ -32,12 +32,31 @@ def nature(c):
             row["self_other"], row["relation"], row["direction"])
 
 
-def row(identifier, coordinate, actor, subject_owner, subject, operands, evidence):
+def row(identifier, coordinate, recorder, actor, subject_owner, subject, operands, evidence):
     return {"id": identifier, "coordinate": coordinate,
             "candidate_name": POSITIONS[coordinate]["proposed_name"],
-            "nature": nature(coordinate), "recorder": "service:make-writer",
+            "nature": nature(coordinate), "recorder": recorder,
             "actor": actor, "subject_owner": subject_owner, "subject": subject,
             "operands": operands, "evidence": evidence}
+
+
+def grant_record_right(identifier, root, recorder, scope, action):
+    if action != "record":
+        raise ValueError("writer permission must include record")
+    return row(identifier, 12, root, root, recorder, recorder,
+               {"scope": scope, "action": "record"},
+               {"granted_by": root, "for_actor": scope})
+
+
+def require_record_rights(recorder, actor, log_id, grants, roots):
+    if recorder not in roots and not any(
+            g["subject"] == recorder and g["operands"]["scope"] == log_id
+            and g["operands"]["action"] == "record" for g in grants):
+        raise ValueError("709: recorder has no record right on this log")
+    if recorder != actor and not any(
+            g["subject"] == recorder and g["operands"]["scope"] == actor
+            and g["operands"]["action"] == "record" for g in grants):
+        raise ValueError("706: recorder has no record grant for this actor")
 
 
 def accepted_digest_request(digest_id, dispatch_id, manifest_hash, result_hash,
@@ -58,7 +77,8 @@ def attest_join_proposal(proposal_id, proposal_hash, baseline_hash,
         raise ValueError("proposal must be accepted for staging")
     if reviewer_actor == subject_owner:
         raise ValueError("c10 requires an actor other than the proposal owner")
-    return row("attest:" + proposal_id, 10, reviewer_actor, subject_owner,
+    return row("attest:" + proposal_id, 10, "service:make-writer", reviewer_actor,
+               subject_owner,
                proposal_id, {"decision": decision},
                {"proposal_sha256": proposal_hash, "baseline_sha256": baseline_hash})
 
@@ -70,7 +90,7 @@ def grant_stage(proposal_id, proposal_hash, baseline_hash, granter, grantee,
     # The c12 subject is the holder/grantee. O=other requires owner(s) != actor.
     if granter == grantee_owner:
         raise ValueError("c12 other-side grant requires a different grant actor")
-    return row("grant-stage:" + proposal_id, 12, granter, grantee_owner,
+    return row("grant-stage:" + proposal_id, 12, granter, granter, grantee_owner,
                grantee, {"scope": "proposal:" + proposal_hash,
                          "baseline_sha256": baseline_hash, "action": action},
                {"proposal_sha256": proposal_hash, "baseline_sha256": baseline_hash})
@@ -102,6 +122,18 @@ require(nature(10) == ("frame", "sign", "fact", "other", "is", "into"),
         "c10 must preserve all bit-defined axes")
 require(nature(12) == ("frame", "sign", "fact", "other", "may", "into"),
         "c12 must preserve all bit-defined axes")
+
+root = "principal:stream-root"
+writer = "service:make-writer"
+reviewer = "unix:test-host:4242:reviewer"
+log_id = "log:genero"
+root_set = {root}
+write_log_grant = grant_record_right("grant-log-writer", root, writer,
+                                     log_id, "record")
+record_for_grant = grant_record_right("grant-writer-for-reviewer", root,
+                                      writer, reviewer, "record")
+recording_grants = [write_log_grant, record_for_grant]
+require_record_rights(writer, reviewer, log_id, recording_grants, root_set)
 
 digest_id = "digest:attempt-1"
 dispatch_id = "dispatch:attempt-1"
@@ -149,6 +181,12 @@ for label, call, expected in [
     ("reuse stage grant for production", lambda: production_store_write(
         "stage-receipt:1", {"action": "stage", "stage_receipt": "stage-receipt:1"}),
      "separate S1 grant"),
+    ("missing recorder log grant", lambda: require_record_rights(
+        writer, reviewer, log_id, [record_for_grant], root_set),
+     "709:"),
+    ("missing record-for grant", lambda: require_record_rights(
+        writer, reviewer, log_id, [write_log_grant], root_set),
+     "706:"),
 ]:
     try:
         call()
@@ -161,7 +199,7 @@ for label, call, expected in [
 # A successful c10+c12 J1 composition authorizes only an isolated bay stage.
 # It carries no direct production Store write, no effect happens in this probe,
 # and S1 needs another grant tied to the exact stage result.
-records = [proposal_claim, stage_grant]
+records = [write_log_grant, record_for_grant, proposal_claim, stage_grant]
 (OUT / "records.jsonl").write_text("".join(
     json.dumps(item, sort_keys=True) + "\n" for item in records), encoding="utf-8")
 summary = {
@@ -179,7 +217,8 @@ summary = {
     "refusal_count": len(refusals), "refusals": refusals,
     "findings": [
         "Digest acceptance produces a hash-bound proposal-only Join request; it is not the later J1 proposal review.",
-        "J1 c10 ATTEST and c12 GRANT are distinct positions with their full bit-defined natures; the grant binds proposal and baseline hashes.",
+        "A non-root service recorder acting for the authenticated reviewer first needs separate c12 log-write (709) and record-for (706) authority.",
+        "J1 c10 ATTEST and its c12 GRANT are distinct positions with their full bit-defined natures; the stage grant binds proposal and baseline hashes and is separate from the two recorder grants.",
         "J1 c12 permits only isolated-bay staging in this contract; production Store promotion is S1 and requires a separate c12 scope/grant.",
         "The proposal's planned writes remain proposals; no writes are executed by this fixture."
     ]

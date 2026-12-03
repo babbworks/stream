@@ -140,6 +140,7 @@ result = {
         "c66 fits only when the entry actor (for, else rec) owns the reported Digest/intake fact; immutable receipt semantics still need an earning-rule decision.",
         "c10 fits only when the reviewer actor (for, else rec) is authenticated and distinct from the subject owner; the synthetic actor uses MAKE's documented unix:host:uid:login identity shape.",
         "MAKE's Returns Console obtains the reviewer from review_requests.auth.session and binds it into preview/apply; pipeline.review itself only checks that its reviewer string is nonempty. The documented principal is a local unix:host:uid:login account; shared OS accounts share its trust boundary.",
+        "This focused nature probe does not apply Stream 706/709 admission guards; the composed Digest→Join fixture models the recorder's c12 log-write and record-for grants.",
         "accept/rework/reject remain decision operands; none alone grants Join writes or factual truth.",
         "The test checks that candidate names do not override their bit-defined nature."
     ]

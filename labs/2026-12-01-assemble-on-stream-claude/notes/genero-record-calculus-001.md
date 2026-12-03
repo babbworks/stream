@@ -321,16 +321,20 @@ source-level boundary is also stated in `make/docs/local-pipeline.md`.
 
 The test preserves the two decision subjects: the Digest review c10 is only a
 candidate placement and enables proposal generation; J1's owner-confirmed
-c10 is a separate claim about the exact Join proposal. J1's c12 is a separate
-grant whose scope binds the proposal hash and baseline hash. The synthetic
-grant has the holder as its subject and a distinct grant actor, so it retains
-c12's full `frame · sign · fact · other · may · into` nature. The c10 review
-retains `frame · sign · fact · other · is · into`. Five refusal cases cover an
-unaccepted Digest, stale reviewed bytes, missing stage grant, wrong baseline,
-and attempting to reuse stage authority for production. Evidence:
-`20261203T052854324541Z`; artifacts are in
-`experiments/assemble-map/traces/digest-join-composition-001/` and the fixture
-is `experiments/assemble-map/traces/digest_join_composition_test.py`.
+c10 is a separate claim about the exact Join proposal. It also applies the
+Stream v0.1b recorder guards: a non-root service recorder needs c12 authority
+to write to the log (709), and a distinct c12 `record` grant over the named
+`for` actor (706). Those setup grants are separate from J1's c12 stage grant.
+J1's grant scope binds the exact proposal hash and baseline hash; its holder
+is the subject and a distinct grant actor preserves c12's full
+`frame · sign · fact · other · may · into` nature. The c10 review retains
+`frame · sign · fact · other · is · into`. Seven refusal cases cover an
+unaccepted Digest, stale reviewed bytes, missing or mismatched stage
+authority, stage-grant reuse for production, and missing log-write or
+record-for rights. Corrected evidence: `20261203T053649259116Z`; records and
+results are in `experiments/assemble-map/traces/digest-join-composition-001/`,
+with the fixture at `experiments/assemble-map/traces/digest_join_composition_test.py`.
+The earlier five-refusal pass remains `20261203T052854324541Z`.
 
 The result is a proposed-bay stage only. It carries no production Store-write
 authority and performs no write. S1 remains a distinct promotion contract
@@ -350,7 +354,8 @@ composition remain distinct, as listed in `notes/gaps-001.md` §§4–5.
 The readable sequence and position table are generated at
 `experiments/assemble-map/view/digest-join-composition.html` by
 `view/build_digest_join_composition.py` (generation evidence
-`20261203T053015536139Z`). The native local account principal can be carried
+`20261203T053709081221Z`; previous build `20261203T053015536139Z`). The
+native local account principal can be carried
 as the proposed Stream `for` actor and the configured writer as a candidate
 `rec`; the open identity question is how these map to registered Stream
 principals and how the Register assigns the Digest and Join proposal owners.

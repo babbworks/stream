@@ -28,6 +28,48 @@
   },
   "positioned_composition": [
     {
+      "coordinate": 12,
+      "candidate_name": "GRANT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "may",
+        "into"
+      ],
+      "subject": "service:make-writer",
+      "operands": {
+        "scope": "log:genero",
+        "action": "record"
+      },
+      "evidence": {
+        "granted_by": "principal:stream-root",
+        "for_actor": "log:genero"
+      }
+    },
+    {
+      "coordinate": 12,
+      "candidate_name": "GRANT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "may",
+        "into"
+      ],
+      "subject": "service:make-writer",
+      "operands": {
+        "scope": "unix:test-host:4242:reviewer",
+        "action": "record"
+      },
+      "evidence": {
+        "granted_by": "principal:stream-root",
+        "for_actor": "unix:test-host:4242:reviewer"
+      }
+    },
+    {
       "coordinate": 10,
       "candidate_name": "ATTEST",
       "nature": [
@@ -78,7 +120,7 @@
   },
   "production_store_write": "not authorized or performed",
   "separate_s1_grant_required": true,
-  "refusal_count": 5,
+  "refusal_count": 7,
   "refusals": [
     {
       "case": "unaccepted Digest",
@@ -104,11 +146,22 @@
       "case": "reuse stage grant for production",
       "result": "refused",
       "reason": "production Store write requires a separate S1 grant"
+    },
+    {
+      "case": "missing recorder log grant",
+      "result": "refused",
+      "reason": "709: recorder has no record right on this log"
+    },
+    {
+      "case": "missing record-for grant",
+      "result": "refused",
+      "reason": "706: recorder has no record grant for this actor"
     }
   ],
   "findings": [
     "Digest acceptance produces a hash-bound proposal-only Join request; it is not the later J1 proposal review.",
-    "J1 c10 ATTEST and c12 GRANT are distinct positions with their full bit-defined natures; the grant binds proposal and baseline hashes.",
+    "A non-root service recorder acting for the authenticated reviewer first needs separate c12 log-write (709) and record-for (706) authority.",
+    "J1 c10 ATTEST and its c12 GRANT are distinct positions with their full bit-defined natures; the stage grant binds proposal and baseline hashes and is separate from the two recorder grants.",
     "J1 c12 permits only isolated-bay staging in this contract; production Store promotion is S1 and requires a separate c12 scope/grant.",
     "The proposal's planned writes remain proposals; no writes are executed by this fixture."
   ]

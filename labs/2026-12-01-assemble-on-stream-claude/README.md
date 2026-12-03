@@ -127,7 +127,8 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   an enrolled local Unix principal and binds it through preview/apply; the
   lower-level `pipeline.review` API only checks a nonempty reviewer string.
   Review outcome also remains distinct from later
-  authority; acceptance permits only proposal-mode Join, so no c12 is inferred.
+  authority; acceptance permits only proposal-mode Join, so no J1 stage c12
+  follows from Digest review alone.
   The harness binds receipt to run, Dispatch, returned bytes and typed-return
   schema, then review to exact Digest hash; changed content or unsupported
   schema is refused, and review is not a claim that returned facts are true.
@@ -136,18 +137,22 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   (`for`, otherwise `rec`); the fixture keeps recorder and actor separate.
   c66's `self` requires the Digest-report actor to own the subject; c10's
   `other` requires a distinct reviewer actor. Accept/rework/reject fit as decision
-  operands, with five mutation refusals. Stream `rec`/`for` and subject-owner
+  operands, with five mutation refusals. The composed c10 review additionally
+  requires two setup c12 grants for a non-root recorder: log write (709) and
+  record-for reviewer (706). These differ from J1's scoped stage grant.
+  Stream `rec`/`for` and subject-owner
   mapping remain open. Both positions remain candidates, not assignments;
   source-traced evidence `20261203T052844995628Z` uses the documented
   `unix:host:uid:login` identity form but does not run a live session. The
   Digest → Join fixture now shows that accepted Digest enables only a
   hash-bound proposal-only request; the separate J1 c10+c12 composition binds
   the exact proposal and baseline and authorizes isolated-bay staging. Reusing
-  that stage grant for S1 production Store promotion is refused. Five
-  mutation refusals; evidence `20261203T052854324541Z`. Readable page:
+  that stage grant for S1 production Store promotion is refused. Seven
+  mutation/refusal cases; updated evidence `20261203T053649259116Z` (previous
+  five-case pass `20261203T052854324541Z`). Readable page:
   `experiments/assemble-map/view/digest-join-composition.html` (built in
-  `20261203T053015536139Z`). The fixtures are synthetic; no live Join, Store,
-  Reader or Pack ran. Stream `rec`/`for` and subject-owner mapping remain open.
+  `20261203T053709081221Z`). The fixtures are synthetic; no live Join, Store,
+  Reader or Pack ran. Stream principal/owner mapping remains open.
   Reader and View architecture remains deferred.
   Publish's c12 grant now leads into an unpositioned
   retry protocol: the simulated provider applies once, loses its reply,
