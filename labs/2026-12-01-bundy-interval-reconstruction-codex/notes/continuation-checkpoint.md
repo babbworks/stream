@@ -166,14 +166,19 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   open ages, filters and coverage. Moving windows, evaluation time, changed
   Reader/method interpretation, corrections and access changes are separate
   invalidation causes. No incremental structure or cache policy is selected.
+- `notes/bundy-dashboard-query-basis-walkthrough.md` hand-calculates a fixed
+  prefix with an open actor span, then changes evaluation, appends its cited
+  end, widens the window and narrows actor selection. E changes age; a new
+  prefix changes pair state; window/filter change measure selection. Current
+  round-14 r3 still cannot support the illustrated durations. BQ-10/11/12/50
+  link the result-basis distinctions; no method/API/cache choice is made.
 
 ## Next slice
 
-Next, compare fixed versus moving query bases for a live dashboard: which
-outputs update with a new close, which refresh with evaluation time, and which
-require reselection for a changed window or actor filter. Keep method and data
-structure undecided; occurrence-time semantics and independent correctness
-evidence remain prerequisites.
+Next, examine how saved views and live dashboards should communicate stale,
+partial and unsupported outputs when their prefix, evaluation instant or
+visibility scope changes. Keep UI and result contracts undecided; occurrence
+time and independent correctness evidence remain prerequisites.
 
 ## Continuity and limits
 
