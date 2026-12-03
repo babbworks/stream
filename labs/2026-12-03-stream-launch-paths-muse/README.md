@@ -519,3 +519,20 @@ never by copy.
   the O rule's correctness is not settled (20/20 confirms satisfiability,
   not truth); the 64-pair earn-its-bit test is the next step
   (owner-directed); spec adoption is separate work, not decided.
+
+- 2026-12-03 (workshop question — is the grant's O-by-beneficiary
+  anomalous? Filed in `notes/o-grant-beneficiary-anomaly-001.md`):
+  no — but it looks anomalous if O is thought to be determined by the
+  object. The grant is the only act whose O-relevant principal comes
+  from `for` rather than `o` (a real distinctiveness), and it is the
+  discriminating case that confirms the effect-location principle (O
+  tracks where the effect lands; for `to`/`is`/`in` the effect lands on
+  the object, so the two rules coincide; for a grant they come apart and
+  the effect rule holds). Also the receiving-side formulation (O follows
+  the receiving side — destination for `to`, beneficiary for a grant)
+  and the counterparty (giver ↔ receiver is natural under the
+  beneficiary rule, not under the object rule). Caveat: if the O
+  function were required to have a single source (always the object),
+  the grant would be the counterexample — but that rule is the wrong
+  principle. The 64-pair test (running) will exhibit the `may` cells
+  and check whether the Auth-holder consequence differs.
