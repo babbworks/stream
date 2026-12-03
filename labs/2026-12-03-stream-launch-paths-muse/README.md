@@ -825,3 +825,30 @@ never by copy.
   positions and the 768-pair rule, co-derived; the log starts from one
   unit of kind, c = 0, and the first entries follow by the monoid's
   moves). Checked against `kernel.py` and `test_laws.py`.
+
+- 2026-12-03 (kernel direction brief — `notes/kernel-direction-brief-001.md`):
+  a one-page summary of the owner-affirmed direction for the kernel and
+  the system around it, for passing on to another reader (a
+  collaborator, a reviewer, another agent). It states: what STREAM is
+  (a log system; the kernel is the reader that replays entries,
+  enforces the rules, and folds the state); the start (1 unit of kind,
+  the mark c = 0, first kernel activation as the focus, GENESIS as the
+  first entry, the root book holding the first quantity); the order
+  (the monoid through the steps gets us the laws and the 128 —
+  co-derived, neither built before the other; the table is a cache, the
+  encoding c is the naming, after generation; Z2 becomes "generate the
+  positions", Lean becomes monoid → steps → 128 → encoding); the
+  kernel's shape (it calculates the derive/guards/effect/law checks/
+  continuation bitmask and carries the folded state within a command,
+  rebuilt by replay on the next command; it does not build or cache the
+  monoid; Z2.3 builds no table — the rework, offered and unselected,
+  makes the monoid a live cached result in the kernel and the table
+  build the generation); the log records acts, not calculations
+  (candidate P12); what is affirmed vs what is not (affirmed: 006,
+  007/the monoid restatement, the log-acts principle; working but not
+  adopted: the O rule; leaning: B, law-based genesis; not decided:
+  case folding, item 11, d-038, the v0.1b freeze; offered and
+  unselected: the Lean rework and/or Z2 update, the coordinate-grid
+  test); the evidence (Lean 25 theorems, no sorry; the 64-pair test
+  64/64 with coordinate coverage 16/64; reader r3 27/27 vectors, 46
+  tests); and the source notes for going deeper.
