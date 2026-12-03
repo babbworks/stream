@@ -139,6 +139,12 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   earlier trace evidence is `20261203T034715686856Z`. The first harness run
   (`20261203T034655428623Z`) failed because the test supplied axis weights
   instead of axis values; the corrected coordinate fixture passed.
+- Rendered the 26-step Genero trace as a self-contained HTML workflow diagram
+  and searchable event table at `experiments/assemble-map/view/genero-work-cycle.html`.
+  It labels candidate names/verdicts beside the six encoded header facets and
+  keeps service effects and unpositioned lifecycle steps visible. The main
+  architecture map links to the page. Build evidence:
+  `20261203T043823948160Z`.
 - Verified the vocabulary baseline against the fetched refs and published
   labs. The freshest complete re-asking found is
   `2026-11-30-primitives-verbs-lineage-muse`'s 128-row candidate table

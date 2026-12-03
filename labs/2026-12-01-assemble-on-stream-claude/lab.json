@@ -566,6 +566,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/view/build_genero_work_cycle.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/view/bundle-promotion.html",
       "how": "changes",
       "auto": true
@@ -582,6 +587,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/view/crosswalk.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/genero-work-cycle.html",
       "how": "changes",
       "auto": true
     },

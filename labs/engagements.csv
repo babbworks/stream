@@ -155,10 +155,12 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/store-promotion-lifecycle-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/authorization.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/build.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/build_genero_work_cycle.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/bundle-promotion.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/compositions.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/contract-enforcement.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/crosswalk.html,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/genero-work-cycle.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/index.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/join.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/log-topology.html,changes

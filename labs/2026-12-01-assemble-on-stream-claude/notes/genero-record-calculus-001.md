@@ -206,6 +206,12 @@ recovery pass: `20261203T043109705394Z`; prior Publish recovery pass:
 `20261203T042518039871Z`; initial Digest-shape pass:
 `20261203T042352743249Z`).
 
+For review, `experiments/assemble-map/view/genero-work-cycle.html` renders the
+26 steps as a six-lane causal diagram and searchable table, with coordinate,
+candidate label/verdict, full header nature, phase, operands, and evidence.
+The main architecture map links to it. The standalone builder and generation
+run are `view/build_genero_work_cycle.py` and `20261203T043823948160Z`.
+
 P1's `acknowledges` remains an unpositioned evidence kind in the confirmed
 composition. The c10 row in P1 is the acknowledgement fact/carrier; the
 `acknowledges` link from it to the exact c64 arrival stays in evidence, not a
