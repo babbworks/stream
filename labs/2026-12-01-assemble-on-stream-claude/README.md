@@ -123,8 +123,10 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   candidate for MAKE's own immutable Digest report and c10 ATTEST as a
   candidate for a reviewer's claim about another owner's exact Digest, subject
   to proving ownership and reviewer identity. Neither is assigned: a receipt
-  may not earn JOURNAL's standing-fact nature, and the review API only checks a
-  nonempty reviewer string. Review outcome also remains distinct from later
+  may not earn JOURNAL's standing-fact nature. The Returns Console authenticates
+  an enrolled local Unix principal and binds it through preview/apply; the
+  lower-level `pipeline.review` API only checks a nonempty reviewer string.
+  Review outcome also remains distinct from later
   authority; acceptance permits only proposal-mode Join, so no c12 is inferred.
   The harness binds receipt to run, Dispatch, returned bytes and typed-return
   schema, then review to exact Digest hash; changed content or unsupported
@@ -134,13 +136,19 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   (`for`, otherwise `rec`); the fixture keeps recorder and actor separate.
   c66's `self` requires the Digest-report actor to own the subject; c10's
   `other` requires a distinct reviewer actor. Accept/rework/reject fit as decision
-  operands, with five mutation refusals, but current MAKE review does not
-  authenticate the reviewer. Both positions remain candidates, not
-  assignments; corrected evidence `20261203T052101397692Z` (the earlier
-  pass is retained as a less explicit fixture).
-  Next: trace authenticated reviewer identity into Stream's `for` actor, then
-  compose accepted Digest into proposal-only Join and verify it grants no
-  Store write authority. Reader and View architecture remains deferred.
+  operands, with five mutation refusals. Stream `rec`/`for` and subject-owner
+  mapping remain open. Both positions remain candidates, not assignments;
+  source-traced evidence `20261203T052844995628Z` uses the documented
+  `unix:host:uid:login` identity form but does not run a live session. The
+  Digest → Join fixture now shows that accepted Digest enables only a
+  hash-bound proposal-only request; the separate J1 c10+c12 composition binds
+  the exact proposal and baseline and authorizes isolated-bay staging. Reusing
+  that stage grant for S1 production Store promotion is refused. Five
+  mutation refusals; evidence `20261203T052854324541Z`. Readable page:
+  `experiments/assemble-map/view/digest-join-composition.html` (built in
+  `20261203T053015536139Z`). The fixtures are synthetic; no live Join, Store,
+  Reader or Pack ran. Stream `rec`/`for` and subject-owner mapping remain open.
+  Reader and View architecture remains deferred.
   Publish's c12 grant now leads into an unpositioned
   retry protocol: the simulated provider applies once, loses its reply,
   recovers the same receipt after restart, and that receipt flows into c64

@@ -247,10 +247,16 @@ bytes and replay binding, but does not settle the table's earning rule.
 MAKE's `review` records a named reviewer, a decision, and the exact Digest
 hash reviewed. That resembles c10 ATTEST (`frame · sign · fact · other · is ·
 into`) if the reviewer asserts a fact about a Digest owned by another actor,
-with the hash as evidence. This is only a candidate: the code requires a
-nonempty reviewer string but does not itself authenticate that identity, and
-the reviewer-to-Digest ownership relation must be explicit before `other` is
-earned. Also, `accept`, `rework`, and `reject` are workflow outcomes. c10
+with the hash as evidence. This is only a candidate: the reviewer-to-Digest
+ownership relation must be explicit before `other` is earned. The supported
+Returns Console path gets the reviewer from `review_requests.auth.session`,
+which validates an enrolled local Unix account, binds it into the previewed
+plan, and rechecks it on apply (`assembly/returns_console.py`,
+`assembly/review_requests.py`). Its identity is account-bound; people or
+processes sharing that OS account share the trust boundary. The lower-level
+`pipeline.review` API only requires a nonempty reviewer string, so the
+authentication guarantee belongs to the call path, not that function. Also,
+`accept`, `rework`, and `reject` are workflow outcomes. c10
 could carry an attributed review claim, but cannot by itself define the
 status transition or authorize a later effect. An accepted Digest enables a
 proposal-only Join request; it does not approve individual facts or grant
@@ -270,26 +276,86 @@ unauthenticated reviewer, self-review, changed Digest bytes, reasonless
 rejection, and c66 actor not equal to owner. The first fixture pass
 (`20261203T051822930731Z`) tested the comparisons without explicit `rec` and
 actor fields; the corrected, spec-grounded pass is
-`20261203T052101397692Z`. Records and results are in
+`20261203T052101397692Z`, rerun after tracing the supported account-bound
+Returns Console path as `20261203T052844995628Z`. The latter uses the
+documented `unix:host:uid:login` identity shape but does not exercise a live
+session. Records and results are in
 `experiments/assemble-map/traces/digest-review-position-001/`, with the
 fixture at `experiments/assemble-map/traces/digest_review_position_test.py`.
 
 This strengthens the candidate composition but does not establish its
-semantic earning rule or assign either position. In particular, the fixture
-requires authentication that the current MAKE `pipeline.review` function does
-not perform itself; it only checks a nonempty reviewer string. The test also
-does not decide whether an immutable Digest manifest earns JOURNAL's proposed
+semantic earning rule or assign either position. The supported Console call
+path authenticates the reviewer as an enrolled local Unix account and binds
+that principal through preview and apply; it does not identify individual
+people behind a shared account. The Stream adaptation still needs a precise
+mapping from the native writer to `rec`, the authenticated reviewer to `for`,
+and the Digest subject's owner in the Register. The fixture also does not
+decide whether an immutable Digest manifest earns JOURNAL's proposed
 standing-fact behavior, and it does not model a Stream Reader or Pack. Keep
-receipt/review unpositioned in the composed cycle until an owner and identity
-contract is tied to the exact native actors and the candidate earning rules
-are reviewed. No c12 is inferred: acceptance only enables a proposal-mode
-Join request, not a Store write or factual acceptance of each return.
+receipt/review unpositioned in the composed cycle until those actors and the
+candidate earning rules are reviewed. No c12 is inferred: acceptance only
+enables a proposal-mode Join request, not a Store write or factual acceptance
+of each return.
 
-**Next work:** map the actual MAKE service and human reviewer identities onto
-Stream `rec` and `for`, including where authenticated reviewer identity enters
-the native call path; then extend the fixture through accepted Digest →
-proposal-only Join request and assert that no Store write authority follows.
-Reader and View architecture stays deferred.
+**Next work:** carry the source-verified Returns Console principal through an
+accepted Digest into the proposal-only Join request, then test J1's distinct
+c10 proposal claim and c12 stage grant against exact proposal and baseline
+hashes. Assert that staging authority does not imply S1 production Store-write
+authority. The Stream-side `rec`/`for` and subject-owner mapping remains a
+design question. Reader and View architecture stays deferred.
+
+### Digest → Join → staged bay → production boundary
+
+MAKE's `pipeline.join_request` requires an accepted Digest and emits a
+hash-bound handoff with `mode=propose-only` and a reminder that existing
+record decisions remain required. `propose_join` verifies that the proposal
+references the same Digest, Dispatch, and digest hash, then registers the
+Join proposal `in-review`; its preview reports proposed writes without
+applying them. `review` separately checks the Join proposal bytes and that the
+Digest remains accepted. `release` requires both reviews and the exact
+proposal hash, then emits authorization for `staged-bay-only`; its returned
+contract says production merge is a separate owner action. The route stage
+then calls Join to populate its isolated bay. These operations are in
+`make/assembly/pipeline.py` and `make/assembly/regional_route.py`; the
+source-level boundary is also stated in `make/docs/local-pipeline.md`.
+
+The test preserves the two decision subjects: the Digest review c10 is only a
+candidate placement and enables proposal generation; J1's owner-confirmed
+c10 is a separate claim about the exact Join proposal. J1's c12 is a separate
+grant whose scope binds the proposal hash and baseline hash. The synthetic
+grant has the holder as its subject and a distinct grant actor, so it retains
+c12's full `frame · sign · fact · other · may · into` nature. The c10 review
+retains `frame · sign · fact · other · is · into`. Five refusal cases cover an
+unaccepted Digest, stale reviewed bytes, missing stage grant, wrong baseline,
+and attempting to reuse stage authority for production. Evidence:
+`20261203T052854324541Z`; artifacts are in
+`experiments/assemble-map/traces/digest-join-composition-001/` and the fixture
+is `experiments/assemble-map/traces/digest_join_composition_test.py`.
+
+The result is a proposed-bay stage only. It carries no production Store-write
+authority and performs no write. S1 remains a distinct promotion contract
+with its own grant bound to the stage receipt, plan, and baseline. The
+existing Assemble route code itself does not append Stream c10/c12 entries;
+this fixture tests the owner-confirmed composition against its documented
+service boundaries. It is not a live Join, Store, Reader, or Pack run.
+
+Source check: the MAKE code was inspected at `f670eb493f848a8aa4b121b7f294b97a4cc2cc9c`.
+`assembly/pipeline.py` implements accepted-Digest `join_request`, exact-hash
+`propose_join`, separate review, and `release`; `assembly/regional_route.py`
+invokes Join staging only after release. `assembly/returns_console.py` and
+`assembly/review_requests.py` authenticate and pin the local reviewer on the
+supported returns path. The Join staging composition and the S1 Store promotion
+composition remain distinct, as listed in `notes/gaps-001.md` §§4–5.
+
+The readable sequence and position table are generated at
+`experiments/assemble-map/view/digest-join-composition.html` by
+`view/build_digest_join_composition.py` (generation evidence
+`20261203T053015536139Z`). The native local account principal can be carried
+as the proposed Stream `for` actor and the configured writer as a candidate
+`rec`; the open identity question is how these map to registered Stream
+principals and how the Register assigns the Digest and Join proposal owners.
+The account-session path authenticates an OS account, not an individual behind
+a shared login.
 
 The full trace then carries Publish through the uncertain external-effect
 boundary: the c12 grant scopes the destination, artifact hash, and request

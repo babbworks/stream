@@ -216,12 +216,27 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/digest-join-composition-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/digest-join-composition-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/digest-review-position-001/records.jsonl",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/assemble-map/traces/digest-review-position-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/digest_join_composition_test.py",
       "how": "changes",
       "auto": true
     },
@@ -606,6 +621,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/view/build_digest_join_composition.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/view/build_genero_work_cycle.py",
       "how": "changes",
       "auto": true
@@ -627,6 +647,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/view/crosswalk.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/digest-join-composition.html",
       "how": "changes",
       "auto": true
     },

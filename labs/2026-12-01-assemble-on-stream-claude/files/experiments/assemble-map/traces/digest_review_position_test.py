@@ -4,7 +4,7 @@
 This is an operand-level domain model, not a Reader, Pack, or MAKE test. It
 requires explicit subject ownership and reviewer authentication to test what
 the candidate bits would demand, then compares those demands with MAKE's
-current `pipeline.review` input contract.
+account-bound Returns Console path and lower-level `pipeline.review` API.
 """
 import csv
 import json
@@ -85,7 +85,7 @@ digest = digest_report(recorder="service:make", actor="service:make",
 # c10 remains the claim position for every valid disposition. It does not
 # itself cause the follow-on proposal or an external write.
 reviews = [review_claim(review_id=f"review:{decision}", recorder="service:make",
-                        actor="person:operator",
+                        actor="unix:test-host:4242:reviewer",
                         reviewer_authenticated=True, subject_owner="service:make",
                         digest=digest, reviewed_hash=digest["digest_hash"],
                         decision=decision,
@@ -138,7 +138,8 @@ result = {
     "refusal_count": len(refusals), "refusals": refusals,
     "interpretation": [
         "c66 fits only when the entry actor (for, else rec) owns the reported Digest/intake fact; immutable receipt semantics still need an earning-rule decision.",
-        "c10 fits only when the reviewer actor (for, else rec) is authenticated and distinct from the subject owner; MAKE's current function accepts a reviewer string but does not authenticate it here.",
+        "c10 fits only when the reviewer actor (for, else rec) is authenticated and distinct from the subject owner; the synthetic actor uses MAKE's documented unix:host:uid:login identity shape.",
+        "MAKE's Returns Console obtains the reviewer from review_requests.auth.session and binds it into preview/apply; pipeline.review itself only checks that its reviewer string is nonempty. The documented principal is a local unix:host:uid:login account; shared OS accounts share its trust boundary.",
         "accept/rework/reject remain decision operands; none alone grants Join writes or factual truth.",
         "The test checks that candidate names do not override their bit-defined nature."
     ]
