@@ -32,6 +32,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Boundary identity and slot matrix](notes/bundy-boundary-slot-matrix.md) — maps what `cites` and same-`c` do and do not establish across boundary fields, Reader validation and Bundy filtering.
 - [Boundary predicate and result basis sketch](notes/bundy-boundary-predicate-sketch.md) — separates Reader replay, Bundy eligibility, cite pairing, selection, measures and presentation, with candidate provenance and dispositions.
 - [Boundary predicate walkthrough](notes/bundy-boundary-predicate-walkthrough.md) — hand-applies the stages to the 15-position answer key and audits result coverage and provenance gaps.
+- [Disposition delivery tradeoff](notes/bundy-disposition-delivery-tradeoff.md) — compares a full per-position ledger with compact results, streamed pages and queryable provenance across Bundy and other lens families.
 
 ## What was done
 

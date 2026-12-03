@@ -110,14 +110,21 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   actor/recorder, slot, source and original-time detail; the saved-view example
   also lacks the concrete prefix digest. BQ-54 was sharpened and BQ-55 tracks
   full-position accounting versus a compact queryable provenance service.
+- `notes/bundy-disposition-delivery-tradeoff.md` compares full ledger,
+  compact result, paged stream and compact-plus-queryable provenance. It maps
+  response/retained memory, scan cost, access scope, auditability and
+  reproducibility across Bundy, Burroughs, Hollerith, Board, Sessions and
+  summary lenses. The candidate is summary + exact basis/coverage/counts and
+  contributing refs inline, with paged detail on demand; no API/cache contract
+  was adopted.
 
 ## Next slice
 
-Next, compare the full per-position disposition idea with a compact summary
-plus queryable provenance path, including its memory, access-scope and
-reproducibility implications. Keep selector-ineligible records distinct
-from hidden/unknown coverage, and do not add a result ledger or code before
-the tradeoff is understood.
+Next, sharpen BQ-55 by tracing what “coverage counts” can honestly claim when
+Reader replay, lens eligibility and user filters scan different populations.
+Then draft a small query/result example for summary plus paginated provenance,
+without defining an API or changing code. Keep selector-ineligible distinct
+from hidden/unknown coverage.
 
 ## Continuity and limits
 
