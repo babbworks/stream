@@ -55,6 +55,18 @@ R c64 CAPTURE → c66 JOURNAL; and D c2 CREATE → c3 SUPERSEDE. Each pair diffe
 in exactly the named coordinate bit. These are reviewable candidate
 distinctions, not proof that the proposed meanings are formally sufficient.
 
+**Invariant for every 128 position:** its candidate verb and any Genero
+composition must preserve the complete F/S/M/O/R/D nature encoded by its
+coordinate. The bit assignments are the stipulated header conventions; once
+those conventions are fixed, they constrain what an operation can mean. They
+are not decorative labels that can be overridden by a convenient business
+interpretation. A candidate whose earning behavior contradicts its position
+is a mismatch to resolve. The operation's operands, evidence, and composition
+must earn every axis it claims; a correct displayed bit string alone does not
+prove that. Phase remains separate from these six axes. This preserves the
+user's explicit requirement that the 128 positions remain the primary
+calculus for Genero.
+
 Across the 13 positioned rows in the six owner-confirmed Assemble compositions,
 the candidate vocabulary aligns as follows: 10 `Agree`, 1 `Fills open`, and 2
 `Split`. c2 CREATE, c10 ATTEST, c12 GRANT, c64 CAPTURE, and c72 JOIN are all
@@ -335,6 +347,32 @@ does not prove universal 128-cell coverage or production readiness.
 5. Only then scope the simple log Reader and the more adaptable system
    interface. They may share a Reader engine; user interface composition and
    Pack activation are separate questions.
+
+## Genero system and Pack boundary (source-grounded hypothesis)
+
+| Area | Current Stream evidence | Genero implication / open work |
+|---|---|---|
+| Pack identity | Pack bytes have a SHA-256 identity; the Pack header name is descriptive. The Rust parser accepts declaration CREATE rows, and `Log::adopt` stores the bytes then appends a BIND naming the hash. | A Genero system manifest should reference exact Pack hashes, versions, and dependency constraints, never names alone. |
+| Adoption vs activation | BIND imports declarations at one log position and requires root/admin authority. It does not select a working system, resolve a full dependency closure, or activate executable behavior. | Specify a separately reviewable system manifest and activation transition after required Pack hashes and compatibility checks are satisfied. Keep activation's 128 coordinate unassigned until composition work earns it. |
+| Atomicity | A single Pack's declarations are applied through one BIND. Several independently adopted Packs create several positions; no all-or-none multi-Pack activation contract has been demonstrated. | Test interrupted installation and recovery. A single meta-Pack makes adoption atomic but reduces independent reuse; multiple Packs need a dependency closure and a distinct activation boundary. |
+| Declarations vs behavior | Current Pack rows are declarations (units, profiles, views). Loom's rules/acts/screens remain proposals and the current log does not enforce them. | Pack presence must not imply that a service, rule, Lens, or screen is running. Define which service owns each effect and how its version/configuration is bound. |
+| Lenses and Views | Built-in Books are pure folds. View declaration activation/registry and general execution are not established by current code. | Keep Lenses as attributed, versioned analyses/projections with method identity, input scope/prefix, parameters, and interpretation. Views are user-facing workspaces that may compose Lens outputs and offer commands; command execution still belongs to the authorized service. Reader implementation remains deferred. |
+| Identity integrity | The Pack specification calls for a conformance case where Pack bytes are altered, but the current described test corpus does not establish this case. Source inspection suggests BIND replay should be checked for equality between the requested blob hash and the parsed bytes' computed hash. | Record this as a Stream-core integrity question, not a Genero design fact. Reproduce it in an isolated test before treating it as a confirmed defect; adoption and replay should reject mismatched bytes. |
+
+Do not equate current kernel **BIND** with proposed 128-table c6 **ACCEPT**.
+The candidate table labels c6 `ACCEPT` (verdict `Rename` from existing BIND)
+and describes taking an offered quantity inside. Pack BIND is specifically a
+hash-addressed declaration-bundle adoption and carries no such quantity. The
+128 table is Genero's primary candidate calculus, so kernel bootstrap BIND
+and c6 must remain distinct until a typed composition genuinely earns c6's
+frame/world and other header axes. No Pack operation is assigned c6 by name
+similarity.
+
+This boundary note is based on `design/stream/authority-and-packs.md`,
+`design/stream/one-log.md`, `crates/stream-log/src/pack.rs`,
+`crates/stream-log/src/lib.rs`, the published 128-position candidate table,
+and its coordinate decoder. Source claims describe intended/current
+contracts; executable integrity claims require the planned isolated probe.
 
 ## Source basis and limits
 
