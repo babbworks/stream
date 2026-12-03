@@ -590,3 +590,48 @@ never by copy.
   selection, O function/coordinate-grid test, root-book count keys,
   durability, construction failure). Self-contained, theme-aware,
   responsive.
+
+- 2026-12-03 (owner direction 006 — 1 unit of kind as the start, filed
+  in `notes/owner-direction-batch1-006.md`; FOCUSED on first kernel
+  activation per the owner's redirect): the start is 1 unit of kind
+  (one unit, and that unit is (of) kind "kind"); the unfoldment stays
+  immersed in that one unit (P11 test: derivable from the 1 unit of
+  kind, or needs something from outside). Consequences recorded: the
+  genesis is one thing not two (amount 1, kind "kind"); no contradiction
+  with Q1/Q7 (the thing is created by the mark, defined by the call);
+  the root book holds 1 unit of the kind named "cross" (a member of kind
+  "kind"); the two unfoldings share the starting point (the leg is the 1
+  unit of kind unfolding outward, the kernel is the laws unfolding around
+  it). Focus: the first kernel activation is the only launch with no
+  replay (no log yet — the unfolding starts from the mark); the profiles
+  do not differentiate on the first activation the way they do on an
+  opening; the first entry is GENESIS (c=0, no role bits, O=⊥) and the
+  first `is` entries follow it. The unfolding narrative was REWORKED to
+  that focus (`notes/unfolding-narrative.html`): §0 the first command
+  (`init`), §1 Z1 Decode of the genesis request, §2 Z2 Construction
+  (laws first, then the mark — 1 unit of kind; S₀: Struct L, Register
+  empty, root book 1 unit of kind, Auth roots), §3 Z3 Replay skipped
+  (no log yet), §4 Z4 Submit of GENESIS (genesis checks 210/211/213;
+  preamble + GENESIS + first seal), §5 Z5 View (the first log exists;
+  S₀ rendered; the genesis receipt), §6 cost and profiles on first
+  activation, §7 genesis refusals (a refused genesis leaves nothing
+  behind), §8 six open points for iteration. Lean probe scope unaffected.
+
+- 2026-12-03 (Lean Phase 1 probe — project at `lean/`, results in
+  `notes/lean-probe-001.md`): elan + Lean 4.36.0 stable installed (Lake
+  5.0.0), core Lean only, no Mathlib. Formalized and proved: the
+  coordinate (c = 64F+32S+16M+8O+2R+D, round-trip, bit views);
+  the move laws (μ=c^1, ν=c^8, σ=c&~16; six defining relations; the
+  8-element link monoid — closed, associative, identity; the
+  continuation rule is exactly the monoid's image, 768 pairs, verified
+  three ways — Lean, Python test_laws.py, formula 128×8−64×4; the
+  F-flip widening doubles it to 1536); phase as a separate 2-bit header
+  field (sample/begin/end/instant), header round-trip, and the
+  coordinate independent of the phase bits. `lake build` exit 0 (~10s).
+  No `sorry` anywhere (`#print axioms` — the `decide` theorems are
+  kernel-checked with no axioms or `propext` only; the `native_decide`
+  theorems carry a per-theorem trust axiom; `monoid_closed` alone also
+  depends on Classical.choice + Quot.sound). Honest limit: Lean proves
+  the model, not the world — the correspondence to the Python reader is
+  checked by the 27 vectors, not by Lean. Follow-on work recorded
+  (O function, conservation, fold/replay, full header codec, Mathlib).
