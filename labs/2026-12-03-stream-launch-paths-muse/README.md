@@ -407,3 +407,29 @@ never by copy.
   GENESIS O ⊥ or 0? Q4 counterparty as entry or reading? Q5 grant O by
   `for` or object? Q6 F/O correlation and auditor case? Q7 where genesis
   process ends and log unfolding begins?).
+
+- 2026-12-03 (O-function probe — filed in
+  `notes/derive-function-o-001.md` (spec),
+  `traces/derive-function-o-entries-001.json` (20 new-form entries),
+  `notes/derive_function_o_probe.py` (13 self-tests pass),
+  `notes/derive-function-o-results-001.md`,
+  `traces/derive-function-o-results-001.csv`; evidence run
+  20261203T171513659525Z exit 0): the per-act O rule recovers O on 20/20
+  new-form entries, 0 wrong, 0 ambiguous. C1 fixed: O14 (NOTE, noted
+  work owner named) O=1 correct where the B probe's honest run gave O=0
+  wrong; O15 (owner unnamed) O=Ambiguous, a correct refusal that never
+  guesses. C2 (S from the act, ignoring the kind field) and C3 (F from
+  the anchor being the log, O=Ambiguous) pass. Coverage: 11 positions
+  exhibited, 4/64 self/other pairs [2, 4, 68, 102] — the earn-its-bit
+  test is far from complete; the full 64-pair test is follow-on work.
+  What it proves: the rule is implementable and self-consistent on
+  entries carrying the roles. What it does not prove: the rule is right
+  (expectations were written from the same rule; F is circular — the
+  independent evidence for F is the B probe's C1). 005 corrected: the O
+  function comparator is the owner boundary declared in GENESIS (not the
+  actor's boundary), input is the O-relevant principal per act; the
+  128-from-64 claim stands in the corrected form. Also noted: the babb.tel
+  certificate check from this VM was inconclusive (DNS resolves into
+  CGNAT space, TLS handshake fails with wrong-version — the path is
+  intercepted, so no reliable cert reading is possible here); the expiry
+  is the owner's own tracked item (GoDaddy + powerbook1), no message sent.

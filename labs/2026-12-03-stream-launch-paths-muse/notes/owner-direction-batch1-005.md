@@ -183,3 +183,22 @@ until someone shows one of them can be derived.
   a test artifact under old assumptions, not a constraint.
 - **Evidence**: the earn-its-bit test per position (64 self/other pairs)
   as the proof that step 9 is strong and the 128 follows the 64.
+
+## Correction, 2026-12-03 — the O function (from the O probe)
+
+§3 stated the O function as "O = 0 (self) iff the affected thing (`o`)
+is inside the actor's ownership boundary." **Corrected:** the comparator
+is the owner boundary declared in GENESIS (not the actor's boundary),
+and the input is the O-relevant principal determined per act — actor,
+else grantee (`for`), else subject-if-principal; the TO legs rule
+(spanning → other, wholly inside → self); the respondent rule for QUERY,
+the concerned-party rule for ACK, the noted-work-owner rule for NOTE
+(all via `for`). The affected-thing formulation was a simplification
+that differs from the B spec (`notes/derive-function-b-001.md`) in both
+the comparator and the input. The O probe
+(`notes/derive-function-o-001.md`, `notes/derive-function-o-results-001.md`)
+implements the spec's rule: 20/20 on new-form entries, C1 fixed
+(O=1 when the party is named, Ambiguous — never guessed — when it is
+not), earn-its-bit coverage 4/64. The 128-from-64 claim stands in the
+corrected form: the doubling is a function of (O-relevant principal,
+owner boundary, legs) — the operands.
