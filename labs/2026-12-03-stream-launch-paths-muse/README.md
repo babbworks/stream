@@ -388,3 +388,22 @@ never by copy.
   singular/plural answer, kind registry as a book, O function, required
   entry roles; not derivable: the four operations, trust, measure, time,
   and the names.
+
+- 2026-12-03 (workshop draft, unfoldment under the O rewrite — filed in
+  `notes/unfoldment-workshop-o-rewrite-001.md`; not a direction, not
+  adopted): step-by-step walkthrough presuming the O rewrite — laws
+  unfold first (construction checks); GENESIS (c=0, no role bits) with
+  O not applicable (the mark has no other yet); first namings (is/call,
+  Register emerges, self — the log naming its own contents; the O=1
+  version is another log's naming reported here); first movements (to/
+  cross, Books emerge, relational amounts half accepted / double
+  refused, conservation as the cross law); first permissions (may/
+  self-apply, Auth emerges, grants other-directed via `for`); first
+  report (F=1 world lines typically O=1, auditor case F=1/O=0 as the
+  test); replay (profiles as unfoldings of different depths). The 128
+  as the 64 acts each written from one of two sides — the doubling is
+  perspectival, O computed from operands. Seven live workshop questions
+  (Q1 kind "kind" in Register at S0? Q2 first quantity's book? Q3
+  GENESIS O ⊥ or 0? Q4 counterparty as entry or reading? Q5 grant O by
+  `for` or object? Q6 F/O correlation and auditor case? Q7 where genesis
+  process ends and log unfolding begins?).
