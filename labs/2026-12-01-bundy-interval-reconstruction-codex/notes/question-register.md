@@ -8,6 +8,10 @@ write-up, `notes/bundy-method-record.md` for the first filled template
 instance, and `notes/saved-view-example.json` for the BQ-12 descriptor.
 Nothing in round 2 decides anything.
 
+For a decision-neutral review of high-impact open questions, see
+`notes/bundy-owner-review-worksheet.md`; its alternatives and consequences
+do not select a method.
+
 ## Meaning and evidence
 
 | ID | Question | Status | Attempt or current understanding | Next step |

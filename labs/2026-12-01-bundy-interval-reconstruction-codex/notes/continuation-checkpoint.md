@@ -197,13 +197,18 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   then method decisions, independent oracle, implementation and resource
   study. This is not a method adoption, public-draft change or external task
   queue.
+- `notes/bundy-owner-review-worksheet.md` turns BQ-01/02/03/05/06/07/11/12,
+  BQ-45/50–53/54–57 into an owner-facing set of unselected alternatives,
+  evidence, consequences and dependencies. The Reader occurrence-time gap is
+  explicitly a prerequisite, not a Bundy formula choice. No method, public
+  draft or implementation task was selected.
 
 ## Next slice
 
-Next, review the synthesis checklist for any claim that overstates evidence,
-then identify which open BQ items need owner decisions before proposing a
-worked implementation plan. Keep method choices and public-draft promotion
-pending.
+Next, review the owner worksheet and select which method questions to decide
+first. Until those choices are made, keep the worked method and public-draft
+promotion pending; occurrence-time support remains a separate Reader
+prerequisite.
 
 ## Continuity and limits
 
