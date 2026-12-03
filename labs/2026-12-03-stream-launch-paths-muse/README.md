@@ -329,3 +329,34 @@ never by copy.
   (Batch 2) → kernel/reader build → launch profiles; unfoldment applied
   at each decision with compromises recorded openly (trust anchor and
   clock are the known necessary declarations).
+
+- 2026-12-03 (B derive-function probe RUN — spec in
+  `notes/derive-function-b-001.md`, probe script
+  `notes/derive_function_b_probe.py`, results in
+  `notes/derive-function-b-results-001.md` +
+  `traces/derive-function-b-results-001.csv`; verified by re-running
+  the probe here, counts reproduce exactly): B does NOT close the gap
+  on this corpus in any honest form. H-strict (honest B, spec as
+  written) recovers 0/75; H-prime replicates v2 Mode B exactly at 6/75
+  (entries [3,4,5,6,7,74]); ceiling (verb-keyed act + relation tables)
+  reaches 15/75 with 60 still refused, all on O. Per-bit: H-strict F
+  51/24/0, S 0/75/0, O 15/56/4; H-prime S 42/33/0; ceiling F/S 75/0/0,
+  O 15/60/0. Refusal breakdown: F 24 (anchor never registered, no
+  relation field); S 75 in H-strict (no act definition); O 56 binding
+  (54 entries name no O-relevant party at all). Counterexamples: the
+  relation field genuinely decides F when supplied (C1, C3); the
+  entity-kind table is actively misleading (C2 — wrong F and S);
+  honest O has a wrong-bit failure mode (C1: NOTE's O-relevant party
+  is the owner of the noted work, not the subject). Honesty statement:
+  the act is carried by no role (ACT/QUERY identical payload key-sets;
+  29 distinct stored-6+payload signatures, 0 mapping to more than one
+  verb) — the kind table keyed by act, the anchor-relation, and the act
+  effect class are all VERB-KEYED; the O-relevant party roles are NOT
+  BUILDABLE AT ALL, not even from the verb (the respondent is a specific
+  party no field names). L5/L6 re-confirmed. What would change the
+  verdict: a corpus carrying act, anchor, anchor-relation and
+  respondent/owner/concerned-party roles as real fields, plus an O rule
+  for entries naming no party — or a decision that B is "6 bits + verb
+  table" after all, with the no-label-lookup constraint lifted. v2's
+  derive_context.py untouched; the probe derives its refusal breakdown
+  from v2's trace text. Lab check 0/0.
