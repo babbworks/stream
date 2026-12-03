@@ -161,16 +161,19 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   about 41.4 MB Python `tracemalloc` peak for an 851 KB input, explicitly not
   RSS or a scale forecast. BQ-20 remains open for profiles, independent
   oracles and stage-specific constrained-machine evidence.
+- `notes/bundy-incremental-dependency-map.md` distinguishes append-only pair
+  updates from wider dependencies of actor/wall unions, peak concurrency,
+  open ages, filters and coverage. Moving windows, evaluation time, changed
+  Reader/method interpretation, corrections and access changes are separate
+  invalidation causes. No incremental structure or cache policy is selected.
 
 ## Next slice
 
-Next, examine which Bundy aggregations can be updated from appended boundary
-events without rescanning retained intervals, and which require sorting or
-historical correction replay. Keep this as a dependency/cost analysis; do not
-implement a cache or incremental algorithm until semantics, correctness
-oracles, visibility and resource measurements are settled. Existing timing
-observations remain local synthetic evidence, not a production capacity
-claim.
+Next, compare fixed versus moving query bases for a live dashboard: which
+outputs update with a new close, which refresh with evaluation time, and which
+require reselection for a changed window or actor filter. Keep method and data
+structure undecided; occurrence-time semantics and independent correctness
+evidence remain prerequisites.
 
 ## Continuity and limits
 

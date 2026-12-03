@@ -37,6 +37,7 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 - [Measured synthetic fixture shapes](notes/synthetic-fixture-measured-shapes.md) — describes duration and overlap results from the two larger fixtures, with the pre-round-14 time-basis limitation.
 - [Coverage status against the current Reader contract](notes/bundy-coverage-contract-status.md) — separates exact structural counts from unsupported time measures and visibility-sensitive source totals.
 - [Bundy resource-cost map](notes/bundy-resource-cost-map.md) — traces current memory/time growth and interprets previously recorded local observations without making a scale claim.
+- [Bundy incremental dependency map](notes/bundy-incremental-dependency-map.md) — distinguishes append updates, moving windows and evaluation, and invalidation from corrections or visibility changes.
 - [Synthetic timing assumptions](notes/synthetic-timing-assumption-audit.md) — identifies why example times are rounded and which generator distributions are authored rather than empirically calibrated.
 
 ## What was done
