@@ -536,3 +536,34 @@ never by copy.
   the grant would be the counterexample — but that rule is the wrong
   principle. The 64-pair test (running) will exhibit the `may` cells
   and check whether the Auth-holder consequence differs.
+
+- 2026-12-03 (64-pair earn-its-bit test — DONE, committed locally; spec
+  `notes/derive-function-o-64pair-001.md`, probe
+  `notes/derive_function_o_64pair_probe.py`, entries
+  `traces/derive-function-o-64pair-entries-001.json` (128 entries, SHA
+  3c41c56e…), results `notes/derive-function-o-64pair-results-001.md`,
+  per-entry table `traces/derive-function-o-64pair-results-001.csv`,
+  consequence detail
+  `traces/derive-function-o-64pair-consequences.txt`): **64/64 pairs
+  pass** on the (R, D, M, phase) grid (R verified in=0/is=1/may=2/to=3,
+  M 0=fact/1=pending, phase sample 00/begin 10/end 01/instant 11 — all
+  from reader code + spec v0.1b); 128/128 entries fully correct (F/S/O
+  128/0/0, no AMB). Per R: `in` 16/16, `is` 16/16, `may` 16/16, `to`
+  16/16. Consequences: authorization own vs grant (G1/G2/G3) for
+  `in`/`is`, effect holder self vs another for `may`, inside-total
+  delta (self 0.00, other −10.00 transfer / +10.00 reversal) for the 4
+  `to` posting cells; the 12 `to` non-posting cells pass on the
+  recorded legs' side (weaker, flagged). **Coordinate coverage is
+  16/64 pairs** (32 positions), up from the O probe's 4/64 — F and S
+  are tied to R in the one-template-per-(R,D) design, so the 64 cells
+  collapse onto 16 coordinate pairs; covering all 64 coordinate pairs
+  needs F/S varied independently of R (a coordinate-grid test — defined
+  follow-on, not claimed here). Step 9 is therefore strong for the 64
+  (R, D, M, phase) cells and 16/64 coordinate pairs, not yet for all 64
+  coordinate positions. Caveats: M=1+phase=end (8 cells, phase inert on
+  a pending opening); `in` minimal-model consequence vs the reader's
+  `in` guard (member vs boundary); actor is the root in all 128
+  entries. Evidence run 20261203T212256232410Z (exit 0, self-tests
+  pass). Run notes: `lab test` needs an absolute script path (a literal
+  `<lab>` is treated as relative under `<work>`); two failed invocations
+  recorded in runs.jsonl, changed nothing.
