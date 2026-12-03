@@ -270,3 +270,35 @@ never by copy.
   (genesis-as-quantity, relational amounts, sequential naming) once the
   kernel direction is settled enough — the kernel thread and the vector
   thread stay together.
+
+- 2026-12-03 (owner correction to 003 + derivation recovery — filed in
+  `notes/derivation-competing-versions-001.md`; P11 and 003 corrected):
+  kind-before-book is NOT settled — the owner did not mean to imply kind
+  must come before a book of the same spelling; necessity/validity unsure;
+  the sequence in 003 is an illustration and open question, not a
+  direction. The deeper shape stated: mark begets unit (real, unnamed),
+  unit brings the notion internally of a kind, kind is then named
+  ("cross" perhaps). Competing direction: the first cross is the
+  "platonic" kind form all other kinds follow — an ultimate root
+  hierarchy, gated on performance/fit, never sacrificing performance for
+  idealistic presentation/process. Payoff: if the first mark created kind
+  named "kind", the book becomes kind and tracks types of kinds — the
+  kind registry is birthed from the system's own elements (a book, not a
+  separate tracking file). Yardstick qualification added to P11: the
+  radical formulations are guiding yardsticks, compromise admitted when
+  application proves impossible or would greatly disfigure the system.
+  Derivation recovery: Claude's amendments (2026-11-29, verified,
+  PROPOSED) + master-design-note iterations 3–5 + relations-and-matrix
+  grading. Competing versions by step: steps 1–5 as four operations with
+  laws (enclose/call/cross/self-apply, unfold order GENESIS→in→is→to→may);
+  steps 6–8 A/B fork (F/S/O type bits vs views; the data and the names
+  disagree on O); step 9 promising/newest (the 128 rests on it); step 10
+  phase Strong not Forced (shape forced, time from genesis clock);
+  step 11 two link families, F-flip rejected as a link (kept as drift
+  filter), D-only lenses invalid; step 12 slots exist, filling open (Q12),
+  subject-slot conflict; step 13 no Claude correction found — owner's
+  platonic-form direction is the competing version. Construction-order
+  reading (Morgen 2026-11-29, PROPOSED) is a third way on the A/B fork.
+  Decided: book key (boundary, kind), mirror as consistency check.
+  The DIGEST document itself was not located in this checkout; gradings
+  are as quoted in the design record and direction lab.
