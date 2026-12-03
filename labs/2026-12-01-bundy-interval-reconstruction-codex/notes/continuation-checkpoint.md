@@ -81,15 +81,22 @@ unadopted and avoiding Reader/kernel code changes or activity recording.
   close. Its first case is hand-calculated for all actors and human+agent.
   The existing one-actor overlap fixture further distinguishes 150 run-s,
   120 actor/wall-s, peak 2 simultaneous intervals versus one distinct actor.
+- `notes/bundy-cross-actor-citation-audit.md` analyzes v0.1b §5.2/§5.5 and
+  the round-14 Python end path. Same `c` does not imply same actor; two
+  authorized non-owner actors can share O=1 and close a cited begin. The end
+  path appears not to require equal subject slots, despite Bundy's additional
+  mismatch exclusion. No vector/test was found; BQ-05, BQ-51 and new BQ-52
+  track the distinction and the need to settle Reader validity versus lens
+  eligibility.
 
 ## Next slice
 
-Next, investigate whether the round-14 reader supports a cited interval on a
-shared subject whose begin/end actors differ under valid authority, and
-separately analyze simultaneous spans attributed to one actor. Keep actor
-attribution and concurrency meaning open; make no adoption or Reader/kernel
-code change. Then revisit any remaining Bundy mechanics and broader lens
-questions as user steering calls for them.
+Next, get owner/spec direction on whether cited `end` must repeat the begin's
+subject and other slots. Until resolved, keep the adapter's additional
+actor/subject equality as a candidate Bundy eligibility rule, not a Reader
+fact. Then define a distinguishing conformance case only after that contract
+is chosen, and continue the remaining Bundy mechanics without adopting a
+method or changing Reader/kernel code in this research slice.
 
 ## Continuity and limits
 
