@@ -626,3 +626,14 @@ The Assemble repository's task register remains the authority for project status
   identity, and provider attribution sit outside generic record shape. The
   note gives the next controlled mutation set and does not claim the guards
   are already implemented.
+- Ran the focused c80 operand mutation set in
+  `files/experiments/assemble-map/notes/stage-operand-mutations-001.md` and
+  `traces/stage-operand-mutations-001.json`. With only action list, proposal
+  subject, or baseline-bearing target boundary changed, the Reader still
+  accepts c80 as pending. With the same `[64,80]` grant and every operand fixed,
+  changing only M from c80 to c64 creates `obs` membership. Run
+  `20261204T062704591805Z`. The first attempt
+  (`20261204T062633390357Z`) was refused at authorization because its grant
+  allowed only action 80; the corrected fact/possible pair keeps authority
+  identical. No Pack or MAKE Join command ran, so the service refusal remains
+  an implementation/contract requirement, not tested behavior.

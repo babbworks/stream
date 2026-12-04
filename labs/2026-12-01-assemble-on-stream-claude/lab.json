@@ -272,6 +272,10 @@
       "how": "tests"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/invalid-composition-boundaries-001.md",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -343,6 +347,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/notes/six-axis-earning-audit-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/stage-operand-mutations-001.md",
       "how": "changes",
       "auto": true
     },
@@ -1017,12 +1026,22 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/stage-operand-mutations-001.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/stage-promotion-composition-001/records.jsonl",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/assemble-map/traces/stage-promotion-composition-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/stage_operand_mutations_test.py",
       "how": "changes",
       "auto": true
     },
@@ -1202,8 +1221,12 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/notes/invalid-composition-boundaries-001.md",
+      "ref": "file:experiments/assemble-map/notes/stage-operand-mutations-001.md",
       "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/stage_operand_mutations_test.py",
+      "how": "tests"
     }
   ]
 }

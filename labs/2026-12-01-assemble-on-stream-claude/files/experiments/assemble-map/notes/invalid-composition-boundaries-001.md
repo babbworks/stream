@@ -17,7 +17,7 @@ the changed record as the original coordinate under a new label.
 | Mutation | Full coordinate consequence | Observed layer/result | Action for Genero |
 | --- | --- | --- | --- |
 | Replace possible c80 with factual c64 for an isolated proposal | c80 `world/sign/possible/self/in/into` → c64 `world/sign/fact/self/in/into`; only M changes | Reader accepts both, but c64 enters the `obs` membership projection while c80 remains pending and changes no membership (`20261204T061653521830Z`) | Require explicit intent before using a fact position; do not let stage serialization promote membership by aliasing c80 to c64. |
-| Use c80 under a live c12 whose action/boundary/proposal do not match | c80 stays world/sign/possible/self/in/into; c12 is frame/sign/fact/other/may/into | Generic Reader accepts the pending record; mismatched action, subject and boundary are not joined to the cited grant. Join/Pack must refuse it before staging acceptance (`r3-approval-stage-001`) | Enforce action, proposal hash, baseline and boundary as one service guard. `under` alone proves only a live grant reference. |
+| Use c80 under a live c12 whose action/boundary/proposal do not match | c80 stays world/sign/possible/self/in/into; c12 is frame/sign/fact/other/may/into | Original combined mismatch was accepted in `r3-approval-stage-001`. The follow-up isolates action, proposal subject, and baseline-bearing target boundary: each c80 stays pending and is accepted. A c64 case with the same `[64,80]` authority changes only M and creates `obs` membership (`stage-operand-mutations-001`) | Enforce action, proposal hash, baseline and boundary as one service guard. `under` alone proves only a live grant reference. |
 | Carry `records` from c64 to the frozen Dispatch | c64 remains world/sign/fact/self/in/into; the D1 provenance kind has no coordinate | v0.1b Reader refuses with 610 because the link polarity is frame→world and R must match. `acknowledges` parses but means something else (`composition-enforcement-audit-001`) | Preserve D1's owner-confirmed form and the explicit Reader incompatibility; do not relabel evidence. |
 | Let c10 review a mismatched hash while structurally continuing c2 | c10 is frame/sign/fact/other/is/into; c2 is frame/sign/fact/self/is/into | Reader accepts structural continuation even with a mismatched content hash; c10→c66 direct continuation fails 601 (`frame-world-records-link-001`) | Pack binds exact claim hash to the cited identity and content; link acceptance is not identity equality. |
 | Use assignment c8 as if it were execution permission c12 | Both are frame/sign/fact/other/in-or-may/into; only R changes | c8 assignment alone fails the active execution gate; c12 must scope the exact Run/Dispatch/tool/machine/actor (`dispatch_authority_test.py`) | Keep assignment, permission, and actual provider invocation as distinct inputs/effects. |
@@ -43,9 +43,9 @@ proof that an Assemble operation was valid.
 
 ## Next focused test
 
-Use the already established c80 Reader harness to vary one operand at a time:
-(1) matching c12 action but wrong proposal; (2) matching proposal but wrong
-baseline; (3) matching identities but wrong boundary; (4) c64 substituted for
-c80. Record Reader projection and Pack decision separately. This gives a
-small, reproducible negative corpus without changing any owner-confirmed
-composition or the six-bit header model.
+The c80 Reader harness now varies the action list, proposal subject, and
+baseline-bearing target boundary one at a time, and includes a c64 M-only
+contrast. The next step is to make the Pack/Join service decision executable
+against source-grounded MAKE validators, or to record precisely which checks
+are absent if no such service interface can be exercised without real
+company data. Keep Reader projection separate from service acceptance.
