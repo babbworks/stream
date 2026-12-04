@@ -54,6 +54,9 @@ remains a service contract. Compare it with the stable `service:store` actor
 plus an external plan guard in `join-promotion-genesis-001.md`; neither is an
 approved Genero contract yet.
 
-Next, compare the auditability and operational cost of these two candidate
-bindings in the Digest→Join→promotion recovery composition. Keep c12/c72/c3
-coordinates and all six header bits fixed.
+The follow-up `review-plan-binding-001.md` compares this with a stable
+`service:store` actor and a logged c2→c10 plan attestation followed by a c12
+grant. That composition keeps the native actor stable and currently has the
+stronger audit trail, while still requiring a Pack guard for plan contents.
+The next check is multi-Join partial-commit and remainder recovery with that
+third composition. Keep c12/c72/c3 coordinates and all six header bits fixed.

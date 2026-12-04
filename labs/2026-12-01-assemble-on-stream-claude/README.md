@@ -496,7 +496,17 @@ The Assemble repository's task register remains the authority for project status
   to the ordered plan. Evidence and trade-offs are in
   `notes/promotion-plan-identity-001.md` and
   `traces/promotion-plan-identity-001/results.json`.
-- Next: compare the hash-named actor against a stable `service:store` actor
-  plus an external plan guard in the full Digest→Join→promotion
-  partial-commit/recovery composition. Keep the six bits fixed, and defer
+- A stronger binding candidate now composes c2 plan hash → c10 reviewer
+  attestation → c12 Store grant in one atomic c10/c12 batch, then c72 cites
+  c12 with `under` and consumes a one-use grant; c3 withdraws the prior Store
+  standing. The full reference-reader slice passes with stable
+  `service:store`, and a replay under the exhausted c12 is refused (705).
+  Deliberately wrong c10 hash and split c10/c12 batch are accepted by the
+  generic Reader but refused by the modeled Pack guard; a bad c12 actor makes
+  the whole batch refuse. This separates kernel behavior from the required
+  Pack contract. Findings are in `notes/review-plan-binding-001.md`; run
+  `20261204T050336757034Z`.
+- Next: extend this third option to a multi-Join promotion with a partial
+  commit, use consumption, report recovery, and a newly reviewed remainder
+  plan. Then connect it to Digest→Join. Keep the six bits fixed and defer
   Reader and View product architecture.

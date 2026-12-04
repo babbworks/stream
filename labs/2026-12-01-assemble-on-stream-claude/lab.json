@@ -188,6 +188,22 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/promotion_plan_identity_test.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/promotion-plan-identity-001.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/review_plan_binding_test.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/review-plan-binding-001.md",
+      "how": "changes"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -633,6 +649,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/promotion-binding-recovery-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/promotion-plan-identity-001/results.json",
       "how": "changes",
       "auto": true
@@ -644,6 +665,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/promotion-stage-independence-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/promotion_binding_recovery_test.py",
       "how": "changes",
       "auto": true
     },
@@ -734,6 +760,16 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/release_note.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/review-plan-binding-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/review_plan_binding_test.py",
       "how": "changes",
       "auto": true
     },
@@ -971,14 +1007,6 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
-    },
-    {
-      "ref": "file:experiments/assemble-map/traces/promotion_plan_identity_test.py",
-      "how": "tests"
-    },
-    {
-      "ref": "file:experiments/assemble-map/notes/promotion-plan-identity-001.md",
-      "how": "changes"
     }
   ]
 }
