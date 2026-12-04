@@ -232,6 +232,10 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/composition-axis-calculus-001.md",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -273,6 +277,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/notes/run-digest-attribution-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/run-lifecycle-position-assessment-001.md",
       "how": "changes",
       "auto": true
     },
@@ -1092,7 +1101,7 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/notes/composition-axis-calculus-001.md",
+      "ref": "file:experiments/assemble-map/notes/run-lifecycle-position-assessment-001.md",
       "how": "demonstrates"
     }
   ]

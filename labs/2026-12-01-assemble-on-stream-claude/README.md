@@ -563,7 +563,13 @@ The Assemble repository's task register remains the authority for project status
   one-axis-adjacent coordinate does not establish that one record produces
   another. Pack/service contracts still bind the operands, evidence, exact
   identities, permissions, and effects. Next, use these contrasts to tighten
-  workflow input/output signatures and invalid-composition cases. Then
-  reconcile identity, authority, evidence, phase, and effect/recovery rules
+  workflow input/output signatures and invalid-composition cases. The new Run
+  lifecycle source review finds that Mach writes `running` before checking
+  provider availability, while `agent_start`/`agent_end` bracket only the
+  provider call and later approval can keep the Run open. Keep the outer Run
+  unpositioned; c98/c99 remain candidates for a specifically evidenced
+  execution interval, subject to proving O=self. See
+  `files/experiments/assemble-map/notes/run-lifecycle-position-assessment-001.md`.
+  Reconcile identity, authority, evidence, phase, and effect/recovery rules
   across the source-grounded work cycle. Reader and View architecture follow
   that composition review.
