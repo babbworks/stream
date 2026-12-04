@@ -649,3 +649,11 @@ The Assemble repository's task register remains the authority for project status
   its native authorization to those record identities and the resulting
   receipt. The meaning and timing of c80 relative to the stage effect remain
   open. No Make code or real research data was changed or used.
+- Made the Genero vocabulary boundary explicit in
+  `files/experiments/assemble-map/notes/genero-lens-view-reader-boundaries-001.md`:
+  Lenses are attributed analyses/projections whose inventor/engineer and
+  historical concept require source-backed provenance; Views are user-facing
+  workspaces that may compose Lens results and submit commands to the service
+  owning each effect. Lenses do not route actions. The simple log Reader and a
+  reusable Reader core for a responsive Genero interface remain separate open
+  questions after composition work; no Reader/View product design is selected.
