@@ -242,6 +242,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/composition-axis-calculus-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/notes/composition-enforcement-audit-001.md",
       "how": "changes",
       "auto": true
@@ -333,6 +338,16 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/candidate_state_calculus_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/composition-axis-calculus-001.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/composition_axis_calculus_test.py",
       "how": "changes",
       "auto": true
     },
@@ -1075,6 +1090,10 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/composition-axis-calculus-001.md",
+      "how": "demonstrates"
     }
   ]
 }

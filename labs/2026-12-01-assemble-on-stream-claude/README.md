@@ -539,9 +539,31 @@ The Assemble repository's task register remains the authority for project status
   MAKE/Pack must bind those artifacts by hash; Stream's Reader does not supply
   that direct link. The six-bit nature remains fixed for every
   accepted coordinate.
-- Next: audit the six owner-confirmed Assemble compositions against the
-  proposed table and actual v0.1b Reader, marking which constraints are
-  kernel-enforced and which need Packs/services or a Stream revision. Start
-  with the known D1 (`c64 + records`) reader conflict and keep the owner-chosen
-  record form visible. Defer Reader and View product architecture until this
-  composition audit is complete.
+- The six-composition audit is complete in
+  `files/experiments/assemble-map/notes/composition-enforcement-audit-001.md`.
+  It separates Reader-enforced structure from Pack/service contracts and
+  preserves D1's owner-confirmed `c64 + records` form alongside the v0.1b
+  refusal. Reader and View product architecture remain deferred.
+
+### Current checkpoint — 2026-12-04
+
+- The owner reaffirmed that every one of the 128 positions keeps its full
+  six-bit nature: F frame/world, S sign/substance, M fact/possible, O
+  self/other, R relation, and D into/out-of. Verb names and Genero workflow
+  readings must fit those bits; they cannot redefine them. The published
+  table's coordinate decoder matches all 128 displayed nature strings.
+- The six-composition enforcement audit is saved and pushed. New work derives
+  exact one-axis relationships across source-grounded compositions:
+  c10/c12 differs only on R, c2/c3 only on D, c8/c12 only on R, c64/c72 only
+  on O, and c64/c66 only on R. Evidence is in
+  `files/experiments/assemble-map/notes/composition-axis-calculus-001.md`
+  and `traces/composition-axis-calculus-001.json`; run
+  `20261204T055804751654Z`.
+- These are typed contrasts, not arithmetic transitions: a shared or
+  one-axis-adjacent coordinate does not establish that one record produces
+  another. Pack/service contracts still bind the operands, evidence, exact
+  identities, permissions, and effects. Next, use these contrasts to tighten
+  workflow input/output signatures and invalid-composition cases. Then
+  reconcile identity, authority, evidence, phase, and effect/recovery rules
+  across the source-grounded work cycle. Reader and View architecture follow
+  that composition review.
