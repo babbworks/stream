@@ -80,6 +80,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join_promotion_batch_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/join-promotion-batch-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join_promotion_header_test.py,tests
+2026-12-01-assemble-on-stream-claude,file:reader/python/stream01b/kernel.py,tests
+2026-12-01-assemble-on-stream-claude,file:spec/versions/v0.1b.md,demonstrates
 2026-12-01-assemble-on-stream-claude,file:design/register/authors.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/join-promotion-genesis-001.md,changes
@@ -169,8 +171,10 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/preparation-matrix-001/preparation-matrix-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/preparation-matrix-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/preparation_matrix_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/promotion-plan-identity-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/promotion-stage-independence-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/promotion-stage-independence-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/promotion_plan_identity_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/promotion_stage_independence_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/proposed-128-002/assemble-proposed-128.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/proposed-128-002/results.json,changes
@@ -235,8 +239,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/README.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/index.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/serve.py,changes
-2026-12-01-assemble-on-stream-claude,file:reader/python/stream01b/kernel.py,tests
-2026-12-01-assemble-on-stream-claude,file:spec/versions/v0.1b.md,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/promotion_plan_identity_test.py,tests
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/promotion-plan-identity-001.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/HARDENING.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/README.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/tests/test_laws.py,changes

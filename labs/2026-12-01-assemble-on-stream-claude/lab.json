@@ -180,6 +180,14 @@
       "how": "tests"
     },
     {
+      "ref": "file:reader/python/stream01b/kernel.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:spec/versions/v0.1b.md",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -625,12 +633,22 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/promotion-plan-identity-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/promotion-stage-independence-001/records.jsonl",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/assemble-map/traces/promotion-stage-independence-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/promotion_plan_identity_test.py",
       "how": "changes",
       "auto": true
     },
@@ -955,12 +973,12 @@
       "auto": true
     },
     {
-      "ref": "file:reader/python/stream01b/kernel.py",
+      "ref": "file:experiments/assemble-map/traces/promotion_plan_identity_test.py",
       "how": "tests"
     },
     {
-      "ref": "file:spec/versions/v0.1b.md",
-      "how": "demonstrates"
+      "ref": "file:experiments/assemble-map/notes/promotion-plan-identity-001.md",
+      "how": "changes"
     }
   ]
 }

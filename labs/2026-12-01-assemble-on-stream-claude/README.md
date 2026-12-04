@@ -487,10 +487,16 @@ The Assemble repository's task register remains the authority for project status
   that subject, the Reader derives O=self and the candidate is c64. The passing
   log is synthetic and does not run MAKE, enrolled-reviewer resolution, or
   bind the exact plan hash into native c12 roles.
-- Next: model an identity-bearing promotion-plan record or Pack/service guard
-  that binds c12 to the exact starting state, ordered Joins, proposal hashes,
-  and baselines; then compose the admitted S1 slice with Digest→Join and its
-  partial-commit/recovery path.
-  Keep Reader and View product architecture deferred; this work uses the
-  current reference reader as an experimental verifier, not a product Reader
-  design.
+- A second probe tests a plan-hash-derived holder identity in c12:
+  `service:store-promote-<digest>` receives c72 authority, and a changed plan
+  identity has no matching grant (705). c12/c72 retain their exact positions;
+  c72 still reports `src=service:store`. This binds the grant to a plan identity
+  without adding a field or changing bit nature, but changes the actor model
+  and still requires Pack/service checks that each c72 Join and baseline belong
+  to the ordered plan. Evidence and trade-offs are in
+  `notes/promotion-plan-identity-001.md` and
+  `traces/promotion-plan-identity-001/results.json`.
+- Next: compare the hash-named actor against a stable `service:store` actor
+  plus an external plan guard in the full Digest→Join→promotion
+  partial-commit/recovery composition. Keep the six bits fixed, and defer
+  Reader and View product architecture.
