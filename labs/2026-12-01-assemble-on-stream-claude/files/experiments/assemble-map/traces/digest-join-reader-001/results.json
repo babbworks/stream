@@ -578,6 +578,55 @@
       "xor": 64
     },
     "release_authorized": false,
+    "lens_projection": {
+      "lens_id": "lens:publication-evidence-and-release-boundary:v1",
+      "attribution": {
+        "status": "unassigned",
+        "note": "No inventor/engineer attribution is inferred without a source."
+      },
+      "scope": {
+        "edition_manifest_sha256": "sha256:bd792e9a82a00f1c99c2a482ded9f22d673e82d5e1919e8b71a9def1ddeee825",
+        "channel_receipt_sha256": "sha256:0f90ee117c14226a3ef2cb95c3cd1648cd275345ac8f3e8e38607aec1aca9199"
+      },
+      "record_projection": [
+        {
+          "record_id": "EVT-1",
+          "provenance_grade": "G3-process-attributed",
+          "evidence_review": "A",
+          "editorial_eligibility": "eligible",
+          "publication_lifecycle": "unpublished",
+          "external_delivery": "not-attempted"
+        }
+      ],
+      "lens_routes_actions": false
+    },
+    "lens_after_provenance_downgrade": {
+      "lens_id": "lens:publication-evidence-and-release-boundary:v1",
+      "attribution": {
+        "status": "unassigned",
+        "note": "No inventor/engineer attribution is inferred without a source."
+      },
+      "scope": {
+        "edition_manifest_sha256": "sha256:bd792e9a82a00f1c99c2a482ded9f22d673e82d5e1919e8b71a9def1ddeee825",
+        "channel_receipt_sha256": "sha256:0f90ee117c14226a3ef2cb95c3cd1648cd275345ac8f3e8e38607aec1aca9199"
+      },
+      "record_projection": [
+        {
+          "record_id": "EVT-1",
+          "provenance_grade": "G1-dispatch-bound",
+          "evidence_review": "A",
+          "editorial_eligibility": "eligible",
+          "publication_lifecycle": "unpublished",
+          "external_delivery": "not-attempted"
+        }
+      ],
+      "lens_routes_actions": false
+    },
+    "view_boundary": {
+      "can_present_lens_projection": true,
+      "lens_routes_actions": false,
+      "no_release_command_executed": true
+    },
     "status_axes": {
       "provenance_grade": "per-input vector in private envelope",
       "evidence_review": "A/E/D per record",

@@ -75,3 +75,23 @@ System dependency closure, load code, activate services, authenticate an
 operator, or establish that these candidate names are normative. It does not
 alter Stream's 128-position table. Reader architecture remains deferred until
 the broader operation-composition work is complete.
+
+## Prefix and replay rule
+
+The candidate guard evaluates approval and release-identity evidence only in
+the log prefix before the c8 admission. The Reader trace now appends a
+structurally valid owner c10 after c8; the generic Reader accepts that later
+claim, but the Genero guard still refuses the earlier admission because it
+cannot be authorized retroactively. The trace passes as run
+`20261204T101941650514Z`. The c8/c10 and c2 relationships retain their fixed
+table natures; position order is an additional Pack predicate, not a bit or
+phase reinterpretation.
+
+This is one deterministic replay rule: given the same immutable log prefix,
+Pack hash/version, and predicate version, the c8 result is recomputed from the
+same prior records. The trace directly exercises late c10; it does not yet
+exercise a late c2 declaration because the Reader refuses the attempted c2
+write under this fixture's authority (failure runs
+`20261204T101705539988Z` and `20261204T101851615170Z`, code 707). A broader
+Pack rule format still needs explicit historical-version behavior and
+cross-implementation conformance vectors.

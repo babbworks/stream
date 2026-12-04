@@ -699,6 +699,38 @@ with tempfile.TemporaryDirectory() as tmp:
     assert not log.reader()[0].members["auth"].get(
         "thing:publication-build-1", {}).get("public:release")
 
+    def publication_lens(provenance_grade_value):
+        """Candidate analysis keeps provenance, review, eligibility and lifecycle distinct."""
+        return {
+            "lens_id": "lens:publication-evidence-and-release-boundary:v1",
+            "attribution": {"status": "unassigned",
+                "note": "No inventor/engineer attribution is inferred without a source."},
+            "scope": {"edition_manifest_sha256": public_manifest_hash,
+                "channel_receipt_sha256": channel_receipt_hash},
+            "record_projection": [{
+                "record_id": "EVT-1",
+                "provenance_grade": provenance_grade_value,
+                "evidence_review": "A",
+                "editorial_eligibility": "eligible",
+                "publication_lifecycle": "unpublished",
+                "external_delivery": "not-attempted",
+            }],
+            "lens_routes_actions": False,
+        }
+
+    lens_projection = publication_lens("G3-process-attributed")
+    downgraded_lens_projection = publication_lens("G1-dispatch-bound")
+    assert lens_projection["record_projection"][0] == {
+        "record_id": "EVT-1", "provenance_grade": "G3-process-attributed",
+        "evidence_review": "A", "editorial_eligibility": "eligible",
+        "publication_lifecycle": "unpublished", "external_delivery": "not-attempted"}
+    assert downgraded_lens_projection["record_projection"][0]["provenance_grade"] == "G1-dispatch-bound"
+    assert {k: v for k, v in lens_projection["record_projection"][0].items()
+            if k != "provenance_grade"} == {
+        k: v for k, v in downgraded_lens_projection["record_projection"][0].items()
+        if k != "provenance_grade"}
+    assert lens_projection["lens_routes_actions"] is False
+
     expected = {
         2: ("frame", "sign", "fact", "self", "is", "into"),
         3: ("frame", "sign", "fact", "self", "is", "out of"),
@@ -805,6 +837,11 @@ with tempfile.TemporaryDirectory() as tmp:
             "c66_c2": {"c66": publish_journal, "c2": publish_fact,
                        "xor": publish_fact["c"] ^ publish_journal["c"]},
             "release_authorized": False,
+            "lens_projection": lens_projection,
+            "lens_after_provenance_downgrade": downgraded_lens_projection,
+            "view_boundary": {"can_present_lens_projection": True,
+                "lens_routes_actions": False,
+                "no_release_command_executed": True},
             "status_axes": {"provenance_grade": "per-input vector in private envelope",
                 "evidence_review": "A/E/D per record", "editorial_eligibility": "publish_status",
                 "publication_lifecycle": "unpublished; no release action modeled"},

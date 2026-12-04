@@ -59,13 +59,21 @@ projection does not include the private grade/provenance fields. No release
 grant or release effect is modeled. The full six-bit nature is asserted from
 the encoded coordinate for both entries.
 
+The trace also emits a candidate Lens projection with distinct fields for
+per-input provenance grade, A/E/D review state, editorial eligibility,
+publication lifecycle, and external delivery. Downgrading provenance from G3
+to G1 changes only that field; the other recorded states do not silently
+become approval or release decisions. The Lens declares no action routing and
+does not invent an inventor attribution without a source. A View may present
+this projection; the tested fixture executes no command.
+
 ## Limits and next work
 
 The 128-position names remain candidate labels; the six header bits remain
 the coordinate's nature and are asserted independently of the label. The
 implementation at `publish` does not consume the Genero input-grade or
 row-lineage envelope; adding it is a system-level proposal, not current Publish
-behavior. Test the candidate c66/c2 envelope against the v0.1b Reader, keep
-the public manifest free of private grade fields, and compare what the Reader
-or View would need with the existing sanitized rendering boundary. Reader
-product architecture remains deferred.
+behavior. Current draft generation/build is distinct from the simulated future
+external release protocol in P1. The c66/c2 envelope and Lens projection run
+against the v0.1b Reader, but no live Genero Pack or Publish adapter consumes
+them. Reader product architecture remains deferred.

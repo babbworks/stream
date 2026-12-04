@@ -932,5 +932,30 @@ The Assemble repository's task register remains the authority for project status
   `20261204T095942605561Z` showed that c66 cannot be linked a second time by
   c10 after c2 has already consumed it (Reader refusal 611); citing c2 in c10
   gives the valid chain. See
-  `join-store-provenance-continuity-001.md`; next check provenance continuity
-  from Store through Publish. Reader architecture remains deferred.
+  `join-store-provenance-continuity-001.md`. Reader architecture remains
+  deferred.
+- Continued Store provenance through the current Publish draft/build boundary.
+  Publish regenerates the reviewed MAKE edition, checks its fingerprint and
+  output hashes, emits an unpublished channel artifact, and binds a build
+  receipt; it does not perform external release. The simulated P1
+  release/delivery protocol is now explicitly a separate future operation.
+  The synthetic Reader trace binds private row/input provenance to that build
+  receipt with c66/c2 (`66 XOR 2 = 64`), then projects provenance grade,
+  A/E/D review, editorial eligibility, publication lifecycle, and external
+  delivery as distinct Lens fields. Downgrading G3 to G1 changes only the
+  provenance field; the Lens routes no action and no release is modeled.
+  Run `20261204T101418813211Z` passes. An initial lab check without the
+  configured `STREAM_LAB_WORK` used the default `~/work` copy and reported a
+  files/work-folder mismatch; rerunning save/index/check with the configured
+  working-copy path passed with zero failures and historical snapshot warnings.
+- Began deterministic Pack replay work in System admission. The candidate
+  guard now sees only the prior log prefix: a c10 approval appended after c8
+  is accepted by the generic Reader but cannot retroactively authorize that
+  admission in Genero. Reader run `20261204T101941650514Z` passes. Two attempts
+  to add a c2 release declaration after c8 were refused by the Reader with
+  707, even after adding a candidate grant; those failed runs are preserved and
+  do not count as a late-c2 test. The exact prefix rule is recorded in
+  `system-admission-guard-contract-001.md`. Next define Pack-version pinning,
+  historical replay behavior, and cross-implementation conformance vectors so
+  Stream-valid but Genero-invalid rows cannot produce competing canonical
+  projections. Reader product architecture remains deferred.

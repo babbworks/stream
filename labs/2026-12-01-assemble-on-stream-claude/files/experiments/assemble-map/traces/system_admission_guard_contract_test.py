@@ -74,14 +74,16 @@ def candidate_guard(reader, admission_pos, release, collaboration, owner):
             grant_item.slots.get("o") != collaboration or
             8 not in (grant_item.body.get("k") or [])):
         return False, "grant-holder-scope-or-action-mismatch"
-    approvals = [item for item in reader.items.values()
+    approvals = [item for position, item in reader.items.items()
+        if position < admission_pos
         if item.c == 10 and item.actor == owner
         and item.slots.get("s") == release
         and item.slots.get("o") == "property:approved-for-collaboration"
         and item.body.get("m") == collaboration]
     if not approvals:
         return False, "exact-release-approval-missing"
-    declarations = [item for item in reader.items.values()
+    declarations = [item for position, item in reader.items.items()
+        if position < admission_pos
         if item.c == 2 and item.slots.get("s") == release
         and item.slots.get("o") == "property:manifest-sha256"
         and item.body.get("m") == digest_of(release)]
@@ -90,7 +92,8 @@ def candidate_guard(reader, admission_pos, release, collaboration, owner):
     return True, "accepted"
 
 
-def scenario(path, release, approval_for, invitation, manifest_digest=None):
+def scenario(path, release, approval_for, invitation, manifest_digest=None,
+             late_approval=False):
     log = LogFile(path)
     log.init(OWNER, log_name=LOG_ID)
     collaboration = append(log, {"R": "is", "D": 0, "M": 0,
@@ -129,6 +132,12 @@ def scenario(path, release, approval_for, invitation, manifest_digest=None):
     if invite:
         admission_body["cites"] = invite["position"]
     admission = append(log, admission_body)
+    late_rows = {}
+    if late_approval:
+        late_rows["approval"] = append(log, {"R": "is", "D": 0, "M": 0,
+            "phase": "instant", "rec": OWNER, "for": OWNER,
+            "s": release, "o": "property:approved-for-collaboration",
+            "m": COLLAB})
     reader, _ = log.reader()
     guarded, reason = candidate_guard(reader, admission["position"],
         release, COLLAB, OWNER) if admission["accepted"] else (False, "reader-refused")
@@ -139,7 +148,8 @@ def scenario(path, release, approval_for, invitation, manifest_digest=None):
             "declarations": declarations,
             "publisher_log_write": publisher_write,
             "operator_log_write": operator_write,
-            "action_grant": action_grant},
+            "action_grant": action_grant,
+            "late_rows_after_admission": late_rows},
         "genero_guard": {"accepted": guarded, "reason": reason}}
 
 
@@ -167,7 +177,10 @@ with tempfile.TemporaryDirectory(prefix="genero-admission-guard-") as temp:
             Path(temp) / "unapproved.log", RELEASE_B, RELEASE_A, True),
         "release_identity_manifest_digest_mismatch": scenario(
             Path(temp) / "bad-digest.log", RELEASE_A, RELEASE_A, True,
-            manifest_digest="c" * 64)}
+            manifest_digest="c" * 64),
+        "approval_after_admission_does_not_retroactively_authorize": scenario(
+            Path(temp) / "late-approval.log", RELEASE_A, None, True,
+            late_approval=True)}
     require(cases["approved_release_with_matching_invitation"]["reader"]["admission"]["accepted"],
             cases["approved_release_with_matching_invitation"])
     require(cases["approved_release_with_matching_invitation"]["genero_guard"]["accepted"],
@@ -178,6 +191,16 @@ with tempfile.TemporaryDirectory(prefix="genero-admission-guard-") as temp:
         case = cases[name]
         require(case["reader"]["admission"]["accepted"], {name: case})
         require(not case["genero_guard"]["accepted"], {name: case})
+    for name in ("approval_after_admission_does_not_retroactively_authorize",):
+        case = cases[name]
+        require(case["reader"]["admission"]["accepted"], {name: case})
+        require(all(row["accepted"] for row in
+                    case["reader"]["late_rows_after_admission"].values()), {name: case})
+        require(not case["genero_guard"]["accepted"] and
+                case["genero_guard"]["reason"] in (
+                    "exact-release-approval-missing",
+                    "manifest-digest-does-not-match-release-identity"),
+                {name: case})
     OUT.mkdir(exist_ok=True)
     result = {
         "experiment": "system-admission-guard-contract-001",
@@ -198,6 +221,7 @@ with tempfile.TemporaryDirectory(prefix="genero-admission-guard-") as temp:
         "limits": [
             "synthetic actors, hashes, and identifiers",
             "candidate guard is test code and not a deployed Pack runtime",
+            "guard reads only records in the admission's prior log prefix",
             "Stream Reader accepts the three invalid-under-Genero cases structurally",
             "no System dependency resolution, code loading, or activation occurred"]}
     (OUT / "results.json").write_text(json.dumps(result, indent=2) + "\n",

@@ -23,14 +23,18 @@ submit a command, but only to the service that owns that effect.
 | Store promotion | MAKE `assembly.promote.apply_plan` consumes an accepted Join from the native record root plus a separately hashed plan. It does not consume the stage bay or stage receipt. | Promotion is a distinct operation with its own c12 authority, exact plan/baseline/ordered Join identity, and receipt. Requiring prior stage is an optional Genero policy that adds a gate absent from current MAKE behavior. |
 | Reviewer identity | The native Store CLI resolves an enrolled full local principal and refuses a mismatched account claim. The persisted promotion row stores account label and a verified flag, but no separate pre-effect plan-approval record. | Keep reviewer identity, service writer identity, and subject owner distinct. A c10 claim and c12 authority need an adapter-enforced binding to the native principal and plan. |
 | Interrupted promotion | SQLite commits before export/Git. Actual `store sync --apply` recovers the pending export; replayed sync is a no-op. The Stream candidate's c80 remains live until a separate c64 receipt is appended. | Service recovery and Stream observation are separate steps. A receipt must be derived from durable native evidence and must not be invented from the grant or request. |
-| Publish | Existing P1 evidence models c12 authorization, c64 arrival, c10 acknowledgement, and provider receipt lookup after a lost reply. It is a synthetic protocol model, not a live Publish integration. | Idempotency key, provider receipt lookup, and changed-payload conflict belong to the effect contract. The coordinate sequence alone does not provide exactly-once delivery. |
+| Publish draft projection/build | Current Publish adapter regenerates the MAKE edition, checks matching input fingerprint/output hashes, projects only reviewed/editorially eligible records, and builds an unpublished channel output with a receipt binding manifest, baseline, renderer and outputs. | Candidate private c66/c2 evidence hash can bind provenance to the draft build receipt; it does not grant release authority. The tested Genero envelope is synthetic and absent from current Publish. |
+| External release/delivery | Existing P1 trace models c12 authorization, c64 provider arrival, c10 acknowledgement, and provider receipt lookup after a lost reply. It is a synthetic future protocol, not a current Publish effect. | Idempotency key, provider receipt lookup, and changed-payload conflict belong to that distinct effect contract. The coordinate sequence alone does not provide exactly-once delivery. |
 
 The Store probe is `notes/store-promotion-stream-contract-001.md` and
 `traces/store-promotion-stream-contract-001.json` (pass
 `20261204T072341423496Z`). The Join stage/promotion separation is compared in
 `notes/stage-promotion-composition-001.md` and
-`notes/s1-stage-scope-reconciliation-001.md`. The P1 provider-recovery model is
-in `notes/genero-record-calculus-001.md` and the publish receipt traces.
+`notes/s1-stage-scope-reconciliation-001.md`. Current Publish draft/build
+behavior and the candidate private provenance envelope are in
+`notes/publish-provenance-lens-boundary-001.md`; the P1 provider-recovery model
+is separate, in `notes/genero-record-calculus-001.md` and the publish receipt
+traces.
 
 ## A reusable contract shape, not a universal verb sequence
 
@@ -223,8 +227,9 @@ not Reader or View design questions.
 
 ## Remaining validation
 
-- Exercise the same contract tuple against staging, promotion, and Publish;
-  report which fields are truly common and which must stay protocol-specific.
+- Preserve the distinction between current Publish draft generation and the
+  future external release/delivery protocol; they have different authority,
+  effect owners, and receipt semantics.
 - Replace the simulated unavailable-history branch with an adapter contract
   test, and test plan mutation under the same request key through the native
   plan gate. Define Lens evidence for effect/receipt mismatch before designing

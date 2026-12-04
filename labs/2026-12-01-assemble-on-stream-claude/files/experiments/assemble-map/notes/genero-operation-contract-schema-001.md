@@ -66,23 +66,24 @@ The adapter's composition guard relates Stream records to the service's
 authorization and receipt; it does not turn the log into the service's
 transaction manager.
 
-## Four operation profiles compared
+## Operation profiles compared
 
 | Profile | Candidate record relationship | Domain guard joins | Effect and authority owner | Receipt/recovery | Evidence grade |
 |---|---|---|---|---|---|
 | System admission | c2 release identity; c10 exact-release approval; c12 action 8; c24 invite → c8 admit (`c24 XOR c8 = 16`, M only) | Release ID to declared manifest digest; c10 approval to that exact release and collaboration; c8 to same-subject/same-boundary c24 and action-8 c12 | No external service effect is tested. c8 changes the generic Reader's membership projection; System resolution/loading/activation remain separate | c8 is the membership observation; dependency resolution and activation receipt are not modeled | Python v0.1b Reader executed; Genero guard is a lab prototype; no Pack runtime/load |
 | Join stage | c10 review claim + c12 action 80 + c80 possible stage; c64 receipt observation | Reviewer, proposal hash, baseline, Dispatch lineage, exact stage boundary, c12 holder/action/target; receipt hash and c80 identity | MAKE `services.join.integration.stage`; it checks native accepted proposal/review and output hashes, stages an isolated bay, and returns a receipt | Same native authorization retries to the same bay/receipt; c64 only follows receipt verification | Real MAKE stage code with synthetic artifacts; Stream↔MAKE guard is test-only |
 | Store promotion | c10 exact-plan claim + c12 action 80 + c80 possible promotion; c64 post-effect receipt | Exact plan/hash, ordered Join set, baseline, reviewer-to-native principal map, store boundary, receipt provenance | MAKE's Store command and SQLite transaction own promotion; export/Git has a later recovery edge | Query durable promotion history, recover export with Store sync, rebuild receipt from persisted row and commit; no blind effect retry | Real MAKE CLI/identity/Store paths with synthetic enrollment and disposable Store; bridge remains prototype |
-| Publish delivery | c12 release permission; c64 arrival; c10 destination acknowledgement using `acknowledges` evidence | Exact artifact bytes/hash, request key, approved recipient, destination owner, provider receipt and duplicate/payload conflict | External provider/destination owns delivery; no live provider execution is in the study | Query provider receipt by stable key after a lost reply; reuse same receipt; changed payload conflicts | Simulated provider protocol plus exercised v0.1b Reader relationships; no live delivery |
+| Publish draft projection/build (current source) | Candidate c66 report + c2 hash assertion for a private evidence envelope; F changes only (`66 XOR 2 = 64`). No c12 release grant is implied. | Regenerated input fingerprint/output hashes; A/E/D review, eligible editorial status, explicit public copy, safe source URL; private row/input provenance bound to sanitized manifest and channel receipt | Publish adapter projects the reviewed MAKE bay and builds an unpublished channel artifact. This is the current source-backed effect; it is not external delivery. | Rebuild and compare exact input fingerprint/output hashes; channel receipt binds manifest, baseline, renderer and output hashes | Publish source inspected at `432f3e1`; c66/c2 composition executed by v0.1b Reader run `20261204T100703732108Z`; no live Genero integration |
+| Publish external release/delivery (future protocol) | Candidate c12 release permission; c64 destination/provider arrival; c10 destination acknowledgement using `acknowledges` evidence | Exact artifact bytes/hash, stable request key, approved recipient, destination owner, provider receipt and duplicate/payload conflict | External provider/destination owns delivery; current Publish code does not execute this protocol | Query provider receipt by stable key after a lost reply; reuse same receipt; changed payload conflicts | Simulated provider protocol plus exercised v0.1b Reader relationships; no live delivery |
 
-The three service protocols reuse contract fields but not transaction
-semantics. Join staging is a replayable isolated-bay operation. Store
-promotion commits SQLite before export/Git and recovers from durable native
-history. Publish depends on provider idempotency and receipt lookup. The
-System-admission profile is different again: it changes a Stream membership
-projection but proves no service load or activation. Treating all four as
-`c12 → c80 → c64` would erase those differences and falsely imply one effect
-owner or one recovery rule.
+Join staging and Store promotion are current MAKE operations with distinct
+transaction and recovery semantics. Publish draft projection/build is a
+current deterministic transformation that remains unpublished. External
+delivery is a separate future protocol whose only evidence here is simulated.
+The System-admission profile changes a Stream membership projection but proves
+no service load or activation. Treating these as one `c12 → c80 → c64`
+sequence would erase their effect owners and falsely imply one authority or
+recovery rule.
 
 ## Exact table relationships that matter
 
@@ -111,7 +112,10 @@ relationships; XOR does not create them.
   `20261204T065542018876Z`.
 - MAKE Store promotion: `notes/store-promotion-stream-contract-001.md`, run
   `20261204T072341423496Z`.
-- Publish: `traces/publish-receipt-001/results.json` and
+- Publish draft projection/build: `notes/publish-provenance-lens-boundary-001.md`
+  and `traces/digest-join-reader-001/results.json`, Reader run
+  `20261204T100703732108Z`; no Genero adapter is implemented.
+- Future external delivery: `traces/publish-receipt-001/results.json` and
   `traces/r3-publish-ack-001/results.json`, simulated-provider run
   `20261203T041749292987Z`; the provider itself was not live.
 - Pack/rule implementation boundary: `design/stream/authority-and-packs.md`,

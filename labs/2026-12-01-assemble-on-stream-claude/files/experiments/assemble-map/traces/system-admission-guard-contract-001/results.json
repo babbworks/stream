@@ -112,7 +112,8 @@
           "reason": "",
           "position": 7,
           "coordinate": 12
-        }
+        },
+        "late_rows_after_admission": {}
       },
       "genero_guard": {
         "accepted": true,
@@ -165,7 +166,8 @@
           "reason": "",
           "position": 7,
           "coordinate": 12
-        }
+        },
+        "late_rows_after_admission": {}
       },
       "genero_guard": {
         "accepted": false,
@@ -231,7 +233,8 @@
           "reason": "",
           "position": 8,
           "coordinate": 12
-        }
+        },
+        "late_rows_after_admission": {}
       },
       "genero_guard": {
         "accepted": false,
@@ -290,11 +293,74 @@
           "reason": "",
           "position": 7,
           "coordinate": 12
-        }
+        },
+        "late_rows_after_admission": {}
       },
       "genero_guard": {
         "accepted": false,
         "reason": "manifest-digest-does-not-match-release-identity"
+      }
+    },
+    "approval_after_admission_does_not_retroactively_authorize": {
+      "reader": {
+        "admission": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 8,
+          "coordinate": 8
+        },
+        "invite": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 7,
+          "coordinate": 24
+        },
+        "approval": null,
+        "declarations": {
+          "system:genero:sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+            "accepted": true,
+            "code": 0,
+            "reason": "",
+            "position": 4,
+            "coordinate": 2
+          }
+        },
+        "publisher_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 3,
+          "coordinate": 12
+        },
+        "operator_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 5,
+          "coordinate": 12
+        },
+        "action_grant": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 6,
+          "coordinate": 12
+        },
+        "late_rows_after_admission": {
+          "approval": {
+            "accepted": true,
+            "code": 0,
+            "reason": "",
+            "position": 9,
+            "coordinate": 10
+          }
+        }
+      },
+      "genero_guard": {
+        "accepted": false,
+        "reason": "exact-release-approval-missing"
       }
     }
   },
@@ -307,6 +373,7 @@
   "limits": [
     "synthetic actors, hashes, and identifiers",
     "candidate guard is test code and not a deployed Pack runtime",
+    "guard reads only records in the admission's prior log prefix",
     "Stream Reader accepts the three invalid-under-Genero cases structurally",
     "no System dependency resolution, code loading, or activation occurred"
   ]
