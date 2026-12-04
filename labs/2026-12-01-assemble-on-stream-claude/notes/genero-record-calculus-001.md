@@ -301,9 +301,11 @@ prerequisites, not authority to stage or promote business data.
 
 **Next work:** define the Stream principal for the native writer and declare
 Digest/Join subject ownership in the Register; then test an explicit bootstrap
-sequence for Pack BIND plus separate 706/709 recorder grants. Keep those setup
-grants separate from J1/S1 business grants. Reader and View architecture stays
-deferred.
+sequence for Pack BIND plus separate 706/709 recorder grants. First reconcile
+the 709 rule with the current Rust authority path: the v0.1b spec requires it,
+but the 24 November crate does not appear to enforce a per-log write grant.
+Keep setup grants separate from J1/S1 business grants. Reader and View
+architecture stays deferred.
 
 ### Digest → Join → staged bay → production boundary
 
@@ -366,8 +368,10 @@ inferred from the verb label or coordinate bits. The trace stores
 `phase_status=proposed` and each row's source-based rationale so the proposal
 is visible apart from its bit-defined position. Final stable rerun:
 `20261203T061231252746Z` (composition plus HTML generation; exit 0 with no
-lab-file changes). Initial edit-and-build runs, whose output changed the lab,
-are retained as historical evidence:
+lab-file changes). The bootstrap/authority panel was later added to the same
+HTML; its stable combined rerun is `20261204T021639640853Z`. Initial
+edit-and-build runs, whose output changed the lab, are retained as historical
+evidence:
 `20261203T061003743248Z` (composition) and `20261203T061013432981Z`
 (readable page).
 
@@ -404,6 +408,29 @@ MAKE `f670eb493f848a8aa4b121b7f294b97a4cc2cc9c`: `assembly/regional_route.py`
 (`principal`, `enrolled`), `assembly/returns_console.py` (`preview`, `apply`),
 and `assembly/question_requests.py` (`check_writer`).
 
+The current Rust authority boundary was checked separately. The existing
+`authority_retries_and_gaps` test grants one host a `record-for agent:*` right,
+then accepts two `MEASURE` entries from `scale:s1`, which has no grant in that
+log. `check_entry` enforces admin authority for administrative verbs and checks
+`record` only when an entry names a different `actor`; it has no 709 guard for
+the writer's right to append to the log. Focused run:
+`20261204T021117073209Z` (pass). The first attempt,
+`20261204T011021174963Z`, failed before compilation because Cargo could not
+resolve its crate download host; the retry with network access passed. This is
+evidence about the current Rust API path, not a claim about a future v0.1b
+reader or the proposed 128-position implementation.
+
+The Pack boundary was also exercised against the current parser: a Pack with
+an actor `CREATE` declaration parses, while an otherwise valid `GRANT` line is
+refused with `packs hold CREATE entries only` (`20261204T021429392551Z`, stable
+rerun). The existing `packs_register_and_conflicts` scenario passed as
+`20261204T021441677645Z`, confirming that valid declarations enter the
+Register through BIND. These are 24 November Rust-build behaviors, not proof
+of a Genero activation system. Together they support a bootstrap boundary:
+Pack BIND establishes declarations; separately authorized log entries
+establish recorder rights. Since 709 is absent from the current append guard,
+the proposed two-grant setup is not yet executable end-to-end in that build.
+
 The result is a proposed-bay stage only. It carries no production Store-write
 authority and performs no write. S1 remains a distinct promotion contract
 with its own grant bound to the stage receipt, plan, and baseline. The
@@ -421,15 +448,14 @@ composition remain distinct, as listed in `notes/gaps-001.md` §§4–5.
 
 The readable sequence and position table are generated at
 `experiments/assemble-map/view/digest-join-composition.html` by
-`view/build_digest_join_composition.py` (generation evidence
-`20261203T054047099791Z`; previous builds
-`20261203T053709081221Z` and `20261203T053015536139Z`). The
-native local account principal can be carried
-as the proposed Stream `for` actor and the configured writer as a candidate
-`rec`; the open identity question is how these map to registered Stream
-principals and how the Register assigns the Digest and Join proposal owners.
-The account-session path authenticates an OS account, not an individual behind
-a shared login.
+`view/build_digest_join_composition.py` (current stable generation
+`20261204T021639640853Z`; earlier phase-only build
+`20261203T061231252746Z`, then `20261203T054047099791Z`). The native local
+account principal is a candidate Stream `for` actor. `writer_host=deb` is only
+a machine gate, not a Stream `rec` identity; the native writer needs a
+separately declared, authenticated recorder principal. Register ownership for
+the Digest and Join proposal is also undefined. The account-session path
+authenticates an OS account, not an individual behind a shared login.
 
 The full trace then carries Publish through the uncertain external-effect
 boundary: the c12 grant scopes the destination, artifact hash, and request
@@ -603,6 +629,7 @@ does not prove universal 128-cell coverage or production readiness.
 | Pack identity | Pack bytes have a SHA-256 identity; the Pack header name is descriptive. The Rust parser accepts declaration CREATE rows, and `Log::adopt` stores the bytes then appends a BIND naming the hash. | A Genero system manifest should reference exact Pack hashes, versions, and dependency constraints, never names alone. |
 | Adoption vs activation | BIND imports declarations at one log position and requires root/admin authority. It does not select a working system, resolve a full dependency closure, or activate executable behavior. | Specify a separately reviewable system manifest and activation transition after required Pack hashes and compatibility checks are satisfied. Keep activation's 128 coordinate unassigned until composition work earns it. |
 | Pack vs authority | Current Pack parser accepts CREATE declarations only; GRANT/REVOKE are not Pack rows. BIND requires root/admin, while grants are separately authorized log entries. | A Genero system Pack or collection may declare identities and contracts, but cannot grant its own 706/709 write rights. Bootstrap must explicitly bind trusted declarations, then issue independently reviewed recorder grants; no authority is implied by Pack membership or activation. |
+| 709 compatibility | v0.1b §5.6 specifies a write-right-to-log guard before append; current Rust `check_entry` checks admin operations and a `record` grant only when `actor != rec`. Its passing scenario accepts `MEASURE` from `scale:s1` without any grant. | Treat 709 as an uncovered Stream-core requirement for this implementation. Before a non-root Genero writer is trusted, bind authenticated `rec` to a log-scoped write grant, retain 706 as the separate `for`-actor grant, and add conformance cases for missing, wrong-scope, and revoked log rights. |
 | Atomicity | A single Pack's declarations are applied through one BIND. Several independently adopted Packs create several positions; no all-or-none multi-Pack activation contract has been demonstrated. | Test interrupted installation and recovery. A single meta-Pack makes adoption atomic but reduces independent reuse; multiple Packs need a dependency closure and a distinct activation boundary. |
 | Declarations vs behavior | Current Pack rows are declarations (units, profiles, views). Loom's rules/acts/screens remain proposals and the current log does not enforce them. | Pack presence must not imply that a service, rule, Lens, or screen is running. Define which service owns each effect and how its version/configuration is bound. |
 | Lenses and Views | Built-in Books are pure folds. View declaration activation/registry and general execution are not established by current code. | Keep Lenses as attributed, versioned analyses/projections with method identity, input scope/prefix, parameters, and interpretation. Views are user-facing workspaces that may compose Lens outputs and offer commands; command execution still belongs to the authorized service. Reader implementation remains deferred. |
@@ -619,7 +646,8 @@ similarity.
 
 This boundary note is based on `design/stream/authority-and-packs.md`,
 `design/stream/one-log.md`, `crates/stream-log/src/pack.rs`,
-`crates/stream-log/src/lib.rs`, `spec/versions/v0.1b.md` §§3.1, 5.6, and 5.7,
+`crates/stream-log/src/lib.rs`, `crates/stream-log/tests/scenario.rs`,
+`spec/versions/v0.1b.md` §§3.1, 5.6, and 5.7,
 the published 128-position candidate table,
 and its coordinate decoder. The hash-mismatch result is specifically a
 reproduced behavior of the current Rust implementation under the isolated

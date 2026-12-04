@@ -131,6 +131,9 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-failure-002/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-volume-001.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log_topology_failure_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/pack-bootstrap-probe/Cargo.lock,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/pack-bootstrap-probe/Cargo.toml,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/pack-bootstrap-probe/src/main.rs,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/pack-hash-replay-probe/Cargo.lock,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/pack-hash-replay-probe/Cargo.toml,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/pack-hash-replay-probe/src/main.rs,changes

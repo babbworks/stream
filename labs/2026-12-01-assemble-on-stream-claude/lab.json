@@ -446,6 +446,21 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/pack-bootstrap-probe/Cargo.lock",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/pack-bootstrap-probe/Cargo.toml",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/pack-bootstrap-probe/src/main.rs",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/pack-hash-replay-probe/Cargo.lock",
       "how": "changes",
       "auto": true

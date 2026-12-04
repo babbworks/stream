@@ -158,7 +158,8 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   `20261203T061013432981Z`; stable combined rerun:
   `20261203T061231252746Z`. Readable page:
   `experiments/assemble-map/view/digest-join-composition.html` (built in
-  `20261203T054047099791Z`). The fixtures are synthetic; no live Join, Store,
+  `20261204T021639640853Z`, with the source-grounded Pack/bootstrap boundary).
+  The fixtures are synthetic; no live Join, Store,
   Reader or Pack ran. Source review shows `writer_host=deb` is only a host
   gate, while the supported reviewer path pins an enrolled `unix:host:uid:login`
   principal. MAKE does not yet declare a Stream writer principal or the
@@ -166,7 +167,17 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   remain separate adapter contracts. Current Stream Packs accept CREATE
   declarations only, so the 706/709 recorder grants must be separate,
   explicitly authorized entries once the referenced identities exist. Reader
-  and View architecture remains deferred.
+  and View architecture remains deferred. The current Rust authority test
+  passes a `record-for` case but also accepts `MEASURE` from an ungranted
+  `scale:s1`; the implementation has no 709 log-write guard. Focused run
+  `20261204T021117073209Z` passed. Its first attempt
+  (`20261204T011021174963Z`) failed before compilation because Cargo DNS was
+  unavailable. A Rust Pack probe confirms `CREATE` declarations parse and a
+  valid `GRANT` row is refused; the existing BIND/Register scenario also
+  passes (`20261204T021429392551Z`, `20261204T021441677645Z`). Thus current
+  Packs establish declarations, not authority, and 709 remains a Stream-core
+  gap before non-root Genero writes. The new probe source is
+  `experiments/assemble-map/traces/pack-bootstrap-probe/`.
   Publish's c12 grant now leads into an unpositioned
   retry protocol: the simulated provider applies once, loses its reply,
   recovers the same receipt after restart, and that receipt flows into c64
