@@ -46,10 +46,13 @@ layout guarantees ordering, access or durability.
 
 ## Candidate adapter protocol
 
-1. Record c12 permission bound to the exact promotion plan, starting Store
-   baseline, ordered Join IDs and proposal hashes. A c80 receipt may be
-   retained as optional context but is not a `store promote` input; the
-   Store-generated promotion ID is result evidence, never a grant operand.
+1. Record c12 authority for the Store promotion actions. A separate
+   identity-bearing plan record or Pack/service check must bind the verified
+   review to the exact promotion plan, starting Store baseline, ordered Join
+   IDs and proposal hashes: those hashes are not native c12 body fields. A c80
+   receipt may be retained as optional context but is not a `store promote`
+   input; the Store-generated promotion ID is result evidence, never a grant
+   operand.
 2. Let the Store service perform its transaction and create its promotion
    history. The database is the membership authority in this source design.
 3. After commit, submit c72 then c3 as one Stream batch. c72 describes the

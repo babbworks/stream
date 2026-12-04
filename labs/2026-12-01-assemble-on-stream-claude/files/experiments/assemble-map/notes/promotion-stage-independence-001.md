@@ -28,12 +28,14 @@ or preview. Do not imply that MAKE's promotion consumed its c80 receipt.
 
 ## Genero implication (candidate, not owner decision)
 
-For an S1 flow matching this implementation, c12 GRANT should bind the exact
-promotion plan hash, starting Store state, ordered Join IDs, and exact proposal
-hashes. The c72 JOIN reports the per-Join database membership effect; c3
-SUPERSEDE relates prior standing to the new standing. The Store-generated
-promotion ID remains post-commit evidence. The three full candidate natures
-stay:
+For an S1 flow matching this implementation, c12 GRANT gives the promoter
+permission for the Store actions. The Genero Pack/service contract must bind
+the verified review to the exact plan hash, starting Store state, ordered Join
+IDs, and proposal hashes through a separate identity-bearing plan record or
+service check; those hashes are not native c12 body fields. The c72 JOIN
+reports the per-Join database membership effect; c3 SUPERSEDE withdraws the
+prior standing value. The Store-generated promotion ID remains post-commit
+evidence. The three full candidate natures stay:
 
 - c12: `frame · sign · fact · other · may · into`
 - c72: `world · sign · fact · other · in · into`

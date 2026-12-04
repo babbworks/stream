@@ -28,12 +28,25 @@ contract option. It is not evidence that Assemble's implemented Store path
 requires the bay. The code and the earlier process description expose a real
 contract discrepancy to resolve before claiming Genero compatibility.
 
-For a Genero S1 Pack that follows the implementation, the candidate grant
-binds the exact promotion plan hash, starting Store state, ordered Join IDs,
-and exact proposal hashes. If product policy requires pre-promotion bay
-review, make c80 a declared prerequisite and verify the referenced receipt's
-authorization/output hashes; that is a deliberate new gate, not a coordinate
-property.
+For a Genero S1 Pack that follows the implementation, c12 grants the Store
+promoter the relevant Store actions. A separate identity-bearing plan record
+or Pack/service guard must bind that verified review to the exact promotion
+plan hash, starting Store state, ordered Join IDs, and proposal hashes; those
+hashes are not native c12 body fields. If product policy requires
+pre-promotion bay review, make c80 a declared prerequisite and verify the
+referenced receipt's authorization/output hashes; that is a deliberate new
+gate, not a coordinate property.
+
+The latest batch trace also spells the v0.1b role shape: c12
+`s=service:store`, `o=store:production`, `k=[3,72]`; c72 supplies
+`src` because F=world and uses `in` slots for a Join record and Store boundary;
+c3 uses `is` slots to withdraw the prior Store standing value. O is checked
+from `owner(s) != actor`, with `actor = for, otherwise rec`. The subject-owner
+assignments are still Genero assumptions, and the adapter's authority to
+record for the reviewer/Store actors needs a separate Stream grant. See
+`join-promotion-batch-001.md` and latest reference-reader role derivation
+`20261204T043214683992Z` (the batch source-calculus pass is
+`20261204T043203580953Z`).
 
 ## Earlier artifacts reconciled
 

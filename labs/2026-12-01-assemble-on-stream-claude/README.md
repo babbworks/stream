@@ -145,11 +145,13 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   source-traced evidence `20261203T052844995628Z` uses the documented
   `unix:host:uid:login` identity form but does not run a live session. The
   Digest → Join fixture now shows that accepted Digest enables only a
-  hash-bound proposal-only request; the separate J1 c10+c12 composition binds
-  the exact proposal and baseline and authorizes isolated-bay staging. Reusing
-  that stage grant for S1 production Store promotion is refused because its
-  action scope is staging; S1 has a separate c12 scoped to its promotion plan.
-  Current MAKE does not require a c80 receipt before S1. Seven
+  hash-bound proposal-only request; the separate J1 c10+c12 composition uses
+  a Join-service guard to compare the exact proposal and baseline before
+  isolated-bay staging. Reusing that stage grant for S1 production Store
+  promotion is refused because its action scope is staging. S1 has separate
+  c12 authority for Store actions; its plan binding belongs to a Pack/service
+  guard, since the plan hash is not a native c12 body field. Current MAKE does
+  not require a c80 receipt before S1. Seven
   mutation/refusal cases; updated evidence `20261203T054035790210Z` (prior
   corrected pass `20261203T053649259116Z`; earlier five-case pass
   `20261203T052854324541Z`). Phase is displayed separately from the position
@@ -370,27 +372,30 @@ The Assemble repository's task register remains the authority for project status
 - MAKE's production promotion source commits each Join in its own transaction
   inside an ordered batch. A crash can leave a committed prefix; replaying the
   whole batch is refused, and the remaining Joins need a fresh plan against
-  the new Store state. A new synthetic composition tests stale-baseline
-  refusal, Store-history repair of per-Join c72 → c3 reports, no duplicate
-  reports after export sync, refusal of the old batch-scoped c12 for a changed
-  remainder plan, and continuation under a new exact per-Join c12. c12/c72/c3
-  retain their full coordinates. The distinct stale-plan and transactional
-  baseline checks pass in `20261204T033442211940Z`; the initial pass was
-  `20261204T032906381219Z`. The existing single-Join lifecycle fixture now
-  separates commit-time export context and keeps the Store-generated
-  promotion ID out of the prior c12 grant, evidence
-  `20261204T033453051048Z`. Failed
-  fixture attempts remain recorded: `20261204T032821871756Z`,
-  `20261204T032848098429Z` (effect-row filters included c12 grants), and
-  `20261204T033027213340Z` (one partial-prefix fixture retained the old export
-  field name).
+  the new Store state. The first synthetic composition tested per-Join c12s;
+  source review then corrected it to one c12 for MAKE's single verified review
+  of the ordered plan, followed by a fresh c12 only when partial completion
+  requires a new remainder plan. The refreshed trace tests stale-plan and
+  in-transaction baseline refusal, enrolled-reviewer identity, seeded-copy
+  authority refusal, Store-history repair of per-Join c72 → c3 reports, no
+  duplicate reports after export sync, old-plan refusal, and continuation under
+  a fresh remainder plan. c12/c72/c3 retain their full coordinates. Current
+  evidence: `20261204T041147039979Z`; previous batch-scoped pass:
+  `20261204T041030032452Z`; earlier source-based test:
+  `20261204T033442211940Z`. The existing single-Join lifecycle fixture keeps
+  the Store-generated promotion ID out of the prior c12 grant, evidence
+  `20261204T033453051048Z`. Failed fixture attempts remain recorded:
+  `20261204T032821871756Z`, `20261204T032848098429Z` (effect-row filters
+  included c12 grants), and `20261204T033027213340Z` (one partial-prefix fixture
+  retained the old export field name).
 - Source detail changes an earlier assumption: MAKE assigns the numeric
   promotion ID inside the Store transaction (`lastrowid`), so a pre-effect
-  c12 grant cannot bind that result ID. The candidate grant instead binds
-  Join, proposal, baseline and reviewed plan; the generated promotion ID
-  belongs in result evidence. A per-Join c12 versus plan-wide permission is
-  an open Genero design choice. Export completion is separate mutable service
-  state; the position for recording it remains open.
+  c12 grant cannot bind that result ID. The c12 gives native authority for
+  Store actions; a separate plan record or Pack/service check must bind the
+  verified review to the plan hash and ordered Join/proposal/predecessor
+  states. The generated promotion ID belongs in result evidence. Export
+  completion is separate mutable service state; the position for recording it
+  remains open.
 - A source-grounded J1 stage recovery probe now composes c10 ATTEST + c12
   GRANT → c80 STAGE, preserving each full bit nature and keeping phase
   separate. MAKE derives the release artifact from the accepted native review,
@@ -405,9 +410,10 @@ The Assemble repository's task register remains the authority for project status
   `files/experiments/assemble-map/notes/join-stage-recovery-001.md`.
 - Source review falsified the assumed c80→S1 dependency: `store promote`
   builds from an accepted Join proposal and current Store snapshot; the plan
-  contains no bay or `join-receipt.json` input. The S1 grant candidate should
-  therefore bind the exact plan hash, starting Store state, ordered Join IDs,
-  and proposal hashes. c80 remains a separate optional staging/review effect
+  contains no bay or `join-receipt.json` input. The S1 Pack must therefore bind
+  the verified review to the exact plan hash, starting Store state, ordered
+  Join IDs, and proposal hashes through a separate plan identity/service guard;
+  those hashes are not native c12 body fields. c80 remains a separate optional staging/review effect
   unless a future service contract requires it. The synthetic plan-input
   comparison preserves c12/c72/c3 full bit nature and shows that proposal,
   baseline, or Join-order changes alter plan identity, while adding a stage
@@ -426,10 +432,14 @@ The Assemble repository's task register remains the authority for project status
   `assembly/promote.py` and `docs/store.md`: `store promote` can build and apply
   an S1 plan directly from accepted Join proposals and the current Store
   snapshot. It does not consume a J1 bay, stage receipt, authorization hash, or
-  staged-output hash. The S1 c12 candidate consequently binds the exact plan,
-  baseline, ordered Join IDs, and proposal hashes; the Store-generated
-  promotion ID is result-only. J1 c80 remains separately guarded and optional
-  unless a future Genero contract deliberately makes staging a prerequisite.
+  staged-output hash. The S1 Pack must associate its c12 with the exact plan,
+  baseline, ordered Join IDs, and proposal hashes through a separate
+  identity-bearing plan record or service guard; those hashes are not native
+  c12 body fields. The candidate c12 roles name the Store service, production
+  Store, and actions `[3,72]`, matching the actor on c72/c3. The
+  Store-generated promotion ID is result-only.
+  J1 c80 remains separately guarded and optional unless a future Genero
+  contract deliberately makes staging a prerequisite.
   Earlier stage-bound S1 fixtures are retained as historical stricter variants
   and reconciled in `notes/s1-stage-scope-reconciliation-001.md`.
 - Refreshed the single-promotion lifecycle, full Genero cycle, Digest→Join
@@ -442,8 +452,33 @@ The Assemble repository's task register remains the authority for project status
   generated promotion ID appears only in post-commit c72/c3 reports. The first
   gap rerun failed because its output directory already existed; its evidence
   remains recorded at `20261204T035940949658Z`.
-- Next: compose ordered multi-Join promotion through partial commit, lost
-  report recovery, and fresh remainder authority bound to the updated Store
-  predecessor state. Keep optional J1 staging independent and preserve exact
-  position natures. Reader and View architecture remains deferred until this
-  composition corpus is complete.
+- Multi-Join recovery is now source-grounded in `join-promotion-batch-001.md`.
+  The corrected trace models the enrolled local reviewer as actor; a typed
+  name without enrolled identity is refused, and even a valid c12 cannot
+  override `seeded-copy` Store authority. The log-level permission is still a
+  Genero proposal, and the probe did not execute MAKE's enrollment resolution,
+  authority migration, Store, or Stream. Run
+  `20261204T041147039979Z` passed with the exact c12/c72/c3 bit natures and
+  phase stored separately.
+- The latest batch trace now spells the candidate slot roles as well as the
+  six-bit positions. c72 includes `src` for F=world and places a Join record in
+  the Store boundary; c3 withdraws the prior Store standing value; c12 uses
+  native `may` roles `s/o/k`. It derives O from `owner(s) != (for or rec)` and
+  separates the recorder adapter from the accountable actor. Its c12 holder is
+  now `service:store`, matching the actor authorized for c72/c3. The source
+  calculus checks pass in `20261204T043203580953Z`, including role-presence,
+  `src`, ownership, actor identity, and exact c12/c72/c3 natures. The
+  reference-reader probe derives F/S/O for all three shapes and rejects a
+  one-bit O mismatch with 500 in `20261204T043214683992Z`. These probes do not
+  accept a full promotion or validate recorder grants. The first updated batch
+  run `20261204T043144511609Z` caught a mismatch between c12's subject and its
+  `s` slot; the fixture now keeps both equal to the Store service. Subject-owner
+  assignments and the adapter's right to record for those actors remain Pack
+  assumptions.
+- Next: test whether a complete synthetic Genesis plus recorder grants can
+  admit the c12/c72/c3 records, then determine how a plan hash becomes an
+  identity-bearing object a Pack can bind without putting it in c12 `m`.
+  Compose the resulting whole promotion with Digest→Join and optional staging.
+  Keep Reader and View product architecture deferred; this work uses the
+  current reference reader as an experimental verifier, not a product Reader
+  design.

@@ -164,17 +164,24 @@
       "how": "tests"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/s1-stage-scope-reconciliation-001.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/join_promotion_batch_test.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/join-promotion-batch-001.md",
+      "how": "changes"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/assemble-map/merge.py",
-      "how": "changes",
-      "auto": true
-    },
-    {
-      "ref": "file:experiments/assemble-map/notes/join-promotion-batch-001.md",
       "how": "changes",
       "auto": true
     },
@@ -464,6 +471,16 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/join-promotion-header-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/join-promotion-header-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/join-stage-recovery-001/records.jsonl",
       "how": "changes",
       "auto": true
@@ -479,7 +496,7 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/traces/join_promotion_batch_test.py",
+      "ref": "file:experiments/assemble-map/traces/join_promotion_header_test.py",
       "how": "changes",
       "auto": true
     },
@@ -919,8 +936,8 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/notes/s1-stage-scope-reconciliation-001.md",
-      "how": "changes"
+      "ref": "file:experiments/assemble-map/traces/join_promotion_header_test.py",
+      "how": "tests"
     }
   ]
 }

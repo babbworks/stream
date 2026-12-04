@@ -6,12 +6,22 @@
     {
       "case": "changed Store produces a different plan hash before apply",
       "expected": "refused",
-      "actual": "plan changed since owner approval; preview and authorize again"
+      "actual": "plan changed since verified review; preview and review again"
     },
     {
       "case": "Store drifts after plan rebuild before transaction",
       "expected": "refused",
       "actual": "Store changed since approved baseline; re-preview and re-authorize"
+    },
+    {
+      "case": "typed reviewer name without enrolled identity cannot authorize promotion",
+      "expected": "refused",
+      "actual": "c12 grant does not match the exact ordered promotion plan"
+    },
+    {
+      "case": "verified c12 cannot override seeded-copy Store authority",
+      "expected": "refused",
+      "actual": "Store authority does not permit promotion"
     },
     {
       "case": "reconcile committed A after lost Stream report",
@@ -39,12 +49,12 @@
       "actual": "Join already promoted; replan the uncommitted remainder"
     },
     {
-      "case": "reuse the old batch-scoped grant for a changed remainder plan",
+      "case": "reuse original full-batch grant for the changed remainder plan",
       "expected": "refused",
-      "actual": "c12 grant does not match exact Join, proposal, baseline and plan"
+      "actual": "c12 grant does not match the exact ordered promotion plan"
     },
     {
-      "case": "resume B with a new exact remainder plan and per-Join c12",
+      "case": "resume B with a new exact remainder plan and c12",
       "expected": "applied",
       "actual": "applied"
     },
@@ -54,14 +64,14 @@
       "actual": "repaired-prefix"
     }
   ],
-  "c12_grants": 3,
+  "c12_grants": 2,
   "applied_joins": [
     "JN-0401",
     "JN-0402"
   ],
   "recovery": "Store history repairs per-Join c72/c3 reports; a c72-only prefix is completed with c3",
   "export_sync": "CSV/Git convergence is a separate idempotent service status; it does not mutate or duplicate c72/c3",
-  "remainder_authority": "old batch hash is refused for the changed B-only plan; B's separately scoped c12 can authorize the exact proposal and predicted post-A baseline",
+  "remainder_authority": "one c12 binds the approved ordered full batch; after A commits, the changed B-only remainder plan rejects that grant and requires a fresh c12 bound to the post-A Store state",
   "positions": {
     "12": {
       "candidate": "GRANT",
@@ -98,12 +108,20 @@
     }
   },
   "full_bit_nature_preserved": true,
+  "owner_actor_nature_valid": true,
+  "role_presence_matches_relation": true,
+  "native_role_slots_match_candidate_contract": true,
+  "world_requires_src_and_frame_omits_it": true,
+  "recorder_separate_from_actor": true,
+  "recorder_model": "service:genero-stream-adapter records for each explicit actor; delegation grant and rec authentication are not modelled",
   "phase": "instant, proposed separately from the six coordinate bits",
   "limitations": [
     "no MAKE Store, Stream, Pack, or Join service executed",
-    "the new c12 per-Join permission shape is a design option, not existing MAKE behavior or an owner decision",
+    "c12 as the Stream permission for MAKE's verified plan review is a Genero candidate, not existing MAKE behavior or an owner decision",
+    "the fixture checks the seeded-copy authority refusal without executing MAKE's account enrollment or Store authority migration",
     "synthetic state hashes and auto-assigned promotion IDs",
     "c72/c3 reports describe a committed Store transition; they do not perform it",
+    "recorder identity and authority to record for reviewer/Store actors need a separate Stream grant contract",
     "the exact Stream position for the later export-sync status remains open"
   ]
 }
