@@ -159,8 +159,14 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   `20261203T061231252746Z`. Readable page:
   `experiments/assemble-map/view/digest-join-composition.html` (built in
   `20261203T054047099791Z`). The fixtures are synthetic; no live Join, Store,
-  Reader or Pack ran. Stream principal/owner mapping remains open.
-  Reader and View architecture remains deferred.
+  Reader or Pack ran. Source review shows `writer_host=deb` is only a host
+  gate, while the supported reviewer path pins an enrolled `unix:host:uid:login`
+  principal. MAKE does not yet declare a Stream writer principal or the
+  subject-owner mappings for Digest/Join in the Register; these three roles
+  remain separate adapter contracts. Current Stream Packs accept CREATE
+  declarations only, so the 706/709 recorder grants must be separate,
+  explicitly authorized entries once the referenced identities exist. Reader
+  and View architecture remains deferred.
   Publish's c12 grant now leads into an unpositioned
   retry protocol: the simulated provider applies once, loses its reply,
   recovers the same receipt after restart, and that receipt flows into c64

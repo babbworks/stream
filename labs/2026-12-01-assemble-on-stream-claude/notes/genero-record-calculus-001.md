@@ -299,12 +299,11 @@ Store or factually accept each return. Independent c12 grants that let the servi
 write to Stream and record for the authenticated actor are recorder
 prerequisites, not authority to stage or promote business data.
 
-**Next work:** resolve the Stream principal mapping for MAKE's configured
-`writer_host`/native writer and the Digest/Join owners in the Register; then
-decide the Pack/setup contract for the 706/709 recorder grants and keep them
-separate from J1/S1 business grants. Determine phase independently from all
-position bits, using the source events and current v0.1b phase rules. Reader
-and View architecture stays deferred.
+**Next work:** define the Stream principal for the native writer and declare
+Digest/Join subject ownership in the Register; then test an explicit bootstrap
+sequence for Pack BIND plus separate 706/709 recorder grants. Keep those setup
+grants separate from J1/S1 business grants. Reader and View architecture stays
+deferred.
 
 ### Digest → Join → staged bay → production boundary
 
@@ -371,6 +370,39 @@ lab-file changes). Initial edit-and-build runs, whose output changed the lab,
 are retained as historical evidence:
 `20261203T061003743248Z` (composition) and `20261203T061013432981Z`
 (readable page).
+
+### Identity mapping: current MAKE evidence
+
+The source inspection narrows the open question. MAKE configures
+`writer_host=deb` and a `native_writer` boolean, then gates the integration by
+host name. This is a machine-level permission check, not an identity for the
+process that records Stream entries. No dedicated writer actor or OS service
+account is declared by `regional_route.configure`; the fixture's
+`service:make-writer` is synthetic and must not be treated as source evidence.
+
+The supported Returns Console has a stronger reviewer identity: it derives
+`unix:<host>:<uid>:<login>` from the authenticated local OS account, checks
+that identity against the enrolled reviewer list, pins it in the previewed
+request, and rechecks both the session and exact request at apply. This is a
+sound candidate for Stream's `for` actor. Shared Unix accounts still share
+the trust boundary. The request separately stores `writer=writer_host`, which
+confirms that the current writer field is only `deb`, not the recorder's
+principal.
+
+The source does not declare Stream identities or Register ownership for the
+Digest and Join proposal subjects. Therefore three identities must stay
+separate in the Genero adapter contract: the stable Stream writer principal
+(`rec`), the authenticated reviewer (`for`), and the declared owner of the
+subject whose claim is being made. The 706 `record for` grant binds the
+writer to the reviewer; 709 grants that writer permission on the log. Neither
+is implied by `writer_host`, by successful local authentication, or by a
+J1/S1 business grant. Next, specify and test this identity-binding contract
+including changed host/account, shared account, missing Register owner,
+revoked grant, and attempted `for` impersonation cases. Source inspected at
+MAKE `f670eb493f848a8aa4b121b7f294b97a4cc2cc9c`: `assembly/regional_route.py`
+(`configure`, `check_writer`), `assembly/review_requests.py`
+(`principal`, `enrolled`), `assembly/returns_console.py` (`preview`, `apply`),
+and `assembly/question_requests.py` (`check_writer`).
 
 The result is a proposed-bay stage only. It carries no production Store-write
 authority and performs no write. S1 remains a distinct promotion contract
@@ -570,6 +602,7 @@ does not prove universal 128-cell coverage or production readiness.
 |---|---|---|
 | Pack identity | Pack bytes have a SHA-256 identity; the Pack header name is descriptive. The Rust parser accepts declaration CREATE rows, and `Log::adopt` stores the bytes then appends a BIND naming the hash. | A Genero system manifest should reference exact Pack hashes, versions, and dependency constraints, never names alone. |
 | Adoption vs activation | BIND imports declarations at one log position and requires root/admin authority. It does not select a working system, resolve a full dependency closure, or activate executable behavior. | Specify a separately reviewable system manifest and activation transition after required Pack hashes and compatibility checks are satisfied. Keep activation's 128 coordinate unassigned until composition work earns it. |
+| Pack vs authority | Current Pack parser accepts CREATE declarations only; GRANT/REVOKE are not Pack rows. BIND requires root/admin, while grants are separately authorized log entries. | A Genero system Pack or collection may declare identities and contracts, but cannot grant its own 706/709 write rights. Bootstrap must explicitly bind trusted declarations, then issue independently reviewed recorder grants; no authority is implied by Pack membership or activation. |
 | Atomicity | A single Pack's declarations are applied through one BIND. Several independently adopted Packs create several positions; no all-or-none multi-Pack activation contract has been demonstrated. | Test interrupted installation and recovery. A single meta-Pack makes adoption atomic but reduces independent reuse; multiple Packs need a dependency closure and a distinct activation boundary. |
 | Declarations vs behavior | Current Pack rows are declarations (units, profiles, views). Loom's rules/acts/screens remain proposals and the current log does not enforce them. | Pack presence must not imply that a service, rule, Lens, or screen is running. Define which service owns each effect and how its version/configuration is bound. |
 | Lenses and Views | Built-in Books are pure folds. View declaration activation/registry and general execution are not established by current code. | Keep Lenses as attributed, versioned analyses/projections with method identity, input scope/prefix, parameters, and interpretation. Views are user-facing workspaces that may compose Lens outputs and offer commands; command execution still belongs to the authorized service. Reader implementation remains deferred. |
@@ -586,7 +619,8 @@ similarity.
 
 This boundary note is based on `design/stream/authority-and-packs.md`,
 `design/stream/one-log.md`, `crates/stream-log/src/pack.rs`,
-`crates/stream-log/src/lib.rs`, the published 128-position candidate table,
+`crates/stream-log/src/lib.rs`, `spec/versions/v0.1b.md` §§3.1, 5.6, and 5.7,
+the published 128-position candidate table,
 and its coordinate decoder. The hash-mismatch result is specifically a
 reproduced behavior of the current Rust implementation under the isolated
 fixture, not merely a document claim. The probe does not test concurrent
