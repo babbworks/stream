@@ -60,11 +60,13 @@ change those coordinates.
 1. **c10 cannot directly continue c66.** The reviewer claim must continue the
    frame-side c2 manifest fact. The c66 world observation is a separate
    record and cannot be the target of that continuation.
-2. **c66 cannot `records`-link to c64.** v0.1b `records` requires a world-side
-   and a frame-side entry with the same R and S. c64 is world/in; c66 is
-   world/is. The attempted link is refused 610. Therefore MAKE/Pack must bind
-   the manifest to the c64 receipt by hashes or another domain contract; the
-   generic Reader supplies no direct link between these two entries.
+2. **c66 cannot `records`-link to c64.** v0.1b `records` requires a
+   frame-side entry to point to a world-side entry with the same R and S.
+   Both c64 and c66 are world-side, so the polarity is wrong; their R axes
+   also differ (`in` versus `is`). The attempted link is refused 610.
+   Therefore MAKE/Pack must bind the manifest to the c64 receipt by hashes or
+   another domain contract; the generic Reader supplies no direct link
+   between these two entries.
 
 The proposal-level links and current-plan checks are also Pack/service rules:
 the Reader does not know that a Digest was accepted, that two c10 claims and

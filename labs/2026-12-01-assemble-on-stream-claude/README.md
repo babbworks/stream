@@ -534,9 +534,10 @@ The Assemble repository's task register remains the authority for project status
 - That Reader pass sharpens the earlier `genero-record-calculus-001.md`
   candidate sequence: c10 can continue the frame-side c2 hash claim, but
   cannot cite world-side c66 (601). c66 also cannot `records`-link to c64
-  (610), because `records` needs the same relation axis and these are `is` and
-  `in`. MAKE/Pack must bind those artifacts by hash; Stream's Reader does not
-  supply that direct link. The six-bit nature remains fixed for every
+  (610): `records` points from a frame-side entry to a world-side entry, but
+  both here are world-side; their relation axes also differ (`is`/`in`).
+  MAKE/Pack must bind those artifacts by hash; Stream's Reader does not supply
+  that direct link. The six-bit nature remains fixed for every
   accepted coordinate.
 - Next: audit the six owner-confirmed Assemble compositions against the
   proposed table and actual v0.1b Reader, marking which constraints are

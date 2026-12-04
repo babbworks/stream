@@ -220,12 +220,29 @@
       "how": "changes"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/digest_join_reader_composition_test.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/digest-join-reader-001.md",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/composition-enforcement-audit-001.md",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/assemble-map/merge.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/composition-enforcement-audit-001.md",
       "how": "changes",
       "auto": true
     },
@@ -1058,14 +1075,6 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
-    },
-    {
-      "ref": "file:experiments/assemble-map/traces/digest_join_reader_composition_test.py",
-      "how": "tests"
-    },
-    {
-      "ref": "file:experiments/assemble-map/notes/digest-join-reader-001.md",
-      "how": "demonstrates"
     }
   ]
 }
