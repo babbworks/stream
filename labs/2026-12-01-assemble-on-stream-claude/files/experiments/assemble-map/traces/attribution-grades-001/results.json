@@ -1,0 +1,97 @@
+{
+  "experiment": "attribution-grades-001",
+  "status": "synthetic evidence-grade contract probe; not live integration",
+  "grades": {
+    "G0-byte-verified": "artifact bytes match their declared hash",
+    "G1-dispatch-bound": "G0 plus frozen Dispatch identity/hash and return-manifest binding",
+    "G2-run-bound": "G1 plus actual native Run identity and persisted exact route correlation",
+    "G3-process-attributed": "G2 plus unique observed invocation, start and terminal events, tool, trusted recorder, and manifest-to-invocation link",
+    "G4-provider-correlated": "G3 plus provider request and response identifiers"
+  },
+  "cases": [
+    {
+      "case": "tampered artifact",
+      "grade": "G-",
+      "expected": "G-",
+      "process_outcome": null
+    },
+    {
+      "case": "current MAKE shape: Dispatch-bound Digest, no persisted Run link",
+      "grade": "G1-dispatch-bound",
+      "expected": "G1-dispatch-bound",
+      "process_outcome": null
+    },
+    {
+      "case": "Run-linked return, only pre-Popen timestamp",
+      "grade": "G2-run-bound",
+      "expected": "G2-run-bound",
+      "process_outcome": null
+    },
+    {
+      "case": "Run-linked return, process launch failed",
+      "grade": "G2-run-bound",
+      "expected": "G2-run-bound",
+      "process_outcome": null
+    },
+    {
+      "case": "process events use different invocation IDs",
+      "grade": "G2-run-bound",
+      "expected": "G2-run-bound",
+      "process_outcome": null
+    },
+    {
+      "case": "best-effort recorder unavailable",
+      "grade": "G2-run-bound",
+      "expected": "G2-run-bound",
+      "process_outcome": null
+    },
+    {
+      "case": "process attributed, nonzero exit",
+      "grade": "G3-process-attributed",
+      "expected": "G3-process-attributed",
+      "process_outcome": "failed"
+    },
+    {
+      "case": "provider request and response correlated",
+      "grade": "G4-provider-correlated",
+      "expected": "G4-provider-correlated",
+      "process_outcome": null
+    }
+  ],
+  "coordinate_invariant": {
+    "all_128_unique_natures": true,
+    "c98": [
+      "world",
+      "substance",
+      "fact",
+      "self",
+      "is",
+      "into"
+    ],
+    "c99": [
+      "world",
+      "substance",
+      "fact",
+      "self",
+      "is",
+      "out of"
+    ],
+    "c98_xor_c99": 1
+  },
+  "independent_dimensions": [
+    "Digest review",
+    "business acceptance",
+    "process outcome"
+  ],
+  "checks": {
+    "review_does_not_upgrade_grade": true,
+    "business_acceptance_does_not_upgrade_grade": true,
+    "failed_process_can_be_attributed_without_success": true
+  },
+  "limitations": [
+    "synthetic fixtures only; no current MAKE Digest reaches G2 through persisted linkage",
+    "Mach source at c8f1e90 lacks a durable per-invocation process identity and successful-spawn event",
+    "G4 is optional provider-side correlation, not a requirement for G3",
+    "grades do not prove content truth, lawful authority, or business success"
+  ]
+}

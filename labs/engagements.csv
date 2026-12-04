@@ -131,6 +131,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/mach-process-lifecycle-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/make-join-stage-contract-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/plan-bound-promotion-recovery-001.md,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/process-attribution-evidence-grades-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/run-digest-attribution-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/run-lifecycle-position-assessment-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/sign-substance-earning-001.md,changes
@@ -141,6 +142,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/system-membership-lifecycle-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/workflow-signatures-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/assemble-128-crosswalk.csv,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/attribution-grades-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/attribution_grades_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_compositions.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_contract_enforcement.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_crosswalk.py,changes

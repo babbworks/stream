@@ -868,3 +868,15 @@ The Assemble repository's task register remains the authority for project status
   See `dispatch-run-digest-current-contract-001.md`; next resolve how a
   process-attributed result can be evidenced without treating byte integrity
   or a Run status as process proof.
+- Added cumulative evidence grades G0 byte-verified, G1 Dispatch-bound, G2
+  Run-bound, G3 process-attributed, and optional G4 provider-correlated. The
+  source-grounded assessment says the current Digest is Dispatch-bound (G1)
+  and byte-verified, but lacks persisted Run linkage (G2), per-invocation
+  process attribution (G3), or provider correlation (G4). Review and business
+  acceptance do not upgrade provenance; a failed process may still be
+  attributed as failed, while launch failure earns no c98/c99. The synthetic
+  grade probe passed nine thresholds/refusal cases and checked all 128 fixed
+  coordinate natures in run `20261204T091205942419Z`. See
+  `process-attribution-evidence-grades-001.md` and
+  `traces/attribution-grades-001/results.json`. This is a candidate Genero
+  contract, not current service behavior; Reader architecture remains deferred.

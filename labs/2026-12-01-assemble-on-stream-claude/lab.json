@@ -401,6 +401,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/process-attribution-evidence-grades-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/notes/run-digest-attribution-001.md",
       "how": "changes",
       "auto": true
@@ -447,6 +452,16 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/assemble-128-crosswalk.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/attribution-grades-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/attribution_grades_test.py",
       "how": "changes",
       "auto": true
     },
