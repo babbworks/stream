@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Probe a candidate System-release invitation/admission against v0.1b.
+
+The candidate relationship is c24 INVITE -> c8 ADMIT (only M changes). The
+Reader validates the record lifecycle; it does not load the System or Packs.
+"""
+import csv
+import json
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+LAB_ROOT = ROOT.parents[2]
+OUT = ROOT / "system-membership-lifecycle-001"
+POSITIONS = {int(row["coordinate"]): row for row in csv.DictReader(
+    (ROOT / "positions-128.csv").open(encoding="utf-8"))}
+sys.path.insert(0, str(LAB_ROOT / "reader" / "python"))
+from stream01b.logfile import LogFile  # noqa: E402
+
+ROOT_ACTOR = "principal:collaboration-owner"
+PUBLISHER = "principal:system-publisher"
+OPERATOR = "principal:system-operator"
+LOG_ID = "log:genero-pilot"
+COLLAB = "boundary:collaboration:pilot"
+SYSTEM = "system:genero:sha256-" + "a" * 64
+
+
+def require(condition, message):
+    if not condition:
+        raise AssertionError(message)
+
+
+def nature(position):
+    row = POSITIONS[position]
+    return tuple(row[key] for key in (
+        "frame_world", "sign_substance", "fact_possible", "self_other",
+        "relation", "direction"))
+
+
+def append(log, body):
+    result = log.append([body])[-1]
+    return {"accepted": result.accepted, "code": result.code,
+            "reason": result.reason, "position": result.pos,
+            "coordinate": result.c}
+
+
+def grant(log, holder, target, actions):
+    result = append(log, {"R": "may", "D": 0, "M": 0,
+        "phase": "instant", "rec": ROOT_ACTOR, "for": ROOT_ACTOR,
+        "s": holder, "o": target, "k": actions})
+    require(result["accepted"] and result["coordinate"] == 12, result)
+    return result
+
+
+require(len(POSITIONS) == 128, "candidate table must contain 128 positions")
+require(nature(24) == ("frame", "sign", "possible", "other", "in", "into"),
+        "c24 must be frame/sign/possible/other/in/into")
+require(nature(8) == ("frame", "sign", "fact", "other", "in", "into"),
+        "c8 must be frame/sign/fact/other/in/into")
+require(24 ^ 8 == 16, "INVITE to ADMIT must change M only")
+
+with tempfile.TemporaryDirectory(prefix="genero-system-membership-") as temp:
+    log = LogFile(Path(temp) / "system.log")
+    log.init(ROOT_ACTOR, log_name=LOG_ID)
+
+    collaboration_fact = append(log, {"R": "is", "D": 0, "M": 0,
+        "phase": "instant", "rec": ROOT_ACTOR, "for": ROOT_ACTOR,
+        "s": COLLAB, "o": "property:authority", "k": "kind:collaboration",
+        "m": "owner-controlled"})
+    publisher_log_right = grant(log, PUBLISHER, LOG_ID, ["record"])
+    system_fact = append(log, {"R": "is", "D": 0, "M": 0,
+        "phase": "instant", "rec": PUBLISHER, "for": PUBLISHER,
+        "s": SYSTEM, "o": "property:manifest-sha256", "k": "kind:system-release",
+        "m": "a" * 64})
+    require(collaboration_fact["accepted"] and collaboration_fact["coordinate"] == 2,
+            collaboration_fact)
+    require(system_fact["accepted"] and system_fact["coordinate"] == 2,
+            system_fact)
+
+    log_right = grant(log, OPERATOR, LOG_ID, ["record"])
+    admission_grant = grant(log, OPERATOR, COLLAB, [8])
+    invite_body = {"R": "in", "D": 0, "M": 1, "phase": "instant",
+        "rec": OPERATOR, "for": OPERATOR, "s": SYSTEM, "o": COLLAB,
+        "k": "kind:system-release",
+        "ev": {"under": [admission_grant["position"]]}}
+    invitation = append(log, invite_body)
+    require(invitation["accepted"] and invitation["coordinate"] == 24,
+            invitation)
+
+    after_invite, _ = log.reader()
+    pending = after_invite.items[invitation["position"]]
+    require(pending.kind == "pending" and pending.state == "live", pending)
+    require(after_invite.members["auth"].get(SYSTEM, {}).get(COLLAB) is None,
+            "invitation must not make the System an admitted member")
+
+    admission_body = {**invite_body, "M": 0,
+        "cites": invitation["position"]}
+    admission = append(log, admission_body)
+    require(admission["accepted"] and admission["coordinate"] == 8,
+            admission)
+
+    after_admission, _ = log.reader()
+    settled = after_admission.items[invitation["position"]]
+    member_position = after_admission.members["auth"].get(SYSTEM, {}).get(COLLAB)
+    require(settled.state == "settled", settled)
+    require(member_position == admission["position"], member_position)
+    require(invitation["coordinate"] ^ admission["coordinate"] == 16,
+            "settlement changed a bit beyond M")
+
+    OUT.mkdir(exist_ok=True)
+    result = {
+        "experiment": "system-membership-lifecycle-001",
+        "reader": "Python stream01b reference Reader",
+        "status": "candidate record form; not a Genero activation or loader test",
+        "system": SYSTEM,
+        "collaboration": COLLAB,
+        "positions": {
+            "invite": {"coordinate": invitation["coordinate"],
+                "candidate": POSITIONS[24]["proposed_name"],
+                "nature": nature(24), "result": invitation},
+            "admit": {"coordinate": admission["coordinate"],
+                "candidate": POSITIONS[8]["proposed_name"],
+                "nature": nature(8), "result": admission},
+            "xor": invitation["coordinate"] ^ admission["coordinate"],
+            "changed_axis": "M only"},
+        "grant": {"publisher_log_write_709": publisher_log_right,
+            "operator_log_write_709": log_right,
+            "business_admit_8": admission_grant},
+        "lifecycle": {"before_admission": "pending; not in auth membership",
+            "after_admission": "settled; in auth membership",
+            "admitted_at": member_position},
+        "reader_boundary": (
+            "The Reader validates pending-to-fact membership and authority. "
+            "System dependency resolution, Pack loading, code installation, "
+            "and runtime activation were not performed."),
+        "limits": ["synthetic actors and identifiers only",
+            "no authenticated writer or production adapter",
+            "no System manifest dependency closure or loader executed"]}
+    (OUT / "results.json").write_text(json.dumps(result, indent=2) + "\n",
+                                      encoding="utf-8")
+    (OUT / "records.jsonl").write_text("".join(
+        json.dumps({"coordinate": row["coordinate"], "nature": row["nature"],
+                    "position": row["result"]["position"]},
+                   sort_keys=True) + "\n"
+        for row in result["positions"].values() if isinstance(row, dict)),
+        encoding="utf-8")
+    print(json.dumps(result, indent=2))

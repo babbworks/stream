@@ -1,0 +1,83 @@
+{
+  "experiment": "system-membership-lifecycle-001",
+  "reader": "Python stream01b reference Reader",
+  "status": "candidate record form; not a Genero activation or loader test",
+  "system": "system:genero:sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "collaboration": "boundary:collaboration:pilot",
+  "positions": {
+    "invite": {
+      "coordinate": 24,
+      "candidate": "INVITE",
+      "nature": [
+        "frame",
+        "sign",
+        "possible",
+        "other",
+        "in",
+        "into"
+      ],
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 7,
+        "coordinate": 24
+      }
+    },
+    "admit": {
+      "coordinate": 8,
+      "candidate": "ADMIT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "in",
+        "into"
+      ],
+      "result": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 8,
+        "coordinate": 8
+      }
+    },
+    "xor": 16,
+    "changed_axis": "M only"
+  },
+  "grant": {
+    "publisher_log_write_709": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 3,
+      "coordinate": 12
+    },
+    "operator_log_write_709": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 5,
+      "coordinate": 12
+    },
+    "business_admit_8": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 6,
+      "coordinate": 12
+    }
+  },
+  "lifecycle": {
+    "before_admission": "pending; not in auth membership",
+    "after_admission": "settled; in auth membership",
+    "admitted_at": 8
+  },
+  "reader_boundary": "The Reader validates pending-to-fact membership and authority. System dependency resolution, Pack loading, code installation, and runtime activation were not performed.",
+  "limits": [
+    "synthetic actors and identifiers only",
+    "no authenticated writer or production adapter",
+    "no System manifest dependency closure or loader executed"
+  ]
+}
