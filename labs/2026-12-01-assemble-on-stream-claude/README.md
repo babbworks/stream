@@ -791,3 +791,7 @@ The Assemble repository's task register remains the authority for project status
   a Lens conclude effect/receipt mismatch. This preserves the separation
   between attributed analysis, user interface, and service action. Lens
   attribution and service-observation record form remain open.
+- Refreshed MAKE remote refs: `origin/main` remains at
+  `f670eb493f848a8aa4b121b7f294b97a4cc2cc9c`, the service source used by the
+  stage/promotion probes. No newer MAKE main changes alter those findings; the
+  two pre-existing local documentation edits remain untouched.
