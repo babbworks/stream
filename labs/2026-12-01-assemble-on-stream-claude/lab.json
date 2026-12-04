@@ -356,6 +356,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/genero-system-pack-boundary-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/notes/invalid-composition-boundaries-001.md",
       "how": "changes",
       "auto": true
