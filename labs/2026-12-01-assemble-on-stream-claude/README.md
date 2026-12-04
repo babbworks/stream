@@ -843,3 +843,13 @@ The Assemble repository's task register remains the authority for project status
   how such operand-sensitive Pack contracts are declared and enforced, then
   compare that reusable contract against the source-grounded Join, Store, and
   Publish bridges. Reader architecture stays deferred.
+- Consolidated the reusable declaration and enforcement boundary in
+  `genero-operation-contract-schema-001.md`. It
+  distinguishes the generic header/authority checks, Pack predicate
+  evaluation, adapter identity/receipt work, and service-owned effects. The
+  Loom source proposes in-log rule checks but says enforcement is not built;
+  any canonical Genero membership rule must run on all accept/replay paths, not
+  only in a View. Compared System admission, Join stage, Store promotion, and
+  Publish, while preserving their different effect and recovery contracts.
+  Next compare Dispatch/Run and Digest/Join, then close production identity and
+  receipt gaps before returning to Reader architecture.
