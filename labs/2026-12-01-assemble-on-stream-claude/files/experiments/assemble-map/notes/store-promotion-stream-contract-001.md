@@ -77,8 +77,8 @@ same native plan.
 Join/release and store plan/apply code, using a minimal synthetic seed, a
 disposable rehearsal store, synthetic Dispatch/Digest/Join records, and a
 temporary Stream log. Its result is
-`traces/store-promotion-stream-contract-001.json`; final passing run:
-`20261204T071734054931Z`. This final version invokes MAKE's actual
+`traces/store-promotion-stream-contract-001.json`; recovery and replay passing
+run: `20261204T072341423496Z`. The probe invokes MAKE's actual
 `store.command` handler and `identity.resolve`; only the connections provider
 and enrolled-principal lookup are patched to return a synthetic principal.
 The matching exact account claim applies the plan; a mismatched claim reaches
@@ -92,6 +92,15 @@ the native proposal SHA from the Join profile, grants the synthetic reviewer
 over that Join, and records the c12 for the root actor that grants action 80
 to the store service. Final checks assert the full nature strings and verify
 that a generic-Reader-valid changed plan hash is refused by the Pack guard.
+
+The recovery extension interrupts execution after the SQLite promotion commit
+but before export/Git completion. This leaves the promotion applied with
+`export_state=pending`, while c80 is still a live pending-kind record and no
+c64 exists. The native `store sync --apply` recovers the export and commit;
+c80 remains open until the post-effect c64 is captured. A second sync reports
+no pending work, makes no changes, and leaves HEAD unchanged. This verifies the
+effect and Stream observation as separate lifecycle steps; c64 is not an
+implicit consequence of sync.
 
 The final test runs the actual `identity.resolve` logic and store command
 handler with a patched synthetic connections/enrollment provider; it does not

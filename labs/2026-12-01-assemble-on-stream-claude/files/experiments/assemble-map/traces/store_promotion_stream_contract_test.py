@@ -150,9 +150,9 @@ def guard(plan, join, records, reader, native_principal):
 
 
 def invoke_store_command(store_root, record_root, kinds, join_id, plan_hash,
-                         reviewer):
-    args = SimpleNamespace(store_root=str(store_root), store_action="promote",
-        joins=[join_id], resolve=[], include_unreviewed=False, apply=True,
+                         reviewer, *, action="promote"):
+    args = SimpleNamespace(store_root=str(store_root), store_action=action,
+        joins=[join_id] if join_id else [], resolve=[], include_unreviewed=False, apply=True,
         plan_sha256=plan_hash, reviewer=reviewer, trailer=None, json=True,
         brief=False)
     output = io.StringIO()
@@ -216,15 +216,19 @@ def main():
             mismatched_identity = identity.resolve("different account")
             assert matching_identity == ("FIXTURE OWNER", True), matching_identity
             assert mismatched_identity == ("different account", False), mismatched_identity
-            cli_code, cli_result = invoke_store_command(smoke.rehearsal,
-                smoke.fixture.root, smoke.fixture.kinds, join["id"],
-                plan["plan_sha256"], "FIXTURE OWNER")
             wrong_code, wrong_result = invoke_store_command(wrong_store,
                 smoke.fixture.root, smoke.fixture.kinds, join["id"],
                 plan["plan_sha256"], "different account")
-        assert cli_code == 0 and cli_result["ok"], cli_result
-        assert cli_result["result"]["approved_by"] == {
-            "actor": "FIXTURE OWNER", "verified": True}, cli_result
+            try:
+                with patch.object(store, "export_and_commit",
+                        side_effect=RuntimeError("simulated crash after promotion commit")):
+                    invoke_store_command(smoke.rehearsal, smoke.fixture.root,
+                        smoke.fixture.kinds, join["id"], plan["plan_sha256"],
+                        "FIXTURE OWNER")
+            except RuntimeError as error:
+                crash = {"simulated": True, "error": str(error)}
+            else:
+                raise AssertionError("expected export interruption after promotion commit")
         assert wrong_code == 2 and not wrong_result["ok"], wrong_result
         assert "authenticated review session" in wrong_result["error"], wrong_result
         wrong_conn = store.connect(wrong_store)
@@ -234,15 +238,41 @@ def main():
         finally:
             wrong_conn.close()
         assert wrong_promotions == 0
-        applied = cli_result["result"]
-        assert applied["applied"] and len(applied["promotions"]) == 1, applied
-        assert applied["applied"] and len(applied["promotions"]) == 1, applied
         conn = store.connect(smoke.rehearsal)
         try:
             promotion = conn.execute("SELECT promotion_id, join_id, digest_id, dispatch_id, proposal_sha256, plan_sha256, approved_by, approved_verified, export_state, git_commit, status FROM _promotions WHERE join_id=?", (join["id"],)).fetchone()
         finally:
             conn.close()
-        assert promotion and promotion[7] == 1 and promotion[8] == "done", promotion
+        assert promotion and promotion[7] == 1 and promotion[8] == "pending" and promotion[9] is None, promotion
+        possible_item = reader.items[records["possible"]["position"]]
+        c80_at_interruption = {"kind": possible_item.kind, "state": possible_item.state}
+        assert c80_at_interruption == {"kind": "pending", "state": "live"}, c80_at_interruption
+
+        sync_code, sync_result = invoke_store_command(smoke.rehearsal,
+            smoke.fixture.root, smoke.fixture.kinds, None, None, None,
+            action="sync")
+        assert sync_code == 0 and sync_result["ok"] and \
+            sync_result["result"]["applied"] is True, sync_result
+        sync_replay_code, sync_replay = invoke_store_command(smoke.rehearsal,
+            smoke.fixture.root, smoke.fixture.kinds, None, None, None,
+            action="sync")
+        assert sync_replay_code == 0 and sync_replay["ok"] and \
+            sync_replay["result"]["pending"] == [] and \
+            sync_replay["result"]["applied"] is False, sync_replay
+        conn = store.connect(smoke.rehearsal)
+        try:
+            promotion = conn.execute("SELECT promotion_id, join_id, digest_id, dispatch_id, proposal_sha256, plan_sha256, approved_by, approved_verified, export_state, git_commit, status FROM _promotions WHERE join_id=?", (join["id"],)).fetchone()
+        finally:
+            conn.close()
+        assert promotion and promotion[8] == "done" and promotion[9] == \
+            sync_result["result"]["git_commit"] and promotion[10] == "applied", promotion
+        assert store.git(smoke.rehearsal, "rev-parse", "HEAD").decode().strip() == promotion[9]
+        c80_before_capture = {"kind": possible_item.kind,
+            "state": possible_item.state}
+        assert c80_before_capture == {"kind": "pending", "state": "live"}, c80_before_capture
+        applied = {"applied": True, "plan_sha256": plan["plan_sha256"],
+            "promotions": [{"join": promotion[1], "promotion_id": promotion[0],
+                "git_commit": promotion[9]}], "recovered_by_sync": True}
         receipt = {"promotion_id": promotion[0], "join": promotion[1],
             "digest": promotion[2], "dispatch": promotion[3],
             "proposal_sha256": promotion[4], "plan_sha256": promotion[5],
@@ -288,7 +318,16 @@ def main():
             "native_identity_gate": {
                 "matching_claim_verified": matching_identity[1],
                 "mismatched_claim_verified": mismatched_identity[1],
-                "cli_matching_claim_applied": cli_code == 0,
+                "cli_matching_claim_committed_promotion": promotion[10] == "applied",
+                "interrupted_export_left_c80_open": crash["simulated"] and
+                    c80_at_interruption == {"kind": "pending", "state": "live"},
+                "c80_still_open_after_sync_before_capture":
+                    c80_before_capture == {"kind": "pending", "state": "live"},
+                "sync_recovered_export": sync_code == 0 and sync_result["result"]["applied"],
+                "sync_replay_idempotent": sync_replay_code == 0 and
+                    sync_replay["result"]["pending"] == [] and
+                    sync_replay["result"]["applied"] is False,
+                "simulated_crash": crash,
                 "cli_mismatched_claim_refused": wrong_code == 2,
                 "promotions_after_mismatch": wrong_promotions,
                 "identity_principal": native_principal["id"]},

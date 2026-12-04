@@ -4,32 +4,40 @@
   "synthetic_only": true,
   "native_join": {
     "id": "JN-0001",
-    "proposal_sha256": "5a8500c4f558c8a372420f80b5c4c72c6f5b99f9951fed7a4c2b015c5eb44ed5",
+    "proposal_sha256": "50d6afff39a591c1bc81713587ba827aa9e5594ddc8b35b85520c927807cf274",
     "review_status": "accepted",
     "digest": "DG-0001",
     "dispatch": "DP-0001"
   },
   "native_promotion": {
-    "plan_sha256": "dcebae61807f190c0bb8f83d8dd062da59ccb2921221194053547e7d7020f481",
+    "plan_sha256": "49de987d60ccd934c7d1a5dc258a5e0624170b43030d12b60eb3e8b50e9bf937",
     "applied": true,
     "promotion": {
       "promotion_id": 1,
       "join": "JN-0001",
       "digest": "DG-0001",
       "dispatch": "DP-0001",
-      "proposal_sha256": "5a8500c4f558c8a372420f80b5c4c72c6f5b99f9951fed7a4c2b015c5eb44ed5",
-      "plan_sha256": "dcebae61807f190c0bb8f83d8dd062da59ccb2921221194053547e7d7020f481",
+      "proposal_sha256": "50d6afff39a591c1bc81713587ba827aa9e5594ddc8b35b85520c927807cf274",
+      "plan_sha256": "49de987d60ccd934c7d1a5dc258a5e0624170b43030d12b60eb3e8b50e9bf937",
       "approved_by": "FIXTURE OWNER",
       "approved_verified": true,
       "export_state": "done",
-      "git_commit": "d7e905373a2f1d5fff7bde9a41c7cdecab7370cf",
+      "git_commit": "eaecb0fdab443e2d26ee9d6ec287ac509dd35681",
       "status": "applied"
     }
   },
   "native_identity_gate": {
     "matching_claim_verified": true,
     "mismatched_claim_verified": false,
-    "cli_matching_claim_applied": true,
+    "cli_matching_claim_committed_promotion": true,
+    "interrupted_export_left_c80_open": true,
+    "c80_still_open_after_sync_before_capture": true,
+    "sync_recovered_export": true,
+    "sync_replay_idempotent": true,
+    "simulated_crash": {
+      "simulated": true,
+      "error": "simulated crash after promotion commit"
+    },
     "cli_mismatched_claim_refused": true,
     "promotions_after_mismatch": 0,
     "identity_principal": "unix:fixture-host:1001:fixture-owner"
@@ -48,7 +56,7 @@
     },
     "reviewer": "principal:unix:fixture-host:1001:fixture-owner",
     "native_principal": "unix:fixture-host:1001:fixture-owner",
-    "plan_sha256": "dcebae61807f190c0bb8f83d8dd062da59ccb2921221194053547e7d7020f481"
+    "plan_sha256": "49de987d60ccd934c7d1a5dc258a5e0624170b43030d12b60eb3e8b50e9bf937"
   },
   "changed_plan_hash_mutation": {
     "generic_reader_accepts_mismatched_hash": true,
@@ -59,7 +67,7 @@
   "post_effect_record": {
     "coordinate": 64,
     "nature": "world/sign/fact/self/in/into",
-    "receipt_sha256": "071af4e5ad3b22110d728fe8004bb15f0aa46f8c1f3f192154861c39e13c2aa0",
+    "receipt_sha256": "36139fbe073e643d47776932f57dbc2bb7b8e74b899986c84562a50def4518f6",
     "c80_coordinate": 80,
     "c80_state_after": "settled",
     "xor_only_m_bit": 16,

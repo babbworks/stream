@@ -704,9 +704,12 @@ The Assemble repository's task register remains the authority for project status
   enrollment. The Stream-to-MAKE identity mapping remains synthetic; no
   deployed adapter or durable native promotion receipt exists. See
   `files/experiments/assemble-map/notes/store-promotion-stream-contract-001.md`
-  and trace `store-promotion-stream-contract-001.json`; final pass
-  `20261204T071734054931Z`. The next design work must bridge identity/session,
-  exact plan approval, canonical receipt, and recovery for this separate
+  and trace `store-promotion-stream-contract-001.json`; recovery/replay pass
+  `20261204T072341423496Z`. The probe interrupts after SQLite commit but
+  before export, then recovers with the actual `store sync --apply`; repeated
+  sync is idempotent and leaves HEAD unchanged. c80 remains open until a
+  separate c64 capture. The next design work must bridge identity/session,
+  exact plan approval, canonical receipt, and production recovery for this separate
   effect; the stage c64 must not imply store promotion. The code's enrolled
   reviewer gate conflicts with stale `docs/store.md` text saying a typed
   reviewer is unverified. Intermediate probe failures remain in evidence and
