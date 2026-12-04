@@ -656,13 +656,23 @@ The Assemble repository's task register remains the authority for project status
   target, c80 subject and grant link to MAKE's exact authorization, then calls
   the real stage service only on a matching case. It passes one synthetic
   stage and refuses six one-at-a-time mutations before service execution.
-  c80 remains pending while MAKE creates a real isolated test bay and receipt.
-  Latest run `20261204T064620647040Z`; the initial bridge attempt
+  c80 is pending while MAKE creates a real isolated test bay and receipt.
+  The same native stage authorization replays to the same receipt hash. A
+  post-effect c64 (`world/sign/fact/self/in/into`) with a separate action-64
+  grant carries that receipt hash, cites and realizes c80, and settles it.
+  The c80/c64 XOR is 16, so M alone changes; the resulting membership is in
+  `obs`, not `auth`. This is a candidate post-effect composition and payload
+  binding, not generic Reader receipt semantics or a deployed adapter. Latest
+  run `20261204T065542018876Z`; the pre-receipt bridge run
+  `20261204T064620647040Z`; the initial bridge attempt
   `20261204T064350747060Z` exposed a shared-path reporting flaw and a missing
   reviewer record-for setup grant, both corrected in the final isolated cases.
   The bridge remains test-only; MAKE source does not consume Stream records.
-  The next open composition question is how the post-stage receipt and factual
-  observation should relate to the pending c80 record and its replay.
+  One failed recorder invocation (`20261204T065353264615Z`) did not pass the
+  MAKE source environment into its child command; rerunning through `bash -lc`
+  with that source path explicit passed. The next composition question is the
+  separate owner merge/promotion effect: its authorization and receipt must
+  not be implied by this staging fact.
 - Made the Genero vocabulary boundary explicit in
   `files/experiments/assemble-map/notes/genero-lens-view-reader-boundaries-001.md`:
   Lenses are attributed analyses/projections whose inventor/engineer and

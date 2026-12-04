@@ -61,8 +61,22 @@
       },
       "candidate_pack": "accepted",
       "service_stage": "applied",
-      "receipt_sha256": "09d195a1370747361610d94de46c5ec38b954206d0551d492de87ba54e9c93e8",
-      "c80_state": "pending",
+      "service_replay_stable": true,
+      "receipt_sha256": "8722e39a696cd08f62b4096a263454c4c318ae13d461219a536f24ee31ccc40d",
+      "post_stage_capture": {
+        "capture_coordinate": 64,
+        "capture_nature": "world/sign/fact/self/in/into",
+        "capture_position": 18,
+        "capture_grant_coordinate": 12,
+        "receipt_sha256": "8722e39a696cd08f62b4096a263454c4c318ae13d461219a536f24ee31ccc40d",
+        "realises_c80": 16,
+        "c80_state_after": "settled",
+        "observed_membership_position": 18,
+        "authoritative_membership": null,
+        "capture_item_kind": "establishment",
+        "m_is_only_changed_header_axis": true
+      },
+      "c80_state_before_capture": "pending",
       "receipt_lineage_matches_stream_join": true
     },
     {

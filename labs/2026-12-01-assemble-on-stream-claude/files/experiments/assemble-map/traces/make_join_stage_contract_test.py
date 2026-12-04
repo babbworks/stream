@@ -208,7 +208,7 @@ def stream_j1_case(proposal_hash, baseline_hash, *, stage_actions=(80,),
         "stage_grant": stage_grant, "stage": stage,
         "proposal_fact": facts["join:test-1"]["proposal"],
         "baseline_fact": facts["join:test-1"]["baseline"],
-        "reader": reader}
+        "reader": reader, "log": log}
     return temp, records
 
 
@@ -277,6 +277,43 @@ def candidate_pack_guard(paths, records):
         "interpretation": "candidate lab Pack guard; not production software"}
 
 
+def append_observed_stage_receipt(log, stage_record, join_id, receipt_hash):
+    """Candidate post-effect report: factual c64 settles possible c80."""
+    capture_grant = stream_grant(log, JOIN, STAGE_BOUNDARY, [64], uses=1)
+    assert capture_grant["accepted"] and capture_grant["c"] == 12, capture_grant
+    capture = stream_record(log, {"R": "in", "D": 0, "M": 0,
+        "phase": "instant", "rec": WRITER, "for": JOIN,
+        "s": join_id, "o": STAGE_BOUNDARY, "k": "kind:join",
+        "m": receipt_hash, "src": JOIN,
+        "cites": stage_record["position"],
+        "ev": {"realises": [stage_record["position"]],
+               "under": [capture_grant["position"]]}})
+    reader, _ = log.reader()
+    stage_item = reader.items[stage_record["position"]]
+    capture_item = reader.items[capture["position"]] if capture["accepted"] else None
+    if not capture["accepted"]:
+        raise AssertionError(f"post-stage c64 receipt record refused: {capture}")
+    if (stage_item.state != "settled" or capture["c"] != 64 or
+            nature(capture["c"]) != "world/sign/fact/self/in/into"):
+        raise AssertionError(f"c64 must settle c80 with only M changing: {stage_item.state}, {capture}")
+    if stage_record["c"] ^ capture["c"] != 16:
+        raise AssertionError("c80 -> c64 must change only M")
+    if (capture["body"].get("m") != receipt_hash or
+            capture["body"].get("cites") != stage_record["position"] or
+            stage_record["position"] not in capture["body"]["ev"].get("realises", [])):
+        raise AssertionError("c64 must bind the exact service receipt and realise c80")
+    observed = reader.members["obs"].get(join_id, {}).get(STAGE_BOUNDARY)
+    authoritative = reader.members["auth"].get(join_id, {}).get(STAGE_BOUNDARY)
+    if observed != capture["position"] or authoritative is not None:
+        raise AssertionError(f"expected observed-only isolated membership: {observed}, {authoritative}")
+    return {"capture_coordinate": capture["c"], "capture_nature": nature(capture["c"]),
+        "capture_position": capture["position"], "capture_grant_coordinate": capture_grant["c"],
+        "receipt_sha256": receipt_hash, "realises_c80": stage_record["position"],
+        "c80_state_after": stage_item.state, "observed_membership_position": observed,
+        "authoritative_membership": authoritative, "capture_item_kind": capture_item.kind,
+        "m_is_only_changed_header_axis": True}
+
+
 with tempfile.TemporaryDirectory(prefix="make-join-stage-valid-") as temp:
     valid = fixture(Path(temp) / "valid")
     first = integration.stage(valid["authorization"], valid["out"], apply=True)
@@ -328,14 +365,23 @@ with tempfile.TemporaryDirectory(prefix="genero-make-bridge-") as temp:
                                        bridge_paths["out"], apply=True)
             receipt_path = bridge_paths["out"] / "join-receipt.json"
             receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            receipt_hash = sha(receipt_path)
+            replay = integration.stage(bridge_paths["authorization"],
+                                       bridge_paths["out"], apply=True)
+            assert replay["replay"] is True, replay
+            assert sha(receipt_path) == receipt_hash
+            captured = append_observed_stage_receipt(records["log"],
+                records["stage"], bridge_auth["join"], receipt_hash)
             bridge_cases.append({"case": name, "reader_accepted_all": True,
                 "coordinates": {key: records[key]["c"] for key in
                     ("claim", "baseline_claim", "stage_grant", "stage")},
                 "header_natures": candidate["header_natures"],
                 "candidate_pack": "accepted",
                 "service_stage": "applied" if not staged["replay"] else "replayed",
-                "receipt_sha256": sha(receipt_path),
-                "c80_state": records["reader"].items[records["stage"]["position"]].kind,
+                "service_replay_stable": replay["replay"] and sha(receipt_path) == receipt_hash,
+                "receipt_sha256": receipt_hash,
+                "post_stage_capture": captured,
+                "c80_state_before_capture": records["reader"].items[records["stage"]["position"]].kind,
                 "receipt_lineage_matches_stream_join": receipt["join"] == bridge_auth["join"]})
         except ValueError as error:
             reader_rejected = str(error).startswith("Stream Reader refused")

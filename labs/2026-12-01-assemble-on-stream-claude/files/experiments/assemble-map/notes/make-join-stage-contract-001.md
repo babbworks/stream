@@ -57,11 +57,26 @@ c80 subject owner as the actor, so the `self` bit is earned. Only the matching
 case reaches the real MAKE `integration.stage` function.
 
 The valid synthetic composition stages an isolated bay and returns a hashed
-receipt while c80 remains pending. Six mutations—wrong action, grant
+receipt while c80 is pending. It retries the same native stage authorization
+and verifies that MAKE returns the same bay and receipt bytes. After that
+confirmed effect, a separate action-64 c12 grant supports a c64 world fact
+that carries the exact SHA-256 of `join-receipt.json`, cites the earlier c80,
+and uses `ev.realises` to settle it. The Reader changes c80's state from
+`pending` to `settled`; c64 enters the observed `obs` membership, while `auth`
+remains empty. The c80/c64 XOR is 16: only the M bit changes, from possible to
+fact. Their natures remain respectively `world/sign/possible/self/in/into`
+and `world/sign/fact/self/in/into`.
+
+The receipt hash is an ordinary payload value in this candidate record. The
+Pack guard, not generic Reader semantics, compares it to the actual MAKE
+receipt bytes. This sequencing and mapping are a testable Genero composition
+hypothesis, not a production adapter or a claim that c64 universally means
+"service receipt." Six mutations—wrong action, grant
 boundary, Join subject, reviewer, proposal hash, and baseline hash—are all
 accepted by the generic Reader but refused by the candidate Pack before the
 service call; no bay is created for those cases. Final integrated run:
-`20261204T064620647040Z`. The first bridge run
+`20261204T065542018876Z`; its predecessor
+`20261204T064620647040Z` covered the bridge before receipt settlement. The first bridge run
 (`20261204T064350747060Z`) exposed two fixture-reporting issues: all mutation
 cases shared the already-created valid bay path, and the wrong-reviewer case
 lacked the matching 706 record-for setup grant, so its result was misleadingly
@@ -93,20 +108,21 @@ bridges these checks in a prototype, but the source has no deployed bridge:
    `frame/sign/fact/other/may/into`.
 
 The service test proves the existing MAKE checks, while the candidate Pack
-guard is only a lab prototype. A successful stage side effect and a pending c80 Reader item
-can coexist: the possible record does not create actual Stream membership,
-while the filesystem bay is a real isolated artifact. The exact event ordering
-and whether c80 records an intended stage or a verified isolated placement
-remain an explicit composition question. Do not reinterpret c80 as c64 to
-make the physical effect appear in an authoritative membership projection;
-that changes only M and the Reader probe shows a different state consequence.
+guard is only a lab prototype. A successful stage effect precedes settlement
+of c80: before c64 is appended, the possible record creates no Stream
+membership while the filesystem bay is already a real isolated artifact. The
+tested c64 records a post-effect observation and settles c80 into observed
+membership; it does not create authoritative membership. A production Pack
+must define whether this is the intended lifecycle, verify receipt identity
+and replay, and determine what additional record or authorization owner merge
+or publication requires. Do not infer promotion from c64 alone.
 
-## Next test
+## Next composition question
 
-Test the stage lifecycle's remaining record boundary: when c80 is written as a
-possible stage before the service call and MAKE returns a receipt, determine
-how the receipt and any resulting observed membership are recorded, whether a
-fact record settles or accompanies c80, and how replay binds to the same
-receipt. Keep c80 possible and any factual capture distinct by their complete
-coordinates. Do not assign c64/c66 or a settlement link until the Reader and
-service evidence supports it.
+Trace the downstream owner merge/promotion step and determine whether it has a
+native exact authorization and receipt comparable to `stage`. Model it as a
+separate effect with its own permission and record lifecycle; staging c64 must
+not imply merge or publication. Then compare the candidate Pack guard with
+other tested workflow compositions and identify which identity, review,
+grant, effect, and receipt checks belong in reusable Pack contracts versus
+service-specific adapters.

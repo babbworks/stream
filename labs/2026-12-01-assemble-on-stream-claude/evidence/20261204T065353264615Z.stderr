@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/make_join_stage_contract_test.py", line 12, in <module>
+    MAKE_ROOT = Path(os.environ["MAKE_SOURCE_ROOT"]).resolve()
+                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 679, in __getitem__
+KeyError: 'MAKE_SOURCE_ROOT'
