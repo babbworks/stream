@@ -832,3 +832,14 @@ The Assemble repository's task register remains the authority for project status
   design requirement is an operand-sensitive enforcement contract, either
   declared by Genero Packs and enforced by a specified runtime or implemented
   in a Genero preflight layer. Current Stream BIND doesn't provide it.
+- Prototyped that conditional contract for System admission. c2 pins a release
+  and digest, c10 records the collaboration owner's approval of that exact
+  release, c12 grants action 8 over the collaboration, c24 invites it, and c8
+  settles that invite. The matching case passes; v0.1b Reader also accepts a
+  missing invite, an unapproved release, and a mismatched manifest digest, all
+  rejected by the candidate guard. Run `20261204T085119569454Z` passes and
+  keeps c24→c8 as M-only (XOR 16); this is a lab guard prototype, not deployed
+  Pack enforcement. See `system-admission-guard-contract-001.md`. Next specify
+  how such operand-sensitive Pack contracts are declared and enforced, then
+  compare that reusable contract against the source-grounded Join, Store, and
+  Publish bridges. Reader architecture stays deferred.

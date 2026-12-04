@@ -421,6 +421,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/system-admission-guard-contract-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/notes/system-membership-lifecycle-001.md",
       "how": "changes",
       "auto": true
@@ -1156,12 +1161,22 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/system-admission-guard-contract-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/system-membership-lifecycle-001/records.jsonl",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/assemble-map/traces/system-membership-lifecycle-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/system_admission_guard_contract_test.py",
       "how": "changes",
       "auto": true
     },
