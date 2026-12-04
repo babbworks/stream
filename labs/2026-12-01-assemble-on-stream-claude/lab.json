@@ -370,6 +370,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/genero-next-checkpoint-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/notes/genero-operation-contract-schema-001.md",
       "how": "changes",
       "auto": true
@@ -845,6 +850,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/genero-trusted-writer-rehearsal-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping-results.json",
       "how": "changes",
       "auto": true
@@ -886,6 +896,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/genero_record_calculus_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero_trusted_writer_rehearsal_test.py",
       "how": "changes",
       "auto": true
     },

@@ -63,7 +63,9 @@ string rather than authenticating the live process. See
 The adapter may initially be one trusted process for a pilot, but that is a
 deployment constraint, not an authority property of Stream's current log
 format. If any unguarded writer can append to the same Genero log, the
-conditional policy is bypassable.
+conditional policy is bypassable. This boundary has now been rehearsed against
+the Python v0.1b reference Reader; the rehearsal demonstrates the bypass and
+does not claim a production authenticator or deployed service.
 
 ## What this enables
 
@@ -81,15 +83,32 @@ over one c8, explicit Pack upgrades pin exact hashes, and any refusal blocks
 membership. It still uses a synthetic unpositioned system profile and does
 not authenticate its c12 grant. Its semantics need a runtime implementation
 and an end-to-end adapter test before they can be treated as operational
-behavior.
+behavior. The new writer-boundary rehearsal adds an adapter-shaped synthetic
+path through c2 CREATE → c10 ATTEST → c24 INVITE → c8 ADMIT, with a separate
+c12 GRANT. It confirms that Stream's derived six-bit nature places each record
+at its table coordinate; the verb labels do not set or alter those bits. It
+also shows that the generic Reader accepts direct c8 without c24, while the
+candidate adapter refuses that prefix. See
+`traces/genero-trusted-writer-rehearsal-001/results.json` and evidence run
+`20261204T112049001475Z`.
+
+This rehearsal is not the production gate: `FixtureAuthenticator` uses
+synthetic tokens, the Pack profile is trusted adapter configuration rather
+than a BIND record, and no service effect or real installation occurs. It
+does verify that caller-supplied `rec`/`for` fields are rejected, the adapter
+derives those fields from its authenticator, the Reader separately enforces
+709 log-write and 706 record-for grants, the business c12 action grant is a
+third condition, and the same c24→c8 policy result is reproduced after
+reopening the log. A subsequent activation test must replace the fixture with
+the actual authenticated identity boundary and bind it to a real service
+operation plus its receipt/recovery contract.
 
 ## Immediate next study slice
 
-Choose the supported writer contract for the first Genero pilot, then design
-one end-to-end writer-boundary rehearsal with authenticated `rec`/`for`,
-separate 709/706/business grants, prefix-sensitive c2/c10/c24/c8 checks, and
-reopen/replay equality. Use the existing c24/c8 table relationship and keep
-the exact six header bits fixed. After that, apply the same enforcement
-boundary to one real service-owned operation (Join, Store promotion, or
-Publish build) and compare its receipt/recovery contract. Revisit Reader
-product architecture only after these composed contracts are proven.
+The synthetic writer-boundary rehearsal is complete. The next study slice is
+to specify and source-ground one real service-owned operation (Join, Store
+promotion, or Publish build) through the same separation of identity,
+Stream's 709/706/business authority, Pack prefix predicates, native effect,
+and receipt/recovery. Keep every position's six header bits fixed and treat
+the 128 names as labels for their bit-defined nature. Revisit Reader product
+architecture only after these composed contracts are proven.

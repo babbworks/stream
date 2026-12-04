@@ -125,6 +125,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/frame-world-records-link-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/genero-interim-activation-boundary-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/genero-lens-view-reader-boundaries-001.md,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/genero-next-checkpoint-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/genero-operation-contract-schema-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/genero-pack-rule-replay-contract-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/genero-pack-set-composition-001.md,changes
@@ -220,6 +221,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-pack-set-composition-001/cross-language-results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-pack-set-composition-001/history.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-pack-set-composition-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-trusted-writer-rehearsal-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping-results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/records.jsonl,changes
@@ -229,6 +231,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_pack_set_composition_crosscheck.mjs,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_pack_set_composition_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_record_calculus_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_trusted_writer_rehearsal_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-commit-001/join-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-commit-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-promotion-batch-001/records.jsonl,changes

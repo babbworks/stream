@@ -1009,3 +1009,21 @@ The Assemble repository's task register remains the authority for project status
   `c = 64F + 32S + 16M + 8O + 2R + D`, including relation's two-bit coding,
   with all six single-axis contrasts intact. This verifies table encoding;
   proposed verb meanings and names remain open for owner adoption.
+- Completed the next interim activation probe with a synthetic trusted-writer
+  adapter against the Python v0.1b reference Reader. Evidence run
+  `20261204T112219277171Z` (first complete run:
+  `20261204T112049001475Z`) passes c2 CREATE → c10 ATTEST → c24 INVITE → c8
+  ADMIT with separate c12 GRANT; the table's six-bit nature is derived from
+  Stream operands and stays fixed. It refuses caller-supplied `rec`/`for`,
+  distinguishes Reader-enforced 709 and 706 from the business grant, and
+  reproduces the conditional Pack projection after reopen. Direct generic
+  Reader append accepts c8 without c24, proving the adapter must be an
+  unavoidable write boundary. The authenticator is a synthetic token map,
+  Pack profile is adapter configuration rather than BIND, and no production
+  identity or service effect was tested. See
+  `experiments/assemble-map/notes/genero-interim-activation-boundary-001.md`,
+  `experiments/assemble-map/notes/genero-next-checkpoint-001.md`, and
+  `experiments/assemble-map/traces/genero-trusted-writer-rehearsal-001/results.json`.
+  Next: source-ground one real service-owned operation through authority,
+  Pack predicates, effect and receipt/recovery; Reader product architecture
+  stays deferred.
