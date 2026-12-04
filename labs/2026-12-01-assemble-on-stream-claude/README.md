@@ -777,6 +777,12 @@ The Assemble repository's task register remains the authority for project status
   history, and duplicate capture. This remains a contract sketch; a production
   principal bridge, 709 enforcement, durable adapter, and process-kill test are
   still missing.
+- Re-fetched Stream refs and verified the table baseline from the remote bytes:
+  `origin/main` is `0a26d6c`; the 128-position artifact's last content commit
+  is `ab658595`; its SHA-256 matches the published manifest exactly. No later
+  table appeared in fetched refs. The published candidate lab remains open,
+  so its names/earning rules are primary proposals for this study, not adopted
+  Stream definitions; the older 64 list is not used as the Genero verb baseline.
 - Clarified the Lens evidence limit in
   `files/experiments/assemble-map/notes/lens-effect-receipt-evidence-001.md`.
   A Stream-only Lens can report c80 unsettled in the observed prefix; it cannot

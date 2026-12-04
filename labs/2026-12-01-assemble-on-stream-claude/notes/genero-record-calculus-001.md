@@ -41,6 +41,15 @@ been joined to the confirmed composition coordinates, with open verdicts and
 unresolved decisions preserved. Testing the earning behavior and complete
 operation signatures remains ahead.
 
+Fresh remote check on 2026-12-04 confirms this remains the latest published
+128-position artifact in the fetched refs: `origin/main` is at `0a26d6c`, the
+table's last content commit is `ab658595d8930323bd07739d543817326f494ad1`,
+and the remote file SHA-256 matches `published.json` exactly
+(`5d37379c234f01fd6ad3d4136396242f1fd462c1bd51052a0d3afcc3a4fb001f`). The
+published lab is still open; its proposals are not owner-adopted. The earlier
+64-position table is retained only as a related phase/lineage reference, not
+as Genero's candidate vocabulary baseline.
+
 ### Reconciliation against the confirmed Assemble positions
 
 The follow-up reconciliation parses all 128 candidate rows and recomputes
