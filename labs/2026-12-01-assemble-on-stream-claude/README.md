@@ -715,3 +715,18 @@ The Assemble repository's task register remains the authority for project status
   reviewer is unverified. Intermediate probe failures remain in evidence and
   are explained in the note; the last refinement made the mismatched-hash
   Reader acceptance an explicit assertion.
+- Synthesized the source-grounded seams into
+  `files/experiments/assemble-map/notes/genero-operation-boundaries-001.md`.
+  It defines a reusable operation-contract shape (stable identity, exact input
+  hashes, recorder/reviewer/subject-owner identities, scoped authority,
+  service-owned effect, durable receipt, and recovery) without prescribing one
+  verb sequence for every service. It explicitly reconciles the old full-cycle
+  wording: native Store promotion consumes the accepted Join and exact plan,
+  not the isolated stage receipt; a Genero system may add that gate as policy.
+  This moves the architecture toward a concrete operational boundary while
+  keeping Stream as the shared record calculus, service stores authoritative
+  for effects, attributed Lenses analytical, and Views presentational. Reader
+  architecture remains deferred. Lab check: zero failures; 308 historical
+  earlier-state warnings. Next: close the production identity/receipt/log-write
+  contract around the first activation slice, then test the failure and replay
+  edges across the distinct stage, promotion, and Publish protocols.
