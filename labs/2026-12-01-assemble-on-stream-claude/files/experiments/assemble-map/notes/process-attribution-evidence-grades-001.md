@@ -25,6 +25,14 @@ G0 or G1. A c98/c99 invocation pair is not inferred from a timestamp written
 before process creation, a `running` Run status, or an untrusted/missing
 activity log.
 
+The composed trace now makes this distinction executable: one accepted Digest
+contains `mapping.csv` at G3 and `audit.txt` at G1. A tampered `audit.txt` hash
+is unverified while the mapping grade remains G3. Digest review and the
+synthetic Join flow preserve the vector; neither silently assigns one grade to
+the bundle or raises the weaker file's grade. A downstream Pack/service must
+declare a minimum when a particular operation needs one; no blanket G3 gate is
+inferred.
+
 The exact Stream composition is tested in
 `notes/process-invocation-evidence-envelope-001.md`: c98 instantaneously
 establishes the process resource's `underway` property; c99 is an instant

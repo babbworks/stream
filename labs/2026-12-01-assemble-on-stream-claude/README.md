@@ -901,3 +901,21 @@ The Assemble repository's task register remains the authority for project status
   was corrected; no current service code was changed. See
   `process-invocation-evidence-envelope-001.md` and the updated
   `digest-join-reader-001.md`. Reader product architecture remains deferred.
+- Expanded the same Reader composition to a two-artifact Digest. `mapping.csv`
+  is tied to the synthetic process envelope and remains G3; `audit.txt` is
+  hash-verified and bound to the Dispatch but has no Run/invocation evidence,
+  so it remains G1. A tampered `audit.txt` hash becomes unverified while the
+  mapping stays G3. The candidate Genero Digest projection and J1/S1
+  composition preserve this per-file vector; current MAKE stores file hashes
+  but has no grade-vector field. No workflow-wide grade is implied. The model
+  proceeds through Join because current MAKE/Join does not require G3. Any
+  higher threshold needs an explicit artifact/operation policy. Reader run
+  `20261204T094746094997Z`
+  passes. Rechecked current MAKE/Mach `origin/main` refs and fetched the live
+  GitHub `main` source for `assembly/pipeline.py`, `assembly/regional_route.py`,
+  and `lib/mach_exec.py`; they confirm the reviewed boundary: MAKE persists
+  per-file results in the Digest but no Run/process identity, while Mach's
+  `agent_start` precedes `Popen` and its records lack a child invocation ID.
+  The mixed-grade trace remains synthetic, not deployed behavior. See
+  `process-invocation-evidence-envelope-001.md` and
+  `process-attribution-evidence-grades-001.md`.

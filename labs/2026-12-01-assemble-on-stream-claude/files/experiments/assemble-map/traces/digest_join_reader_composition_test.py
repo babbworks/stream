@@ -142,7 +142,8 @@ with tempfile.TemporaryDirectory() as tmp:
     dispatch_id = "dispatch:attempt-1"
     digest_id = "thing:digest-attempt-1"
     result = {"dispatch": dispatch_id, "status": "complete",
-              "files": [{"path": "mapping.csv", "sha256": sha("mapping bytes")}],
+              "files": [{"path": "mapping.csv", "sha256": sha("mapping bytes")},
+                        {"path": "audit.txt", "sha256": sha("audit bytes")}],
               "limitations": ["synthetic returned work"]}
     returned_files = result["files"]
     result_hash = sha(result)
@@ -375,6 +376,32 @@ with tempfile.TemporaryDirectory() as tmp:
             return "G2-run-bound"
         return "G3-process-attributed"
 
+    def artifact_grade_vector(files, process_bound):
+        """Grade each returned file from its own hash and evidence bindings."""
+        manifest_files = {item["path"]: item["sha256"] for item in manifest["files"]}
+        grades = []
+        for item in files:
+            path, digest = item["path"], item["sha256"]
+            artifact_bytes = {"mapping.csv": "mapping bytes", "audit.txt": "audit bytes"}
+            grade = ("G0-byte-verified" if path in artifact_bytes and
+                     digest == sha(artifact_bytes[path]) else "UNVERIFIED")
+            if (manifest_files.get(path) == digest and
+                    process_bound.get("dispatch") == dispatch_id and
+                    process_bound.get("dispatch_sha256") == manifest["dispatch_sha256"] and
+                    process_bound.get("manifest_sha256") == manifest_hash):
+                grade = "G1-dispatch-bound"
+            run = process_bound.get("run_by_artifact", {}).get(path, {})
+            if (grade == "G1-dispatch-bound" and run.get("run_id") == run_id and
+                    run.get("route_sha256") == route_hash):
+                grade = "G2-run-bound"
+            corr = process_bound.get("correlation_envelope") or {}
+            correlated_paths = {artifact.get("path") for artifact in corr.get("artifacts", [])}
+            if (grade == "G2-run-bound" and path in correlated_paths and
+                    provenance_grade(process_bound) == "G3-process-attributed"):
+                grade = "G3-process-attributed"
+            grades.append({"path": path, "sha256": digest, "grade": grade})
+        return grades
+
     current_make_envelope = {
         "artifact_hash_valid": True, "dispatch": dispatch_id,
         "dispatch_sha256": manifest["dispatch_sha256"],
@@ -384,7 +411,9 @@ with tempfile.TemporaryDirectory() as tmp:
                           "route_sha256": route_hash}
     full_process_envelope = {**run_bound_envelope,
         "correlation_envelope": process_envelope,
-        "correlation_envelope_sha256": process_envelope_hash}
+        "correlation_envelope_sha256": process_envelope_hash,
+        "run_by_artifact": {"mapping.csv": {"run_id": run_id,
+            "route_sha256": route_hash}}}
     assert provenance_grade(current_make_envelope) == "G1-dispatch-bound"
     assert provenance_grade(run_bound_envelope) == "G2-run-bound"
     assert provenance_grade(full_process_envelope) == "G3-process-attributed"
@@ -397,6 +426,18 @@ with tempfile.TemporaryDirectory() as tmp:
             "event_chain_valid": True, "host_signature_valid": False}}}) == "G2-run-bound"
     assert provenance_grade({**full_process_envelope,
                              "dispatch": "dispatch:other"}) == "G0-byte-verified"
+    per_file_grades = artifact_grade_vector(result["files"], full_process_envelope)
+    assert per_file_grades == [
+        {"path": "mapping.csv", "sha256": returned_files[0]["sha256"],
+         "grade": "G3-process-attributed"},
+        {"path": "audit.txt", "sha256": returned_files[1]["sha256"],
+         "grade": "G1-dispatch-bound"},
+    ], per_file_grades
+    tampered_vector = artifact_grade_vector(
+        [result["files"][0], {**result["files"][1], "sha256": sha("tampered audit bytes")}],
+        full_process_envelope)
+    assert tampered_vector[0]["grade"] == "G3-process-attributed"
+    assert tampered_vector[1]["grade"] == "UNVERIFIED"
 
     # A reviewer gets a bounded c10 right over this Digest. The manifest hash
     # claim cites c2: c10 and c2 differ only in O. c66 is retained as a
@@ -421,13 +462,13 @@ with tempfile.TemporaryDirectory() as tmp:
     # MAKE's native gate remains an external service condition: verify_digest
     # recomputes receipt bindings; review requires accepted status and a
     # reviewed_sha256 equal to the current immutable digest record hash.
-    native_digest = {"status": "accepted", "manifest_sha256": manifest_hash,
-                     "provenance_grade": provenance_grade(full_process_envelope),
-                     "execution_correlation_sha256": process_envelope_hash,
-                     "review": {"decision": "accept", "reviewer": REVIEWER,
-                                "reviewed_sha256": manifest_hash}}
-    assert (native_digest["status"] == "accepted" and
-            native_digest["review"]["reviewed_sha256"] == manifest_hash)
+    candidate_digest = {"status": "accepted", "manifest_sha256": manifest_hash,
+                        "artifact_provenance": per_file_grades,
+                        "execution_correlation_sha256": process_envelope_hash,
+                        "review": {"decision": "accept", "reviewer": REVIEWER,
+                                   "reviewed_sha256": manifest_hash}}
+    assert (candidate_digest["status"] == "accepted" and
+            candidate_digest["review"]["reviewed_sha256"] == manifest_hash)
     request = {"schema": 1, "digest": digest_id, "dispatch": dispatch_id,
                "digest_sha256": manifest_hash, "result_sha256": result_hash,
                "mode": "propose-only",
@@ -550,9 +591,16 @@ with tempfile.TemporaryDirectory() as tmp:
             "j1_release": "requires accepted Digest and exact accepted Join proposal; destination is staged-bay-only",
             "s1": "Store promotion uses its own plan/review/grant; current MAKE path does not require a c80 staging receipt",
         },
-        "native_digest": native_digest,
+        "candidate_digest_projection": candidate_digest,
         "process_attribution": {
             "stream_status": "synthetic target contract; Stream Reader executed",
+            "multi_file_digest": {
+                "grade_vector": per_file_grades,
+                "tampered_audit_grade": tampered_vector[1]["grade"],
+                "mapping_grade_after_audit_tamper": tampered_vector[0]["grade"],
+                "digest_review_changes_grades": False,
+                "join_has_default_minimum_grade": False,
+            },
             "candidate_coordinates": {
                 "98": {"name": "START", "nature": nature(98),
                        "phase": "instant", "subject": process_subject,

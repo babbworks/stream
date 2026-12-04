@@ -118,10 +118,20 @@ or invocation link (G2); current source therefore cannot claim G3.
 
 The integrated fixture records c98/c99, then c64 return arrival, c66/c2
 correlation-hash records, c2 manifest identity, c10 review, and the existing
-J1 c10/c12/c80 isolated-stage contract. It demonstrates that:
+J1 c10/c12/c80 isolated-stage contract. Its return manifest contains two
+files: `mapping.csv` is tied to the observed invocation and receives G3;
+`audit.txt` is hash-checked and Dispatch-bound but has no Run/invocation link,
+so it remains G1. A tampered `audit.txt` hash is marked unverified without
+changing `mapping.csv`'s grade. The candidate Genero Digest projection retains
+this per-file vector; review and downstream acceptance do not upgrade either
+file. Current MAKE persists a file manifest but has no grade-vector field.
+The synthetic Join path currently proceeds without a minimum grade, matching
+the source review that MAKE/Join do not require G3. Any stricter threshold
+must be declared for the particular operation/artifact by its Pack or service.
+It demonstrates that:
 
-- a source-backed G3 envelope can be carried beside the standard Stream
-  entries and rechecked by the Genero Pack/service guard;
+- a fully populated candidate G3 envelope can be carried beside the standard
+  Stream entries and rechecked by the Genero Pack/service guard;
 - Digest review still cites the exact manifest hash and does not create
   process evidence or raise a grade;
 - accepted Digest still permits only a proposal-only Join request;
