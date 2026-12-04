@@ -100,10 +100,13 @@ c80 live and c64 absent, classifying the outcome as unresolved/no-retry. This
 is an explicit candidate adapter policy recorded by the harness; no production
 Genero adapter currently enforces it.
 This models a process-restart boundary but does not kill a production adapter.
-It implies a useful Lens projection: show “service effect committed, Stream
-receipt missing” as a distinct outstanding condition for an operator. Any
-receipt-capture command remains a View-to-service action; the Lens only
-explains the mismatch. The Publish model covers lost acknowledgement/provider
+It implies a useful Lens projection only after source-backed service
+reconciliation evidence has itself been recorded in Stream. Without that
+evidence, a Stream-only Lens can report only “c80 unsettled in this observed
+prefix”; it cannot know that the native Store effect committed. A View may
+separately present a live Store query and its source/time. Any receipt-capture
+command remains a View-to-service action; the Lens only explains recorded
+evidence. The Publish model covers lost acknowledgement/provider
 lookup, but not durable atomic request persistence or a real provider. These
 limits need separate probes; a single generic retry rule would overstate the
 evidence.

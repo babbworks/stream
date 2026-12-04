@@ -759,3 +759,11 @@ The Assemble repository's task register remains the authority for project status
   enforces it. Run `20261204T074026918320Z` passes. Next encode that policy in
   an adapter contract test and exercise changed-plan refusal at the native plan
   gate.
+- Clarified the Lens evidence limit in
+  `files/experiments/assemble-map/notes/lens-effect-receipt-evidence-001.md`.
+  A Stream-only Lens can report c80 unsettled in the observed prefix; it cannot
+  infer a committed Store effect from absent c64. A View may show a live query
+  separately, and only a verified service observation recorded to Stream lets
+  a Lens conclude effect/receipt mismatch. This preserves the separation
+  between attributed analysis, user interface, and service action. Lens
+  attribution and service-observation record form remain open.
