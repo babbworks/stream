@@ -64,17 +64,17 @@ R c64 CAPTURE → c66 JOURNAL; and D c2 CREATE → c3 SUPERSEDE. Each pair diffe
 in exactly the named coordinate bit. These are reviewable candidate
 distinctions, not proof that the proposed meanings are formally sufficient.
 
-**Invariant for every 128 position:** its candidate verb and any Genero
-composition must preserve the complete F/S/M/O/R/D nature encoded by its
-coordinate. The bit assignments are the stipulated header conventions; once
-those conventions are fixed, they constrain what an operation can mean. They
-are not decorative labels that can be overridden by a convenient business
-interpretation. A candidate whose earning behavior contradicts its position
-is a mismatch to resolve. The operation's operands, evidence, and composition
-must earn every axis it claims; a correct displayed bit string alone does not
-prove that. Phase remains separate from these six axes. This preserves the
-user's explicit requirement that the 128 positions remain the primary
-calculus for Genero.
+**Owner-confirmed invariant for every 128 position (2026-12-04):** its
+candidate verb and any Genero composition must preserve the complete
+F/S/M/O/R/D nature encoded by its coordinate. The bit assignments are the
+stipulated header conventions; once those conventions are fixed, they
+constrain what an operation can mean. They are not decorative labels that can
+be overridden by a convenient business interpretation. A candidate whose
+earning behavior contradicts its position is a mismatch to resolve. The
+operation's operands, evidence, and composition must earn every axis it
+claims; a correct displayed bit string alone does not prove that. Phase
+remains separate from these six axes. This preserves the user's explicit
+requirement that the 128 positions remain the primary calculus for Genero.
 
 The 28-row synthetic work-cycle now independently decodes the header facets
 from each positioned coordinate and asserts that each trace row preserves

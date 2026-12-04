@@ -808,3 +808,9 @@ The Assemble repository's task register remains the authority for project status
   owner-approved topology. Cross-log references and a trusted causal index
   remain absent, while a single log still cannot make Store and Stream atomic.
   Any early use is gated on authenticated recorder identity and 709 enforcement.
+- Owner confirmed the fixed-nature rule for the 128 table: every coordinate's
+  bits continue to define its header nature (frame/world and the other axes);
+  proposed names and workflow labels cannot reinterpret that nature, and phase
+  remains separate. The primary calculus note now records this confirmation.
+  Continue the source-grounded composition/invalid-composition work from the
+  S1 operation contract; keep Reader architecture deferred.
