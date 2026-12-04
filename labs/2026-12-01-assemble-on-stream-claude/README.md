@@ -525,8 +525,22 @@ The Assemble repository's task register remains the authority for project status
   `notes/plan-bound-promotion-recovery-001.md` and
   `traces/plan-bound-promotion-recovery-001/results.json`; passing run
   `20261204T052835922885Z`.
-- Next: connect the promotion chain to Digest→Join. An accepted Digest may
-  permit a hash-bound proposal-only request, while J1 c10/c12 review governs
-  isolated staging; neither should be confused with S1 production authority.
-  Keep all six bits fixed and defer Reader and View product architecture until
-  the composition work is complete.
+- A new end-to-end reference-Reader trace composes c64 return, c2 Digest hash,
+  c66 world journal, c10 Digest review, a hash-bound proposal-only request,
+  J1 proposal/baseline c2/c10 review, c12/c80 isolated staging, then a distinct
+  S1 plan c2/c10/c12 and c72/c3/c2 Store effect. The Register ends at the new
+  Store hash; J1 c80 leaves production membership unchanged. Run
+  `20261204T053936203859Z`; see `notes/digest-join-reader-001.md`.
+- That Reader pass sharpens the earlier `genero-record-calculus-001.md`
+  candidate sequence: c10 can continue the frame-side c2 hash claim, but
+  cannot cite world-side c66 (601). c66 also cannot `records`-link to c64
+  (610), because `records` needs the same relation axis and these are `is` and
+  `in`. MAKE/Pack must bind those artifacts by hash; Stream's Reader does not
+  supply that direct link. The six-bit nature remains fixed for every
+  accepted coordinate.
+- Next: audit the six owner-confirmed Assemble compositions against the
+  proposed table and actual v0.1b Reader, marking which constraints are
+  kernel-enforced and which need Packs/services or a Stream revision. Start
+  with the known D1 (`c64 + records`) reader conflict and keep the owner-chosen
+  record form visible. Defer Reader and View product architecture until this
+  composition audit is complete.

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/digest_join_reader_composition_test.py", line 159, in <module>
+    assert all(x["accepted"] for x in (capture, digest_fact, digest_journal)), (
+AssertionError: ({'label': 'dispatch-return-arrives-c64', 'accepted': False, 'code': 709, 'reason': 'service:make-writer holds no right to write to this log', 'position': 11, 'c': None}, {'label': 'digest-manifest-hash-c2', 'accepted': False, 'code': 709, 'reason': 'service:make-writer holds no right to write to this log', 'position': 12, 'c': None}, {'label': 'digest-world-journal-c66', 'accepted': False, 'code': 610, 'reason': 'records: #11 is not an entry', 'position': 13, 'c': None})
