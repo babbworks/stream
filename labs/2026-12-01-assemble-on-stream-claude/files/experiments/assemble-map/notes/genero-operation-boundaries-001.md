@@ -95,6 +95,10 @@ realize the same c80 is refused by the Reader with 602 because the pending item
 is already closed. A repeated native promote command is also refused as
 already promoted, leaving one applied promotion row; the adapter must query
 durable history and recover the prior result instead of retrying the effect.
+When a simulated Store history connection is unavailable, the fixture keeps
+c80 live and c64 absent, classifying the outcome as unresolved/no-retry. This
+is an explicit candidate adapter policy recorded by the harness; no production
+Genero adapter currently enforces it.
 This models a process-restart boundary but does not kill a production adapter.
 It implies a useful Lens projection: show “service effect committed, Stream
 receipt missing” as a distinct outstanding condition for an operator. Any
@@ -166,10 +170,10 @@ not Reader or View design questions.
 
 - Exercise the same contract tuple against staging, promotion, and Publish;
   report which fields are truly common and which must stay protocol-specific.
-- Extend the tested restart cut to a missing/unavailable native receipt source
-  and a changed plan under the same request key; define unresolved and conflict
-  behavior without retrying an uncertain effect. Define the Lens evidence for
-  effect/receipt mismatch before designing any recovery command or View.
+- Replace the simulated unavailable-history branch with an adapter contract
+  test, and test plan mutation under the same request key through the native
+  plan gate. Define Lens evidence for effect/receipt mismatch before designing
+  any recovery command or View.
 - Resolve stream-recorder credentials and Register ownership from source or
   explicit owner decisions; the current identity bridge is synthetic.
 - Keep phase separate from coordinate meaning and review every candidate

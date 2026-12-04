@@ -272,6 +272,21 @@ def main():
         assert c80_before_capture == {"kind": "pending", "state": "live"}, c80_before_capture
         assert restarted_reader.members["obs"].get(STORE_ID, {}).get(
             "boundary:promotion-plan:" + plan["plan_sha256"]) is None
+        try:
+            with patch.object(store, "connect",
+                    side_effect=OSError("simulated Store history unavailable")):
+                store.connect(smoke.rehearsal)
+        except OSError as error:
+            receipt_source_unavailable = {"unavailable": True,
+                "error": str(error), "adapter_action": "unresolved-no-retry"}
+        else:
+            raise AssertionError("expected receipt history to be unavailable")
+        unavailable_reader, _ = LogFile(log.path).reader()
+        unavailable_c80 = unavailable_reader.items[records["possible"]["position"]]
+        assert unavailable_c80.kind == "pending" and \
+            unavailable_c80.state == "live" and \
+            unavailable_reader.members["obs"].get(STORE_ID, {}).get(
+                "boundary:promotion-plan:" + plan["plan_sha256"]) is None
         conn = store.connect(smoke.rehearsal)
         try:
             promotion = conn.execute("SELECT promotion_id, join_id, digest_id, dispatch_id, proposal_sha256, plan_sha256, approved_by, approved_verified, export_state, git_commit, status FROM _promotions WHERE join_id=?", (join["id"],)).fetchone()
@@ -355,6 +370,11 @@ def main():
                     adapter_crash["after_native_effect_before_stream_capture"] and
                     restarted_reader.members["obs"].get(STORE_ID, {}).get(
                         "boundary:promotion-plan:" + plan["plan_sha256"]) is None,
+                "unavailable_receipt_source_left_outcome_unresolved":
+                    receipt_source_unavailable["unavailable"] and
+                    receipt_source_unavailable["adapter_action"] == "unresolved-no-retry" and
+                    unavailable_c80.kind == "pending" and unavailable_c80.state == "live",
+                "receipt_source_unavailable": receipt_source_unavailable,
                 "native_replay_refused_already_promoted": replay_code == 2 and
                     "already promoted" in replay_result["error"],
                 "promotions_after_native_replay": promotions_after_replay,

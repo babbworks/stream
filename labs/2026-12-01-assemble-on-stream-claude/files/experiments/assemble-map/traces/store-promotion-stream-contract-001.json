@@ -4,25 +4,25 @@
   "synthetic_only": true,
   "native_join": {
     "id": "JN-0001",
-    "proposal_sha256": "e4e3854d3c58b4c2c3d2aa7fb2aa5c2163c6e17ad292130bb24dc06e5c6397e8",
+    "proposal_sha256": "e626bd117bc54ccd7f16b8fa192c837f1a02c5bc7d01b1f35b9e8652fc96b26b",
     "review_status": "accepted",
     "digest": "DG-0001",
     "dispatch": "DP-0001"
   },
   "native_promotion": {
-    "plan_sha256": "7526fef06ae56732232afa8cb038f0a2d1ab9d09dfa95fc50bc37d55b91f0259",
+    "plan_sha256": "44bb7fca7599b537db15d2983b3ecf3b87681d0d2c3ba57ba1fd2ed81e5bbb5d",
     "applied": true,
     "promotion": {
       "promotion_id": 1,
       "join": "JN-0001",
       "digest": "DG-0001",
       "dispatch": "DP-0001",
-      "proposal_sha256": "e4e3854d3c58b4c2c3d2aa7fb2aa5c2163c6e17ad292130bb24dc06e5c6397e8",
-      "plan_sha256": "7526fef06ae56732232afa8cb038f0a2d1ab9d09dfa95fc50bc37d55b91f0259",
+      "proposal_sha256": "e626bd117bc54ccd7f16b8fa192c837f1a02c5bc7d01b1f35b9e8652fc96b26b",
+      "plan_sha256": "44bb7fca7599b537db15d2983b3ecf3b87681d0d2c3ba57ba1fd2ed81e5bbb5d",
       "approved_by": "FIXTURE OWNER",
       "approved_verified": true,
       "export_state": "done",
-      "git_commit": "d42505d8ea95984a157a5e470d7e2417c641127e",
+      "git_commit": "7d0f28830e713e4c6dbb7b094ac88fb70cc339fd",
       "status": "applied"
     }
   },
@@ -33,6 +33,12 @@
     "interrupted_export_left_c80_open": true,
     "c80_still_open_after_sync_before_capture": true,
     "adapter_restart_recovered_receipt_from_store_history": true,
+    "unavailable_receipt_source_left_outcome_unresolved": true,
+    "receipt_source_unavailable": {
+      "unavailable": true,
+      "error": "simulated Store history unavailable",
+      "adapter_action": "unresolved-no-retry"
+    },
     "native_replay_refused_already_promoted": true,
     "promotions_after_native_replay": 1,
     "duplicate_capture_refused": true,
@@ -60,7 +66,7 @@
     },
     "reviewer": "principal:unix:fixture-host:1001:fixture-owner",
     "native_principal": "unix:fixture-host:1001:fixture-owner",
-    "plan_sha256": "7526fef06ae56732232afa8cb038f0a2d1ab9d09dfa95fc50bc37d55b91f0259"
+    "plan_sha256": "44bb7fca7599b537db15d2983b3ecf3b87681d0d2c3ba57ba1fd2ed81e5bbb5d"
   },
   "changed_plan_hash_mutation": {
     "generic_reader_accepts_mismatched_hash": true,
@@ -71,7 +77,7 @@
   "post_effect_record": {
     "coordinate": 64,
     "nature": "world/sign/fact/self/in/into",
-    "receipt_sha256": "d8b2c16d57dba03dbec5429d36ab48e0a17c019d644464f0bb86489af716c129",
+    "receipt_sha256": "d8bf02eb5d4e1363816cee9cf57b4adc88586c30a89bae6e781ea2e64213f8ba",
     "c80_coordinate": 80,
     "c80_state_after": "settled",
     "xor_only_m_bit": 16,

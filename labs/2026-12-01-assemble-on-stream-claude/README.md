@@ -751,5 +751,11 @@ The Assemble repository's task register remains the authority for project status
   receipt instead of rerunning the effect. This gives a concrete future Lens
   projection—effect committed, Stream receipt missing—while any recovery action
   stays in the owning service behind a View. Run `20261204T073836541510Z`
-  passes; next define the evidence fields for that Lens state and test the
-  unavailable-history case.
+  passes.
+- Added an unavailable-history case to the synthetic restart trace. When a
+  Store-history read fails, c80 remains live, c64 remains absent, and the
+  fixture labels the outcome unresolved/no-retry. This records the proposed
+  adapter policy; it does not claim a production Genero adapter already
+  enforces it. Run `20261204T074026918320Z` passes. Next encode that policy in
+  an adapter contract test and exercise changed-plan refusal at the native plan
+  gate.
