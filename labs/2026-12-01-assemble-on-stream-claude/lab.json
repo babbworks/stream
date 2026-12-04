@@ -316,6 +316,10 @@
       "how": "changes"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/digest_join_reader_composition_test.py",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -402,6 +406,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/notes/process-attribution-evidence-grades-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/process-invocation-evidence-envelope-001.md",
       "how": "changes",
       "auto": true
     },

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/digest_join_reader_composition_test.py", line 344, in <module>
+    assert provenance_grade(full_process_envelope) == "G3-process-attributed"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

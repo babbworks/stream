@@ -19,11 +19,21 @@ success.
 | G4 provider-correlated | G3 plus provider request and response identifiers bound to the invocation. | “This process invocation is correlated to these provider-side request/response IDs.” | Correctness or truth of the generated content. |
 
 The grades are cumulative. Failure to meet a higher grade preserves the
-strongest lower one. A hash-valid return with no correlation can remain G0 or
-G1. A c98/c99 invocation pair is not inferred from a timestamp written before
-process creation, a `running` Run status, or an untrusted/missing activity log.
-If a process was observed and later exited nonzero, c99 may still describe its
-end; the failed outcome remains a separate field. A launch failure earns no
+strongest lower one. Grade each artifact; a multi-file Digest may therefore
+carry a vector of grades. A hash-valid return with no correlation can remain
+G0 or G1. A c98/c99 invocation pair is not inferred from a timestamp written
+before process creation, a `running` Run status, or an untrusted/missing
+activity log.
+
+The exact Stream composition is tested in
+`notes/process-invocation-evidence-envelope-001.md`: c98 instantaneously
+establishes the process resource's `underway` property; c99 is an instant
+fact that cites and undoes that c98, with only D changing. Run and process
+details live in a canonical external evidence envelope because the v0.1b body
+rejects arbitrary keys. Its hash is carried by c66 and c2, whose
+`ev.records` relation changes only F; a Pack/service checks the envelope's
+links to c98, c99, and c64. If a process exits nonzero, c99 may still withdraw
+`underway`; the failed outcome remains separate. A launch failure earns no
 c98/c99 pair.
 
 Digest review and business acceptance are independent dimensions. Reviewing a
@@ -77,5 +87,5 @@ contradictory evidence must cap or reject the higher claim. Keep service
 execution outcome, content review, and downstream business acceptance as
 separate records/operands. The highest-value source change is a per-invocation
 Mach identity and successful-spawn/terminal event pair, followed by MAKE
-persisting exact Run, invocation, and manifest links into its immutable return
-receipt. Reader design remains deferred.
+persisting exact Run, invocation, and per-artifact manifest links into its
+immutable return receipt. Reader design remains deferred.

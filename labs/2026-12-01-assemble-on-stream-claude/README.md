@@ -880,3 +880,24 @@ The Assemble repository's task register remains the authority for project status
   `process-attribution-evidence-grades-001.md` and
   `traces/attribution-grades-001/results.json`. This is a candidate Genero
   contract, not current service behavior; Reader architecture remains deferred.
+- Specified the per-invocation evidence envelope and extended the real v0.1b
+  Reader composition through c98/c99 → c64 → c66/c2 → c10 → J1 stage → S1
+  promotion. c98 establishes an owned resource's `underway` property; c99
+  cites and undoes that fact, changing only D (`98 XOR 99 = 1`). Both phases
+  are `instant`; nonzero exit still earns c99 with `outcome=failed`. The
+  Reader refuses unlinked c99, duplicate c99, and c99 for a different subject.
+  Current v0.1b refuses arbitrary `run_id`/PID/event fields in entry bodies
+  (101), so those details live in a canonical external envelope whose hash is
+  carried by c66 and c2. The c2 `ev.records` link to c66 changes only F;
+  Pack/service logic checks the envelope's cross-links to c98/c99/c64 and each
+  returned file hash. c10 review and Join guards remain independent of grade.
+  Current MAKE remains G1; synthetic exact evidence reaches G3. Final Reader
+  pass: `20261204T093551473810Z`. It verifies all 11 coordinates' full
+  nature and the complete Digest/Join/Store composition. Recorded harness
+  failures remain: `20261204T092236311456Z` found unsupported ad hoc body keys;
+  `20261204T092749742225Z` found a test helper omitting link output;
+  `20261204T092812286398Z` found record position confused with coordinate c;
+  `20261204T093511378586Z` found a test variable shadowed the file list. Each
+  was corrected; no current service code was changed. See
+  `process-invocation-evidence-envelope-001.md` and the updated
+  `digest-join-reader-001.md`. Reader product architecture remains deferred.

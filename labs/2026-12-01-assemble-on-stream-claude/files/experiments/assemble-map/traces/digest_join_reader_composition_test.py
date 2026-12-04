@@ -22,6 +22,7 @@ JOIN = "service:join"
 STORE = "service:store"
 REVIEWER = "unix:test-host:4242:reviewer"
 WORKER = "agent:researcher"
+MACH_MONITOR = "service:mach-process-monitor"
 LOG_ID = "boundary:genero-digest-join"
 INTAKE = "boundary:make-intake"
 STAGING = "boundary:join-isolated-bay"
@@ -47,7 +48,8 @@ def nature(c):
 def append(log, label, body):
     result = log.append([body])[-1]
     row = {"label": label, "accepted": result.accepted, "code": result.code,
-           "reason": result.reason, "position": result.pos, "c": result.c}
+           "reason": result.reason, "position": result.pos, "c": result.c,
+           "link": result.link}
     if result.accepted:
         row["nature"] = nature(result.c)
     return row
@@ -127,6 +129,11 @@ with tempfile.TemporaryDirectory() as tmp:
         root_grant(log, WRITER, REVIEWER, ["record"]),
         root_grant(log, WRITER, JOIN, ["record"]),
         root_grant(log, WRITER, STORE, ["record"]),
+        # The process monitor writes for the assigned worker. These distinct
+        # log-write (709) and record-for (706) grants do not make the monitor
+        # the process actor or prove its observation is trustworthy.
+        root_grant(log, MACH_MONITOR, LOG_ID, ["record"]),
+        root_grant(log, MACH_MONITOR, WORKER, ["record"]),
     ]
 
     # D1 receipt: c64 captures returned bytes from the Dispatch-selected
@@ -137,16 +144,150 @@ with tempfile.TemporaryDirectory() as tmp:
     result = {"dispatch": dispatch_id, "status": "complete",
               "files": [{"path": "mapping.csv", "sha256": sha("mapping bytes")}],
               "limitations": ["synthetic returned work"]}
+    returned_files = result["files"]
     result_hash = sha(result)
     manifest = {"schema": 1, "dispatch": dispatch_id,
                 "dispatch_sha256": sha("frozen dispatch"),
                 "result_sha256": result_hash, "status": "complete",
                 "files": result["files"], "limitations": result["limitations"]}
     manifest_hash = sha(manifest)
+
+    # Future per-invocation contract: the process itself is a resource owned
+    # by the assigned worker (`for`). The separate monitor (`rec` and `src`)
+    # needs both 709 and 706. c98 instantaneously establishes its `underway`
+    # property; c99 instantaneously withdraws that same property by citing
+    # c98. Phase is not being used as a long-running begin/end pair.
+    run_id = "mach-run:attempt-1"
+    route_hash = sha("frozen route")
+    invocation_id = "mach-run:attempt-1:step-3:invocation-1"
+    process_subject = "item:" + invocation_id
+    start_event_id = invocation_id + ":started"
+    terminal_event_id = invocation_id + ":completed"
+    process_envelope = {
+        "dispatch": dispatch_id, "dispatch_sha256": manifest["dispatch_sha256"],
+        "route_sha256": route_hash, "run_id": run_id,
+        "invocation_id": invocation_id, "step_id": "flow-step-3",
+        "host_id": "host:deb", "boot_id": "boot:example-1",
+        "pid": 4412, "process_start_ticks": 991002,
+        "actual_tool": "codex", "executable_sha256": sha("codex executable"),
+        "start_event_id": start_event_id, "terminal_event_id": terminal_event_id,
+        "manifest_sha256": manifest_hash,
+        "artifacts": [{"path": "mapping.csv",
+            "sha256": returned_files[0]["sha256"],
+            "producer_invocation_id": invocation_id,
+            "input_hashes": []}],
+        "recorder_assurance": {"identity": MACH_MONITOR,
+            "host_enrolled": True, "event_chain_valid": True,
+            "host_signature_valid": True},
+    }
+    process_start = append(log, "invocation-underway-c98", {
+        "R": "is", "D": 0, "M": 0, "phase": "instant",
+        "rec": MACH_MONITOR, "for": WORKER, "s": process_subject,
+        "o": "thing:underway", "m": "true", "src": MACH_MONITOR,
+    })
+    assert process_start["accepted"] and process_start["c"] == 98, process_start
+    process_finish = append(log, "invocation-no-longer-underway-c99", {
+        "R": "is", "D": 1, "M": 0, "phase": "instant",
+        "rec": MACH_MONITOR, "for": WORKER, "s": process_subject,
+        "o": "thing:underway", "src": MACH_MONITOR,
+        "cites": process_start["position"],
+        "outcome": "succeeded",
+    })
+    assert process_finish["accepted"] and process_finish["c"] == 99, process_finish
+    assert process_finish["link"] == "undo"
+    assert process_start["nature"] == nature(98)
+    assert process_finish["nature"] == nature(99)
+    assert process_finish["c"] ^ process_start["c"] == 1
+    repeated_finish = append(log, "duplicate-c99-refused", {
+        "R": "is", "D": 1, "M": 0, "phase": "instant",
+        "rec": MACH_MONITOR, "for": WORKER, "s": process_subject,
+        "o": "thing:underway", "src": MACH_MONITOR,
+        "cites": process_start["position"], "outcome": "succeeded"})
+    assert not repeated_finish["accepted"] and repeated_finish["code"] == 602
+    mismatched_finish = append(log, "c99-cites-another-subject-refused", {
+        "R": "is", "D": 1, "M": 0, "phase": "instant",
+        "rec": MACH_MONITOR, "for": WORKER, "s": "item:other-invocation",
+        "o": "thing:underway", "src": MACH_MONITOR,
+        "cites": process_start["position"], "outcome": "succeeded"})
+    assert not mismatched_finish["accepted"] and mismatched_finish["code"] == 601
+
+    # A nonzero exit also withdraws `underway`; failure remains a separate
+    # outcome, on a distinct subject/attempt.
+    failed_subject = "item:mach-run:attempt-1:step-4:invocation-2"
+    failed_start = append(log, "failed-invocation-underway-c98", {
+        "R": "is", "D": 0, "M": 0, "phase": "instant",
+        "rec": MACH_MONITOR, "for": WORKER, "s": failed_subject,
+        "o": "thing:underway", "m": "true", "src": MACH_MONITOR})
+    failed_finish = append(log, "failed-invocation-no-longer-underway-c99", {
+        "R": "is", "D": 1, "M": 0, "phase": "instant",
+        "rec": MACH_MONITOR, "for": WORKER, "s": failed_subject,
+        "o": "thing:underway", "src": MACH_MONITOR,
+        "cites": failed_start["position"], "outcome": "failed"})
+    assert failed_start["accepted"] and failed_start["c"] == 98
+    assert failed_finish["accepted"] and failed_finish["c"] == 99
+    assert failed_finish["link"] == "undo" and failed_subject != process_subject
+
+    # Exercise real Reader refusal behavior for a c99 without the required
+    # c98 continuation. It cannot stand as an unlinked completion label.
+    unlinked_finish = append(log, "c99-without-c98-refused", {
+        "R": "is", "D": 1, "M": 0, "phase": "instant",
+        "rec": MACH_MONITOR, "for": WORKER,
+        "s": "item:unlinked-process", "o": "thing:underway",
+        "src": MACH_MONITOR, "outcome": "succeeded",
+    })
+    assert not unlinked_finish["accepted"] and unlinked_finish["code"] == 600
+
+    # Receipt attribution is an additional Pack/service predicate. The Stream
+    # c98/c99 relationship alone cannot prove that these returned bytes came
+    # from that invocation.
+    def correlated_return(envelope):
+        expected = {
+            "dispatch": dispatch_id,
+            "dispatch_sha256": manifest["dispatch_sha256"],
+            "route_sha256": route_hash,
+            "run_id": run_id,
+            "invocation_id": invocation_id,
+            "start_event_id": start_event_id,
+            "terminal_event_id": terminal_event_id,
+            "manifest_sha256": manifest_hash,
+        }
+        return all(envelope.get(key) == value for key, value in expected.items())
+
     capture = append(log, "dispatch-return-arrives-c64", {
         "R": "in", "D": 0, "M": 0, "phase": "instant", "rec": WRITER,
         "for": WRITER, "s": "thing:arrival-attempt-1", "o": INTAKE,
         "k": "kind:return", "src": WORKER})
+    process_envelope["stream_entries"] = {
+        "start": {"position": process_start["position"], "c": process_start["c"],
+                  "subject": process_subject, "phase": "instant"},
+        "terminal": {"position": process_finish["position"], "c": process_finish["c"],
+                     "subject": process_subject, "phase": "instant",
+                     "cites": process_start["position"]},
+        "capture": {"position": capture["position"], "c": capture["c"],
+                    "manifest_sha256": manifest_hash},
+    }
+    process_envelope_hash = sha(process_envelope)
+
+    # v0.1b permits only its standard body keys. Carry detailed process IDs,
+    # host/PID and event attestations in a canonical external envelope; record
+    # its hash as a frame fact and a world report. records links bind c66 to
+    # c2 structurally; the Genero predicate checks c64/c98/c99 against the
+    # envelope because the generic Reader cannot link these coordinates.
+    correlation_journal = append(log, "c66-process-correlation-envelope", {
+        "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": WRITER,
+        "for": WRITER, "s": digest_id, "o": "property:execution-correlation-sha256",
+        "k": "kind:sha256", "m": process_envelope_hash, "src": MACH_MONITOR})
+    correlation_fact = append(log, "c2-process-correlation-envelope-hash", {
+        "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": WRITER,
+        "for": WRITER, "s": digest_id, "o": "property:execution-correlation-sha256",
+        "k": "kind:sha256", "m": process_envelope_hash,
+        "ev": {"records": [correlation_journal["position"]]}})
+    assert correlation_journal["accepted"] and correlation_journal["c"] == 66
+    assert correlation_fact["accepted"] and correlation_fact["c"] == 2
+    reader_state = log.reader()[0]
+    assert reader_state.items[correlation_fact["position"]].body["m"] == process_envelope_hash
+    assert reader_state.items[correlation_journal["position"]].body["m"] == process_envelope_hash
+
     digest_fact = append(log, "digest-manifest-hash-c2", {
         "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": WRITER,
         "for": WRITER, "s": digest_id, "o": "property:manifest-sha256",
@@ -161,8 +302,101 @@ with tempfile.TemporaryDirectory() as tmp:
         "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": WRITER,
         "for": WRITER, "s": digest_id, "o": "property:manifest-sha256",
         "k": "kind:sha256", "m": manifest_hash, "src": WORKER})
-    assert all(x["accepted"] for x in (capture, digest_fact, digest_journal)), (
+    assert all(x["accepted"] for x in (capture, correlation_journal,
+        correlation_fact, digest_fact, digest_journal)), (
         capture, digest_fact, digest_journal)
+
+    assert correlation_fact["nature"] == nature(2)
+    assert correlation_journal["nature"] == nature(66)
+    assert correlation_fact["c"] ^ correlation_journal["c"] == 64
+    assert correlation_fact["c"] == correlation_journal["c"] ^ 64
+
+    def correlated_return(envelope):
+        expected = {
+            "dispatch": dispatch_id,
+            "dispatch_sha256": manifest["dispatch_sha256"],
+            "route_sha256": route_hash,
+            "run_id": run_id,
+            "invocation_id": invocation_id,
+            "start_event_id": start_event_id,
+            "terminal_event_id": terminal_event_id,
+            "manifest_sha256": manifest_hash,
+        }
+        return (all(envelope.get(key) == value for key, value in expected.items()) and
+                sha(envelope) == process_envelope_hash and
+                envelope.get("artifacts") == [{"path": "mapping.csv",
+                    "sha256": returned_files[0]["sha256"],
+                    "producer_invocation_id": invocation_id, "input_hashes": []}] and
+                envelope.get("stream_entries", {}).get("capture", {}).get("position") == capture["position"] and
+                envelope.get("stream_entries", {}).get("start", {}).get("position") == process_start["position"] and
+                envelope.get("stream_entries", {}).get("terminal", {}).get("position") == process_finish["position"])
+
+    attribution_cases = []
+    for case_name, envelope, expected in [
+        ("exact return envelope", process_envelope, True),
+        ("wrong Run", {**process_envelope, "run_id": "mach-run:other"}, False),
+        ("wrong invocation", {**process_envelope, "invocation_id": "other"}, False),
+        ("wrong terminal event", {**process_envelope, "terminal_event_id": "other"}, False),
+        ("wrong returned manifest", {**process_envelope, "manifest_sha256": sha("other")}, False),
+        ("wrong artifact producer", {**process_envelope, "artifacts": [{
+            "path": "mapping.csv", "sha256": returned_files[0]["sha256"],
+            "producer_invocation_id": "other", "input_hashes": []}]}, False),
+        ("wrong Dispatch", {**process_envelope, "dispatch": "dispatch:other"}, False),
+    ]:
+        accepted = correlated_return(envelope)
+        assert accepted is expected, (case_name, envelope)
+        attribution_cases.append({"case": case_name, "accepted": accepted,
+                                 "expected": expected})
+
+    def provenance_grade(envelope):
+        if not (envelope.get("artifact_hash_valid") and
+                envelope.get("dispatch") == dispatch_id and
+                envelope.get("dispatch_sha256") == manifest["dispatch_sha256"] and
+                envelope.get("manifest_sha256") == manifest_hash):
+            return "G0-byte-verified"
+        if not (envelope.get("run_id") == run_id and
+                envelope.get("route_sha256") == route_hash):
+            return "G1-dispatch-bound"
+        corr = envelope.get("correlation_envelope") or {}
+        if not (correlated_return(corr) and
+                sha(corr) == envelope.get("correlation_envelope_sha256") == process_envelope_hash and
+                corr.get("recorder_assurance", {}).get("host_enrolled") is True and
+                corr.get("recorder_assurance", {}).get("event_chain_valid") is True and
+                corr.get("recorder_assurance", {}).get("host_signature_valid") is True and
+                correlation_fact["accepted"] and correlation_journal["accepted"] and
+                correlation_fact["nature"] == nature(2) and
+                correlation_journal["nature"] == nature(66) and
+                correlation_fact["c"] ^ correlation_journal["c"] == 64 and
+                reader_state.items[correlation_fact["position"]].body["m"] == process_envelope_hash and
+                reader_state.items[correlation_journal["position"]].body["m"] == process_envelope_hash and
+                process_start["accepted"] and process_finish["accepted"] and
+                process_finish["link"] == "undo" and
+                process_finish["c"] == process_start["c"] ^ 1):
+            return "G2-run-bound"
+        return "G3-process-attributed"
+
+    current_make_envelope = {
+        "artifact_hash_valid": True, "dispatch": dispatch_id,
+        "dispatch_sha256": manifest["dispatch_sha256"],
+        "manifest_sha256": manifest_hash,
+    }
+    run_bound_envelope = {**current_make_envelope, "run_id": run_id,
+                          "route_sha256": route_hash}
+    full_process_envelope = {**run_bound_envelope,
+        "correlation_envelope": process_envelope,
+        "correlation_envelope_sha256": process_envelope_hash}
+    assert provenance_grade(current_make_envelope) == "G1-dispatch-bound"
+    assert provenance_grade(run_bound_envelope) == "G2-run-bound"
+    assert provenance_grade(full_process_envelope) == "G3-process-attributed"
+    assert provenance_grade({**full_process_envelope, "correlation_envelope": {
+        **process_envelope, "invocation_id": "another-invocation"}}) == "G2-run-bound"
+    assert provenance_grade({**full_process_envelope, "correlation_envelope": {
+        **process_envelope, "pid": 4413}}) == "G2-run-bound"
+    assert provenance_grade({**full_process_envelope, "correlation_envelope": {
+        **process_envelope, "recorder_assurance": {"host_enrolled": True,
+            "event_chain_valid": True, "host_signature_valid": False}}}) == "G2-run-bound"
+    assert provenance_grade({**full_process_envelope,
+                             "dispatch": "dispatch:other"}) == "G0-byte-verified"
 
     # A reviewer gets a bounded c10 right over this Digest. The manifest hash
     # claim cites c2: c10 and c2 differ only in O. c66 is retained as a
@@ -179,13 +413,17 @@ with tempfile.TemporaryDirectory() as tmp:
         "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": WRITER,
         "for": REVIEWER, "s": digest_id, "o": "property:manifest-sha256",
         "k": "kind:sha256", "m": manifest_hash, "cites": digest_fact["position"],
-        "ev": {"under": [digest_review_auth["position"]]}})
+        "ev": {"under": [digest_review_auth["position"]],
+               "records": sorted([correlation_journal["position"],
+                                  digest_journal["position"]])}})
     assert digest_review["accepted"], digest_review
 
     # MAKE's native gate remains an external service condition: verify_digest
     # recomputes receipt bindings; review requires accepted status and a
     # reviewed_sha256 equal to the current immutable digest record hash.
     native_digest = {"status": "accepted", "manifest_sha256": manifest_hash,
+                     "provenance_grade": provenance_grade(full_process_envelope),
+                     "execution_correlation_sha256": process_envelope_hash,
                      "review": {"decision": "accept", "reviewer": REVIEWER,
                                 "reviewed_sha256": manifest_hash}}
     assert (native_digest["status"] == "accepted" and
@@ -289,8 +527,12 @@ with tempfile.TemporaryDirectory() as tmp:
         66: ("world", "sign", "fact", "self", "is", "into"),
         72: ("world", "sign", "fact", "other", "in", "into"),
         80: ("world", "sign", "possible", "self", "in", "into"),
+        98: ("world", "substance", "fact", "self", "is", "into"),
+        99: ("world", "substance", "fact", "self", "is", "out of"),
     }
-    checked_rows = [capture, digest_fact, digest_journal, digest_review,
+    checked_rows = [process_start, process_finish, failed_start, failed_finish,
+        capture, correlation_journal,
+        correlation_fact, digest_fact, digest_journal, digest_review,
         *[r for r in (request_fact, proposal_fact, baseline_fact) if r["accepted"]],
         *j1_rows, stage_effect, standing0, s1_plan_record, *s1_review_rows, *s1_effects]
     for row in checked_rows:
@@ -309,6 +551,42 @@ with tempfile.TemporaryDirectory() as tmp:
             "s1": "Store promotion uses its own plan/review/grant; current MAKE path does not require a c80 staging receipt",
         },
         "native_digest": native_digest,
+        "process_attribution": {
+            "stream_status": "synthetic target contract; Stream Reader executed",
+            "candidate_coordinates": {
+                "98": {"name": "START", "nature": nature(98),
+                       "phase": "instant", "subject": process_subject,
+                       "state": "underway"},
+                "99": {"name": "FINISH", "nature": nature(99),
+                       "phase": "instant", "subject": process_subject,
+                       "effect": "undo c98 underway property",
+                       "cites": process_start["position"], "outcome": "succeeded"},
+                "failed_example": {"start_c": failed_start["c"],
+                    "finish_c": failed_finish["c"], "outcome": "failed",
+                    "finish_link": failed_finish["link"]},
+            },
+            "relationship": "c99 cites the live c98 fact; exact XOR is 1 (D only); phase remains separate",
+            "failed_process": {"start_c": failed_start["c"],
+                "finish_c": failed_finish["c"], "outcome": "failed",
+                "finish_link": failed_finish["link"]},
+            "evidence_envelope": process_envelope,
+            "envelope_sha256": process_envelope_hash,
+            "envelope_hash_records": {"c66": correlation_journal,
+                                      "c2": correlation_fact},
+            "correlation_cases": attribution_cases,
+            "grade_cases": {"current_make_shape": provenance_grade(current_make_envelope),
+                "persisted_run_link": provenance_grade(run_bound_envelope),
+                "exact_invocation_and_manifest": provenance_grade(full_process_envelope),
+                "mismatched_invocation": provenance_grade({**full_process_envelope,
+                    "correlation_envelope": {**process_envelope,
+                        "invocation_id": "another-invocation"}}),
+                "tampered_process_identity": provenance_grade({**full_process_envelope,
+                    "correlation_envelope": {**process_envelope, "pid": 4413}}),
+                "unverified_recorder": provenance_grade({**full_process_envelope,
+                    "correlation_envelope": {**process_envelope,
+                        "recorder_assurance": {"host_enrolled": True,
+                            "event_chain_valid": True, "host_signature_valid": False}}})},
+        },
         "request": request,
         "j1": {"proposal_sha256": proposal_hash, "baseline_sha256": baseline_hash,
                "stage_result": "possible c80; no production membership or Store write"},
@@ -322,13 +600,20 @@ with tempfile.TemporaryDirectory() as tmp:
             "c10 review of Digest bytes cites the frame-side c2 manifest fact; c10 cannot continue c66 because c66 changes F, outside v0.1b continuation bits",
             "c66 cannot cite c64 by continuation or ev.records because their relation axes differ; Pack/service must bind the manifest to the c64 arrival using hashes",
             "the c66 source label alone does not authenticate a worker",
+            "c98 establishes the owned resource's underway property; c99 cites and withdraws that same live property (XOR=1), with success/failure kept outside the coordinate and phase instant on both facts",
+            "the reference Reader accepts the exact c98/c99 continuation and refuses c99 without a cited c98; artifact-to-process identity is an additional Genero Pack/service predicate",
+            "a nonzero-exit process also earns c99 to withdraw underway, with failure preserved separately; duplicate c99 and c99 for a different subject are refused",
+            "current MAKE remains G1; the persisted Run envelope is a G2 target, and only the complete exact process/manifest binding reaches synthetic G3",
             "Digest acceptance is a MAKE service gate and yields only a propose-only request; record decisions and exact J1 proposal review remain separate",
             "J1 c12 permits only c80 isolated staging; its possible c80 does not alter actual production membership",
             "S1 has a distinct exact-plan c2/c10/c12 grant and c72/c3/c2 effect batch; c80 is not a prerequisite in current MAKE",
             "plan equality, accepted-state checks, and bindings among batch labels and hashes remain Pack/service rules, not generic Reader guarantees",
         ],
-        "limitations": ["synthetic dispatch, digest and proposal files, hashes, and Store state",
+        "limitations": ["synthetic dispatch, digest and proposal files, hashes, process events, recorder assurance and Store state",
                         "no MAKE command, Join service, Pack, or live adapter executed",
+                        "the synthetic recorder assurance is a contract fixture, not cryptographic or host-security verification",
+                        "the `for` executor as process-resource owner is a candidate mapping requiring enrollment/706 authority",
+                        "current MAKE Digest does not persist Mach Run or invocation IDs; current Mach does not emit this durable event pair",
                         "review decision=accept is checked against modeled MAKE state; the c10 native fact carries the reviewed hash"],
         "reader_log": log.lines(),
     }
@@ -336,8 +621,12 @@ with tempfile.TemporaryDirectory() as tmp:
     (OUT / "results.json").write_text(json.dumps(result, indent=2) + "\n")
     (OUT / "records.jsonl").write_text("".join(line + "\n" for line in log.lines()))
     print(json.dumps({"experiment": result["experiment"],
-                      "reader_positions": [64, 2, 66, 10, 12, 80, 72, 3],
+                      "reader_positions": [98, 99, 64, 2, 66, 10, 12, 80, 72, 3],
                       "c10_c66_refused": digest_review_bad["code"] == 601,
+                      "c99_undoes_c98": process_finish["link"] == "undo",
+                      "c99_missing_c98_refused": unlinked_finish["code"] == 600,
+                      "current_make_grade": provenance_grade(current_make_envelope),
+                      "future_exact_process_grade": provenance_grade(full_process_envelope),
                       "j1_staging_only": not log.reader()[0].members["auth"].get(join_id, {}).get(STAGING),
                       "s1_final_hash_matches": final_register == new_standing,
                       "exact_natures_checked": len(expected)}, indent=2))

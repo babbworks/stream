@@ -13,15 +13,28 @@ Digest and exact proposal accepted and authorizes a staged-bay destination
 only. S1 production promotion has its own plan, review and Store grant; the
 current MAKE path does not require J1's optional c80 stage receipt.
 
-The fixture's files, hashes and service outcomes are synthetic. The Python
-v0.1b Reader executes record acceptance, continuation checks, authority,
-`ev` links, and Register projection; no MAKE command or Pack ran.
+The fixture's files, hashes, process events, recorder assurance and service
+outcomes are synthetic. The Python v0.1b Reader executes record acceptance,
+continuation checks, authority, `ev` links, and Register projection; no MAKE
+command, Mach process, cryptographic verifier, or Pack ran.
 
 ## Composed Reader path
 
 - c64 CAPTURE receives a return at the intake boundary and names its selected
   worker as `src`. This preserves an asserted source; it does not prove which
   process produced the bytes.
+- A nested process lifecycle is recorded separately from the outer Run:
+  c98 establishes the owned resource's `underway` property, and c99 cites and
+  undoes that same fact. Both are instantaneous facts; c98 XOR c99 = 1, so
+  only D changes. A nonzero process exit still earns c99 with `outcome=failed`;
+  success/failure is not encoded by the coordinate.
+- The event IDs, Run/step/invocation IDs, host/PID, event integrity and
+  artifact-to-invocation mapping are in a canonical external correlation
+  envelope because v0.1b refuses arbitrary body keys. Its hash is recorded as
+  c66 report and c2 identity; c2 `ev.records`-links c66 (F alone changes).
+  The envelope carries the c64/c98/c99 record positions and per-file producer
+  mapping. A Genero Pack/service guard validates that cross-record predicate;
+  the generic Reader does not.
 - c2 records the Digest manifest hash. c66 records the same hash as a
   world-side observation with `src`. Both are kept because they have different
   F natures; the name JOURNAL does not turn c66 into c2.
@@ -81,8 +94,9 @@ exact plan hash. MAKE continues to enforce those state transitions in its own
 services.
 
 Evidence: `traces/digest-join-reader-001/results.json` and
-`digest_join_reader_composition_test.py`; passing run
-`20261204T053936203859Z`. Earlier recorded failures are retained: they showed
+`digest_join_reader_composition_test.py`; integrated process/Digest/Join pass
+`20261204T093551473810Z` (earlier Digest/Join-only pass
+`20261204T053936203859Z`). Earlier recorded failures are retained: they showed
 the test setup first granted writer access to a different boundary, and then
 attempted an unsupported c66→c64 `records` link. Neither is a MAKE runtime
 failure.
