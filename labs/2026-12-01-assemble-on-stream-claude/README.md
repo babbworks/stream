@@ -618,3 +618,11 @@ The Assemble repository's task register remains the authority for project status
   corrected c98/c99 nature to frame/substance/fact/self/is/into and out-of.
   Next, derive invalid-composition mutations from these signatures and label
   each guard as Reader, Pack, or service enforcement.
+- Consolidated the existing negative evidence in
+  `files/experiments/assemble-map/notes/invalid-composition-boundaries-001.md`:
+  fact/possible substitution changes projection; Reader-accepted c80 with a
+  wrong action/subject/boundary needs a Join/Pack guard; D1 `records` polarity
+  is a Reader refusal; hash equality, exact Run scope, partial-commit plan
+  identity, and provider attribution sit outside generic record shape. The
+  note gives the next controlled mutation set and does not claim the guards
+  are already implemented.

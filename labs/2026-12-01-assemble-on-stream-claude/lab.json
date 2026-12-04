@@ -264,6 +264,14 @@
       "how": "tests"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/workflow-signatures-001.md",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/workflow_signature_header_test.py",
+      "how": "tests"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -295,6 +303,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/notes/frame-world-records-link-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/invalid-composition-boundaries-001.md",
       "how": "changes",
       "auto": true
     },
@@ -1189,12 +1202,8 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/notes/workflow-signatures-001.md",
+      "ref": "file:experiments/assemble-map/notes/invalid-composition-boundaries-001.md",
       "how": "demonstrates"
-    },
-    {
-      "ref": "file:experiments/assemble-map/traces/workflow_signature_header_test.py",
-      "how": "tests"
     }
   ]
 }
