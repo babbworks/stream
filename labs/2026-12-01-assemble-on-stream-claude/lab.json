@@ -146,6 +146,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/mach-process-lifecycle-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/assemble-128-crosswalk.csv",
       "how": "changes",
       "auto": true

@@ -654,8 +654,9 @@ run_lifecycle_rows = [success_start_row, success_finish_row,
     },
     "limits": [
         "native Mach Run lifecycle itself remains unpositioned",
-        "primary Mach event schema is represented by the Assemble source map's D2-067 row; direct Mach source was not in the local checkout",
+        "Mach source was inspected at revision ea804d6 but was not executed or tested in this experiment",
         "synthetic IDs and event payloads; no real Mach run was observed",
+        "Mach activity append failure does not change provider result, so absent rows cannot establish process state",
     ],
 }, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(results, indent=2))

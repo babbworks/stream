@@ -71,6 +71,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/candidate_state_calculus_test.py,tests
 2026-12-01-assemble-on-stream-claude,file:design/register/authors.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/mach-process-lifecycle-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/assemble-128-crosswalk.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_compositions.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_contract_enforcement.py,changes
