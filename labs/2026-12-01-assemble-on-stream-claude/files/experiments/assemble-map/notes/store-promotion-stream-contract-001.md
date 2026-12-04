@@ -20,9 +20,24 @@ hash, reviewer, export status, and resulting commit.
 
 There is a source/document discrepancy at this boundary: `assembly/promote.py`
 now refuses `apply_plan` unless its caller supplies `verified=True` for an
-enrolled reviewer session, while `docs/store.md` still says the typed reviewer
-name is recorded as unverified and describes that gate as not built. The probe
-follows executable source behavior and leaves the MAKE documentation untouched.
+enrolled local reviewer principal, while `docs/store.md` still says a typed
+reviewer name is recorded as unverified and describes that gate as not built.
+The probe follows executable source behavior and leaves the MAKE documentation
+untouched.
+
+The executable CLI path is `assembly/store.py` calling
+`assembly.identity.resolve(a.reviewer)` before `apply_plan`. `identity.resolve`
+loads the configured native connections and asks `review_requests.enrolled` to
+match the local account's full principal (`unix:<host>:<uid>:<username>`) to
+the reviewer allowlist. A missing or mismatched claim returns `verified=False`,
+which promotion refuses. The value persisted in `_promotions.approved_by` is
+the account name, with a separate `approved_verified` flag. The `c10` in this
+probe is therefore only a candidate Stream claim for the exact plan; MAKE does
+not persist a separate plan-approval record before applying. Its real approval
+is the enrolled local invocation of `store promote --apply --plan-sha256`.
+The test's `principal:fixture-owner` to `FIXTURE OWNER` mapping is deliberately
+synthetic and does not model the full native principal or prove that a Stream
+principal is the same enrolled OS account.
 
 This promotion path reads MAKE's native record root and store. It does not
 consume the isolated bay written by `services.join.integration.stage`; the
@@ -73,12 +88,14 @@ over that Join, and records the c12 for the root actor that grants action 80
 to the store service. Final checks assert the full nature strings and verify
 that a generic-Reader-valid changed plan hash is refused by the Pack guard.
 
-The test supplies `verified=True` directly to the internal promotion API,
-which stands for the external enrolled-reviewer session boundary. It checks a
-candidate mapping from Stream principal `principal:fixture-owner` to MAKE's
-synthetic reviewer string `FIXTURE OWNER`; this mapping is not a production
-identity bridge. The candidate receipt hash is deterministically derived from
-the persisted promotion row and commit because this API returns no separate
-receipt file. A deployed Genero Pack/adapter must bind Stream identity to the
-native session, define a durable canonical promotion receipt, handle retry and
-recovery, and preserve the store's existing authorization decisions.
+The test supplies `verified=True` directly to the internal promotion API as a
+stand-in for the CLI's enrolled-principal check; it does not exercise
+`identity.resolve` or the real local account allowlist. It checks a candidate
+mapping from Stream principal
+`principal:fixture-owner` to MAKE's synthetic reviewer string `FIXTURE OWNER`;
+this mapping is not a production identity bridge. The candidate receipt hash
+is deterministically derived from the persisted promotion row and commit
+because this API returns no separate receipt file. A deployed Genero
+Pack/adapter must bind the Stream principal to MAKE's enrolled local principal,
+define a durable canonical promotion receipt, handle retry and recovery, and
+preserve the store's existing authorization decisions.

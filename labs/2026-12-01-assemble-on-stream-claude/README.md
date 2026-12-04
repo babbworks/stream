@@ -694,9 +694,13 @@ The Assemble repository's task register remains the authority for project status
   (c80 XOR c64 = 16), retaining `world/sign/fact/self/in/into`; c64 enters
   observed membership, while the MAKE store and its commit remain authoritative.
   All five coordinates' complete natures are checked against the 128 table.
-  The probe explicitly bypasses the external enrolled-reviewer session via
-  `verified=True` and uses a test-only Stream-to-MAKE identity mapping; no
-  deployed adapter or durable native promotion receipt exists. See
+  The CLI derives verified status from the enrolled local principal
+  (`unix:<host>:<uid>:<username>`), while the persisted promotion row stores
+  the account label and a verified flag; MAKE does not persist a separate
+  plan-approval record before applying. The probe calls the internal API with
+  `verified=True`, so it does not exercise that CLI identity gate. Its
+  Stream-to-MAKE account mapping is synthetic; no deployed adapter or durable
+  native promotion receipt exists. See
   `files/experiments/assemble-map/notes/store-promotion-stream-contract-001.md`
   and trace `store-promotion-stream-contract-001.json`; final pass
   `20261204T070932591478Z`. The next design work must bridge identity/session,
