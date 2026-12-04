@@ -129,6 +129,38 @@ with tempfile.TemporaryDirectory(prefix="genero-system-membership-") as temp:
     require(other_member_position == direct_admission["position"],
             other_member_position)
 
+    # Current v0.1b Stream Packs can invalidate a coordinate/phase, but cannot
+    # encode a conditional rule such as "c8 only if c24 cites this release".
+    # Verify that the coarse invalidation blocks c8 even after a valid invite.
+    policy_log = LogFile(Path(temp) / "system-policy.log")
+    policy_log.init(ROOT_ACTOR, log_name="log:genero-policy-probe")
+    policy_collab = append(policy_log, {"R": "is", "D": 0, "M": 0,
+        "phase": "instant", "rec": ROOT_ACTOR, "for": ROOT_ACTOR,
+        "s": COLLAB, "o": "property:authority", "k": "kind:collaboration"})
+    grant(policy_log, PUBLISHER, "log:genero-policy-probe", ["record"])
+    policy_system_fact = append(policy_log, {"R": "is", "D": 0, "M": 0,
+        "phase": "instant", "rec": PUBLISHER, "for": PUBLISHER,
+        "s": SYSTEM, "o": "property:manifest-sha256",
+        "k": "kind:system-release", "m": "a" * 64})
+    require(policy_collab["accepted"] and policy_system_fact["accepted"],
+            (policy_collab, policy_system_fact))
+    grant(policy_log, OPERATOR, "log:genero-policy-probe", ["record"])
+    policy_admission_grant = grant(policy_log, OPERATOR, COLLAB, [8])
+    policy_invite = append(policy_log, {**invite_body,
+        "ev": {"under": [policy_admission_grant["position"]]}})
+    require(policy_invite["accepted"] and policy_invite["coordinate"] == 24,
+            policy_invite)
+    policy_pack_hash = policy_log.bind(
+        {"pack": "genero-no-admit-instant", "invalid": [[8, "instant"]]},
+        ROOT_ACTOR)
+    policy_admission = append(policy_log, {**invite_body,
+        "M": 0, "cites": policy_invite["position"],
+        "ev": {"under": [policy_admission_grant["position"]]}})
+    require(not policy_admission["accepted"] and
+            policy_admission["code"] == 700 and
+            "position 8 in phase instant" in policy_admission["reason"],
+            policy_admission)
+
     OUT.mkdir(exist_ok=True)
     result = {
         "experiment": "system-membership-lifecycle-001",
@@ -156,6 +188,13 @@ with tempfile.TemporaryDirectory(prefix="genero-system-membership-") as temp:
             "direct_admitted_at": other_member_position,
             "generic_reader_requires_invite": False,
             "generic_grant_binds_one_manifest_hash": False},
+        "stream_pack_policy_probe": {
+            "pack_hash": policy_pack_hash,
+            "invalid_rule": [8, "instant"],
+            "invite_accepted": policy_invite,
+            "admission_after_invite": policy_admission,
+            "result": "coordinate-phase invalidation refuses c8 even when c24 exists",
+            "conditional_invite_or_exact-release_guard_supported": False},
         "reader_boundary": (
             "The Reader validates pending-to-fact membership and authority. "
             "System dependency resolution, Pack loading, code installation, "

@@ -822,3 +822,13 @@ The Assemble repository's task register remains the authority for project status
   `506717c`. Next continue composition cases where fixed header nature
   combines with operand constraints and authority policy; leave Reader
   architecture deferred.
+- Checked the guard boundary against the v0.1b Pack implementation and added a
+  second trace. A Stream Pack can invalidate all c8 `instant` entries, but
+  cannot condition c8 on a cited c24 or one manifest hash; the coarse rule
+  blocks even the invited release. Passing run `20261204T084531066984Z` proves
+  that limitation. Earlier run `20261204T084506412538Z` caught a test-harness
+  mismatch: refusal results expose code and reason, not the requested
+  coordinate; the assertion now checks the actual Reader result. The next
+  design requirement is an operand-sensitive enforcement contract, either
+  declared by Genero Packs and enforced by a specified runtime or implemented
+  in a Genero preflight layer. Current Stream BIND doesn't provide it.

@@ -85,6 +85,29 @@
     "generic_reader_requires_invite": false,
     "generic_grant_binds_one_manifest_hash": false
   },
+  "stream_pack_policy_probe": {
+    "pack_hash": "sha256:cdf7071a5c2c0688ff528c9e965c02663ae9991c7f1a8285ad1631b0b79bc562",
+    "invalid_rule": [
+      8,
+      "instant"
+    ],
+    "invite_accepted": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 7,
+      "coordinate": 24
+    },
+    "admission_after_invite": {
+      "accepted": false,
+      "code": 700,
+      "reason": "position 8 in phase instant is marked invalid by the workbook",
+      "position": 8,
+      "coordinate": null
+    },
+    "result": "coordinate-phase invalidation refuses c8 even when c24 exists",
+    "conditional_invite_or_exact-release_guard_supported": false
+  },
   "reader_boundary": "The Reader validates pending-to-fact membership and authority. System dependency resolution, Pack loading, code installation, and runtime activation were not performed.",
   "limits": [
     "synthetic actors and identifiers only",

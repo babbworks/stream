@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/system_membership_lifecycle_test.py", line 159, in <module>
+    require(not policy_admission["accepted"] and
+  File "<work>/experiments/assemble-map/traces/system_membership_lifecycle_test.py", line 32, in require
+    raise AssertionError(message)
+AssertionError: {'accepted': False, 'code': 700, 'reason': 'position 8 in phase instant is marked invalid by the workbook', 'position': 8, 'coordinate': None}

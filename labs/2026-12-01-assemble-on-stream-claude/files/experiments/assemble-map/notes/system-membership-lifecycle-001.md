@@ -83,9 +83,20 @@ not a generic Reader precondition for c8, and that the broad grant is not
 bound to one manifest hash. Evidence run `20261204T084020701645Z` records the
 direct admission and both scope checks.
 
-This is a valid generic membership behavior, not a Reader defect. If a Genero
-System requires invitation, exact-release selection, or a narrower approval,
-its Pack policy must check those conditions before accepting c8. The c8
-coordinate's fixed nature remains `frame/sign/fact/other/in/into`; policy
-guards constrain operands and permitted transitions without changing that
-coordinate. The test still does not load or activate either System.
+This is a valid generic membership behavior, not a Reader defect. A second
+probe adopted a current v0.1b Stream Pack marking c8 in `instant` phase
+invalid. It refused c8 even though the invitation existed (run
+`20261204T084531066984Z`). This Pack mechanism can tighten named broad policies,
+declare aliases/classes, and invalidate a whole coordinate/phase; it does not
+express a conditional rule such as “accept c8 only when it cites the invited
+hash” or bind an admission grant to one manifest digest. The coarse control
+therefore proves that global coordinate/phase invalidation is not the desired
+Genero constraint.
+
+If Genero requires invitation, exact-release selection, or narrower approval,
+the check needs an enforcing layer that can inspect the relevant operands and
+prior records. A Genero Pack could declare that rule, but the runtime that
+enforces it is an open design requirement; current v0.1b Stream Pack BIND does
+not provide that conditional guard. The c8 coordinate's fixed nature remains
+`frame/sign/fact/other/in/into`; constraints do not change its bits. Neither
+probe loads or activates a System.
