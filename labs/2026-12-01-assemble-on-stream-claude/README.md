@@ -767,6 +767,16 @@ The Assemble repository's task register remains the authority for project status
   its exact plan hash. Run `20261204T074433451764Z` passes. Remaining adapter
   gaps are production principal mapping and receipt capture/recovery; the
   synthetic unavailable-history decision is not yet executable policy.
+- Added a concrete S1 adapter contract to
+  `files/experiments/assemble-map/notes/genero-operation-boundaries-001.md`.
+  It specifies c10 exact-plan claim, c12 Store grant, c80 possible promotion,
+  native enrolled-principal resolution, separate log-write authority, durable
+  promotion-row lookup, canonical receipt contents, and c64
+  `world/sign/fact/self/in/into` settlement (M-only difference, XOR 16). Its failure table
+  separates changed-plan refusal, pending export, restart recovery, unavailable
+  history, and duplicate capture. This remains a contract sketch; a production
+  principal bridge, 709 enforcement, durable adapter, and process-kill test are
+  still missing.
 - Clarified the Lens evidence limit in
   `files/experiments/assemble-map/notes/lens-effect-receipt-evidence-001.md`.
   A Stream-only Lens can report c80 unsettled in the observed prefix; it cannot

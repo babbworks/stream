@@ -116,6 +116,53 @@ lookup, but not durable atomic request persistence or a real provider. These
 limits need separate probes; a single generic retry rule would overstate the
 evidence.
 
+## Concrete S1 Store-promotion adapter contract (candidate)
+
+The adapter composes Stream authorization with MAKE's exact native plan but
+does not pass Stream coordinates to MAKE. Its request is:
+
+| Adapter input | Required binding |
+| --- | --- |
+| Native command | Store identity, ordered accepted Join IDs, resolutions, `include_unreviewed`, and the previewed plan SHA-256 |
+| Stream claim | c10 `frame/sign/fact/other/is/into`, with reviewer identity, exact plan hash, and citation to the accepted proposal fact |
+| Stream authority | c12 `frame/sign/fact/other/may/into`, with action 80 granted to the Store service at the exact Store boundary |
+| Stream possible operation | c80 `world/sign/possible/self/in/into`, keyed to the exact promotion-plan boundary/hash and under the matching c12 |
+| Native principal | Full enrolled principal resolved by MAKE (`unix:<host>:<uid>:<login>`); the Stream principal-to-OS-principal mapping must be verified by the adapter |
+| Stream write authority | Independent log-scoped writer grant (candidate 709) and, if writing for another actor, record-for authority (706); neither follows from the Store promotion grant |
+
+The native `store.command` handler independently resolves and verifies its
+enrolled reviewer, rebuilds the plan, and compares the exact hash before its
+transaction. The candidate Pack must first bind c10/c12/c80 and their operands
+to the same plan and native principal. After commit, the adapter reads the
+durable `_promotions` row. If export is pending, it runs/reconciles Store sync
+and waits for `export_state=done` plus the Git commit before generating the
+candidate receipt. It canonicalizes a versioned receipt containing promotion
+ID, Join/Digest/Dispatch IDs, proposal and plan hashes, reviewer label and
+verified flag, export status, Git commit, and applied status. The API currently
+does not return a separate receipt file, so this canonicalization is a Genero
+adapter contract, not a native MAKE artifact.
+
+The success observation is c64 `world/sign/fact/self/in/into`, carrying the
+canonical receipt hash, citing and realizing that exact c80. `c80 XOR c64 =
+16`, so M alone changes from possible to fact; the Reader settles c80 and
+places c64 in observed membership, while MAKE's Store/Git remain authoritative.
+
+| Failure cut | Candidate adapter response | Stream implication |
+| --- | --- | --- |
+| Changed plan after c10/c12 review | Native service refuses the stale hash before commit; require a fresh review/grant for the new plan | Do not change c80's hash in place or alias it to the new plan; preserve the old pending item and conflict evidence |
+| DB committed, export pending | Recover through native `store sync --apply`; do not claim completed promotion receipt while export remains pending | c80 stays live; do not append the success c64 |
+| Export committed, adapter restarts before c64 | Reopen Stream and Store, find the applied promotion row, rebuild the same receipt, and append c64 | c80 stays live until exact receipt capture; a repeated native promote is refused as already promoted |
+| Store history unavailable | Stop with unresolved status; do not retry the effect and do not fabricate c64 | c80 remains live; a View may display source failure separately |
+| Same c64 receipt attempted after c80 settled | Treat Reader 602 as already settled; query the existing observation rather than append again | One c64 observation remains in the log |
+
+The latest lab probe exercises these success/refusal paths with synthetic
+records, principals, and Stores. It does not implement the adapter or fill the
+current Rust append path's missing 709 enforcement. Consequently this is a
+reviewable activation contract, not production-ready logging. A production
+activation still needs credentials for the Stream recorder, log-scope write
+authorization, durable adapter state, deployment version identity, and a
+recovery integration test that terminates and restarts the actual adapter.
+
 ## Resulting Genero architecture
 
 ```mermaid
