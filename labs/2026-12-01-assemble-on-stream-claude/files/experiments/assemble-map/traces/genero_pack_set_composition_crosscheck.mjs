@@ -15,6 +15,7 @@ const hash = bytes => `sha256:${createHash("sha256").update(bytes).digest("hex")
 const schema = await readJson(path.join(packsDir, "genero-pack-rules-1.schema.json"));
 const validate = new Ajv({ allErrors: true, schemaId: "auto" }).compile(schema);
 const profile = await readJson(path.join(packsDir, "genero-system-admission-profile-v1.json"));
+const profileV2 = await readJson(path.join(packsDir, "genero-system-admission-profile-v2.json"));
 const table = (await readFile(path.join(here, "positions-128.csv"), "utf8")).trim().split("\n");
 const columns = table[0].split(",");
 const positions = new Map(table.slice(1).map(line => {
@@ -34,7 +35,8 @@ for (const [coordinate, expected] of expectedNatures) {
 if ((24 ^ 8) !== 16 || (2 ^ 10) !== 8)
   throw new Error("XOR relationships no longer identify the table-axis differences");
 const definitions = new Map();
-for (const file of ["genero-system-admission-core-v1.json", "genero-release-integrity-v1.json"]) {
+for (const file of ["genero-system-admission-core-v1.json", "genero-release-integrity-v1.json",
+  "genero-release-integrity-v2.json"]) {
   const bytes = await readFile(path.join(packsDir, file));
   const pack = JSON.parse(bytes.toString("utf8"));
   if (!validate(pack)) throw new Error(`${file}: ${JSON.stringify(validate.errors)}`);
@@ -96,9 +98,9 @@ function predicatePasses(predicate, entry, prefix) {
 
 const duplicateRuleIds = pack => new Set(pack.rules.map(rule => rule.id)).size !== pack.rules.length;
 
-function evaluate(entry, log) {
+function evaluate(entry, log, activeProfile = profile) {
   const active = activePackSet(log, entry.position);
-  for (const needed of profile.required_packs) {
+  for (const needed of activeProfile.required_packs) {
     const selected = active.get(needed.name);
     if (!selected || selected.hash !== needed.sha256 || selected.pack.version !== needed.version)
       return { verdict: "refuse", reason: "required-pack-not-bound", missing_pack: needed.name };
@@ -107,7 +109,7 @@ function evaluate(entry, log) {
   const perPack = [];
   const ruleIds = new Set();
   for (const [name, selected] of [...active].sort(([a], [b]) => a.localeCompare(b))) {
-    if (selected.pack.system !== profile.system) return { verdict: "refuse", reason: "pack-system-mismatch" };
+    if (selected.pack.system !== activeProfile.system) return { verdict: "refuse", reason: "pack-system-mismatch" };
     if (duplicateRuleIds(selected.pack)) return { verdict: "refuse", reason: "duplicate-rule-id", pack: name };
     for (const rule of selected.pack.rules) {
       const id = `${name}\0${rule.id}`;
@@ -170,19 +172,37 @@ if (forkReason !== "same-name-pack-version-must-increase")
 const duplicate = structuredClone([...definitions.values()].find(p => p.name === "system-admission-core"));
 duplicate.rules.push(structuredClone(duplicate.rules[0]));
 if (!duplicateRuleIds(duplicate)) throw new Error("duplicate rule IDs were accepted");
+const laterAdmission = events.find(e => e.coordinate === 8 && e.position === 12);
+const upgrade = evaluate(laterAdmission, events, profileV2);
+const integrityUpgrade = upgrade.per_pack.find(p => p.pack === "release-integrity");
+if (upgrade.verdict !== "accept" || integrityUpgrade.hash !== profileV2.required_packs[1].sha256 ||
+    integrityUpgrade.bind_position !== 8)
+  throw new Error("valid v1-to-v2 supersession did not select the pinned v2 Pack");
+const mutatedUpgrade = structuredClone(events);
+mutatedUpgrade.find(e => e.position === 10).manifest_sha256 = "sha256:manifest-wrong";
+const upgradeMutation = evaluate(laterAdmission, mutatedUpgrade, profileV2);
+if (upgradeMutation.verdict !== "refuse" ||
+    JSON.stringify(upgradeMutation.per_pack.find(p => p.pack === "release-integrity").failed) !==
+      JSON.stringify(["prior-exact-release-approval"]))
+  throw new Error("v2 approval must bind the exact manifest hash");
+if (evaluate(target, events, profile).verdict !== "accept")
+  throw new Error("later Pack version rewrote the earlier admission");
 const result = { implementation: "javascript-candidate-pack-set-evaluator/1",
   status: "independent candidate implementation; not Stream Pack enforcement",
   accepted, approval_operand_mutation: approvalRefusal, missing_required_pack: missing,
   bind_order_invariant: true,
   same_name_version_fork: `refuse:${forkReason}`,
   duplicate_rule_id: "refuse:duplicate-rule-id",
+  valid_version_upgrade: upgrade,
+  upgrade_approval_manifest_mutation: upgradeMutation,
   schema_validation: "both Pack declarations valid" };
 const pythonResult = await readJson(path.join(out, "results.json"));
 const stable = value => Array.isArray(value) ? value.map(stable) :
   value && typeof value === "object" ? Object.fromEntries(Object.keys(value).sort()
     .map(key => [key, stable(value[key])])) : value;
 for (const key of ["accepted", "approval_operand_mutation", "missing_required_pack",
-  "bind_order_invariant", "same_name_version_fork", "duplicate_rule_id"]) {
+  "bind_order_invariant", "same_name_version_fork", "duplicate_rule_id",
+  "valid_version_upgrade", "upgrade_approval_manifest_mutation"]) {
   const pythonKey = key === "accepted" ? "accept_all_active_packs" : key;
   if (JSON.stringify(stable(result[key])) !== JSON.stringify(stable(pythonResult[pythonKey])))
     throw new Error(`Python/JavaScript mismatch in ${key}`);
@@ -194,4 +214,6 @@ console.log(JSON.stringify({ both_packs_apply: accepted.per_pack.length === 2,
   missing_required_pack_refuses: missing.verdict === "refuse",
   bind_order_invariant: true, same_name_version_fork_refuses: Boolean(forkReason),
   duplicate_rule_id_refuses: duplicateRuleIds(duplicate),
+  valid_version_upgrade: upgrade.verdict === "accept",
+  upgrade_manifest_mutation_refuses: upgradeMutation.verdict === "refuse",
   matches_python_evaluator: result.matches_python_evaluator }, null, 2));

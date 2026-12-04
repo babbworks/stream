@@ -30,11 +30,14 @@ def digest(path):
 
 
 profile = json.loads((PACK_DIR / "genero-system-admission-profile-v1.json").read_text())
+profile_v2 = json.loads((PACK_DIR / "genero-system-admission-profile-v2.json").read_text())
 declared = {}
 for path in (PACK_DIR / "genero-system-admission-core-v1.json",
-             PACK_DIR / "genero-release-integrity-v1.json"):
+             PACK_DIR / "genero-release-integrity-v1.json",
+             PACK_DIR / "genero-release-integrity-v2.json"):
     definition = json.loads(path.read_text())
-    declared[definition["name"]] = (digest(path), definition)
+    key = definition["name"] if definition["version"] == 1 else f"{definition['name']}-v{definition['version']}"
+    declared[key] = (digest(path), definition)
 history = json.loads((OUT / "history.json").read_text())
 events = []
 for source in history["events"]:
@@ -96,11 +99,11 @@ def duplicate_rule_ids(pack):
     return len(ids) != len(set(ids))
 
 
-def evaluate(entry, log):
+def evaluate(entry, log, active_profile=profile):
     if entry.get("coordinate") != 8:
         return {"verdict": "not-target"}
     active = active_pack_set(log, entry["position"])
-    for required in profile["required_packs"]:
+    for required in active_profile["required_packs"]:
         actual = active.get(required["name"])
         if not actual or actual[0] != required["sha256"] or actual[1]["version"] != required["version"]:
             return {"verdict": "refuse", "reason": "required-pack-not-bound", "missing_pack": required["name"]}
@@ -109,7 +112,7 @@ def evaluate(entry, log):
     seen_rule_ids = set()
     for name in sorted(active):
         pack_hash, pack, bind_position = active[name]
-        if pack["system"] != profile["system"]:
+        if pack["system"] != active_profile["system"]:
             return {"verdict": "refuse", "reason": "pack-system-mismatch"}
         if duplicate_rule_ids(pack):
             return {"verdict": "refuse", "reason": "duplicate-rule-id", "pack": name}
@@ -133,7 +136,8 @@ def evaluate(entry, log):
 base = next(e for e in events if e.get("coordinate") == 8)
 accepted = evaluate(base, events)
 assert accepted["verdict"] == "accept" and len(accepted["per_pack"]) == 2
-assert [item["pack"] for item in accepted["per_pack"]] == sorted(declared)
+assert [item["pack"] for item in accepted["per_pack"]] == [
+    "release-integrity", "system-admission-core"]
 
 approval_changed = copy.deepcopy(events)
 next(e for e in approval_changed if e["position"] == 6)["owner"] = "unrecognized-owner"
@@ -152,7 +156,8 @@ binds = [e for e in reordered if e["kind"] == "bind"]
 binds[0]["position"], binds[1]["position"] = binds[1]["position"], binds[0]["position"]
 reordered_result = evaluate(base, reordered)
 assert reordered_result["verdict"] == accepted["verdict"]
-assert {item["pack"] for item in reordered_result["per_pack"]} == set(declared)
+assert {item["pack"] for item in reordered_result["per_pack"]} == {
+    "system-admission-core", "release-integrity"}
 
 # A changed file under an already-used name cannot masquerade as the same
 # immutable version. Give the synthetic fork its own exact-content hash.
@@ -182,6 +187,21 @@ duplicate_pack = copy.deepcopy(declared["system-admission-core"][1])
 duplicate_pack["rules"].append(copy.deepcopy(duplicate_pack["rules"][0]))
 assert duplicate_rule_ids(duplicate_pack)
 
+later_admission = next(e for e in events if e.get("coordinate") == 8 and e["position"] == 12)
+upgrade_result = evaluate(later_admission, events, profile_v2)
+assert upgrade_result["verdict"] == "accept"
+integrity_result = next(item for item in upgrade_result["per_pack"]
+    if item["pack"] == "release-integrity")
+assert integrity_result["hash"] == profile_v2["required_packs"][1]["sha256"]
+assert integrity_result["bind_position"] == 8
+changed_upgrade_approval = copy.deepcopy(events)
+next(e for e in changed_upgrade_approval if e["position"] == 10)["manifest_sha256"] = "sha256:manifest-wrong"
+upgrade_refusal = evaluate(later_admission, changed_upgrade_approval, profile_v2)
+assert upgrade_refusal["verdict"] == "refuse"
+assert next(item for item in upgrade_refusal["per_pack"]
+    if item["pack"] == "release-integrity")["failed"] == ["prior-exact-release-approval"]
+assert evaluate(base, events, profile)["verdict"] == "accept"  # historical profile result unchanged
+
 result = {
     "experiment": "genero-pack-set-composition-001",
     "status": "candidate semantics; synthetic profile and records; not Stream Pack enforcement",
@@ -193,6 +213,8 @@ result = {
     "bind_order_invariant": True,
     "same_name_version_fork": "refuse:same-name-pack-version-must-increase",
     "duplicate_rule_id": "refuse:duplicate-rule-id",
+    "valid_version_upgrade": upgrade_result,
+    "upgrade_approval_manifest_mutation": upgrade_refusal,
     "limits": ["profile's required Pack closure is a lab input, not a positioned Stream record",
         "record authorship and grant authenticity are not established",
         "no current Stream runtime evaluates the Pack set or predicates"]
@@ -203,4 +225,8 @@ print(json.dumps({"experiment": result["experiment"],
     "both_packs_apply": len(accepted["per_pack"]) == 2,
     "accepts_only_when_both_pass": approval_refusal["verdict"] == "refuse",
     "missing_required_pack_refuses": missing_refusal["verdict"] == "refuse",
-    "bind_order_invariant": result["bind_order_invariant"]}, indent=2))
+    "bind_order_invariant": result["bind_order_invariant"],
+    "same_name_version_fork_refuses": result["same_name_version_fork"].startswith("refuse:"),
+    "duplicate_rule_id_refuses": result["duplicate_rule_id"].startswith("refuse:"),
+    "valid_version_upgrade": upgrade_result["verdict"] == "accept",
+    "upgrade_manifest_mutation_refuses": upgrade_refusal["verdict"] == "refuse"}, indent=2))

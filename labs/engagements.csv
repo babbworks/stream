@@ -149,8 +149,10 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/workflow-signatures-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-pack-rules-1.schema.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-release-integrity-v1.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-release-integrity-v2.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-system-admission-core-v1.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-system-admission-profile-v1.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-system-admission-profile-v2.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-system-admission-v1.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-system-admission-v2.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/assemble-128-crosswalk.csv,changes

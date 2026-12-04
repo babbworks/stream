@@ -47,8 +47,8 @@ relabels those bits.
 
 ## Results
 
-Python run `20261204T105358679735Z` and independent JavaScript run
-`20261204T105409970256Z`
+Python run `20261204T105824711258Z` and independent JavaScript run
+`20261204T105835747428Z`
 validate the declarations, evaluate both Packs, and compare the structured
 results. Both accept when the invitation, grant, identity and approval pass.
 Changing only the c10 owner leaves `system-admission-core` passing but causes
@@ -59,6 +59,16 @@ result preserves the distinct BIND addresses. The same runs refuse a changed
 hash presented under an active Pack name without a strictly higher version
 and reject duplicate rule IDs inside one Pack. The profile pins exact hashes,
 so changed Pack content also requires updating the profile.
+
+The same history then binds `release-integrity` v2 at position 8, after the
+first admission at position 7. The profile for the later admission pins v2's
+exact hash. V2 explicitly supersedes v1 and tightens the c10 approval match to
+include the exact manifest digest. The later c8 at position 12 accepts under
+v2, but changing the c10 digest makes `release-integrity` refuse. Replaying
+the earlier c8 with the v1 profile still accepts under the v1 BIND at position
+2; the later BIND does not revise that historical outcome. A same-name
+same-version changed-hash fork is rejected, while this strictly increasing
+and explicitly superseding v2 is accepted.
 
 This demonstrates a concrete benefit of treating a System as a Pack set: an
 independent release-integrity rule can compose with membership authority
@@ -76,7 +86,7 @@ record writer is authenticated, or that an external service has performed an
 effect. The exact coordinate and authority for adopting or activating the
 profile remain open.
 
-Next, test valid same-name version lineage, deterministic failure ordering,
-and authority issuer/revocation evidence. Then compare the model with
+Next, test deterministic failure ordering and authority issuer/revocation
+evidence. Then compare the model with
 the existing source-backed Join, Store, and Publish compositions before
 revisiting Reader product architecture.

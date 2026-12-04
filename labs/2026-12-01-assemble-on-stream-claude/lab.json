@@ -490,12 +490,22 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/packs/genero-release-integrity-v2.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/packs/genero-system-admission-core-v1.json",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/assemble-map/packs/genero-system-admission-profile-v1.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/packs/genero-system-admission-profile-v2.json",
       "how": "changes",
       "auto": true
     },
