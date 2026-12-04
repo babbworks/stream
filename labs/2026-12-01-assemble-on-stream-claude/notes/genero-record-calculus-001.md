@@ -244,6 +244,36 @@ understood as an immutable receipt/event requiring another position or an
 unpositioned service object, remains open. The source establishes immutable
 bytes and replay binding, but does not settle the table's earning rule.
 
+The new composed fixture sharpens this candidate to `c2 CREATE → c66 JOURNAL
+→ c10 ATTEST`. MAKE's `receive` first creates/uses one Digest control identity
+per Dispatch attempt, then writes an immutable manifest and binds its exact
+hash; the review records `reviewed_sha256` against that manifest. The fixture
+therefore uses c2 for the new MAKE-owned Digest identity (frame, with no
+`src`), c66 for the source-backed manifest-hash report on that same
+self-owned subject (world, with the selected worker actor in `src`), and c10
+for the authenticated account's separate review of the exact hash (other).
+c2 and c66 differ only in F, so this is a concrete frame/world composition,
+not a name-based mapping. The two c12 setup grants appear before the service
+records: 709 scopes the writer to this log, and 706 scopes it to the
+authenticated reviewer. They are still distinct from J1 stage and S1
+promotion grants.
+
+This remains a candidate composition, not an adopted mapping. MAKE's
+`verify_result` binds the return to the Dispatch and checks every file hash,
+but it does not prove that the selected tool/machine actually produced the
+result. The c66 `src` in the fixture is therefore a declared source from the
+frozen Dispatch, with authentication explicitly unestablished. This limits
+what the source-backed report can assert even when its six position facets
+are preserved. The harness checks all six exact nature values for c2, c66,
+c10, and both c12 grants; it covers absent source, wrong owner, changed
+manifest, self-review, forged reviewer, hash mismatch, and missing 706/709.
+Evidence: `20261204T025254275145Z`; the three earlier fixture failures are
+kept as `20261204T025148667197Z` (grant row omitted `holder`),
+`20261204T025215144432Z` (expected refusal prefix was stale), and
+`20261204T025234911382Z` (same assertion-order issue for the forged reviewer).
+They exposed test-fixture mismatches, not Stream or MAKE behavior. Source:
+`experiments/assemble-map/traces/digest_identity_journal_composition_test.py`.
+
 MAKE's `review` records a named reviewer, a decision, and the exact Digest
 hash reviewed. That resembles c10 ATTEST (`frame · sign · fact · other · is ·
 into`) if the reviewer asserts a fact about a Digest owned by another actor,
@@ -453,6 +483,11 @@ resolve its crate download host; the retry with network access passed. This is
 evidence about the current Rust API path, not a claim about a future v0.1b
 reader or the proposed 128-position implementation.
 
+The v0.1b guard names the actor in `for`, while this Rust path checks the
+separate entry field `actor`. The source audit does not establish that those
+forms are interchangeable; keep the current behavior and proposed 706 contract
+as separate compatibility findings.
+
 The Pack boundary was also exercised against the current parser: a Pack with
 an actor `CREATE` declaration parses, while an otherwise valid `GRANT` line is
 refused with `packs hold CREATE entries only` (`20261204T021429392551Z`, stable
@@ -482,8 +517,13 @@ composition remain distinct, as listed in `notes/gaps-001.md` §§4–5.
 The readable sequence and position table are generated at
 `experiments/assemble-map/view/digest-join-composition.html` by
 `view/build_digest_join_composition.py` (current stable generation
-`20261204T021639640853Z`; earlier phase-only build
-`20261203T061231252746Z`, then `20261203T054047099791Z`). The native local
+`20261204T025430418526Z`; changed-output build `20261204T025410563079Z`). The
+page lays out c2 Digest identity creation, c66 source-backed manifest report,
+c10 exact-hash review, Pack BIND, authenticated identity, Register owner
+lookup, separate 709/706 c12 setup grants, and the distinct J1/S1 business
+grants. Earlier combined generation: `20261204T024609138290Z`; earlier
+phase-only builds: `20261203T061231252746Z` and
+`20261203T054047099791Z`. The native local
 account principal is a candidate Stream `for` actor. `writer_host=deb` is only
 a machine gate, not a Stream `rec` identity; the native writer needs a
 separately declared, authenticated recorder principal. Register ownership for
@@ -587,7 +627,7 @@ boundary.
 | Authorize dispatch | Dispatch membership and native Run gate | candidate c8 membership, then c12 permission scoped to exact Run, recipient, and frozen Dispatch | Assignment is not execution authority by itself; enforce active grant and exact target |
 | Execute and observe | Run/worker lifecycle | Run waiting/active transitions remain unpositioned | Distinguish request, attempt, tool outcome, observed result, and accepted result; test phases independently |
 | Transfer result | Worker arrival | c64 CAPTURE + provenance link to frozen Dispatch | Verify recipient, bytes/hash, request identity, retry key, and receipt |
-| Summarize and review | Digest/review | Exploratory c66 Digest report and c10 human review; neither is owner-confirmed | Preserve sources and uncertainty; review exact Digest content; separate model output from human decision; resolve actor/owner mapping |
+| Summarize and review | Digest/review | Exploratory c2 CREATE → c66 JOURNAL → c10 ATTEST; none is owner-confirmed | Preserve sources and uncertainty; review exact Digest content; keep declared worker source distinct from authenticated reviewer and resolve subject owner |
 | Propose integration | Join proposal and review | c10 ATTEST + c12 GRANT scoped to proposal and baseline + c80 STAGE | Join commit rule must compare proposal hash, baseline hash, live grant, and isolated stage |
 | Promote | Store promotion | c12 GRANT + c72 JOIN + c3 SUPERSEDE | JOIN membership/effect and prior standing are separate; cross-store atomicity needs a recovery protocol |
 | Release and receipt | Publish | c12 GRANT + c64 CAPTURE + acknowledgement evidence | Exact artifact, destination, request, arrival, and acknowledgement linkage; external effect is not a log append |

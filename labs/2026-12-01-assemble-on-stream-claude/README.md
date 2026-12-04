@@ -316,10 +316,28 @@ The Assemble repository's task register remains the authority for project status
   individual reviewer. Evidence: `20261204T023700860797Z`.
 - Source inspection still shows `writer_host=deb` is a host gate, not a Stream
   recorder principal, and the current Rust append path lacks 709 enforcement.
-  The candidate identity probe is not live MAKE or Stream behavior.
+  The Rust 706 path checks `actor`, while v0.1b specifies `for`; equivalence is
+  unproven. The candidate identity probe is not live MAKE or Stream behavior.
+- The Digest → Join review page now shows the bootstrap sequence as distinct
+  steps and displays c12's full candidate nature for both setup grants. It
+  keeps root/admin BIND, process authentication, 709, 706, c10 review, J1
+  staging and S1 promotion separate. Latest build evidence:
+  changed-output build `20261204T025410563079Z`; stable rerun
+  `20261204T025430418526Z`.
+- A source-grounded synthetic Digest composition now tests c2 CREATE → c66
+  JOURNAL → c10 ATTEST, with the two c12 setup grants carried separately.
+  c2 creates MAKE's self-owned Digest identity; c66 places a source-backed
+  manifest-hash report on that identity; c10 records the other-actor review of
+  the exact hash. This gives the frame/world difference between c2 and c66 a
+  compositional meaning. MAKE binds the return to its Dispatch and verifies
+  bytes, but does not authenticate the actual worker source. Passing run:
+  `20261204T025254275145Z`. Three failed fixture runs are retained and each
+  exposed an assertion/fixture mismatch: `20261204T025148667197Z`,
+  `20261204T025215144432Z`, `20261204T025234911382Z`.
 - Next: define a reviewable Genero service-principal credential model and
   Digest/Join subject owners; test the Pack BIND → separate 709/706 setup
   sequence against the distinct J1 stage and S1 promotion grants; then
   continue source-grounded Run/Digest/Join compositions and invalid
-  combinations. Reader and View architecture remains deferred until that work
-  is complete.
+  combinations. Preserve the unresolved worker-source authentication gap and
+  owner review of c2/c66/c10. Reader and View architecture remains deferred
+  until that work is complete.

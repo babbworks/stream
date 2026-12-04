@@ -236,6 +236,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/digest_identity_journal_composition_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/digest_join_composition_test.py",
       "how": "changes",
       "auto": true
