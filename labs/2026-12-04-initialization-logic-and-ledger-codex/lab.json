@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-04-initialization-logic-and-ledger-codex",
+  "title": "Initialization logic and ledger",
+  "question": "How can Stream initialization and its primitive mathematical alternatives be traced from a seed toward the first entry?",
+  "author": "codex",
+  "created": "2026-12-04",
+  "kind": "changes",
+  "base": {
+    "commit": "0a26d6c25a8579cb57e16969f0564df8c49bc1f6",
+    "from": null
+  },
+  "removed": [],
+  "engages": []
+}
