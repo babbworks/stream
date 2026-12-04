@@ -26,12 +26,15 @@ before process creation, a `running` Run status, or an untrusted/missing
 activity log.
 
 The composed trace now makes this distinction executable: one accepted Digest
-contains `mapping.csv` at G3 and `audit.txt` at G1. A tampered `audit.txt` hash
-is unverified while the mapping grade remains G3. Digest review and the
-synthetic Join flow preserve the vector; neither silently assigns one grade to
-the bundle or raises the weaker file's grade. A downstream Pack/service must
-declare a minimum when a particular operation needs one; no blanket G3 gate is
-inferred.
+contains `packets/packet.json` (role `packet`) at G3 and `mapping.json` (role
+`mapping`) at G1. A tampered mapping hash is unverified while the packet grade
+remains G3. The candidate Join Pack rule applies its G3 threshold to the
+`packet` input role, passes for this vector, and refuses if the packet is
+downgraded to G1. Digest review and the synthetic Join/Store flow preserve the
+vector; neither silently assigns one grade to the bundle or upgrades the
+weaker file. This is a Genero policy prototype. Current MAKE verifies every
+file hash and selects packet-role inputs for Join, but has no process-grade
+gate. No blanket G3 requirement is inferred.
 
 The exact Stream composition is tested in
 `notes/process-invocation-evidence-envelope-001.md`: c98 instantaneously

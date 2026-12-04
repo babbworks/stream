@@ -11,24 +11,24 @@
   },
   "candidate_digest_projection": {
     "status": "accepted",
-    "manifest_sha256": "sha256:bbf01f6bc802484def1874b77b68c07aed7d6fcaa2a4beafc77bdc1bbf402f10",
+    "manifest_sha256": "sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77",
     "artifact_provenance": [
       {
-        "path": "mapping.csv",
-        "sha256": "sha256:0c896b0948c52e15e5a78a28327fdf7e5eff1d3d01e17788e6c0a662ab0438d2",
+        "path": "packets/packet.json",
+        "sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
         "grade": "G3-process-attributed"
       },
       {
-        "path": "audit.txt",
-        "sha256": "sha256:5857a1c57aab1de3e5f92767c231c879f04ea8f6c595129bc19f28c92a853f23",
+        "path": "mapping.json",
+        "sha256": "sha256:0c896b0948c52e15e5a78a28327fdf7e5eff1d3d01e17788e6c0a662ab0438d2",
         "grade": "G1-dispatch-bound"
       }
     ],
-    "execution_correlation_sha256": "sha256:01aea6a2fa83260a36148503505f2b57c725450a7937e39dff6800373a813cab",
+    "execution_correlation_sha256": "sha256:de1f4c02d8ad0ae08cc7fbac6c7ead028db27f509233b7165e355f5da30539b9",
     "review": {
       "decision": "accept",
       "reviewer": "unix:test-host:4242:reviewer",
-      "reviewed_sha256": "sha256:bbf01f6bc802484def1874b77b68c07aed7d6fcaa2a4beafc77bdc1bbf402f10"
+      "reviewed_sha256": "sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77"
     }
   },
   "process_attribution": {
@@ -36,20 +36,40 @@
     "multi_file_digest": {
       "grade_vector": [
         {
-          "path": "mapping.csv",
-          "sha256": "sha256:0c896b0948c52e15e5a78a28327fdf7e5eff1d3d01e17788e6c0a662ab0438d2",
+          "path": "packets/packet.json",
+          "sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
           "grade": "G3-process-attributed"
         },
         {
-          "path": "audit.txt",
-          "sha256": "sha256:5857a1c57aab1de3e5f92767c231c879f04ea8f6c595129bc19f28c92a853f23",
+          "path": "mapping.json",
+          "sha256": "sha256:0c896b0948c52e15e5a78a28327fdf7e5eff1d3d01e17788e6c0a662ab0438d2",
           "grade": "G1-dispatch-bound"
         }
       ],
-      "tampered_audit_grade": "UNVERIFIED",
-      "mapping_grade_after_audit_tamper": "G3-process-attributed",
+      "tampered_mapping_grade": "UNVERIFIED",
+      "packet_grade_after_mapping_tamper": "G3-process-attributed",
       "digest_review_changes_grades": false,
-      "join_has_default_minimum_grade": false
+      "current_make_join_grade_gate": "none; accepted Digest and packet hashes are checked",
+      "candidate_join_pack_gate": {
+        "accepted": true,
+        "consumed_paths": [
+          "packets/packet.json"
+        ],
+        "minimum_grade": "G3-process-attributed",
+        "missing_grade_paths": [],
+        "below_minimum_paths": []
+      },
+      "candidate_join_pack_gate_after_packet_grade_downgrade": {
+        "accepted": false,
+        "consumed_paths": [
+          "packets/packet.json"
+        ],
+        "minimum_grade": "G3-process-attributed",
+        "missing_grade_paths": [],
+        "below_minimum_paths": [
+          "packets/packet.json"
+        ]
+      }
     },
     "candidate_coordinates": {
       "98": {
@@ -111,11 +131,11 @@
       "executable_sha256": "sha256:db742392fbb044ca6930ddf18cb8be36c5a7f390e8012edf9d01431aa8559af9",
       "start_event_id": "mach-run:attempt-1:step-3:invocation-1:started",
       "terminal_event_id": "mach-run:attempt-1:step-3:invocation-1:completed",
-      "manifest_sha256": "sha256:bbf01f6bc802484def1874b77b68c07aed7d6fcaa2a4beafc77bdc1bbf402f10",
+      "manifest_sha256": "sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77",
       "artifacts": [
         {
-          "path": "mapping.csv",
-          "sha256": "sha256:0c896b0948c52e15e5a78a28327fdf7e5eff1d3d01e17788e6c0a662ab0438d2",
+          "path": "packets/packet.json",
+          "sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
           "producer_invocation_id": "mach-run:attempt-1:step-3:invocation-1",
           "input_hashes": []
         }
@@ -143,11 +163,11 @@
         "capture": {
           "position": 20,
           "c": 64,
-          "manifest_sha256": "sha256:bbf01f6bc802484def1874b77b68c07aed7d6fcaa2a4beafc77bdc1bbf402f10"
+          "manifest_sha256": "sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77"
         }
       }
     },
-    "envelope_sha256": "sha256:01aea6a2fa83260a36148503505f2b57c725450a7937e39dff6800373a813cab",
+    "envelope_sha256": "sha256:de1f4c02d8ad0ae08cc7fbac6c7ead028db27f509233b7165e355f5da30539b9",
     "envelope_hash_records": {
       "c66": {
         "label": "c66-process-correlation-envelope",
@@ -234,18 +254,18 @@
     "schema": 1,
     "digest": "thing:digest-attempt-1",
     "dispatch": "dispatch:attempt-1",
-    "digest_sha256": "sha256:bbf01f6bc802484def1874b77b68c07aed7d6fcaa2a4beafc77bdc1bbf402f10",
-    "result_sha256": "sha256:6a9ad2eb3b20386f2efe2bc3a2ff903aeda3f9114f06e1a71fba4341ccd39e91",
+    "digest_sha256": "sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77",
+    "result_sha256": "sha256:cdedb7a73ecaffb3053481b10fc13cd59972c91a94d64d47a67677de6d2b69be",
     "mode": "propose-only",
     "record_approval": "Existing record review decisions remain required."
   },
   "j1": {
-    "proposal_sha256": "sha256:fc2f153866bc649e3a123d8842a0d2ff36cbc37ecfb64a1cad641e833681f2d5",
+    "proposal_sha256": "sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826",
     "baseline_sha256": "sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6",
     "stage_result": "possible c80; no production membership or Store write"
   },
   "s1": {
-    "plan_sha256": "sha256:5f52e20ed153b4360aff9d8070cdc82d9fb1f607b1807a20b76f783eed082911",
+    "plan_sha256": "sha256:0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc",
     "final_current_promotion_hash": "sha256:4783d284dc308c5170e556ddbf460b8ddfa824eb97f69db1745588a7663eb7bc",
     "effects": [
       {
@@ -466,27 +486,27 @@
     "Y3gAA {\"cites\":17,\"for\":\"agent:researcher\",\"o\":\"thing:underway\",\"outcome\":\"failed\",\"rec\":\"service:mach-process-monitor\",\"s\":\"item:mach-run:attempt-1:step-4:invocation-2\",\"src\":\"service:mach-process-monitor\"}",
     "STREAM/1 refused pos=19 digest=4559d60bd43f92cb3333f4d909e71413c19a63086fdac915829c9eb0e3c183c7 code=600",
     "QHwAA {\"for\":\"service:make-writer\",\"k\":\"kind:return\",\"o\":\"boundary:make-intake\",\"rec\":\"service:make-writer\",\"s\":\"thing:arrival-attempt-1\",\"src\":\"agent:researcher\"}",
-    "Qn4AA {\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:01aea6a2fa83260a36148503505f2b57c725450a7937e39dff6800373a813cab\",\"o\":\"property:execution-correlation-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\",\"src\":\"service:mach-process-monitor\"}",
-    "An4AA {\"ev\":{\"records\":[21]},\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:01aea6a2fa83260a36148503505f2b57c725450a7937e39dff6800373a813cab\",\"o\":\"property:execution-correlation-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\"}",
-    "An4AA {\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:bbf01f6bc802484def1874b77b68c07aed7d6fcaa2a4beafc77bdc1bbf402f10\",\"o\":\"property:manifest-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\"}",
-    "STREAM/1 refused pos=24 digest=e5477e33cdb88d05b4391cf784153200ccc887dd99f30ff4f6e1a019a2a402e1 code=610",
-    "Qn4AA {\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:bbf01f6bc802484def1874b77b68c07aed7d6fcaa2a4beafc77bdc1bbf402f10\",\"o\":\"property:manifest-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\",\"src\":\"agent:researcher\"}",
+    "Qn4AA {\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:de1f4c02d8ad0ae08cc7fbac6c7ead028db27f509233b7165e355f5da30539b9\",\"o\":\"property:execution-correlation-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\",\"src\":\"service:mach-process-monitor\"}",
+    "An4AA {\"ev\":{\"records\":[21]},\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:de1f4c02d8ad0ae08cc7fbac6c7ead028db27f509233b7165e355f5da30539b9\",\"o\":\"property:execution-correlation-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\"}",
+    "An4AA {\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77\",\"o\":\"property:manifest-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\"}",
+    "STREAM/1 refused pos=24 digest=01fd56f8206766cec4942963ddd2500a7a1a5f5abfa21618bf903357c730b7d1 code=610",
+    "Qn4AA {\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77\",\"o\":\"property:manifest-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\",\"src\":\"agent:researcher\"}",
     "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[10],\"o\":\"thing:digest-attempt-1\",\"rec\":\"principal:work-system-owner\",\"s\":\"unix:test-host:4242:reviewer\",\"uses\":1}",
-    "STREAM/1 refused pos=27 digest=ad7043657c258f2ff7e3072d2dcd535ac8926d4692f04b163e628622ceddcdd8 code=601",
-    "Cn4AA {\"cites\":23,\"ev\":{\"records\":[21,25],\"under\":[26]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:bbf01f6bc802484def1874b77b68c07aed7d6fcaa2a4beafc77bdc1bbf402f10\",\"o\":\"property:manifest-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\"}",
-    "An4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:04be9c0949d2fd9fc4ba8b5c58b47d3f5d5f27f525e5faab2fb8735c39d6383a\",\"o\":\"property:request-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
-    "An4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:fc2f153866bc649e3a123d8842a0d2ff36cbc37ecfb64a1cad641e833681f2d5\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
+    "STREAM/1 refused pos=27 digest=005adbc68b1de69bdce2d5ba613ec5f9c2baaee3dc55f16cef23261edb85f281 code=601",
+    "Cn4AA {\"cites\":23,\"ev\":{\"records\":[21,25],\"under\":[26]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77\",\"o\":\"property:manifest-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\"}",
+    "An4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:a5b2bb2af9f85776a3aabf8ece7b6000344a7b296f2f5290bd4e362558f8f510\",\"o\":\"property:request-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
+    "An4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
     "An4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6\",\"o\":\"property:baseline-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
     "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[10],\"o\":\"thing:join-proposal-1\",\"rec\":\"principal:work-system-owner\",\"s\":\"unix:test-host:4242:reviewer\",\"uses\":2}",
-    "Cn4AA {\"batch\":\"j1-review:sha256:fc2f153866bc649e3a123d8842a0d2ff36cbc37ecfb64a1cad641e833681f2d5\",\"cites\":30,\"ev\":{\"under\":[32]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:fc2f153866bc649e3a123d8842a0d2ff36cbc37ecfb64a1cad641e833681f2d5\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\"}",
-    "Cn4AA {\"batch\":\"j1-review:sha256:fc2f153866bc649e3a123d8842a0d2ff36cbc37ecfb64a1cad641e833681f2d5\",\"cites\":31,\"ev\":{\"under\":[32]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6\",\"o\":\"property:baseline-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\"}",
-    "DHwAA {\"batch\":\"j1-review:sha256:fc2f153866bc649e3a123d8842a0d2ff36cbc37ecfb64a1cad641e833681f2d5\",\"for\":\"principal:work-system-owner\",\"k\":[80],\"o\":\"boundary:join-isolated-bay\",\"rec\":\"service:make-writer\",\"s\":\"service:join\",\"uses\":1}",
+    "Cn4AA {\"batch\":\"j1-review:sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826\",\"cites\":30,\"ev\":{\"under\":[32]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\"}",
+    "Cn4AA {\"batch\":\"j1-review:sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826\",\"cites\":31,\"ev\":{\"under\":[32]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6\",\"o\":\"property:baseline-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\"}",
+    "DHwAA {\"batch\":\"j1-review:sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826\",\"for\":\"principal:work-system-owner\",\"k\":[80],\"o\":\"boundary:join-isolated-bay\",\"rec\":\"service:make-writer\",\"s\":\"service:join\",\"uses\":1}",
     "UHwAA {\"ev\":{\"under\":[35]},\"for\":\"service:join\",\"k\":\"kind:join\",\"o\":\"boundary:join-isolated-bay\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\",\"src\":\"service:join\"}",
     "An4AA {\"for\":\"service:store\",\"k\":\"kind:sha256\",\"m\":\"sha256:b999647a0c0bbb123e96d177feeca5024b9462943bc280d7b5a9387cd25a102d\",\"o\":\"property:current-promotion\",\"rec\":\"service:make-writer\",\"s\":\"thing:store-standing\"}",
-    "An4AA {\"for\":\"service:promotion-plan-builder\",\"k\":\"kind:sha256\",\"m\":\"sha256:5f52e20ed153b4360aff9d8070cdc82d9fb1f607b1807a20b76f783eed082911\",\"o\":\"property:plan-sha256\",\"rec\":\"service:promotion-plan-builder\",\"s\":\"thing:s1-plan-5f52e20ed153b4360aff9d8070cdc82d9fb1f607b1807a20b76f783eed082911\"}",
-    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[10],\"o\":\"thing:s1-plan-5f52e20ed153b4360aff9d8070cdc82d9fb1f607b1807a20b76f783eed082911\",\"rec\":\"principal:work-system-owner\",\"s\":\"unix:test-host:4242:reviewer\",\"uses\":1}",
-    "Cn4AA {\"batch\":\"s1-review:sha256:5f52e20ed153b4360aff9d8070cdc82d9fb1f607b1807a20b76f783eed082911\",\"cites\":38,\"ev\":{\"under\":[39]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:5f52e20ed153b4360aff9d8070cdc82d9fb1f607b1807a20b76f783eed082911\",\"o\":\"property:plan-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:s1-plan-5f52e20ed153b4360aff9d8070cdc82d9fb1f607b1807a20b76f783eed082911\"}",
-    "DHwAA {\"batch\":\"s1-review:sha256:5f52e20ed153b4360aff9d8070cdc82d9fb1f607b1807a20b76f783eed082911\",\"for\":\"principal:work-system-owner\",\"k\":[72],\"o\":\"boundary:store-production\",\"rec\":\"service:make-writer\",\"s\":\"service:store\",\"uses\":1}",
+    "An4AA {\"for\":\"service:promotion-plan-builder\",\"k\":\"kind:sha256\",\"m\":\"sha256:0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\",\"o\":\"property:plan-sha256\",\"rec\":\"service:promotion-plan-builder\",\"s\":\"thing:s1-plan-0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[10],\"o\":\"thing:s1-plan-0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\",\"rec\":\"principal:work-system-owner\",\"s\":\"unix:test-host:4242:reviewer\",\"uses\":1}",
+    "Cn4AA {\"batch\":\"s1-review:sha256:0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\",\"cites\":38,\"ev\":{\"under\":[39]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\",\"o\":\"property:plan-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:s1-plan-0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\"}",
+    "DHwAA {\"batch\":\"s1-review:sha256:0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\",\"for\":\"principal:work-system-owner\",\"k\":[72],\"o\":\"boundary:store-production\",\"rec\":\"service:make-writer\",\"s\":\"service:store\",\"uses\":1}",
     "SHwAA {\"batch\":\"s1-effects:thing:join-proposal-1\",\"ev\":{\"under\":[41]},\"for\":\"service:store\",\"k\":\"kind:join\",\"o\":\"boundary:store-production\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\",\"src\":\"service:store\"}",
     "A34AA {\"batch\":\"s1-effects:thing:join-proposal-1\",\"cites\":37,\"for\":\"service:store\",\"k\":\"kind:sha256\",\"m\":\"sha256:b999647a0c0bbb123e96d177feeca5024b9462943bc280d7b5a9387cd25a102d\",\"o\":\"property:current-promotion\",\"rec\":\"service:make-writer\",\"s\":\"thing:store-standing\"}",
     "An4AA {\"batch\":\"s1-effects:thing:join-proposal-1\",\"for\":\"service:store\",\"k\":\"kind:sha256\",\"m\":\"sha256:4783d284dc308c5170e556ddbf460b8ddfa824eb97f69db1745588a7663eb7bc\",\"o\":\"property:current-promotion\",\"rec\":\"service:make-writer\",\"s\":\"thing:store-standing\"}"

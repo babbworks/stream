@@ -901,21 +901,19 @@ The Assemble repository's task register remains the authority for project status
   was corrected; no current service code was changed. See
   `process-invocation-evidence-envelope-001.md` and the updated
   `digest-join-reader-001.md`. Reader product architecture remains deferred.
-- Expanded the same Reader composition to a two-artifact Digest. `mapping.csv`
-  is tied to the synthetic process envelope and remains G3; `audit.txt` is
-  hash-verified and bound to the Dispatch but has no Run/invocation evidence,
-  so it remains G1. A tampered `audit.txt` hash becomes unverified while the
-  mapping stays G3. The candidate Genero Digest projection and J1/S1
-  composition preserve this per-file vector; current MAKE stores file hashes
-  but has no grade-vector field. No workflow-wide grade is implied. The model
-  proceeds through Join because current MAKE/Join does not require G3. Any
-  higher threshold needs an explicit artifact/operation policy. Reader run
-  `20261204T094746094997Z`
-  passes. Rechecked current MAKE/Mach `origin/main` refs and fetched the live
-  GitHub `main` source for `assembly/pipeline.py`, `assembly/regional_route.py`,
-  and `lib/mach_exec.py`; they confirm the reviewed boundary: MAKE persists
-  per-file results in the Digest but no Run/process identity, while Mach's
-  `agent_start` precedes `Popen` and its records lack a child invocation ID.
-  The mixed-grade trace remains synthetic, not deployed behavior. See
-  `process-invocation-evidence-envelope-001.md` and
+- Expanded the same Reader composition to a source-shaped two-artifact
+  Digest. `packets/packet.json` (role `packet`) is tied to the synthetic
+  process envelope at G3; `mapping.json` (role `mapping`) is Dispatch-bound at
+  G1. Tampering the mapping hash makes that file unverified without changing
+  the packet's grade. MAKE's `verify_result` checks every file hash, while
+  `services.join.integration.verify_request` selects only role `packet` as
+  Join input. A candidate Join Pack rule requiring G3 for consumed packet
+  inputs passes here, ignores the non-consumed G1 mapping, and refuses if the
+  packet grade drops to G1. Current MAKE has no process-grade gate or persisted
+  grade-vector field; this is a candidate Genero policy. Reader run
+  `20261204T095125985584Z` passes. Rechecked current MAKE/Mach `origin/main`
+  refs and live GitHub `main` source for `assembly/pipeline.py`,
+  `assembly/regional_route.py`, and `lib/mach_exec.py`; the sources still show
+  no Run/process ID bound to MAKE's Digest and Mach's `agent_start` preceding
+  process creation. See `process-invocation-evidence-envelope-001.md` and
   `process-attribution-evidence-grades-001.md`.

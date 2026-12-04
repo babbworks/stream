@@ -142,8 +142,10 @@ with tempfile.TemporaryDirectory() as tmp:
     dispatch_id = "dispatch:attempt-1"
     digest_id = "thing:digest-attempt-1"
     result = {"dispatch": dispatch_id, "status": "complete",
-              "files": [{"path": "mapping.csv", "sha256": sha("mapping bytes")},
-                        {"path": "audit.txt", "sha256": sha("audit bytes")}],
+              "files": [{"path": "packets/packet.json", "sha256": sha("packet bytes"),
+                         "role": "packet"},
+                        {"path": "mapping.json", "sha256": sha("mapping bytes"),
+                         "role": "mapping"}],
               "limitations": ["synthetic returned work"]}
     returned_files = result["files"]
     result_hash = sha(result)
@@ -173,7 +175,7 @@ with tempfile.TemporaryDirectory() as tmp:
         "actual_tool": "codex", "executable_sha256": sha("codex executable"),
         "start_event_id": start_event_id, "terminal_event_id": terminal_event_id,
         "manifest_sha256": manifest_hash,
-        "artifacts": [{"path": "mapping.csv",
+        "artifacts": [{"path": "packets/packet.json",
             "sha256": returned_files[0]["sha256"],
             "producer_invocation_id": invocation_id,
             "input_hashes": []}],
@@ -325,7 +327,7 @@ with tempfile.TemporaryDirectory() as tmp:
         }
         return (all(envelope.get(key) == value for key, value in expected.items()) and
                 sha(envelope) == process_envelope_hash and
-                envelope.get("artifacts") == [{"path": "mapping.csv",
+                envelope.get("artifacts") == [{"path": "packets/packet.json",
                     "sha256": returned_files[0]["sha256"],
                     "producer_invocation_id": invocation_id, "input_hashes": []}] and
                 envelope.get("stream_entries", {}).get("capture", {}).get("position") == capture["position"] and
@@ -340,7 +342,7 @@ with tempfile.TemporaryDirectory() as tmp:
         ("wrong terminal event", {**process_envelope, "terminal_event_id": "other"}, False),
         ("wrong returned manifest", {**process_envelope, "manifest_sha256": sha("other")}, False),
         ("wrong artifact producer", {**process_envelope, "artifacts": [{
-            "path": "mapping.csv", "sha256": returned_files[0]["sha256"],
+            "path": "packets/packet.json", "sha256": returned_files[0]["sha256"],
             "producer_invocation_id": "other", "input_hashes": []}]}, False),
         ("wrong Dispatch", {**process_envelope, "dispatch": "dispatch:other"}, False),
     ]:
@@ -382,7 +384,8 @@ with tempfile.TemporaryDirectory() as tmp:
         grades = []
         for item in files:
             path, digest = item["path"], item["sha256"]
-            artifact_bytes = {"mapping.csv": "mapping bytes", "audit.txt": "audit bytes"}
+            artifact_bytes = {"packets/packet.json": "packet bytes",
+                              "mapping.json": "mapping bytes"}
             grade = ("G0-byte-verified" if path in artifact_bytes and
                      digest == sha(artifact_bytes[path]) else "UNVERIFIED")
             if (manifest_files.get(path) == digest and
@@ -412,7 +415,7 @@ with tempfile.TemporaryDirectory() as tmp:
     full_process_envelope = {**run_bound_envelope,
         "correlation_envelope": process_envelope,
         "correlation_envelope_sha256": process_envelope_hash,
-        "run_by_artifact": {"mapping.csv": {"run_id": run_id,
+        "run_by_artifact": {"packets/packet.json": {"run_id": run_id,
             "route_sha256": route_hash}}}
     assert provenance_grade(current_make_envelope) == "G1-dispatch-bound"
     assert provenance_grade(run_bound_envelope) == "G2-run-bound"
@@ -428,16 +431,45 @@ with tempfile.TemporaryDirectory() as tmp:
                              "dispatch": "dispatch:other"}) == "G0-byte-verified"
     per_file_grades = artifact_grade_vector(result["files"], full_process_envelope)
     assert per_file_grades == [
-        {"path": "mapping.csv", "sha256": returned_files[0]["sha256"],
+        {"path": "packets/packet.json", "sha256": returned_files[0]["sha256"],
          "grade": "G3-process-attributed"},
-        {"path": "audit.txt", "sha256": returned_files[1]["sha256"],
+        {"path": "mapping.json", "sha256": returned_files[1]["sha256"],
          "grade": "G1-dispatch-bound"},
     ], per_file_grades
     tampered_vector = artifact_grade_vector(
-        [result["files"][0], {**result["files"][1], "sha256": sha("tampered audit bytes")}],
+        [result["files"][0], {**result["files"][1], "sha256": sha("tampered mapping bytes")}],
         full_process_envelope)
     assert tampered_vector[0]["grade"] == "G3-process-attributed"
     assert tampered_vector[1]["grade"] == "UNVERIFIED"
+
+    def operation_grade_gate(grade_vector, files, consumed_roles, minimum_grade):
+        """Candidate Pack guard: grade only the artifacts this operation consumes."""
+        ranks = {"G0-byte-verified": 0, "G1-dispatch-bound": 1,
+                 "G2-run-bound": 2, "G3-process-attributed": 3,
+                 "G4-provider-correlated": 4}
+        by_path = {item["path"]: item["grade"] for item in grade_vector}
+        consumed = [item for item in files if item.get("role") in consumed_roles]
+        missing = [item["path"] for item in consumed if item["path"] not in by_path]
+        below = [item["path"] for item in consumed
+                 if ranks.get(by_path.get(item["path"]), -1) < ranks[minimum_grade]]
+        return {"accepted": bool(consumed) and not missing and not below,
+                "consumed_paths": [item["path"] for item in consumed],
+                "minimum_grade": minimum_grade,
+                "missing_grade_paths": missing, "below_minimum_paths": below}
+
+    # Current MAKE Join selects role=packet as integration input, while its
+    # source contract checks hashes and accepted Digest state but no grade.
+    # This proposed Genero Pack rule scopes G3 only to those actual inputs.
+    join_packet_gate = operation_grade_gate(
+        per_file_grades, result["files"], ["packet"], "G3-process-attributed")
+    assert join_packet_gate["accepted"]
+    assert join_packet_gate["consumed_paths"] == ["packets/packet.json"]
+    degraded_packet_vector = [{**per_file_grades[0], "grade": "G1-dispatch-bound"},
+                              per_file_grades[1]]
+    degraded_packet_gate = operation_grade_gate(
+        degraded_packet_vector, result["files"], ["packet"], "G3-process-attributed")
+    assert not degraded_packet_gate["accepted"]
+    assert degraded_packet_gate["below_minimum_paths"] == ["packets/packet.json"]
 
     # A reviewer gets a bounded c10 right over this Digest. The manifest hash
     # claim cites c2: c10 and c2 differ only in O. c66 is retained as a
@@ -596,10 +628,12 @@ with tempfile.TemporaryDirectory() as tmp:
             "stream_status": "synthetic target contract; Stream Reader executed",
             "multi_file_digest": {
                 "grade_vector": per_file_grades,
-                "tampered_audit_grade": tampered_vector[1]["grade"],
-                "mapping_grade_after_audit_tamper": tampered_vector[0]["grade"],
+                "tampered_mapping_grade": tampered_vector[1]["grade"],
+                "packet_grade_after_mapping_tamper": tampered_vector[0]["grade"],
                 "digest_review_changes_grades": False,
-                "join_has_default_minimum_grade": False,
+                "current_make_join_grade_gate": "none; accepted Digest and packet hashes are checked",
+                "candidate_join_pack_gate": join_packet_gate,
+                "candidate_join_pack_gate_after_packet_grade_downgrade": degraded_packet_gate,
             },
             "candidate_coordinates": {
                 "98": {"name": "START", "nature": nature(98),

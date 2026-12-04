@@ -119,15 +119,25 @@ or invocation link (G2); current source therefore cannot claim G3.
 The integrated fixture records c98/c99, then c64 return arrival, c66/c2
 correlation-hash records, c2 manifest identity, c10 review, and the existing
 J1 c10/c12/c80 isolated-stage contract. Its return manifest contains two
-files: `mapping.csv` is tied to the observed invocation and receives G3;
-`audit.txt` is hash-checked and Dispatch-bound but has no Run/invocation link,
-so it remains G1. A tampered `audit.txt` hash is marked unverified without
-changing `mapping.csv`'s grade. The candidate Genero Digest projection retains
-this per-file vector; review and downstream acceptance do not upgrade either
-file. Current MAKE persists a file manifest but has no grade-vector field.
-The synthetic Join path currently proceeds without a minimum grade, matching
-the source review that MAKE/Join do not require G3. Any stricter threshold
-must be declared for the particular operation/artifact by its Pack or service.
+files: `packets/packet.json` (role `packet`) is tied to the observed
+invocation and receives G3; `mapping.json` (role `mapping`) is hash-checked and
+Dispatch-bound but has no Run/invocation link, so it remains G1. A tampered
+`mapping.json` hash becomes unverified without changing the packet's grade.
+The candidate Genero Digest projection retains this per-file vector; review
+and downstream acceptance do not upgrade either file. Current MAKE persists
+a file manifest but has no grade-vector field.
+
+The source-grounded role boundary matters for Join: MAKE's
+`pipeline.verify_result` requires a mapping artifact and verifies each result
+file hash. `services.join.integration.verify_request` also verifies every
+listed file but selects only role `packet` into the Join workspace. Therefore
+a Genero operation contract can declare consumed artifact roles and apply a
+grade threshold to the actual inputs. The trace's candidate Join Pack requires
+G3 for role `packet`: it passes with the G3 packet even though the mapping is
+G1, and refuses if the packet is downgraded to G1. Current MAKE has no
+process-grade gate and proceeds from accepted Digest state plus packet hash
+checks; a stricter Genero threshold is a proposed policy, not current service
+behavior.
 It demonstrates that:
 
 - a fully populated candidate G3 envelope can be carried beside the standard
