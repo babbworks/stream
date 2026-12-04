@@ -508,11 +508,14 @@ establish recorder rights. Since 709 is absent from the current append guard,
 the proposed two-grant setup is not yet executable end-to-end in that build.
 
 The result is a proposed-bay stage only. It carries no production Store-write
-authority and performs no write. S1 remains a distinct promotion contract
-with its own grant bound to the stage receipt, plan, and baseline. The
+authority and performs no write. S1 remains a distinct promotion contract.
+The early hypothesis that its grant must bind the stage receipt is superseded
+by the source reconciliation below: current MAKE promotion consumes an
+accepted Join and exact Store plan, not the isolated stage bay. A Genero policy
+may add staging as a prerequisite, but that would be an additional gate. The
 existing Assemble route code itself does not append Stream c10/c12 entries;
-this fixture tests the owner-confirmed composition against its documented
-service boundaries. It is not a live Join, Store, Reader, or Pack run.
+this fixture tests the candidate composition against native service
+boundaries. It is not a deployed Join, Store, Reader, or Pack adapter.
 
 Source check: the MAKE code was inspected at `f670eb493f848a8aa4b121b7f294b97a4cc2cc9c`.
 `assembly/pipeline.py` implements accepted-Digest `join_request`, exact-hash
@@ -549,15 +552,18 @@ key conflicts; the separate X1 probe covers providers that cannot support
 safe lookup or idempotency. This is still an in-memory protocol model, not a
 real Publish effect or provider guarantee.
 
-The same trace now exercises Store promotion recovery. c12 grants a specific
-promotion ID, stage receipt, plan hash, and baseline hash. The database effect
-commits before the Stream report, leaving exports pending; after a simulated
-crash, Store history repairs missing c72 and c3 reports in order. c72 reports
-the committed database result (it does not perform the Store write), and c3
-updates prior standing. Replaying the repair creates no duplicates, a
-changed plan conflicts, and CSV/Git sync completes separately. This follows
-the S1 recovery experiment's protocol and keeps all external actions and
-lifecycle markers unpositioned.
+The 28-row trace models Store promotion recovery with a separate c12 grant
+bound to the plan, baseline, and ordered Join identity; it does not include the
+stage receipt as a native input. Its simulated database effect commits before
+the Stream report, leaving exports pending; Store history repairs missing c72
+and c3 reports in order. c72 reports the committed database result (it does
+not perform the Store write), and c3 updates prior standing. Replaying the
+repair creates no duplicates, a changed plan conflicts, and CSV/Git sync
+completes separately. This is a protocol model. The later actual Store probe
+in `files/experiments/assemble-map/notes/store-promotion-stream-contract-001.md`
+executes native promotion, sync recovery, and receipt reconstruction; its
+current evidence still uses synthetic Stream/identity binding and does not
+establish a deployed adapter.
 
 Each positioned row now carries its exact candidate name and verdict from the
 reconciled `positions-128.csv` beside the six bit-derived header facets. This
@@ -764,8 +770,8 @@ chosen here.
 
 ## S1 scope reconciliation (2026-12-04)
 
-Earlier full-cycle passages in this note bind S1's c12 to a c80 stage receipt.
-That is a stricter Genero contract variant. Source review of MAKE's current
+Earlier wording in this note proposed binding S1's c12 to a c80 stage receipt.
+That is an optional stricter Genero policy, not current MAKE behavior. Source review of MAKE's current
 `assembly.promote.build_plan` and `plan_join` shows that `store promote` reads
 accepted Join proposals against the Store snapshot and has no bay or stage
 receipt input. Native c12 grants Store actions; it cannot itself carry the
