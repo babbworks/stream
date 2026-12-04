@@ -1,0 +1,144 @@
+{
+  "experiment": "join-promotion-genesis-001",
+  "rows": [
+    {
+      "label": "delegate-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 2,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "delegate-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 3,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "delegate-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 4,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "promotion-grant",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 5,
+      "c": 4,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "prior-standing",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 6,
+      "c": 2,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 0
+      }
+    },
+    {
+      "label": "join-membership",
+      "accepted": false,
+      "code": 705,
+      "reason": "principal:store has no authority over boundary:store-production",
+      "position": 7,
+      "c": null
+    },
+    {
+      "label": "supersede-standing",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 8,
+      "c": 3,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 1
+      }
+    }
+  ],
+  "all_records_accepted": false,
+  "header_natures": {
+    "12": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "other",
+      "R": 2,
+      "D": 0
+    },
+    "4": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "self",
+      "R": 2,
+      "D": 0
+    },
+    "2": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "self",
+      "R": 1,
+      "D": 0
+    },
+    "3": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "self",
+      "R": 1,
+      "D": 1
+    }
+  }
+}

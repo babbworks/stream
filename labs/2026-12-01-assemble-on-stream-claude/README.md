@@ -475,10 +475,22 @@ The Assemble repository's task register remains the authority for project status
   `s` slot; the fixture now keeps both equal to the Store service. Subject-owner
   assignments and the adapter's right to record for those actors remain Pack
   assumptions.
-- Next: test whether a complete synthetic Genesis plus recorder grants can
-  admit the c12/c72/c3 records, then determine how a plan hash becomes an
-  identity-bearing object a Pack can bind without putting it in c12 `m`.
-  Compose the resulting whole promotion with Digest→Join and optional staging.
+- A complete synthetic Genesis log now passes through the v0.1b reference
+  Reader with separate reviewer/Join/Store actors, adapter recorder grants,
+  scoped c12 authority, c72 membership, and c3 standing withdrawal. Run
+  `20261204T044341862810Z` accepts the full sequence with c12, c72, and c3 at
+  their exact six-bit natures; details and the machine-readable trace are in
+  `notes/join-promotion-genesis-001.md` and
+  `traces/join-promotion-genesis-001/results.json`. The failed setup runs are
+  retained. They revealed that the Join record must already be owned by the
+  Join service for Store's report to be c72 (O=other); if Store first creates
+  that subject, the Reader derives O=self and the candidate is c64. The passing
+  log is synthetic and does not run MAKE, enrolled-reviewer resolution, or
+  bind the exact plan hash into native c12 roles.
+- Next: model an identity-bearing promotion-plan record or Pack/service guard
+  that binds c12 to the exact starting state, ordered Joins, proposal hashes,
+  and baselines; then compose the admitted S1 slice with Digest→Join and its
+  partial-commit/recovery path.
   Keep Reader and View product architecture deferred; this work uses the
   current reference reader as an experimental verifier, not a product Reader
   design.

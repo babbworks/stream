@@ -176,12 +176,21 @@
       "how": "changes"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/join_promotion_header_test.py",
+      "how": "tests"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/assemble-map/merge.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/join-promotion-genesis-001.md",
       "how": "changes",
       "auto": true
     },
@@ -471,6 +480,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/join-promotion-genesis-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/join-promotion-header-001/records.jsonl",
       "how": "changes",
       "auto": true
@@ -492,6 +506,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/join_commit_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/join_promotion_genesis_test.py",
       "how": "changes",
       "auto": true
     },
@@ -936,8 +955,12 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/traces/join_promotion_header_test.py",
+      "ref": "file:reader/python/stream01b/kernel.py",
       "how": "tests"
+    },
+    {
+      "ref": "file:spec/versions/v0.1b.md",
+      "how": "demonstrates"
     }
   ]
 }
