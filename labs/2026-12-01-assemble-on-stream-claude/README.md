@@ -623,8 +623,9 @@ The Assemble repository's task register remains the authority for project status
   wrong action/subject/boundary needs a Join/Pack guard; D1 `records` polarity
   is a Reader refusal; hash equality, exact Run scope, partial-commit plan
   identity, and provider attribution sit outside generic record shape. The
-  c80 operand mutations and MAKE stage-service checks now have focused probes;
-  the remaining missing piece is an executable bridge between their contracts.
+  c80 operand mutations and MAKE stage-service checks now have focused probes.
+  A lab-only candidate Pack guard has since exercised the bridge; production
+  integration is still absent.
 - Ran the focused c80 operand mutation set in
   `files/experiments/assemble-map/notes/stage-operand-mutations-001.md` and
   `traces/stage-operand-mutations-001.json`. With only action list, proposal
@@ -635,7 +636,7 @@ The Assemble repository's task register remains the authority for project status
   (`20261204T062633390357Z`) was refused at authorization because its grant
   allowed only action 80; the corrected fact/possible pair keeps authority
   identical. The Reader does not refuse the wrong action, subject, or target;
-  Pack/adapter rejection remains untested.
+  a candidate Pack guard is tested in the follow-up below.
 - Exercised MAKE's actual `services.join.integration.stage` at source commit
   `f670eb493f848a8aa4b121b7f294b97a4cc2cc9c` with entirely invented IDs,
   bytes, CSV rows, and temporary folders. It requires exact accepted proposal
@@ -649,6 +650,19 @@ The Assemble repository's task register remains the authority for project status
   its native authorization to those record identities and the resulting
   receipt. The meaning and timing of c80 relative to the stage effect remain
   open. No Make code or real research data was changed or used.
+- Extended that probe with a lab-only Stream-to-MAKE bridge. The v0.1b Reader
+  accepts c2/c10/c12/c80 with exact nature strings from the 128 table; a
+  candidate Pack guard binds review hashes, baseline, reviewer, c12 action and
+  target, c80 subject and grant link to MAKE's exact authorization, then calls
+  the real stage service only on a matching case. It passes one synthetic
+  stage and refuses six one-at-a-time mutations before service execution.
+  c80 remains pending while MAKE creates a real isolated test bay and receipt.
+  Latest run `20261204T064620647040Z`; the initial bridge attempt
+  `20261204T064350747060Z` exposed a shared-path reporting flaw and a missing
+  reviewer record-for setup grant, both corrected in the final isolated cases.
+  The bridge remains test-only; MAKE source does not consume Stream records.
+  The next open composition question is how the post-stage receipt and factual
+  observation should relate to the pending c80 record and its replay.
 - Made the Genero vocabulary boundary explicit in
   `files/experiments/assemble-map/notes/genero-lens-view-reader-boundaries-001.md`:
   Lenses are attributed analyses/projections whose inventor/engineer and

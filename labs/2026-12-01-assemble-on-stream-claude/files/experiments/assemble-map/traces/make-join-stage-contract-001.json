@@ -41,10 +41,90 @@
       "bay_created": false
     }
   ],
-  "finding": "MAKE Join stage consumes an exact accepted proposal authorization, verifies digest/request/proposal hashes, lineage, workspace source hashes and proposed output hashes, writes a separate bay, and replays the same authorization idempotently. Its native authorization is a separate service contract; this test does not connect it to a Stream c12/c80 record.",
+  "stream_to_make_candidate_bridge": [
+    {
+      "case": "valid",
+      "reader_accepted_all": true,
+      "coordinates": {
+        "claim": 10,
+        "baseline_claim": 10,
+        "stage_grant": 12,
+        "stage": 80
+      },
+      "header_natures": {
+        "proposal_fact": "frame/sign/fact/self/is/into",
+        "baseline_fact": "frame/sign/fact/self/is/into",
+        "claim": "frame/sign/fact/other/is/into",
+        "baseline_claim": "frame/sign/fact/other/is/into",
+        "stage_grant": "frame/sign/fact/other/may/into",
+        "stage": "world/sign/possible/self/in/into"
+      },
+      "candidate_pack": "accepted",
+      "service_stage": "applied",
+      "receipt_sha256": "09d195a1370747361610d94de46c5ec38b954206d0551d492de87ba54e9c93e8",
+      "c80_state": "pending",
+      "receipt_lineage_matches_stream_join": true
+    },
+    {
+      "case": "wrong-action",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "c12 does not grant action 80 to Join at the exact stage boundary",
+      "service_stage_called": false,
+      "bay_created": false
+    },
+    {
+      "case": "wrong-grant-boundary",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "c12 does not grant action 80 to Join at the exact stage boundary",
+      "service_stage_called": false,
+      "bay_created": false
+    },
+    {
+      "case": "wrong-join-subject",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "c80 does not stage the exact reviewed Join under its exact grant",
+      "service_stage_called": false,
+      "bay_created": false
+    },
+    {
+      "case": "wrong-reviewer",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "Stream reviewer differs from native Join reviewer",
+      "service_stage_called": false,
+      "bay_created": false
+    },
+    {
+      "case": "wrong-proposal-review-hash",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "proposal review is not bound to exact authorized proposal hash",
+      "service_stage_called": false,
+      "bay_created": false
+    },
+    {
+      "case": "wrong-baseline-review-hash",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "baseline review is not bound to the exact expected baseline",
+      "service_stage_called": false,
+      "bay_created": false
+    }
+  ],
+  "finding": "MAKE Join stage consumes an exact accepted proposal authorization, verifies digest/request/proposal hashes, lineage, workspace source hashes and proposed output hashes, writes a separate bay, and replays the same authorization idempotently. A lab-only candidate Pack guard connects exact Stream c10/c12/c80 records to MAKE's native proposal authorization and calls the real stage service only on a matching synthetic case.",
   "limits": [
     "All actors, IDs, bytes, CSV rows, and directories are synthetic and disposable.",
     "No real research data, Store, reviewer session, production bay, or publication was used.",
-    "No Stream Reader or Genero Pack ran; c12/c80 correlation remains an adapter contract."
+    "Stream v0.1b Reader and MAKE stage service ran; the candidate Pack guard is test-only and is not production software.",
+    "No Stream-to-MAKE adapter exists in the inspected source; this test supplies a candidate contract but does not integrate deployed systems."
   ]
 }

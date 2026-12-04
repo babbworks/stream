@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+import csv
 
 MAKE_ROOT = Path(os.environ["MAKE_SOURCE_ROOT"]).resolve()
 sys.path.insert(0, str(MAKE_ROOT))
@@ -14,10 +15,28 @@ from services.join import integration  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "make-join-stage-contract-001.json"
+POSITION_ROWS = {int(row["coordinate"]): row for row in csv.DictReader(
+    (ROOT / "positions-128.csv").open(encoding="utf-8"))}
+STREAM_ROOT = ROOT.parents[2]
+sys.path.insert(0, str(STREAM_ROOT / "reader" / "python"))
+from stream01b.logfile import LogFile  # noqa: E402
+
+ROOT_ACTOR = "principal:owner"
+WRITER = "service:make-writer"
+JOIN = "service:join"
+REVIEWER = "principal:test-reviewer"
+LOG_NAME = "boundary:genero-join-stage"
+STAGE_BOUNDARY = "boundary:stage-proposal-1-baseline-1"
 
 
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def nature(c):
+    row = POSITION_ROWS[c]
+    return "/".join(row[key] for key in ("frame_world", "sign_substance",
+        "fact_possible", "self_other", "relation", "direction"))
 
 
 def write_json(path, data):
@@ -73,9 +92,11 @@ def fixture(base, *, destination="staged-bay-only", bad_review_hash=False,
         "after_sha256": after_hash, "columns": columns, "rows": after_rows}]
 
     proposal_path = artifacts / "changes.json"
+    baseline_hash = "sha256:baseline-synthetic-v1"
     proposal = {"schema": 1, "dispatch": "dispatch:test-1",
         "digest": "digest:test-1", "request": str(request_path),
         "request_sha256": sha(request_path), "workspace": str(workspace),
+        "baseline_sha256": baseline_hash,
         "source_hashes": integration.workspace_hashes(workspace),
         "counts": {"synthetic_rows": 1}, "writes": writes}
     write_json(proposal_path, proposal)
@@ -116,6 +137,146 @@ def tamper_proposal(paths):
         handle.write(" ")
 
 
+def stream_record(log, body):
+    result = log.append([body])[-1]
+    return {"accepted": result.accepted, "code": result.code,
+        "reason": result.reason, "position": result.pos, "c": result.c,
+        "body": body}
+
+
+def stream_grant(log, holder, over, actions, uses=None):
+    body = {"R": "may", "D": 0, "M": 0, "phase": "instant",
+        "rec": ROOT_ACTOR, "for": ROOT_ACTOR, "s": holder,
+        "o": over, "k": actions}
+    if uses is not None:
+        body["uses"] = uses
+    return stream_record(log, body)
+
+
+def stream_j1_case(proposal_hash, baseline_hash, *, stage_actions=(80,),
+        grant_boundary=STAGE_BOUNDARY, stage_subject="join:test-1",
+        stage_target=STAGE_BOUNDARY, reviewer=REVIEWER,
+        proposal_claim_hash=None, baseline_claim_hash=None):
+    temp = tempfile.TemporaryDirectory(prefix="genero-j1-stream-")
+    log = LogFile(Path(temp.name) / "genero-j1.log")
+    log.init(ROOT_ACTOR, log_name=LOG_NAME)
+    for holder, over in ((WRITER, LOG_NAME), (JOIN, LOG_NAME),
+            (reviewer, LOG_NAME), (WRITER, ROOT_ACTOR),
+            (WRITER, reviewer), (WRITER, JOIN)):
+        granted = stream_grant(log, holder, over, ["record"])
+        assert granted["accepted"], granted
+
+    # Establish both candidate Join identities as owned by the Join service.
+    facts = {}
+    for join_id in ("join:test-1", "join:test-2"):
+        fact = stream_record(log, {"R": "is", "D": 0, "M": 0,
+            "phase": "instant", "rec": JOIN, "for": JOIN,
+            "s": join_id, "o": "property:proposal-sha256",
+            "k": "kind:sha256", "m": proposal_hash})
+        baseline = stream_record(log, {"R": "is", "D": 0, "M": 0,
+            "phase": "instant", "rec": JOIN, "for": JOIN,
+            "s": join_id, "o": "property:baseline-sha256",
+            "k": "kind:sha256", "m": baseline_hash})
+        assert fact["accepted"] and baseline["accepted"], (fact, baseline)
+        facts[join_id] = {"proposal": fact, "baseline": baseline}
+
+    review_grant = stream_grant(log, reviewer, "join:test-1", [10], uses=2)
+    assert review_grant["accepted"], review_grant
+    batch = "j1-review:" + proposal_hash
+    claim = stream_record(log, {"R": "is", "D": 0, "M": 0,
+        "phase": "instant", "rec": WRITER, "for": reviewer,
+        "s": "join:test-1", "o": "property:proposal-sha256",
+        "k": "kind:sha256", "m": proposal_claim_hash or proposal_hash,
+        "cites": facts["join:test-1"]["proposal"]["position"],
+        "ev": {"under": [review_grant["position"]]}, "batch": batch})
+    baseline_claim = stream_record(log, {"R": "is", "D": 0, "M": 0,
+        "phase": "instant", "rec": WRITER, "for": reviewer,
+        "s": "join:test-1", "o": "property:baseline-sha256",
+        "k": "kind:sha256", "m": baseline_claim_hash or baseline_hash,
+        "cites": facts["join:test-1"]["baseline"]["position"],
+        "ev": {"under": [review_grant["position"]]}, "batch": batch})
+    stage_grant = stream_record(log, {"R": "may", "D": 0, "M": 0,
+        "phase": "instant", "rec": WRITER, "for": ROOT_ACTOR,
+        "s": JOIN, "o": grant_boundary, "k": list(stage_actions),
+        "uses": 1, "batch": batch})
+    stage = stream_record(log, {"R": "in", "D": 0, "M": 1,
+        "phase": "instant", "rec": WRITER, "for": JOIN,
+        "s": stage_subject, "o": stage_target, "k": "kind:join",
+        "src": JOIN, "ev": {"under": [stage_grant["position"]]}})
+    reader, _ = log.reader()
+    records = {"claim": claim, "baseline_claim": baseline_claim,
+        "stage_grant": stage_grant, "stage": stage,
+        "proposal_fact": facts["join:test-1"]["proposal"],
+        "baseline_fact": facts["join:test-1"]["baseline"],
+        "reader": reader}
+    return temp, records
+
+
+def candidate_pack_guard(paths, records):
+    auth = json.loads(paths["authorization"].read_text(encoding="utf-8"))
+    proposal = json.loads(paths["proposal"].read_text(encoding="utf-8"))
+    records_to_check = ("claim", "baseline_claim", "stage_grant", "stage",
+                        "proposal_fact", "baseline_fact")
+    for name in records_to_check:
+        if not records[name]["accepted"]:
+            raise ValueError(f"Stream Reader refused {name}: {records[name]['code']}")
+    expected_coordinates = {"proposal_fact": 2, "baseline_fact": 2,
+        "claim": 10, "baseline_claim": 10, "stage_grant": 12, "stage": 80}
+    expected_nature = {2: "frame/sign/fact/self/is/into",
+        10: "frame/sign/fact/other/is/into",
+        12: "frame/sign/fact/other/may/into",
+        80: "world/sign/possible/self/in/into"}
+    natures = {}
+    for name, expected in expected_coordinates.items():
+        if records[name]["c"] != expected:
+            raise ValueError(f"{name} has c{records[name]['c']}; expected c{expected}")
+        natures[name] = nature(records[name]["c"])
+        if natures[name] != expected_nature[expected]:
+            raise ValueError(f"c{expected} nature differs from the required six-bit header")
+    claim = records["claim"]["body"]
+    baseline_claim = records["baseline_claim"]["body"]
+    grant = records["stage_grant"]["body"]
+    stage = records["stage"]["body"]
+    if claim["for"] != auth["review"]["reviewer"] or baseline_claim["for"] != auth["review"]["reviewer"]:
+        raise ValueError("Stream reviewer differs from native Join reviewer")
+    if (claim["m"] != auth["proposal_sha256"] or
+            records["proposal_fact"]["body"]["m"] != auth["proposal_sha256"] or
+            claim["cites"] != records["proposal_fact"]["position"]):
+        raise ValueError("proposal review is not bound to exact authorized proposal hash")
+    expected_baseline = proposal["baseline_sha256"]
+    if (baseline_claim["m"] != expected_baseline or
+            records["baseline_fact"]["body"]["m"] != expected_baseline or
+            baseline_claim["cites"] != records["baseline_fact"]["position"]):
+        raise ValueError("baseline review is not bound to the exact expected baseline")
+    if (grant["s"] != JOIN or grant["o"] != STAGE_BOUNDARY or
+            80 not in grant["k"] or records["stage_grant"]["c"] != 12):
+        raise ValueError("c12 does not grant action 80 to Join at the exact stage boundary")
+    if (records["stage"]["c"] != 80 or stage["s"] != auth["join"] or
+            stage["o"] != STAGE_BOUNDARY or
+            records["stage_grant"]["position"] not in stage["ev"].get("under", [])):
+        raise ValueError("c80 does not stage the exact reviewed Join under its exact grant")
+    if len({claim.get("batch"), baseline_claim.get("batch"), grant.get("batch")}) != 1:
+        raise ValueError("J1 claims and stage grant are not one reviewed batch")
+    actor = records["reader"].items[records["stage"]["position"]].actor
+    symbol = records["reader"].sym[stage["s"]]
+    if symbol.owner != actor:
+        raise ValueError("c80 self nature is not earned by the Reader's subject owner")
+    if records["reader"].items[records["stage"]["position"]].kind != "pending":
+        raise ValueError("c80 must remain a pending possible entry")
+    if (auth.get("destination") != "staged-bay-only" or
+            auth.get("review", {}).get("decision") != "accept" or
+            auth["review"].get("reviewed_sha256") != auth["proposal_sha256"] or
+            sha(auth["proposal"]) != auth["proposal_sha256"]):
+        raise ValueError("MAKE native authorization does not accept exact staged proposal")
+    if any(auth.get(key) != proposal.get(key) for key in ("dispatch", "digest")):
+        raise ValueError("MAKE native authorization lineage differs from proposal")
+    return {"accepted": True, "review_coordinate": 10, "grant_coordinate": 12,
+        "stage_coordinate": 80, "proposal_hash": auth["proposal_sha256"],
+        "baseline_hash": expected_baseline, "reviewer": auth["review"]["reviewer"],
+        "target": STAGE_BOUNDARY, "header_natures": natures,
+        "interpretation": "candidate lab Pack guard; not production software"}
+
+
 with tempfile.TemporaryDirectory(prefix="make-join-stage-valid-") as temp:
     valid = fixture(Path(temp) / "valid")
     first = integration.stage(valid["authorization"], valid["out"], apply=True)
@@ -141,6 +302,59 @@ refusals = [
     expect_refusal("bad-proposed-output-hash", bad_write_hash=True),
 ]
 
+bridge_cases = []
+with tempfile.TemporaryDirectory(prefix="genero-make-bridge-") as temp:
+    mutations = [
+        ("valid", {}),
+        ("wrong-action", {"stage_actions": (10,)}),
+        ("wrong-grant-boundary", {"grant_boundary": "boundary:other-stage"}),
+        ("wrong-join-subject", {"stage_subject": "join:test-2"}),
+        ("wrong-reviewer", {"reviewer": "principal:other-reviewer"}),
+        ("wrong-proposal-review-hash", {"proposal_claim_hash": "sha256:wrong-proposal"}),
+        ("wrong-baseline-review-hash", {"baseline_claim_hash": "sha256:wrong-baseline"}),
+    ]
+    for name, mutation in mutations:
+        bridge_paths = fixture(Path(temp) / f"bridge-{name}")
+        bridge_auth = json.loads(bridge_paths["authorization"].read_text(encoding="utf-8"))
+        bridge_proposal = json.loads(bridge_paths["proposal"].read_text(encoding="utf-8"))
+        proposal_hash = bridge_auth["proposal_sha256"]
+        baseline_hash = bridge_proposal["baseline_sha256"]
+        stream_temp, records = stream_j1_case(proposal_hash, baseline_hash, **mutation)
+        try:
+            candidate = candidate_pack_guard(bridge_paths, records)
+            if name != "valid":
+                raise AssertionError(f"candidate Pack guard accepted {name}")
+            staged = integration.stage(bridge_paths["authorization"],
+                                       bridge_paths["out"], apply=True)
+            receipt_path = bridge_paths["out"] / "join-receipt.json"
+            receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+            bridge_cases.append({"case": name, "reader_accepted_all": True,
+                "coordinates": {key: records[key]["c"] for key in
+                    ("claim", "baseline_claim", "stage_grant", "stage")},
+                "header_natures": candidate["header_natures"],
+                "candidate_pack": "accepted",
+                "service_stage": "applied" if not staged["replay"] else "replayed",
+                "receipt_sha256": sha(receipt_path),
+                "c80_state": records["reader"].items[records["stage"]["position"]].kind,
+                "receipt_lineage_matches_stream_join": receipt["join"] == bridge_auth["join"]})
+        except ValueError as error:
+            reader_rejected = str(error).startswith("Stream Reader refused")
+            if name == "valid":
+                raise
+            bridge_cases.append({"case": name,
+                "reader_accepted_all": all(records[key]["accepted"] for key in
+                    ("claim", "baseline_claim", "stage_grant", "stage")),
+                "candidate_pack": "not reached" if reader_rejected else "refused",
+                "enforcement_layer": "Stream Reader" if reader_rejected else "candidate Genero Pack",
+                "reason": str(error), "service_stage_called": False,
+                "bay_created": bridge_paths["out"].exists()})
+        finally:
+            stream_temp.cleanup()
+
+assert bridge_cases[0]["candidate_pack"] == "accepted", bridge_cases[0]
+assert bridge_cases[0]["service_stage"] == "applied", bridge_cases[0]
+assert all(case["candidate_pack"] != "accepted" for case in bridge_cases[1:]), bridge_cases
+
 source_commit = subprocess.check_output(
     ["git", "-C", str(MAKE_ROOT), "rev-parse", "HEAD"], text=True).strip()
 result = {"experiment": "make-join-stage-contract-001",
@@ -148,20 +362,24 @@ result = {"experiment": "make-join-stage-contract-001",
     "service": "services.join.integration.stage",
     "valid_case": valid_result,
     "refusals": refusals,
+    "stream_to_make_candidate_bridge": bridge_cases,
     "finding": (
         "MAKE Join stage consumes an exact accepted proposal authorization, "
         "verifies digest/request/proposal hashes, lineage, workspace source "
         "hashes and proposed output hashes, writes a separate bay, and replays "
-        "the same authorization idempotently. Its native authorization is a "
-        "separate service contract; this test does not connect it to a Stream "
-        "c12/c80 record."
+        "the same authorization idempotently. A lab-only candidate Pack guard "
+        "connects exact Stream c10/c12/c80 records to MAKE's native proposal "
+        "authorization and calls the real stage service only on a matching "
+        "synthetic case."
     ),
     "limits": [
         "All actors, IDs, bytes, CSV rows, and directories are synthetic and disposable.",
         "No real research data, Store, reviewer session, production bay, or publication was used.",
-        "No Stream Reader or Genero Pack ran; c12/c80 correlation remains an adapter contract.",
+        "Stream v0.1b Reader and MAKE stage service ran; the candidate Pack guard is test-only and is not production software.",
+        "No Stream-to-MAKE adapter exists in the inspected source; this test supplies a candidate contract but does not integrate deployed systems.",
     ]}
 OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({"experiment": result["experiment"],
     "make_source_commit": source_commit, "valid_case": valid_result,
-    "refusals": refusals, "limits": result["limits"]}, indent=2))
+    "refusals": refusals, "stream_to_make_candidate_bridge": bridge_cases,
+    "limits": result["limits"]}, indent=2))
