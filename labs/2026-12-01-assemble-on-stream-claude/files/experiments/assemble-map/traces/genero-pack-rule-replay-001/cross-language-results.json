@@ -50,6 +50,48 @@
       "replay_verdict": "refuse"
     }
   ],
+  "mutation_outcomes": [
+    {
+      "id": "changed-release-cannot-reuse-invitation",
+      "verdict": "refuse",
+      "reason": "prior-matching-invite-required"
+    },
+    {
+      "id": "changed-invitation-link-refuses",
+      "verdict": "refuse",
+      "reason": "prior-matching-invite-required"
+    },
+    {
+      "id": "changed-operator-cannot-use-grant",
+      "verdict": "refuse",
+      "reason": "prior-scoped-grant-required"
+    },
+    {
+      "id": "changed-grant-holder-refuses",
+      "verdict": "refuse",
+      "reason": "prior-scoped-grant-required"
+    },
+    {
+      "id": "changed-grant-scope-refuses",
+      "verdict": "refuse",
+      "reason": "prior-scoped-grant-required"
+    },
+    {
+      "id": "changed-grant-action-refuses",
+      "verdict": "refuse",
+      "reason": "prior-scoped-grant-required"
+    },
+    {
+      "id": "changed-approval-owner-refuses",
+      "verdict": "refuse",
+      "reason": "prior-exact-release-approval-required"
+    },
+    {
+      "id": "changed-manifest-cannot-reuse-identity",
+      "verdict": "refuse",
+      "reason": "prior-matching-release-identity-required"
+    }
+  ],
   "retrospective_lens": {
     "verdict": "refuse",
     "reason": "prior-exact-release-approval-required",

@@ -168,6 +168,26 @@ for (let i = 0; i < admissions.length; i += 1) {
     replay_verdict: replay.verdict });
 }
 
+const mutationOutcomes = [];
+for (const vector of vectors.mutation_vectors ?? []) {
+  const target = admissions.find(event => event.position === vector.target_position);
+  const mutatedEntry = { ...target };
+  const mutatedHistory = JSON.parse(JSON.stringify(events));
+  const mutation = vector.mutation;
+  if (mutation.scope === "entry") {
+    mutatedEntry[mutation.field] = mutation.value;
+  } else {
+    const source = mutatedHistory.find(event => event.position === mutation.position);
+    source[mutation.field] = mutation.value;
+  }
+  const actual = evaluate(mutatedEntry, mutatedHistory);
+  if (actual.verdict !== vector.expected.verdict ||
+      actual.reason !== vector.expected.reason) {
+    throw new Error(`${vector.id}: expected ${JSON.stringify(vector.expected)}, got ${JSON.stringify(actual)}`);
+  }
+  mutationOutcomes.push({ id: vector.id, verdict: actual.verdict, reason: actual.reason });
+}
+
 const auditHistory = events.filter(event => event.position < 5).map(event =>
   event.kind === "bind" ? { ...event, pack_hash: packFiles.get("packs/genero-system-admission-v2.json") } : event);
 const retrospective = evaluate({ ...admissions[0], position: 5 }, auditHistory);
@@ -181,6 +201,7 @@ const result = {
   pack_schema_validation: "all definitions valid; unknown fields rejected",
   pack_hashes: Object.fromEntries(packFiles),
   outcomes,
+  mutation_outcomes: mutationOutcomes,
   retrospective_lens: retrospective,
   historical_verdict_rewritten: false,
   matches_expected_vectors: true,

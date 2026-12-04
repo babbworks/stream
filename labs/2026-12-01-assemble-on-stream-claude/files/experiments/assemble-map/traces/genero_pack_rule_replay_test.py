@@ -146,6 +146,27 @@ for vector, entry, verdict in zip(vectors["vectors"], admissions, first_evaluati
     expected_delta = "member-added" if verdict["verdict"] == "accept" else "no-change"
     assert expected_delta == expected["projection_delta"]
 
+# Mutations probe whether identity and authority operands are actually bound to
+# their cited prefix records, rather than merely present somewhere in history.
+mutation_outcomes = []
+for vector in vectors.get("mutation_vectors", []):
+    target = next(entry for entry in admissions
+        if entry["position"] == vector["target_position"])
+    mutated_entry = dict(target)
+    mutated_history = json.loads(json.dumps(entries))
+    mutation = vector["mutation"]
+    if mutation["scope"] == "entry":
+        mutated_entry[mutation["field"]] = mutation["value"]
+    else:
+        source = next(item for item in mutated_history
+            if item["position"] == mutation["position"])
+        source[mutation["field"]] = mutation["value"]
+    actual = evaluate(mutated_entry, mutated_history)
+    assert (actual["verdict"], actual["reason"]) == (
+        vector["expected"]["verdict"], vector["expected"]["reason"]), vector["id"]
+    mutation_outcomes.append({"id": vector["id"], "verdict": actual["verdict"],
+        "reason": actual["reason"]})
+
 # A newer Pack can be used for a separate retrospective Lens, but it does not
 # replace the historical verdict computed under the Pack active at position 5.
 audit_entry = {**admissions[0], "position": 5}
@@ -174,6 +195,7 @@ result = {
     "retrospective_lens_under_v2": retrospective_audit,
     "historical_verdict_rewritten": False,
     "conformance_vectors": vectors,
+    "mutation_outcomes": mutation_outcomes,
     "limits": ["Pack BIND sequence is synthetic and not written through the v0.1b Reader",
         "no current Stream Pack runtime evaluates these conditional rules",
         "the trace demonstrates proposed version/prefix semantics, not deployed behavior"],

@@ -971,4 +971,10 @@ The Assemble repository's task register remains the authority for project status
   runtime conformance. The first ESM Ajv import failed in run
   `20261204T103708834193Z`; loading the installed module via `createRequire`
   fixed it. Next test duplicate rules, multiple-Pack conflicts and authority
-  mutations. Reader product architecture remains deferred.
+  mutations. Runs `20261204T104247248487Z` (Python) and
+  `20261204T104258103810Z` (JavaScript) now also exercise eight altered
+  operands: release, manifest, invitation link, grant holder/scope/action,
+  approval owner and operator. Both refuse each altered case. This still does
+  not authenticate record issuers or support multiple simultaneously active
+  Packs; conflict semantics and authority provenance are the next probes.
+  Reader product architecture remains deferred.

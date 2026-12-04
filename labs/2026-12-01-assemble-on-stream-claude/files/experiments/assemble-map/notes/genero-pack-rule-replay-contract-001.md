@@ -122,9 +122,21 @@ the generic Stream Reader. The JavaScript check uses the host's Ajv module; the
 first ESM import attempt failed with module-resolution error in run
 `20261204T103708834193Z`, and the test was corrected to load Ajv through
 `createRequire`. The next step is to define duplicate-rule and multiple-Pack
-conflict semantics (including supersession constraints) and add vectors for
-operand mutations and authority changes before treating this as a reusable
-Genero Pack contract.
+conflict semantics (including supersession constraints) before treating this
+as a reusable Genero Pack contract.
+
+The shared vectors now also mutate the admission's release, manifest and
+invitation link, the grant's holder, scope and action, and the approval owner.
+Both candidate evaluators refuse all eight altered cases for the corresponding
+missing or mismatched evidence. This makes the relational claim concrete:
+changing a linked operand breaks the composition even when the other records
+remain in the prefix. It does not authenticate who wrote those records or prove
+that a coordinate-12 grant is genuine; issuer/authority provenance and
+revocation remain open contract work. The evaluator also has only one active
+Pack slot, so distinct Packs bound for the same system could overwrite one
+another in this prototype. Define whether active Packs compose conjunctively
+and how rule-ID collisions are handled before extending the evaluator to
+multiple Packs.
 
 ## Limits and next probe
 
@@ -150,4 +162,5 @@ version dispatch.
 The current Stream implementation does not run the versioned predicate or
 compare a dry-run with submission. Keep any future interface proposal separate
 from this validated pure-model result, and keep every record's six fixed header
-bits and phase separate.
+bits and phase separate. Next probe Pack collisions and authority provenance;
+Reader product architecture remains deferred.
