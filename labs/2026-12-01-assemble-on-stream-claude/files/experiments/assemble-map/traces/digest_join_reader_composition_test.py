@@ -20,6 +20,7 @@ WRITER = "service:make-writer"
 PLAN_SERVICE = "service:promotion-plan-builder"
 JOIN = "service:join"
 STORE = "service:store"
+PUBLISH = "service:publish"
 REVIEWER = "unix:test-host:4242:reviewer"
 WORKER = "agent:researcher"
 MACH_MONITOR = "service:mach-process-monitor"
@@ -124,6 +125,7 @@ with tempfile.TemporaryDirectory() as tmp:
         root_grant(log, PLAN_SERVICE, LOG_ID, ["record"]),
         root_grant(log, JOIN, LOG_ID, ["record"]),
         root_grant(log, STORE, LOG_ID, ["record"]),
+        root_grant(log, PUBLISH, LOG_ID, ["record"]),
         root_grant(log, REVIEWER, LOG_ID, ["record"]),
         root_grant(log, WRITER, ROOT_ACTOR, ["record"]),
         root_grant(log, WRITER, REVIEWER, ["record"]),
@@ -647,6 +649,56 @@ with tempfile.TemporaryDirectory() as tmp:
         ("thing:store-standing", "property:current-promotion"))
     assert final_register == new_standing
 
+    # Publish boundary: bind private lineage to the sanitized edition and the
+    # exact rendered outputs. This models evidence only; it does not release.
+    public_manifest = {
+        "schema": 1, "join_id": join_id, "dispatch_id": dispatch_id,
+        "digest_id": digest_id, "proposal_sha256": proposal_hash,
+        "scope_sha256": sha("public scope"), "state": "unpublished",
+        "records": [{"id": "EVT-1", "review_state": "A",
+            "publish_status": "eligible", "public_copy": "Approved copy",
+            "source_urls": ["https://example.invalid/source"]}],
+    }
+    public_manifest_hash = sha(public_manifest)
+    channel_receipt = {
+        "state": "unpublished", "edition_manifest_sha256": public_manifest_hash,
+        "baseline_commit": "publish-baseline", "renderer_sha256": sha("renderer"),
+        "outputs": [{"path": "index.html", "sha256": sha("rendered output")}],
+    }
+    channel_receipt_hash = sha(channel_receipt)
+    publication_evidence = {
+        "schema": 1, "s1_plan_sha256": s1_plan_hash,
+        "source_provenance_sha256": transform_envelope_hash,
+        "row_lineage": output_writes[0]["row_lineage"],
+        "input_grade_vector": per_file_grades,
+        "edition_manifest_sha256": public_manifest_hash,
+        "channel_receipt_sha256": channel_receipt_hash,
+        "output_hashes": channel_receipt["outputs"],
+    }
+    publication_evidence_hash = sha(publication_evidence)
+    publish_journal = append(log, "publish-reports-unpublished-evidence-c66", {
+        "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": PUBLISH,
+        "for": PUBLISH, "s": "thing:publication-build-1",
+        "o": "property:publication-evidence-sha256", "k": "kind:sha256",
+        "m": publication_evidence_hash, "src": PUBLISH})
+    publish_fact = append(log, "publish-asserts-unpublished-evidence-hash-c2", {
+        "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": PUBLISH,
+        "for": PUBLISH, "s": "thing:publication-build-1",
+        "o": "property:publication-evidence-sha256", "k": "kind:sha256",
+        "m": publication_evidence_hash,
+        "ev": {"records": [publish_journal["position"]]}})
+    assert publish_journal["accepted"] and publish_journal["c"] == 66, publish_journal
+    assert publish_fact["accepted"] and publish_fact["c"] == 2, publish_fact
+    assert publish_fact["c"] ^ publish_journal["c"] == 64
+    assert nature(publish_journal["c"]) == nature(66)
+    assert nature(publish_fact["c"]) == nature(2)
+    assert public_manifest["state"] == channel_receipt["state"] == "unpublished"
+    assert not any("grade" in row or "provenance" in row
+                   for row in public_manifest["records"])
+    # These records attest to generated evidence, not permission to release.
+    assert not log.reader()[0].members["auth"].get(
+        "thing:publication-build-1", {}).get("public:release")
+
     expected = {
         2: ("frame", "sign", "fact", "self", "is", "into"),
         3: ("frame", "sign", "fact", "self", "is", "out of"),
@@ -664,7 +716,8 @@ with tempfile.TemporaryDirectory() as tmp:
         capture, correlation_journal, proposal_journal,
         correlation_fact, digest_fact, digest_journal, digest_review,
         *[r for r in (request_fact, proposal_fact, baseline_fact) if r["accepted"]],
-        *j1_rows, stage_effect, standing0, s1_plan_record, *s1_review_rows, *s1_effects]
+        *j1_rows, stage_effect, standing0, s1_plan_record, *s1_review_rows,
+        *s1_effects, publish_journal, publish_fact]
     for row in checked_rows:
         if row.get("c") in expected:
             assert tuple(row["nature"][key] for key in ("F", "S", "M", "O", "R", "D")) == expected[row["c"]], row
@@ -744,6 +797,18 @@ with tempfile.TemporaryDirectory() as tmp:
               "plan_hash_changes_if_proposal_changes": sha(changed_s1_plan) != s1_plan_hash,
               "final_current_promotion_hash": final_register,
               "effects": s1_effects},
+        "publish_candidate": {
+            "public_manifest": public_manifest,
+            "channel_receipt": channel_receipt,
+            "private_lineage_envelope": publication_evidence,
+            "private_envelope_sha256": publication_evidence_hash,
+            "c66_c2": {"c66": publish_journal, "c2": publish_fact,
+                       "xor": publish_fact["c"] ^ publish_journal["c"]},
+            "release_authorized": False,
+            "status_axes": {"provenance_grade": "per-input vector in private envelope",
+                "evidence_review": "A/E/D per record", "editorial_eligibility": "publish_status",
+                "publication_lifecycle": "unpublished; no release action modeled"},
+        },
         "c10_cannot_cite_c66": digest_review_bad,
         "c66_cannot_records_link_c64": c66_records_c64,
         "c10_cites_c2_manifest_fact": digest_review,
