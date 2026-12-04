@@ -90,7 +90,7 @@ meaning. A coordinate alone does not authorize or validate an Assemble act.
   separate isolated stage. Pack rules must preserve human record review and
   must not turn proposal acceptance into production authority.
 
-## C-S1 — promote a staged change into production
+## C-S1 — promote an accepted Join into production (staging optional)
 
 - **Sequence:** GRANT c12 authorizes promotion; JOIN c72
   (world/sign/fact/other/in/into) maps to the production membership effect;

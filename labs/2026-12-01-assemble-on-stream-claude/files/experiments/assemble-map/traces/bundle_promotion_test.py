@@ -80,8 +80,9 @@ bundle_records.append(rec('supersede-composition',3,bundle_old,bundle_new,
 # authoritative; CSV/git exports follow and can be left pending for `sync`.
 baseline = {'database':'db-v1','csv':'csv-v1','git':'git-v1'}
 proposal = {'database':'db-v2','csv':'csv-v2','git':'git-v2'}
-stage_receipt, promotion_id = 'receipt:stage-7', 'promotion:prod-3'
-assert stage_receipt != promotion_id
+promotion_id = 'promotion:prod-3'  # generated after commit; never a grant operand
+promotion_plan_hash = hash_json({'proposal': hash_json(proposal), 'baseline': hash_json(baseline),
+                                'ordered_joins': ['JN-EXAMPLE']})
 
 
 def sync(stores, state):
@@ -117,12 +118,12 @@ assert state_done == 'done' and synced == proposal
 assert before_stores == {'database':'db-v1','csv':'csv-v1','git':'git-v1'}
 
 promotion_records = [
-    rec('grant-promotion',12,'owner:root','bay:bay7',
-        {'action':'promote','stage_receipt':stage_receipt,
-         'promotion_id':promotion_id,'plan_sha256':hash_json(proposal),
+    rec('grant-promotion',12,'owner:root','promotion-plan:'+promotion_plan_hash,
+        {'action':'promote','plan_sha256':promotion_plan_hash,
+         'baseline_sha256':hash_json(baseline),'ordered_joins':['JN-EXAMPLE'],
          'reviewer':'owner:typed-name-unverified','stores':['database','csv','git']}),
-    rec('join-production',72,'bay:bay7','store:owning',
-        {'stage_receipt':stage_receipt,'promotion_id':promotion_id,
+    rec('join-production',72,'JN-EXAMPLE','store:owning',
+        {'promotion_id':promotion_id,'plan_sha256':promotion_plan_hash,
          'proposal_hash':hash_json(proposal),'database_state':'db-v2',
          'export_state':'done'}),
     rec('supersede-old-standing',3,'store:owning','store:owning',
@@ -144,7 +145,9 @@ results = {
         'whole_document_hash':order_sensitive,'counterfactual_sorted_members_hash':unordered_hash,
     },
     'S1':{
-        'promotion_id_distinct_from_stage_receipt':True,
+        'grant_binds_plan_baseline_and_ordered_join':promotion_records[0]['evidence']['plan_sha256']==promotion_plan_hash,
+        'stage_receipt_not_required_by_current_make_path':True,
+        'promotion_id_is_result_only':'promotion_id' not in promotion_records[0]['evidence'],
         'failure_before_database_commit_leaves_no_changes':True,
         'crash_after_database_commit_leaves_recoverable_pending_exports':True,
         'sync_completes_exports_and_git_idempotently':True,
@@ -160,6 +163,6 @@ body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-seri
 <p class="note"><b>Synthetic record and service-harness test.</b> It does not run a Stream reader or prove distributed transaction guarantees.</p>
 <section><h2>B1 · Bundle composition hash</h2><table><tr><th>Probe</th><th>Result</th><th>Interpretation</th></tr><tr><td>Same full document</td><td class="pass">Stable</td><td>The source canonical JSON hash covers the whole composition document, including ordered member snapshots, references and framing fields.</td></tr><tr><td>Add a member</td><td class="pass">Hash changes</td><td>Membership is part of the composed document hash.</td></tr><tr><td>Duplicate a member</td><td class="pass">Refused</td><td>Preparation rejects repeated question IDs.</td></tr><tr><td>Reverse member order</td><td class="pass">Hash changes; review stale</td><td>Composition preserves submitted order. The suggestion planner sorts its proposed list before composition; it is a separate stage.</td></tr></table></section>
 <section><h2>S1 · Promotion and recoverable exports</h2><table><tr><th>Probe</th><th>Result</th><th>Limit</th></tr><tr><td>Failure before database commit</td><td class="pass">No changes</td><td>Model of the documented SQLite transaction boundary.</td></tr><tr><td>Crash after database commit</td><td class="pass">Export state pending</td><td>Plan 29 specifies status and idempotent store sync to complete CSV and git.</td></tr><tr><td>Successful sync</td><td class="pass">Database, CSV and git align</td><td>In-memory model only; it does not run store sync.</td></tr><tr><td>Rollback</td><td class="open">Not run here</td><td>Plan 29 specifies latest-only rollback and records AT9 pass on a rehearsal clone.</td></tr></table></section>
-<p>Record forms use CREATE c2 + ADMIT c8 per member + SUPERSEDE c3 for B1, and GRANT c12 + JOIN c72 + SUPERSEDE c3 for S1. Phase is separate and unassigned here.</p></main></html>'''
+<p>Record forms use CREATE c2 + ADMIT c8 per member + SUPERSEDE c3 for B1, and GRANT c12 scoped to the exact promotion plan/baseline/order + JOIN c72 + SUPERSEDE c3 for S1. MAKE promotion does not require a c80 stage receipt; phase is separate and unassigned here.</p></main></html>'''
 (ROOT.parent/'view'/'bundle-promotion.html').write_text(page,encoding='utf-8')
 print(json.dumps(results,indent=2))

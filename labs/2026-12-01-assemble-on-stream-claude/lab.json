@@ -152,6 +152,18 @@
       "how": "changes"
     },
     {
+      "ref": "file:experiments/assemble-map/view/stage-promotion.html",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/stage-promotion-composition-001.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/stage_promotion_composition_test.py",
+      "how": "tests"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -368,6 +380,16 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/gaps-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/gaps-source-reconcile-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/gaps-source-reconcile-001/results.json",
       "how": "changes",
       "auto": true
     },
@@ -897,16 +919,8 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/view/stage-promotion.html",
-      "how": "demonstrates"
-    },
-    {
-      "ref": "file:experiments/assemble-map/notes/stage-promotion-composition-001.md",
+      "ref": "file:experiments/assemble-map/notes/s1-stage-scope-reconciliation-001.md",
       "how": "changes"
-    },
-    {
-      "ref": "file:experiments/assemble-map/traces/stage_promotion_composition_test.py",
-      "how": "tests"
     }
   ]
 }

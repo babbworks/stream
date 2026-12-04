@@ -71,7 +71,8 @@ The test models exception cleanup and atomic-rename boundaries; it does not
 fault-inject MAKE. An abrupt kill can leave an unexposed `.join-*` temporary
 directory because Python `finally` cleanup is not guaranteed after SIGKILL;
 stale-temp discovery/cleanup policy is not specified in this source review.
-The next useful case is to carry the receipt's exact output hashes and
-authorization identity into S1's reviewed promotion plan, then test whether a
-stale or altered bay is refused before any Store transaction. Keep c72/c3
-post-commit reporting distinct from the c80 staging receipt.
+The next useful case is to keep the c80 receipt as optional review evidence
+and compare it with MAKE's direct S1 plan path. If a Genero Pack requires
+stage-before-promotion, that is an explicit stricter contract; it must not be
+inferred from current `store promote` inputs. Keep c72/c3 post-commit reporting
+distinct from the c80 staging receipt.

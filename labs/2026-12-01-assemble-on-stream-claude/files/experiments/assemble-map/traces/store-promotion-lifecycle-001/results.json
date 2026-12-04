@@ -16,7 +16,7 @@
     "changed_plan_is_conflict": true
   },
   "protocol_candidate": [
-    "Bind c12 to the exact stage receipt, approved plan hash and baseline; Store creates its numeric promotion ID inside the transaction and returns it as result evidence.",
+    "Bind c12 to the exact approved promotion plan, starting Store baseline, ordered Join IDs and proposal hashes; a stage receipt is optional context and is not consumed by MAKE store promote. Store creates its numeric promotion ID inside the transaction and returns it as result evidence.",
     "Treat the Store database commit as the effect boundary; c72 reports the committed membership result, while export synchronization remains separate service state.",
     "Append c72 then c3 as one log batch after the commit; Stream cannot make the external Store transaction atomic.",
     "On a missing report, reconcile against Store promotion history by the generated promotion ID or Join identity before retrying.",
@@ -33,40 +33,35 @@
       "store_effect": "none",
       "stream_positions": "c12 only",
       "recovery": "no report; no Store history entry",
-      "promotion_id": "promotion:demo-001",
-      "stage_receipt": "receipt:stage-demo-001"
+      "promotion_id": "promotion:demo-001"
     },
     {
       "scenario": "DB commit then crash before Stream batch",
       "store_effect": "committed; exports pending",
       "stream_positions": "c12 only until reconciliation",
       "recovery": "query stable promotion ID, verify plan/result, append c72 then c3 once, run export sync",
-      "promotion_id": "promotion:demo-001",
-      "stage_receipt": "receipt:stage-demo-001"
+      "promotion_id": "promotion:demo-001"
     },
     {
       "scenario": "first line of Stream batch persists, then crash",
       "store_effect": "committed; exports pending",
       "stream_positions": "c12 \u2192 c72; c3 absent in the illustrative shared log",
       "recovery": "reopen and inspect by promotion ID; verify the present c72, append only missing c3, then sync",
-      "promotion_id": "promotion:demo-001",
-      "stage_receipt": "receipt:stage-demo-001"
+      "promotion_id": "promotion:demo-001"
     },
     {
       "scenario": "Stream batch then crash before export sync",
       "store_effect": "committed; exports pending",
       "stream_positions": "c12 \u2192 c72 \u2192 c3",
       "recovery": "idempotent store sync; no duplicate Stream records",
-      "promotion_id": "promotion:demo-001",
-      "stage_receipt": "receipt:stage-demo-001"
+      "promotion_id": "promotion:demo-001"
     },
     {
       "scenario": "same promotion retried after reconciliation",
       "store_effect": "adapter returns the recorded outcome; no re-apply",
       "stream_positions": "c12 \u2192 c72 \u2192 c3 once",
       "recovery": "same promotion ID and plan replay; changed plan/result is conflict",
-      "promotion_id": "promotion:demo-001",
-      "stage_receipt": "receipt:stage-demo-001"
+      "promotion_id": "promotion:demo-001"
     }
   ]
 }

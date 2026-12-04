@@ -73,6 +73,9 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/join-promotion-batch-001.md,demonstrates
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/join-stage-recovery-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/promotion-stage-independence-001.md,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/stage-promotion.html,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/stage-promotion-composition-001.md,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/stage_promotion_composition_test.py,tests
 2026-12-01-assemble-on-stream-claude,file:design/register/authors.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/join-promotion-batch-001.md,changes
@@ -117,6 +120,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/external_effect_retry_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps-source-reconcile-001/records.jsonl,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps-source-reconcile-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gaps_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gateway-001/assemble-gateway.log,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gateway-001/assemble-gateway.log.policy.json,changes
@@ -222,9 +227,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/README.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/index.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/serve.py,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/stage-promotion.html,demonstrates
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/stage-promotion-composition-001.md,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/stage_promotion_composition_test.py,tests
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/s1-stage-scope-reconciliation-001.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/HARDENING.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/README.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/tests/test_laws.py,changes

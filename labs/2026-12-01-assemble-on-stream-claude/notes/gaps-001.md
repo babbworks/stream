@@ -333,3 +333,18 @@ confirmation that the reading matches the Assemble act, and each needs
 its Pack rule written before it can be claimed to run. The test
 `experiments/assemble-map/traces/gaps_test.py` checks the compositions'
 coordinate contrasts and record structure.
+
+## S1 source reconciliation (2026-12-04)
+
+The owner-confirmed c12 → c72 → c3 relationship remains. The earlier Gap 5
+text scopes c12 to a stage receipt, reflecting A-084's proposed “promote a
+staged Bay” act. Current MAKE `assembly.promote.build_plan` and `plan_join`,
+however, promote accepted Join proposals directly against the Store snapshot;
+they do not accept or validate a bay receipt. The stage-receipt scope is
+therefore a stricter Genero/Pack option, not a requirement of the implemented
+MAKE `store promote` path. For source compatibility, scope c12 to the exact
+promotion plan, baseline and ordered Join/proposal hashes; keep the generated
+promotion ID in post-commit evidence. If the owner intends staging to be
+mandatory, that policy needs an explicit MAKE/Genero service gate. See the
+later source-grounded reconciliation note in
+`../files/experiments/assemble-map/notes/s1-stage-scope-reconciliation-001.md`.

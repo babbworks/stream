@@ -761,3 +761,19 @@ mutation or establish a broader storage threat model.
 All mappings beyond the six confirmed compositions remain candidates. No
 production authority, topology, service migration, or Reader architecture is
 chosen here.
+
+## S1 scope reconciliation (2026-12-04)
+
+Earlier full-cycle passages in this note bind S1's c12 to a c80 stage receipt.
+That is a stricter Genero contract variant. Source review of MAKE's current
+`assembly.promote.build_plan` and `plan_join` shows that `store promote` reads
+accepted Join proposals against the Store snapshot and has no bay or stage
+receipt input. The implementation-compatible S1 grant candidate binds the
+exact promotion plan hash, Store baseline, and ordered Join/proposal hashes;
+the Store-generated promotion ID appears only after commit. The owner-confirmed
+coordinate relationship c12→c72→c3 is unchanged. A requirement that J1 c80
+must precede S1 is a separate Pack/service-policy choice that would add a gate
+to current MAKE behavior. The two alternatives are compared in
+`files/experiments/assemble-map/notes/stage-promotion-composition-001.md`; the
+current-source reconciliation is in
+`files/experiments/assemble-map/notes/s1-stage-scope-reconciliation-001.md`.

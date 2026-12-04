@@ -147,7 +147,9 @@ What would Assemble's services record in Stream logs, how much would that be, wh
   Digest → Join fixture now shows that accepted Digest enables only a
   hash-bound proposal-only request; the separate J1 c10+c12 composition binds
   the exact proposal and baseline and authorizes isolated-bay staging. Reusing
-  that stage grant for S1 production Store promotion is refused. Seven
+  that stage grant for S1 production Store promotion is refused because its
+  action scope is staging; S1 has a separate c12 scoped to its promotion plan.
+  Current MAKE does not require a c80 receipt before S1. Seven
   mutation/refusal cases; updated evidence `20261203T054035790210Z` (prior
   corrected pass `20261203T053649259116Z`; earlier five-case pass
   `20261203T052854324541Z`). Phase is displayed separately from the position
@@ -420,8 +422,28 @@ The Assemble repository's task register remains the authority for project status
   `20261204T034830323460Z` caught a path-local comparison and an operand
   assertion error. Read the [HTML comparison](files/experiments/assemble-map/view/stage-promotion.html)
   and [source-grounded note](files/experiments/assemble-map/notes/stage-promotion-composition-001.md).
-- Next: carry an ordered multi-Join promotion plan across partial commit and
-  lost-report recovery, with fresh remainder authority bound to the updated
-  Store predecessor state. Keep stage optional and distinct, and retain the
-  c12/c72/c3 coordinate natures exactly. Reader and View architecture remains
-  deferred until this composition corpus is complete.
+- Source reconciliation now checks the implementation path in
+  `assembly/promote.py` and `docs/store.md`: `store promote` can build and apply
+  an S1 plan directly from accepted Join proposals and the current Store
+  snapshot. It does not consume a J1 bay, stage receipt, authorization hash, or
+  staged-output hash. The S1 c12 candidate consequently binds the exact plan,
+  baseline, ordered Join IDs, and proposal hashes; the Store-generated
+  promotion ID is result-only. J1 c80 remains separately guarded and optional
+  unless a future Genero contract deliberately makes staging a prerequisite.
+  Earlier stage-bound S1 fixtures are retained as historical stricter variants
+  and reconciled in `notes/s1-stage-scope-reconciliation-001.md`.
+- Refreshed the single-promotion lifecycle, full Genero cycle, Digest→Join
+  composition, gap reconciliation, direct-versus-staged bundle comparison,
+  and generated composition catalogue. The focused runs pass at
+  `20261204T035903940611Z`, `20261204T035916723752Z`,
+  `20261204T035929022941Z`, `20261204T040002870186Z`,
+  `20261204T040015556439Z`, and `20261204T040026411200Z`. The full-cycle
+  assertion verifies that c12 has no stage-receipt operand and that the
+  generated promotion ID appears only in post-commit c72/c3 reports. The first
+  gap rerun failed because its output directory already existed; its evidence
+  remains recorded at `20261204T035940949658Z`.
+- Next: compose ordered multi-Join promotion through partial commit, lost
+  report recovery, and fresh remainder authority bound to the updated Store
+  predecessor state. Keep optional J1 staging independent and preserve exact
+  position natures. Reader and View architecture remains deferred until this
+  composition corpus is complete.

@@ -113,13 +113,13 @@ def stage(proposal_hash, baseline_hash, grant):
             "baseline_sha256": baseline_hash, "store_write": False}
 
 
-def production_store_write(stage_receipt, promotion_grant):
-    # Production promotion is S1 and needs its own authorization, scoped to the
-    # exact stage receipt/plan/baseline; J1 staging permission cannot be reused.
+def production_store_write(plan_hash, promotion_grant):
+    # MAKE's S1 path consumes an accepted Join and exact Store plan; it does
+    # not require the optional J1 bay receipt. Stage authority remains separate.
     if not promotion_grant or promotion_grant.get("action") != "promote-to-store":
         raise ValueError("production Store write requires a separate S1 grant")
-    if promotion_grant.get("stage_receipt") != stage_receipt:
-        raise ValueError("S1 grant must bind the exact stage receipt")
+    if promotion_grant.get("plan_sha256") != plan_hash:
+        raise ValueError("S1 grant must bind the exact promotion plan")
     return True
 
 
@@ -169,6 +169,10 @@ stage_grant = grant_stage(
     grantee_owner="service:join", action="stage")
 stage_result = stage(proposal["proposal_sha256"], proposal["baseline_sha256"],
                      stage_grant)
+promotion_plan_hash = "sha256:promotion-plan-1"
+direct_promotion_authorized = production_store_write(
+    promotion_plan_hash,
+    {"action": "promote-to-store", "plan_sha256": promotion_plan_hash})
 
 refusals = []
 for label, call, expected in [
@@ -185,7 +189,7 @@ for label, call, expected in [
         proposal["proposal_sha256"], "sha256:other-baseline", stage_grant),
      "does not match"),
     ("reuse stage grant for production", lambda: production_store_write(
-        "stage-receipt:1", {"action": "stage", "stage_receipt": "stage-receipt:1"}),
+        "plan:1", {"action": "stage", "stage_receipt": "stage-receipt:1"}),
      "separate S1 grant"),
     ("missing recorder log grant", lambda: require_record_rights(
         writer, reviewer, log_id, [record_for_grant], root_set),
@@ -222,13 +226,14 @@ summary = {
          "evidence": r["evidence"]} for r in records],
     "stage_result": stage_result,
     "production_store_write": "not authorized or performed",
+    "direct_s1_grant_shape_passes_without_stage_receipt": direct_promotion_authorized,
     "separate_s1_grant_required": True,
     "refusal_count": len(refusals), "refusals": refusals,
     "findings": [
         "Digest acceptance produces a hash-bound proposal-only Join request; it is not the later J1 proposal review.",
         "A non-root service recorder acting for the authenticated reviewer first needs separate c12 log-write (709) and record-for (706) authority.",
         "J1 c10 ATTEST and its c12 GRANT are distinct positions with their full bit-defined natures; the stage grant binds proposal and baseline hashes and is separate from the two recorder grants.",
-        "J1 c12 permits only isolated-bay staging in this contract; production Store promotion is S1 and requires a separate c12 scope/grant.",
+        "J1 c12 permits only isolated-bay staging in this contract; production Store promotion is S1 and requires a separate c12 scope/grant bound to its plan, without requiring a stage receipt in MAKE's current path.",
         "The proposal's planned writes remain proposals; no writes are executed by this fixture.",
         "Phase is kept separate from F/S/M/O/R/D; discrete c10 claims and c12 grants carry proposed instant phase, not an assigned Stream implementation value."
     ]

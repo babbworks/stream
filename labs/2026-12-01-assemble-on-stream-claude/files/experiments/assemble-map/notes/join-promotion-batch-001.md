@@ -73,10 +73,14 @@ Store metadata later changes it to `done`, and the source row does not retain
 an immutable “at commit” field. The batch probe therefore omits mutable export
 status from c72 and keeps export synchronization separate.
 
-The single-Join fixture is now aligned on the ID boundary as well: c12 binds
-the stage receipt, plan hash and baseline; the Store-generated promotion ID
-appears only in the post-commit c72/c3 evidence. Corrected rerun:
-`20261204T033453051048Z`.
+The single-Join fixture is aligned on the generated-ID boundary: the Store-
+generated promotion ID appears only in post-commit c72/c3 evidence. Its earlier
+stage-receipt scope was a stricter Genero candidate, not a MAKE requirement.
+Later source review established that `store promote` consumes the accepted
+Join proposal and Store plan directly; c12 should bind that exact plan,
+baseline, and ordered proposal set. See
+`promotion-stage-independence-001.md` and `stage-promotion-composition-001.md`.
+Corrected lifecycle rerun: `20261204T033453051048Z`.
 
 Evidence: initial pass `20261204T032906381219Z`; separate stale-plan and
 in-transaction baseline checks rerun `20261204T033442211940Z`. The prior failed fixture attempts are

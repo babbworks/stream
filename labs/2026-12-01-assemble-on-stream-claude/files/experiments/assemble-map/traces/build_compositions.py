@@ -35,9 +35,9 @@ GROUPS=[
   ('2','scoped stage permission',12,'Grant scope names proposal hash and baseline hash.'),
   ('domain','commit guard',None,'Join checks current baseline at commit; this is service logic, not a coordinate law.')],
   'reference/make/docs/regional-routing.md; notes/gaps-001.md#Gap-4'),
- ('C-S1','S1','Confirmed composition','Promote staged changes to production',[
-  ('1','promotion grant',12,'Owner scopes permission to stage receipt and distinct promotion id.'),
-  ('2','join into owning store',72,'Accepted changes become members of the owning store.'),
+ ('C-S1','S1','Confirmed composition','Promote accepted Join(s) to the owning Store (staging optional)',[
+  ('1','promotion grant',12,'Owner scopes permission to the exact promotion plan, starting Store baseline, ordered Join IDs and proposal hashes; promotion ID is generated after commit.'),
+  ('2','join into owning store',72,'Accepted changes become members of the owning store; MAKE can promote an accepted Join without consuming a J1 bay receipt.'),
   ('3','supersede prior production standing',3,'Old standing remains available for recovery.'),
   ('domain','cross-store protocol',None,'Atomicity across stores, receipts and draft-id mapping is a domain protocol, not a kernel guarantee.')],
   'reference/machine-plans/plans/29-store-promote-design.md; notes/gaps-001.md#Gap-5'),

@@ -135,8 +135,12 @@ changed_publish_payload_conflicts = (
 delivery = {"id": "delivery:regional-1", "artifact_hash": artifact["bytes_hash"],
             "destination": release["destination"], "request_id": release["request_id"],
             "receipt_id": recovered_provider_receipt["provider_ref"]}
-promotion = {"id": "promotion:regional-1", "stage_receipt": stage_receipt["id"],
-             "plan_hash": fingerprint(proposal), "baseline_hash": proposal["baseline_hash"],
+promotion = {"id": "promotion:regional-1",
+             "plan_hash": fingerprint({"join": proposal["id"],
+                                       "proposal_hash": fingerprint(proposal),
+                                       "baseline_hash": proposal["baseline_hash"],
+                                       "ordered_joins": [proposal["id"]]}),
+             "baseline_hash": proposal["baseline_hash"],
              "result_hash": fingerprint({"store": "production:regional",
                                          "proposal_hash": fingerprint(proposal)})}
 store_history = {promotion["id"]: {"plan_hash": promotion["plan_hash"],
@@ -145,8 +149,7 @@ store_history = {promotion["id"]: {"plan_hash": promotion["plan_hash"],
                                    "status": "database-committed"}}
 promotion_report_rows = [
     entry("promotion membership result report", 72, "production:regional",
-          {"stage_receipt": promotion["stage_receipt"],
-           "promotion_id": promotion["id"], "plan_hash": promotion["plan_hash"],
+          {"promotion_id": promotion["id"], "plan_hash": promotion["plan_hash"],
            "baseline_hash": promotion["baseline_hash"]},
           {"database_hash": promotion["result_hash"], "export_state": "pending"}),
     entry("replace prior production standing", 3, "production:regional",
@@ -244,10 +247,10 @@ trace = [
     entry("isolated Join stage", 80, proposal["id"],
           {"proposal_hash": fingerprint(proposal), "baseline_hash": proposal["baseline_hash"]},
           {"stage_receipt": stage_receipt["id"]}),
-    entry("promotion permission", 12, promotion["id"],
-          {"stage_receipt": promotion["stage_receipt"],
-           "plan_hash": promotion["plan_hash"], "baseline_hash": promotion["baseline_hash"]},
-          {"promotion_id": promotion["id"]}),
+    entry("promotion permission", 12, "promotion-plan:" + promotion["plan_hash"],
+          {"plan_hash": promotion["plan_hash"], "baseline_hash": promotion["baseline_hash"],
+           "join_id": proposal["id"], "proposal_hash": fingerprint(proposal)},
+          {"ordered_joins": [proposal["id"]]}),
     {"stage": "Store database effect committed before Stream report", "coordinate": None,
      "phase": None,
      "operands": {"promotion_id": promotion["id"], "plan_hash": promotion["plan_hash"],
@@ -501,6 +504,20 @@ valid_join = (proposal["baseline_hash"] == stage_receipt["baseline_hash"] and
               not stage_receipt["production_membership_changed"] and
               digest_review["digest_hash"] == proposal["digest_hash"])
 stale_join_refused = proposal["baseline_hash"] != "sha256:other-baseline"
+promotion_scope_valid_without_stage = (
+    promotion["plan_hash"] == fingerprint({"join": proposal["id"],
+                                           "proposal_hash": fingerprint(proposal),
+                                           "baseline_hash": proposal["baseline_hash"],
+                                           "ordered_joins": [proposal["id"]]}) and
+    promotion["baseline_hash"] == proposal["baseline_hash"] and
+    promotion["id"] not in (stage_receipt.get("id"),) and
+    "stage_receipt" not in next(row for row in trace
+                                if row["stage"] == "promotion permission")["evidence"] and
+    all("stage_receipt" not in row["operands"] and
+        "stage_receipt" not in row["evidence"] and
+        promotion["id"] in (row["operands"].get("promotion_id"),
+                             row["evidence"].get("promotion_id"))
+        for row in recovered_promotion_reports))
 valid_delivery = (release["artifact_hash"] == delivery["artifact_hash"] and
                   release["destination"] == delivery["destination"] and
                   release["request_id"] == delivery["request_id"])
@@ -542,6 +559,7 @@ require(valid_digest_receipt and wrong_run_digest_refused and tampered_return_re
         review_not_truth_claim,
         "Digest receipt and review must bind exact run/content without claiming factual truth")
 require(valid_join and stale_join_refused, "Join stage must bind proposal and baseline")
+require(promotion_scope_valid_without_stage, "S1 scope must bind its exact plan and baseline without requiring J1 stage evidence")
 require(valid_delivery and wrong_destination_refused and wrong_request_refused,
         "delivery receipt must bind artifact, destination, and request")
 require(valid_publish_recovery and receipt_flows_to_arrival_and_ack,
@@ -600,6 +618,7 @@ results = {
         "digest_review_is_not_a_factual_truth_claim": review_not_truth_claim,
         "stage_binds_proposal_and_baseline": valid_join,
         "stale_join_baseline_refused": stale_join_refused,
+        "promotion_binds_plan_and_baseline_without_stage_receipt": promotion_scope_valid_without_stage,
         "delivery_binds_artifact_destination_and_request": valid_delivery,
         "wrong_destination_refused": wrong_destination_refused,
         "wrong_request_refused": wrong_request_refused,

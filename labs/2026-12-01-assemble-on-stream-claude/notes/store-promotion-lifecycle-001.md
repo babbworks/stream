@@ -46,14 +46,16 @@ layout guarantees ordering, access or durability.
 
 ## Candidate adapter protocol
 
-1. Record c12 permission bound to stage receipt, distinct promotion ID, exact
-   plan hash and baseline.
+1. Record c12 permission bound to the exact promotion plan, starting Store
+   baseline, ordered Join IDs and proposal hashes. A c80 receipt may be
+   retained as optional context but is not a `store promote` input; the
+   Store-generated promotion ID is result evidence, never a grant operand.
 2. Let the Store service perform its transaction and create its promotion
    history. The database is the membership authority in this source design.
 3. After commit, submit c72 then c3 as one Stream batch. c72 describes the
-   committed membership and includes Store export status; c72 does not perform
-   the database write. The Python file writer does not establish that the
-   batch is durable atomically.
+   committed membership and may carry commit-time export context; it does not
+   perform the database write or report mutable current export status. The
+   Python file writer does not establish that the batch is durable atomically.
 4. After restart, query Store history by promotion ID, verify every present
    member against the same plan/result, and append only missing members. A
    changed plan or conflicting existing member under the same ID is a conflict.
@@ -65,6 +67,8 @@ commit-before-report recovery, c72-only prefix repair, pending exports after
 report, repeated sync and repeated reconciliation. Runs
 `20261203T021953616561Z` and `20261203T022031246063Z` passed for the Store
 lifecycle trace; `20261203T022027045991Z` passed for the paired topology trace.
+The source-aligned direct-S1 rerun, with no stage-receipt prerequisite and no
+promotion-ID grant operand, passed `20261204T035903940611Z`.
 It does not prove that the Store API exposes the required stable lookup, that a
 production Stream store provides atomic or durable append, that concurrent
 append is safe, or that a real adapter authenticates the approver.

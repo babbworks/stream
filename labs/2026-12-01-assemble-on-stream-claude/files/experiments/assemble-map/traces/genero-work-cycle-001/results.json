@@ -54,6 +54,7 @@
     "digest_review_is_not_a_factual_truth_claim": true,
     "stage_binds_proposal_and_baseline": true,
     "stale_join_baseline_refused": true,
+    "promotion_binds_plan_and_baseline_without_stage_receipt": true,
     "delivery_binds_artifact_destination_and_request": true,
     "wrong_destination_refused": true,
     "wrong_request_refused": true,

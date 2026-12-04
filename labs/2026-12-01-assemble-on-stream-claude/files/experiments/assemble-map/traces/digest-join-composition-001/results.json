@@ -119,6 +119,7 @@
     "store_write": false
   },
   "production_store_write": "not authorized or performed",
+  "direct_s1_grant_shape_passes_without_stage_receipt": true,
   "separate_s1_grant_required": true,
   "refusal_count": 7,
   "refusals": [
@@ -162,7 +163,7 @@
     "Digest acceptance produces a hash-bound proposal-only Join request; it is not the later J1 proposal review.",
     "A non-root service recorder acting for the authenticated reviewer first needs separate c12 log-write (709) and record-for (706) authority.",
     "J1 c10 ATTEST and its c12 GRANT are distinct positions with their full bit-defined natures; the stage grant binds proposal and baseline hashes and is separate from the two recorder grants.",
-    "J1 c12 permits only isolated-bay staging in this contract; production Store promotion is S1 and requires a separate c12 scope/grant.",
+    "J1 c12 permits only isolated-bay staging in this contract; production Store promotion is S1 and requires a separate c12 scope/grant bound to its plan, without requiring a stage receipt in MAKE's current path.",
     "The proposal's planned writes remain proposals; no writes are executed by this fixture.",
     "Phase is kept separate from F/S/M/O/R/D; discrete c10 claims and c12 grants carry proposed instant phase, not an assigned Stream implementation value."
   ]
