@@ -55,3 +55,21 @@ adopts INVITE/ADMIT as normative names nor proves that every System-selection
 workflow uses this sequence. It tests one possible relationship using the
 fixed natures: c24 `frame/sign/possible/other/in/into` followed by c8
 `frame/sign/fact/other/in/into`.
+
+## Keep this separate from Stream Pack BIND
+
+The existing Rust v0a `Log::adopt` parses a hash-addressed Pack and submits one
+BIND entry; that BIND makes the Pack's CREATE declarations available in the
+log Register. The existing `packs_register_and_conflicts` scenario passed at
+run `20261204T083813116989Z` and demonstrates that adoption, declaration
+conflict refusal, and admin authority. It does not define Genero System
+membership or run services.
+
+The published 128-position row c6 is candidate ACCEPT with nature
+`frame/sign/fact/self/to/into` and describes a quantity entering a book; its
+own note flags BIND as a possible split interpretation. Hash-only Pack
+adoption is not a quantity transfer, so this study does not map BIND to c6.
+The c24→c8 candidate instead describes a different relationship: an identified
+System release being invited/admitted to a collaboration boundary. Pack
+membership inside the System manifest and BIND adoption into a Stream log stay
+separate from that collaboration membership record.
