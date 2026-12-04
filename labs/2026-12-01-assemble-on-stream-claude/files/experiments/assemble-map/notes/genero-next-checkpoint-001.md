@@ -1,6 +1,7 @@
 # Genero study checkpoint
 
-Updated 2026-12-04 after `genero-trusted-writer-rehearsal-001`.
+Updated 2026-12-04 after `genero-trusted-writer-rehearsal-001` and the
+architecture synthesis.
 
 ## Fixed design constraints
 
@@ -33,13 +34,25 @@ Updated 2026-12-04 after `genero-trusted-writer-rehearsal-001`.
 - The rehearsal authenticates no real identity, performs no external effect,
   and is not activation evidence. Results are in
   `traces/genero-trusted-writer-rehearsal-001/results.json`.
+- The source-grounded compositions now cover System admission, Join isolated
+  staging, direct Store promotion, and Publish draft/provenance, with service
+  effects and receipts kept distinct from Stream positions. MAKE source at
+  `f670eb493f848a8aa4b121b7f294b97a4cc2cc9c` was fetched and confirmed equal
+  to `origin/main`; existing local documentation edits were left untouched.
+- A candidate system blueprint and readable diagram/table are in
+  `notes/genero-architecture-001.md` and `view/genero-architecture.html`.
+  The design direction is Stream-centered coordination with service-owned
+  effects first; replacing authoritative service stores with Stream remains
+  an evidence-driven later decision.
 
-## Next work
+## Next work after this investigation
 
-Ground one real Assemble service-owned operation (Join, Store promotion, or
-Publish build) through the identity boundary, separate Stream grants, exact
-Pack predicates, native effect, and receipt/recovery contract. Prefer the
-service with the clearest local source and existing synthetic trace, then
-write the contract and test its failure/replay paths. Do not begin Reader
-product architecture until this composition and its authority/effect boundary
-are understood. No owner decision is needed to continue the source study.
+Turn the blueprint into a bounded pilot: implement real authentication and an
+exclusive writer path, then connect one service-owned operation (Join stage
+or Store promotion) with separate Stream grants, exact Pack predicates,
+effect receipt and interruption recovery. Follow with an attributed operator
+Lens and a View that invokes the owning service. Keep Reader product
+architecture deferred until the real composition, authority and recovery
+boundaries work. After evidence from several operations, decide whether any
+native source of truth should move into Stream; no such migration is implied
+by this study.

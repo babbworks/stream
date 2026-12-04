@@ -360,6 +360,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/genero-architecture-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/notes/genero-interim-activation-boundary-001.md",
       "how": "changes",
       "auto": true
@@ -1401,6 +1406,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/view/digest-join-composition.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/genero-architecture.html",
       "how": "changes",
       "auto": true
     },

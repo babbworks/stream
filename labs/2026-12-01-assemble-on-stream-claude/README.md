@@ -1027,3 +1027,14 @@ The Assemble repository's task register remains the authority for project status
   Next: source-ground one real service-owned operation through authority,
   Pack predicates, effect and receipt/recovery; Reader product architecture
   stays deferred.
+- Completed the Genero architecture synthesis in
+  `experiments/assemble-map/notes/genero-architecture-001.md` with a browser
+  view at `experiments/assemble-map/view/genero-architecture.html`. It brings
+  together the tested System admission, Join stage, Store promotion and
+  Publish draft/provenance compositions; preserves each coordinate's
+  six-bit header nature; and separates Packs, the trusted writer, effect
+  services, Reader, attributed Lenses and UI Views. The current design
+  direction is Stream-centered coordination/evidence with service-owned
+  effects, while later state-ownership changes remain open. The updated next
+  checkpoint names the bounded pilot sequence: production identity and
+  exclusive writer, one effect adapter with recovery, then Lens and View.
