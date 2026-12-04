@@ -42,6 +42,24 @@ def append(log, label, fields):
     return row
 
 
+def append_batch(log, labeled_fields):
+    results = log.append([fields for _, fields in labeled_fields])
+    lines = log.lines()[-len(results):]
+    rows = []
+    for (label, _), result, line in zip(labeled_fields, results, lines):
+        row = {"label": label, "accepted": result.accepted, "code": result.code,
+               "reason": result.reason, "position": result.pos, "c": result.c}
+        if result.accepted:
+            decoded = header.decode(line.split(" ", 1)[0])
+            row["nature"] = {"F": "world" if decoded.F else "frame",
+                             "S": "substance" if decoded.S else "sign",
+                             "M": "possible" if decoded.M else "fact",
+                             "O": "other" if decoded.O else "self",
+                             "R": decoded.R, "D": decoded.D}
+        rows.append(row)
+    return rows
+
+
 def grant(log, holder, over, actions, actor=ROOT_ACTOR, recorder=ROOT_ACTOR):
     return append(log, "recorder-or-service-grant", {
         "R": "may", "D": 0, "M": 0, "phase": "instant", "rec": recorder,
@@ -149,23 +167,35 @@ def full_effect_trace():
             "k": "kind:sha256", "m": "sha256:" + "0" * 64})
         rows.append(prior)
         c12_position = review_rows[1]["position"]
-        membership = append(log, "store-reports-join-c72", {
+        effect_batch = "promotion-effects-JN-0401"
+        membership = {
             "R": "in", "D": 0, "M": 0, "phase": "instant", "rec": ADAPTER,
             "for": STORE, "s": "join:JN-0401", "o": "boundary:store-production",
-            "k": "kind:join", "src": STORE, "ev": {"under": [c12_position]}})
-        rows.append(membership)
+            "k": "kind:join", "src": STORE, "ev": {"under": [c12_position]},
+            "batch": effect_batch}
         prior_pos = prior["position"]
-        supersede = append(log, "store-withdraws-prior-standing-c3", {
+        supersede = {
             "R": "is", "D": 1, "M": 0, "phase": "instant", "rec": ADAPTER,
             "for": STORE, "s": "thing:store-standing", "o": "thing:current-promotion",
-            "k": "kind:sha256", "m": "sha256:" + "0" * 64, "cites": prior_pos})
-        rows.append(supersede)
+            "k": "kind:sha256", "m": "sha256:" + "0" * 64, "cites": prior_pos,
+            "batch": effect_batch}
+        new_hash = "sha256:" + "1" * 64
+        current_standing = {
+            "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": ADAPTER,
+            "for": STORE, "s": "thing:store-standing", "o": "thing:current-promotion",
+            "k": "kind:sha256", "m": new_hash, "batch": effect_batch}
+        rows.extend(append_batch(log, [("store-reports-join-c72", membership),
+                                       ("store-withdraws-prior-standing-c3", supersede),
+                                       ("store-establishes-new-standing-c2", current_standing)]))
         replay = append(log, "second-use-of-exhausted-c12-refused", {
             "R": "in", "D": 0, "M": 0, "phase": "instant", "rec": ADAPTER,
             "for": STORE, "s": "join:JN-0401", "o": "boundary:store-production",
             "k": "kind:join", "src": STORE, "ev": {"under": [c12_position]}})
         rows.append(replay)
-        return rows
+        reader, _ = log.reader()
+        stored_hash = reader.reg["auth"].get(("thing:store-standing", "thing:current-promotion"))
+        assert stored_hash == new_hash, (stored_hash, new_hash)
+        return rows, stored_hash
 
 
 valid = scenario()
@@ -177,7 +207,7 @@ assert split_pair["reader_accepts_review_pair"] and split_pair["pack_guard_refus
 invalid_actor = scenario(c12_actor="principal:unregistered-reviewer")
 assert not invalid_actor["reader_accepts_review_pair"]
 assert all(row["code"] == 403 for row in invalid_actor["review_rows"])
-effects = full_effect_trace()
+effects, final_standing = full_effect_trace()
 assert all(row["accepted"] for row in effects
            if row["label"] != "second-use-of-exhausted-c12-refused"), effects
 replay_refusal = next(r for r in effects
@@ -185,9 +215,11 @@ replay_refusal = next(r for r in effects
 assert not replay_refusal["accepted"] and replay_refusal["code"] == 705
 effect_positions = {r["label"]: r["c"] for r in effects if r["label"] in
                     ("review-attestation-c10", "store-authority-c12",
-                     "store-reports-join-c72", "store-withdraws-prior-standing-c3")}
+                     "store-reports-join-c72", "store-withdraws-prior-standing-c3",
+                     "store-establishes-new-standing-c2")}
 assert effect_positions == {"review-attestation-c10": 10, "store-authority-c12": 12,
-                            "store-reports-join-c72": 72, "store-withdraws-prior-standing-c3": 3}
+                            "store-reports-join-c72": 72, "store-withdraws-prior-standing-c3": 3,
+                            "store-establishes-new-standing-c2": 2}
 
 result = {
     "experiment": "review-plan-binding-001",
@@ -198,6 +230,7 @@ result = {
     "full_effect_trace": effects,
     "exhausted_c12_replay_refused": {"code": replay_refusal["code"],
                                      "reason": replay_refusal["reason"]},
+    "final_current_promotion_hash": final_standing,
     "checked_natures": {str(c): {"F": "world" if c & 64 else "frame",
                                   "S": "substance" if c & 32 else "sign",
                                   "M": "possible" if c & 16 else "fact",

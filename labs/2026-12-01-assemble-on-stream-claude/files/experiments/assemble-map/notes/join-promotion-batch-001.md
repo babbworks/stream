@@ -50,24 +50,29 @@ Consequences:
 
 ## Candidate composition exercised
 
-For each committed Join, the candidate sequence is c72 JOIN then c3
-SUPERSEDE. c12 GRANT carries native Store-action authority; the Pack/service
-rule separately binds the approved plan/proposal/baseline identities. All
-three preserve their full candidate nature:
+For each committed Join, the candidate sequence is c72 JOIN, c3 SUPERSEDE of
+the previous current-promotion value, then c2 ASSERT of the new current-
+promotion value. c3 removes the old value; it does not establish the replacement
+value. c12 GRANT carries native Store-action authority; the Pack/service
+rule separately binds the approved plan/proposal/baseline identities. Each
+position preserves its full candidate nature:
 
 - c12 GRANT: `frame · sign · fact · other · may · into`
 - c72 JOIN: `world · sign · fact · other · in · into`
 - c3 SUPERSEDE: `frame · sign · fact · self · is · out of`
+- c2 PROMOTION_STANDING: `frame · sign · fact · self · is · into`
 
 Phase remains a separate proposed field. The two-Join fixture checks a stale
 baseline refusal with no c72/c3, commits Join A and crashes before its report,
 repairs A from Store history without duplication, refuses replay of the full
 batch, refuses the original c12 for a changed B-only plan, then resumes B with
 a new exact remainder plan and c12. It also repairs a log prefix containing
-c72 but missing c3.
+c72 but missing c3 and c2, appending the withdrawal and replacement standing
+in order. The c12 candidate permits `[2, 3, 72]` as the Store's allowed action
+set.
 
 The fixture checks the v0.1b header relationship: F=world has `src`, F=frame
-omits it; all three subjects are record-class, so S=sign; and O follows
+omits it; the subjects are record-class, so S=sign; and O follows
 `owner(s) != actor`, where `actor = for, otherwise rec`. c72 treats the Join
 record as the subject entering the production Store under the Store service
 actor, which is also the c12 grantee; c3 withdraws the Store's prior
@@ -85,7 +90,7 @@ one for the newly previewed remainder after partial completion. It does not
 grant each Join independently inside the initial batch. This preserves MAKE's
 single verified review of the ordered plan while making the new plan boundary
 explicit after state changes. The c12 body shape in the fixture is
-`s=service:store`, `o=store:production`, `k=[3,72]`; the plan hash and
+`s=service:store`, `o=store:production`, `k=[2,3,72]`; the plan hash and
 Join identities are separate synthetic Pack metadata, not generic c12 fields.
 The Stream c12 mapping remains a Genero proposal, not an existing MAKE
 behavior or owner-adopted contract. The synthetic plan fingerprint follows
@@ -107,7 +112,7 @@ promoter identity after the candidate actor changed to the Store service.
 ## Export synchronization is a separate concern
 
 The Store transaction commits before CSV/Git export. A later `store sync`
-changes export status without changing Store membership. c72/c3 should report
+changes export status without changing Store membership. c72/c3/c2 should report
 the immutable membership/standing effect; they should not be rewritten or
 duplicated when exports finish. The exact position or service projection for
 export-sync status remains open.

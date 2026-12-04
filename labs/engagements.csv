@@ -86,6 +86,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/promotion-plan-identity-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/review_plan_binding_test.py,tests
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/review-plan-binding-001.md,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join_promotion_batch_test.py,tests
 2026-12-01-assemble-on-stream-claude,file:design/register/authors.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/join-promotion-genesis-001.md,changes

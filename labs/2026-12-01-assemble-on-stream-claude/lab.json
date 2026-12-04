@@ -204,6 +204,10 @@
       "how": "changes"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/join_promotion_batch_test.py",
+      "how": "tests"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true

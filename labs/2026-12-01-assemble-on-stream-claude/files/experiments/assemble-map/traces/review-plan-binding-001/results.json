@@ -291,11 +291,27 @@
       }
     },
     {
+      "label": "store-establishes-new-standing-c2",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 15,
+      "c": 2,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 0
+      }
+    },
+    {
       "label": "second-use-of-exhausted-c12-refused",
       "accepted": false,
       "code": 705,
       "reason": "service:store has no authority over boundary:store-production",
-      "position": 15,
+      "position": 16,
       "c": null
     }
   ],
@@ -303,6 +319,7 @@
     "code": 705,
     "reason": "service:store has no authority over boundary:store-production"
   },
+  "final_current_promotion_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
   "checked_natures": {
     "2": {
       "F": "frame",

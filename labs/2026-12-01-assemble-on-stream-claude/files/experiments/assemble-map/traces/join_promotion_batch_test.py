@@ -30,6 +30,7 @@ def nature(c):
 
 
 EXPECTED = {
+    2: {"F": "frame", "S": "sign", "M": "fact", "O": "self", "R": "is", "D": "into"},
     12: {"F": "frame", "S": "sign", "M": "fact", "O": "other", "R": "may", "D": "into"},
     72: {"F": "world", "S": "sign", "M": "fact", "O": "other", "R": "in", "D": "into"},
     3: {"F": "frame", "S": "sign", "M": "fact", "O": "self", "R": "is", "D": "out of"},
@@ -72,7 +73,7 @@ def grant(joins, start_state, approved_plan_hash):
     return positioned(12, "GRANT", "service:store", "service:store",
                       "principal:enrolled-local-reviewer",
                       {"s": "service:store", "o": "store:production",
-                       "k": [3, 72]},
+                       "k": [2, 3, 72]},
                       {"ordered_joins": ordered, "start_state": start_state,
                        "plan_sha256": approved_plan_hash,
                        "action": "promote"})
@@ -133,6 +134,11 @@ def report_rows(join_id, history):
                    {"join": join_id, "promotion_id": history["promotion_id"],
                     "old_standing_sha256": history["baseline_hash"],
                     "new_standing_sha256": history["result_hash"]}),
+        positioned(2, "PROMOTION_STANDING", "standing:store", "service:store", "service:store",
+                   {"s": "standing:store", "o": "property:current-promotion",
+                    "k": "kind:sha256", "m": history["result_hash"]},
+                   {"join": join_id, "promotion_id": history["promotion_id"],
+                    "new_standing_sha256": history["result_hash"]}),
     ]
 
 
@@ -141,7 +147,7 @@ def reconcile(state, log, join_id):
         return "no-effect"
     expected = report_rows(join_id, state["history"][join_id])
     present = [row for row in log if row["evidence"].get("join") == join_id
-               and row["c"] in (72, 3)]
+               and row["c"] in (72, 3, 2)]
     for current in present:
         if current not in expected:
             return "conflict"
@@ -242,17 +248,17 @@ case("reconcile committed A after lost Stream report",
 trace.extend(row for row in store["log"] if row not in trace)
 assert store["history"][join_a["join"]]["export_state"] == "pending"
 rows_after_report = copy.deepcopy(store["log"])
-case("complete CSV/Git export without changing JOIN/SUPERSEDE records",
+case("complete CSV/Git export without changing promotion records",
      lambda: sync_exports(store, join_a["join"]), "synced")
 assert store["log"] == rows_after_report
-case("reconcile A again without duplicate c72/c3",
+case("reconcile A again without duplicate c72/c3/c2",
      lambda: reconcile(store, store["log"], join_a["join"]), "replayed")
 assert store["history"][join_a["join"]]["export_state"] == "done"
 assert len([row for row in store["log"] if row["evidence"].get("join") == join_a["join"]
-            and row["c"] in (72, 3)]) == 2
+            and row["c"] in (72, 3, 2)]) == 3
 
 # If the external export completed before Stream reconciliation, the same
-# immutable c72/c3 identities are produced; export state is not part of c72.
+# immutable c72/c3/c2 identities are produced; export state is not part of c72.
 already_synced = no_effect_state(join_a["result_hash"], [batch_grant])
 already_synced["history"][join_a["join"]] = copy.deepcopy(applied_a)
 already_synced["history"][join_a["join"]]["export_state"] = "done"
@@ -282,31 +288,33 @@ case("resume B with a new exact remainder plan and c12",
 trace.append(remainder_grant)
 rows_b = report_rows(join_b["join"], store["history"][join_b["join"]])
 trace.extend(rows_b)
-assert [row["c"] for row in rows_b] == [72, 3]
+assert [row["c"] for row in rows_b] == [72, 3, 2]
 
 # A prefix with only c72 must be compared to Store history and repaired with
-# c3, not interpreted as a complete promoted standing.
+# c3 and the new c2 standing, not interpreted as a complete transition.
 prefix_log = [copy.deepcopy(batch_grant)] + report_rows(join_a["join"], applied_a)[:1]
 prefix_store = no_effect_state(join_a["result_hash"], [batch_grant])
 prefix_store["history"][join_a["join"]] = copy.deepcopy(applied_a)
 prefix_store["history"][join_a["join"]]["export_state"] = "pending"
-case("repair existing c72 prefix with only the missing c3",
+case("repair existing c72 prefix with missing c3 and new c2",
      lambda: reconcile(prefix_store, prefix_log, join_a["join"]), "repaired-prefix")
 assert [row["c"] for row in prefix_log if row["evidence"].get("join") == join_a["join"]
-        and row["c"] in (72, 3)] == [72, 3]
+        and row["c"] in (72, 3, 2)] == [72, 3, 2]
 
 all_rows = [row for row in trace if row["c"] in EXPECTED]
 assert all(row["nature"] == EXPECTED[row["c"]] for row in all_rows)
 assert all(set(row["roles"]) == ({"s", "o", "k", "m"} if row["nature"]["R"] == "is"
-                                  and row["nature"]["D"] == "out of" else {"s", "o", "k"})
+                                  else {"s", "o", "k"})
            for row in all_rows)
 assert all(row["roles"]["s"] == row["subject"] for row in all_rows)
-assert all(row["roles"]["k"] == [3, 72] and row["roles"]["o"] == "store:production"
+assert all(row["roles"]["k"] == [2, 3, 72] and row["roles"]["o"] == "store:production"
            for row in all_rows if row["c"] == 12)
 assert all(row["roles"]["o"] == "store:production" and row["src"] == "service:store"
            for row in all_rows if row["c"] == 72)
 assert all(row["roles"]["m"] == row["evidence"]["old_standing_sha256"]
            for row in all_rows if row["c"] == 3)
+assert all(row["roles"]["m"] == row["evidence"]["new_standing_sha256"]
+           for row in all_rows if row["c"] == 2)
 assert all(("src" in row) == (row["nature"]["F"] == "world") for row in all_rows)
 assert all((row["nature"]["S"] == "sign") for row in all_rows)
 assert all(row["subject_class"] == "record" for row in all_rows)
@@ -318,8 +326,8 @@ assert all(row["recorder"] == "service:genero-stream-adapter" and
 assert all(row["phase"] == "instant" and row["phase_status"] == "proposed" for row in all_rows)
 assert ("c72 must precede c3 per committed Join" not in [case["case"] for case in cases])
 for join_id in (join_a["join"], join_b["join"]):
-    pair = [row["c"] for row in trace if row["evidence"].get("join") == join_id and row["c"] in (72, 3)]
-    assert pair == [72, 3], "each committed Join must report JOIN then SUPERSEDE"
+    pair = [row["c"] for row in trace if row["evidence"].get("join") == join_id and row["c"] in (72, 3, 2)]
+    assert pair == [72, 3, 2], "each committed Join reports membership, withdrawal, and new standing"
 
 OUT.mkdir(parents=True, exist_ok=True)
 (OUT / "records.jsonl").write_text("".join(json.dumps(row, sort_keys=True) + "\n" for row in trace),
@@ -331,18 +339,18 @@ report = {
     "checks": cases,
 "c12_grants": 2,
     "applied_joins": [join_a["join"], join_b["join"]],
-    "recovery": "Store history repairs per-Join c72/c3 reports; a c72-only prefix is completed with c3",
-    "export_sync": "CSV/Git convergence is a separate idempotent service status; it does not mutate or duplicate c72/c3",
+    "recovery": "Store history repairs per-Join c72/c3/c2 reports; a c72-only prefix is completed with c3 withdrawal then c2 standing",
+    "export_sync": "CSV/Git convergence is a separate idempotent service status; it does not mutate or duplicate c72/c3/c2",
     "remainder_authority": "one c12 binds the approved ordered full batch; after A commits, the changed B-only remainder plan rejects that grant and requires a fresh c12 bound to the post-A Store state",
     "positions": {str(c): {"candidate": n, "nature": nature(c)} for c, n in
-                  [(12, "GRANT"), (72, "JOIN"), (3, "SUPERSEDE")]},
+                  [(12, "GRANT"), (72, "JOIN"), (3, "SUPERSEDE"), (2, "PROMOTION_STANDING")]},
     "full_bit_nature_preserved": all(row["nature"] == EXPECTED[row["c"]] for row in all_rows),
     "owner_actor_nature_valid": all((row["nature"]["O"] == "other") ==
                                      (row["subject_owner"] != actor_of(row))
                                      for row in all_rows),
     "role_presence_matches_relation": all(set(row["roles"]) ==
-        ({"s", "o", "k", "m"} if row["nature"]["R"] == "is" and
-         row["nature"]["D"] == "out of" else {"s", "o", "k"})
+        ({"s", "o", "k", "m"} if row["nature"]["R"] == "is"
+         else {"s", "o", "k"})
         for row in all_rows),
     "native_role_slots_match_candidate_contract": all(row["roles"]["s"] == row["subject"]
         for row in all_rows),
@@ -358,12 +366,12 @@ report = {
         "c12 as the Stream permission for MAKE's verified plan review is a Genero candidate, not existing MAKE behavior or an owner decision",
         "the fixture checks the seeded-copy authority refusal without executing MAKE's account enrollment or Store authority migration",
         "synthetic state hashes and auto-assigned promotion IDs",
-        "c72/c3 reports describe a committed Store transition; they do not perform it",
+        "c72 reports committed Join membership; c3 withdraws the old current-promotion value and c2 establishes the new one; none performs the Store transition",
         "recorder identity and authority to record for reviewer/Store actors need a separate Stream grant contract",
         "the exact Stream position for the later export-sync status remains open",
     ],
 }
 (OUT / "results.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 print(json.dumps({"experiment": report["experiment"], "cases": len(cases),
-                  "positions": "12, 72, 3", "full_bit_nature_preserved": report["full_bit_nature_preserved"]},
+                  "positions": "12, 72, 3, 2", "full_bit_nature_preserved": report["full_bit_nature_preserved"]},
                  indent=2))

@@ -29,12 +29,12 @@
       "actual": "reconciled"
     },
     {
-      "case": "complete CSV/Git export without changing JOIN/SUPERSEDE records",
+      "case": "complete CSV/Git export without changing promotion records",
       "expected": "synced",
       "actual": "synced"
     },
     {
-      "case": "reconcile A again without duplicate c72/c3",
+      "case": "reconcile A again without duplicate c72/c3/c2",
       "expected": "replayed",
       "actual": "replayed"
     },
@@ -59,7 +59,7 @@
       "actual": "applied"
     },
     {
-      "case": "repair existing c72 prefix with only the missing c3",
+      "case": "repair existing c72 prefix with missing c3 and new c2",
       "expected": "repaired-prefix",
       "actual": "repaired-prefix"
     }
@@ -69,8 +69,8 @@
     "JN-0401",
     "JN-0402"
   ],
-  "recovery": "Store history repairs per-Join c72/c3 reports; a c72-only prefix is completed with c3",
-  "export_sync": "CSV/Git convergence is a separate idempotent service status; it does not mutate or duplicate c72/c3",
+  "recovery": "Store history repairs per-Join c72/c3/c2 reports; a c72-only prefix is completed with c3 withdrawal then c2 standing",
+  "export_sync": "CSV/Git convergence is a separate idempotent service status; it does not mutate or duplicate c72/c3/c2",
   "remainder_authority": "one c12 binds the approved ordered full batch; after A commits, the changed B-only remainder plan rejects that grant and requires a fresh c12 bound to the post-A Store state",
   "positions": {
     "12": {
@@ -105,6 +105,17 @@
         "R": "is",
         "D": "out of"
       }
+    },
+    "2": {
+      "candidate": "PROMOTION_STANDING",
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": "is",
+        "D": "into"
+      }
     }
   },
   "full_bit_nature_preserved": true,
@@ -120,7 +131,7 @@
     "c12 as the Stream permission for MAKE's verified plan review is a Genero candidate, not existing MAKE behavior or an owner decision",
     "the fixture checks the seeded-copy authority refusal without executing MAKE's account enrollment or Store authority migration",
     "synthetic state hashes and auto-assigned promotion IDs",
-    "c72/c3 reports describe a committed Store transition; they do not perform it",
+    "c72 reports committed Join membership; c3 withdraws the old current-promotion value and c2 establishes the new one; none performs the Store transition",
     "recorder identity and authority to record for reviewer/Store actors need a separate Stream grant contract",
     "the exact Stream position for the later export-sync status remains open"
   ]
