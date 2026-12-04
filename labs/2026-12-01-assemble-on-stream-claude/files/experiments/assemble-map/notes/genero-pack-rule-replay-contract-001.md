@@ -101,7 +101,19 @@ attempts to create a c2 identity after c8 were refused by the v0.1b Reader with
 runtime does not enforce conditional rules, and this probe is a Python guard
 around the v0.1b Reader.
 
-Next, add a small deterministic evaluator trace that pins a Pack hash and BIND
-position, runs the same candidate records through dry-run and replay, and
-checks the active-version rule on both sides of a later BIND. Keep any new
-record positions tied to their six fixed header bits and keep phase separate.
+The version-transition vector passes as run `20261204T102617853752Z`. Its
+synthetic BIND history activates Pack v1 before admission at position 5 and
+Pack v2 before later admissions: position 5 uses v1 and remains accepted;
+position 10 uses v2 and passes its exact-release approval rule; position 13
+uses v2 and is refused because approval is absent. Reopening and evaluating
+the same full history produces identical verdicts. A separate retrospective
+Lens evaluation of position 5 under v2 flags the missing approval while
+leaving its original v1 verdict intact. The BIND history and pure evaluator
+are synthetic; the current Reader/Pack implementation does not execute this
+version dispatch.
+
+Next, define the concrete declaration encoding and conformance vectors for
+multiple interpreters. The current Stream implementation does not run the
+versioned predicate or compare a dry-run with submission. Keep any future
+interface proposal separate from this validated pure-model result, and keep
+every record's six fixed header bits and phase separate.

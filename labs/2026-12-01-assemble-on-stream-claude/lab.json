@@ -760,6 +760,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/genero-pack-rule-replay-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping-results.json",
       "how": "changes",
       "auto": true
@@ -776,6 +781,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/genero-work-cycle-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero_pack_rule_replay_test.py",
       "how": "changes",
       "auto": true
     },

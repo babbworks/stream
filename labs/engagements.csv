@@ -203,10 +203,12 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gateway-001/assemble-gateway.log.policy.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gateway-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/gateway_lab.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-pack-rule-replay-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping-results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_pack_rule_replay_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_record_calculus_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-commit-001/join-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-commit-001/results.json,changes

@@ -1,0 +1,134 @@
+{
+  "experiment": "genero-pack-rule-replay-001",
+  "status": "synthetic evaluator vectors; not current Stream Pack enforcement",
+  "packs": [
+    {
+      "hash": "sha256:b793e393ead17aaf612cfba089e2eff3bf0bd873032a620aed199cb2753f25ce",
+      "name": "system-admission",
+      "version": 1,
+      "require_exact_release_approval": false
+    },
+    {
+      "hash": "sha256:8044fbf3fec9821c8ea5baa79c585478c0c3ea8295fe9dc9bd6fa25e10aab1a4",
+      "name": "system-admission",
+      "version": 2,
+      "require_exact_release_approval": true
+    }
+  ],
+  "fixed_natures": {
+    "2": {
+      "candidate_name": "CREATE",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "self",
+        "is",
+        "into"
+      ]
+    },
+    "8": {
+      "candidate_name": "ADMIT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "in",
+        "into"
+      ]
+    },
+    "10": {
+      "candidate_name": "ATTEST",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "is",
+        "into"
+      ]
+    },
+    "12": {
+      "candidate_name": "GRANT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "may",
+        "into"
+      ]
+    },
+    "24": {
+      "candidate_name": "INVITE",
+      "nature": [
+        "frame",
+        "sign",
+        "possible",
+        "other",
+        "in",
+        "into"
+      ]
+    }
+  },
+  "admissions": [
+    {
+      "position": 5,
+      "release": "system:release:v1",
+      "active_pack_hash": "sha256:b793e393ead17aaf612cfba089e2eff3bf0bd873032a620aed199cb2753f25ce",
+      "verdict": "accept",
+      "reason": "all-pack-predicates-pass",
+      "evidence_positions": [
+        4,
+        3,
+        2
+      ]
+    },
+    {
+      "position": 10,
+      "release": "system:release:v2",
+      "active_pack_hash": "sha256:8044fbf3fec9821c8ea5baa79c585478c0c3ea8295fe9dc9bd6fa25e10aab1a4",
+      "verdict": "accept",
+      "reason": "all-pack-predicates-pass",
+      "evidence_positions": [
+        9,
+        3,
+        8,
+        7
+      ]
+    },
+    {
+      "position": 13,
+      "release": "system:release:v3",
+      "active_pack_hash": "sha256:8044fbf3fec9821c8ea5baa79c585478c0c3ea8295fe9dc9bd6fa25e10aab1a4",
+      "verdict": "refuse",
+      "reason": "prior-exact-release-approval-required",
+      "evidence_positions": []
+    }
+  ],
+  "append_reopen_equal": true,
+  "historical_admission_position_5": {
+    "verdict": "accept",
+    "reason": "all-pack-predicates-pass",
+    "pack_hash": "sha256:b793e393ead17aaf612cfba089e2eff3bf0bd873032a620aed199cb2753f25ce",
+    "bind_position": 1,
+    "evidence_positions": [
+      4,
+      3,
+      2
+    ]
+  },
+  "retrospective_lens_under_v2": {
+    "verdict": "refuse",
+    "reason": "prior-exact-release-approval-required",
+    "pack_hash": "sha256:8044fbf3fec9821c8ea5baa79c585478c0c3ea8295fe9dc9bd6fa25e10aab1a4",
+    "bind_position": 1
+  },
+  "historical_verdict_rewritten": false,
+  "limits": [
+    "Pack BIND sequence is synthetic and not written through the v0.1b Reader",
+    "no current Stream Pack runtime evaluates these conditional rules",
+    "the trace demonstrates proposed version/prefix semantics, not deployed behavior"
+  ]
+}

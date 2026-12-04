@@ -953,13 +953,15 @@ The Assemble repository's task register remains the authority for project status
   is accepted by the generic Reader but cannot retroactively authorize that
   admission in Genero. Reader run `20261204T101941650514Z` passes, and reopened
   log replay reproduces the same verdict/reason in `20261204T102255408012Z`.
-  Two attempts
-  to add a c2 release declaration after c8 were refused by the Reader with
+  Two attempts to add a c2 release declaration after c8 were refused by the Reader with
   707, even after adding a candidate grant; those failed runs are preserved and
   do not count as a late-c2 test. The exact prefix rule is recorded in
-  `system-admission-guard-contract-001.md`. Next define Pack-version pinning,
-  historical replay behavior, and cross-implementation conformance vectors so
-  Stream-valid but Genero-invalid rows cannot produce competing canonical
-  projections. Candidate version/history semantics are grounded in Loom's
-  proposal but are not yet exercised across BIND versions. Reader product
-  architecture remains deferred.
+  `system-admission-guard-contract-001.md`. A pure evaluator vector then pins
+  two synthetic Pack hashes to two BIND positions: an earlier c8 keeps its v1
+  verdict after v2 is adopted, while later c8 entries use v2's approval rule.
+  Reopen replay is identical, and retrospective v2 analysis is labeled
+  separately. Run `20261204T102617853752Z` passes; it does not execute actual
+  Stream BIND or Pack enforcement. Next define the concrete declaration
+  encoding and multi-interpreter conformance vectors so Stream-valid but
+  Genero-invalid rows cannot produce competing canonical projections. Reader
+  product architecture remains deferred.
