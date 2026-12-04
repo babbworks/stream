@@ -389,7 +389,20 @@ The Assemble repository's task register remains the authority for project status
   belongs in result evidence. A per-Join c12 versus plan-wide permission is
   an open Genero design choice. Export completion is separate mutable service
   state; the position for recording it remains open.
-- Next: inspect J1 proposal review, staged-bay receipt, and S1 promotion
-  boundaries for stale proposal/baseline or replay cases not covered by the
-  current harnesses, while keeping Stream's positions and Genero's service
-  contracts distinct.
+- A source-grounded J1 stage recovery probe now composes c10 ATTEST + c12
+  GRANT → c80 STAGE, preserving each full bit nature and keeping phase
+  separate. MAKE derives the release artifact from the accepted native review,
+  stages into a temporary tree, records authorization/proposal/output hashes,
+  then atomically exposes the bay. Failure before rename leaves no visible bay;
+  interruption after rename permits exact receipt replay; changed source,
+  authorization, or proposal bytes are refused at their respective gates. The
+  first two harness runs (`20261204T033940612205Z` and
+  `20261204T034010852922Z`) exposed expectation mismatches in the model; the
+  corrected source-grounded pass is `20261204T034119090780Z`. SIGKILL cleanup
+  of leftover temporary directories remains unspecified. Details:
+  `files/experiments/assemble-map/notes/join-stage-recovery-001.md`.
+- Next: carry J1's exact output hashes and authorization identity into S1's
+  reviewed promotion plan, then probe stale/altered-bay refusal before any
+  Store transaction. Keep c80's staged-bay receipt distinct from c72/c3
+  post-commit promotion reporting. Reader and View architecture remains
+  deferred until this composition work is complete.

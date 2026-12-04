@@ -71,6 +71,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/candidate_state_calculus_test.py,tests
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/run-digest-attribution-001.md,demonstrates
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/join-promotion-batch-001.md,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/join-stage-recovery-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:design/register/authors.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/join-promotion-batch-001.md,changes
@@ -129,8 +130,11 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-commit-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-promotion-batch-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-promotion-batch-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-stage-recovery-001/records.jsonl,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-stage-recovery-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join_commit_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join_promotion_batch_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join_stage_recovery_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-001/owner-logs.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-001/shared-log.jsonl,changes
