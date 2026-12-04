@@ -1003,4 +1003,9 @@ The Assemble repository's task register remains the authority for project status
   Pack rules, and effect-owning services perform work and provide receipts.
   Its immediate gate is an end-to-end c24→c8 writer rehearsal with authenticated
   `rec`/`for`, separate 709/706/business grants, and identical reopen/replay
-  projections.
+  projections. Rechecked the published candidate table at
+  `labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-127.html`:
+  run `20261204T110642192612Z` confirms all 128 rows match
+  `c = 64F + 32S + 16M + 8O + 2R + D`, including relation's two-bit coding,
+  with all six single-axis contrasts intact. This verifies table encoding;
+  proposed verb meanings and names remain open for owner adoption.
