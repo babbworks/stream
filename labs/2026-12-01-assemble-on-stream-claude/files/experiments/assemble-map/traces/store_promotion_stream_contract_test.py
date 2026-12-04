@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
 """Compose the synthetic native Join promotion path with candidate Stream records."""
 import csv
+import io
 import hashlib
 import json
 import os
 import sys
+from contextlib import redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 MAKE_ROOT = Path(os.environ["MAKE_SOURCE_ROOT"]).resolve()
 sys.path.insert(0, str(MAKE_ROOT))
 
-from assembly import promote, store  # noqa: E402
+from assembly import identity, promote, regional_route, review_requests, store  # noqa: E402
 from assembly.kinds import load_kinds  # noqa: E402
 from tests.test_smoke import SmokeTests  # noqa: E402
 
@@ -26,7 +30,7 @@ ROOT_ACTOR = "principal:owner"
 WRITER = "service:genero-writer"
 STORE_SERVICE = "service:make-store"
 JOIN_SERVICE = "service:make-join"
-REVIEWER = "principal:fixture-owner"
+REVIEWER = "principal:unix:fixture-host:1001:fixture-owner"
 LOG_NAME = "boundary:genero-store-promotion"
 STORE_ID = "store:rehearsal"
 
@@ -103,7 +107,7 @@ def build_stream(plan_hash, join_id, proposal_hash):
         "possible": possible}
 
 
-def guard(plan, join, records, reader, native_reviewer):
+def guard(plan, join, records, reader, native_principal):
     for key in ("claim", "promotion_grant", "possible"):
         if not records[key]["accepted"]:
             raise ValueError("Stream Reader refused " + key + ": " + str(records[key]["code"]) + " " + str(records[key]["reason"]))
@@ -135,14 +139,26 @@ def guard(plan, join, records, reader, native_reviewer):
     actual_natures = {key: nature(records[key]["c"]) for key in expected_natures}
     if actual_natures != expected_natures:
         raise ValueError("one or more candidate records violate their six-bit header nature")
-    mapped_reviewer = "principal:" + native_reviewer.lower().replace(" ", "-")
+    mapped_reviewer = "principal:" + native_principal["id"]
     if c10["for"] != mapped_reviewer:
-        raise ValueError("Stream reviewer does not map to the native promotion reviewer")
+        raise ValueError("Stream reviewer does not map to the full native principal")
     return {"accepted": True, "coordinates": {k: records[k]["c"] for k in
         ("claim", "promotion_grant", "possible")},
         "natures": actual_natures, "reviewer": c10["for"],
-        "native_reviewer": native_reviewer,
+        "native_principal": native_principal["id"],
         "plan_sha256": plan["plan_sha256"]}
+
+
+def invoke_store_command(store_root, record_root, kinds, join_id, plan_hash,
+                         reviewer):
+    args = SimpleNamespace(store_root=str(store_root), store_action="promote",
+        joins=[join_id], resolve=[], include_unreviewed=False, apply=True,
+        plan_sha256=plan_hash, reviewer=reviewer, trailer=None, json=True,
+        brief=False)
+    output = io.StringIO()
+    with redirect_stdout(output):
+        code = store.command(args, lambda: str(record_root), kinds)
+    return code, json.loads(output.getvalue())
 
 
 def main():
@@ -163,8 +179,9 @@ def main():
         temp.mkdir()
         os.environ["TMPDIR"] = str(temp)
         log, reader, records = build_stream(plan["plan_sha256"], join["id"], proposal_hash)
-        native_reviewer = "FIXTURE OWNER"
-        candidate = guard(plan, join, records, reader, native_reviewer)
+        native_principal = {"id": "unix:fixture-host:1001:fixture-owner",
+            "account": "FIXTURE OWNER", "uid": 1001, "host": "fixture-host"}
+        candidate = guard(plan, join, records, reader, native_principal)
 
         # The Reader permits an independently valid possible with a mismatched hash;
         # the Pack must bind it to the actual native plan.
@@ -181,7 +198,7 @@ def main():
         changed["promotion_grant"] = mutation_grant
         changed["possible"] = changed_possible
         try:
-            guard(plan, join, changed, mutation_reader, native_reviewer)
+            guard(plan, join, changed, mutation_reader, native_principal)
         except ValueError as error:
             mutation = {"generic_reader_accepts_mismatched_hash": changed_possible["accepted"],
                 "candidate_pack_refused_changed_plan_hash": "exact plan" in str(error),
@@ -190,9 +207,35 @@ def main():
             raise AssertionError("candidate guard accepted a changed plan hash")
         assert mutation["candidate_pack_refused_changed_plan_hash"], mutation
 
-        applied = promote.apply_plan(smoke.rehearsal, smoke.fixture.root,
-            smoke.fixture.kinds, [join["id"]], {}, False,
-            plan["plan_sha256"], native_reviewer, verified=True)
+        identity_config = {"reviewer_principals": [native_principal["id"]]}
+        wrong_store = smoke.base / "rehearsal-wrong-reviewer"
+        store.clone(smoke.store_root, wrong_store, apply=True)
+        with patch.object(regional_route, "connections", return_value=identity_config), \
+                patch.object(review_requests, "enrolled", return_value=native_principal):
+            matching_identity = identity.resolve("FIXTURE OWNER")
+            mismatched_identity = identity.resolve("different account")
+            assert matching_identity == ("FIXTURE OWNER", True), matching_identity
+            assert mismatched_identity == ("different account", False), mismatched_identity
+            cli_code, cli_result = invoke_store_command(smoke.rehearsal,
+                smoke.fixture.root, smoke.fixture.kinds, join["id"],
+                plan["plan_sha256"], "FIXTURE OWNER")
+            wrong_code, wrong_result = invoke_store_command(wrong_store,
+                smoke.fixture.root, smoke.fixture.kinds, join["id"],
+                plan["plan_sha256"], "different account")
+        assert cli_code == 0 and cli_result["ok"], cli_result
+        assert cli_result["result"]["approved_by"] == {
+            "actor": "FIXTURE OWNER", "verified": True}, cli_result
+        assert wrong_code == 2 and not wrong_result["ok"], wrong_result
+        assert "authenticated review session" in wrong_result["error"], wrong_result
+        wrong_conn = store.connect(wrong_store)
+        try:
+            wrong_promotions = wrong_conn.execute(
+                "SELECT count(*) FROM _promotions WHERE status='applied'").fetchone()[0]
+        finally:
+            wrong_conn.close()
+        assert wrong_promotions == 0
+        applied = cli_result["result"]
+        assert applied["applied"] and len(applied["promotions"]) == 1, applied
         assert applied["applied"] and len(applied["promotions"]) == 1, applied
         conn = store.connect(smoke.rehearsal)
         try:
@@ -242,6 +285,13 @@ def main():
                 "dispatch": plan["joins"][0]["dispatch"]},
             "native_promotion": {"plan_sha256": plan["plan_sha256"],
                 "applied": applied["applied"], "promotion": receipt},
+            "native_identity_gate": {
+                "matching_claim_verified": matching_identity[1],
+                "mismatched_claim_verified": mismatched_identity[1],
+                "cli_matching_claim_applied": cli_code == 0,
+                "cli_mismatched_claim_refused": wrong_code == 2,
+                "promotions_after_mismatch": wrong_promotions,
+                "identity_principal": native_principal["id"]},
             "candidate_pack": candidate,
             "changed_plan_hash_mutation": mutation,
             "post_effect_record": {"coordinate": capture["c"],
@@ -252,15 +302,16 @@ def main():
                 "observed_membership_position": obs,
                 "authoritative_membership": auth},
             "authorization_boundary": (
-                "The native apply API requires verified=True; this disposable fixture supplies that boundary explicitly. "
-                "The candidate c10/c12 records bind plan identity and a grant, but the test does not prove a production Stream-to-Assembly identity adapter."),
+                "The real store CLI path and identity.resolve ran with isolated fake enrolment dependencies and a synthetic full unix principal; no machine config or account was read. "
+                "The candidate Stream principal mirrors that synthetic ID, but production enrollment and cross-system principal adoption remain unimplemented."),
             "finding": (
                 "MAKE's real promotion API consumes the accepted Join from the native record root and a separately hashed store plan; it does not consume the isolated staged bay. "
                 "The lab candidate can represent this promotion as c80 and a post-effect c64, preserving all six nature bits and changing only M. "
                 "A c64 observation enters observed membership, not authoritative membership."),
             "limits": ["Synthetic seed, Join, dispatch, digest, store, and records were used in disposable temporary folders.",
                 "No real research data or live store was read or changed.",
-                "The candidate Pack and receipt encoding are lab-only; no deployed adapter exists."]}
+                "The candidate Pack and receipt encoding are lab-only; no deployed adapter exists.",
+                "Identity resolution used a patched synthetic connections/enrollment provider, not the machine's local configuration."]}
         OUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
         print(json.dumps(result, indent=2))
     finally:

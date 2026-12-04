@@ -697,13 +697,15 @@ The Assemble repository's task register remains the authority for project status
   The CLI derives verified status from the enrolled local principal
   (`unix:<host>:<uid>:<username>`), while the persisted promotion row stores
   the account label and a verified flag; MAKE does not persist a separate
-  plan-approval record before applying. The probe calls the internal API with
-  `verified=True`, so it does not exercise that CLI identity gate. Its
-  Stream-to-MAKE account mapping is synthetic; no deployed adapter or durable
-  native promotion receipt exists. See
+  plan-approval record before applying. The final probe now runs the actual
+  `store.command` handler and `identity.resolve` with a synthetic enrollment
+  provider: the exact full principal applies; a mismatched claim is refused
+  with zero promotion rows. It does not read real machine configuration or
+  enrollment. The Stream-to-MAKE identity mapping remains synthetic; no
+  deployed adapter or durable native promotion receipt exists. See
   `files/experiments/assemble-map/notes/store-promotion-stream-contract-001.md`
   and trace `store-promotion-stream-contract-001.json`; final pass
-  `20261204T070932591478Z`. The next design work must bridge identity/session,
+  `20261204T071734054931Z`. The next design work must bridge identity/session,
   exact plan approval, canonical receipt, and recovery for this separate
   effect; the stage c64 must not imply store promotion. The code's enrolled
   reviewer gate conflicts with stale `docs/store.md` text saying a typed

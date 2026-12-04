@@ -35,9 +35,9 @@ the account name, with a separate `approved_verified` flag. The `c10` in this
 probe is therefore only a candidate Stream claim for the exact plan; MAKE does
 not persist a separate plan-approval record before applying. Its real approval
 is the enrolled local invocation of `store promote --apply --plan-sha256`.
-The test's `principal:fixture-owner` to `FIXTURE OWNER` mapping is deliberately
-synthetic and does not model the full native principal or prove that a Stream
-principal is the same enrolled OS account.
+The test's full `principal:unix:fixture-host:1001:fixture-owner` value is
+synthetic. It demonstrates a possible exact identifier mapping, but does not
+prove that a production Stream principal is enrolled as that OS account.
 
 This promotion path reads MAKE's native record root and store. It does not
 consume the isolated bay written by `services.join.integration.stage`; the
@@ -78,7 +78,12 @@ Join/release and store plan/apply code, using a minimal synthetic seed, a
 disposable rehearsal store, synthetic Dispatch/Digest/Join records, and a
 temporary Stream log. Its result is
 `traces/store-promotion-stream-contract-001.json`; final passing run:
-`20261204T070932591478Z`. Earlier failed runs are retained in lab evidence;
+`20261204T071734054931Z`. This final version invokes MAKE's actual
+`store.command` handler and `identity.resolve`; only the connections provider
+and enrolled-principal lookup are patched to return a synthetic principal.
+The matching exact account claim applies the plan; a mismatched claim reaches
+the real `apply_plan` gate as unverified, is refused, and leaves zero promotion
+rows. Earlier failed runs are retained in lab evidence;
 they exposed a harness error formatting numeric Reader codes, an incorrect
 proposal-hash lookup, the Reader's exact same-slot continuation requirement,
 missing reviewer authority over the cited Join, and a c12 fixture whose actor
@@ -88,14 +93,14 @@ over that Join, and records the c12 for the root actor that grants action 80
 to the store service. Final checks assert the full nature strings and verify
 that a generic-Reader-valid changed plan hash is refused by the Pack guard.
 
-The test supplies `verified=True` directly to the internal promotion API as a
-stand-in for the CLI's enrolled-principal check; it does not exercise
-`identity.resolve` or the real local account allowlist. It checks a candidate
-mapping from Stream principal
-`principal:fixture-owner` to MAKE's synthetic reviewer string `FIXTURE OWNER`;
-this mapping is not a production identity bridge. The candidate receipt hash
-is deterministically derived from the persisted promotion row and commit
-because this API returns no separate receipt file. A deployed Genero
-Pack/adapter must bind the Stream principal to MAKE's enrolled local principal,
-define a durable canonical promotion receipt, handle retry and recovery, and
-preserve the store's existing authorization decisions.
+The final test runs the actual `identity.resolve` logic and store command
+handler with a patched synthetic connections/enrollment provider; it does not
+read real machine configuration or exercise the real allowlist contents. It
+checks a candidate mapping from the Stream principal to the same full
+synthetic native principal. This is stronger than passing `verified=True`
+directly, but still is not a production identity bridge. The candidate
+receipt hash is deterministically derived from the persisted promotion row and
+commit because this API returns no separate receipt file. A deployed Genero
+Pack/adapter must bind the Stream principal to a genuinely enrolled local
+principal, define a durable canonical promotion receipt, handle retry and
+recovery, and preserve the store's existing authorization decisions.
