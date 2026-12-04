@@ -508,7 +508,17 @@ The Assemble repository's task register remains the authority for project status
   the whole batch refuse. This separates kernel behavior from the required
   Pack contract. Findings are in `notes/review-plan-binding-001.md`; run
   `20261204T050907676128Z`.
-- Next: extend this third option to a multi-Join promotion with a partial
-  commit, use consumption, report recovery, and a newly reviewed remainder
-  plan. Then connect it to Digest→Join. Keep the six bits fixed and defer
-  Reader and View product architecture.
+- The first multi-Join partial-commit trace now checks the complete Store
+  effect projection: c72 reports committed Join membership, c3 withdraws the
+  previous current-promotion hash, and c2 establishes the new hash.
+  Reconciliation repairs a c72-only prefix with both missing records; the
+  candidate Store grant permits `[2, 3, 72]`. All positions retain their exact
+  six-bit nature, and both `is` positions carry `m`. This is a synthetic
+  Pack/service model, separate from the reference-Reader plan-binding test.
+  See `notes/join-promotion-batch-001.md`; latest focused pass:
+  `20261204T051501786380Z`.
+- Next: compose the stronger c2→c10→c12 exact-plan review with multi-Join
+  partial commit, c12 use consumption, idempotent c72/c3/c2 recovery, and a
+  freshly reviewed remainder plan. Then connect that promotion chain to
+  Digest→Join. Keep all six bits fixed and defer Reader and View product
+  architecture until composition work is complete.
