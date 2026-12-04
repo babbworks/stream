@@ -136,6 +136,10 @@
       "how": "tests"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/run-digest-attribution-001.md",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -147,6 +151,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/notes/mach-process-lifecycle-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/run-digest-attribution-001.md",
       "how": "changes",
       "auto": true
     },
@@ -591,12 +600,27 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/run-digest-attribution-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/run-digest-attribution-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/run-lifecycle-001/records.jsonl",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/assemble-map/traces/run-lifecycle-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/run_digest_attribution_test.py",
       "how": "changes",
       "auto": true
     },

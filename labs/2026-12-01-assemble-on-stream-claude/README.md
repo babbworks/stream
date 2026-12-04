@@ -341,8 +341,27 @@ The Assemble repository's task register remains the authority for project status
 - The Pack BIND → separate 709/706 grant sequence is tested as a target
   contract, but is not executable end-to-end in the current Rust build: 709
   enforcement is absent and 706's `actor`/`for` compatibility is unproven.
-  Next: extend the Run→CAPTURE→Digest composition with exact executor/source
-  attribution and recovery cases, then continue invalid combinations across
-  Join and promotion. Resolve service-principal credentials and subject
-  ownership before proposing any activation or write migration. Reader and
-  View architecture remains deferred until that composition work is complete.
+  MAKE source now shows an exact pre-run gate: route-pinned Dispatch, tool,
+  machine and actor are compared with the actual Mach Run before execution.
+  Mach's child-process events carry `run_ref`, `activity_ref`, provider CLI
+  tool and `system_observed`; append failure remains best-effort. MAKE's later
+  `receive` validates Dispatch and returned bytes but does not join those
+  activity events into the Digest. The Digest is therefore a byte-integrity
+  receipt, not proof of which child process produced the return.
+- A source-grounded synthetic target-contract composition now links c98 START
+  → c99 FINISH → c64 CAPTURE → c2 CREATE → c66 JOURNAL through a single
+  Dispatch, Run, child activity and manifest hash. It checks mismatched tool,
+  machine, Run, Dispatch, process ID, launch failure, recorder loss, nonzero
+  completion and missing/stale return links. All five positions retain their
+  complete encoded nature. Evidence: `20261204T031733957992Z`.
+  The c98/c99 O=self fit depends on explicitly treating the assigned work
+  instance as owned by the route's `agent:<tool>` actor. The source identifies
+  the provider CLI and process separately; this ownership interpretation and
+  the best-effort recorder's authority remain open. It proves neither a
+  human identity nor returned-content truth.
+- Next: test invalid combinations and recovery across Digest review, Join
+  proposal, staging and promotion, preserving each position's exact bits and
+  keeping service effects separate. Resolve service-principal credentials and
+  subject ownership before proposing any activation or write migration.
+  Reader and View architecture remains deferred until that composition work is
+  complete.
