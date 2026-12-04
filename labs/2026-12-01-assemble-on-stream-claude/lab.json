@@ -341,6 +341,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/dispatch-run-digest-current-contract-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/notes/fact-possible-projection-001.md",
       "how": "changes",
       "auto": true

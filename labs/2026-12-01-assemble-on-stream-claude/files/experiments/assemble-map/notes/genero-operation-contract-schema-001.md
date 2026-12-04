@@ -123,9 +123,10 @@ relationships; XOR does not create them.
    for cross-record predicates, including replay and historical-prefix rules.
 2. Specify how Genero handles a Stream-valid but Pack-invalid record without
    letting competing Readers disagree about canonical Genero state.
-3. Compare the same contract fields against Dispatch/Run and Digest/Join
-   compositions, especially process attribution, exact input hashes, and
-   question/review freshness.
+3. Resolve the current Dispatch/Run/Digest attribution gap described in
+   `notes/dispatch-run-digest-current-contract-001.md`: unique per-invocation
+   identity, positive process-start evidence, terminal outcome, and ownership
+   mapping must precede any c98/c99 assignment.
 4. Close production identity and receipt gaps for an activation slice; retain
    the evidence grade for every profile so simulations are not mistaken for
    live integrations.

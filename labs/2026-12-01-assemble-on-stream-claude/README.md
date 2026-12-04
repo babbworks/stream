@@ -853,3 +853,18 @@ The Assemble repository's task register remains the authority for project status
   Publish, while preserving their different effect and recovery contracts.
   Next compare Dispatch/Run and Digest/Join, then close production identity and
   receipt gaps before returning to Reader architecture.
+- Reconciled Dispatch/Run/Digest against current MAKE `f670eb4` and Mach
+  `c8f1e90`; fetched `origin/main` matches both, and Stream `origin/main` is
+  unchanged. MAKE pins Dispatch/route and native Run ID at submission, checks
+  the exact active approved Run, and validates returned bytes before Digest
+  review. Current Mach writes Run-level `agent_start` before `Popen`, records
+  no child PID/invocation ID, and `tee_exec` can return 127 when no process was
+  created; multi-step flows overwrite those Run-level timestamps. The Digest
+  does not bind the Mach Run or child process. MAKE's sealed execution report
+  separately binds its task/action journal, Dispatch hash and artifact hashes,
+  but carries no Mach Run or child-process identity. The earlier `ea804d6` synthetic
+  event contract is therefore future requirements, not current Mach telemetry.
+  c98/c99 remain unassigned to the outer Run and unearned for an invocation.
+  See `dispatch-run-digest-current-contract-001.md`; next resolve how a
+  process-attributed result can be evidenced without treating byte integrity
+  or a Run status as process proof.
