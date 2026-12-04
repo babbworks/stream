@@ -1,0 +1,113 @@
+{
+  "experiment": "log-write-authority-contract-001",
+  "reader": "Python stream01b reference Reader",
+  "synthetic_only": true,
+  "positions": {
+    "c12": {
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "may",
+        "into"
+      ],
+      "uses": [
+        "709 log-write",
+        "706 record-for",
+        "business action 80"
+      ]
+    },
+    "c80": {
+      "nature": [
+        "world",
+        "sign",
+        "possible",
+        "self",
+        "in",
+        "into"
+      ],
+      "plan_hash": "42fa695eb607508e7875c327874c84b2952b9745e712191668111835d20099ed"
+    }
+  },
+  "c12_grants": {
+    "store_service_log_setup": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 2,
+      "coordinate": 12
+    },
+    "writer_706_only": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 5,
+      "coordinate": 12
+    },
+    "writer_709_only": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 7,
+      "coordinate": 12
+    },
+    "promotion_action_80": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 4,
+      "coordinate": 12
+    },
+    "writer_log_709": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 9,
+      "coordinate": 12
+    },
+    "writer_record_for_store_service_706": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 10,
+      "coordinate": 12
+    }
+  },
+  "cases": {
+    "business_grant_without_709": {
+      "accepted": false,
+      "code": 709,
+      "reason": "service:writer-706-only holds no right to write to this log",
+      "position": 6,
+      "coordinate": null
+    },
+    "709_without_706": {
+      "accepted": false,
+      "code": 706,
+      "reason": "service:writer-709-only holds no grant to record for service:make-store",
+      "position": 8,
+      "coordinate": null
+    },
+    "709_plus_706_plus_action_80": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 11,
+      "coordinate": 80
+    },
+    "writer_709_used_as_business_authority": {
+      "accepted": false,
+      "code": 610,
+      "reason": "under: the grant is not held by the actor, or is not live",
+      "position": 12,
+      "coordinate": null
+    }
+  },
+  "conclusion": "The same c12 header nature can carry distinct grants because holder, target, and action are operands. The reference Reader enforces log write (709), record-for (706), and the operation grant independently; none substitutes for another.",
+  "limits": [
+    "does not test production identity authentication",
+    "does not test the Rust v0a append implementation",
+    "does not perform a MAKE Store effect"
+  ]
+}

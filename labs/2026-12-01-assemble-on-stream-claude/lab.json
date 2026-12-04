@@ -312,6 +312,10 @@
       "how": "changes"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/genero-log-topology-001.md",
+      "how": "changes"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -358,6 +362,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/notes/join-promotion-genesis-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/log-write-authority-contract-001.md",
       "how": "changes",
       "auto": true
     },
@@ -818,6 +827,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/log_topology_failure_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/log_write_authority_contract_test.py",
       "how": "changes",
       "auto": true
     },
@@ -1290,10 +1304,6 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
-    },
-    {
-      "ref": "file:experiments/assemble-map/notes/genero-log-topology-001.md",
-      "how": "changes"
     }
   ]
 }
