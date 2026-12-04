@@ -1290,6 +1290,10 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/genero-log-topology-001.md",
+      "how": "changes"
     }
   ]
 }

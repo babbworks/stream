@@ -798,3 +798,13 @@ The Assemble repository's task register remains the authority for project status
   `f670eb493f848a8aa4b121b7f294b97a4cc2cc9c`, the service source used by the
   stage/promotion probes. No newer MAKE main changes alter those findings; the
   two pre-existing local documentation edits remain untouched.
+- Added a Genero log-scope hypothesis in
+  `files/experiments/assemble-map/notes/genero-log-topology-001.md`: begin with
+  one collaboration-scoped coordination log, retain native service stores and
+  private artifacts as authorities, and defer company-wide or per-service
+  Stream partitioning until access, cross-log references, and operational
+  measurements justify them. This draws on the earlier synthetic topology
+  failure model plus the now-real native Store recovery probe; it is not an
+  owner-approved topology. Cross-log references and a trusted causal index
+  remain absent, while a single log still cannot make Store and Stream atomic.
+  Any early use is gated on authenticated recorder identity and 709 enforcement.
