@@ -54,14 +54,19 @@ Reader specifies 709 followed by 706 and the lab probe exercises those guards.
 The 24 November Rust v0a build instead checks a recorder's `record` grant for
 a different `actor`; its current `check_entry` path does not check a
 log-targeted 709 right, and its `actor` field is not the v0.1b `for` contract.
+The existing Rust scenario `authority_retries_and_gaps` was run directly: its
+`human:op-03` submission and `scale:s1` measurements have no log-scoped writer
+grant and are accepted. Run `20261204T082639728142Z` passed with that exact
+scenario selected. This confirms the source-level difference for the Rust
+crate tested; it does not make the 24 November build a 128-position Reader.
 Therefore Genero must pin the Reader/spec contract used by each writer and may
 not treat “Stream supports 709” as a version-independent runtime guarantee.
 
 ## Limits and next step
 
-This proves the Python reference Reader's synthetic grant-separation behavior.
-It does not authenticate production service identities, test the Rust v0a
-writer, or execute MAKE Store promotion. Before activation, select the writer
-implementation/version and verify its authentication and 709 behavior end to
-end; retain the business operation grant and native Store identity gate as
-separate checks.
+The reference Reader probe proves synthetic grant separation; the Rust scenario
+proves the current writer-version difference. Neither authenticates a
+production Genero service identity or executes MAKE Store promotion. Before
+activation, select the writer implementation/version and verify its
+authentication and 709 behavior end to end; retain the business operation
+grant and native Store identity gate as separate checks.
