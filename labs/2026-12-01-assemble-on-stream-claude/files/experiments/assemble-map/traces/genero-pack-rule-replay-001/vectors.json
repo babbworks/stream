@@ -1,0 +1,43 @@
+{
+  "format": "GENERO-PACK-CONFORMANCE-VECTORS/1",
+  "evaluator": "genero-rule-evaluator/1",
+  "stream_reader_execution": "not-executed-for-these-abstract-vectors",
+  "vectors": [
+    {
+      "id": "admission-before-v2-bind",
+      "position": 5,
+      "active_pack": "../../packs/genero-system-admission-v1.json",
+      "expected": {
+        "verdict": "accept",
+        "reason": "all-pack-predicates-pass",
+        "projection_delta": "member-added",
+        "evidence_positions": [4, 3, 2],
+        "replay_verdict": "accept"
+      }
+    },
+    {
+      "id": "admission-after-v2-bind-with-approval",
+      "position": 10,
+      "active_pack": "../../packs/genero-system-admission-v2.json",
+      "expected": {
+        "verdict": "accept",
+        "reason": "all-pack-predicates-pass",
+        "projection_delta": "member-added",
+        "evidence_positions": [9, 3, 8, 7],
+        "replay_verdict": "accept"
+      }
+    },
+    {
+      "id": "admission-after-v2-bind-without-approval",
+      "position": 13,
+      "active_pack": "../../packs/genero-system-admission-v2.json",
+      "expected": {
+        "verdict": "refuse",
+        "reason": "prior-exact-release-approval-required",
+        "projection_delta": "no-change",
+        "evidence_positions": [],
+        "replay_verdict": "refuse"
+      }
+    }
+  ]
+}

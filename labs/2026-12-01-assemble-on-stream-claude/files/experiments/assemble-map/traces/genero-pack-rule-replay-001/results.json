@@ -3,18 +3,118 @@
   "status": "synthetic evaluator vectors; not current Stream Pack enforcement",
   "packs": [
     {
-      "hash": "sha256:b793e393ead17aaf612cfba089e2eff3bf0bd873032a620aed199cb2753f25ce",
+      "hash": "sha256:431b514e1ffa272e224341f1974e8a467065b70a7c3697c92d57c5424dd73adf",
+      "format": "GENERO-PACK-RULES/1",
+      "system": "system:genero",
       "name": "system-admission",
       "version": 1,
-      "require_exact_release_approval": false
+      "evaluator": "genero-rule-evaluator/1",
+      "rules": [
+        {
+          "id": "system.admission.required-evidence",
+          "applies_to": {
+            "coordinate": 8
+          },
+          "on_fail": "refuse",
+          "predicates": [
+            {
+              "id": "prior-invitation",
+              "kind": "linked-prior-record",
+              "link": "cites",
+              "coordinate": 24,
+              "same_fields": [
+                "release",
+                "collaboration"
+              ]
+            },
+            {
+              "id": "prior-action-grant",
+              "kind": "linked-prior-grant",
+              "link": "ev.under",
+              "coordinate": 12,
+              "holder_from": "entry.operator",
+              "scope_from": "entry.collaboration",
+              "action": 8
+            },
+            {
+              "id": "prior-release-identity",
+              "kind": "matching-prior-record",
+              "coordinate": 2,
+              "same_fields": [
+                "release",
+                "manifest_sha256"
+              ]
+            }
+          ]
+        }
+      ]
     },
     {
-      "hash": "sha256:8044fbf3fec9821c8ea5baa79c585478c0c3ea8295fe9dc9bd6fa25e10aab1a4",
+      "hash": "sha256:ced32ede4eefe301bdbc2228e08d62b39452478b46a6c95a57897e6e954ad1a7",
+      "format": "GENERO-PACK-RULES/1",
+      "system": "system:genero",
       "name": "system-admission",
       "version": 2,
-      "require_exact_release_approval": true
+      "supersedes": {
+        "name": "system-admission",
+        "version": 1
+      },
+      "evaluator": "genero-rule-evaluator/1",
+      "rules": [
+        {
+          "id": "system.admission.required-evidence",
+          "applies_to": {
+            "coordinate": 8
+          },
+          "on_fail": "refuse",
+          "predicates": [
+            {
+              "id": "prior-invitation",
+              "kind": "linked-prior-record",
+              "link": "cites",
+              "coordinate": 24,
+              "same_fields": [
+                "release",
+                "collaboration"
+              ]
+            },
+            {
+              "id": "prior-action-grant",
+              "kind": "linked-prior-grant",
+              "link": "ev.under",
+              "coordinate": 12,
+              "holder_from": "entry.operator",
+              "scope_from": "entry.collaboration",
+              "action": 8
+            },
+            {
+              "id": "prior-release-identity",
+              "kind": "matching-prior-record",
+              "coordinate": 2,
+              "same_fields": [
+                "release",
+                "manifest_sha256"
+              ]
+            },
+            {
+              "id": "prior-exact-release-approval",
+              "kind": "matching-prior-record",
+              "coordinate": 10,
+              "same_fields": [
+                "release",
+                "collaboration"
+              ],
+              "owner": "collaboration-owner"
+            }
+          ]
+        }
+      ]
     }
   ],
+  "pack_files": {
+    "packs/genero-system-admission-v1.json": "sha256:431b514e1ffa272e224341f1974e8a467065b70a7c3697c92d57c5424dd73adf",
+    "packs/genero-system-admission-v2.json": "sha256:ced32ede4eefe301bdbc2228e08d62b39452478b46a6c95a57897e6e954ad1a7"
+  },
   "fixed_natures": {
     "2": {
       "candidate_name": "CREATE",
@@ -76,19 +176,20 @@
     {
       "position": 5,
       "release": "system:release:v1",
-      "active_pack_hash": "sha256:b793e393ead17aaf612cfba089e2eff3bf0bd873032a620aed199cb2753f25ce",
+      "active_pack_hash": "sha256:431b514e1ffa272e224341f1974e8a467065b70a7c3697c92d57c5424dd73adf",
       "verdict": "accept",
       "reason": "all-pack-predicates-pass",
       "evidence_positions": [
         4,
         3,
         2
-      ]
+      ],
+      "projection_delta": "member-added"
     },
     {
       "position": 10,
       "release": "system:release:v2",
-      "active_pack_hash": "sha256:8044fbf3fec9821c8ea5baa79c585478c0c3ea8295fe9dc9bd6fa25e10aab1a4",
+      "active_pack_hash": "sha256:ced32ede4eefe301bdbc2228e08d62b39452478b46a6c95a57897e6e954ad1a7",
       "verdict": "accept",
       "reason": "all-pack-predicates-pass",
       "evidence_positions": [
@@ -96,22 +197,24 @@
         3,
         8,
         7
-      ]
+      ],
+      "projection_delta": "member-added"
     },
     {
       "position": 13,
       "release": "system:release:v3",
-      "active_pack_hash": "sha256:8044fbf3fec9821c8ea5baa79c585478c0c3ea8295fe9dc9bd6fa25e10aab1a4",
+      "active_pack_hash": "sha256:ced32ede4eefe301bdbc2228e08d62b39452478b46a6c95a57897e6e954ad1a7",
       "verdict": "refuse",
       "reason": "prior-exact-release-approval-required",
-      "evidence_positions": []
+      "evidence_positions": [],
+      "projection_delta": "no-change"
     }
   ],
   "append_reopen_equal": true,
   "historical_admission_position_5": {
     "verdict": "accept",
     "reason": "all-pack-predicates-pass",
-    "pack_hash": "sha256:b793e393ead17aaf612cfba089e2eff3bf0bd873032a620aed199cb2753f25ce",
+    "pack_hash": "sha256:431b514e1ffa272e224341f1974e8a467065b70a7c3697c92d57c5424dd73adf",
     "bind_position": 1,
     "evidence_positions": [
       4,
@@ -122,10 +225,62 @@
   "retrospective_lens_under_v2": {
     "verdict": "refuse",
     "reason": "prior-exact-release-approval-required",
-    "pack_hash": "sha256:8044fbf3fec9821c8ea5baa79c585478c0c3ea8295fe9dc9bd6fa25e10aab1a4",
+    "pack_hash": "sha256:ced32ede4eefe301bdbc2228e08d62b39452478b46a6c95a57897e6e954ad1a7",
     "bind_position": 1
   },
   "historical_verdict_rewritten": false,
+  "conformance_vectors": {
+    "format": "GENERO-PACK-CONFORMANCE-VECTORS/1",
+    "evaluator": "genero-rule-evaluator/1",
+    "stream_reader_execution": "not-executed-for-these-abstract-vectors",
+    "vectors": [
+      {
+        "id": "admission-before-v2-bind",
+        "position": 5,
+        "active_pack": "../../packs/genero-system-admission-v1.json",
+        "expected": {
+          "verdict": "accept",
+          "reason": "all-pack-predicates-pass",
+          "projection_delta": "member-added",
+          "evidence_positions": [
+            4,
+            3,
+            2
+          ],
+          "replay_verdict": "accept"
+        }
+      },
+      {
+        "id": "admission-after-v2-bind-with-approval",
+        "position": 10,
+        "active_pack": "../../packs/genero-system-admission-v2.json",
+        "expected": {
+          "verdict": "accept",
+          "reason": "all-pack-predicates-pass",
+          "projection_delta": "member-added",
+          "evidence_positions": [
+            9,
+            3,
+            8,
+            7
+          ],
+          "replay_verdict": "accept"
+        }
+      },
+      {
+        "id": "admission-after-v2-bind-without-approval",
+        "position": 13,
+        "active_pack": "../../packs/genero-system-admission-v2.json",
+        "expected": {
+          "verdict": "refuse",
+          "reason": "prior-exact-release-approval-required",
+          "projection_delta": "no-change",
+          "evidence_positions": [],
+          "replay_verdict": "refuse"
+        }
+      }
+    ]
+  },
   "limits": [
     "Pack BIND sequence is synthetic and not written through the v0.1b Reader",
     "no current Stream Pack runtime evaluates these conditional rules",

@@ -91,6 +91,41 @@ View-only check is insufficient because another writer or replay path could
 bypass it. This defines an evaluation contract, not the product shape of a
 Reader or a requirement that the current Stream kernel implement Loom rules.
 
+## Machine-readable declaration and shared vectors
+
+The first concrete encoding is JSON under `experiments/assemble-map/packs/`:
+`genero-system-admission-v1.json` and `genero-system-admission-v2.json`. The
+draft-07 `genero-pack-rules-1.schema.json` checks their shape. Each file carries
+a format identifier, system and Pack names, version, evaluator identifier,
+rule ID, target coordinate, `on_fail` policy, and typed prior-record
+predicates. The SHA-256 is computed over the exact file bytes and that hash
+appears in the synthetic BIND history. The v2 declaration explicitly names
+the v1 version it supersedes, adds a required c10 approval predicate, and
+leaves every c2/c8/c10/c12/c24 header nature unchanged.
+
+`traces/genero-pack-rule-replay-001/history.json` holds the shared ordered
+input history. `vectors.json` specifies expected Pack file, admission
+position, verdict, refusal reason, consulted positions, projection delta and
+replay verdict. Python runs `20261204T103259881718Z` and
+`20261204T103655091913Z` evaluate those declarations and vectors. An
+independent JavaScript implementation validates both declarations against the
+schema, rejects an unknown field, and matches their Pack hashes and all three
+expected outcomes in run `20261204T103733143084Z`:
+v1 admission accepts, v2 admission with prior approval accepts, and v2
+admission without approval refuses without changing membership. Both compute
+the same fixed nature for the involved 128-table positions.
+
+This is now a cross-language candidate-evaluator check, not cross-implementation
+Stream conformance: both implementations are lab code, neither runs inside the
+current Stream Pack or BIND runtime, and the abstract vectors do not execute
+the generic Stream Reader. The JavaScript check uses the host's Ajv module; the
+first ESM import attempt failed with module-resolution error in run
+`20261204T103708834193Z`, and the test was corrected to load Ajv through
+`createRequire`. The next step is to define duplicate-rule and multiple-Pack
+conflict semantics (including supersession constraints) and add vectors for
+operand mutations and authority changes before treating this as a reusable
+Genero Pack contract.
+
 ## Limits and next probe
 
 The tested candidate guard currently checks the c8 invitation, c12 authority,
@@ -112,8 +147,7 @@ leaving its original v1 verdict intact. The BIND history and pure evaluator
 are synthetic; the current Reader/Pack implementation does not execute this
 version dispatch.
 
-Next, define the concrete declaration encoding and conformance vectors for
-multiple interpreters. The current Stream implementation does not run the
-versioned predicate or compare a dry-run with submission. Keep any future
-interface proposal separate from this validated pure-model result, and keep
-every record's six fixed header bits and phase separate.
+The current Stream implementation does not run the versioned predicate or
+compare a dry-run with submission. Keep any future interface proposal separate
+from this validated pure-model result, and keep every record's six fixed header
+bits and phase separate.

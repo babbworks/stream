@@ -475,6 +475,21 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/packs/genero-pack-rules-1.schema.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/packs/genero-system-admission-v1.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/packs/genero-system-admission-v2.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/assemble-128-crosswalk.csv",
       "how": "changes",
       "auto": true
@@ -760,7 +775,22 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/genero-pack-rule-replay-001/cross-language-results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero-pack-rule-replay-001/history.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/genero-pack-rule-replay-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero-pack-rule-replay-001/vectors.json",
       "how": "changes",
       "auto": true
     },
@@ -781,6 +811,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/genero-work-cycle-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero_pack_rule_replay_crosscheck.mjs",
       "how": "changes",
       "auto": true
     },

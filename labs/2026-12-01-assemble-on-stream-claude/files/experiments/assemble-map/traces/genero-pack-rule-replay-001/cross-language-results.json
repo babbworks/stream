@@ -1,0 +1,62 @@
+{
+  "implementation": "javascript-candidate-evaluator/1",
+  "status": "independent implementation over shared synthetic vectors; not Stream Pack enforcement",
+  "pack_schema_validation": "all definitions valid; unknown fields rejected",
+  "pack_hashes": {
+    "packs/genero-system-admission-v1.json": "sha256:431b514e1ffa272e224341f1974e8a467065b70a7c3697c92d57c5424dd73adf",
+    "packs/genero-system-admission-v2.json": "sha256:ced32ede4eefe301bdbc2228e08d62b39452478b46a6c95a57897e6e954ad1a7"
+  },
+  "outcomes": [
+    {
+      "id": "admission-before-v2-bind",
+      "position": 5,
+      "pack_hash": "sha256:431b514e1ffa272e224341f1974e8a467065b70a7c3697c92d57c5424dd73adf",
+      "verdict": "accept",
+      "reason": "all-pack-predicates-pass",
+      "bind_position": 1,
+      "evidence_positions": [
+        4,
+        3,
+        2
+      ],
+      "projection_delta": "member-added",
+      "replay_verdict": "accept"
+    },
+    {
+      "id": "admission-after-v2-bind-with-approval",
+      "position": 10,
+      "pack_hash": "sha256:ced32ede4eefe301bdbc2228e08d62b39452478b46a6c95a57897e6e954ad1a7",
+      "verdict": "accept",
+      "reason": "all-pack-predicates-pass",
+      "bind_position": 6,
+      "evidence_positions": [
+        9,
+        3,
+        8,
+        7
+      ],
+      "projection_delta": "member-added",
+      "replay_verdict": "accept"
+    },
+    {
+      "id": "admission-after-v2-bind-without-approval",
+      "position": 13,
+      "pack_hash": "sha256:ced32ede4eefe301bdbc2228e08d62b39452478b46a6c95a57897e6e954ad1a7",
+      "verdict": "refuse",
+      "reason": "prior-exact-release-approval-required",
+      "bind_position": 6,
+      "evidence_positions": [],
+      "projection_delta": "no-change",
+      "replay_verdict": "refuse"
+    }
+  ],
+  "retrospective_lens": {
+    "verdict": "refuse",
+    "reason": "prior-exact-release-approval-required",
+    "pack_hash": "sha256:ced32ede4eefe301bdbc2228e08d62b39452478b46a6c95a57897e6e954ad1a7",
+    "bind_position": 1,
+    "evidence_positions": []
+  },
+  "historical_verdict_rewritten": false,
+  "matches_expected_vectors": true
+}

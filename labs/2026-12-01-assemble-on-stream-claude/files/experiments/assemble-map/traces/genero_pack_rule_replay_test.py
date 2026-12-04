@@ -11,13 +11,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "genero-pack-rule-replay-001"
+PACK_DIR = ROOT.parent / "packs"
+VECTOR_FILE = OUT / "vectors.json"
 POSITIONS = {int(row["coordinate"]): row for row in csv.DictReader(
     (ROOT / "positions-128.csv").open(encoding="utf-8"))}
-
-
-def canonical_hash(value):
-    data = json.dumps(value, sort_keys=True, separators=(",", ":")).encode()
-    return "sha256:" + hashlib.sha256(data).hexdigest()
 
 
 def nature(c):
@@ -31,8 +28,22 @@ def active_pack(entries, position):
         if entry["kind"] == "bind" and entry["position"] <= position]
     if not binds:
         return None
-    bind = max(binds, key=lambda entry: entry["position"])
-    return PACKS[bind["pack_hash"]], bind
+    current = None
+    for bind in sorted(binds, key=lambda entry: entry["position"]):
+        candidate = PACKS[bind["pack_hash"]]
+        if current and candidate["name"] == current[0]["name"]:
+            expected = {"name": current[0]["name"], "version": current[0]["version"]}
+            if candidate.get("supersedes") != expected:
+                raise ValueError("Pack version replacement must explicitly supersede the active version")
+        elif current and candidate.get("supersedes"):
+            raise ValueError("Pack declares a superseded version that is not active")
+        current = candidate, bind
+    return current
+
+
+def pack_requires_release_approval(pack):
+    return any(predicate.get("id") == "prior-exact-release-approval"
+        for rule in pack["rules"] for predicate in rule["predicates"])
 
 
 def evaluate(entry, entries):
@@ -57,7 +68,8 @@ def evaluate(entry, entries):
                 grant.get("holder"), grant.get("scope"), grant.get("action"))):
         return {"verdict": "refuse", "reason": "prior-scoped-grant-required",
                 "pack_hash": bind["pack_hash"], "bind_position": bind["position"]}
-    if pack["require_exact_release_approval"]:
+    approvals = []
+    if pack_requires_release_approval(pack):
         approvals = [item for item in prefix if item.get("coordinate") == 10
             and item.get("release") == entry["release"]
             and item.get("collaboration") == entry["collaboration"]
@@ -74,57 +86,31 @@ def evaluate(entry, entries):
     return {"verdict": "accept", "reason": "all-pack-predicates-pass",
             "pack_hash": bind["pack_hash"], "bind_position": bind["position"],
             "evidence_positions": [entry["invite_position"], entry["grant_position"],
-                *([approvals[-1]["position"]] if pack["require_exact_release_approval"] else []),
+                *([approvals[-1]["position"]] if approvals else []),
                 identities[-1]["position"]]}
 
 
-PACKS = {
-    canonical_hash({"name": "system-admission", "version": 1,
-                    "require_exact_release_approval": False}): {
-        "name": "system-admission", "version": 1,
-        "require_exact_release_approval": False},
-    canonical_hash({"name": "system-admission", "version": 2,
-                    "require_exact_release_approval": True}): {
-        "name": "system-admission", "version": 2,
-        "require_exact_release_approval": True},
-}
-PACK_V1, PACK_V2 = list(PACKS)
-COLLAB = "boundary:collaboration:pilot"
-OPERATOR = "principal:system-operator"
-
-entries = [
-    {"kind": "bind", "position": 1, "pack_hash": PACK_V1},
-    {"kind": "record", "position": 2, "coordinate": 2,
-     "release": "system:release:v1", "manifest_sha256": "sha256:manifest-v1"},
-    {"kind": "record", "position": 3, "coordinate": 12,
-     "holder": OPERATOR, "scope": COLLAB, "action": 8},
-    {"kind": "record", "position": 4, "coordinate": 24,
-     "release": "system:release:v1", "collaboration": COLLAB},
-    {"kind": "record", "position": 5, "coordinate": 8,
-     "release": "system:release:v1", "manifest_sha256": "sha256:manifest-v1",
-     "collaboration": COLLAB, "operator": OPERATOR,
-     "invite_position": 4, "grant_position": 3},
-    {"kind": "bind", "position": 6, "pack_hash": PACK_V2},
-    {"kind": "record", "position": 7, "coordinate": 2,
-     "release": "system:release:v2", "manifest_sha256": "sha256:manifest-v2"},
-    {"kind": "record", "position": 8, "coordinate": 10,
-     "release": "system:release:v2", "manifest_sha256": "sha256:manifest-v2",
-     "collaboration": COLLAB, "owner": "collaboration-owner"},
-    {"kind": "record", "position": 9, "coordinate": 24,
-     "release": "system:release:v2", "collaboration": COLLAB},
-    {"kind": "record", "position": 10, "coordinate": 8,
-     "release": "system:release:v2", "manifest_sha256": "sha256:manifest-v2",
-     "collaboration": COLLAB, "operator": OPERATOR,
-     "invite_position": 9, "grant_position": 3},
-    {"kind": "record", "position": 11, "coordinate": 2,
-     "release": "system:release:v3", "manifest_sha256": "sha256:manifest-v3"},
-    {"kind": "record", "position": 12, "coordinate": 24,
-     "release": "system:release:v3", "collaboration": COLLAB},
-    {"kind": "record", "position": 13, "coordinate": 8,
-     "release": "system:release:v3", "manifest_sha256": "sha256:manifest-v3",
-     "collaboration": COLLAB, "operator": OPERATOR,
-     "invite_position": 12, "grant_position": 3},
-]
+PACKS = {}
+PACK_PATHS = {}
+for pack_path in sorted(PACK_DIR.glob("genero-system-admission-v*.json")):
+    raw = pack_path.read_bytes()
+    pack_hash = "sha256:" + hashlib.sha256(raw).hexdigest()
+    definition = json.loads(raw)
+    assert definition["format"] == "GENERO-PACK-RULES/1"
+    assert definition["evaluator"] == "genero-rule-evaluator/1"
+    PACKS[pack_hash] = definition
+    PACK_PATHS[str(pack_path.relative_to(ROOT.parent))] = pack_hash
+PACK_V1 = next(h for h, d in PACKS.items() if d["version"] == 1)
+PACK_V2 = next(h for h, d in PACKS.items() if d["version"] == 2)
+history = json.loads((OUT / "history.json").read_text(encoding="utf-8"))
+assert history["format"] == "GENERO-PACK-REPLAY-HISTORY/1"
+entries = []
+for source_event in history["events"]:
+    event = dict(source_event)
+    if event["kind"] == "bind":
+        pack_path = (OUT / event.pop("pack_file")).resolve()
+        event["pack_hash"] = "sha256:" + hashlib.sha256(pack_path.read_bytes()).hexdigest()
+    entries.append(event)
 
 assert len(POSITIONS) == 128
 assert nature(24) == ("frame", "sign", "possible", "other", "in", "into")
@@ -144,6 +130,22 @@ assert first_evaluation[0]["pack_hash"] == PACK_V1
 assert first_evaluation[1]["pack_hash"] == PACK_V2
 assert first_evaluation[2]["reason"] == "prior-exact-release-approval-required"
 
+vectors = json.loads(VECTOR_FILE.read_text(encoding="utf-8"))
+assert vectors["format"] == "GENERO-PACK-CONFORMANCE-VECTORS/1"
+assert len(vectors["vectors"]) == len(admissions)
+for vector, entry, verdict in zip(vectors["vectors"], admissions, first_evaluation):
+    expected = vector["expected"]
+    replay = evaluate(entry, json.loads(json.dumps(entries)))
+    pack_path = str((OUT / vector["active_pack"]).resolve().relative_to(ROOT.parent))
+    assert vector["position"] == entry["position"]
+    assert verdict["pack_hash"] == PACK_PATHS[pack_path]
+    assert (verdict["verdict"], verdict["reason"]) == (
+        expected["verdict"], expected["reason"])
+    assert verdict.get("evidence_positions", []) == expected["evidence_positions"]
+    assert replay["verdict"] == expected["replay_verdict"]
+    expected_delta = "member-added" if verdict["verdict"] == "accept" else "no-change"
+    assert expected_delta == expected["projection_delta"]
+
 # A newer Pack can be used for a separate retrospective Lens, but it does not
 # replace the historical verdict computed under the Pack active at position 5.
 audit_entry = {**admissions[0], "position": 5}
@@ -159,16 +161,19 @@ result = {
     "status": "synthetic evaluator vectors; not current Stream Pack enforcement",
     "packs": [{"hash": PACK_V1, **PACKS[PACK_V1]},
               {"hash": PACK_V2, **PACKS[PACK_V2]}],
+    "pack_files": {path: pack_hash for path, pack_hash in PACK_PATHS.items()},
     "fixed_natures": {str(c): {"candidate_name": POSITIONS[c]["proposed_name"],
         "nature": list(nature(c))} for c in (2, 8, 10, 12, 24)},
     "admissions": [{"position": entry["position"], "release": entry["release"],
         "active_pack_hash": verdict["pack_hash"], "verdict": verdict["verdict"],
-        "reason": verdict["reason"], "evidence_positions": verdict.get("evidence_positions", [])}
+        "reason": verdict["reason"], "evidence_positions": verdict.get("evidence_positions", []),
+        "projection_delta": "member-added" if verdict["verdict"] == "accept" else "no-change"}
         for entry, verdict in zip(admissions, first_evaluation)],
     "append_reopen_equal": first_evaluation == reopened_evaluation,
     "historical_admission_position_5": first_evaluation[0],
     "retrospective_lens_under_v2": retrospective_audit,
     "historical_verdict_rewritten": False,
+    "conformance_vectors": vectors,
     "limits": ["Pack BIND sequence is synthetic and not written through the v0.1b Reader",
         "no current Stream Pack runtime evaluates these conditional rules",
         "the trace demonstrates proposed version/prefix semantics, not deployed behavior"],

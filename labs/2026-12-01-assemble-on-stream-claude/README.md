@@ -961,7 +961,14 @@ The Assemble repository's task register remains the authority for project status
   verdict after v2 is adopted, while later c8 entries use v2's approval rule.
   Reopen replay is identical, and retrospective v2 analysis is labeled
   separately. Run `20261204T102617853752Z` passes; it does not execute actual
-  Stream BIND or Pack enforcement. Next define the concrete declaration
-  encoding and multi-interpreter conformance vectors so Stream-valid but
-  Genero-invalid rows cannot produce competing canonical projections. Reader
-  product architecture remains deferred.
+  Stream BIND or Pack enforcement. JSON Pack declarations and shared
+  history/vectors now drive both the Python candidate evaluator
+  (`20261204T103655091913Z`) and an independent JavaScript evaluator
+  (`20261204T103733143084Z`); they agree on exact-byte Pack hashes, prefix
+  evidence and all three accept/refuse outcomes. A draft-07 schema validates
+  the declarations and rejects an unknown field. Pack v2 names the version it
+  supersedes. This is cross-language candidate-evaluator evidence, not Stream
+  runtime conformance. The first ESM Ajv import failed in run
+  `20261204T103708834193Z`; loading the installed module via `createRequire`
+  fixed it. Next test duplicate rules, multiple-Pack conflicts and authority
+  mutations. Reader product architecture remains deferred.
