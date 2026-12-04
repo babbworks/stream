@@ -614,8 +614,11 @@ The Assemble repository's task register remains the authority for project status
   `20261204T062130506102Z` caught the hyphen spelling of `out-of`, and
   `20261204T062156716388Z` / `20261204T062217640416Z` caught trailing
   `acknowledges` evidence-kind text being included in the c10 nature parse.
-  These were audit-parser assumptions. The corrected audit also caught and
-  corrected c98/c99 nature to frame/substance/fact/self/is/into and out-of.
+  These were audit-parser assumptions. The corrected audit checks c98/c99 as
+  `world/substance/fact/self/is/into` and
+  `world/substance/fact/self/is/out of`. A later checkpoint typo called these
+  `frame`; the source table and trace have always encoded `world`, and that
+  typo is now corrected against the published coordinate decoder.
   Next, use the signatures for a source-grounded Pack/adapter boundary check.
 - Consolidated the existing negative evidence in
   `files/experiments/assemble-map/notes/invalid-composition-boundaries-001.md`:
