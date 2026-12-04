@@ -730,3 +730,18 @@ The Assemble repository's task register remains the authority for project status
   earlier-state warnings. Next: close the production identity/receipt/log-write
   contract around the first activation slice, then test the failure and replay
   edges across the distinct stage, promotion, and Publish protocols.
+- Compared that contract across Join stage, Store promotion, and Publish in a
+  field-by-field evidence matrix in the same note. Stable identities, exact
+  inputs, explicit actor roles, service-owned effects, receipts, and recovery
+  are reusable requirements; native authority, receipt source, retry meaning,
+  and accurate Stream positions remain protocol-specific. Strong evidence is
+  unequal: stage/promotion run real MAKE code with synthetic inputs, while
+  Publish recovery remains a simulated provider. After native sync finishes,
+  the promotion probe now reopens the Stream log and Store, rebuilds c64 from
+  the persisted promotion row and Git commit, and appends it. A second c64 is
+  refused with Reader code 602 after c80 is closed. This is a simulated
+  restart, not a process-kill integration test. Run
+  `20261204T073545141231Z` passes; the prior assertion attempt
+  `20261204T073424463101Z` showed that 602 (closed pending item), not 611, is
+  the Reader's duplicate-settlement refusal. Next, test unavailable receipt
+  history and changed-plan conflict without repeating an uncertain effect.

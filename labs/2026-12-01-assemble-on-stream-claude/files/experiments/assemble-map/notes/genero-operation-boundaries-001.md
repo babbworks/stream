@@ -65,6 +65,39 @@ recovery semantics. Their Pack rules choose compositions from the table and
 bind them to their actual services. A coordinate-nearby record cannot stand in
 for a missing plan hash, identity, permission, or receipt.
 
+## Cross-protocol field audit
+
+The same operation-contract fields were compared against the three available
+examples. This tests whether the proposed contract is reusable without
+flattening their distinct service protocols.
+
+| Contract field | Join stage | Store promotion | Publish delivery |
+| --- | --- | --- | --- |
+| Stable operation identity | Native stage authorization plus exact proposal/request lineage; same authorization replays to the same receipt | Hashed plan identifies the ordered Join set; promotion row allocates a native promotion ID | Stable request key binds destination and canonical artifact payload hash |
+| Exact input set | Reviewed proposal, source hashes, Dispatch/Digest lineage, output hashes | Accepted native Join plus exact plan and Store baseline | Artifact bytes/hash, destination, request key |
+| Human/service identities | Native reviewer in the acceptance; deployed Stream writer mapping absent | Enrolled OS principal is verified by `identity.resolve`; candidate Stream principal mapping is synthetic | Destination owner acknowledges; publisher/provider roles are synthetic in the model |
+| Authority | Native `staged-bay-only` authorization; candidate c12/c80 bridge is lab-only | Verified enrolled invocation of `store promote --apply --plan-sha256`; candidate c10/c12/c80 bridge is lab-only | Candidate c12 release grant plus service-side guard; no live Publish execution |
+| Effect owner/result | Join integration owns bay creation and `join-receipt.json` | Store owns SQLite promotion; Git export follows commit | External destination/provider owns delivery and provider receipt |
+| Recovery evidence | Identical retry returns and verifies the same bay/receipt | `store sync --apply` repairs export after DB commit; after adapter restart, the probe reopens Stream and Store, rebuilds the receipt from persisted promotion history, and appends c64 | Model restarts, looks up the provider key after lost reply, and reuses receipt |
+| Positioned candidate form | c12 grant → c80 possible stage → c64 observed receipt | c10 exact-plan claim + c12 promotion grant + c80 possible promotion → separate c64 receipt | c12 release grant → c64 arrival → c10 acknowledgement with `acknowledges` evidence |
+| Evidence grade | Native service executed with synthetic inputs; bridge is prototype only | Native CLI, identity resolver, transaction, and sync executed with patched synthetic enrollment; Stream bridge is prototype only | Simulated provider plus exercised r3 record form; no live delivery |
+
+**Reusable:** exact input identity, explicit roles and authority, service
+ownership, canonical receipt, replay/conflict behavior, and refusal/recovery
+visibility. **Protocol-specific:** which native state is authoritative, how
+the service proves an effect, what retry means, and which Stream positions
+accurately represent the operation. Promotion recovery now covers two cuts:
+DB commit followed by export interruption, and adapter restart after native
+sync completes but before c64 append. At the second cut, the probe reopens the
+Stream Reader, reconnects to Store, derives a receipt from its persisted
+promotion row and Git commit, and then appends c64. A second c64 attempting to
+realize the same c80 is refused by the Reader with 602 because the pending item
+is already closed. This models a process-restart boundary but does not kill a
+production adapter. The Publish model covers lost acknowledgement/provider
+lookup, but not durable atomic request persistence or a real provider. These
+limits need separate probes; a single generic retry rule would overstate the
+evidence.
+
 ## Resulting Genero architecture
 
 ```mermaid
@@ -127,8 +160,9 @@ not Reader or View design questions.
 
 - Exercise the same contract tuple against staging, promotion, and Publish;
   report which fields are truly common and which must stay protocol-specific.
-- Test restart after effect commit but before receipt append, including an
-  unavailable receipt source and a changed plan under the same request key.
+- Extend the tested restart cut to a missing/unavailable native receipt source
+  and a changed plan under the same request key; define unresolved and conflict
+  behavior without retrying an uncertain effect.
 - Resolve stream-recorder credentials and Register ownership from source or
   explicit owner decisions; the current identity bridge is synthetic.
 - Keep phase separate from coordinate meaning and review every candidate

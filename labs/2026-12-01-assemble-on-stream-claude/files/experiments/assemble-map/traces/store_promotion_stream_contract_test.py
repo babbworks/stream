@@ -259,6 +259,19 @@ def main():
         assert sync_replay_code == 0 and sync_replay["ok"] and \
             sync_replay["result"]["pending"] == [] and \
             sync_replay["result"]["applied"] is False, sync_replay
+        # Model the adapter crashing after the native effect and export have
+        # completed, but before it appends the Stream observation. Reopen the
+        # on-disk Stream log as a new process would, then reconstruct the
+        # receipt from durable Store history rather than an in-memory result.
+        adapter_crash = {"after_native_effect_before_stream_capture": True}
+        restarted_log = LogFile(log.path)
+        restarted_reader, _ = restarted_log.reader()
+        restarted_possible = restarted_reader.items[records["possible"]["position"]]
+        c80_before_capture = {"kind": restarted_possible.kind,
+            "state": restarted_possible.state}
+        assert c80_before_capture == {"kind": "pending", "state": "live"}, c80_before_capture
+        assert restarted_reader.members["obs"].get(STORE_ID, {}).get(
+            "boundary:promotion-plan:" + plan["plan_sha256"]) is None
         conn = store.connect(smoke.rehearsal)
         try:
             promotion = conn.execute("SELECT promotion_id, join_id, digest_id, dispatch_id, proposal_sha256, plan_sha256, approved_by, approved_verified, export_state, git_commit, status FROM _promotions WHERE join_id=?", (join["id"],)).fetchone()
@@ -267,9 +280,6 @@ def main():
         assert promotion and promotion[8] == "done" and promotion[9] == \
             sync_result["result"]["git_commit"] and promotion[10] == "applied", promotion
         assert store.git(smoke.rehearsal, "rev-parse", "HEAD").decode().strip() == promotion[9]
-        c80_before_capture = {"kind": possible_item.kind,
-            "state": possible_item.state}
-        assert c80_before_capture == {"kind": "pending", "state": "live"}, c80_before_capture
         applied = {"applied": True, "plan_sha256": plan["plan_sha256"],
             "promotions": [{"join": promotion[1], "promotion_id": promotion[0],
                 "git_commit": promotion[9]}], "recovered_by_sync": True}
@@ -285,17 +295,21 @@ def main():
         capture_grant = grant(log, STORE_SERVICE,
             "boundary:promotion-plan:" + plan["plan_sha256"], [64], uses=1)
         assert capture_grant["accepted"] and capture_grant["c"] == 12, capture_grant
-        capture = record(log, {"R": "in", "D": 0, "M": 0,
+        capture_body = {"R": "in", "D": 0, "M": 0,
             "phase": "instant", "rec": WRITER, "for": STORE_SERVICE,
             "s": STORE_ID,
             "o": "boundary:promotion-plan:" + plan["plan_sha256"],
             "k": "kind:store-promotion", "m": receipt_hash,
             "src": STORE_SERVICE, "cites": records["possible"]["position"],
             "ev": {"realises": [records["possible"]["position"]],
-                "under": [capture_grant["position"]]}})
-        reader_after, _ = log.reader()
+                "under": [capture_grant["position"]]}}
+        capture = record(restarted_log, capture_body)
+        duplicate_capture = record(restarted_log, capture_body)
+        reader_after, _ = restarted_log.reader()
         possible_item = reader_after.items[records["possible"]["position"]]
         assert capture["accepted"] and capture["c"] == 64, capture
+        assert not duplicate_capture["accepted"] and \
+            duplicate_capture["code"] == 602, duplicate_capture
         assert possible_item.state == "settled"
         assert records["possible"]["c"] ^ capture["c"] == 16
         assert nature(capture["c"]) == "world/sign/fact/self/in/into"
@@ -323,6 +337,12 @@ def main():
                     c80_at_interruption == {"kind": "pending", "state": "live"},
                 "c80_still_open_after_sync_before_capture":
                     c80_before_capture == {"kind": "pending", "state": "live"},
+                "adapter_restart_recovered_receipt_from_store_history":
+                    adapter_crash["after_native_effect_before_stream_capture"] and
+                    restarted_reader.members["obs"].get(STORE_ID, {}).get(
+                        "boundary:promotion-plan:" + plan["plan_sha256"]) is None,
+                "duplicate_capture_refused": not duplicate_capture["accepted"] and
+                    duplicate_capture["code"] == 602,
                 "sync_recovered_export": sync_code == 0 and sync_result["result"]["applied"],
                 "sync_replay_idempotent": sync_replay_code == 0 and
                     sync_replay["result"]["pending"] == [] and

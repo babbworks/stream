@@ -304,6 +304,10 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/genero-operation-boundaries-001.md",
+      "how": "changes"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -1282,10 +1286,6 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
-    },
-    {
-      "ref": "file:experiments/assemble-map/notes/genero-operation-boundaries-001.md",
-      "how": "changes"
     }
   ]
 }
