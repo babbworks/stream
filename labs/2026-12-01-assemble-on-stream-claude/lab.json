@@ -140,12 +140,21 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/join-promotion-batch-001.md",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/assemble-map/merge.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/join-promotion-batch-001.md",
       "how": "changes",
       "auto": true
     },
@@ -415,7 +424,22 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/join-promotion-batch-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/join-promotion-batch-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/join_commit_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/join_promotion_batch_test.py",
       "how": "changes",
       "auto": true
     },

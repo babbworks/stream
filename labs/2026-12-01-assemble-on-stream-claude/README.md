@@ -365,3 +365,31 @@ The Assemble repository's task register remains the authority for project status
   subject ownership before proposing any activation or write migration.
   Reader and View architecture remains deferred until that composition work is
   complete.
+- MAKE's production promotion source commits each Join in its own transaction
+  inside an ordered batch. A crash can leave a committed prefix; replaying the
+  whole batch is refused, and the remaining Joins need a fresh plan against
+  the new Store state. A new synthetic composition tests stale-baseline
+  refusal, Store-history repair of per-Join c72 → c3 reports, no duplicate
+  reports after export sync, refusal of the old batch-scoped c12 for a changed
+  remainder plan, and continuation under a new exact per-Join c12. c12/c72/c3
+  retain their full coordinates. The distinct stale-plan and transactional
+  baseline checks pass in `20261204T033442211940Z`; the initial pass was
+  `20261204T032906381219Z`. The existing single-Join lifecycle fixture now
+  separates commit-time export context and keeps the Store-generated
+  promotion ID out of the prior c12 grant, evidence
+  `20261204T033453051048Z`. Failed
+  fixture attempts remain recorded: `20261204T032821871756Z`,
+  `20261204T032848098429Z` (effect-row filters included c12 grants), and
+  `20261204T033027213340Z` (one partial-prefix fixture retained the old export
+  field name).
+- Source detail changes an earlier assumption: MAKE assigns the numeric
+  promotion ID inside the Store transaction (`lastrowid`), so a pre-effect
+  c12 grant cannot bind that result ID. The candidate grant instead binds
+  Join, proposal, baseline and reviewed plan; the generated promotion ID
+  belongs in result evidence. A per-Join c12 versus plan-wide permission is
+  an open Genero design choice. Export completion is separate mutable service
+  state; the position for recording it remains open.
+- Next: inspect J1 proposal review, staged-bay receipt, and S1 promotion
+  boundaries for stale proposal/baseline or replay cases not covered by the
+  current harnesses, while keeping Stream's positions and Genero's service
+  contracts distinct.

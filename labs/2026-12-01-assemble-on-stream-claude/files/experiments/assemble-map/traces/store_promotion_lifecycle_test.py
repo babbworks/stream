@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'store-promotion-lifecycle-001'
 OUT.mkdir(exist_ok=True)
 
-PROMOTION = 'promotion:demo-001'
+PROMOTION = 'promotion:demo-001'  # Synthetic Store-generated result ID; never a c12 grant operand.
 STAGE = 'receipt:stage-demo-001'
 PLAN = 'sha256:plan-demo-v2'
 BASELINE = 'sha256:store-demo-v1'
@@ -18,8 +18,8 @@ RESULT = 'sha256:store-demo-v2'
 
 def initial():
     grant = {'log': 'assemble-shared', 'entry': 'grant-1', 'coordinate': 12,
-             'kind': 'permission', 'promotion_id': PROMOTION,
-             'stage_receipt': STAGE, 'plan_hash': PLAN, 'baseline_hash': BASELINE}
+             'kind': 'permission', 'stage_receipt': STAGE,
+             'plan_hash': PLAN, 'baseline_hash': BASELINE}
     return {'db': 'store-v1', 'exports': 'store-v1', 'export_state': 'done',
             'store_history': {}, 'records': [grant], 'ack': False}
 
@@ -28,7 +28,7 @@ def append_result_records(state):
     expected = [
         {'log': 'assemble-shared', 'entry': 'join-1', 'coordinate': 72,
          'kind': 'result', 'promotion_id': PROMOTION, 'stage_receipt': STAGE,
-         'plan_hash': PLAN, 'database_hash': RESULT, 'export_state': 'pending'},
+         'plan_hash': PLAN, 'database_hash': RESULT, 'export_state_at_commit': 'pending'},
         {'log': 'assemble-shared', 'entry': 'supersede-1', 'coordinate': 3,
          'kind': 'supersede', 'promotion_id': PROMOTION,
          'old_standing': BASELINE, 'new_standing': RESULT},
@@ -108,7 +108,7 @@ partial_batch = apply_effect(initial(), 'after_database_commit_before_log')
 partial_batch['records'].append({
     'log': 'assemble-shared', 'entry': 'join-1', 'coordinate': 72,
     'kind': 'result', 'promotion_id': PROMOTION, 'stage_receipt': STAGE,
-    'plan_hash': PLAN, 'database_hash': RESULT, 'export_state': 'pending'})
+    'plan_hash': PLAN, 'database_hash': RESULT, 'export_state_at_commit': 'pending'})
 assert reconcile(partial_batch) == 'reconciled'
 assert [r['coordinate'] for r in partial_batch['records']] == [12, 72, 3]
 assert reconcile(partial_batch) == 'replayed'
@@ -157,14 +157,14 @@ result = {
         'changed_plan_is_conflict': True,
     },
     'protocol_candidate': [
-        'Use a promotion ID distinct from the stage receipt and bind both to the approved plan and baseline hashes.',
-        'Treat the Store database commit as the effect boundary; c72 reports the committed result and includes export_state.',
+        'Bind c12 to the exact stage receipt, approved plan hash and baseline; Store creates its numeric promotion ID inside the transaction and returns it as result evidence.',
+        'Treat the Store database commit as the effect boundary; c72 reports the committed membership result, while export synchronization remains separate service state.',
         'Append c72 then c3 as one log batch after the commit; Stream cannot make the external Store transaction atomic.',
-        'On a missing report, reconcile against Store promotion history by stable promotion ID before retrying.',
+        'On a missing report, reconcile against Store promotion history by the generated promotion ID or Join identity before retrying.',
         'Let store sync finish pending CSV/Git exports without emitting a second c72 for unchanged membership.',
     ],
     'open_questions': [
-        'Is c72 the database commit result while exports may still be pending, or must the report wait for full DB/CSV/Git convergence?',
+        'Which record or service projection should expose export-sync state without changing the immutable c72 membership report?',
         'Which service response/history query is the authoritative idempotency lookup after a lost result?',
         'Does a production append API provide durable atomic batch writes, or must each missing member be reconciled by promotion ID?',
     ],
@@ -184,8 +184,8 @@ body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.5 system-ui,sans-seri
 <p class="note"><b>Protocol candidate, not an owner decision.</b> This state-machine probe uses invented IDs and models how the confirmed c12 → c72 → c3 records might relate to Store's independently committed database effect and later CSV/Git recovery.</p>
 <p class="pass">The model recovers a committed promotion with no report and a second case where the first line of the c72+c3 batch persisted before interruption. It verifies the visible prefix, appends only the missing c3 by stable promotion ID, and then completes export sync.</p>
 <section class="card"><h2>Failure-order cases</h2><table><thead><tr><th>Crash point</th><th>Store state/effect</th><th>Stream records</th><th>Recovery protocol</th></tr></thead><tbody>'''+html_rows+'''</tbody></table></section>
-<section class="card"><h2>Candidate boundary</h2><ol><li>Owner grant c12 names the separate stage receipt, promotion ID, plan hash and baseline.</li><li>Store commits database membership and records its own promotion history.</li><li>Append c72 then c3 in one Stream batch. c72 reports the database result and says whether exports are pending; it performs no Store write.</li><li>After restart, inspect records by promotion ID. Validate any existing prefix against Store history and append only missing members; conflicting contents stop for review.</li><li>Run Store sync to finish derived CSV/Git exports. It does not create a second membership result.</li></ol></section>
-<section class="card"><h2>Open contract questions</h2><ul><li>Should c72 report the authoritative DB commit immediately, or wait for DB/CSV/Git convergence?</li><li>Which Store history response resolves a lost result without reapplying the effect?</li><li>What stable key makes a retried Stream batch safe?</li></ul></section>
+<section class="card"><h2>Candidate boundary</h2><ol><li>Owner grant c12 binds the stage receipt, approved plan hash and baseline; Store generates its numeric promotion ID inside the database transaction.</li><li>Store commits database membership and records its own promotion history.</li><li>Append c72 then c3 in one Stream batch after the commit. c72 reports membership; export status stays in a separate service projection.</li><li>After restart, inspect Store history by generated promotion ID or Join identity. Validate any existing prefix and append only missing members; conflicting contents stop for review.</li><li>Run Store sync to finish derived CSV/Git exports. It does not create a second membership result.</li></ol></section>
+<section class="card"><h2>Open contract questions</h2><ul><li>Which service projection exposes export-sync state without changing the c72 membership report?</li><li>Which Store history response resolves a lost result without reapplying the effect?</li><li>What stable key makes a retried Stream batch safe?</li></ul></section>
 <p class="note">Reader source validates a batch on a working copy, then <code>LogFile._append</code> writes each line separately. No transaction or fsync guarantee appears in this path. The partial-line case here is an injected failure model, not an observed crash in production. This is not a distributed transaction, Store command test, authenticated approval or topology recommendation.</p></main></html>'''
 (ROOT.parent / 'view' / 'store-promotion-lifecycle.html').write_text(page, encoding='utf-8')
 print(json.dumps(result, indent=2))
