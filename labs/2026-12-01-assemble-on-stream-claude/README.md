@@ -814,3 +814,11 @@ The Assemble repository's task register remains the authority for project status
   remains separate. The primary calculus note now records this confirmation.
   Continue the source-grounded composition/invalid-composition work from the
   S1 operation contract; keep Reader architecture deferred.
+- Extended the System membership probe with direct c8 admission and a second
+  release under the same collaboration-scoped c12. The generic Reader accepts
+  both, so invitation and exact-release consent are Genero policy guards rather
+  than c8 nature changes. Run `20261204T084020701645Z` passes, the note and
+  trace are committed, and branch `lab/assemble-study` is pushed at
+  `506717c`. Next continue composition cases where fixed header nature
+  combines with operand constraints and authority policy; leave Reader
+  architecture deferred.
