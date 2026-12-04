@@ -202,6 +202,16 @@ assert next(item for item in upgrade_refusal["per_pack"]
     if item["pack"] == "release-integrity")["failed"] == ["prior-exact-release-approval"]
 assert evaluate(base, events, profile)["verdict"] == "accept"  # historical profile result unchanged
 
+multiple_failures = copy.deepcopy(events)
+next(e for e in multiple_failures if e["position"] == 4)["action"] = 9
+next(e for e in multiple_failures if e["position"] == 6)["owner"] = "unrecognized-owner"
+multiple_refusal = evaluate(base, multiple_failures, profile)
+assert multiple_refusal["verdict"] == "refuse"
+assert [(item["pack"], item["failed"]) for item in multiple_refusal["per_pack"]] == [
+    ("release-integrity", ["prior-exact-release-approval"]),
+    ("system-admission-core", ["prior-action-grant"])]
+assert evaluate(base, list(reversed(multiple_failures)), profile) == multiple_refusal
+
 result = {
     "experiment": "genero-pack-set-composition-001",
     "status": "candidate semantics; synthetic profile and records; not Stream Pack enforcement",
@@ -215,6 +225,7 @@ result = {
     "duplicate_rule_id": "refuse:duplicate-rule-id",
     "valid_version_upgrade": upgrade_result,
     "upgrade_approval_manifest_mutation": upgrade_refusal,
+    "deterministic_multi_pack_refusal": multiple_refusal,
     "limits": ["profile's required Pack closure is a lab input, not a positioned Stream record",
         "record authorship and grant authenticity are not established",
         "no current Stream runtime evaluates the Pack set or predicates"]
@@ -229,4 +240,5 @@ print(json.dumps({"experiment": result["experiment"],
     "same_name_version_fork_refuses": result["same_name_version_fork"].startswith("refuse:"),
     "duplicate_rule_id_refuses": result["duplicate_rule_id"].startswith("refuse:"),
     "valid_version_upgrade": upgrade_result["verdict"] == "accept",
-    "upgrade_manifest_mutation_refuses": upgrade_refusal["verdict"] == "refuse"}, indent=2))
+    "upgrade_manifest_mutation_refuses": upgrade_refusal["verdict"] == "refuse",
+    "multi_pack_failure_order_stable": evaluate(base, list(reversed(multiple_failures)), profile) == multiple_refusal}, indent=2))

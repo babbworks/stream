@@ -986,10 +986,14 @@ The Assemble repository's task register remains the authority for project status
   enforcement. The profile and c12 grant are not authenticated records. Runs
   `20261204T105358679735Z` (Python) and `20261204T105409970256Z` (JavaScript)
   reject same-name, same-version changed-hash forks and duplicate rule IDs.
-  Runs `20261204T105824711258Z` (Python) and `20261204T105835747428Z`
+  Runs `20261204T110115187888Z` (Python) and `20261204T110127294392Z`
   (JavaScript) additionally accept an explicit v1→v2 Pack upgrade that tightens
   the c10 approval to the exact manifest digest, refuse a mismatched digest,
-  and preserve the earlier c8 verdict under its v1 Pack. These remain
-  candidate semantics, not Stream runtime enforcement. Next probe deterministic
-  failure ordering and authenticated authority provenance; Reader product
-  architecture remains deferred.
+  and preserve the earlier c8 verdict under its v1 Pack. When c12 and c10
+  operands both fail, both refusals appear in stable Pack-name order. These
+  remain candidate semantics, not Stream runtime enforcement. For activation,
+  the existing source-grounded authority probe requires pinning the exact
+  writer/Reader contract, authenticating the submitter in a trusted adapter,
+  and separately checking log-write 709, record-for 706, and the business
+  grant (`20261204T082338502163Z`). Next resolve that writer contract and
+  authority lineage; Reader product architecture remains deferred.

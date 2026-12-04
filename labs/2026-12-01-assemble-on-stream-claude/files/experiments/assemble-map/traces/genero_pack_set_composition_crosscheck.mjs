@@ -187,6 +187,20 @@ if (upgradeMutation.verdict !== "refuse" ||
   throw new Error("v2 approval must bind the exact manifest hash");
 if (evaluate(target, events, profile).verdict !== "accept")
   throw new Error("later Pack version rewrote the earlier admission");
+const multipleFailures = structuredClone(events);
+multipleFailures.find(e => e.position === 4).action = 9;
+multipleFailures.find(e => e.position === 6).owner = "unrecognized-owner";
+const multipleRefusal = evaluate(target, multipleFailures, profile);
+const expectedFailureOrder = [
+  { pack: "release-integrity", failed: ["prior-exact-release-approval"] },
+  { pack: "system-admission-core", failed: ["prior-action-grant"] },
+];
+if (multipleRefusal.verdict !== "refuse" ||
+    JSON.stringify(multipleRefusal.per_pack.map(({ pack, failed }) => ({ pack, failed }))) !==
+      JSON.stringify(expectedFailureOrder) ||
+    JSON.stringify(evaluate(target, [...multipleFailures].reverse(), profile)) !==
+      JSON.stringify(multipleRefusal))
+  throw new Error("multi-Pack failure ordering is not deterministic");
 const result = { implementation: "javascript-candidate-pack-set-evaluator/1",
   status: "independent candidate implementation; not Stream Pack enforcement",
   accepted, approval_operand_mutation: approvalRefusal, missing_required_pack: missing,
@@ -195,6 +209,7 @@ const result = { implementation: "javascript-candidate-pack-set-evaluator/1",
   duplicate_rule_id: "refuse:duplicate-rule-id",
   valid_version_upgrade: upgrade,
   upgrade_approval_manifest_mutation: upgradeMutation,
+  deterministic_multi_pack_refusal: multipleRefusal,
   schema_validation: "both Pack declarations valid" };
 const pythonResult = await readJson(path.join(out, "results.json"));
 const stable = value => Array.isArray(value) ? value.map(stable) :
@@ -202,7 +217,8 @@ const stable = value => Array.isArray(value) ? value.map(stable) :
     .map(key => [key, stable(value[key])])) : value;
 for (const key of ["accepted", "approval_operand_mutation", "missing_required_pack",
   "bind_order_invariant", "same_name_version_fork", "duplicate_rule_id",
-  "valid_version_upgrade", "upgrade_approval_manifest_mutation"]) {
+  "valid_version_upgrade", "upgrade_approval_manifest_mutation",
+  "deterministic_multi_pack_refusal"]) {
   const pythonKey = key === "accepted" ? "accept_all_active_packs" : key;
   if (JSON.stringify(stable(result[key])) !== JSON.stringify(stable(pythonResult[pythonKey])))
     throw new Error(`Python/JavaScript mismatch in ${key}`);
@@ -216,4 +232,5 @@ console.log(JSON.stringify({ both_packs_apply: accepted.per_pack.length === 2,
   duplicate_rule_id_refuses: duplicateRuleIds(duplicate),
   valid_version_upgrade: upgrade.verdict === "accept",
   upgrade_manifest_mutation_refuses: upgradeMutation.verdict === "refuse",
+  multi_pack_failure_order_stable: true,
   matches_python_evaluator: result.matches_python_evaluator }, null, 2));

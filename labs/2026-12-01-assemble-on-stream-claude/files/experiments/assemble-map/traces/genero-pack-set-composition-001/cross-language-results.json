@@ -105,6 +105,33 @@
     ],
     "projection_delta": "no-change"
   },
+  "deterministic_multi_pack_refusal": {
+    "verdict": "refuse",
+    "reason": "one-or-more-pack-rules-refused",
+    "per_pack": [
+      {
+        "pack": "release-integrity",
+        "hash": "sha256:9ed3bb59a46bb06abbfc7c62fa558583ed086c9e6e781507a048feb646f81c67",
+        "bind_position": 2,
+        "rule": "release.identity-and-approval",
+        "verdict": "refuse",
+        "failed": [
+          "prior-exact-release-approval"
+        ]
+      },
+      {
+        "pack": "system-admission-core",
+        "hash": "sha256:00ea55211ee0ffc57ca6d1be2df5ce3a88bc27491f00dc2b290b7a2ac2a47b3b",
+        "bind_position": 1,
+        "rule": "system.admission.invitation-and-authority",
+        "verdict": "refuse",
+        "failed": [
+          "prior-action-grant"
+        ]
+      }
+    ],
+    "projection_delta": "no-change"
+  },
   "schema_validation": "both Pack declarations valid",
   "matches_python_evaluator": true
 }

@@ -47,8 +47,8 @@ relabels those bits.
 
 ## Results
 
-Python run `20261204T105824711258Z` and independent JavaScript run
-`20261204T105835747428Z`
+Python run `20261204T110115187888Z` and independent JavaScript run
+`20261204T110127294392Z`
 validate the declarations, evaluate both Packs, and compare the structured
 results. Both accept when the invitation, grant, identity and approval pass.
 Changing only the c10 owner leaves `system-admission-core` passing but causes
@@ -70,6 +70,11 @@ the earlier c8 with the v1 profile still accepts under the v1 BIND at position
 same-version changed-hash fork is rejected, while this strictly increasing
 and explicitly superseding v2 is accepted.
 
+When both the c12 action grant and c10 approval are corrupted, the evaluator
+returns both refusals in stable Pack-name order, even when the input event
+array is reversed. This makes the operator-facing refusal evidence
+reproducible across the two candidate interpreters.
+
 This demonstrates a concrete benefit of treating a System as a Pack set: an
 independent release-integrity rule can compose with membership authority
 without inventing a new verb coordinate or giving the Pack an external effect.
@@ -86,7 +91,17 @@ record writer is authenticated, or that an external service has performed an
 effect. The exact coordinate and authority for adopting or activating the
 profile remain open.
 
-Next, test deterministic failure ordering and authority issuer/revocation
-evidence. Then compare the model with
+The c12 grant's matching fields are not proof that the grant is authentic.
+The source-grounded immediate writer contract is recorded separately in
+`notes/log-write-authority-contract-001.md`: pin the Stream writer/Reader
+version; authenticate the submitter inside a trusted adapter; derive `rec` and
+any `for` actor there; check log-write 709, record-for 706, and the service's
+business grant as separate rights. The v0.1b Reader tests this separation
+(run `20261204T082338502163Z`); the 24 November Rust v0a path differs and leaves
+recorder authentication open. This is the concrete activation boundary; the
+Pack-set prototype must not be treated as its enforcement.
+
+Next, test additional authority issuer/revocation evidence and decide which
+writer contract Genero will activate against. Then compare the model with
 the existing source-backed Join, Store, and Publish compositions before
 revisiting Reader product architecture.
