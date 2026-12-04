@@ -616,16 +616,15 @@ The Assemble repository's task register remains the authority for project status
   `acknowledges` evidence-kind text being included in the c10 nature parse.
   These were audit-parser assumptions. The corrected audit also caught and
   corrected c98/c99 nature to frame/substance/fact/self/is/into and out-of.
-  Next, derive invalid-composition mutations from these signatures and label
-  each guard as Reader, Pack, or service enforcement.
+  Next, use the signatures for a source-grounded Pack/adapter boundary check.
 - Consolidated the existing negative evidence in
   `files/experiments/assemble-map/notes/invalid-composition-boundaries-001.md`:
   fact/possible substitution changes projection; Reader-accepted c80 with a
   wrong action/subject/boundary needs a Join/Pack guard; D1 `records` polarity
   is a Reader refusal; hash equality, exact Run scope, partial-commit plan
   identity, and provider attribution sit outside generic record shape. The
-  note gives the next controlled mutation set and does not claim the guards
-  are already implemented.
+  c80 operand mutations and MAKE stage-service checks now have focused probes;
+  the remaining missing piece is an executable bridge between their contracts.
 - Ran the focused c80 operand mutation set in
   `files/experiments/assemble-map/notes/stage-operand-mutations-001.md` and
   `traces/stage-operand-mutations-001.json`. With only action list, proposal
@@ -635,5 +634,18 @@ The Assemble repository's task register remains the authority for project status
   `20261204T062704591805Z`. The first attempt
   (`20261204T062633390357Z`) was refused at authorization because its grant
   allowed only action 80; the corrected fact/possible pair keeps authority
-  identical. No Pack or MAKE Join command ran, so the service refusal remains
-  an implementation/contract requirement, not tested behavior.
+  identical. The Reader does not refuse the wrong action, subject, or target;
+  Pack/adapter rejection remains untested.
+- Exercised MAKE's actual `services.join.integration.stage` at source commit
+  `f670eb493f848a8aa4b121b7f294b97a4cc2cc9c` with entirely invented IDs,
+  bytes, CSV rows, and temporary folders. It requires exact accepted proposal
+  review, `staged-bay-only` destination, proposal/request/result hashes,
+  Dispatch and Digest lineage, source workspace hashes, and output hashes.
+  Valid staging creates a separate receipted bay and an identical retry
+  returns it; five mutations refuse before a bay appears. Run
+  `20261204T063209305633Z`; see
+  `files/experiments/assemble-map/notes/make-join-stage-contract-001.md`.
+  The service does not read Stream c12/c80, so the Genero adapter must bind
+  its native authorization to those record identities and the resulting
+  receipt. The meaning and timing of c80 relative to the stage effect remain
+  open. No Make code or real research data was changed or used.

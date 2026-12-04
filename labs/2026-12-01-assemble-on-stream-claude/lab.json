@@ -276,6 +276,14 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/stage-operand-mutations-001.md",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/stage_operand_mutations_test.py",
+      "how": "tests"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -322,6 +330,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/notes/mach-process-lifecycle-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/make-join-stage-contract-001.md",
       "how": "changes",
       "auto": true
     },
@@ -767,6 +780,16 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/log_topology_failure_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/make-join-stage-contract-001.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/make_join_stage_contract_test.py",
       "how": "changes",
       "auto": true
     },
@@ -1221,11 +1244,11 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/notes/stage-operand-mutations-001.md",
+      "ref": "file:experiments/assemble-map/notes/make-join-stage-contract-001.md",
       "how": "demonstrates"
     },
     {
-      "ref": "file:experiments/assemble-map/traces/stage_operand_mutations_test.py",
+      "ref": "file:experiments/assemble-map/traces/make_join_stage_contract_test.py",
       "how": "tests"
     }
   ]

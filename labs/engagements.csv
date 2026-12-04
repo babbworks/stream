@@ -104,6 +104,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/workflow-signatures-001.md,demonstrates
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/workflow_signature_header_test.py,tests
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/invalid-composition-boundaries-001.md,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/stage-operand-mutations-001.md,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/stage_operand_mutations_test.py,tests
 2026-12-01-assemble-on-stream-claude,file:design/register/authors.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/merge.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/composition-axis-calculus-001.md,changes
@@ -114,6 +116,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/invalid-composition-boundaries-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/join-promotion-genesis-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/mach-process-lifecycle-001.md,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/make-join-stage-contract-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/plan-bound-promotion-recovery-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/run-digest-attribution-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/run-lifecycle-position-assessment-001.md,changes
@@ -203,6 +206,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-topology-failure-002/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log-volume-001.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/log_topology_failure_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/make-join-stage-contract-001.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/make_join_stage_contract_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/pack-bootstrap-probe/Cargo.lock,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/pack-bootstrap-probe/Cargo.toml,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/pack-bootstrap-probe/src/main.rs,changes
@@ -293,8 +298,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/README.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/index.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/serve.py,changes
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/stage-operand-mutations-001.md,demonstrates
-2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/stage_operand_mutations_test.py,tests
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/make-join-stage-contract-001.md,demonstrates
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/make_join_stage_contract_test.py,tests
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/HARDENING.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/README.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/tests/test_laws.py,changes
