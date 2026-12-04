@@ -118,6 +118,10 @@
       "genero_guard": {
         "accepted": true,
         "reason": "accepted"
+      },
+      "reopened_replay_guard": {
+        "accepted": true,
+        "reason": "accepted"
       }
     },
     "approved_release_without_invitation": {
@@ -170,6 +174,10 @@
         "late_rows_after_admission": {}
       },
       "genero_guard": {
+        "accepted": false,
+        "reason": "required-invitation-missing-or-unsettled"
+      },
+      "reopened_replay_guard": {
         "accepted": false,
         "reason": "required-invitation-missing-or-unsettled"
       }
@@ -239,6 +247,10 @@
       "genero_guard": {
         "accepted": false,
         "reason": "exact-release-approval-missing"
+      },
+      "reopened_replay_guard": {
+        "accepted": false,
+        "reason": "exact-release-approval-missing"
       }
     },
     "release_identity_manifest_digest_mismatch": {
@@ -297,6 +309,10 @@
         "late_rows_after_admission": {}
       },
       "genero_guard": {
+        "accepted": false,
+        "reason": "manifest-digest-does-not-match-release-identity"
+      },
+      "reopened_replay_guard": {
         "accepted": false,
         "reason": "manifest-digest-does-not-match-release-identity"
       }
@@ -359,6 +375,10 @@
         }
       },
       "genero_guard": {
+        "accepted": false,
+        "reason": "exact-release-approval-missing"
+      },
+      "reopened_replay_guard": {
         "accepted": false,
         "reason": "exact-release-approval-missing"
       }

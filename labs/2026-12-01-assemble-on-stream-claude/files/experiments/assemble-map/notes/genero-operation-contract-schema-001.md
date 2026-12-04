@@ -106,7 +106,8 @@ relationships; XOR does not create them.
 ## Evidence references
 
 - System admission and guard cases: `notes/system-admission-guard-contract-001.md`,
-  run `20261204T085119569454Z`.
+  base operand guard run `20261204T085119569454Z`; prefix and reopened-log
+  replay runs `20261204T101941650514Z` and `20261204T102255408012Z`.
 - MAKE Join stage: `notes/make-join-stage-contract-001.md`, native stage run
   `20261204T063209305633Z`; integrated Stream/MAKE candidate bridge run
   `20261204T065542018876Z`.
@@ -124,7 +125,10 @@ relationships; XOR does not create them.
 ## Remaining work before Reader architecture
 
 1. Define the Pack declaration grammar and deterministic evaluation semantics
-   for cross-record predicates, including replay and historical-prefix rules.
+   for cross-record predicates, including pinned Pack/evaluator versions and
+   historical BIND behavior. The candidate prior-prefix/reopen rule is in
+   `notes/genero-pack-rule-replay-contract-001.md`; BIND-version replay is not
+   yet exercised.
 2. Specify how Genero handles a Stream-valid but Pack-invalid record without
    letting competing Readers disagree about canonical Genero state.
 3. Resolve the current Dispatch/Run/Digest attribution gap described in

@@ -85,11 +85,14 @@ claim, but the Genero guard still refuses the earlier admission because it
 cannot be authorized retroactively. The trace passes as run
 `20261204T101941650514Z`. The c8/c10 and c2 relationships retain their fixed
 table natures; position order is an additional Pack predicate, not a bit or
-phase reinterpretation.
+phase reinterpretation. The guard also reopens each generated log and
+recomputes the same verdict/reason from the same c8 prefix; this repeatable
+append-view/replay check passes as run `20261204T102255408012Z`.
 
 This is one deterministic replay rule: given the same immutable log prefix,
 Pack hash/version, and predicate version, the c8 result is recomputed from the
-same prior records. The trace directly exercises late c10; it does not yet
+same prior records. The trace directly exercises late c10 and identical
+reopened-log evaluation; it does not yet
 exercise a late c2 declaration because the Reader refuses the attempted c2
 write under this fixture's authority (failure runs
 `20261204T101705539988Z` and `20261204T101851615170Z`, code 707). A broader

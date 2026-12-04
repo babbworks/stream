@@ -141,6 +141,11 @@ def scenario(path, release, approval_for, invitation, manifest_digest=None,
     reader, _ = log.reader()
     guarded, reason = candidate_guard(reader, admission["position"],
         release, COLLAB, OWNER) if admission["accepted"] else (False, "reader-refused")
+    reopened_reader, _ = LogFile(path).reader()
+    replay_guard = candidate_guard(reopened_reader, admission["position"],
+        release, COLLAB, OWNER) if admission["accepted"] else (False, "reader-refused")
+    require((guarded, reason) == replay_guard,
+            {"append_view": (guarded, reason), "reopened_replay": replay_guard})
     return {
         "reader": {"admission": admission,
             "invite": invite,
@@ -150,7 +155,9 @@ def scenario(path, release, approval_for, invitation, manifest_digest=None,
             "operator_log_write": operator_write,
             "action_grant": action_grant,
             "late_rows_after_admission": late_rows},
-        "genero_guard": {"accepted": guarded, "reason": reason}}
+        "genero_guard": {"accepted": guarded, "reason": reason},
+        "reopened_replay_guard": {"accepted": replay_guard[0],
+                                   "reason": replay_guard[1]}}
 
 
 require(len(POSITIONS) == 128, "candidate table must contain 128 positions")

@@ -951,11 +951,15 @@ The Assemble repository's task register remains the authority for project status
 - Began deterministic Pack replay work in System admission. The candidate
   guard now sees only the prior log prefix: a c10 approval appended after c8
   is accepted by the generic Reader but cannot retroactively authorize that
-  admission in Genero. Reader run `20261204T101941650514Z` passes. Two attempts
+  admission in Genero. Reader run `20261204T101941650514Z` passes, and reopened
+  log replay reproduces the same verdict/reason in `20261204T102255408012Z`.
+  Two attempts
   to add a c2 release declaration after c8 were refused by the Reader with
   707, even after adding a candidate grant; those failed runs are preserved and
   do not count as a late-c2 test. The exact prefix rule is recorded in
   `system-admission-guard-contract-001.md`. Next define Pack-version pinning,
   historical replay behavior, and cross-implementation conformance vectors so
   Stream-valid but Genero-invalid rows cannot produce competing canonical
-  projections. Reader product architecture remains deferred.
+  projections. Candidate version/history semantics are grounded in Loom's
+  proposal but are not yet exercised across BIND versions. Reader product
+  architecture remains deferred.

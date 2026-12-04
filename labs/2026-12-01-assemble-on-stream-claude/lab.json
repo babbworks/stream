@@ -370,6 +370,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/genero-pack-rule-replay-contract-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/notes/genero-system-pack-boundary-001.md",
       "how": "changes",
       "auto": true
