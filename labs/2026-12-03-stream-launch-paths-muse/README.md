@@ -892,3 +892,36 @@ never by copy.
   `lab/assemble-study` had moved ahead since the local last fetched —
   three genero docs commits — so the gathered commit was rebased onto
   the remote tip before pushing; the push is a clean fast-forward.)
+
+- 2026-12-03 (what the kernel does mathematically at init —
+  `notes/kernel-math-at-init-001.md`): a working guide for the other
+  agent (and for the owner), grounded in the code as read this turn
+  (`kernel.py`, `header.py`, `test_laws.py`, the descriptor). It gives
+  the map (where to look, with exact files/functions/lines); the bit
+  layout of c, resolved from `header.py` (F=bit6, S=bit5, M=bit4,
+  O=bit3, R=bits1–2, D=bit0; `position = 64F+32S+16M+8O+2R+D` — this
+  resolves the earlier uncertainty about bit 5); the init sequence
+  step by step in the exact order the code runs it (descriptor →
+  K=sha256 → tables.build as a trace event only → the move-law check
+  (μ=c^1, ν=c^8, σ=c&~16; six relations over range(128); 768
+  comparisons) → the operation-law check on toy data → the empty
+  state); the intake (the kernel names itself via K, the log names
+  the kernel in the preamble, GENESIS births the roots/log/policy —
+  with the note that the code does NOT enforce GENESIS at c=0, it is
+  a convention from direction 006); the entry pipeline step by step
+  (parse → names/births → the derive F/S/O with the 500 check → the
+  continuation links via `d = c ^ t.c` and `CONTINUATION_BITS =
+  0b0011001` → the evidence links → the guards → the effect →
+  `_apply`); the monoid step by step from absence to mark and onward
+  (the mark c=0 IS the monoid's identity; the generators are functions
+  used only in the check; the 8 maps and the image are NOT built in
+  the kernel — they exist only in the tests and in Lean; the
+  bitmask is the image compressed into a coded constant; the steps
+  are NOT coded as steps); and the conclusions for coding in order
+  (build the monoid at init and carry it; generate the positions from
+  the monoid through the steps; derive the continuation rule from the
+  built monoid; keep the log recording acts, not calculations; the
+  affirmed init order; decide GENESIS c==0; use `header.py` as the
+  authority). Open questions listed at the end (root-book count key,
+  the coordinate-grid test, the Lean rework, GENESIS c==0, item 11,
+  d-038).
