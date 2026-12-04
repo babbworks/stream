@@ -360,6 +360,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/genero-interim-activation-boundary-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/notes/genero-lens-view-reader-boundaries-001.md",
       "how": "changes",
       "auto": true

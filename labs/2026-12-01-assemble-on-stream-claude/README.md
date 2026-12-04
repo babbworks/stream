@@ -996,4 +996,11 @@ The Assemble repository's task register remains the authority for project status
   writer/Reader contract, authenticating the submitter in a trusted adapter,
   and separately checking log-write 709, record-for 706, and the business
   grant (`20261204T082338502163Z`). Next resolve that writer contract and
-  authority lineage; Reader product architecture remains deferred.
+  authority lineage; Reader product architecture remains deferred. The
+  proposed near-term operating boundary is consolidated in
+  `genero-interim-activation-boundary-001.md`: Stream supplies replayable
+  coordination evidence, a trusted adapter enforces Genero's conditional
+  Pack rules, and effect-owning services perform work and provide receipts.
+  Its immediate gate is an end-to-end c24→c8 writer rehearsal with authenticated
+  `rec`/`for`, separate 709/706/business grants, and identical reopen/replay
+  projections.
