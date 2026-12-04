@@ -95,6 +95,11 @@ realize the same c80 is refused by the Reader with 602 because the pending item
 is already closed. A repeated native promote command is also refused as
 already promoted, leaving one applied promotion row; the adapter must query
 durable history and recover the prior result instead of retrying the effect.
+Before any effect, changing the native plan's `include_unreviewed` operand
+changes the plan hash; applying that changed plan with the earlier hash is
+refused by the real `store.command` path before a promotion row is written.
+This exercises the service's exact-plan gate independently of the candidate
+Pack's c80 hash guard.
 When a simulated Store history connection is unavailable, the fixture keeps
 c80 live and c64 absent, classifying the outcome as unresolved/no-retry. This
 is an explicit candidate adapter policy recorded by the harness; no production

@@ -150,9 +150,9 @@ def guard(plan, join, records, reader, native_principal):
 
 
 def invoke_store_command(store_root, record_root, kinds, join_id, plan_hash,
-                         reviewer, *, action="promote"):
+                         reviewer, *, action="promote", include_unreviewed=False):
     args = SimpleNamespace(store_root=str(store_root), store_action=action,
-        joins=[join_id] if join_id else [], resolve=[], include_unreviewed=False, apply=True,
+        joins=[join_id] if join_id else [], resolve=[], include_unreviewed=include_unreviewed, apply=True,
         plan_sha256=plan_hash, reviewer=reviewer, trailer=None, json=True,
         brief=False)
     output = io.StringIO()
@@ -210,12 +210,21 @@ def main():
         identity_config = {"reviewer_principals": [native_principal["id"]]}
         wrong_store = smoke.base / "rehearsal-wrong-reviewer"
         store.clone(smoke.store_root, wrong_store, apply=True)
+        original_plan = promote.build_plan(wrong_store, smoke.fixture.root,
+            smoke.fixture.kinds, [join["id"]], {}, False)
+        changed_plan = promote.build_plan(wrong_store, smoke.fixture.root,
+            smoke.fixture.kinds, [join["id"]], {}, True)
+        assert original_plan["plan_sha256"] != changed_plan["plan_sha256"]
         with patch.object(regional_route, "connections", return_value=identity_config), \
                 patch.object(review_requests, "enrolled", return_value=native_principal):
             matching_identity = identity.resolve("FIXTURE OWNER")
             mismatched_identity = identity.resolve("different account")
             assert matching_identity == ("FIXTURE OWNER", True), matching_identity
             assert mismatched_identity == ("different account", False), mismatched_identity
+            changed_plan_code, changed_plan_result = invoke_store_command(wrong_store,
+                smoke.fixture.root, smoke.fixture.kinds, join["id"],
+                original_plan["plan_sha256"], "FIXTURE OWNER",
+                include_unreviewed=True)
             wrong_code, wrong_result = invoke_store_command(wrong_store,
                 smoke.fixture.root, smoke.fixture.kinds, join["id"],
                 plan["plan_sha256"], "different account")
@@ -229,6 +238,8 @@ def main():
                 crash = {"simulated": True, "error": str(error)}
             else:
                 raise AssertionError("expected export interruption after promotion commit")
+        assert changed_plan_code == 2 and not changed_plan_result["ok"] and \
+            "plan changed" in changed_plan_result["error"], changed_plan_result
         assert wrong_code == 2 and not wrong_result["ok"], wrong_result
         assert "authenticated review session" in wrong_result["error"], wrong_result
         wrong_conn = store.connect(wrong_store)
@@ -362,6 +373,10 @@ def main():
                 "matching_claim_verified": matching_identity[1],
                 "mismatched_claim_verified": mismatched_identity[1],
                 "cli_matching_claim_committed_promotion": promotion[10] == "applied",
+                "native_changed_plan_hash_refused": changed_plan_code == 2 and
+                    "plan changed" in changed_plan_result["error"],
+                "changed_native_plan_has_new_hash": original_plan["plan_sha256"] !=
+                    changed_plan["plan_sha256"],
                 "interrupted_export_left_c80_open": crash["simulated"] and
                     c80_at_interruption == {"kind": "pending", "state": "live"},
                 "c80_still_open_after_sync_before_capture":

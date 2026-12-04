@@ -759,6 +759,14 @@ The Assemble repository's task register remains the authority for project status
   enforces it. Run `20261204T074026918320Z` passes. Next encode that policy in
   an adapter contract test and exercise changed-plan refusal at the native plan
   gate.
+- The updated Store probe now builds two actual native plans differing in the
+  `include_unreviewed` operand and confirms their hashes differ. Applying the
+  changed plan with the old hash through MAKE's real CLI handler is refused
+  before any promotion row exists. This complements the c80 mutation: the Pack
+  guard binds Stream's possible record, and the service independently enforces
+  its exact plan hash. Run `20261204T074433451764Z` passes. Remaining adapter
+  gaps are production principal mapping and receipt capture/recovery; the
+  synthetic unavailable-history decision is not yet executable policy.
 - Clarified the Lens evidence limit in
   `files/experiments/assemble-map/notes/lens-effect-receipt-evidence-001.md`.
   A Stream-only Lens can report c80 unsettled in the observed prefix; it cannot
