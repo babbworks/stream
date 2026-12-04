@@ -1,0 +1,84 @@
+# MAKE store promotion as a Genero / Stream composition
+
+## Source boundary
+
+This probe invokes MAKE source commit
+`f670eb493f848a8aa4b121b7f294b97a4cc2cc9c` using only disposable fixtures.
+The synthetic Join follows MAKE's native `pipeline` lifecycle to an accepted
+Join and digest. `assembly.promote.build_plan` then derives a separate
+store-specific plan from that accepted Join and the rehearsal store. The
+candidate c10/c12/c80 records bind the review claim, authority grant, and
+possible promotion to the exact native plan hash.
+
+`assembly.promote.apply_plan` is the native effect boundary. It requires a
+rehearsal or live store, an unblocked plan, the exact approved plan hash, and
+`verified=True` from its caller. Under a lock it backs up the store, commits
+the promoted rows and their `_promotions`, `_idmap`, `_origin`, and `_history`
+records, then exports and commits the git snapshot. The test verifies the
+persisted promotion row names the Join, Digest, Dispatch, proposal hash, plan
+hash, reviewer, export status, and resulting commit.
+
+There is a source/document discrepancy at this boundary: `assembly/promote.py`
+now refuses `apply_plan` unless its caller supplies `verified=True` for an
+enrolled reviewer session, while `docs/store.md` still says the typed reviewer
+name is recorded as unverified and describes that gate as not built. The probe
+follows executable source behavior and leaves the MAKE documentation untouched.
+
+This promotion path reads MAKE's native record root and store. It does not
+consume the isolated bay written by `services.join.integration.stage`; the
+stage receipt explicitly leaves owner merge and publication separate. These
+are distinct effects and must have distinct authority, records, recovery, and
+receipts in Genero compositions. A successful stage observation cannot imply
+store promotion.
+
+## Candidate record composition
+
+The synthetic sequence maps the exact proposal and plan into the 128 table:
+
+| Position | Test role | Nature |
+| --- | --- | --- |
+| c2 | service-owned proposal fact, with exact proposal SHA-256 | `frame/sign/fact/self/is/into` |
+| c10 | reviewer claim carrying the promotion plan SHA-256 and citing the proposal fact | `frame/sign/fact/other/is/into` |
+| c12 | root-attributed grant of action 80 to the store service at the rehearsal store | `frame/sign/fact/other/may/into` |
+| c80 | possible promotion for the exact store and plan hash, under c12 | `world/sign/possible/self/in/into` |
+| c64 | post-effect observation carrying a hash derived from the persisted promotion row and commit, realizing c80 | `world/sign/fact/self/in/into` |
+
+Every nature string is checked against `positions-128.csv`. c80 XOR c64 is
+16, so only M changes. The Stream Reader settles c80 and includes c64 in its
+observed (`obs`) membership. The Reader's authoritative (`auth`) membership
+remains empty. The actual SQLite store and its git commit are authoritative in
+the MAKE implementation; this c64 is a receipt-backed observation, not a
+claim that Stream has become that store's authority.
+
+The negative probe changes only the candidate c80 plan hash. The generic
+Reader accepts that structurally valid possible record, but the candidate Pack
+guard rejects it before calling the promotion API. This is the concrete
+boundary: generic record validity does not prove that a record refers to the
+same native plan.
+
+## Evidence and limits
+
+`traces/store_promotion_stream_contract_test.py` drives MAKE's real native
+Join/release and store plan/apply code, using a minimal synthetic seed, a
+disposable rehearsal store, synthetic Dispatch/Digest/Join records, and a
+temporary Stream log. Its result is
+`traces/store-promotion-stream-contract-001.json`; final passing run:
+`20261204T070932591478Z`. Earlier failed runs are retained in lab evidence;
+they exposed a harness error formatting numeric Reader codes, an incorrect
+proposal-hash lookup, the Reader's exact same-slot continuation requirement,
+missing reviewer authority over the cited Join, and a c12 fixture whose actor
+made O=self (c4) instead of the intended O=other (c12). The fixture now uses
+the native proposal SHA from the Join profile, grants the synthetic reviewer
+over that Join, and records the c12 for the root actor that grants action 80
+to the store service. Final checks assert the full nature strings and verify
+that a generic-Reader-valid changed plan hash is refused by the Pack guard.
+
+The test supplies `verified=True` directly to the internal promotion API,
+which stands for the external enrolled-reviewer session boundary. It checks a
+candidate mapping from Stream principal `principal:fixture-owner` to MAKE's
+synthetic reviewer string `FIXTURE OWNER`; this mapping is not a production
+identity bridge. The candidate receipt hash is deterministically derived from
+the persisted promotion row and commit because this API returns no separate
+receipt file. A deployed Genero Pack/adapter must bind Stream identity to the
+native session, define a durable canonical promotion receipt, handle retry and
+recovery, and preserve the store's existing authorization decisions.

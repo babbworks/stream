@@ -127,6 +127,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/sign-substance-earning-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/six-axis-earning-audit-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/stage-operand-mutations-001.md,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/store-promotion-stream-contract-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/workflow-signatures-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/assemble-128-crosswalk.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/build_compositions.py,changes
@@ -270,6 +271,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/stage_promotion_composition_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/store-promotion-lifecycle-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/store-promotion-lifecycle-001/results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/store-promotion-stream-contract-001.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/store_promotion_stream_contract_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/workflow_signature_header_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/authorization.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/view/build.py,changes
@@ -302,6 +305,8 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/README.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/index.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/serve.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/store_promotion_stream_contract_test.py,tests
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/store-promotion-stream-contract-001.md,demonstrates
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/HARDENING.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/README.md,changes
 2026-12-01-stream-alpha-kernel-hardening-reader-experience-claude,file:kernel/v0.1c/tests/test_laws.py,changes

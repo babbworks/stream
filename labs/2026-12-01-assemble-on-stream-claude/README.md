@@ -681,3 +681,28 @@ The Assemble repository's task register remains the authority for project status
   owning each effect. Lenses do not route actions. The simple log Reader and a
   reusable Reader core for a responsive Genero interface remain separate open
   questions after composition work; no Reader/View product design is selected.
+- Followed the isolated Join stage with a distinct native Store promotion probe.
+  MAKE's `assembly.promote.apply_plan` consumes an accepted Join from the
+  native record root and an exact hashed store plan; it does not consume the
+  isolated bay produced by `services.join.integration.stage`. A disposable
+  synthetic Join was actually promoted in a rehearsal store, recording a
+  promotion row and export commit. Candidate c10/c12/c80 records bind the
+  proposal, reviewer claim, permission, and plan hash; changing only c80's
+  plan hash remains Reader-valid but is refused by the Pack guard before the
+  service call. After the native effect, c64 carries a deterministic hash of
+  the persisted promotion row and commit and realizes c80. It changes only M
+  (c80 XOR c64 = 16), retaining `world/sign/fact/self/in/into`; c64 enters
+  observed membership, while the MAKE store and its commit remain authoritative.
+  All five coordinates' complete natures are checked against the 128 table.
+  The probe explicitly bypasses the external enrolled-reviewer session via
+  `verified=True` and uses a test-only Stream-to-MAKE identity mapping; no
+  deployed adapter or durable native promotion receipt exists. See
+  `files/experiments/assemble-map/notes/store-promotion-stream-contract-001.md`
+  and trace `store-promotion-stream-contract-001.json`; final pass
+  `20261204T070932591478Z`. The next design work must bridge identity/session,
+  exact plan approval, canonical receipt, and recovery for this separate
+  effect; the stage c64 must not imply store promotion. The code's enrolled
+  reviewer gate conflicts with stale `docs/store.md` text saying a typed
+  reviewer is unverified. Intermediate probe failures remain in evidence and
+  are explained in the note; the last refinement made the mismatched-hash
+  Reader acceptance an explicit assertion.

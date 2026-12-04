@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 249, in <module>
+    main()
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 156, in main
+    candidate = guard(plan, join, records, reader)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 126, in guard
+    if p["join"] != join["id"] or p["proposal_sha256"] != join["sha256"]:
+                                                          ~~~~^^^^^^^^^^
+KeyError: 'sha256'
