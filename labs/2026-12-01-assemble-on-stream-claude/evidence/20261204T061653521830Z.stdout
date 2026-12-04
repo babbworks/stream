@@ -1,0 +1,18 @@
+{
+  "fact_c64": {
+    "coordinate": 64,
+    "membership_present": true,
+    "membership_locations": [
+      "obs"
+    ],
+    "item_kind": "establishment"
+  },
+  "possible_c80": {
+    "coordinate": 80,
+    "membership_present": false,
+    "membership_locations": [],
+    "item_kind": "pending"
+  },
+  "changed_axis": "M only",
+  "same_operands_authority_and_other_facets": true
+}

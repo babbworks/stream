@@ -589,3 +589,18 @@ The Assemble repository's task register remains the authority for project status
   `files/experiments/assemble-map/notes/sign-substance-earning-001.md` and
   `traces/sign-substance-earning-001.json`; run
   `20261204T061213284396Z`.
+- The M contrast now has a controlled Reader comparison: with F/S/O/R/D,
+  subject, boundary, grant, source, and phase fixed, world-side c64 enters the
+  `obs` membership projection while c80 stays pending and enters no membership
+  projection. The first assertion checked only `auth` and failed; the corrected
+  fixture checks every partition. This confirms an observable fact/possible
+  difference for the tested composition, while leaving the c80 name and
+  Join/Pack identity guards open. See
+  `files/experiments/assemble-map/notes/fact-possible-projection-001.md` and
+  `traces/fact-possible-projection-001.json`; pass
+  `20261204T061653521830Z`, failed attempt
+  `20261204T061608141271Z`.
+- All 128 coordinates remain nature-bearing headers: F frame/world, S
+  sign/substance, M fact/possible, O self/other, R relation, D into/out-of.
+  The bit values are the constraint on each record's nature; a proposed verb
+  label, workflow gloss, phase, or service effect cannot change those bits.

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/fact_possible_projection_test.py", line 77, in <module>
+    require(fact["production_or_boundary_membership_present"] and
+  File "<work>/experiments/assemble-map/traces/fact_possible_projection_test.py", line 66, in require
+    raise AssertionError(message)
+AssertionError: fact membership should apply; possible membership should remain pending
