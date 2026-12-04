@@ -321,23 +321,28 @@ The Assemble repository's task register remains the authority for project status
 - The Digest → Join review page now shows the bootstrap sequence as distinct
   steps and displays c12's full candidate nature for both setup grants. It
   keeps root/admin BIND, process authentication, 709, 706, c10 review, J1
-  staging and S1 promotion separate. Latest build evidence:
-  changed-output build `20261204T025410563079Z`; stable rerun
-  `20261204T025430418526Z`.
-- A source-grounded synthetic Digest composition now tests c2 CREATE → c66
-  JOURNAL → c10 ATTEST, with the two c12 setup grants carried separately.
-  c2 creates MAKE's self-owned Digest identity; c66 places a source-backed
-  manifest-hash report on that identity; c10 records the other-actor review of
-  the exact hash. This gives the frame/world difference between c2 and c66 a
-  compositional meaning. MAKE binds the return to its Dispatch and verifies
-  bytes, but does not authenticate the actual worker source. Passing run:
-  `20261204T025254275145Z`. Three failed fixture runs are retained and each
-  exposed an assertion/fixture mismatch: `20261204T025148667197Z`,
-  `20261204T025215144432Z`, `20261204T025234911382Z`.
-- Next: define a reviewable Genero service-principal credential model and
-  Digest/Join subject owners; test the Pack BIND → separate 709/706 setup
-  sequence against the distinct J1 stage and S1 promotion grants; then
-  continue source-grounded Run/Digest/Join compositions and invalid
-  combinations. Preserve the unresolved worker-source authentication gap and
-  owner review of c2/c66/c10. Reader and View architecture remains deferred
-  until that work is complete.
+  staging and S1 promotion separate. The workflow now also shows c64 CAPTURE,
+  c2 CREATE, c66 JOURNAL and c10 ATTEST as distinct candidate steps. Latest
+  build: changed-output `20261204T025932742213Z`; stable rerun
+  `20261204T025946213379Z`.
+- A source-grounded synthetic Digest sequence now tests c64 CAPTURE → c2
+  CREATE → c66 JOURNAL → c10 ATTEST, with the two c12 setup grants carried
+  separately. CAPTURE records a world-sourced arrival but creates no Digest;
+  CREATE creates MAKE's self-owned Digest identity; JOURNAL places the
+  source-backed manifest hash on that identity; ATTEST records an other-actor
+  review of the exact hash. c64/c66 differ only in R (`in`/`is`); c2/c66
+  differ only in F (frame/world). Stable full-composition run:
+  `20261204T030139695815Z` (prior four-position pass
+  `20261204T025826059862Z`).
+  MAKE binds the return to Dispatch and verifies bytes, but does not
+  authenticate the actual worker source. Three earlier fixture failures are
+  retained: `20261204T025148667197Z`, `20261204T025215144432Z`,
+  `20261204T025234911382Z`.
+- The Pack BIND → separate 709/706 grant sequence is tested as a target
+  contract, but is not executable end-to-end in the current Rust build: 709
+  enforcement is absent and 706's `actor`/`for` compatibility is unproven.
+  Next: extend the Run→CAPTURE→Digest composition with exact executor/source
+  attribution and recovery cases, then continue invalid combinations across
+  Join and promotion. Resolve service-principal credentials and subject
+  ownership before proposing any activation or write migration. Reader and
+  View architecture remains deferred until that composition work is complete.

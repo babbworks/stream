@@ -244,19 +244,22 @@ understood as an immutable receipt/event requiring another position or an
 unpositioned service object, remains open. The source establishes immutable
 bytes and replay binding, but does not settle the table's earning rule.
 
-The new composed fixture sharpens this candidate to `c2 CREATE → c66 JOURNAL
-→ c10 ATTEST`. MAKE's `receive` first creates/uses one Digest control identity
-per Dispatch attempt, then writes an immutable manifest and binds its exact
-hash; the review records `reviewed_sha256` against that manifest. The fixture
-therefore uses c2 for the new MAKE-owned Digest identity (frame, with no
-`src`), c66 for the source-backed manifest-hash report on that same
-self-owned subject (world, with the selected worker actor in `src`), and c10
-for the authenticated account's separate review of the exact hash (other).
-c2 and c66 differ only in F, so this is a concrete frame/world composition,
-not a name-based mapping. The two c12 setup grants appear before the service
-records: 709 scopes the writer to this log, and 706 scopes it to the
-authenticated reviewer. They are still distinct from J1 stage and S1
-promotion grants.
+The new composed fixture sharpens this candidate to `c64 CAPTURE → c2 CREATE
+→ c66 JOURNAL → c10 ATTEST`. MAKE's `receive` verifies a returned package,
+creates/uses one Digest control identity per Dispatch attempt, then writes an
+immutable manifest and binds its exact hash; review records
+`reviewed_sha256` against that manifest. The modeled c64 step captures the
+world-sourced return in MAKE's intake boundary but creates no Digest identity.
+c2 creates that new MAKE-owned identity (frame, with no `src`); c66 writes the
+source-backed manifest-hash report on the same self-owned subject (world,
+with the selected worker actor in `src`); c10 records the authenticated
+account's separate review of the exact hash (other). c2 and c66 differ only
+in F, while c64 and c66 differ only in R (`in` versus `is`); the operations
+also have different typed subjects, so this coordinate contrast does not
+claim that CAPTURE directly writes a property. The two c12 setup grants
+appear before the service records: 709 scopes the writer to this log, and
+706 scopes it to the authenticated reviewer. They remain distinct from J1
+stage and S1 promotion grants.
 
 This remains a candidate composition, not an adopted mapping. MAKE's
 `verify_result` binds the return to the Dispatch and checks every file hash,
@@ -264,10 +267,12 @@ but it does not prove that the selected tool/machine actually produced the
 result. The c66 `src` in the fixture is therefore a declared source from the
 frozen Dispatch, with authentication explicitly unestablished. This limits
 what the source-backed report can assert even when its six position facets
-are preserved. The harness checks all six exact nature values for c2, c66,
-c10, and both c12 grants; it covers absent source, wrong owner, changed
-manifest, self-review, forged reviewer, hash mismatch, and missing 706/709.
-Evidence: `20261204T025254275145Z`; the three earlier fixture failures are
+are preserved. The harness checks all six exact nature values for c64, c2,
+c66, c10, and both c12 grants; it covers missing arrival/identity/source,
+wrong owner, changed return or manifest, self-review, forged reviewer, hash
+mismatch, and missing 706/709. Latest evidence: stable full-composition rerun
+`20261204T030139695815Z` (prior four-position pass `20261204T025826059862Z`;
+earlier three-position pass `20261204T025254275145Z`); the three earlier fixture failures are
 kept as `20261204T025148667197Z` (grant row omitted `holder`),
 `20261204T025215144432Z` (expected refusal prefix was stale), and
 `20261204T025234911382Z` (same assertion-order issue for the forged reviewer).
@@ -329,13 +334,16 @@ Store or factually accept each return. Independent c12 grants that let the servi
 write to Stream and record for the authenticated actor are recorder
 prerequisites, not authority to stage or promote business data.
 
-**Next work:** define the Stream principal for the native writer and declare
-Digest/Join subject ownership in the Register; then test an explicit bootstrap
-sequence for Pack BIND plus separate 706/709 recorder grants. First reconcile
-the 709 rule with the current Rust authority path: the v0.1b spec requires it,
-but the 24 November crate does not appear to enforce a per-log write grant.
-Keep setup grants separate from J1/S1 business grants. Reader and View
-architecture stays deferred.
+**Checkpoint:** the Pack BIND → separate 709/706 setup sequence and the
+Digest `c64 → c2 → c66 → c10` candidate composition are now exercised in
+synthetic fixtures and shown in the review page. They do not make the current
+Rust path safe for a non-root recorder: 709 enforcement is absent and the
+`actor`/`for` mapping is unresolved. The owner still needs to choose a
+service-principal credential model and declare Digest/Join subject owners.
+Next independent work: extend the source-grounded Run → return arrival chain
+with executor identity, authentication limits, partial receipt, replay and
+recovery. Keep setup grants separate from J1/S1 business grants. Reader and
+View architecture stays deferred.
 
 ### Digest → Join → staged bay → production boundary
 
@@ -517,13 +525,13 @@ composition remain distinct, as listed in `notes/gaps-001.md` §§4–5.
 The readable sequence and position table are generated at
 `experiments/assemble-map/view/digest-join-composition.html` by
 `view/build_digest_join_composition.py` (current stable generation
-`20261204T025430418526Z`; changed-output build `20261204T025410563079Z`). The
-page lays out c2 Digest identity creation, c66 source-backed manifest report,
-c10 exact-hash review, Pack BIND, authenticated identity, Register owner
-lookup, separate 709/706 c12 setup grants, and the distinct J1/S1 business
-grants. Earlier combined generation: `20261204T024609138290Z`; earlier
-phase-only builds: `20261203T061231252746Z` and
-`20261203T054047099791Z`. The native local
+`20261204T025946213379Z`; changed-output build `20261204T025932742213Z`). The
+page lays out c64 return capture, c2 Digest identity creation, c66
+source-backed manifest report, c10 exact-hash review, Pack BIND,
+authenticated identity, Register owner lookup, separate 709/706 c12 setup
+grants, and the distinct J1/S1 business grants. Earlier combined generation:
+`20261204T025430418526Z`; earlier phase-only builds:
+`20261203T061231252746Z` and `20261203T054047099791Z`. The native local
 account principal is a candidate Stream `for` actor. `writer_host=deb` is only
 a machine gate, not a Stream `rec` identity; the native writer needs a
 separately declared, authenticated recorder principal. Register ownership for

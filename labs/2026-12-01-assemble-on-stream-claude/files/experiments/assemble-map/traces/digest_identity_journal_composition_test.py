@@ -55,10 +55,32 @@ def setup_grant(identifier, kind, root, holder, scope, action):
             "active": True, "phase": "instant (proposed)", "id": identifier}
 
 
+def capture_arrival(dispatch_id, recorder, source_actor, artifact_sha, boundary):
+    require_recorder_rights(recorder)
+    if not source_actor:
+        raise ValueError("c64 world nature requires a named source")
+    prior = state["arrivals"].get(dispatch_id)
+    if prior:
+        if prior["artifact_sha256"] != artifact_sha:
+            raise ValueError("arrival changed on same Dispatch attempt")
+        return {**prior, "replay": True}
+    arrival = {"c": 64, "name": "CAPTURE", "nature": nature(64),
+               "rec": recorder, "actor": recorder,
+               "subject": "arrival:" + dispatch_id,
+               "subject_owner": recorder, "boundary": boundary,
+               "src": source_actor, "artifact_sha256": artifact_sha,
+               "source_authentication": "not established by MAKE receive",
+               "phase": "instant (proposed)"}
+    state["arrivals"][dispatch_id] = arrival
+    return arrival
+
+
 def create_digest_identity(identifier, recorder, dispatch, owner=None, source=None):
     actor = recorder
     if identifier in state["identities"]:
         raise ValueError("Digest identity already exists")
+    if dispatch not in state["arrivals"]:
+        raise ValueError("c2 requires a captured return for this Dispatch")
     if source is not None:
         raise ValueError("c2 CREATE is frame-side; no world source belongs on this step")
     owner = owner or actor
@@ -82,6 +104,13 @@ def journal_digest(identifier, recorder, manifest, source_actor):
         raise ValueError("c66 self nature requires actor to own the Digest subject")
     if not source_actor:
         raise ValueError("c66 world nature requires a named source")
+    arrival = state["arrivals"].get(identity["dispatch"])
+    if not arrival:
+        raise ValueError("c66 requires the prior c64 arrival")
+    if arrival["src"] != source_actor:
+        raise ValueError("c66 source differs from the captured arrival")
+    if arrival["artifact_sha256"] != manifest["result_sha256"]:
+        raise ValueError("c66 evidence differs from captured return bytes")
     require_recorder_rights(recorder)
     manifest_sha = sha(manifest)
     prior = state["journal"].get((identifier, "manifest_sha256"))
@@ -123,10 +152,14 @@ require(nature(66) == ("world", "sign", "fact", "self", "is", "into"),
         "c66 candidate nature must stay exact")
 require(nature(10) == ("frame", "sign", "fact", "other", "is", "into"),
         "c10 candidate nature must stay exact")
+require(nature(64) == ("world", "sign", "fact", "self", "in", "into"),
+        "c64 candidate nature must stay exact")
 require(nature(12) == ("frame", "sign", "fact", "other", "may", "into"),
         "c12 candidate nature must stay exact")
 require(sum(a != b for a, b in zip(nature(2), nature(66))) == 1,
         "c2 and c66 must differ only by F: frame/world")
+require(sum(a != b for a, b in zip(nature(64), nature(66))) == 1,
+        "c64 and c66 must differ only by R: in/is")
 
 actor = "service:make-writer@deb"
 root = "principal:stream-root"
@@ -142,11 +175,15 @@ manifest = {"schema": 1, "digest": digest_id, "dispatch": dispatch["id"],
             "dispatch_sha256": dispatch["sha256"], "result_sha256": sha(result),
             "status": result["status"], "files": result["files"],
             "limitations": result["limitations"]}
-state = {"identities": {}, "journal": {}, "grants": []}
+state = {"arrivals": {}, "identities": {}, "journal": {}, "grants": []}
 grant_709 = setup_grant("setup:709", "709", root, actor, log_id, "append")
 grant_706 = setup_grant("setup:706", "706", root, actor, reviewer, "record")
 state["grants"] = [grant_709, grant_706]
 
+arrival = capture_arrival(dispatch["id"], actor, dispatch["selected_actor"],
+                          sha(result), "boundary:make-intake")
+require(digest_id not in state["identities"],
+        "c64 CAPTURE records arrival but does not create Digest identity")
 created = create_digest_identity(digest_id, actor, dispatch["id"])
 journaled = journal_digest(digest_id, actor, manifest, dispatch["selected_actor"])
 manifest_sha = sha(manifest)
@@ -167,6 +204,16 @@ def refusal(label, fn, prefix):
 
 refusal("c66 without source", lambda: journal_digest(digest_id, actor, manifest, None),
         "c66 world nature")
+refusal("c2 before arrival", lambda: create_digest_identity(
+    "digest:missing-arrival", actor, "dispatch:missing"), "c2 requires a captured return")
+refusal("c66 without created identity", lambda: journal_digest(
+    "digest:missing-identity", actor, manifest, dispatch["selected_actor"]),
+    "c66 requires the Digest identity")
+refusal("c64 changed return on same attempt", lambda: capture_arrival(
+    dispatch["id"], actor, dispatch["selected_actor"], "sha256:changed",
+    "boundary:make-intake"), "arrival changed")
+refusal("c66 source differs from arrival", lambda: journal_digest(
+    digest_id, actor, manifest, "agent:other"), "c66 source differs")
 refusal("c66 under non-owner actor", lambda: journal_digest(
     digest_id, "service:other", manifest, dispatch["selected_actor"]), "c66 self nature")
 refusal("c66 changed bytes on same attempt", lambda: journal_digest(
@@ -184,6 +231,8 @@ refusal("c10 without 709", lambda: attest_digest(
     digest_id, actor, reviewer, reviewer, manifest_sha, [grant_706]), "709 log-write")
 
 cases.extend([
+    {"case": "c64 captures return without creating Digest identity", "result":
+     "accept; c2 is a separate identity-creation step"},
     {"case": "c2 creates MAKE-owned Digest identity", "result": "accept"},
     {"case": "c66 writes immutable source-backed Digest hash", "result": "accept"},
     {"case": "c10 reviews exact Digest as a different actor", "result": "accept"},
@@ -198,7 +247,7 @@ print(json.dumps({
                              "nature": nature(c)} for c in (2, 66, 10)},
     "trace": [{"step": "BIND declarations", "position": "unassigned",
                "effect": "declarations only; no activation or writer rights"},
-              grant_709, grant_706, created, journaled, review],
+              grant_709, grant_706, arrival, created, journaled, review],
     "make_source_contract": {
         "receive": "profile creates/uses one Digest identity per Dispatch attempt; immutable manifest is written and its hash bound",
         "replay": "same input returns the same Digest; changed input on that attempt is refused",
