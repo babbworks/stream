@@ -148,6 +148,10 @@
       "how": "changes"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/promotion-stage-independence-001.md",
+      "how": "changes"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -563,6 +567,21 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/promotion-stage-independence-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/promotion-stage-independence-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/promotion_stage_independence_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/proposed-128-002/assemble-proposed-128.jsonl",
       "how": "changes",
       "auto": true
@@ -698,6 +717,21 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/stage-promotion-composition-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/stage-promotion-composition-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/stage_promotion_composition_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/store-promotion-lifecycle-001/records.jsonl",
       "how": "changes",
       "auto": true
@@ -828,6 +862,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/view/stage-promotion.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/view/store-promotion-lifecycle.html",
       "how": "changes",
       "auto": true
@@ -856,6 +895,18 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/view/stage-promotion.html",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/stage-promotion-composition-001.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/stage_promotion_composition_test.py",
+      "how": "tests"
     }
   ]
 }

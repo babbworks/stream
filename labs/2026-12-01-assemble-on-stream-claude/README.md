@@ -401,8 +401,27 @@ The Assemble repository's task register remains the authority for project status
   corrected source-grounded pass is `20261204T034119090780Z`. SIGKILL cleanup
   of leftover temporary directories remains unspecified. Details:
   `files/experiments/assemble-map/notes/join-stage-recovery-001.md`.
-- Next: carry J1's exact output hashes and authorization identity into S1's
-  reviewed promotion plan, then probe stale/altered-bay refusal before any
-  Store transaction. Keep c80's staged-bay receipt distinct from c72/c3
-  post-commit promotion reporting. Reader and View architecture remains
-  deferred until this composition work is complete.
+- Source review falsified the assumed c80→S1 dependency: `store promote`
+  builds from an accepted Join proposal and current Store snapshot; the plan
+  contains no bay or `join-receipt.json` input. The S1 grant candidate should
+  therefore bind the exact plan hash, starting Store state, ordered Join IDs,
+  and proposal hashes. c80 remains a separate optional staging/review effect
+  unless a future service contract requires it. The synthetic plan-input
+  comparison preserves c12/c72/c3 full bit nature and shows that proposal,
+  baseline, or Join-order changes alter plan identity, while adding a stage
+  receipt does not. Evidence: `20261204T034614074832Z`; details:
+  `files/experiments/assemble-map/notes/promotion-stage-independence-001.md`.
+- Composed the two source-supported paths from one accepted Join. Direct S1 is
+  c12→c72→c3. Optional J1 staging adds c10→c12→c80, then requires a distinct
+  c12 for the same S1 plan; the stage receipt does not enter the promotion
+  plan. The synthetic trace keeps the S1 record slice identical across both
+  paths and retains the full coordinate nature of every position. Evidence:
+  `20261204T034906345032Z`; the earlier
+  `20261204T034830323460Z` caught a path-local comparison and an operand
+  assertion error. Read the [HTML comparison](files/experiments/assemble-map/view/stage-promotion.html)
+  and [source-grounded note](files/experiments/assemble-map/notes/stage-promotion-composition-001.md).
+- Next: carry an ordered multi-Join promotion plan across partial commit and
+  lost-report recovery, with fresh remainder authority bound to the updated
+  Store predecessor state. Keep stage optional and distinct, and retain the
+  c12/c72/c3 coordinate natures exactly. Reader and View architecture remains
+  deferred until this composition corpus is complete.
