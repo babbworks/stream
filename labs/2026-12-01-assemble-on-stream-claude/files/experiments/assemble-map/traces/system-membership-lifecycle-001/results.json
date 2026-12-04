@@ -3,6 +3,7 @@
   "reader": "Python stream01b reference Reader",
   "status": "candidate record form; not a Genero activation or loader test",
   "system": "system:genero:sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "also_admitted_system": "system:genero:sha256-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
   "collaboration": "boundary:collaboration:pilot",
   "positions": {
     "invite": {
@@ -72,7 +73,17 @@
   "lifecycle": {
     "before_admission": "pending; not in auth membership",
     "after_admission": "settled; in auth membership",
-    "admitted_at": 8
+    "admitted_at": 8,
+    "direct_admission_without_invite": {
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 10,
+      "coordinate": 8
+    },
+    "direct_admitted_at": 10,
+    "generic_reader_requires_invite": false,
+    "generic_grant_binds_one_manifest_hash": false
   },
   "reader_boundary": "The Reader validates pending-to-fact membership and authority. System dependency resolution, Pack loading, code installation, and runtime activation were not performed.",
   "limits": [

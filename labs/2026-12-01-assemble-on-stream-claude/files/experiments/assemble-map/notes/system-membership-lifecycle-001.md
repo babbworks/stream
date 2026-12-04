@@ -73,3 +73,19 @@ The c24→c8 candidate instead describes a different relationship: an identified
 System release being invited/admitted to a collaboration boundary. Pack
 membership inside the System manifest and BIND adoption into a Stream log stay
 separate from that collaboration membership record.
+
+## Controlled boundary case: invitation and release scope
+
+The follow-up probe admits a second publisher-owned System release directly
+with c8, without a preceding c24, under the same c12 grant scoped to the
+collaboration. The generic Reader accepts both. This demonstrates that c24 is
+not a generic Reader precondition for c8, and that the broad grant is not
+bound to one manifest hash. Evidence run `20261204T084020701645Z` records the
+direct admission and both scope checks.
+
+This is a valid generic membership behavior, not a Reader defect. If a Genero
+System requires invitation, exact-release selection, or a narrower approval,
+its Pack policy must check those conditions before accepting c8. The c8
+coordinate's fixed nature remains `frame/sign/fact/other/in/into`; policy
+guards constrain operands and permitted transitions without changing that
+coordinate. The test still does not load or activate either System.

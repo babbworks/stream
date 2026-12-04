@@ -24,6 +24,7 @@ OPERATOR = "principal:system-operator"
 LOG_ID = "log:genero-pilot"
 COLLAB = "boundary:collaboration:pilot"
 SYSTEM = "system:genero:sha256-" + "a" * 64
+OTHER_SYSTEM = "system:genero:sha256-" + "b" * 64
 
 
 def require(condition, message):
@@ -108,12 +109,33 @@ with tempfile.TemporaryDirectory(prefix="genero-system-membership-") as temp:
     require(invitation["coordinate"] ^ admission["coordinate"] == 16,
             "settlement changed a bit beyond M")
 
+    # The generic Reader does not require every c8 admission to cite a c24
+    # invitation, and the broad c12 grant is not scoped to one manifest hash.
+    # This is valid generic membership; a Genero policy that needs invitation
+    # or exact-version selection must add a Pack guard.
+    other_system_fact = append(log, {"R": "is", "D": 0, "M": 0,
+        "phase": "instant", "rec": PUBLISHER, "for": PUBLISHER,
+        "s": OTHER_SYSTEM, "o": "property:manifest-sha256",
+        "k": "kind:system-release", "m": "b" * 64})
+    require(other_system_fact["accepted"] and other_system_fact["coordinate"] == 2,
+            other_system_fact)
+    direct_body = {**invite_body, "M": 0, "s": OTHER_SYSTEM}
+    direct_admission = append(log, direct_body)
+    require(direct_admission["accepted"] and direct_admission["coordinate"] == 8,
+            direct_admission)
+    after_direct, _ = log.reader()
+    other_member_position = after_direct.members["auth"].get(
+        OTHER_SYSTEM, {}).get(COLLAB)
+    require(other_member_position == direct_admission["position"],
+            other_member_position)
+
     OUT.mkdir(exist_ok=True)
     result = {
         "experiment": "system-membership-lifecycle-001",
         "reader": "Python stream01b reference Reader",
         "status": "candidate record form; not a Genero activation or loader test",
         "system": SYSTEM,
+        "also_admitted_system": OTHER_SYSTEM,
         "collaboration": COLLAB,
         "positions": {
             "invite": {"coordinate": invitation["coordinate"],
@@ -129,7 +151,11 @@ with tempfile.TemporaryDirectory(prefix="genero-system-membership-") as temp:
             "business_admit_8": admission_grant},
         "lifecycle": {"before_admission": "pending; not in auth membership",
             "after_admission": "settled; in auth membership",
-            "admitted_at": member_position},
+            "admitted_at": member_position,
+            "direct_admission_without_invite": direct_admission,
+            "direct_admitted_at": other_member_position,
+            "generic_reader_requires_invite": False,
+            "generic_grant_binds_one_manifest_hash": False},
         "reader_boundary": (
             "The Reader validates pending-to-fact membership and authority. "
             "System dependency resolution, Pack loading, code installation, "
