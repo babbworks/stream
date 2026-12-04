@@ -745,3 +745,11 @@ The Assemble repository's task register remains the authority for project status
   `20261204T073424463101Z` showed that 602 (closed pending item), not 611, is
   the Reader's duplicate-settlement refusal. Next, test unavailable receipt
   history and changed-plan conflict without repeating an uncertain effect.
+- The recovered-Store scenario now retries the native promote command before
+  receipt capture. MAKE refuses it as already promoted, with exactly one
+  applied promotion row; Genero must look up the durable result and capture its
+  receipt instead of rerunning the effect. This gives a concrete future Lens
+  projection—effect committed, Stream receipt missing—while any recovery action
+  stays in the owning service behind a View. Run `20261204T073836541510Z`
+  passes; next define the evidence fields for that Lens state and test the
+  unavailable-history case.

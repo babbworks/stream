@@ -280,6 +280,20 @@ def main():
         assert promotion and promotion[8] == "done" and promotion[9] == \
             sync_result["result"]["git_commit"] and promotion[10] == "applied", promotion
         assert store.git(smoke.rehearsal, "rev-parse", "HEAD").decode().strip() == promotion[9]
+        with patch.object(regional_route, "connections", return_value=identity_config), \
+                patch.object(review_requests, "enrolled", return_value=native_principal):
+            replay_code, replay_result = invoke_store_command(smoke.rehearsal,
+                smoke.fixture.root, smoke.fixture.kinds, join["id"],
+                plan["plan_sha256"], "FIXTURE OWNER")
+        assert replay_code == 2 and not replay_result["ok"] and \
+            "already promoted" in replay_result["error"], replay_result
+        conn = store.connect(smoke.rehearsal)
+        try:
+            promotions_after_replay = conn.execute(
+                "SELECT count(*) FROM _promotions WHERE status='applied'").fetchone()[0]
+        finally:
+            conn.close()
+        assert promotions_after_replay == 1, promotions_after_replay
         applied = {"applied": True, "plan_sha256": plan["plan_sha256"],
             "promotions": [{"join": promotion[1], "promotion_id": promotion[0],
                 "git_commit": promotion[9]}], "recovered_by_sync": True}
@@ -341,6 +355,9 @@ def main():
                     adapter_crash["after_native_effect_before_stream_capture"] and
                     restarted_reader.members["obs"].get(STORE_ID, {}).get(
                         "boundary:promotion-plan:" + plan["plan_sha256"]) is None,
+                "native_replay_refused_already_promoted": replay_code == 2 and
+                    "already promoted" in replay_result["error"],
+                "promotions_after_native_replay": promotions_after_replay,
                 "duplicate_capture_refused": not duplicate_capture["accepted"] and
                     duplicate_capture["code"] == 602,
                 "sync_recovered_export": sync_code == 0 and sync_result["result"]["applied"],

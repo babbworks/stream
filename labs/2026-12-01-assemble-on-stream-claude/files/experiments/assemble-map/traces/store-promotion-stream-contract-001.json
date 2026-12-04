@@ -4,25 +4,25 @@
   "synthetic_only": true,
   "native_join": {
     "id": "JN-0001",
-    "proposal_sha256": "f5b40a197debb784965d6b57a8013f8b9ae7336457610499848d302270474787",
+    "proposal_sha256": "e4e3854d3c58b4c2c3d2aa7fb2aa5c2163c6e17ad292130bb24dc06e5c6397e8",
     "review_status": "accepted",
     "digest": "DG-0001",
     "dispatch": "DP-0001"
   },
   "native_promotion": {
-    "plan_sha256": "de5d9ee5f0a26114e73bb666ac65b900e179637fc460aa2e893fd0aa55cffcf1",
+    "plan_sha256": "7526fef06ae56732232afa8cb038f0a2d1ab9d09dfa95fc50bc37d55b91f0259",
     "applied": true,
     "promotion": {
       "promotion_id": 1,
       "join": "JN-0001",
       "digest": "DG-0001",
       "dispatch": "DP-0001",
-      "proposal_sha256": "f5b40a197debb784965d6b57a8013f8b9ae7336457610499848d302270474787",
-      "plan_sha256": "de5d9ee5f0a26114e73bb666ac65b900e179637fc460aa2e893fd0aa55cffcf1",
+      "proposal_sha256": "e4e3854d3c58b4c2c3d2aa7fb2aa5c2163c6e17ad292130bb24dc06e5c6397e8",
+      "plan_sha256": "7526fef06ae56732232afa8cb038f0a2d1ab9d09dfa95fc50bc37d55b91f0259",
       "approved_by": "FIXTURE OWNER",
       "approved_verified": true,
       "export_state": "done",
-      "git_commit": "c22afe6c9ad9dca0542907bdb508890e450709ac",
+      "git_commit": "d42505d8ea95984a157a5e470d7e2417c641127e",
       "status": "applied"
     }
   },
@@ -33,6 +33,8 @@
     "interrupted_export_left_c80_open": true,
     "c80_still_open_after_sync_before_capture": true,
     "adapter_restart_recovered_receipt_from_store_history": true,
+    "native_replay_refused_already_promoted": true,
+    "promotions_after_native_replay": 1,
     "duplicate_capture_refused": true,
     "sync_recovered_export": true,
     "sync_replay_idempotent": true,
@@ -58,7 +60,7 @@
     },
     "reviewer": "principal:unix:fixture-host:1001:fixture-owner",
     "native_principal": "unix:fixture-host:1001:fixture-owner",
-    "plan_sha256": "de5d9ee5f0a26114e73bb666ac65b900e179637fc460aa2e893fd0aa55cffcf1"
+    "plan_sha256": "7526fef06ae56732232afa8cb038f0a2d1ab9d09dfa95fc50bc37d55b91f0259"
   },
   "changed_plan_hash_mutation": {
     "generic_reader_accepts_mismatched_hash": true,
@@ -69,7 +71,7 @@
   "post_effect_record": {
     "coordinate": 64,
     "nature": "world/sign/fact/self/in/into",
-    "receipt_sha256": "0167b5f9b239146e11bc9eac40423e390aaf6a5e459b6e96b1cbdd0fdf443848",
+    "receipt_sha256": "d8b2c16d57dba03dbec5429d36ab48e0a17c019d644464f0bb86489af716c129",
     "c80_coordinate": 80,
     "c80_state_after": "settled",
     "xor_only_m_bit": 16,

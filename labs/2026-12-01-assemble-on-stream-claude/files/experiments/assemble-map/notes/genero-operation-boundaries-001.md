@@ -78,7 +78,7 @@ flattening their distinct service protocols.
 | Human/service identities | Native reviewer in the acceptance; deployed Stream writer mapping absent | Enrolled OS principal is verified by `identity.resolve`; candidate Stream principal mapping is synthetic | Destination owner acknowledges; publisher/provider roles are synthetic in the model |
 | Authority | Native `staged-bay-only` authorization; candidate c12/c80 bridge is lab-only | Verified enrolled invocation of `store promote --apply --plan-sha256`; candidate c10/c12/c80 bridge is lab-only | Candidate c12 release grant plus service-side guard; no live Publish execution |
 | Effect owner/result | Join integration owns bay creation and `join-receipt.json` | Store owns SQLite promotion; Git export follows commit | External destination/provider owns delivery and provider receipt |
-| Recovery evidence | Identical retry returns and verifies the same bay/receipt | `store sync --apply` repairs export after DB commit; after adapter restart, the probe reopens Stream and Store, rebuilds the receipt from persisted promotion history, and appends c64 | Model restarts, looks up the provider key after lost reply, and reuses receipt |
+| Recovery evidence | Identical retry returns and verifies the same bay/receipt | `store sync --apply` repairs export after DB commit; after adapter restart, a repeated native promotion is refused as already promoted with no second row, then the probe reopens Stream and Store, rebuilds the receipt from persisted promotion history, and appends c64 | Model restarts, looks up the provider key after lost reply, and reuses receipt |
 | Positioned candidate form | c12 grant → c80 possible stage → c64 observed receipt | c10 exact-plan claim + c12 promotion grant + c80 possible promotion → separate c64 receipt | c12 release grant → c64 arrival → c10 acknowledgement with `acknowledges` evidence |
 | Evidence grade | Native service executed with synthetic inputs; bridge is prototype only | Native CLI, identity resolver, transaction, and sync executed with patched synthetic enrollment; Stream bridge is prototype only | Simulated provider plus exercised r3 record form; no live delivery |
 
@@ -92,8 +92,14 @@ sync completes but before c64 append. At the second cut, the probe reopens the
 Stream Reader, reconnects to Store, derives a receipt from its persisted
 promotion row and Git commit, and then appends c64. A second c64 attempting to
 realize the same c80 is refused by the Reader with 602 because the pending item
-is already closed. This models a process-restart boundary but does not kill a
-production adapter. The Publish model covers lost acknowledgement/provider
+is already closed. A repeated native promote command is also refused as
+already promoted, leaving one applied promotion row; the adapter must query
+durable history and recover the prior result instead of retrying the effect.
+This models a process-restart boundary but does not kill a production adapter.
+It implies a useful Lens projection: show “service effect committed, Stream
+receipt missing” as a distinct outstanding condition for an operator. Any
+receipt-capture command remains a View-to-service action; the Lens only
+explains the mismatch. The Publish model covers lost acknowledgement/provider
 lookup, but not durable atomic request persistence or a real provider. These
 limits need separate probes; a single generic retry rule would overstate the
 evidence.
@@ -162,7 +168,8 @@ not Reader or View design questions.
   report which fields are truly common and which must stay protocol-specific.
 - Extend the tested restart cut to a missing/unavailable native receipt source
   and a changed plan under the same request key; define unresolved and conflict
-  behavior without retrying an uncertain effect.
+  behavior without retrying an uncertain effect. Define the Lens evidence for
+  effect/receipt mismatch before designing any recovery command or View.
 - Resolve stream-recorder credentials and Register ownership from source or
   explicit owner decisions; the current identity bridge is synthetic.
 - Keep phase separate from coordinate meaning and review every candidate
