@@ -1,0 +1,18 @@
+{
+  "format": "GENERO-PACK-RULES/1",
+  "system": "system:genero",
+  "name": "system-admission-core",
+  "version": 1,
+  "evaluator": "genero-rule-evaluator/1",
+  "rules": [
+    {
+      "id": "system.admission.invitation-and-authority",
+      "applies_to": {"coordinate": 8},
+      "on_fail": "refuse",
+      "predicates": [
+        {"id": "prior-invitation", "kind": "linked-prior-record", "link": "cites", "coordinate": 24, "same_fields": ["release", "collaboration"]},
+        {"id": "prior-action-grant", "kind": "linked-prior-grant", "link": "ev.under", "coordinate": 12, "holder_from": "entry.operator", "scope_from": "entry.collaboration", "action": 8}
+      ]
+    }
+  ]
+}

@@ -375,6 +375,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/genero-pack-set-composition-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/notes/genero-system-pack-boundary-001.md",
       "how": "changes",
       "auto": true
@@ -476,6 +481,21 @@
     },
     {
       "ref": "file:experiments/assemble-map/packs/genero-pack-rules-1.schema.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/packs/genero-release-integrity-v1.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/packs/genero-system-admission-core-v1.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/packs/genero-system-admission-profile-v1.json",
       "how": "changes",
       "auto": true
     },
@@ -795,6 +815,21 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/genero-pack-set-composition-001/cross-language-results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero-pack-set-composition-001/history.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero-pack-set-composition-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping-results.json",
       "how": "changes",
       "auto": true
@@ -821,6 +856,16 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/genero_pack_rule_replay_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero_pack_set_composition_crosscheck.mjs",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/genero_pack_set_composition_test.py",
       "how": "changes",
       "auto": true
     },

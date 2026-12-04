@@ -1,0 +1,13 @@
+{
+  "format": "GENERO-PACK-SET-HISTORY/1",
+  "system": "system:genero",
+  "events": [
+    {"kind": "bind", "position": 1, "pack_file": "../../packs/genero-system-admission-core-v1.json"},
+    {"kind": "bind", "position": 2, "pack_file": "../../packs/genero-release-integrity-v1.json"},
+    {"kind": "record", "position": 3, "coordinate": 2, "release": "system:release:v4", "manifest_sha256": "sha256:manifest-v4"},
+    {"kind": "record", "position": 4, "coordinate": 12, "holder": "principal:system-operator", "scope": "boundary:collaboration:pilot", "action": 8},
+    {"kind": "record", "position": 5, "coordinate": 24, "release": "system:release:v4", "collaboration": "boundary:collaboration:pilot"},
+    {"kind": "record", "position": 6, "coordinate": 10, "release": "system:release:v4", "manifest_sha256": "sha256:manifest-v4", "collaboration": "boundary:collaboration:pilot", "owner": "collaboration-owner"},
+    {"kind": "record", "position": 7, "coordinate": 8, "release": "system:release:v4", "manifest_sha256": "sha256:manifest-v4", "collaboration": "boundary:collaboration:pilot", "operator": "principal:system-operator", "invite_position": 5, "grant_position": 4}
+  ]
+}

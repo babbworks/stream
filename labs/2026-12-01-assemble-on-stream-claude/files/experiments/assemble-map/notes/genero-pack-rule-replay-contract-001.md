@@ -138,6 +138,12 @@ another in this prototype. Define whether active Packs compose conjunctively
 and how rule-ID collisions are handled before extending the evaluator to
 multiple Packs.
 
+The follow-up multi-Pack probe is in
+`notes/genero-pack-set-composition-001.md`. It evaluates distinct Packs
+conjunctively against one c8 admission and pins the expected Pack closure in a
+system-profile fixture. It demonstrates candidate set composition but still
+does not position or authenticate that profile record.
+
 ## Limits and next probe
 
 The tested candidate guard currently checks the c8 invitation, c12 authority,

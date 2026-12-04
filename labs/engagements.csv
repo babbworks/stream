@@ -126,6 +126,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/genero-lens-view-reader-boundaries-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/genero-operation-contract-schema-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/genero-pack-rule-replay-contract-001.md,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/genero-pack-set-composition-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/genero-system-pack-boundary-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/invalid-composition-boundaries-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/join-promotion-genesis-001.md,changes
@@ -147,6 +148,9 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/system-membership-lifecycle-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/notes/workflow-signatures-001.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-pack-rules-1.schema.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-release-integrity-v1.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-system-admission-core-v1.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-system-admission-profile-v1.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-system-admission-v1.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/packs/genero-system-admission-v2.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/assemble-128-crosswalk.csv,changes
@@ -210,12 +214,17 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-pack-rule-replay-001/history.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-pack-rule-replay-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-pack-rule-replay-001/vectors.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-pack-set-composition-001/cross-language-results.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-pack-set-composition-001/history.json,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-pack-set-composition-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping-results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/candidate-mapping.csv,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero-work-cycle-001/results.json,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_pack_rule_replay_crosscheck.mjs,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_pack_rule_replay_test.py,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_pack_set_composition_crosscheck.mjs,changes
+2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_pack_set_composition_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/genero_record_calculus_test.py,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-commit-001/join-records.jsonl,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/assemble-map/traces/join-commit-001/results.json,changes

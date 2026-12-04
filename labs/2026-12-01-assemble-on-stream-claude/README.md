@@ -972,9 +972,17 @@ The Assemble repository's task register remains the authority for project status
   `20261204T103708834193Z`; loading the installed module via `createRequire`
   fixed it. Next test duplicate rules, multiple-Pack conflicts and authority
   mutations. Runs `20261204T104247248487Z` (Python) and
-  `20261204T104258103810Z` (JavaScript) now also exercise eight altered
-  operands: release, manifest, invitation link, grant holder/scope/action,
-  approval owner and operator. Both refuse each altered case. This still does
-  not authenticate record issuers or support multiple simultaneously active
-  Packs; conflict semantics and authority provenance are the next probes.
+  `20261204T104258103810Z` (JavaScript) exercise eight altered operands:
+  release, manifest, invitation link, grant holder/scope/action, approval
+  owner and operator. Both refuse each altered case. Follow-up
+  `genero-pack-set-composition-001` splits admission authority and release
+  integrity into two simultaneously active Packs. Runs
+  `20261204T104938798092Z` (Python) and `20261204T105022785909Z` (JavaScript)
+  agree: both Packs must pass, a c10 approval-owner mutation blocks the c8
+  membership projection even while the admission Pack passes, and a missing
+  required Pack refuses the incomplete profile. The test rechecks fixed table
+  natures and preserves BIND addresses. This is candidate set-composition
+  semantics with a synthetic unpositioned profile, not Stream runtime
+  enforcement. The profile and c12 grant are not authenticated records. Next
+  probe same-name version forks, duplicate rule IDs and authority provenance;
   Reader product architecture remains deferred.
