@@ -59,7 +59,13 @@ change those coordinates.
 
 1. **c10 cannot directly continue c66.** The reviewer claim must continue the
    frame-side c2 manifest fact. The c66 world observation is a separate
-   record and cannot be the target of that continuation.
+   record and cannot be the target of that continuation (601). A focused
+   follow-up shows c10 may instead carry a separate `ev.records` link to c66
+   while continuing c2, because the frame/world polarity and S/R axes fit.
+   That structural link does not check hash equality: a mismatched c10 hash
+   is accepted, so Pack/service must bind the reviewed hash to its target.
+   See `notes/frame-world-records-link-001.md` and
+   `traces/frame-world-records-link-001.json`.
 2. **c66 cannot `records`-link to c64.** v0.1b `records` requires a
    frame-side entry to point to a world-side entry with the same R and S.
    Both c64 and c66 are world-side, so the polarity is wrong; their R axes

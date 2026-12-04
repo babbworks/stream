@@ -236,6 +236,10 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/run-lifecycle-position-assessment-001.md",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -257,6 +261,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/notes/digest-join-reader-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/frame-world-records-link-001.md",
       "how": "changes",
       "auto": true
     },
@@ -492,6 +501,16 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/external_effect_retry_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/frame-world-records-link-001.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/frame_world_records_link_test.py",
       "how": "changes",
       "auto": true
     },
@@ -1101,8 +1120,12 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/notes/run-lifecycle-position-assessment-001.md",
+      "ref": "file:experiments/assemble-map/notes/frame-world-records-link-001.md",
       "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/frame_world_records_link_test.py",
+      "how": "tests"
     }
   ]
 }

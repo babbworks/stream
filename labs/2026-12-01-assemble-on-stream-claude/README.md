@@ -573,3 +573,11 @@ The Assemble repository's task register remains the authority for project status
   Reconcile identity, authority, evidence, phase, and effect/recovery rules
   across the source-grounded work cycle. Reader and View architecture follow
   that composition review.
+- A focused Reader probe now earns a concrete F/R link consequence: c10 may
+  continue frame-side c2 and separately use `ev.records` to a world-side c66
+  with the same S/R. Direct c10 continuation to c66 fails 601; the same
+  `records` link to c64 fails 610 because R differs. A mismatched hash still
+  passes the structural link, so exact identity remains a Pack/service guard.
+  See `files/experiments/assemble-map/notes/frame-world-records-link-001.md`,
+  run `20261204T060813893106Z`. D1's `c64 + records` form remains incompatible
+  with v0.1b and unchanged.
