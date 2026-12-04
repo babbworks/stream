@@ -70,3 +70,29 @@ production Genero service identity or executes MAKE Store promotion. Before
 activation, select the writer implementation/version and verify its
 authentication and 709 behavior end to end; retain the business operation
 grant and native Store identity gate as separate checks.
+
+## A grant is not authentication
+
+The v0.1b Python boundary is a reference log/Reader, not an authenticated
+service endpoint: `LogFile.append(fields_list)` accepts payload objects whose
+`rec` is already supplied, and the terminal's `cmd_add` loads caller-provided
+JSON and passes it directly to `append`. The Reader checks whether that named
+recorder has 709, but neither API receives a credential or derives `rec` from
+an authenticated submitter. In the Rust CLI, `--as <recorder>` is passed as
+`who` to `submit_line`; the log checks the entry's recorder against that string,
+but the CLI does not itself authenticate the person or process choosing it.
+The design text states an authenticated submitter as an assumption and leaves
+the authentication contract open.
+
+For an early Genero writer, therefore, place a trusted adapter boundary before
+either reference append API: authenticate the service/process, derive `rec`
+inside that boundary, validate any reviewer `for` actor separately, and refuse
+caller attempts to override either identity. Then apply 709, 706, and the
+business grant as distinct checks. A principal string and a valid c12 record
+are policy inputs; neither proves who is connected to the process. This is a
+required activation contract, while the eventual credential technology remains
+an implementation choice. Evidence is source inspection of
+`reader/python/stream01b/logfile.py` (`append`),
+`reader/python/stream01b/cli.py` (`cmd_add`),
+`crates/stream-cli/src/main.rs` (`append --as`), and
+`design/stream/authority-and-packs.md` (“How is a recorder authenticated?”).
