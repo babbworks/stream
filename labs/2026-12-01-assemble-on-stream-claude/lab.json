@@ -256,6 +256,14 @@
       "how": "tests"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/fact-possible-projection-001.md",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/fact_possible_projection_test.py",
+      "how": "tests"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -322,6 +330,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/notes/six-axis-earning-audit-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/workflow-signatures-001.md",
       "how": "changes",
       "auto": true
     },
@@ -1016,6 +1029,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/workflow_signature_header_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/view/authorization.html",
       "how": "changes",
       "auto": true
@@ -1171,11 +1189,11 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/notes/fact-possible-projection-001.md",
+      "ref": "file:experiments/assemble-map/notes/workflow-signatures-001.md",
       "how": "demonstrates"
     },
     {
-      "ref": "file:experiments/assemble-map/traces/fact_possible_projection_test.py",
+      "ref": "file:experiments/assemble-map/traces/workflow_signature_header_test.py",
       "how": "tests"
     }
   ]

@@ -604,3 +604,17 @@ The Assemble repository's task register remains the authority for project status
   sign/substance, M fact/possible, O self/other, R relation, D into/out-of.
   The bit values are the constraint on each record's nature; a proposed verb
   label, workflow gloss, phase, or service effect cannot change those bits.
+- Wrote `files/experiments/assemble-map/notes/workflow-signatures-001.md` to
+  make the source-grounded flow explicit as typed inputs, positioned records,
+  separate service effects, and Pack/service guards from bundle preparation
+  through Publish receipt. It preserves owner-confirmed composition status and
+  marks other entries as candidates. A header audit checks every positioned
+  signature mention against all six columns in the 128-row table; current pass
+  `20261204T062236418844Z`. The first three checks are retained:
+  `20261204T062130506102Z` caught the hyphen spelling of `out-of`, and
+  `20261204T062156716388Z` / `20261204T062217640416Z` caught trailing
+  `acknowledges` evidence-kind text being included in the c10 nature parse.
+  These were audit-parser assumptions. The corrected audit also caught and
+  corrected c98/c99 nature to frame/substance/fact/self/is/into and out-of.
+  Next, derive invalid-composition mutations from these signatures and label
+  each guard as Reader, Pack, or service enforcement.
