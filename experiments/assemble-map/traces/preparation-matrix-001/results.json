@@ -1,0 +1,19 @@
+{
+  "experiment": "preparation-matrix-001",
+  "status": "synthetic source-rule test; not a Stream reader or approved pack",
+  "controlled_contrasts": {
+    "c24_to_c8": "M only: possible invitation to actual membership",
+    "c8_to_c10": "R only: membership to property claim"
+  },
+  "checks": {
+    "both_independent_reviews_allow_current_composition": true,
+    "changed_question_content_stales_membership": true,
+    "changed_question_content_stales_question_review": true,
+    "question_edit_does_not_invalidate_unchanged_bundle_review": true,
+    "refreshed_composition_stales_old_bundle_review": true,
+    "stale_question_snapshot_cannot_finalize": true,
+    "refreshed_and_independently_rereviewed_composition_is_ready": true,
+    "freeze_position_left_unassigned": true
+  },
+  "limitations": "Example IDs and hashes; serial model of documented rules. No live Assemble command, authentication, concurrency, or execution authorization tested."
+}

@@ -1,0 +1,77 @@
+{
+  "synthetic": true,
+  "reader": "python/r2",
+  "log_id": "log:assemble-seams-001",
+  "records": [
+    {
+      "case": "baseline-current",
+      "accepted": true,
+      "code": 0,
+      "position": 2,
+      "coordinate": 2
+    },
+    {
+      "case": "stale-join-review",
+      "accepted": true,
+      "code": 0,
+      "position": 3,
+      "coordinate": 2
+    },
+    {
+      "case": "owner-created-decision",
+      "accepted": true,
+      "code": 0,
+      "position": 4,
+      "coordinate": 2
+    },
+    {
+      "case": "worker-record-grant",
+      "accepted": true,
+      "code": 0,
+      "position": 5,
+      "coordinate": 12
+    },
+    {
+      "case": "worker-enacted-review",
+      "accepted": false,
+      "code": 705,
+      "position": 6,
+      "coordinate": null
+    },
+    {
+      "case": "worker-reported-review",
+      "accepted": true,
+      "code": 0,
+      "position": 7,
+      "coordinate": 74
+    },
+    {
+      "case": "budget-funding",
+      "accepted": true,
+      "code": 0,
+      "position": 8,
+      "coordinate": 6
+    },
+    {
+      "case": "request-effect-first",
+      "accepted": true,
+      "code": 0,
+      "position": 9,
+      "coordinate": 6
+    },
+    {
+      "case": "request-effect-retry",
+      "accepted": true,
+      "code": 0,
+      "position": 10,
+      "coordinate": 6
+    }
+  ],
+  "findings": {
+    "stale_baseline_accepted": true,
+    "unauthorized_enacted_refusal": 705,
+    "reported_claim_accepted": true,
+    "retry_applied_twice_balance": "80"
+  },
+  "limitations": "Placeholder data; asserted identities; no domain gateway or external provider."
+}
