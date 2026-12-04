@@ -240,6 +240,14 @@
       "how": "demonstrates"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/frame-world-records-link-001.md",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/frame_world_records_link_test.py",
+      "how": "tests"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -291,6 +299,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/notes/run-lifecycle-position-assessment-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/sign-substance-earning-001.md",
       "how": "changes",
       "auto": true
     },
@@ -940,6 +953,16 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/sign-substance-earning-001.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/sign_substance_earning_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/stage-promotion-composition-001/records.jsonl",
       "how": "changes",
       "auto": true
@@ -1120,11 +1143,11 @@
       "auto": true
     },
     {
-      "ref": "file:experiments/assemble-map/notes/frame-world-records-link-001.md",
+      "ref": "file:experiments/assemble-map/notes/sign-substance-earning-001.md",
       "how": "demonstrates"
     },
     {
-      "ref": "file:experiments/assemble-map/traces/frame_world_records_link_test.py",
+      "ref": "file:experiments/assemble-map/traces/sign_substance_earning_test.py",
       "how": "tests"
     }
   ]

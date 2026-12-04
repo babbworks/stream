@@ -581,3 +581,11 @@ The Assemble repository's task register remains the authority for project status
   See `files/experiments/assemble-map/notes/frame-world-records-link-001.md`,
   run `20261204T060813893106Z`. D1's `c64 + records` form remains incompatible
   with v0.1b and unchanged.
+- The S contrast c96 ACT / c64 CAPTURE is now exercised against the Run-to-
+  return source contract. An invocation can occur without a verified arrival;
+  MAKE can verify an arrival without validated process attribution. Keep the
+  work, artifact receipt, and their correlation distinct. c96 remains a
+  candidate because its O=self owner mapping is unresolved. See
+  `files/experiments/assemble-map/notes/sign-substance-earning-001.md` and
+  `traces/sign-substance-earning-001.json`; run
+  `20261204T061213284396Z`.
