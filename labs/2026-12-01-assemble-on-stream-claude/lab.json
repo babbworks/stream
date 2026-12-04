@@ -284,6 +284,14 @@
       "how": "tests"
     },
     {
+      "ref": "file:experiments/assemble-map/notes/make-join-stage-contract-001.md",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/make_join_stage_contract_test.py",
+      "how": "tests"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -1242,14 +1250,6 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
-    },
-    {
-      "ref": "file:experiments/assemble-map/notes/make-join-stage-contract-001.md",
-      "how": "demonstrates"
-    },
-    {
-      "ref": "file:experiments/assemble-map/traces/make_join_stage_contract_test.py",
-      "how": "tests"
     }
   ]
 }
