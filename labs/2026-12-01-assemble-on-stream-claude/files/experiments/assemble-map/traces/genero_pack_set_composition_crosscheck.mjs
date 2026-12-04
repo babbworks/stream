@@ -63,6 +63,8 @@ function activePackSet(log, position) {
     const current = active.get(bind.pack_name);
     if (current && current.hash === bind.pack_hash) continue;
     if (current) {
+      if (candidate.version <= current.pack.version)
+        throw new Error("same-name-pack-version-must-increase");
       const expected = { name: current.pack.name, version: current.pack.version };
       if (JSON.stringify(candidate.supersedes) !== JSON.stringify(expected))
         throw new Error("same-name-pack-replacement-requires-explicit-supersedes");
@@ -92,6 +94,8 @@ function predicatePasses(predicate, entry, prefix) {
   throw new Error(`unsupported-predicate:${predicate.id}`);
 }
 
+const duplicateRuleIds = pack => new Set(pack.rules.map(rule => rule.id)).size !== pack.rules.length;
+
 function evaluate(entry, log) {
   const active = activePackSet(log, entry.position);
   for (const needed of profile.required_packs) {
@@ -104,6 +108,7 @@ function evaluate(entry, log) {
   const ruleIds = new Set();
   for (const [name, selected] of [...active].sort(([a], [b]) => a.localeCompare(b))) {
     if (selected.pack.system !== profile.system) return { verdict: "refuse", reason: "pack-system-mismatch" };
+    if (duplicateRuleIds(selected.pack)) return { verdict: "refuse", reason: "duplicate-rule-id", pack: name };
     for (const rule of selected.pack.rules) {
       const id = `${name}\0${rule.id}`;
       if (ruleIds.has(id)) return { verdict: "refuse", reason: "duplicate-rule-id", pack: name };
@@ -140,16 +145,44 @@ const binds = reordered.filter(e => e.kind === "bind");
 [binds[0].position, binds[1].position] = [binds[1].position, binds[0].position];
 if (evaluate(target, reordered).verdict !== accepted.verdict)
   throw new Error("distinct-Pack bind order changed the decision");
+const fork = structuredClone([...definitions.values()].find(p => p.name === "system-admission-core"));
+fork.rules[0].id = "system.admission.fork";
+const forkHash = hash(Buffer.from(JSON.stringify(fork)));
+definitions.set(forkHash, fork);
+const forkEvents = structuredClone(events);
+const forkTarget = structuredClone(target);
+for (const event of forkEvents) {
+  if (event.position >= 2) {
+    event.position += 1;
+    if (event.coordinate === 8) {
+      event.invite_position += 1;
+      event.grant_position += 1;
+    }
+  }
+}
+forkTarget.position += 1;
+forkEvents.push({ kind: "bind", position: 2, pack_name: "system-admission-core", pack_hash: forkHash });
+let forkReason = "";
+try { activePackSet(forkEvents, forkTarget.position); }
+catch (error) { forkReason = error.message; }
+if (forkReason !== "same-name-pack-version-must-increase")
+  throw new Error(`same-name version fork was not refused: ${forkReason}`);
+const duplicate = structuredClone([...definitions.values()].find(p => p.name === "system-admission-core"));
+duplicate.rules.push(structuredClone(duplicate.rules[0]));
+if (!duplicateRuleIds(duplicate)) throw new Error("duplicate rule IDs were accepted");
 const result = { implementation: "javascript-candidate-pack-set-evaluator/1",
   status: "independent candidate implementation; not Stream Pack enforcement",
   accepted, approval_operand_mutation: approvalRefusal, missing_required_pack: missing,
-  bind_order_invariant: true, schema_validation: "both Pack declarations valid" };
+  bind_order_invariant: true,
+  same_name_version_fork: `refuse:${forkReason}`,
+  duplicate_rule_id: "refuse:duplicate-rule-id",
+  schema_validation: "both Pack declarations valid" };
 const pythonResult = await readJson(path.join(out, "results.json"));
 const stable = value => Array.isArray(value) ? value.map(stable) :
   value && typeof value === "object" ? Object.fromEntries(Object.keys(value).sort()
     .map(key => [key, stable(value[key])])) : value;
 for (const key of ["accepted", "approval_operand_mutation", "missing_required_pack",
-  "bind_order_invariant"]) {
+  "bind_order_invariant", "same_name_version_fork", "duplicate_rule_id"]) {
   const pythonKey = key === "accepted" ? "accept_all_active_packs" : key;
   if (JSON.stringify(stable(result[key])) !== JSON.stringify(stable(pythonResult[pythonKey])))
     throw new Error(`Python/JavaScript mismatch in ${key}`);
@@ -159,4 +192,6 @@ await writeFile(path.join(out, "cross-language-results.json"), `${JSON.stringify
 console.log(JSON.stringify({ both_packs_apply: accepted.per_pack.length === 2,
   approval_mutation_refuses: approvalRefusal.verdict === "refuse",
   missing_required_pack_refuses: missing.verdict === "refuse",
-  bind_order_invariant: true, matches_python_evaluator: result.matches_python_evaluator }, null, 2));
+  bind_order_invariant: true, same_name_version_fork_refuses: Boolean(forkReason),
+  duplicate_rule_id_refuses: duplicateRuleIds(duplicate),
+  matches_python_evaluator: result.matches_python_evaluator }, null, 2));

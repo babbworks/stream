@@ -47,15 +47,18 @@ relabels those bits.
 
 ## Results
 
-Python run `20261204T104938798092Z` and independent JavaScript run
-`20261204T105022785909Z`
+Python run `20261204T105358679735Z` and independent JavaScript run
+`20261204T105409970256Z`
 validate the declarations, evaluate both Packs, and compare the structured
 results. Both accept when the invitation, grant, identity and approval pass.
 Changing only the c10 owner leaves `system-admission-core` passing but causes
 `release-integrity` to refuse, so the overall c8 projection is unchanged.
 Removing the profile-required integrity Pack refuses as an incomplete Pack
 set. Swapping the two BIND addresses leaves the decision unchanged while the
-result preserves the distinct BIND addresses.
+result preserves the distinct BIND addresses. The same runs refuse a changed
+hash presented under an active Pack name without a strictly higher version
+and reject duplicate rule IDs inside one Pack. The profile pins exact hashes,
+so changed Pack content also requires updating the profile.
 
 This demonstrates a concrete benefit of treating a System as a Pack set: an
 independent release-integrity rule can compose with membership authority
@@ -73,7 +76,7 @@ record writer is authenticated, or that an external service has performed an
 effect. The exact coordinate and authority for adopting or activating the
 profile remain open.
 
-Next, test same-name version forks, duplicate rule IDs, deterministic failure
-ordering, and authority issuer/revocation evidence. Then compare the model with
+Next, test valid same-name version lineage, deterministic failure ordering,
+and authority issuer/revocation evidence. Then compare the model with
 the existing source-backed Join, Store, and Publish compositions before
 revisiting Reader product architecture.

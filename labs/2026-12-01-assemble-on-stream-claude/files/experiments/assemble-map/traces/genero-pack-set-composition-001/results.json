@@ -97,6 +97,8 @@
     "missing_pack": "release-integrity"
   },
   "bind_order_invariant": true,
+  "same_name_version_fork": "refuse:same-name-pack-version-must-increase",
+  "duplicate_rule_id": "refuse:duplicate-rule-id",
   "limits": [
     "profile's required Pack closure is a lab input, not a positioned Stream record",
     "record authorship and grant authenticity are not established",

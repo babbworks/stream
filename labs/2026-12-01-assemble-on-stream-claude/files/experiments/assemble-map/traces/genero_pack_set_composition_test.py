@@ -56,6 +56,8 @@ def active_pack_set(log, position):
         if current and current[0] == bind["pack_hash"]:
             continue  # exact rebind is idempotent
         if current:
+            if candidate["version"] <= current[1]["version"]:
+                raise ValueError("same-name-pack-version-must-increase")
             expected = {"name": current[1]["name"], "version": current[1]["version"]}
             if candidate.get("supersedes") != expected:
                 raise ValueError("same-name-pack-replacement-requires-explicit-supersedes")
@@ -89,6 +91,11 @@ def predicate_passes(predicate, entry, prefix):
     raise ValueError(f"unsupported-predicate:{predicate['id']}")
 
 
+def duplicate_rule_ids(pack):
+    ids = [rule["id"] for rule in pack["rules"]]
+    return len(ids) != len(set(ids))
+
+
 def evaluate(entry, log):
     if entry.get("coordinate") != 8:
         return {"verdict": "not-target"}
@@ -104,6 +111,8 @@ def evaluate(entry, log):
         pack_hash, pack, bind_position = active[name]
         if pack["system"] != profile["system"]:
             return {"verdict": "refuse", "reason": "pack-system-mismatch"}
+        if duplicate_rule_ids(pack):
+            return {"verdict": "refuse", "reason": "duplicate-rule-id", "pack": name}
         for rule in pack["rules"]:
             local_key = (name, rule["id"])
             if local_key in seen_rule_ids:
@@ -145,6 +154,34 @@ reordered_result = evaluate(base, reordered)
 assert reordered_result["verdict"] == accepted["verdict"]
 assert {item["pack"] for item in reordered_result["per_pack"]} == set(declared)
 
+# A changed file under an already-used name cannot masquerade as the same
+# immutable version. Give the synthetic fork its own exact-content hash.
+fork = copy.deepcopy(declared["system-admission-core"][1])
+fork["rules"][0]["id"] = "system.admission.fork"
+fork_bytes = json.dumps(fork, sort_keys=True, separators=(",", ":")).encode()
+fork_hash = "sha256:" + hashlib.sha256(fork_bytes).hexdigest()
+declared["synthetic-fork"] = (fork_hash, fork)
+fork_log = copy.deepcopy(events)
+fork_base = copy.deepcopy(base)
+for event in fork_log:
+    if event["position"] >= 2:
+        event["position"] += 1
+        if event.get("coordinate") == 8:
+            event["invite_position"] += 1
+            event["grant_position"] += 1
+fork_base["position"] += 1
+fork_log.append({"kind": "bind", "position": 2, "pack_name": "system-admission-core",
+    "pack_hash": fork_hash})
+try:
+    active_pack_set(fork_log, fork_base["position"])
+    raise AssertionError("same-name version fork was accepted")
+except ValueError as error:
+    assert str(error) == "same-name-pack-version-must-increase"
+
+duplicate_pack = copy.deepcopy(declared["system-admission-core"][1])
+duplicate_pack["rules"].append(copy.deepcopy(duplicate_pack["rules"][0]))
+assert duplicate_rule_ids(duplicate_pack)
+
 result = {
     "experiment": "genero-pack-set-composition-001",
     "status": "candidate semantics; synthetic profile and records; not Stream Pack enforcement",
@@ -154,6 +191,8 @@ result = {
     "approval_operand_mutation": approval_refusal,
     "missing_required_pack": missing_refusal,
     "bind_order_invariant": True,
+    "same_name_version_fork": "refuse:same-name-pack-version-must-increase",
+    "duplicate_rule_id": "refuse:duplicate-rule-id",
     "limits": ["profile's required Pack closure is a lab input, not a positioned Stream record",
         "record authorship and grant authenticity are not established",
         "no current Stream runtime evaluates the Pack set or predicates"]

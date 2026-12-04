@@ -55,6 +55,8 @@
     "missing_pack": "release-integrity"
   },
   "bind_order_invariant": true,
+  "same_name_version_fork": "refuse:same-name-pack-version-must-increase",
+  "duplicate_rule_id": "refuse:duplicate-rule-id",
   "schema_validation": "both Pack declarations valid",
   "matches_python_evaluator": true
 }

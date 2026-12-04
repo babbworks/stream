@@ -983,6 +983,9 @@ The Assemble repository's task register remains the authority for project status
   required Pack refuses the incomplete profile. The test rechecks fixed table
   natures and preserves BIND addresses. This is candidate set-composition
   semantics with a synthetic unpositioned profile, not Stream runtime
-  enforcement. The profile and c12 grant are not authenticated records. Next
-  probe same-name version forks, duplicate rule IDs and authority provenance;
-  Reader product architecture remains deferred.
+  enforcement. The profile and c12 grant are not authenticated records. Runs
+  `20261204T105358679735Z` (Python) and `20261204T105409970256Z` (JavaScript)
+  also reject a same-name, same-version changed-hash fork and duplicate rule
+  IDs within one Pack. Next probe valid version lineage, deterministic failure
+  ordering and authority provenance; Reader product architecture remains
+  deferred.
