@@ -208,6 +208,14 @@
       "how": "tests"
     },
     {
+      "ref": "file:experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/plan-bound-promotion-recovery-001.md",
+      "how": "demonstrates"
+    },
+    {
       "ref": "file:design/register/authors.csv",
       "how": "changes",
       "auto": true
@@ -224,6 +232,11 @@
     },
     {
       "ref": "file:experiments/assemble-map/notes/mach-process-lifecycle-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/notes/plan-bound-promotion-recovery-001.md",
       "how": "changes",
       "auto": true
     },
@@ -628,6 +641,21 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/plan-bound-promotion-recovery-001/records.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/plan-bound-promotion-recovery-001/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/position-enforcement-001.csv",
       "how": "changes",
       "auto": true
@@ -769,11 +797,6 @@
     },
     {
       "ref": "file:experiments/assemble-map/traces/review-plan-binding-001/results.json",
-      "how": "changes",
-      "auto": true
-    },
-    {
-      "ref": "file:experiments/assemble-map/traces/review_plan_binding_test.py",
       "how": "changes",
       "auto": true
     },
@@ -1011,6 +1034,10 @@
       "ref": "file:experiments/lab-room/serve.py",
       "how": "changes",
       "auto": true
+    },
+    {
+      "ref": "file:experiments/assemble-map/traces/review_plan_binding_test.py",
+      "how": "changes"
     }
   ]
 }

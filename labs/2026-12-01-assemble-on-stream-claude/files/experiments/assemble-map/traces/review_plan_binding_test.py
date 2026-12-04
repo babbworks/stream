@@ -96,7 +96,7 @@ def review_batch(log, attested_hash=PLAN_HASH, c12_batch=PLAN_BATCH, atomic=True
     store_grant = {
         "R": "may", "D": 0, "M": 0, "phase": "instant", "rec": ADAPTER,
         "for": c12_actor, "s": STORE, "o": "boundary:store-production",
-        "k": [3, 72], "uses": 1, "batch": c12_batch,
+        "k": [72], "uses": 1, "batch": c12_batch,
     }
     if atomic:
         results = log.append([reviewer_attestation, store_grant])

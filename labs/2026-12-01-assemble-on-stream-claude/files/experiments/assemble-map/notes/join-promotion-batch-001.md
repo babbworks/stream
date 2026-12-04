@@ -68,8 +68,9 @@ repairs A from Store history without duplication, refuses replay of the full
 batch, refuses the original c12 for a changed B-only plan, then resumes B with
 a new exact remainder plan and c12. It also repairs a log prefix containing
 c72 but missing c3 and c2, appending the withdrawal and replacement standing
-in order. The c12 candidate permits `[2, 3, 72]` as the Store's allowed action
-set.
+in order. The c12 candidate is scoped to c72 production membership. The
+adapter's separate record grant lets it record for Store; that delegation is
+what permits Store-authored c3/c2 standing reports, not the promotion c12.
 
 The fixture checks the v0.1b header relationship: F=world has `src`, F=frame
 omits it; the subjects are record-class, so S=sign; and O follows
@@ -90,7 +91,7 @@ one for the newly previewed remainder after partial completion. It does not
 grant each Join independently inside the initial batch. This preserves MAKE's
 single verified review of the ordered plan while making the new plan boundary
 explicit after state changes. The c12 body shape in the fixture is
-`s=service:store`, `o=store:production`, `k=[2,3,72]`; the plan hash and
+`s=service:store`, `o=store:production`, `k=[72]`; the plan hash and
 Join identities are separate synthetic Pack metadata, not generic c12 fields.
 The Stream c12 mapping remains a Genero proposal, not an existing MAKE
 behavior or owner-adopted contract. The synthetic plan fingerprint follows

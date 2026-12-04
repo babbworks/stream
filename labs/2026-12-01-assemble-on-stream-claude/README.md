@@ -508,17 +508,25 @@ The Assemble repository's task register remains the authority for project status
   the whole batch refuse. This separates kernel behavior from the required
   Pack contract. Findings are in `notes/review-plan-binding-001.md`; run
   `20261204T050907676128Z`.
-- The first multi-Join partial-commit trace now checks the complete Store
-  effect projection: c72 reports committed Join membership, c3 withdraws the
-  previous current-promotion hash, and c2 establishes the new hash.
-  Reconciliation repairs a c72-only prefix with both missing records; the
-  candidate Store grant permits `[2, 3, 72]`. All positions retain their exact
-  six-bit nature, and both `is` positions carry `m`. This is a synthetic
-  Pack/service model, separate from the reference-Reader plan-binding test.
-  See `notes/join-promotion-batch-001.md`; latest focused pass:
-  `20261204T051501786380Z`.
-- Next: compose the stronger c2→c10→c12 exact-plan review with multi-Join
-  partial commit, c12 use consumption, idempotent c72/c3/c2 recovery, and a
-  freshly reviewed remainder plan. Then connect that promotion chain to
-  Digest→Join. Keep all six bits fixed and defer Reader and View product
-  architecture until composition work is complete.
+- The first multi-Join partial-commit trace checks the complete Store effect
+  projection: c72 reports committed Join membership, c3 withdraws the prior
+  current-promotion hash, and c2 establishes the new hash. Recovery repairs a
+  c72-only prefix with c3 and c2. c12 scopes c72 only; the adapter has a
+  separate `record` grant for the Store-authored c3/c2 rows. See
+  `notes/join-promotion-batch-001.md`; run `20261204T052827679875Z`.
+- The integrated reference-Reader probe composes exact-plan c2→c10→c12 review,
+  a two-Join c12 (`uses=2`), a committed A with missing Stream reports,
+  Store-history recovery as c72→c3→c2, c13 revocation of the remaining stale
+  grant, and fresh c2/c10/c12 review before B. It confirms the generic Reader
+  accepts B under the old grant if the Pack guard is bypassed: use count does
+  not encode Join identity/order. The guarded path revokes that remainder and
+  reaches the final standing hash. Exact six-bit nature is checked for c2,
+  c3, c10, c12, c13 and c72. See
+  `notes/plan-bound-promotion-recovery-001.md` and
+  `traces/plan-bound-promotion-recovery-001/results.json`; passing run
+  `20261204T052835922885Z`.
+- Next: connect the promotion chain to Digest→Join. An accepted Digest may
+  permit a hash-bound proposal-only request, while J1 c10/c12 review governs
+  isolated staging; neither should be confused with S1 production authority.
+  Keep all six bits fixed and defer Reader and View product architecture until
+  the composition work is complete.

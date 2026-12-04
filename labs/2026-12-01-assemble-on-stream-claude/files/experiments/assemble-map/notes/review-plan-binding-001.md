@@ -21,10 +21,11 @@ adds an explicit reviewed-plan record sequence:
 2. **c10 attestation:** the enrolled reviewer records the same property and
    cites c2. c10 differs from c2 only in O, the owner/other bit; it is the
    other-side `is` record. The reader accepted this relationship.
-3. **c12 authority:** the reviewer grants Store the c72/c3 actions over the
-   production boundary. c10 and c12 share a batch id derived from the plan
-   hash, so the Stream batch accepts or refuses the attestation and grant
-   together.
+3. **c12 authority:** the reviewer grants Store the c72 production-membership
+   action over the production boundary. c10 and c12 share a batch id derived
+   from the plan hash, so the Stream batch accepts or refuses the attestation
+   and grant together. The adapter's separate `record` grant lets it record
+   for Store; c3/c2 standing reports do not consume the c12 permission.
 4. **c72 effect report:** Store reports the Join entering production and cites
    the exact c12 grant with `ev.under`. `uses` on c12 bounds how many c72 rows
    can use it.
@@ -82,8 +83,7 @@ remaining uses do not encode which planned Join may consume them.
   It is the strongest candidate so far, but depends on an explicit Pack guard
   for plan-content equality and current-plan selection.
 
-These are study results, not an adopted Genero contract. Next, extend the
-third option to a multi-Join plan that partially commits, consumes uses for
-the committed prefix, recovers reports, and reviews a fresh remainder plan.
-Then connect that path to Digest→Join. Keep Reader and View product design
-deferred.
+These are study results, not an adopted Genero contract. The integrated
+partial-commit continuation is documented in
+`plan-bound-promotion-recovery-001.md`; next connect that path to Digest→Join.
+Keep Reader and View product design deferred.

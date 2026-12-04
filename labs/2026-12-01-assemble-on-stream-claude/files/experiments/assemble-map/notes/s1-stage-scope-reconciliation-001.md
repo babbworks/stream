@@ -38,7 +38,9 @@ referenced receipt's authorization/output hashes; that is a deliberate new
 gate, not a coordinate property.
 
 The latest batch trace also spells the v0.1b role shape: c12
-`s=service:store`, `o=store:production`, `k=[3,72]`; c72 supplies
+`s=service:store`, `o=store:production`, `k=[72]`; c12 scopes the production
+membership action only. The adapter's separate `record` grant lets it record
+for Store's c3/c2 standing changes. c72 supplies
 `src` because F=world and uses `in` slots for a Join record and Store boundary;
 c3 uses `is` slots to withdraw the prior Store standing value. O is checked
 from `owner(s) != actor`, with `actor = for, otherwise rec`. The subject-owner

@@ -73,7 +73,7 @@ def grant(joins, start_state, approved_plan_hash):
     return positioned(12, "GRANT", "service:store", "service:store",
                       "principal:enrolled-local-reviewer",
                       {"s": "service:store", "o": "store:production",
-                       "k": [2, 3, 72]},
+                       "k": [72]},
                       {"ordered_joins": ordered, "start_state": start_state,
                        "plan_sha256": approved_plan_hash,
                        "action": "promote"})
@@ -307,7 +307,7 @@ assert all(set(row["roles"]) == ({"s", "o", "k", "m"} if row["nature"]["R"] == "
                                   else {"s", "o", "k"})
            for row in all_rows)
 assert all(row["roles"]["s"] == row["subject"] for row in all_rows)
-assert all(row["roles"]["k"] == [2, 3, 72] and row["roles"]["o"] == "store:production"
+assert all(row["roles"]["k"] == [72] and row["roles"]["o"] == "store:production"
            for row in all_rows if row["c"] == 12)
 assert all(row["roles"]["o"] == "store:production" and row["src"] == "service:store"
            for row in all_rows if row["c"] == 72)
