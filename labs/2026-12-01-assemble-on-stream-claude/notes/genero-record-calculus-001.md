@@ -400,13 +400,46 @@ separate in the Genero adapter contract: the stable Stream writer principal
 subject whose claim is being made. The 706 `record for` grant binds the
 writer to the reviewer; 709 grants that writer permission on the log. Neither
 is implied by `writer_host`, by successful local authentication, or by a
-J1/S1 business grant. Next, specify and test this identity-binding contract
-including changed host/account, shared account, missing Register owner,
-revoked grant, and attempted `for` impersonation cases. Source inspected at
+J1/S1 business grant. The identity-binding contract is now specified and
+exercised synthetically; remaining decisions are the service-principal
+credential model and Register ownership declarations. Source inspected at
 MAKE `f670eb493f848a8aa4b121b7f294b97a4cc2cc9c`: `assembly/regional_route.py`
 (`configure`, `check_writer`), `assembly/review_requests.py`
 (`principal`, `enrolled`), `assembly/returns_console.py` (`preview`, `apply`),
 and `assembly/question_requests.py` (`check_writer`).
+
+#### Recorder identity contract probe
+
+The synthetic candidate adapter contract now checks this identity split
+against the published 128-position candidate table. MAKE-authored Digest
+report c66 accepts only when the authenticated service recorder is also the
+Register owner of the Digest subject and world-side source evidence is
+present. Reviewer claim c10 accepts only when `for` matches the authenticated
+account principal, that principal differs from the Digest owner, and the
+recorder has a separate active 706 right to record for it. Both require an
+active 709 right for the exact log. The test reads c10 and c66 facets from
+`positions-128.csv` and checks all six values, so these identity rules cannot
+quietly change their F/S/M/O/R/D nature.
+
+Eleven cases cover the two candidate successes; missing Register ownership;
+ownership that conflicts with c66's `self`; a changed native-writer host;
+the `writer_host` string without a separately authenticated recorder;
+missing or revoked 709; forged `for`; revoked 706; and two people behind one
+Unix account. The shared-account case is deliberately reported as a limit,
+not refused: MAKE authenticates `unix:<host>:<uid>:<login>`, so the source
+contract proves an account, not an individual person. Evidence:
+`20261204T023700860797Z`; source:
+`experiments/assemble-map/traces/recorder_identity_contract_test.py`.
+
+This is a proposed adapter contract exercised with synthetic identities, not
+a live Stream write or MAKE integration. The source-derived host gate currently
+allows native writing only on `deb`; it does not mint or authenticate a Stream
+`rec`. The current Rust append path also lacks 709 enforcement, as noted above.
+The probe therefore shows the contract Genero needs and the exact gaps before
+it can be executed end-to-end. It does not resolve whether the owner wants a
+host-bound service principal or a portable service principal with separately
+authenticated deployment credentials; either choice must keep `rec`, `for`,
+subject owner, and log identity explicit.
 
 The current Rust authority boundary was checked separately. The existing
 `authority_retries_and_gaps` test grants one host a `record-for agent:*` right,
@@ -554,7 +587,7 @@ boundary.
 | Authorize dispatch | Dispatch membership and native Run gate | candidate c8 membership, then c12 permission scoped to exact Run, recipient, and frozen Dispatch | Assignment is not execution authority by itself; enforce active grant and exact target |
 | Execute and observe | Run/worker lifecycle | Run waiting/active transitions remain unpositioned | Distinguish request, attempt, tool outcome, observed result, and accepted result; test phases independently |
 | Transfer result | Worker arrival | c64 CAPTURE + provenance link to frozen Dispatch | Verify recipient, bytes/hash, request identity, retry key, and receipt |
-| Summarize and review | Digest/review | Not yet mapped in the confirmed composition set | Preserve sources and uncertainty; review exact Digest content; separate model output from human decision |
+| Summarize and review | Digest/review | Exploratory c66 Digest report and c10 human review; neither is owner-confirmed | Preserve sources and uncertainty; review exact Digest content; separate model output from human decision; resolve actor/owner mapping |
 | Propose integration | Join proposal and review | c10 ATTEST + c12 GRANT scoped to proposal and baseline + c80 STAGE | Join commit rule must compare proposal hash, baseline hash, live grant, and isolated stage |
 | Promote | Store promotion | c12 GRANT + c72 JOIN + c3 SUPERSEDE | JOIN membership/effect and prior standing are separate; cross-store atomicity needs a recovery protocol |
 | Release and receipt | Publish | c12 GRANT + c64 CAPTURE + acknowledgement evidence | Exact artifact, destination, request, arrival, and acknowledgement linkage; external effect is not a log append |
@@ -562,9 +595,10 @@ boundary.
 The table combines the six compositions confirmed by the owner with additional
 candidate seams that remain unconfirmed. Confirmed coordinates do not imply
 that a current Pack enforces their domain contract. Dispatch membership and
-execution permission now have a source-grounded candidate composition; Run
-lifecycle, Digest, and review remain visible gaps rather than being filled by
-analogy.
+execution permission now have a source-grounded candidate composition. Digest
+receipt/review have candidate placements and identity guards, but remain open
+because MAKE's Stream recorder and Register subject ownership are undeclared.
+Run lifecycle remains a visible gap rather than being filled by analogy.
 
 ## Calculus test method
 

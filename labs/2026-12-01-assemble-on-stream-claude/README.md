@@ -299,3 +299,27 @@ The Assemble repository's task register remains the authority for project status
 6. **ASM-005 — Reader and View Pack with Sitesical.** Deferred until after the record-calculus and composition corpus. Then test a declaration-driven application/view path, distinguishing a simple log Reader from a malleable user-facing system interface. Specify projections, navigation, freshness, provenance, visibility, forms/actions, service command routing, errors and version compatibility. Treat Muse's unmerged time-series Reader-demand analysis (`75e6147`) as a candidate input, not a current standard requirement.
 7. **ASM-006 — Stream adapter and Autos boundary.** Name source-model versus adapter-output responsibilities, compatibility behavior, kernel/service installation, model activation and authority assignment. Defer integration until a compatible Stream version is ready.
 8. **Owner review and reversible pilot.** Present the evidence and decision points before selecting one or several production logs, changing master-record authority, or moving service writes. If approved later, pilot a bounded workflow with a rollback and reconciliation path; keep that deployment decision outside this investigation.
+
+### Active checkpoint — 2026-12-04
+
+- The proposed 128 table remains Genero's primary calculus. Every positioned
+  composition must preserve the complete F/S/M/O/R/D nature encoded by its
+  coordinate; phase is separate. Structural decoding confirms all 128
+  candidate rows match their bit facets. It does not prove every proposed
+  verb's earning behavior, and the candidate table is not owner-adopted.
+- A synthetic recorder identity contract now checks c66 Digest reporting and
+  c10 human review against the table's exact candidate facets. Eleven cases
+  record the separate `rec`, authenticated `for`, Register subject owner, 709
+  log-write authority, and 706 record-for authority; refusal cases expose
+  missing owners, impersonation, changed host, and missing or revoked grants.
+  A shared Unix account remains one account identity, not proof of one
+  individual reviewer. Evidence: `20261204T023700860797Z`.
+- Source inspection still shows `writer_host=deb` is a host gate, not a Stream
+  recorder principal, and the current Rust append path lacks 709 enforcement.
+  The candidate identity probe is not live MAKE or Stream behavior.
+- Next: define a reviewable Genero service-principal credential model and
+  Digest/Join subject owners; test the Pack BIND → separate 709/706 setup
+  sequence against the distinct J1 stage and S1 promotion grants; then
+  continue source-grounded Run/Digest/Join compositions and invalid
+  combinations. Reader and View architecture remains deferred until that work
+  is complete.

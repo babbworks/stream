@@ -571,6 +571,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/traces/recorder_identity_contract_test.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/traces/release_note.py",
       "how": "changes",
       "auto": true
