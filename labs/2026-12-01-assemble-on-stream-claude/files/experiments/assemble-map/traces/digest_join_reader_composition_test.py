@@ -509,22 +509,77 @@ with tempfile.TemporaryDirectory() as tmp:
 
     # J1: Join creates a proposal from that request. The two c2 properties
     # keep the exact proposal and Store baseline as facts; c10 reviews each.
+    # The transform receipt carries per-file input grades through the actual
+    # packet-stage manifest and on to the proposed Store rows.
     join_id = "thing:join-proposal-1"
-    proposal_hash = sha({"request_sha256": request_hash, "writes": ["row-a", "row-b"]})
+    packet_stage_manifest = {
+        "schema": 1, "state": "ready",
+        "inputs": [{"sha256": returned_files[0]["sha256"],
+            "packet_path": "research/news/packets/2026-W49/packet.json",
+            "raw_path": "research/news/raw-packets/packet-sha.json",
+            "refs": {"article:one": "ART-1", "event:one": "EVT-1"}}],
+    }
+    packet_stage_hash = sha(packet_stage_manifest)
+    workspace_source_hashes = {
+        "packet-stage.json": packet_stage_hash,
+        "research/news/inbox/articles.csv": sha("staged article rows"),
+        "intel/entities.csv": sha("store seed rows"),
+    }
+    output_writes = [{"path": "intel/entities.csv",
+        "before_sha256": workspace_source_hashes["intel/entities.csv"],
+        "after_sha256": sha("joined entity rows"),
+        "row_lineage": [{"row_key": "ENT-1", "packet_sha256": returned_files[0]["sha256"],
+                         "packet_refs": ["article:one", "event:one"]}]}]
+    transform_envelope = {
+        "schema": 1, "operation": "join.propose", "dispatch": dispatch_id,
+        "digest": digest_id, "request_sha256": request_hash,
+        "inputs": [{"path": "packets/packet.json",
+            "sha256": returned_files[0]["sha256"], "role": "packet",
+            "grade": per_file_grades[0]["grade"],
+            "execution_envelope_sha256": process_envelope_hash,
+            "stream_positions": {"start": process_start["position"],
+                "terminal": process_finish["position"], "capture": capture["position"]}}],
+        "packet_stage_manifest_sha256": packet_stage_hash,
+        "workspace_source_hashes": workspace_source_hashes,
+        "writes": output_writes,
+    }
+    transform_envelope_hash = sha(transform_envelope)
+    candidate_join_proposal = {
+        "schema": 1, "request_sha256": request_hash,
+        "source_hashes": workspace_source_hashes, "writes": output_writes,
+        "source_provenance_sha256": transform_envelope_hash,
+    }
+    proposal_hash = sha(candidate_join_proposal)
+    assert transform_envelope_hash == sha(transform_envelope)
+    assert candidate_join_proposal["source_provenance_sha256"] == transform_envelope_hash
+    changed_transform = {**transform_envelope, "inputs": [{
+        **transform_envelope["inputs"][0], "grade": "G1-dispatch-bound"}]}
+    changed_proposal = {**candidate_join_proposal,
+        "source_provenance_sha256": sha(changed_transform)}
+    assert sha(changed_proposal) != proposal_hash
     baseline_hash = sha("store-seed-v0")
     request_fact = append(log, "join-proposal-binds-propose-only-request-c2", {
         "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": JOIN,
         "for": JOIN, "s": join_id, "o": "property:request-sha256",
         "k": "kind:sha256", "m": request_hash})
+    proposal_journal = append(log, "join-reports-exact-proposal-c66", {
+        "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": JOIN,
+        "for": JOIN, "s": join_id, "o": "property:proposal-sha256",
+        "k": "kind:sha256", "m": proposal_hash, "src": JOIN})
     proposal_fact = append(log, "join-proposal-hash-c2", {
         "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": JOIN,
         "for": JOIN, "s": join_id, "o": "property:proposal-sha256",
-        "k": "kind:sha256", "m": proposal_hash})
+        "k": "kind:sha256", "m": proposal_hash,
+        "ev": {"records": [proposal_journal["position"]]}})
     baseline_fact = append(log, "join-proposal-baseline-c2", {
         "R": "is", "D": 0, "M": 0, "phase": "instant", "rec": JOIN,
         "for": JOIN, "s": join_id, "o": "property:baseline-sha256",
         "k": "kind:sha256", "m": baseline_hash})
-    assert all(x["accepted"] for x in (request_fact, proposal_fact, baseline_fact))
+    assert all(x["accepted"] for x in (request_fact, proposal_journal,
+        proposal_fact, baseline_fact)), (request_fact, proposal_journal,
+        proposal_fact, baseline_fact)
+    assert proposal_journal["c"] == 66 and proposal_fact["c"] == 2
+    assert proposal_fact["c"] ^ proposal_journal["c"] == 64
     join_review_auth = root_grant(log, REVIEWER, join_id, [10], uses=2)
     j1_batch = "j1-review:" + proposal_hash
     proposal_claim = {"R": "is", "D": 0, "M": 0, "phase": "instant",
@@ -560,6 +615,8 @@ with tempfile.TemporaryDirectory() as tmp:
     s1_plan = {"join": store_join_id, "proposal_sha256": proposal_hash,
                "baseline_sha256": baseline_hash, "start_state": baseline_hash}
     s1_plan_hash = sha(s1_plan)
+    changed_s1_plan = {**s1_plan, "proposal_sha256": sha(changed_proposal)}
+    assert sha(changed_s1_plan) != s1_plan_hash
     s1_plan_id = "thing:s1-plan-" + s1_plan_hash.removeprefix("sha256:")
     standing_hash = sha("store-state-current")
     standing0 = append(log, "store-current-standing-c2", {
@@ -604,7 +661,7 @@ with tempfile.TemporaryDirectory() as tmp:
         99: ("world", "substance", "fact", "self", "is", "out of"),
     }
     checked_rows = [process_start, process_finish, failed_start, failed_finish,
-        capture, correlation_journal,
+        capture, correlation_journal, proposal_journal,
         correlation_fact, digest_fact, digest_journal, digest_review,
         *[r for r in (request_fact, proposal_fact, baseline_fact) if r["accepted"]],
         *j1_rows, stage_effect, standing0, s1_plan_record, *s1_review_rows, *s1_effects]
@@ -671,8 +728,21 @@ with tempfile.TemporaryDirectory() as tmp:
         },
         "request": request,
         "j1": {"proposal_sha256": proposal_hash, "baseline_sha256": baseline_hash,
+               "source_provenance_sha256": transform_envelope_hash,
+               "packet_stage_manifest_sha256": packet_stage_hash,
+               "row_lineage": output_writes[0]["row_lineage"],
+               "proposal_c66_c2": {"c66": proposal_journal, "c2": proposal_fact},
+               "transform_envelope": transform_envelope,
+               "review_and_stage_records": j1_rows,
                "stage_result": "possible c80; no production membership or Store write"},
-        "s1": {"plan_sha256": s1_plan_hash, "final_current_promotion_hash": final_register,
+        "s1": {"plan_sha256": s1_plan_hash,
+              "proposal_sha256": s1_plan["proposal_sha256"],
+              "source_provenance_sha256": transform_envelope_hash,
+              "promotion_record_pins": ["proposal_sha256", "plan_sha256", "digest_id", "dispatch_id"],
+              "direct_provenance_hash_field_in_current_promotion_record": False,
+              "proposal_hash_changes_if_lineage_changes": sha(changed_proposal) != proposal_hash,
+              "plan_hash_changes_if_proposal_changes": sha(changed_s1_plan) != s1_plan_hash,
+              "final_current_promotion_hash": final_register,
               "effects": s1_effects},
         "c10_cannot_cite_c66": digest_review_bad,
         "c66_cannot_records_link_c64": c66_records_c64,

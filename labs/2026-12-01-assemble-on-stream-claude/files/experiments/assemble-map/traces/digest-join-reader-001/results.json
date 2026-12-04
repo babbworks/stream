@@ -260,12 +260,165 @@
     "record_approval": "Existing record review decisions remain required."
   },
   "j1": {
-    "proposal_sha256": "sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826",
+    "proposal_sha256": "sha256:8db55a0b3c99be44fdf066461a2a3d58da0ba4657d5e625d0e1a1f981d616dbf",
     "baseline_sha256": "sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6",
+    "source_provenance_sha256": "sha256:f33ace1637f1a9e99743bad4d3dbc76bc1979f1c9a1c365a59cf9a04b3c302c9",
+    "packet_stage_manifest_sha256": "sha256:e290d4a878ff64fcb134654874135bf78e3a079dd5d575e7294e83737ef00a79",
+    "row_lineage": [
+      {
+        "row_key": "ENT-1",
+        "packet_sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
+        "packet_refs": [
+          "article:one",
+          "event:one"
+        ]
+      }
+    ],
+    "proposal_c66_c2": {
+      "c66": {
+        "label": "join-reports-exact-proposal-c66",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 30,
+        "c": 66,
+        "link": null,
+        "nature": {
+          "F": "world",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      "c2": {
+        "label": "join-proposal-hash-c2",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 31,
+        "c": 2,
+        "link": null,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        }
+      }
+    },
+    "transform_envelope": {
+      "schema": 1,
+      "operation": "join.propose",
+      "dispatch": "dispatch:attempt-1",
+      "digest": "thing:digest-attempt-1",
+      "request_sha256": "sha256:a5b2bb2af9f85776a3aabf8ece7b6000344a7b296f2f5290bd4e362558f8f510",
+      "inputs": [
+        {
+          "path": "packets/packet.json",
+          "sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
+          "role": "packet",
+          "grade": "G3-process-attributed",
+          "execution_envelope_sha256": "sha256:de1f4c02d8ad0ae08cc7fbac6c7ead028db27f509233b7165e355f5da30539b9",
+          "stream_positions": {
+            "start": 13,
+            "terminal": 14,
+            "capture": 20
+          }
+        }
+      ],
+      "packet_stage_manifest_sha256": "sha256:e290d4a878ff64fcb134654874135bf78e3a079dd5d575e7294e83737ef00a79",
+      "workspace_source_hashes": {
+        "packet-stage.json": "sha256:e290d4a878ff64fcb134654874135bf78e3a079dd5d575e7294e83737ef00a79",
+        "research/news/inbox/articles.csv": "sha256:2d23fb198983f5cc4558a8046dfb791af2c92926d34f52694467d6bb3798db31",
+        "intel/entities.csv": "sha256:523b9515da9f25d74684fdf39e1a7fdacc23acb8956da63f9679d10c6da34c75"
+      },
+      "writes": [
+        {
+          "path": "intel/entities.csv",
+          "before_sha256": "sha256:523b9515da9f25d74684fdf39e1a7fdacc23acb8956da63f9679d10c6da34c75",
+          "after_sha256": "sha256:877d458de3387b4c8a8aa739bdf7d24ec5aa4cedce3ab3fbf8aeedb07655977a",
+          "row_lineage": [
+            {
+              "row_key": "ENT-1",
+              "packet_sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
+              "packet_refs": [
+                "article:one",
+                "event:one"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "review_and_stage_records": [
+      {
+        "label": "reviewer-attests-proposal-c10",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 34,
+        "c": 10,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      {
+        "label": "reviewer-attests-baseline-c10",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 35,
+        "c": 10,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      {
+        "label": "root-grants-isolated-stage-c12",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 36,
+        "c": 12,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "may",
+          "D": "into"
+        }
+      }
+    ],
     "stage_result": "possible c80; no production membership or Store write"
   },
   "s1": {
-    "plan_sha256": "sha256:0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc",
+    "plan_sha256": "sha256:d9ac78a0ebb768abebff2873d4c6901c2a8aa2528ab3f9f00b8bc2328f99f143",
+    "proposal_sha256": "sha256:8db55a0b3c99be44fdf066461a2a3d58da0ba4657d5e625d0e1a1f981d616dbf",
+    "source_provenance_sha256": "sha256:f33ace1637f1a9e99743bad4d3dbc76bc1979f1c9a1c365a59cf9a04b3c302c9",
+    "promotion_record_pins": [
+      "proposal_sha256",
+      "plan_sha256",
+      "digest_id",
+      "dispatch_id"
+    ],
+    "direct_provenance_hash_field_in_current_promotion_record": false,
+    "proposal_hash_changes_if_lineage_changes": true,
+    "plan_hash_changes_if_proposal_changes": true,
     "final_current_promotion_hash": "sha256:4783d284dc308c5170e556ddbf460b8ddfa824eb97f69db1745588a7663eb7bc",
     "effects": [
       {
@@ -273,7 +426,7 @@
         "accepted": true,
         "code": 0,
         "reason": "",
-        "position": 42,
+        "position": 43,
         "c": 72,
         "nature": {
           "F": "world",
@@ -289,7 +442,7 @@
         "accepted": true,
         "code": 0,
         "reason": "",
-        "position": 43,
+        "position": 44,
         "c": 3,
         "nature": {
           "F": "frame",
@@ -305,7 +458,7 @@
         "accepted": true,
         "code": 0,
         "reason": "",
-        "position": 44,
+        "position": 45,
         "c": 2,
         "nature": {
           "F": "frame",
@@ -495,20 +648,21 @@
     "STREAM/1 refused pos=27 digest=005adbc68b1de69bdce2d5ba613ec5f9c2baaee3dc55f16cef23261edb85f281 code=601",
     "Cn4AA {\"cites\":23,\"ev\":{\"records\":[21,25],\"under\":[26]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77\",\"o\":\"property:manifest-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\"}",
     "An4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:a5b2bb2af9f85776a3aabf8ece7b6000344a7b296f2f5290bd4e362558f8f510\",\"o\":\"property:request-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
-    "An4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
+    "Qn4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:8db55a0b3c99be44fdf066461a2a3d58da0ba4657d5e625d0e1a1f981d616dbf\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\",\"src\":\"service:join\"}",
+    "An4AA {\"ev\":{\"records\":[30]},\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:8db55a0b3c99be44fdf066461a2a3d58da0ba4657d5e625d0e1a1f981d616dbf\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
     "An4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6\",\"o\":\"property:baseline-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
     "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[10],\"o\":\"thing:join-proposal-1\",\"rec\":\"principal:work-system-owner\",\"s\":\"unix:test-host:4242:reviewer\",\"uses\":2}",
-    "Cn4AA {\"batch\":\"j1-review:sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826\",\"cites\":30,\"ev\":{\"under\":[32]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\"}",
-    "Cn4AA {\"batch\":\"j1-review:sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826\",\"cites\":31,\"ev\":{\"under\":[32]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6\",\"o\":\"property:baseline-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\"}",
-    "DHwAA {\"batch\":\"j1-review:sha256:fd05124ca6a3628c52bacd9f107f3ef3354c475817bab5e1d6ad942cb0472826\",\"for\":\"principal:work-system-owner\",\"k\":[80],\"o\":\"boundary:join-isolated-bay\",\"rec\":\"service:make-writer\",\"s\":\"service:join\",\"uses\":1}",
-    "UHwAA {\"ev\":{\"under\":[35]},\"for\":\"service:join\",\"k\":\"kind:join\",\"o\":\"boundary:join-isolated-bay\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\",\"src\":\"service:join\"}",
+    "Cn4AA {\"batch\":\"j1-review:sha256:8db55a0b3c99be44fdf066461a2a3d58da0ba4657d5e625d0e1a1f981d616dbf\",\"cites\":31,\"ev\":{\"under\":[33]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:8db55a0b3c99be44fdf066461a2a3d58da0ba4657d5e625d0e1a1f981d616dbf\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\"}",
+    "Cn4AA {\"batch\":\"j1-review:sha256:8db55a0b3c99be44fdf066461a2a3d58da0ba4657d5e625d0e1a1f981d616dbf\",\"cites\":32,\"ev\":{\"under\":[33]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6\",\"o\":\"property:baseline-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\"}",
+    "DHwAA {\"batch\":\"j1-review:sha256:8db55a0b3c99be44fdf066461a2a3d58da0ba4657d5e625d0e1a1f981d616dbf\",\"for\":\"principal:work-system-owner\",\"k\":[80],\"o\":\"boundary:join-isolated-bay\",\"rec\":\"service:make-writer\",\"s\":\"service:join\",\"uses\":1}",
+    "UHwAA {\"ev\":{\"under\":[36]},\"for\":\"service:join\",\"k\":\"kind:join\",\"o\":\"boundary:join-isolated-bay\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\",\"src\":\"service:join\"}",
     "An4AA {\"for\":\"service:store\",\"k\":\"kind:sha256\",\"m\":\"sha256:b999647a0c0bbb123e96d177feeca5024b9462943bc280d7b5a9387cd25a102d\",\"o\":\"property:current-promotion\",\"rec\":\"service:make-writer\",\"s\":\"thing:store-standing\"}",
-    "An4AA {\"for\":\"service:promotion-plan-builder\",\"k\":\"kind:sha256\",\"m\":\"sha256:0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\",\"o\":\"property:plan-sha256\",\"rec\":\"service:promotion-plan-builder\",\"s\":\"thing:s1-plan-0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\"}",
-    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[10],\"o\":\"thing:s1-plan-0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\",\"rec\":\"principal:work-system-owner\",\"s\":\"unix:test-host:4242:reviewer\",\"uses\":1}",
-    "Cn4AA {\"batch\":\"s1-review:sha256:0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\",\"cites\":38,\"ev\":{\"under\":[39]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\",\"o\":\"property:plan-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:s1-plan-0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\"}",
-    "DHwAA {\"batch\":\"s1-review:sha256:0740960ddbe37e319bf17feef90b56729c3fb9bfbeca49154e2d43be303294cc\",\"for\":\"principal:work-system-owner\",\"k\":[72],\"o\":\"boundary:store-production\",\"rec\":\"service:make-writer\",\"s\":\"service:store\",\"uses\":1}",
-    "SHwAA {\"batch\":\"s1-effects:thing:join-proposal-1\",\"ev\":{\"under\":[41]},\"for\":\"service:store\",\"k\":\"kind:join\",\"o\":\"boundary:store-production\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\",\"src\":\"service:store\"}",
-    "A34AA {\"batch\":\"s1-effects:thing:join-proposal-1\",\"cites\":37,\"for\":\"service:store\",\"k\":\"kind:sha256\",\"m\":\"sha256:b999647a0c0bbb123e96d177feeca5024b9462943bc280d7b5a9387cd25a102d\",\"o\":\"property:current-promotion\",\"rec\":\"service:make-writer\",\"s\":\"thing:store-standing\"}",
+    "An4AA {\"for\":\"service:promotion-plan-builder\",\"k\":\"kind:sha256\",\"m\":\"sha256:d9ac78a0ebb768abebff2873d4c6901c2a8aa2528ab3f9f00b8bc2328f99f143\",\"o\":\"property:plan-sha256\",\"rec\":\"service:promotion-plan-builder\",\"s\":\"thing:s1-plan-d9ac78a0ebb768abebff2873d4c6901c2a8aa2528ab3f9f00b8bc2328f99f143\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[10],\"o\":\"thing:s1-plan-d9ac78a0ebb768abebff2873d4c6901c2a8aa2528ab3f9f00b8bc2328f99f143\",\"rec\":\"principal:work-system-owner\",\"s\":\"unix:test-host:4242:reviewer\",\"uses\":1}",
+    "Cn4AA {\"batch\":\"s1-review:sha256:d9ac78a0ebb768abebff2873d4c6901c2a8aa2528ab3f9f00b8bc2328f99f143\",\"cites\":39,\"ev\":{\"under\":[40]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:d9ac78a0ebb768abebff2873d4c6901c2a8aa2528ab3f9f00b8bc2328f99f143\",\"o\":\"property:plan-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:s1-plan-d9ac78a0ebb768abebff2873d4c6901c2a8aa2528ab3f9f00b8bc2328f99f143\"}",
+    "DHwAA {\"batch\":\"s1-review:sha256:d9ac78a0ebb768abebff2873d4c6901c2a8aa2528ab3f9f00b8bc2328f99f143\",\"for\":\"principal:work-system-owner\",\"k\":[72],\"o\":\"boundary:store-production\",\"rec\":\"service:make-writer\",\"s\":\"service:store\",\"uses\":1}",
+    "SHwAA {\"batch\":\"s1-effects:thing:join-proposal-1\",\"ev\":{\"under\":[42]},\"for\":\"service:store\",\"k\":\"kind:join\",\"o\":\"boundary:store-production\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\",\"src\":\"service:store\"}",
+    "A34AA {\"batch\":\"s1-effects:thing:join-proposal-1\",\"cites\":38,\"for\":\"service:store\",\"k\":\"kind:sha256\",\"m\":\"sha256:b999647a0c0bbb123e96d177feeca5024b9462943bc280d7b5a9387cd25a102d\",\"o\":\"property:current-promotion\",\"rec\":\"service:make-writer\",\"s\":\"thing:store-standing\"}",
     "An4AA {\"batch\":\"s1-effects:thing:join-proposal-1\",\"for\":\"service:store\",\"k\":\"kind:sha256\",\"m\":\"sha256:4783d284dc308c5170e556ddbf460b8ddfa824eb97f69db1745588a7663eb7bc\",\"o\":\"property:current-promotion\",\"rec\":\"service:make-writer\",\"s\":\"thing:store-standing\"}"
   ]
 }

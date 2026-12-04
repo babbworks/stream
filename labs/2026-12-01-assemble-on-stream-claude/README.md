@@ -917,3 +917,20 @@ The Assemble repository's task register remains the authority for project status
   no Run/process ID bound to MAKE's Digest and Mach's `agent_start` preceding
   process creation. See `process-invocation-evidence-envelope-001.md` and
   `process-attribution-evidence-grades-001.md`.
+- Followed packet provenance through Join and Store. MAKE's packet-stage
+  manifest maps each packet hash to generated record IDs; its Join proposal
+  hashes packet-stage/workspace inputs and exact output writes; the Store plan
+  pins the proposal hash, and `_promotions` retains proposal/plan, Digest and
+  Dispatch identities. The candidate Genero transform envelope adds each
+  consumed packet's grade, Stream refs, packet-stage hash and row-to-packet
+  links; the proposal hash then carries it into the S1 plan hash. The reference
+  Reader accepts a c66 proposal report → c2 proposal assertion → c10 review,
+  followed by the existing c12/c80 and S1 compositions. Changing the packet
+  grade changes envelope, proposal and plan hashes. Current MAKE has no grade
+  or row-provenance fields in its Join/Store records, so this remains a
+  Genero contract proposal. Run `20261204T100106586615Z` passes. Failed run
+  `20261204T095942605561Z` showed that c66 cannot be linked a second time by
+  c10 after c2 has already consumed it (Reader refusal 611); citing c2 in c10
+  gives the valid chain. See
+  `join-store-provenance-continuity-001.md`; next check provenance continuity
+  from Store through Publish. Reader architecture remains deferred.

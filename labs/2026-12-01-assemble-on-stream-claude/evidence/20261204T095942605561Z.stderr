@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/digest_join_reader_composition_test.py", line 595, in <module>
+    assert all(x["accepted"] for x in j1_rows), j1_rows
+AssertionError: [{'label': 'reviewer-attests-proposal-c10', 'accepted': False, 'code': 611, 'reason': 'batch refused: entry 34 (611: #30 is already recorded into this book)', 'position': 34, 'c': None}, {'label': 'reviewer-attests-baseline-c10', 'accepted': False, 'code': 611, 'reason': 'batch refused: entry 34 (611: #30 is already recorded into this book)', 'position': 35, 'c': None}, {'label': 'root-grants-isolated-stage-c12', 'accepted': False, 'code': 611, 'reason': 'batch refused: entry 34 (611: #30 is already recorded into this book)', 'position': 36, 'c': None}]

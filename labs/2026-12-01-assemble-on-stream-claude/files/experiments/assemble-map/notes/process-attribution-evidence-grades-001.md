@@ -35,6 +35,9 @@ vector; neither silently assigns one grade to the bundle or upgrades the
 weaker file. This is a Genero policy prototype. Current MAKE verifies every
 file hash and selects packet-role inputs for Join, but has no process-grade
 gate. No blanket G3 requirement is inferred.
+The downstream continuity test, including packet-stage references, row
+lineage, the c66/c2 proposal hash, and S1's transitive plan hash, is recorded
+in `join-store-provenance-continuity-001.md`.
 
 The exact Stream composition is tested in
 `notes/process-invocation-evidence-envelope-001.md`: c98 instantaneously

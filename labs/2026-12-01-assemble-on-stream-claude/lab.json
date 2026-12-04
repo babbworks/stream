@@ -385,6 +385,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/notes/join-store-provenance-continuity-001.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/notes/log-write-authority-contract-001.md",
       "how": "changes",
       "auto": true
