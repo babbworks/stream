@@ -1415,6 +1415,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/assemble-map/view/genero-study.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/assemble-map/view/genero-work-cycle.html",
       "how": "changes",
       "auto": true

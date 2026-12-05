@@ -1038,3 +1038,11 @@ The Assemble repository's task register remains the authority for project status
   effects, while later state-ownership changes remain open. The updated next
   checkpoint names the bounded pilot sequence: production identity and
   exclusive writer, one effect adapter with recovery, then Lens and View.
+- Created the integrated Genero study page at
+  `experiments/assemble-map/view/genero-study.html`. It brings the system
+  architecture, the six header axes and fixed 128-position nature, the tested
+  admission/Join/Store/Publish compositions, identity and Pack boundaries,
+  Assemble design implications, activation gates and source evidence into
+  one searchable, section-filtered page. Inline SVG illustrations keep the
+  diagrams available offline. The page is linked from the architecture map;
+  its workflow cards can be filtered independently.

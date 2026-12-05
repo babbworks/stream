@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A navigable synthesis of the Genero system concept, Stream's fixed 128-position calculus, and source-grounded Assemble workflow compositions.">
+<title>Genero study — system architecture and Stream compositions</title>
+<style>
+:root{--ink:#172c32;--muted:#53676d;--paper:#f3f5f0;--card:#fff;--line:#d7e0db;--forest:#164f46;--leaf:#26715f;--mint:#e5f2ea;--sky:#eaf1f7;--sand:#fff2dc;--rose:#fae9e4;--shadow:0 8px 28px #183c3010;--radius:14px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.58 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#126451;text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#0b4039}button,input{font:inherit}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e39b48;outline-offset:3px}.top{background:#153c39;color:#f4f7ef;padding:36px max(24px,calc((100vw - 1400px)/2)) 30px}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:11px;font-weight:750;color:#a8d9bd}.top h1{font:clamp(38px,5vw,66px)/1.02 Georgia,serif;letter-spacing:-.035em;margin:8px 0}.top p{max-width:920px;color:#d5e6dd;margin:12px 0 0;font-size:17px}.bar{position:sticky;top:0;z-index:5;background:#f3f5f0ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:10px max(18px,calc((100vw - 1400px)/2));display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{cursor:pointer;border:1px solid #cbd8d1;border-radius:999px;background:white;color:#38554e;padding:6px 11px;font-size:12px}.filters button[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:white}.search{margin-left:auto;min-width:210px;max-width:350px;flex:1;border:1px solid #cbd8d1;border-radius:8px;background:white;padding:8px 11px;font-size:13px}.layout{max-width:1400px;margin:auto;padding:22px 20px 60px;display:grid;grid-template-columns:218px minmax(0,1fr);gap:24px}.side{position:sticky;top:92px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;padding:14px 12px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.side b{font-size:12px;color:#315b50;text-transform:uppercase;letter-spacing:.1em}.side a{display:block;padding:6px 8px;color:#405a58;text-decoration:none;font-size:13px;border-radius:6px}.side a:hover{background:var(--mint)}main{min-width:0}.hero-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}.stat{padding:15px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.stat strong{display:block;font:26px/1.15 Georgia,serif;color:var(--forest)}.stat span{display:block;margin-top:4px;color:var(--muted);font-size:12px}.section{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}.section[hidden]{display:none}.section h2{font:30px/1.2 Georgia,serif;margin:0 0 10px;letter-spacing:-.02em}.section h3{font:21px/1.25 Georgia,serif;margin:20px 0 7px}.lead{font-size:16px;color:#344d50;max-width:980px}.small{font-size:13px;color:var(--muted)}.callout{padding:14px 16px;border-left:4px solid #27806c;background:var(--mint);border-radius:5px;margin:13px 0}.callout.warn{border-color:#c58538;background:var(--sand)}.callout.gap{border-color:#b9654b;background:var(--rose)}.pills{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.pill{border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:11px;color:#44615a;background:#f8faf7}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.mini{border:1px solid var(--line);border-radius:10px;padding:15px;background:#fbfcf9}.mini h3{margin:0 0 5px;font-size:19px}.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;min-width:760px;background:white;font-size:13px}th,td{padding:10px 12px;border-bottom:1px solid #e3eae6;text-align:left;vertical-align:top}th{background:#eaf1ec;color:#31574e;font-size:11px;text-transform:uppercase;letter-spacing:.06em;position:sticky;top:0}tr:last-child td{border-bottom:0}code,.mono{font:12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color:#155b50;overflow-wrap:anywhere}.coord{font-weight:750;color:#155f53;white-space:nowrap}.badge{display:inline-block;border-radius:999px;padding:2px 8px;background:#e6f1eb;color:#23614f;font-size:11px;font-weight:700}.badge.candidate{background:#fff0d8;color:#81571d}.badge.observed{background:#e7eef8;color:#385a7b}.svg{display:block;width:100%;height:auto;background:#f8faf7;border:1px solid var(--line);border-radius:10px}.svg text{font-family:system-ui,sans-serif;fill:var(--ink)}.svg .sub{fill:#51676b;font-size:13px}.svg .node{stroke:#a9bbb0;stroke-width:1.5;rx:12}.svg .sys{fill:#f3efe4}.svg .pack{fill:#e9eff8}.svg .log{fill:#e2f2e9}.svg .adapter{fill:#fff1d9}.svg .svc{fill:#faeae5}.svg .lens{fill:#eaf0f7}.svg .view{fill:#e4f1ef}.svg .arrow{stroke:#58776d;stroke-width:2;fill:none;marker-end:url(#arr)}.svg .dashed{stroke-dasharray:6 5}.sequence{display:grid;grid-template-columns:repeat(5,minmax(140px,1fr));gap:9px;overflow:auto;padding:3px}.sequence .item{min-width:140px;border:1px solid var(--line);border-radius:9px;padding:12px;background:#fbfcf9;position:relative}.sequence .item:not(:last-child):after{content:"→";position:absolute;right:-13px;top:38%;z-index:1;color:#52746a;background:var(--card);font-weight:800}.sequence .item b{display:block;color:var(--forest);font-size:13px}.sequence .item span{font-size:11px;color:var(--muted)}.axis{display:grid;grid-template-columns:repeat(6,minmax(110px,1fr));gap:8px}.axis div{padding:10px;border:1px solid var(--line);border-radius:8px;background:#f8faf7}.axis b{display:block;color:#165a4f}.axis small{color:var(--muted)}.roadmap{counter-reset:phase;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.phase{counter-increment:phase;border:1px solid var(--line);border-radius:10px;padding:14px;background:#fbfcf9}.phase h3{margin:0 0 6px;font:18px Georgia,serif}.phase h3:before{content:"" counter(phase,decimal-leading-zero) " · ";color:var(--leaf);font:700 12px system-ui}.phase p{margin:0;color:#475d61;font-size:13px}.refs{columns:2;column-gap:28px}.refs li{break-inside:avoid;margin:0 0 8px}.empty{color:var(--muted);padding:18px}.hide-row{display:none!important}footer{margin:22px 0;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}.top a{color:#bce2cb}.noscript{background:var(--sand);padding:10px;border-radius:8px}
+@media(max-width:960px){.layout{grid-template-columns:1fr}.side{position:static;max-height:none;display:flex;gap:3px;overflow:auto;white-space:nowrap}.side b{display:none}.side a{display:inline-block}.hero-grid{grid-template-columns:repeat(2,1fr)}.axis{grid-template-columns:repeat(3,1fr)}.roadmap{grid-template-columns:repeat(2,1fr)}}@media(max-width:620px){.top{padding:28px 18px}.layout{padding:14px 12px 40px}.section{padding:16px}.section h2{font-size:25px}.grid2,.grid3,.roadmap{grid-template-columns:1fr}.bar{position:static}.search{max-width:none;margin:0 0 0 auto}.axis{grid-template-columns:repeat(2,1fr)}.refs{columns:1}.hero-grid{gap:8px}.stat{padding:12px}.stat strong{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">Integrated concept · evidence · work plan</div>
+  <h1>Genero</h1>
+  <p>A proposed business operating system designed around Stream's record calculus. This page brings the Assemble study, the 128-position table, the source-grounded compositions, and the next activation steps into one place.</p>
+  <p class="small">Stream remains the record-system name. Genero is a candidate system design, not an implementation claim or adopted Stream standard.</p>
+</header>
+<div class="bar" aria-label="Page filters and search">
+  <div class="filters" role="group" aria-label="Filter sections">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="foundations" aria-pressed="false">Foundations</button>
+    <button type="button" data-filter="architecture" aria-pressed="false">Architecture</button>
+    <button type="button" data-filter="compositions" aria-pressed="false">Compositions</button>
+    <button type="button" data-filter="activation" aria-pressed="false">Activation</button>
+    <button type="button" data-filter="evidence" aria-pressed="false">Evidence</button>
+  </div>
+  <input id="search" class="search" type="search" placeholder="Search this study…" aria-label="Search this study">
+</div>
+<div class="layout">
+<nav class="side" aria-label="Sections">
+  <b>On this page</b>
+  <a href="#summary">Summary</a><a href="#calculus">128-position calculus</a><a href="#architecture">System architecture</a><a href="#roles">Parts and boundaries</a><a href="#compositions">Compositions</a><a href="#authority">Identity & authority</a><a href="#packs">Packs & replay</a><a href="#implications">What Assemble teaches</a><a href="#plan">Build sequence</a><a href="#open">Open gates</a><a href="#sources">Evidence & sources</a>
+</nav>
+<main id="content">
+  <div class="hero-grid" data-index="Genero Stream 128 positions architecture workflow source evidence">
+    <div class="stat"><strong>128</strong><span>fixed header-position natures</span></div>
+    <div class="stat"><strong>4</strong><span>composed seams summarized below</span></div>
+    <div class="stat"><strong>3</strong><span>separate authority checks: 709, 706, business</span></div>
+    <div class="stat"><strong>1 rule</strong><span>service effect is proven by its owner, then recorded</span></div>
+  </div>
+
+  <section id="summary" class="section" data-tags="foundations architecture" data-index="overview conclusion recommendation">
+    <h2>Executive summary</h2>
+    <p class="lead">The evidence supports a Stream-centered coordination and evidence layer, with effect-owning services at first. It does not yet support replacing every native store with one authoritative log. Stream can unify identity, relationships, authority, lineage, review and verified outcomes while MAKE Join, Store and Publish keep their current effect contracts until real operating evidence justifies changing ownership.</p>
+    <div class="callout"><b>Core distinction:</b> a Stream entry can describe a request, a possible operation, a decision or an observed result. The responsible service still performs and recovers the effect. A receipt is evidence about that effect, not the effect itself.</div>
+    <div class="pills"><span class="pill">Genero = work system</span><span class="pill">Stream = record system</span><span class="pill">Packs = versioned contracts and rules</span><span class="pill">Lenses = attributed analysis</span><span class="pill">Views = user interface</span></div>
+  </section>
+
+  <section id="calculus" class="section" data-tags="foundations compositions" data-index="128 table verbs header bits frame world sign substance fact possible self other relation direction coordinate">
+    <h2>The 128-position calculus</h2>
+    <p>Each coordinate keeps the nature represented by its header bits. Candidate verb names describe positions; they do not alter those natures. Workflow composition is tested through which records refer to which identities, grants, evidence and prior states.</p>
+    <div class="callout"><b>Coordinate:</b> <code>c = 64F + 32S + 16M + 8O + 2R + D</code>, for <code>0 ≤ c ≤ 127</code>. The relation axis has two bits. Phase is separate from the coordinate.</div>
+    <div class="axis" aria-label="The six header axes">
+      <div><b>F · 64</b><small>frame / world</small></div><div><b>S · 32</b><small>sign / substance</small></div><div><b>M · 16</b><small>fact / possible</small></div><div><b>O · 8</b><small>self / other</small></div><div><b>R · 2×</b><small>in / is / may / to</small></div><div><b>D · 1</b><small>into / out-of</small></div>
+    </div>
+    <h3>How changes in the matrix read</h3>
+    <div class="scroll"><table><thead><tr><th>Pair</th><th>Fixed facets</th><th>Only changed facet</th><th>Relationship in the candidate composition</th></tr></thead><tbody>
+      <tr data-tags="compositions"><td class="coord">c24 → c8</td><td>frame, sign, other, in, into</td><td>M: possible → fact</td><td>Invitation precedes membership; XOR = 16.</td></tr>
+      <tr data-tags="compositions"><td class="coord">c80 → c64</td><td>world, sign, self, in, into</td><td>M: possible → fact</td><td>Possible service operation is settled by a verified result; XOR = 16.</td></tr>
+      <tr data-tags="compositions"><td class="coord">c2 → c10</td><td>frame, sign, fact, is, into</td><td>O: self → other</td><td>Claim about another owner's exact subject differs from the owner's own fact; XOR = 8.</td></tr>
+      <tr data-tags="foundations"><td>Relation encoding</td><td>other five axes</td><td>R uses two bits</td><td><code>in=0, is=1, may=2, to=3</code>; it is not four unrelated labels.</td></tr>
+    </tbody></table></div>
+    <p class="small">A tested v0.1b detail: O is derived from the relationship between actor and subject ownership. A proposed name cannot make a record “self” or “other”; the actual operands have to earn that bit.</p>
+    <div class="scroll"><table><thead><tr><th>Coordinate</th><th>Candidate table name</th><th>Fixed nature</th><th>Used in</th></tr></thead><tbody>
+      <tr><td class="coord">c2</td><td>CREATE</td><td>frame / sign / fact / self / is / into</td><td>release or proposal identity</td></tr>
+      <tr><td class="coord">c3</td><td>SUPERSEDE</td><td>frame / sign / fact / self / is / out-of</td><td>standing change after Store promotion</td></tr>
+      <tr><td class="coord">c8</td><td>ADMIT</td><td>frame / sign / fact / other / in / into</td><td>membership after matching invitation</td></tr>
+      <tr><td class="coord">c10</td><td>ATTEST</td><td>frame / sign / fact / other / is / into</td><td>reviewer claim about exact subject</td></tr>
+      <tr><td class="coord">c12</td><td>GRANT</td><td>frame / sign / fact / other / may / into</td><td>scoped permission; separate from log/record-for rights</td></tr>
+      <tr><td class="coord">c24</td><td>INVITE</td><td>frame / sign / possible / other / in / into</td><td>proposed admission before c8</td></tr>
+      <tr><td class="coord">c64</td><td>CAPTURE</td><td>world / sign / fact / self / in / into</td><td>post-effect observation/receipt candidate</td></tr>
+      <tr><td class="coord">c72</td><td>JOIN</td><td>world / sign / fact / other / in / into</td><td>Store membership result candidate</td></tr>
+      <tr><td class="coord">c80</td><td>STAGE</td><td>world / sign / possible / self / in / into</td><td>pending isolated stage or promotion candidate</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="architecture" class="section" data-tags="architecture" data-index="system manifest packs stream trusted writer service receipt reader lens view interface">
+    <h2>System architecture</h2>
+    <p>Genero packages a coherent work system around Stream. The manifest selects compatible parts; the writer boundary controls entry; services own effects; Readers replay; Lenses analyze; Views help people act.</p>
+    <svg class="svg" viewBox="0 0 1100 555" role="img" aria-labelledby="arch-title arch-desc">
+      <title id="arch-title">Genero system architecture</title><desc id="arch-desc">The system manifest selects Packs, services, Lenses and Views. A trusted writer authenticates identity and enforces authority and Pack rules before writing to Stream. A Reader replays the history into attributed Lenses. Views present results and send commands to effect-owning services, whose receipts return to Stream.</desc>
+      <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0 0 L0 6 L9 3z" fill="#58776d"/></marker></defs>
+      <rect class="node sys" x="40" y="28" width="1020" height="72"/><text x="68" y="60" font-size="22" font-weight="700">Genero System manifest</text><text class="sub" x="68" y="84">pins System identity · Pack dependency closure · service contracts · Lens definitions · View declarations</text>
+      <rect class="node pack" x="42" y="145" width="205" height="105"/><text x="63" y="180" font-size="20" font-weight="700">Packs</text><text class="sub" x="63" y="205">schemas · predicates</text><text class="sub" x="63" y="228">exact hash + version</text>
+      <rect class="node adapter" x="286" y="145" width="226" height="105"/><text x="307" y="180" font-size="19" font-weight="700">Trusted writer</text><text class="sub" x="307" y="205">authenticates; derives rec/for</text><text class="sub" x="307" y="228">709 + 706 + business + Pack</text>
+      <rect class="node log" x="551" y="145" width="210" height="105"/><text x="572" y="180" font-size="20" font-weight="700">Stream</text><text class="sub" x="572" y="205">records · authority · links</text><text class="sub" x="572" y="228">fixed 128-position natures</text>
+      <rect class="node svc" x="800" y="145" width="257" height="105"/><text x="821" y="180" font-size="20" font-weight="700">Owning service</text><text class="sub" x="821" y="205">validates native inputs</text><text class="sub" x="821" y="228">effect · receipt · recovery</text>
+      <rect class="node log" x="551" y="328" width="210" height="90"/><text x="572" y="365" font-size="20" font-weight="700">Reader</text><text class="sub" x="572" y="391">validate · replay · project</text>
+      <rect class="node lens" x="298" y="328" width="210" height="90"/><text x="319" y="365" font-size="20" font-weight="700">Attributed Lens</text><text class="sub" x="319" y="391">reproducible analysis</text>
+      <rect class="node view" x="42" y="328" width="210" height="90"/><text x="63" y="365" font-size="20" font-weight="700">User View</text><text class="sub" x="63" y="391">workspace · controls · status</text>
+      <rect class="node sys" x="800" y="328" width="257" height="90"/><text x="821" y="365" font-size="20" font-weight="700">Durable receipt</text><text class="sub" x="821" y="391">service history resolves retry</text>
+      <path class="arrow dashed" d="M145 101 L145 139"/><path class="arrow dashed" d="M395 101 L395 139"/><path class="arrow dashed" d="M656 101 L656 139"/><path class="arrow dashed" d="M928 101 L928 139"/>
+      <path class="arrow" d="M247 197 L280 197"/><path class="arrow" d="M512 197 L545 197"/><path class="arrow" d="M761 197 L794 197"/>
+      <path class="arrow" d="M928 252 L928 322"/><path class="arrow" d="M800 373 L768 373"/><path class="arrow" d="M551 373 L514 373"/><path class="arrow" d="M298 373 L258 373"/>
+      <path class="arrow" d="M656 251 L656 322"/><path class="arrow" d="M550 340 C520 300 500 280 490 252"/>
+      <path class="arrow" d="M146 328 C180 280 270 265 395 252"/>
+      <text class="sub" x="824" y="292">verified result observed in Stream</text><text class="sub" x="282" y="466">Analyze records; do not route or perform effects</text><text class="sub" x="43" y="466">View submits a command to the owning service</text>
+      <text class="sub" x="43" y="515">Learning loop: compare expectation and outcome → propose Pack/Lens/service/View revision → named owner reviews activation</text>
+    </svg>
+    <p class="small">Dashed arrows show manifest selection. The drawing is a design proposal: the existing Stream Reader does not yet load Genero Lenses, Views or conditional Pack logic.</p>
+  </section>
+
+  <section id="roles" class="section" data-tags="architecture foundations" data-index="parts packs system collections services reader lens view inventor engineer attribution">
+    <h2>Parts and boundaries</h2>
+    <div class="grid2">
+      <article class="mini"><h3>System manifest</h3><p>Pins a named Genero System and its compatible Pack hashes, services, Lenses and Views. Loading the System is composition, not authority or execution.</p></article>
+      <article class="mini"><h3>Packs and collections</h3><p>A Pack belongs to a System or reusable collection. It can define domain identities, schemas, operation contracts, dependencies and rules. Required Packs compose conjunctively. Adoption alone does not grant power or perform work.</p></article>
+      <article class="mini"><h3>Stream</h3><p>Records typed identity, relationships, authority, evidence, decisions and service reports under the fixed coordinate nature. The log can be the replayable coordination substrate without claiming every service's data store.</p></article>
+      <article class="mini"><h3>Reader</h3><p>Validates and replays a history and derives projections. Keep two Reader questions open: a simple log viewer, and a broader System interface that loads Packs/Lenses/Views. Product architecture is deferred.</p></article>
+      <article class="mini"><h3>Lenses</h3><p>Attributed, named analyses or projections of records. Preserve inventor/engineer, historical concept, source, definition/version, inputs/prefix, assumptions and provenance. A Lens does not authenticate, authorize, route a command or perform an effect.</p></article>
+      <article class="mini"><h3>Views</h3><p>User-facing workspaces, windows or frames. A View arranges records and Lens output, presents uncertainty, and offers controls. Commands go to the service that owns the effect; displaying a control adds no authority.</p></article>
+      <article class="mini"><h3>Services</h3><p>Own native effects, transaction boundaries, durable receipts, retry, conflict and recovery. They can be replaced or split in Genero if evidence supports a better contract.</p></article>
+      <article class="mini"><h3>Learning and change</h3><p>Outcome evidence can generate proposals to improve Packs, Lenses, services or Views. Named owners review and activate new versions; Genero should not silently change the rules used to judge its past work.</p></article>
+    </div>
+    <div class="callout warn"><b>Lens / View boundary:</b> Lenses are the attributed analysis concepts; Views are the interfaces or windows that may use one or more Lenses. Neither becomes the service that owns an action.</div>
+  </section>
+
+  <section id="compositions" class="section" data-tags="compositions" data-index="system admission join stage store promotion publish digest dispatch run composition verbs matrix">
+    <h2>Composed workflow examples</h2>
+    <p>Each sequence describes a tested or source-grounded relationship. It does not declare one universal verb sequence for every service.</p>
+    <div class="filters" role="group" aria-label="Filter workflow compositions" style="margin:10px 0 14px">
+      <button type="button" data-flow="all" aria-pressed="true">All workflows</button><button type="button" data-flow="admission" aria-pressed="false">Admission</button><button type="button" data-flow="join" aria-pressed="false">Join</button><button type="button" data-flow="store" aria-pressed="false">Store</button><button type="button" data-flow="publish" aria-pressed="false">Publish</button>
+    </div>
+    <div class="grid2 workflow" data-flow-kind="admission" data-index="admission release identity approval invite grant member c2 c10 c12 c24 c8">
+      <article class="mini"><h3>System admission</h3><div class="sequence"><div class="item"><b>c2 · CREATE</b><span>frame/sign/fact/self/is/into<br>release identity</span></div><div class="item"><b>c10 · ATTEST</b><span>frame/sign/fact/other/is/into<br>exact approval</span></div><div class="item"><b>c12 · GRANT</b><span>frame/sign/fact/other/may/into<br>action authority</span></div><div class="item"><b>c24 · INVITE</b><span>frame/sign/possible/other/in/into<br>conditional offer</span></div><div class="item"><b>c8 · ADMIT</b><span>frame/sign/fact/other/in/into<br>membership</span></div></div><p>Admission requires a matching release digest, approval, scoped action grant and prior invitation. c24 XOR c8 = 16: M changes, other bits stay fixed.</p><p><span class="badge">Candidate Pack guard</span> <span class="badge observed">Synthetic adapter → v0.1b Reader</span></p><p class="small">A synthetic trusted writer derived rec/for, separated 709, 706 and business authority, and reproduced the projection after reopen. The generic Reader accepted direct c8 without c24, so the guard must sit in an unavoidable writer path.</p></article>
+      <article class="mini"><h3>Evidence limits</h3><p>Current Pack evaluation here is Genero adapter logic, not Stream runtime enforcement. The credential fixture is synthetic. The profile is adapter configuration, not a positioned BIND. No live System activation occurred.</p><p><a href="../notes/genero-interim-activation-boundary-001.md">Interim activation boundary</a> · <a href="../traces/genero-trusted-writer-rehearsal-001/results.json">Rehearsal results (JSON)</a></p></article>
+    </div>
+    <div class="grid2 workflow" data-flow-kind="join" data-index="join stage review isolated bay receipt c10 c12 c80 c64">
+      <article class="mini"><h3>MAKE Join: isolated stage</h3><div class="sequence"><div class="item"><b>c10 · ATTEST</b><span>frame/sign/fact/other/is/into<br>exact proposal review</span></div><div class="item"><b>c12 · GRANT</b><span>frame/sign/fact/other/may/into<br>stage authority</span></div><div class="item"><b>c80 · STAGE</b><span>world/sign/possible/self/in/into<br>possible bay</span></div><div class="item"><b>Service</b><span>MAKE validates authorization and exact artifacts</span></div><div class="item"><b>c64 · CAPTURE</b><span>world/sign/fact/self/in/into<br>verified receipt</span></div></div><p>MAKE validates the accepted, exact proposal and authorization, creates a separate isolated bay, and writes a receipt with output hashes. c80 XOR c64 = 16, only possible/fact changes.</p><p><span class="badge observed">Source + synthetic native call</span> The candidate bridge binds Stream review/grant to native proposal and receipt; it is not deployed.</p><p class="small">Stage receipt does not approve Store promotion or publication. The owner can later merge, promote or publish under separate authority.</p><p><a href="../notes/make-join-stage-contract-001.md">Join stage contract</a></p></article>
+      <article class="mini"><h3>Digest and Join provenance</h3><p>MAKE distinguishes accepted Digest from individual record decisions and from Join proposal approval. The exact packet/input hash flows into the Join proposal; Store later pins that proposal and a separate plan. A packet grade or Digest acceptance alone does not confer Join authority.</p><p>Candidate c66/c2 provenance carries exact transformation evidence into a proposal; c10 records reviewer assessment of exact bytes. Stream links and Pack predicates must preserve the actual source-to-output relationship.</p><p><a href="../notes/digest-join-reader-001.md">Digest → Join composition</a> · <a href="../notes/join-store-provenance-continuity-001.md">Join → Store provenance</a></p></article>
+    </div>
+    <div class="grid2 workflow" data-flow-kind="store" data-index="store promotion c10 c12 c80 c72 c3 database transaction recovery export sync">
+      <article class="mini"><h3>MAKE Store: promotion</h3><div class="sequence"><div class="item"><b>c10 · ATTEST</b><span>frame/sign/fact/other/is/into<br>exact plan claim</span></div><div class="item"><b>c12 · GRANT</b><span>frame/sign/fact/other/may/into<br>Store action</span></div><div class="item"><b>c80 · STAGE</b><span>world/sign/possible/self/in/into<br>possible promotion</span></div><div class="item"><b>Native effect</b><span>SQLite transaction + promotion history</span></div><div class="item"><b>c72 + c3</b><span>world/sign/fact/other/in/into + frame/sign/fact/self/is/out-of<br>Join membership + standing</span></div></div><p>The Store service checks its exact plan hash and enrolled reviewer, commits per-Join transactions, then exports Git state. Recovery uses native promotion history and sync. A separate c64 receipt can settle the possible c80.</p><p><span class="badge observed">Source-grounded + synthetic failure/recovery</span> Stream reports the effect; it does not commit the Store transaction.</p><p><a href="../notes/store-promotion-stream-contract-001.md">Store promotion contract</a> · <a href="../notes/stage-promotion-composition-001.md">Direct S1 vs optional staged J1</a> · <a href="store-promotion-lifecycle.html">Failure-order illustration</a></p></article>
+      <article class="mini"><h3>Composition consequence</h3><p>Current MAKE promotion can consume an accepted Join and does not require the isolated Join bay. A Genero Pack may impose a stage-first policy, but that is a new System rule, not a fact implied by Stream coordinates or existing MAKE behavior.</p><div class="callout warn">Keep J1 (isolated stage) and S1 (Store promotion) as separate effects with distinct authority, identities, receipts and recovery. A successful c64 stage receipt is not production membership.</div></article>
+    </div>
+    <div class="grid2 workflow" data-flow-kind="publish" data-index="publish draft delivery receipt provenance hash provider idempotency">
+      <article class="mini"><h3>Publish: draft and external delivery</h3><p>Current Publish rebuilds a reviewed MAKE edition, checks its fingerprint/output hashes and emits an unpublished channel draft with a build receipt. It does not deliver externally.</p><p>A separate future delivery composition needs its own c12 destination authority, c64 verified provider arrival and c10 acknowledgement/evidence as candidates, plus stable request identity, provider receipt lookup and changed-payload conflict handling.</p><p><span class="badge observed">Draft build source-grounded</span> <span class="badge candidate">External delivery is future protocol</span></p><p><a href="../notes/publish-provenance-lens-boundary-001.md">Publish provenance Lens</a> · <a href="publish-delivery-r3.html">P1 reader probe</a></p></article>
+      <article class="mini"><h3>Do not infer effect from label</h3><p>Calling a record CAPTURE does not mean a provider delivered an artifact. A position states its bit nature. Exact actor, destination, payload hash, receipt and service contract determine whether the composition actually proves delivery.</p></article>
+    </div>
+  </section>
+
+  <section id="authority" class="section" data-tags="activation architecture" data-index="authority identity authentication rec for 709 706 business grant access writer">
+    <h2>Identity and authority must remain separate</h2>
+    <p>At the Python v0.1b Writer boundary, three checks answer different questions. None implies the others.</p>
+    <div class="scroll"><table><thead><tr><th>Check</th><th>Question answered</th><th>Source-grounded behavior</th><th>Genero requirement</th></tr></thead><tbody>
+      <tr><td class="coord">709 · log write</td><td>May this recorder append to this log?</td><td>Reader refuses a writer without the log-scoped record right.</td><td>Adapter needs independent writer authority; a business grant is not enough.</td></tr>
+      <tr><td class="coord">706 · record for</td><td>May this recorder write on behalf of this actor?</td><td>Reader refuses rec≠actor when there is no record-for grant.</td><td>Authenticate principal; derive actor; reject caller override of rec/for.</td></tr>
+      <tr><td class="coord">Business grant</td><td>May the actor perform this domain action at this scope?</td><td>Reader checks grant action and boundary, but generic Reader does not validate every Pack relationship such as invitation-before-admission.</td><td>Pack/service guard binds exact business operation to prefix, target and effect contract.</td></tr>
+    </tbody></table></div>
+    <div class="callout gap"><b>Critical bypass evidence:</b> direct generic Reader append accepts structurally valid c8 without prior c24. The trusted Genero adapter refuses the same missing-invitation prefix. If any writer bypasses that adapter, the conditional policy is bypassable.</div>
+    <p class="small">The completed rehearsal used a fake token-to-principal map and pinned local Pack JSON. It proves the candidate boundary can be shaped and identifies what v0.1b enforces; it is not production authentication. The Rust v0a path differs, including authority gaps, so a pilot must pin one exact Writer/Reader contract.</p>
+    <p><a href="../notes/log-write-authority-contract-001.md">Detailed writer authority contract</a> · <a href="../notes/genero-interim-activation-boundary-001.md">Pilot boundary recommendation</a></p>
+  </section>
+
+  <section id="packs" class="section" data-tags="architecture compositions" data-index="packs system pack hash version dependencies replay conflicts rules schema">
+    <h2>Packs as a composable System contract</h2>
+    <div class="grid2"><article class="mini"><h3>What the lab evaluator tested</h3><ul><li>A System pins required Pack name, version and exact byte hash.</li><li>Distinct Packs can be active at once; all matching rules must pass.</li><li>Refusal by any required Pack means no new membership projection.</li><li>Pack evaluation/refusal order is stable for reproducible evidence.</li><li>Explicit v1→v2 upgrade preserves earlier prefix verdicts.</li></ul></article><article class="mini"><h3>What it has not established</h3><ul><li>These are candidate Genero evaluator semantics, not current Stream BIND behavior.</li><li>System profile and Pack authority are not authenticated positioned records here.</li><li>Pack hash replay integrity in the current implementation has a reproduced defect.</li><li>Issuer identity, adoption/revocation and runtime enforcement need implementation.</li></ul></article></div>
+    <div class="callout">The benefit is compositional: admission authority and release integrity can constrain one c8 without inventing a new coordinate. The Pack does not create a new verb nature or grant itself authority.</div>
+    <p><a href="../notes/genero-pack-set-composition-001.md">Pack set results and limits</a> · <a href="../notes/genero-pack-rule-replay-contract-001.md">Replay contract</a> · <a href="../notes/genero-system-pack-boundary-001.md">System/Pack boundary</a></p>
+  </section>
+
+  <section id="implications" class="section" data-tags="architecture activation" data-index="Assemble radical redesign implications joins dispatch digests runs stores publish">
+    <h2>What Assemble teaches Genero</h2>
+    <div class="grid3">
+      <article class="mini"><h3>Keep task identity separate from evidence</h3><p>Questions, Dispatches, Runs, returned artifacts and Digests have different owners and lifecycles. Preserve their identity and hash lineage rather than flattening them into a single “work happened” row.</p></article>
+      <article class="mini"><h3>Joins are transformations with baselines</h3><p>A Join is an exact proposal from reviewed inputs and a known workspace. Review, isolated staging, Store promotion and publication are separate transitions and effects.</p></article>
+      <article class="mini"><h3>Effects need recovery contracts</h3><p>Store database commit can precede Git export. Publish delivery needs provider lookup after a lost reply. A log cannot make external effects exactly-once without service-level idempotency and reconciliation.</p></article>
+      <article class="mini"><h3>Use log replay for awareness</h3><p>Stream can supply one ordered evidence history and rebuildable projections. Keep native stores authoritative during the pilot where they already own transactions and recovery.</p></article>
+      <article class="mini"><h3>Allow radical replacement by evidence</h3><p>Genero need not preserve Assemble's service boundaries forever. Replace or consolidate services when composed operation tests show measurable gains in correctness, recovery, operator awareness or recursive improvement.</p></article>
+      <article class="mini"><h3>Make recursive learning reviewable</h3><p>Compare predicted and actual outcomes; propose a new Pack, Lens or service rule; replay it against history; have an owner approve activation. Do not silently mutate the evaluator of past activity.</p></article>
+    </div>
+    <div class="callout warn"><b>Radical option, deferred deliberately:</b> rebuild Genero from the ground up if a measured end-to-end pilot shows that native service boundaries obstruct reliable composition. The present evidence instead makes a narrow Stream coordination layer and explicit effect adapters the fastest testable first system.</div>
+  </section>
+
+  <section id="plan" class="section" data-tags="activation architecture" data-index="roadmap build sequence pilot writer service lens view reader">
+    <h2>Build sequence</h2>
+    <div class="roadmap">
+      <article class="phase"><h3>Pilot writer and one System</h3><p>Real authentication; canonical rec/for derivation; separate 709, 706, business authority; exact Pack closure; prefix guard; sole writer path; replay equality.</p></article>
+      <article class="phase"><h3>One service operation</h3><p>Start with Join stage or Store promotion. Bind exact native inputs and identity, call the owning service, reconcile interruption from durable history, record the verified receipt.</p></article>
+      <article class="phase"><h3>Operator Lens</h3><p>Attribute inventor/engineer and method; project request, review, effect, receipt and unresolved recovery; distinguish recorded evidence from live service queries.</p></article>
+      <article class="phase"><h3>Operator View</h3><p>Make the Lens and source records usable as workspace frames. Controls submit commands to the service; the View does not take over the Lens or service role.</p></article>
+      <article class="phase"><h3>Recursive improvement</h3><p>Use observed work to propose revisions to Packs, Lenses and service contracts. Preserve prior versions and require named owner review before activation.</p></article>
+      <article class="phase"><h3>Reconsider authority</h3><p>After several real operations, decide what remains native, what should be a derived Stream projection and whether any bounded authority should move into Stream.</p></article>
+    </div>
+    <p class="small">Reader product architecture comes after operation composition, identity, effect and recovery boundaries. A simple log-inspection Reader may be useful, but it is not the next design gate.</p>
+  </section>
+
+  <section id="open" class="section" data-tags="activation evidence" data-index="open gates risks unresolved authentication runtime reader pack hash atomic batch rust python">
+    <h2>Open gates and evidence limits</h2>
+    <div class="grid2"><article class="mini"><h3>Before a live pilot</h3><ul><li>Production authentication bridge and an unavoidable writer path.</li><li>Pin supported Reader/Writer version; reconcile Python v0.1b and Rust v0a authority differences.</li><li>Define runtime conditional Pack evaluation and how exact Pack closure is authenticated.</li><li>Test one real native effect and receipt recovery after interruption.</li></ul></article><article class="mini"><h3>Before Stream becomes sole authority</h3><ul><li>Resolve Pack byte-hash verification on replay.</li><li>Establish durable/atomic append behavior or a verified partial-batch recovery protocol.</li><li>Demonstrate effect idempotency, conflict handling and history lookup across services.</li><li>Show that consolidating native state improves measured correctness or operations.</li></ul></article></div>
+    <div class="callout">These gates do not block a bounded pilot where Stream coordinates identities, decisions and evidence while services own domain effects.</div>
+    <p class="small">All traces in this lab are synthetic unless explicitly called source review or source invocation. “Source says implemented” remains a document/code claim, not a production deployment finding.</p>
+  </section>
+
+  <section id="sources" class="section" data-tags="evidence" data-index="source notes traces results table lab links provenance evidence">
+    <h2>Evidence and related pages</h2>
+    <p>These links open the supporting lab notes, traces and existing browser views relative to this page.</p>
+    <div class="grid2"><article class="mini"><h3>Architecture and boundaries</h3><ul class="refs"><li><a href="../notes/genero-architecture-001.md">Genero architecture note</a></li><li><a href="../notes/genero-next-checkpoint-001.md">Durable checkpoint and next phase</a></li><li><a href="../notes/genero-lens-view-reader-boundaries-001.md">Lens, View, Reader vocabulary</a></li><li><a href="../notes/genero-interim-activation-boundary-001.md">Interim activation boundary</a></li><li><a href="../notes/genero-operation-boundaries-001.md">Operation and effect ownership</a></li><li><a href="../notes/genero-operation-contract-schema-001.md">Operation contract schema</a></li><li><a href="index.html">Assemble architecture map</a></li><li><a href="genero-architecture.html">Genero architecture diagram</a></li><li><a href="matrix.html">128-position matrix</a></li></ul></article>
+      <article class="mini"><h3>Compositions and tests</h3><ul class="refs"><li><a href="../notes/genero-pack-set-composition-001.md">Multi-Pack composition</a></li><li><a href="../notes/genero-pack-rule-replay-contract-001.md">Pack replay contract</a></li><li><a href="../notes/make-join-stage-contract-001.md">MAKE Join stage contract</a></li><li><a href="../notes/stage-promotion-composition-001.md">Direct S1 vs optional J1</a></li><li><a href="../notes/store-promotion-stream-contract-001.md">Store promotion contract</a></li><li><a href="../notes/publish-provenance-lens-boundary-001.md">Publish provenance Lens</a></li><li><a href="../traces/genero-trusted-writer-rehearsal-001/results.json">Trusted-writer rehearsal results</a></li><li><a href="../traces/genero_trusted_writer_rehearsal_test.py">Trusted-writer rehearsal source</a></li><li><a href="../traces/reconcile_genero_128_table.py">128-table audit source</a></li></ul></article></div>
+    <div class="callout warn"><b>Interpretation:</b> candidate verb names remain proposed; a passing synthetic guard is not a Stream runtime guarantee; a Reader acceptance is not proof of a service effect; an effect receipt is only as trustworthy as the service and identity path that produced it.</div>
+  </section>
+  <footer>Genero study · candidate architecture · source-grounded and synthetic evidence are labeled separately. Reader product architecture remains deferred.</footer>
+</main>
+</div>
+<noscript><p class="noscript">JavaScript is disabled. All sections and composition details remain visible; page and workflow filters require JavaScript.</p></noscript>
+<script>
+(()=>{
+  const sections=[...document.querySelectorAll('main .section')];
+  const sectionButtons=[...document.querySelectorAll('[data-filter]')];
+  const flowCards=[...document.querySelectorAll('.workflow[data-flow-kind]')];
+  const flowButtons=[...document.querySelectorAll('[data-flow]')];
+  const search=document.querySelector('#search');
+  let selectedSection='all',selectedFlow='all';
+  const normalize=s=>(s||'').toLowerCase().normalize('NFKD');
+  function apply(){
+    const q=normalize(search.value.trim());
+    sections.forEach(section=>{
+      const tags=(section.dataset.tags||'').split(/\s+/);
+      const text=normalize(section.innerText+' '+(section.dataset.index||''));
+      const category=selectedSection==='all'||tags.includes(selectedSection);
+      section.hidden=!(category&&(!q||text.includes(q)));
+    });
+    flowCards.forEach(card=>{
+      const text=normalize(card.innerText+' '+(card.dataset.index||''));
+      const category=selectedFlow==='all'||card.dataset.flowKind===selectedFlow;
+      card.classList.toggle('hide-row',!(category&&(!q||text.includes(q))));
+    });
+  }
+  sectionButtons.forEach(button=>button.addEventListener('click',()=>{
+    selectedSection=button.dataset.filter;
+    sectionButtons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+    apply();
+  }));
+  flowButtons.forEach(button=>button.addEventListener('click',()=>{
+    selectedFlow=button.dataset.flow;
+    flowButtons.forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+    apply();
+  }));
+  search.addEventListener('input',apply);
+  apply();
+})();
+</script>
+</body>
+</html>
