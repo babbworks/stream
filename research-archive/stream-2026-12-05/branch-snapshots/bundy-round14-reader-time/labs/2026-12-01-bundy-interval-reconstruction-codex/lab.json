@@ -1,0 +1,98 @@
+{
+  "id": "2026-12-01-bundy-interval-reconstruction-codex",
+  "title": "Bundy interval reconstruction",
+  "question": "How should Bundy pair interval boundaries and report run time, actor time, wall coverage, concurrency, and incomplete evidence reproducibly?",
+  "author": "codex",
+  "created": "2026-12-01",
+  "kind": "changes",
+  "base": {
+    "commit": "2e8acaecd5c1be37bdad68f303e6ff434b730042",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:crates/stream-books/src/lib.rs",
+      "how": "uses"
+    },
+    {
+      "ref": "lab:2026-12-01-bundy-interval-reconstruction-codex",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/bundy-projection/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/baseline.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/bundy.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/compare_incremental.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/design-notes.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/fixtures/answer-key/case.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/fixtures/answer-key/case.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/fixtures/handoffs/case.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/fixtures/handoffs/case.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/fixtures/mixed/workshop.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/fixtures/mixed/workshop.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/incremental-notes.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/incremental.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/test_bundy.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/bundy-projection/test_incremental.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}

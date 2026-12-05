@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 160, in refusal
+    fn()
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 170, in <lambda>
+    refusal("c66 under non-owner actor", lambda: journal_digest(
+                                                 ^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 82, in journal_digest
+    raise ValueError("c66 self nature requires actor to own the Digest subject")
+ValueError: c66 self nature requires actor to own the Digest subject
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 170, in <module>
+    refusal("c66 under non-owner actor", lambda: journal_digest(
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 162, in refusal
+    require(str(error).startswith(prefix), f"{label}: unexpected refusal: {error}")
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 22, in require
+    raise AssertionError(message)
+AssertionError: c66 under non-owner actor: unexpected refusal: c66 self nature requires actor to own the Digest subject

@@ -1,0 +1,71 @@
+path,words,read,why,state_changes,one_line
+reference/make-specs/specs/assemble/README.md,125,full,,1,make spec bundle README (component make)
+reference/make-specs/specs/assemble/commands.json,39,full,,0,make spec command inventory (component make)
+reference/make-specs/specs/assemble/component.json,195,full,,4,make spec component architecture account (component make)
+reference/make-specs/specs/assemble/evidence.json,59,full,,2,make spec evidence review record (component make)
+reference/make-specs/specs/assemble/interfaces.json,71,full,,2,make spec interface declarations (component make)
+reference/make-specs/specs/assemble/layout.json,83,full,,0,make spec layout roles (component make)
+reference/make-specs/specs/assemble/reconstruction.json,82,full,,1,make spec reconstruction recipe status (component make)
+reference/make-specs/specs/assemble/services/dispatch/README.md,126,full,,0,dispatch spec bundle README (component make.dispatch)
+reference/make-specs/specs/assemble/services/dispatch/commands.json,40,full,,0,dispatch spec command inventory (component make.dispatch)
+reference/make-specs/specs/assemble/services/dispatch/component.json,180,full,,4,dispatch spec component architecture account (component make.dispatch)
+reference/make-specs/specs/assemble/services/dispatch/evidence.json,46,full,,1,dispatch spec evidence review record (component make.dispatch)
+reference/make-specs/specs/assemble/services/dispatch/interfaces.json,45,full,,0,dispatch spec interface declarations (component make.dispatch)
+reference/make-specs/specs/assemble/services/dispatch/layout.json,52,full,,0,dispatch spec layout roles (component make.dispatch)
+reference/make-specs/specs/assemble/services/dispatch/reconstruction.json,74,full,,0,dispatch spec reconstruction recipe status (component make.dispatch)
+reference/make-specs/specs/assemble/services/dispatch/terms.json,285,full,,0,dispatch spec term definitions (component make.dispatch)
+reference/make-specs/specs/assemble/services/preparation/README.md,125,full,,0,preparation spec bundle README (component make.preparation)
+reference/make-specs/specs/assemble/services/preparation/commands.json,40,full,,0,preparation spec command inventory (component make.preparation)
+reference/make-specs/specs/assemble/services/preparation/component.json,163,full,,6,preparation spec component architecture account (component make.preparation)
+reference/make-specs/specs/assemble/services/preparation/evidence.json,46,full,,0,preparation spec evidence review record (component make.preparation)
+reference/make-specs/specs/assemble/services/preparation/interfaces.json,46,full,,0,preparation spec interface declarations (component make.preparation)
+reference/make-specs/specs/assemble/services/preparation/layout.json,52,full,,0,preparation spec layout roles (component make.preparation)
+reference/make-specs/specs/assemble/services/preparation/reconstruction.json,74,full,,0,preparation spec reconstruction recipe status (component make.preparation)
+reference/make-specs/specs/assemble/services/preparation/terms.json,293,full,,1,preparation spec term definitions (component make.preparation)
+reference/make-specs/specs/assemble/services/review/README.md,129,full,,0,review spec bundle README (component make.review)
+reference/make-specs/specs/assemble/services/review/commands.json,40,full,,0,review spec command inventory (component make.review)
+reference/make-specs/specs/assemble/services/review/component.json,180,full,,4,review spec component architecture account (component make.review)
+reference/make-specs/specs/assemble/services/review/evidence.json,46,full,,1,review spec evidence review record (component make.review)
+reference/make-specs/specs/assemble/services/review/interfaces.json,51,full,,2,review spec interface declarations (component make.review)
+reference/make-specs/specs/assemble/services/review/layout.json,52,full,,0,review spec layout roles (component make.review)
+reference/make-specs/specs/assemble/services/review/reconstruction.json,74,full,,0,review spec reconstruction recipe status (component make.review)
+reference/make-specs/specs/assemble/services/review/terms.json,223,full,,0,review spec term definitions (component make.review)
+reference/make-specs/specs/assemble/terms.json,226,full,,1,make spec term definitions (component make)
+reference/make/README.md,907,full,,10,"MAKE (Assembly System) README: front door, changes, handoff/handback, service interface, request interfaces"
+reference/make/docs/agent-references/basics-make-handoff.md,676,full,,1,agent procedure for carrying a Tasktivity BASICS selection into MAKE
+reference/make/docs/agent-references/issue-package-editing.md,245,full,,2,agent procedure for editorial adjustment of an issue-package item
+reference/make/docs/agent-references/question-refinement.md,346,full,,3,agent procedure for refining a native question as a linked candidate
+reference/make/docs/api.md,332,full,,2,assembly api: versioned make-api/v1 read and Desk action contract
+reference/make/docs/architecture/activity-observation-contract.md,3010,full,,11,"design draft for run activity observation, event envelope and implementation checkpoints"
+reference/make/docs/architecture/scan-purpose-contract-preview.md,2876,full,,3,"scan purpose contract (topics, materiality, geography, baked prompt) for two regional desks"
+reference/make/docs/backlog/27-tracker/README.md,778,full,,5,"tracker rules, status words, themes and session start/finish procedure"
+reference/make/docs/backlog/27-tracker/artifacts.csv,603,full,,4,"register of branches, installs, proposals, data assets and backups"
+reference/make/docs/backlog/27-tracker/decisions.csv,924,full,,8,31 owner decisions with recommendations and answers
+reference/make/docs/backlog/27-tracker/index.csv,83,full,,1,sheet-set index of the tracker CSVs
+reference/make/docs/backlog/27-tracker/items.csv,7852,skimmed,"tool output truncated; text of X-35 tail, X-36 and X-38 start not displayed, rest read",38,"121 work items with status, owner, dependencies and next step"
+reference/make/docs/backlog/27-tracker/log.csv,3603,skimmed,second half read with each long row cut at 600 characters,24,append-only dated work log (100 rows)
+reference/make/docs/backlog/README.md,147,full,,1,note that the tracker is a snapshot copy of the machine-flows source
+reference/make/docs/bay-event-log.md,1814,full,,12,shared Bay append-only event journal and issue-package contract
+reference/make/docs/bay-grouping-guidance.md,531,full,,2,how to group Joins into a regional issue Bay
+reference/make/docs/design.md,272,full,,5,"v0 design notes: creation action, record statuses, overlap with machine-flows"
+reference/make/docs/dispatch-console.md,820,full,,8,"Dispatch console workflow, enrollment, review codes and recovery"
+reference/make/docs/doctor.md,213,full,,2,assembly doctor read-only health check
+reference/make/docs/gaps.md,540,full,,3,"gap register types, commands and rules"
+reference/make/docs/glossary.md,1584,full,,15,pipeline glossary and one-page diagram
+reference/make/docs/handoff-2026-11-12.md,1199,full,,3,"session handoff: data state, what was built, checks and next steps"
+reference/make/docs/handoff-v0.md,532,full,,3,"handoff to and handback from machine-flows, version 0"
+reference/make/docs/issue-item-review-contract.md,865,full,,5,issue item include/exclude/defer and editorial adjustment contract
+reference/make/docs/ledger.md,730,full,,4,"performance ledger tables, commands and budget proposal rule"
+reference/make/docs/local-pipeline.md,1534,full,,10,questions to Dispatch to digest to Join pipeline and strict execution contract
+reference/make/docs/narrative-artifact-contract-draft.md,1628,full,,3,narrative artifact contract draft and Bay record boundaries
+reference/make/docs/native-question-requests.md,716,full,,4,"native question request interface, receipts and recovery"
+reference/make/docs/operator-export.md,581,full,,4,service export projections and artifact indexes for Operator
+reference/make/docs/operator-preparation.md,575,full,,4,Operator preparation request interface and browser workflow
+reference/make/docs/operator-review.md,675,full,,5,account-bound question and bundle review protocol
+reference/make/docs/preparation-bundles.md,1740,full,,12,"Preparation Bundles records, review, library and finalization"
+reference/make/docs/question-adjustment-context.md,687,full,,3,append-only question adjustment context journal
+reference/make/docs/question-bank-hygiene.md,494,full,,2,read-only question-bank hygiene report
+reference/make/docs/regional-routing.md,730,full,,11,"regional news routing, execution approval and return procedure"
+reference/make/docs/research-dissolution.json,1590,skimmed,"156-entry hash list; read the header, owner counts and verification summary, not each entry",1,list of 156 file transfers from na-research with sha256 and a verification summary
+reference/make/docs/returns-console.md,747,full,,3,returned work intake and digest review console contract
+reference/make/docs/service-interface.md,803,full,,1,make-service/v1 JSON read interface and export

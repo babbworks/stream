@@ -1,0 +1,29 @@
+--- a/experiments/v01b-reader/stream01b/kernel.py
++++ b/experiments/v01b-reader/stream01b/kernel.py
+@@ -652,7 +652,9 @@
+                 raise Refusal(602, "retire: the entry is not an open pending or in-progress item")
+             if t.c != c:
+                 raise Refusal(601, "retire: must have the same position as the item it closes")
+-            if not (actor == t.actor or self._is_root(actor) or self._owns(actor, slots["s"], births)):
++            if slots.get("s") != t.slots.get("s"):
++                raise Refusal(601, "retire: the subject must match the item it closes")
++            if not (actor == t.actor or self._is_root(actor) or self._owns(actor, t.slots.get("s"), {})):
+                 raise Refusal(705, "retire: no authority to close this item")
+             self._guard_rights(rec, actor, births)
+             self.sym.update(births)
+--- a/experiments/v01b-reader/tests/test_kernel_full.py
++++ b/experiments/v01b-reader/tests/test_kernel_full.py
+@@ -170,6 +170,13 @@
+         self.ok(may("actor:bob", "book:ops", [14], m="10.00"))               # 5
+         self.refused(705, may("actor:bob", "book:ops", [14], D=1, cites=5, m="10.00", rec="actor:alice"))
+ 
++    def test_no_retiring_anothers_item(self):
++        self.ok(may("actor:alice", "log:t", ["record"]))                                  # 3
++        self.ok(to("book:ops", "book:acme", "50.00", M=1))                                # 4: owner's hold
++        self.refused(601, to("book:alice", "book:acme", "50.00", M=1, retire=4, rec="actor:alice"))
++        self.refused(601, to("book:ops", "book:acme", "50.00", M=1, retire=4, rec="actor:alice"))  # O differs, so the position does
++        self.ok(to("book:ops", "book:acme", "50.00", M=1, retire=4, reason="cancelled"))
++
+     def test_time_cannot_go_backwards(self):
+         self.log.anchor(500)
+         with self.assertRaises(LogError) as e:

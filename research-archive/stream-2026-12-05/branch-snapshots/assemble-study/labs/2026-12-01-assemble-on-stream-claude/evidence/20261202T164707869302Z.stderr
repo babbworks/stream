@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/build_position_enforcement.py", line 58, in <module>
+    assert set(uses) == set(readings), (sorted(uses), sorted(readings))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ([2, 3, 8, 10, 12, 64, 72], [2, 3, 8, 10, 12, 64, 72, 80])

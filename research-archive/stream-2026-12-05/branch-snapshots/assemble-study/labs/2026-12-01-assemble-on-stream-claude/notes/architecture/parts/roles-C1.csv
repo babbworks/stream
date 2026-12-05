@@ -1,0 +1,3 @@
+id,role,scope,powers,limits,established_by,verified_by,source
+ROL-C1-001,reviewer,C-MAKE,review question or composition through native preview and apply,Shared OS account boundary; does not establish individual human identity,enrolled reviewer principal and one-time local pairing,"native OS account, current enrollment, short-lived session and writer checks",reference/make/docs/operator-review.md
+ROL-C1-002,executor,C-MACH C-MAKE-DISPATCH,control authorized local execution,Execution session cannot review questions or finalize or assign Dispatches,executor principal enrollment and local pairing,native session and principal checks,reference/make/docs/dispatch-console.md

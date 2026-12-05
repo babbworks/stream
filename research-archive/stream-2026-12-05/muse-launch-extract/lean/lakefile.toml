@@ -1,0 +1,6 @@
+name = "stream"
+version = "0.1.0"
+defaultTargets = ["Stream"]
+
+[[lean_lib]]
+name = "Stream"

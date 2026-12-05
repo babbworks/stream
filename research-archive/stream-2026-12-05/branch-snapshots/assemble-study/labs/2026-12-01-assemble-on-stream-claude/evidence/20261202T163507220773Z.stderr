@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/r3_publish_ack_test.py", line 52, in <module>
+    assert capture.pos == 64, f'expected CAPTURE c64, got c{capture.pos}'
+           ^^^^^^^^^^^^^^^^^
+AssertionError: expected CAPTURE c64, got c5

@@ -1,0 +1,23 @@
+{
+  "id": "2026-12-05-initialization-synthesis-and-session-robotics-codex",
+  "title": "Initialization synthesis and session robotics",
+  "question": "How do the initialization lineage, contextual coordinates, and session-scoped robotics proposals build on the earlier Stream lab?",
+  "author": "codex",
+  "created": "2026-12-05",
+  "kind": "changes",
+  "base": {
+    "commit": "f969a1ca25a72d06f855b4681d351f447f867b3f",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "section:relativity-of-data",
+      "how": "uses"
+    },
+    {
+      "ref": "section:relations-and-matrix",
+      "how": "uses"
+    }
+  ]
+}

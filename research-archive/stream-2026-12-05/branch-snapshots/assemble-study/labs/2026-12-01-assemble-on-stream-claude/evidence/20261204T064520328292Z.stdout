@@ -1,0 +1,120 @@
+{
+  "experiment": "make-join-stage-contract-001",
+  "make_source_commit": "f670eb493f848a8aa4b121b7f294b97a4cc2cc9c",
+  "valid_case": {
+    "staged": true,
+    "replay_returns_same_bay": true,
+    "receipt_state": "staged; owner merge/publication still required",
+    "output_hashes_cover_entities_csv": true,
+    "synthetic_only": true
+  },
+  "refusals": [
+    {
+      "case": "wrong-destination",
+      "refused": true,
+      "error": "exact Join proposal must be accepted",
+      "bay_created": false
+    },
+    {
+      "case": "wrong-review-hash",
+      "refused": true,
+      "error": "exact Join proposal must be accepted",
+      "bay_created": false
+    },
+    {
+      "case": "tampered-proposal",
+      "refused": true,
+      "error": "hash changed or missing: changes.json",
+      "bay_created": false
+    },
+    {
+      "case": "wrong-dispatch-lineage",
+      "refused": true,
+      "error": "authorization lineage differs from proposal",
+      "bay_created": false
+    },
+    {
+      "case": "bad-proposed-output-hash",
+      "refused": true,
+      "error": "proposed rows differ from their hash",
+      "bay_created": false
+    }
+  ],
+  "stream_to_make_candidate_bridge": [
+    {
+      "case": "valid",
+      "reader_accepted_all": true,
+      "coordinates": {
+        "claim": 10,
+        "baseline_claim": 10,
+        "stage_grant": 12,
+        "stage": 80
+      },
+      "candidate_pack": "accepted",
+      "service_stage": "applied",
+      "receipt_sha256": "f9c7bbb26693464ff4bb12e908fe033673ea71d6dd81a90670e5d02d63b5acd2",
+      "c80_state": "pending",
+      "receipt_lineage_matches_stream_join": true
+    },
+    {
+      "case": "wrong-action",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "c12 does not grant action 80 to Join at the exact stage boundary",
+      "service_stage_called": false,
+      "bay_created": false
+    },
+    {
+      "case": "wrong-grant-boundary",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "c12 does not grant action 80 to Join at the exact stage boundary",
+      "service_stage_called": false,
+      "bay_created": false
+    },
+    {
+      "case": "wrong-join-subject",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "c80 does not stage the exact reviewed Join under its exact grant",
+      "service_stage_called": false,
+      "bay_created": false
+    },
+    {
+      "case": "wrong-reviewer",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "Stream reviewer differs from native Join reviewer",
+      "service_stage_called": false,
+      "bay_created": false
+    },
+    {
+      "case": "wrong-proposal-review-hash",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "proposal review is not bound to exact authorized proposal hash",
+      "service_stage_called": false,
+      "bay_created": false
+    },
+    {
+      "case": "wrong-baseline-review-hash",
+      "reader_accepted_all": true,
+      "candidate_pack": "refused",
+      "enforcement_layer": "candidate Genero Pack",
+      "reason": "baseline review is not bound to the exact expected baseline",
+      "service_stage_called": false,
+      "bay_created": false
+    }
+  ],
+  "limits": [
+    "All actors, IDs, bytes, CSV rows, and directories are synthetic and disposable.",
+    "No real research data, Store, reviewer session, production bay, or publication was used.",
+    "Stream v0.1b Reader and MAKE stage service ran; the candidate Pack guard is test-only and is not production software.",
+    "No Stream-to-MAKE adapter exists in the inspected source; this test supplies a candidate contract but does not integrate deployed systems."
+  ]
+}

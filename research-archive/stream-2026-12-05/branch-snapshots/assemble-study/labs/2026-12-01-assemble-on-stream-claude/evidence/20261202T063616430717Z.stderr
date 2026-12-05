@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "$WORKTREE_ROOT/stream-lab--2026-12-01-assemble-on-stream-claude/experiments/assemble-map/traces/build_matrix.py", line 14, in <module>
+    assert sum(len(v) for v in positions.values()) == 128  # one six-facet coordinate per cell
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

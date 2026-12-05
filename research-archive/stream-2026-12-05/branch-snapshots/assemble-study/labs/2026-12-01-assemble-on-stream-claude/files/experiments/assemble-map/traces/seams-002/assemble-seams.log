@@ -1,0 +1,12 @@
+STREAM/1 kernel=sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708
+AGAAA {"genesis":{"clock":"system","log":"log:assemble-seams-001","policy":"sha256:fdf6235879d7e60b4f8a3053140fe45b8cff4b17c37bf26a8cb9603f4b95fc43","roots":["actor:owner"],"seed":"sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708","time-unit":"1s","tz":"UTC"},"rec":"actor:owner"}
+STREAM/1 time t=1000000
+AnoAA {"m":"baseline-b","o":"thing:hash","rec":"actor:owner","s":"store:baseline"}
+AnoAA {"m":{"baseline":"baseline-a","decision":"accept"},"o":"thing:review","rec":"actor:owner","s":"join:j1"}
+AnoAA {"m":"proposed","o":"thing:decision","rec":"actor:owner","s":"join:j2"}
+DHwAA {"k":["record"],"o":"log:assemble-seams-001","rec":"actor:owner","s":"actor:worker"}
+STREAM/1 refused pos=6 digest=57af4653816beb2e561f0b29caac294302910e06048113da57a4c9cd53ca8993 code=705
+SnoAA {"m":"accepted","o":"thing:decision","rec":"actor:worker","s":"join:j2","src":"principal:worker-source"}
+Bn4AA {"k":"unit:credit","m":"100","o":"book:available","rec":"actor:owner","s":"outside:budget"}
+Bn4AA {"k":"unit:credit","m":"10","o":"book:spent","reason":"same-request","rec":"actor:owner","s":"book:available"}
+Bn4AA {"k":"unit:credit","m":"10","o":"book:spent","reason":"same-request","rec":"actor:owner","s":"book:available"}

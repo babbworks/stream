@@ -1,0 +1,226 @@
+{
+  "experiment": "join-promotion-genesis-001",
+  "rows": [
+    {
+      "label": "delegate-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 2,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "delegate-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 3,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "store-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 4,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "adapter-records-for-store",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 5,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "scoped-promotion-grant",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 6,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "prior-standing",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 7,
+      "c": 2,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 0
+      }
+    },
+    {
+      "label": "join-membership",
+      "accepted": false,
+      "code": 705,
+      "reason": "service:store has no authority over boundary:store-production",
+      "position": 8,
+      "c": null
+    },
+    {
+      "label": "supersede-standing",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 9,
+      "c": 3,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 1
+      }
+    }
+  ],
+  "probe_authority": "('ok', {'pos': 6, 'holder': 'service:store', 'over': 'boundary:store-production', 'actions': [3, 72], 'limit': None, 'uses': None, 'valid': None, 'granter': 'principal:reviewer', 'parent': None, 'live': True})",
+  "live_grants": [
+    {
+      "pos": 2,
+      "holder": "service:genero-adapter",
+      "over": "boundary:genero-test",
+      "actions": [
+        "record"
+      ],
+      "limit": null,
+      "uses": null,
+      "valid": null,
+      "granter": "principal:reviewer",
+      "parent": null,
+      "live": true
+    },
+    {
+      "pos": 3,
+      "holder": "service:genero-adapter",
+      "over": "principal:reviewer",
+      "actions": [
+        "record"
+      ],
+      "limit": null,
+      "uses": null,
+      "valid": null,
+      "granter": "principal:reviewer",
+      "parent": null,
+      "live": true
+    },
+    {
+      "pos": 4,
+      "holder": "service:store",
+      "over": "boundary:genero-test",
+      "actions": [
+        "record"
+      ],
+      "limit": null,
+      "uses": null,
+      "valid": null,
+      "granter": "principal:reviewer",
+      "parent": null,
+      "live": true
+    },
+    {
+      "pos": 5,
+      "holder": "service:genero-adapter",
+      "over": "service:store",
+      "actions": [
+        "record"
+      ],
+      "limit": null,
+      "uses": null,
+      "valid": null,
+      "granter": "service:store",
+      "parent": null,
+      "live": true
+    },
+    {
+      "pos": 6,
+      "holder": "service:store",
+      "over": "boundary:store-production",
+      "actions": [
+        3,
+        72
+      ],
+      "limit": null,
+      "uses": null,
+      "valid": null,
+      "granter": "principal:reviewer",
+      "parent": null,
+      "live": true
+    }
+  ],
+  "all_records_accepted": false,
+  "header_natures": {
+    "12": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "other",
+      "R": 2,
+      "D": 0
+    },
+    "2": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "self",
+      "R": 1,
+      "D": 0
+    },
+    "3": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "self",
+      "R": 1,
+      "D": 1
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/join_promotion_batch_test.py", line 303, in <module>
+    assert all(row["roles"]["s"] == row["subject"] for row in all_rows)
+AssertionError

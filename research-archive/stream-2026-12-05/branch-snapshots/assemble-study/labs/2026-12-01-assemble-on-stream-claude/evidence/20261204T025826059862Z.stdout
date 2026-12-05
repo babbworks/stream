@@ -1,0 +1,249 @@
+{
+  "cases": [
+    {
+      "case": "c66 without source",
+      "result": "refuse: c66 world nature requires a named source"
+    },
+    {
+      "case": "c2 before arrival",
+      "result": "refuse: c2 requires a captured return for this Dispatch"
+    },
+    {
+      "case": "c66 without created identity",
+      "result": "refuse: c66 requires the Digest identity created at c2"
+    },
+    {
+      "case": "c64 changed return on same attempt",
+      "result": "refuse: arrival changed on same Dispatch attempt"
+    },
+    {
+      "case": "c66 source differs from arrival",
+      "result": "refuse: c66 source differs from the captured arrival"
+    },
+    {
+      "case": "c66 under non-owner actor",
+      "result": "refuse: c66 self nature requires actor to own the Digest subject"
+    },
+    {
+      "case": "c66 changed bytes on same attempt",
+      "result": "refuse: immutable Digest manifest changed; create a new attempt"
+    },
+    {
+      "case": "c10 self-review",
+      "result": "refuse: c10 other nature forbids self-review"
+    },
+    {
+      "case": "c10 forged for actor",
+      "result": "refuse: for must equal the authenticated reviewer principal"
+    },
+    {
+      "case": "c10 changed manifest hash",
+      "result": "refuse: review must cite the exact immutable Digest manifest"
+    },
+    {
+      "case": "c10 without 706",
+      "result": "refuse: 706 record-for grant is required for this reviewer"
+    },
+    {
+      "case": "c10 without 709",
+      "result": "refuse: 709 log-write grant is required for this log"
+    },
+    {
+      "case": "c64 captures return without creating Digest identity",
+      "result": "accept; c2 is a separate identity-creation step"
+    },
+    {
+      "case": "c2 creates MAKE-owned Digest identity",
+      "result": "accept"
+    },
+    {
+      "case": "c66 writes immutable source-backed Digest hash",
+      "result": "accept"
+    },
+    {
+      "case": "c10 reviews exact Digest as a different actor",
+      "result": "accept"
+    },
+    {
+      "case": "selected worker source field",
+      "result": "present from frozen Dispatch; actual worker/tool authentication is not established"
+    }
+  ],
+  "experiment": "digest-identity-journal-composition-001",
+  "make_source_contract": {
+    "receive": "profile creates/uses one Digest identity per Dispatch attempt; immutable manifest is written and its hash bound",
+    "replay": "same input returns the same Digest; changed input on that attempt is refused",
+    "review": "decision binds reviewed_sha256; terminal review is immutable",
+    "source_authentication": "verify_result checks Dispatch binding and file hashes, not actual worker identity"
+  },
+  "positions": {
+    "10": {
+      "name": "ATTEST",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "is",
+        "into"
+      ]
+    },
+    "2": {
+      "name": "CREATE",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "self",
+        "is",
+        "into"
+      ]
+    },
+    "66": {
+      "name": "JOURNAL",
+      "nature": [
+        "world",
+        "sign",
+        "fact",
+        "self",
+        "is",
+        "into"
+      ]
+    }
+  },
+  "status": "source-grounded synthetic candidate composition; not owner-adopted",
+  "trace": [
+    {
+      "effect": "declarations only; no activation or writer rights",
+      "position": "unassigned",
+      "step": "BIND declarations"
+    },
+    {
+      "action": "append",
+      "active": true,
+      "actor": "principal:stream-root",
+      "c": 12,
+      "holder": "service:make-writer@deb",
+      "id": "setup:709",
+      "kind": "709",
+      "name": "GRANT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "may",
+        "into"
+      ],
+      "phase": "instant (proposed)",
+      "rec": "principal:stream-root",
+      "scope": "log:genero-main",
+      "subject": "service:make-writer@deb",
+      "subject_owner": "service:make-writer@deb"
+    },
+    {
+      "action": "record",
+      "active": true,
+      "actor": "principal:stream-root",
+      "c": 12,
+      "holder": "service:make-writer@deb",
+      "id": "setup:706",
+      "kind": "706",
+      "name": "GRANT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "may",
+        "into"
+      ],
+      "phase": "instant (proposed)",
+      "rec": "principal:stream-root",
+      "scope": "unix:deb:4242:reviewer",
+      "subject": "service:make-writer@deb",
+      "subject_owner": "service:make-writer@deb"
+    },
+    {
+      "actor": "service:make-writer@deb",
+      "artifact_sha256": "sha256:2b27afdd1a9a5ccd0fce4ec791f9bc1c85a3c43e264c5c5d549c72edd973133b",
+      "boundary": "boundary:make-intake",
+      "c": 64,
+      "name": "CAPTURE",
+      "nature": [
+        "world",
+        "sign",
+        "fact",
+        "self",
+        "in",
+        "into"
+      ],
+      "phase": "instant (proposed)",
+      "rec": "service:make-writer@deb",
+      "source_authentication": "not established by MAKE receive",
+      "src": "agent:researcher",
+      "subject": "arrival:dispatch:001",
+      "subject_owner": "service:make-writer@deb"
+    },
+    {
+      "actor": "service:make-writer@deb",
+      "c": 2,
+      "dispatch": "dispatch:001",
+      "name": "CREATE",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "self",
+        "is",
+        "into"
+      ],
+      "phase": "instant (proposed)",
+      "rec": "service:make-writer@deb",
+      "src": null,
+      "subject": "digest:dispatch-001",
+      "subject_owner": "service:make-writer@deb"
+    },
+    {
+      "actor": "service:make-writer@deb",
+      "c": 66,
+      "evidence": "sha256:2b27afdd1a9a5ccd0fce4ec791f9bc1c85a3c43e264c5c5d549c72edd973133b",
+      "name": "JOURNAL",
+      "nature": [
+        "world",
+        "sign",
+        "fact",
+        "self",
+        "is",
+        "into"
+      ],
+      "phase": "instant (proposed)",
+      "property": "manifest_sha256",
+      "rec": "service:make-writer@deb",
+      "src": "agent:researcher",
+      "src_authentication": "not established by MAKE receive",
+      "subject": "digest:dispatch-001",
+      "subject_owner": "service:make-writer@deb",
+      "value": "sha256:f6769d3cfb69369b224e2b51c00f5685cd66b73e58f04f67a0c98bb65ba16cf4"
+    },
+    {
+      "actor": "unix:deb:4242:reviewer",
+      "c": 10,
+      "for": "unix:deb:4242:reviewer",
+      "name": "ATTEST",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "is",
+        "into"
+      ],
+      "phase": "instant (proposed)",
+      "rec": "service:make-writer@deb",
+      "reviewed_sha256": "sha256:f6769d3cfb69369b224e2b51c00f5685cd66b73e58f04f67a0c98bb65ba16cf4",
+      "subject": "digest:dispatch-001",
+      "subject_owner": "service:make-writer@deb"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+fix_id,batch,commit,rule,codes,test,in_spec_at_fix,spec_home_on_main,revised_by
+RA-1.1,RA-1,eeede0e,Granting needs authority over the object granted over; the holder (O=0 self-grant) no longer skips the check,705 707,test_no_self_grant_over_anothers_book,no,5.6.1 item 1,
+RA-1.2,RA-1,eeede0e,Putting a member into a boundary needs authority over that boundary even when the member is the recorder's own,705,test_no_joining_anothers_boundary,no,5.6.1 item 3,
+RA-1.3,RA-1,eeede0e,Revoking a grant needs the granter or the owner or a root,705,test_only_granter_owner_or_root_revokes,no,5.6.1 item 4,RA-3.3
+RA-1.4,RA-1,eeede0e,A time anchor may not be earlier than the log's current time,203,test_time_cannot_go_backwards,no,2.1 time rules; log error 203,
+RA-1.5,RA-1,eeede0e,A grant with a validity window is not live until the log knows the time,705,test_window_needs_time,no,2.1 time rules,
+RA-1.6,RA-1,eeede0e,The O-flips-when-the-other-party-records rule applies to settlements only (it blocked legitimate revocations),601,none (vectors only),no,5.6.1 closing sentence,
+RA-2.1,RA-2,8fef512,retire: the subject must match the item it closes and authority is checked against that item,601,test_no_retiring_anothers_item,no,5 Retire bullet,
+RA-3.1,RA-3,0497466,A continuation (undo or settle) names the same s o k as the entry it cites,601,test_undo_must_match_the_cited_entry,no,5.6.1 item 6,
+RA-3.2,RA-3,0497466,A settlement posts the held amount,601,test_settle_must_match_the_hold,no,5.6.1 item 6,
+RA-3.3,RA-3,0497466,Revoking checks authority against the revoked grant's object (not the revoke entry's own o),705,test_only_granter_owner_or_root_revokes,no,5.6.1 item 4,
+RA-3.4,RA-3,0497466,Reversing a transfer needs authority over the book the money leaves,705,test_reversing_needs_authority_over_the_debited_book,no,5.6.1 item 5,
+RA-3.5,RA-3,0497466,Only a root may declare an issuer,705,test_only_root_declares_issuer,no,5.6.1 item 7,
+RA-3.6,RA-3,0497466,Re-granting needs the grant action (12 or 'grant') and is capped by the parent's remaining uses and its validity window,707,test_regrant_needs_delegation_and_is_capped,"partial: 'a grant never exceeds its granter' (spec 5.4, the may row); no uses or validity cap or grant action",5.6.1 item 2,
+RA-3.7,RA-3,0497466,uses must be a positive whole number and valid must be {from until} in whole seconds,704,test_regrant_needs_delegation_and_is_capped,no,5.6.1 item 2,
+RA-3.8,RA-3,6dccb78,Test-only: the reversal-authority test let Alice own book:acme so the kernel was right and the test was wrong; setup corrected,,test_reversing_needs_authority_over_the_debited_book,n/a,n/a,
+RA-4.1,RA-4,39728db,A reversal paid for by a grant spends one of its uses,705,test_reversal_under_a_grant_spends_a_use,no,5.6.1 item 5,
+RA-4.2,RA-4,39728db,Re-granting carves the child's uses out of the parent so delegation cannot multiply uses,705,test_regrant_needs_delegation_and_is_capped (extended),no,5.6.1 item 2,

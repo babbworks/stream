@@ -1,0 +1,437 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stream initialization | working white paper</title><style>
+:root{--ink:#172b3b;--sub:#496071;--navy:#112c40;--teal:#087d79;--mint:#d9efeb;--gold:#dfad51;--paper:#fff;--bg:#f2f5f3;--line:#dbe4e2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{background:var(--navy);color:#fff;padding:16px 5vw;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:800;letter-spacing:.12em;font-size:13px}.top small{color:#b9d8d5}.layout{max-width:1560px;margin:auto;display:grid;grid-template-columns:235px minmax(0,1fr);gap:34px;padding:30px 5vw 70px}
+aside{position:sticky;top:20px;align-self:start}aside h2{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin:0 0 12px}aside a{display:block;text-decoration:none;color:var(--sub);padding:7px 10px;border-left:2px solid transparent;font-size:14px}aside a span{color:#90a7a7;margin-right:10px;font-size:11px}aside a.active{color:var(--teal);border-color:var(--teal);font-weight:700;background:#e3f1ee}main{min-width:0}.intro{padding:15px 0 20px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}.intro h1{font-size:clamp(30px,5vw,58px);line-height:1.08;letter-spacing:-.04em;margin:8px 0 12px}.intro p{max-width:760px;color:var(--sub);margin:0}.controls{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}.tab{background:white;border:1px solid #c9d9d6;border-radius:30px;color:#355461;padding:8px 13px;cursor:pointer;font-size:13px;font-weight:650}.tab.active{background:var(--teal);border-color:var(--teal);color:#fff}.tab:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.paper{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 9px 35px #1737380b;overflow:hidden}.panel{padding:clamp(22px,4vw,54px);border-bottom:1px solid var(--line)}.panel:last-child{border-bottom:0}.panel[hidden]{display:none}.panel h1{font-size:clamp(26px,3.5vw,42px);line-height:1.15;letter-spacing:-.03em;margin:0 0 20px}.panel h2{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.025em;margin:0 0 20px}.panel h3{font-size:20px;margin-top:35px}.panel p{max-width:830px}.panel a{color:#087d79;overflow-wrap:anywhere}blockquote{background:#eaf5f2;border-left:4px solid var(--teal);margin:24px 0;padding:8px 20px;border-radius:0 8px 8px 0}pre{background:#102b3b;color:#e7f9f3;padding:20px 22px;border-left:4px solid #42b8a3;border-radius:5px;line-height:1.55;overflow-x:auto;font-size:13px;white-space:pre;font-family:ui-monospace,"DejaVu Sans Mono",monospace}code{font-family:ui-monospace,"DejaVu Sans Mono",monospace;background:#edf4f2;color:#155b59;padding:.08em .25em;border-radius:3px;font-size:.88em}pre code{background:none;color:inherit;padding:0;font-size:inherit}table{border-collapse:collapse;margin:20px 0;width:100%;font-size:14px;line-height:1.45;display:block;overflow-x:auto}th{background:#e3efec;color:#183c3f;text-align:left}th,td{padding:11px 12px;border:1px solid #d8e5e1;vertical-align:top}tr:nth-child(even) td{background:#f7faf8}li{margin:7px 0}.footer{color:var(--sub);font-size:13px;padding:20px 2px}.chip{display:inline-block;background:#fff1d5;color:#7e5410;border-radius:4px;font-size:11px;font-weight:800;padding:3px 7px}
+@media(max-width:800px){.layout{display:block;padding:22px 16px 50px}aside{position:static;margin-bottom:18px}aside nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:4px}aside a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent}aside a.active{border-bottom-color:var(--teal)}aside h2{margin-bottom:5px}.top{padding:14px 16px}.top small{display:none}.controls{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.tab{white-space:nowrap;flex:none}.panel{padding:24px 20px}pre{font-size:12px}}
+@page{size:A4;margin:18mm 17mm 19mm;@bottom-center{content:"STREAM · WORKING DRAFT  |  " counter(page);font:8pt sans-serif;color:#647d80}}@media print{body{background:white;font:10pt/1.48 "DejaVu Sans",sans-serif}.top,.intro,.controls,aside,.footer{display:none!important}.layout{display:block;padding:0;margin:0;max-width:none}.paper{box-shadow:none;border:0;border-radius:0;overflow:visible}.panel,.panel[hidden]{display:block!important;padding:0;border:0;break-before:page}.panel:first-child{break-before:auto}.panel h1{font-size:24pt}.panel h2{font-size:19pt;break-after:avoid}.panel h3{font-size:13pt;break-after:avoid}pre{white-space:pre-wrap;overflow:visible;font-size:8pt;break-inside:avoid;background:#edf5f2!important;color:#163532!important;border:1px solid #bed8d1;border-left:4px solid #087d79;print-color-adjust:exact}pre code{color:#163532!important}table{display:table;overflow:visible;font-size:8pt;break-inside:auto}tr{break-inside:avoid}th,td{padding:5pt}blockquote{break-inside:avoid}a{color:#065f5b!important;overflow-wrap:anywhere}}
+</style></head><body><header class="top"><div class="brand">STREAM / RESEARCH</div><small>INITIALIZATION LINEAGE · WORKING DRAFT · 05 DEC 2026</small></header><div class="layout"><aside><h2>Navigate the paper</h2><nav aria-label="Paper sections"><a href="#section-0" data-target="0"><span>00</span>Overview</a><a href="#section-1" data-target="1"><span>01</span>Abstract</a><a href="#section-2" data-target="2"><span>02</span>Scope</a><a href="#section-3" data-target="3"><span>03</span>Origin</a><a href="#section-4" data-target="4"><span>04</span>Relations</a><a href="#section-5" data-target="5"><span>05</span>Operators &amp; baskets</a><a href="#section-6" data-target="6"><span>06</span>Encoding</a><a href="#section-7" data-target="7"><span>07</span>Fact &amp; possible</a><a href="#section-8" data-target="8"><span>08</span>Frame &amp; world</a><a href="#section-9" data-target="9"><span>09</span>Frontier</a><a href="#section-10" data-target="10"><span>10</span>Context construction</a><a href="#section-11" data-target="11"><span>11</span>Appendix A</a><a href="#section-12" data-target="12"><span>12</span>Sources</a><a href="#section-13" data-target="13"><span>13</span>Master formula</a></nav></aside><main><div class="intro"><div class="eyebrow">Research paper · 01</div><h1>From distinction<br>to recordable system.</h1><p>A continuous mathematical path through crossing, relation positions, acts, claim modes, and the frame/world question—with competing paths kept visible.</p></div><div class="controls" aria-label="Choose a section"><button type="button" class="tab" data-target="0" aria-controls="section-0">Overview</button><button type="button" class="tab" data-target="1" aria-controls="section-1">Abstract</button><button type="button" class="tab" data-target="2" aria-controls="section-2">Scope</button><button type="button" class="tab" data-target="3" aria-controls="section-3">Origin</button><button type="button" class="tab" data-target="4" aria-controls="section-4">Relations</button><button type="button" class="tab" data-target="5" aria-controls="section-5">Operators &amp; baskets</button><button type="button" class="tab" data-target="6" aria-controls="section-6">Encoding</button><button type="button" class="tab" data-target="7" aria-controls="section-7">Fact &amp; possible</button><button type="button" class="tab" data-target="8" aria-controls="section-8">Frame &amp; world</button><button type="button" class="tab" data-target="9" aria-controls="section-9">Frontier</button><button type="button" class="tab" data-target="10" aria-controls="section-10">Context construction</button><button type="button" class="tab" data-target="11" aria-controls="section-11">Appendix A</button><button type="button" class="tab" data-target="12" aria-controls="section-12">Sources</button><button type="button" class="tab" data-target="13" aria-controls="section-13">Master formula</button></div><article class="paper"><section class="panel" id="section-0" data-index="0"><h1 id="stream-initialization-from-a-first-distinction-to-a-recordable-system">Stream initialization: from a first distinction to a recordable system</h1>
+<p><strong>Working white-paper draft | 5 December 2026</strong><br />
+<strong>Scope:</strong> a candidate mathematical lineage, from a first distinction through frame/world, with competing paths and the work remaining before a first arbitrary entry.</p>
+<p>Stream begins with a question: how little must be given before a system can begin to distinguish, relate, and act? The intention is to start with the fewest assumptions and operations that can do useful work, make each one visible, and follow their consequences as carefully as possible. A starting point is not claimed to be absolute nothing; it is a compact, explicit contract from which a reader can calculate.</p>
+<p>From that beginning, the project seeks relationships that can themselves be related and reused. A distinction can become an input to another operation; a result can become a reference; a sequence of operations can form a pattern available to later calculations. Baskets and auxiliary formulas carry selected results along competing and complementary paths, allowing the construction to grow while keeping its dependencies inspectable.</p>
+<p>The destination is a system that can <strong>record what it knows and serve as an operational setting for action</strong>: one in which membership, identity, capability, directed change, and their contexts can be expressed in compact forms and evaluated under explicit rules. A log and reconstructible views may preserve the system's relationships; a kernel and reader may use them to interpret, check, and process new entries. The work aims to make the same foundational structure useful both in bringing the system into being and in its continuing operation.</p>
+<p>This paper presents the strongest continuous candidate path developed so far, together with its alternatives and the questions that remain. Its purpose is to make the unfolding tangible enough to examine on a whiteboard, test in code, revise when evidence demands it, and eventually specify with precision.</p>
+<blockquote>
+<p><strong>Reading key.</strong> GIVEN identifies a premise or selected rule. CALCULATED follows inside the stated model. INTERPRETED assigns a role or label. RECORDED means information has been retained in a representation. OPEN identifies an unresolved bridge. A worked result is not an owner-approved kernel law.</p>
+</blockquote></section><section class="panel" id="section-1" data-index="1"><h2 id="abstract">Abstract</h2>
+<p>Stream seeks a compact way to express relationships, operations, and their consequences in a system. This draft follows one coherent research path: a binary distinction is crossed; results are compared with selected references; four relation positions are formed; each position is paired with an act direction; claims about acts are distinguished; and the relationship between a modeled effect and a record is opened for analysis. The resulting calculations offer candidates for a reusable kernel, compact coordinates, and reconstructible views.</p>
+<p>The path combines exact finite arithmetic with explicit design choices. Its principal achievement is not a finished derivation of every Stream meaning. It is an inspectable chain: at each stage we can state the inputs, the operation, the result, what must be carried, and where alternatives compete. It also exposes where a compact address needs additional context, and where a proposed effect needs a concrete state and rule. The practical destination is an initialization contract that makes a first arbitrary log entry possible; that contract is not yet complete.</p></section><section class="panel" id="section-2" data-index="2"><h2 id="1-the-objective-and-the-boundary-of-the-model">1. The objective and the boundary of the model</h2>
+<p>The intended reader is a designer tracing initialization at whiteboard scale and later translating the account into a kernel and reader. The running example is deliberately small: two values, <code>0</code> and <code>1</code>. They are modeled states, not a claim that a physical machine starts with no state. A mark may be interpreted as a distinction; a physical boundary, container, metric space, clock, log, or English word is not required by the arithmetic below.</p>
+<p>The chain distinguishes an available rule, a performed application, its result, an inspectable expression, and a retained record. Some operations can be derived or reconstructed under chosen assumptions; other inputs and laws must be specified. Implementations require a physical carrier and working state. This exploration does not establish computation without memory or a guarantee of erasure.</p>
+<h3 id="lineage-map">Lineage map</h3>
+<pre><code class="language-text">GIVEN:  B={0,1}, start 0, X(x)=1-x, equality, ordered roles
+         │
+         ├── X(0)=1 ── X(1)=0 ──&gt; return to start
+         │              │
+         ├── first origin/destination as two references
+         │              │
+         └── compare each destination with each reference
+                        ↓
+            four positions (d,q), candidate labels
+                        ↓
+       four relations × two candidate act directions = eight
+                        ↓
+       eight acts × two claim modes = sixteen
+                        ↓
+       frame/world coordinate = candidate thirty-two positions
+                        ↓
+       sign/substance, self/other and subsequent contracts: OPEN
+</code></pre>
+<p>At each arrow, the count and the behavior are different questions. A product can enumerate positions without proving that every position is a useful independent operator.</p></section><section class="panel" id="section-3" data-index="3"><h2 id="2-first-distinction-crossing-and-return">2. First distinction, crossing, and return</h2>
+<p><strong>Given (binary witness).</strong> Let <code>B={0,1}</code>, <code>S0=0</code>, and define crossing by <code>X(x)=1-x</code>. This rule is selected for the witness; it is not forced by the mere existence of a distinction.</p>
+<pre><code class="language-text">┌─ FIRST TRANSITION ─────────────────────┐
+│ S0 = 0                                 │
+│ S1 := X(S0) = 1 - 0 = 1               │
+│ 0 ───────── X ─────────&gt; 1            │
+└────────────────────────────────────────┘
+
+┌─ SECOND TRANSITION ────────────────────┐
+│ S2 := X(S1) = 1 - 1 = 0               │
+│ 1 ───────── X ─────────&gt; 0            │
+│ S2 = S0 as values                      │
+└────────────────────────────────────────┘
+</code></pre>
+<p>The ordered sequence makes change and return available in the model. <code>S0</code> and <code>S2</code> have equal values but occupy different sequence positions. The equality does not retain an occurrence history by itself. The first crossing can be investigated as an <code>in</code>-like arrival, while the ordered arrow also has a <code>to</code>-like destination role; whether either interpretation becomes an operator is open.</p>
+<blockquote>
+<p><strong>Research lineage · George Spencer-Brown, <em>Laws of Form</em> (1969).</strong> The earlier Stream lab explicitly identifies this work as a source for its mark, calling, crossing, and re-entry vocabulary. Spencer-Brown begins from distinction and develops a calculus of forms. Our binary witness is an exploratory model; its equivalence to that calculus has not been established. <strong>Status:</strong> direct lineage recorded in the lab; when it first entered the owner's thinking remains open. Sources: <a href="https://sites.ufpe.br/wp-content/uploads/sites/49/2021/10/Ciber-3a-29-out.-Spencer-Brown-Laws-of-Form.pdf#page=25"><em>Laws of Form</em>, first chapter and initial laws</a>; Muse lineage register L-010.</p>
+<p><strong>Research comparison · Charles Sanders Peirce, existential graphs.</strong> Peirce's graphical logic uses a sheet of assertion and cuts in a formal logical system. The earlier lineage assessment considered this a significant comparison for Stream's early distinctions. A Peircean cut has defined logical meaning; it should not be equated automatically with our crossing rule. <strong>Status:</strong> retrospective comparison, prior influence unconfirmed. Source: <a href="https://plato.stanford.edu/entries/peirce-logic/">Stanford Encyclopedia of Philosophy, “Peirce's Deductive Logic”</a>; Muse lineage register L-012.</p>
+<p><strong>Research previously reviewed · Zundel, la Cour, and Dragsdahl Lauritzen.</strong> Their chapter “Spencer Brown's Paradox” examines distinction and re-entry in an organizational and philosophical setting. The existing Stream review uses it to investigate broader implications while distinguishing that interpretive reading from a formal kernel proof. <strong>Status:</strong> previously reviewed and discussed; the chapter is an interpretation, not an adopted calculus. Sources: <a href="https://doi.org/10.1108/S0733-558X2021000073b010">published chapter record</a> and the local <a href="https://github.com/babbworks/stream/blob/main/docs/creation/review/06-spencer-browns-paradox-and-stream.md">Stream review</a>.</p>
+</blockquote>
+<p><strong>Competing and complementary paths.</strong> The first identifiable referent may be the result, the occurrence, or a transition with input, operation, and result as aspects. A mark that maps both inputs to <code>1</code> is an alternative idempotent operation: <code>mark(0)=1</code>, <code>mark(1)=1</code>. It differs from the toggling crossing <code>X</code>. The spatial picture of two sides or a tour can guide interpretation, without adding physical space as a premise.</p></section><section class="panel" id="section-4" data-index="4"><h2 id="3-references-comparison-and-the-first-four-positions">3. References, comparison, and the first four positions</h2>
+<p>Define the origin and destination of the first crossing as references: <code>rO:=S0=0</code> and <code>rD:=S1=1</code>. The assignment <code>:=</code> selects a role; the values come from the transition. Let <code>eq(a,b)</code> return <code>1</code> if <code>a=b</code>, otherwise <code>0</code>.</p>
+<pre><code class="language-text">┌─ COMPARISON LINEAGE ──────────────────────────────────┐
+│ X(0)=1; compare 1 to rO=0: eq(1,0)=0                 │
+│ X(0)=1; compare 1 to rD=1: eq(1,1)=1                 │
+│ X(1)=0; compare 0 to rO=0: eq(0,0)=1                 │
+│ X(1)=0; compare 0 to rD=1: eq(0,1)=0                 │
+└───────────────────────────────────────────────────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Crossing</th>
+<th style="text-align: right;">First origin <code>rO=0</code></th>
+<th style="text-align: right;">First destination <code>rD=1</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0 -&gt; 1</code></td>
+<td style="text-align: right;"><code>0</code></td>
+<td style="text-align: right;"><code>1</code></td>
+</tr>
+<tr>
+<td><code>1 -&gt; 0</code></td>
+<td style="text-align: right;"><code>1</code></td>
+<td style="text-align: right;"><code>0</code></td>
+</tr>
+</tbody>
+</table>
+<p>The four positions come from two crossings crossed with two selected reference roles. They are not four distinct comparison values. If the reference remains fixed at <code>1</code>, only two of the four input cases are reached. Equality reports a relationship between supplied values; it does not itself prove that a physical event happened.</p>
+<p>Write <code>d</code> for the crossing start, <code>r</code> for the reference, <code>after=1-d</code>, and <code>q=[after=r]</code>. In this binary witness <code>q=d XOR r</code>. The map <code>(d,r) -&gt; (d,q)</code> is reversible because <code>r=d XOR q</code>.</p>
+<pre><code class="language-text">┌─ CANDIDATE BRIDGE TO THE EARLIER FORMAL TABLE ──────────┐
+│ (d,q)=(0,1) -&gt; in     first crossing; match            │
+│ (d,q)=(1,1) -&gt; is     second crossing; match           │
+│ (d,q)=(0,0) -&gt; may    first crossing; nonmatch         │
+│ (d,q)=(1,0) -&gt; to     second crossing; nonmatch        │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<p>This bridge <strong>interprets</strong> a match/nonmatch as the earlier assertion forms and the two crossings as direction forms. The earlier probe constructs <code>P(M,M)</code>, <code>P(M,X(M))</code>, <code>P(C(M),M)</code>, and <code>P(C(M),X(M))</code> and attaches those relation labels; its rewrite laws alone do not establish this interpretation. <code>may</code> as nonmatch does not establish permission, and <code>to</code> as nonmatch does not establish transfer. Calculation order can assign positions, but does not alone justify the English labels. See Appendix A for rival mappings.</p></section><section class="panel" id="section-5" data-index="5"><h2 id="4-from-positions-to-operators-and-acts">4. From positions to operators and acts</h2>
+<p>A position selects or identifies a case; an operator takes inputs and produces an output; an address encodes an identity. These can be connected, but are not interchangeable. For a candidate membership condition <code>m</code> the following bit transformations are precise:</p>
+<pre><code class="language-text">┌─ THREE UPDATE PATHS ───────────────────────────────────┐
+│ SET/CLEAR: set(m)=1; clear(m)=0                        │
+│ TOGGLE:    toggle(m)=1-m                              │
+│ WRITE:     write(m, desired)=desired                  │
+│ set(m)=write(m,1); clear(m)=write(m,0)                 │
+│ toggle(m)=write(m,1-m)                                 │
+└────────────────────────────────────────────────────────┘
+</code></pre>
+<p>Set and clear are idempotent as state transformations; toggle is an involution. Their admissibility, authority, and occurrence are separate questions. A candidate <code>in</code> state can also be modeled as a set: <code>IN_test(B,x)=[x in B]</code> checks membership; <code>IN_add(B,x)=B union {x}</code> produces an updated set. Set operations are supplied in this witness and are not yet derived from the mark.</p>
+<blockquote>
+<p><strong>Research comparison · Carl Adam Petri, Petri nets.</strong> Petri nets model states and transitions using places, tokens, and firing rules; they offer an established way to study concurrency and reachability. The Stream lineage assessment also flagged conservative nets as relevant to future questions about quantities. Our one-bit membership update is not a complete Petri net, and conservation has not been derived here. <strong>Status:</strong> retrospective comparison, early influence unconfirmed. Source: <a href="https://ls4-www.cs.tu-dortmund.de/APNN-TOOLBOX/petrinets/petrinets_en.html">TU Dortmund, Petri-net overview and formal definition</a>; Muse lineage register L-018.</p>
+</blockquote>
+<p>For a selected binary condition, record <code>(before,after)</code> and calculate <code>change=before XOR after</code>. The four combinations are <code>00</code> unchanged absent, <code>01</code> rising, <code>10</code> falling, and <code>11</code> unchanged present. If <code>change=1</code>, the after bit distinguishes the two orientations under a selected convention. Conversely, <code>before=after XOR change</code>. Thus a separate direction bit can be inferred <strong>when the required values and rule are available</strong>. This does not prove that every Stream act is a binary state change, nor that all later direction meanings are identical.</p>
+<p>The roadmap's next candidate is <code>4 relation positions x 2 act directions = 8</code>. The direction used to construct the candidate relation pair and the later act-direction coordinate occupy different roles; they must not be silently treated as the same bit.</p>
+<h3 id="41-baskets-and-sidecar-calculations-a-central-construction-method">4.1 Baskets and sidecar calculations: a central construction method</h3>
+<p>The basket is the carrier passed from one operation to the next. It may contain only a result, or it may contain selected references, differences, expressions, positions, or other information. Its contents are a design choice made according to what later operations must be able to calculate. A basket is a mathematical description of carried information; an implementation still needs working storage while it processes it.</p>
+<p>A <strong>sidecar formula</strong> is a complementary calculation that receives information from the unfolding and supplies a result or retained summary to a later step. It need not be a sidecar <em>file</em>, and it need not be stored separately from the basket. The rule must exist in the reader or another available representation before it can process inputs. The following diagram names the mechanism without deciding its physical implementation:</p>
+<pre><code class="language-text">┌─ MAIN PATH ──────────────────────────────────────────────┐
+│ basket Bn + applicable operation un                     │
+│               ↓                                        │
+│ primary result yn ───────────────────────────────┐       │
+└─────────────────────────────────────────────────┼───────┘
+                                                  ↓
+┌─ SIDE PATH ──────────────────────────────────────────────┐
+│ side state Kn + selected information from Bn,un,yn       │
+│               ↓                                        │
+│ Kn+1 = H(Kn,Bn,un,yn)                                   │
+└──────────────────────────────────┬──────────────────────┘
+                                   ↓
+┌─ CARRY ──────────────────────────────────────────────────┐
+│ Bn+1 = G(Bn,un,yn,Kn+1)                                │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<p>For a fully specified deterministic instance, write <code>yn=A(Bn,un)</code>, <code>Kn+1=H(Kn,Bn,un,yn)</code>, and <code>Bn+1=G(Bn,un,yn,Kn+1)</code>. <code>A</code>, <code>H</code>, <code>G</code>, the initial values, and the ordering are <em>parameters of a proposed model</em>, not three laws proved by the mark. Some paths use no side state, set <code>H</code> to a trivial rule, or pass the side result directly to a consumer rather than putting it in a durable basket. A side calculation can run conceptually alongside other calculations once its own inputs are available; that does not assert machine-level parallel execution.</p>
+<blockquote>
+<p><strong>Research connection · Leslie Lamport and Stephan Merz, auxiliary variables.</strong> Their work studies history, prophecy, and stuttering variables in TLA+ specifications, including the conditions under which an augmented specification corresponds to the original. This is a comparison for our question of what side information tracks. Stream's baskets and sidecar formulas are broader design proposals and are not claimed to be the same construction. <strong>Status:</strong> newly consulted comparison; not adopted. Source: <a href="https://arxiv.org/abs/1703.05121">“Auxiliary Variables in TLA+”</a>.</p>
+</blockquote>
+<h4 id="first-crossing-worked-sidecar">First-crossing worked sidecar</h4>
+<p>Use the binary witness: <code>B0=0</code>, <code>X(x)=1-x</code>, and <code>y0=X(B0)=1</code>. Let a sidecar calculate the immediate difference:</p>
+<pre><code class="language-text">main:       B0=0 ── X ──&gt; y0=1
+sidecar:    k1 := B0 XOR y0 = 0 XOR 1 = 1
+carry:      B1 := (y0,k1) = (1,1)
+recover:    B0 = y0 XOR k1 = 1 XOR 1 = 0
+</code></pre>
+<p>The sidecar's <code>1</code> is the result of a specific difference calculation, not automatically a record, label, or proof of an occurrence. The reconstruction recovers the immediate before bit only under the specified binary XOR rule. If <code>B1</code> is passed onward, a later consumer can recover the bit without re-reading the initial seed value; it still needs the applicable reconstruction rule. Full earlier history cannot generally be recovered from one resulting pair.</p>
+<h4 id="competing-basket-paths">Competing basket paths</h4>
+<table>
+<thead>
+<tr>
+<th>Carrier</th>
+<th>Contents</th>
+<th>Supports</th>
+<th>Does not generally preserve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Result basket</td>
+<td><code>y</code></td>
+<td>Next operation that needs the result</td>
+<td>Prior input or operation identity</td>
+</tr>
+<tr>
+<td>Difference basket</td>
+<td><code>(y, before XOR y)</code></td>
+<td>Recover the immediate before bit in this binary model</td>
+<td>Arbitrary earlier history</td>
+</tr>
+<tr>
+<td>Expression basket</td>
+<td><code>(expression, y)</code></td>
+<td>Inspect the described application and result</td>
+<td>Proof that the expression was executed</td>
+</tr>
+<tr>
+<td>Identity basket</td>
+<td><code>(y, operation-ID)</code></td>
+<td>Distinguish operations under an available mapping</td>
+<td>Prior input unless otherwise known</td>
+</tr>
+<tr>
+<td>Context basket</td>
+<td><code>(y, selected references, context)</code></td>
+<td>Later comparisons and contextual classification</td>
+<td>Uncarried inputs or unauthenticated claims</td>
+</tr>
+</tbody>
+</table>
+<p>A sidecar may, for example, maintain a selected reference, calculate a comparison, update a compact mask, or classify a claim from available typed context. These can be complementary to the main path or alternative decompositions of the same calculation. Multiple sidecars require explicit inputs, ordering/dependencies, and a rule for combining their outputs; a dependency graph avoids assuming that all paths can run simultaneously. Saving a side result is distinct from calculating it, and a cache is distinct from the source it summarizes.</p></section><section class="panel" id="section-6" data-index="6"><h2 id="5-compact-carriers-and-field-alternatives">5. Compact carriers and field alternatives</h2>
+<p>Four independent presence flags need four bits. With example weights <code>in=1, is=2, may=4, to=8</code>, the set <code>{in,may,to}</code> is <code>1101</code> binary, <code>13</code> decimal, <code>D</code> in hexadecimal notation. A test such as <code>has_may=[(mask AND 0100)!=0]</code> recovers that flag. One printable ASCII <code>D</code> is a byte encoding the character; the underlying nibble is four bits. A bit mask is a compact representation, not by itself an authorization or integrity proof.</p>
+<blockquote>
+<p><strong>Research connection · Claude E. Shannon, switching algebra (1938).</strong> Shannon's analysis relates algebraic expressions to the behavior of relay and switching circuits. It provides historical mathematical context for using binary operations to calculate combinations. Our particular <code>in/is/may/to</code> assignments and byte layouts are Stream proposals, not Shannon's derivation. <strong>Status:</strong> consulted mathematical context; no claim of direct influence on the earlier opening. Source: <a href="https://www.cs.virginia.edu/~evans/greatworks/shannon38.pdf">“A Symbolic Analysis of Relay and Switching Circuits”</a>.</p>
+</blockquote>
+<p>The owner's alternative uses a full byte as four fixed two-bit fields, one per primitive. Fixed field position identifies the primitive; each field can carry one of four codes. Four fields have <code>4^4=256</code> possible byte patterns. Several meanings compete:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Field meaning</th>
+<th>Example <code>01</code></th>
+<th>What else is needed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Current state category</td>
+<td>A selected “present” code</td>
+<td>A rule for updating or interpreting the category</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Selected bit transformation</td>
+<td>A selected “set” code</td>
+<td>Current state when the selected operation requires it</td>
+</tr>
+<tr>
+<td>C</td>
+<td><code>(before, cross)</code></td>
+<td><code>0</code> followed by crossing</td>
+<td>A rule <code>after=before XOR cross</code> and a check of any supplied before</td>
+</tr>
+<tr>
+<td>D</td>
+<td><code>(before, after)</code></td>
+<td><code>0 -&gt; 1</code></td>
+<td>A rule for accepting the transition and its supplied before</td>
+</tr>
+</tbody>
+</table>
+<p>For bits, C and D are interconvertible: <code>after=before XOR cross</code> and <code>cross=before XOR after</code>. An optional B encoding assigns <code>00</code> unchanged, <code>01</code> set, <code>10</code> clear, <code>11</code> toggle. Those four transformations cover all deterministic functions from one bit to one bit; they do not encode arbitrary operands, quantities or authority. A field's role, rather than its raw pattern alone, supplies its interpretation.</p>
+<p>An illustrative two-byte allocation is <code>7-bit verb + 5-bit kind + 4-bit mask = 16 bits</code>. An illustrative three-byte allocation is <code>7 + 8 + 4 + 2 = 21 bits</code>, leaving three bits. These are budgets, not approved headers. A 128-position identity needs seven bits; two phase bits make nine before other fields. Two Braille glyphs can display two byte values, but Unicode glyph storage is not necessarily two bytes.</p></section><section class="panel" id="section-7" data-index="7"><h2 id="6-fact-possible-and-the-operation-boundary">6. Fact, possible, and the operation boundary</h2>
+<p>An act description <code>(in,0,1)</code> can occur as a proposal, a performed modeled update, or a retained account. The pair <code>(0,1)</code> alone does not tell us which occurred. A candidate rule check is <code>possible_by_rule(x,y):=[set(x)=y]</code>; for <code>(0,1)</code> it returns <code>1</code>. Applying <code>set</code> to current state is a separate step, and retaining an entry is another role.</p>
+<pre><code class="language-text">┌─ COMPATIBLE PATHS ──────────────────────────────────────┐
+│ PROPOSE:  (0,1) -&gt; [set(0)=1] -&gt; rule-compatible 1    │
+│ APPLY:    current 0 -&gt; set -&gt; current 1                │
+│ RECORD:   describe or retain e1=(in,0,1)               │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<p>The earlier fact/possible axis may identify the kind of claim an entry makes. An act that occurred can also have been possible, so actual and possible are not necessarily logical complements. Alternative paths are to carry a claim mode, infer it from a known operation context, or track possibility and application separately. A mode or a consistent entry is not proof of an external occurrence.</p>
+<p>The coordinate count <code>8 x 2=16</code> is conditional on a usable two-valued distinction. An illustrative layer-only address <code>8P+2R+D</code> packs mode <code>P</code>, relation number <code>R</code> and direction <code>D</code>; it is not the full Stream header. The earlier full coordinate is <code>c=64F+32S+16M+8O+2R+D</code>, where <code>R</code> is four-valued. The differing weights reflect different packed fields.</p>
+<blockquote>
+<p><strong>Research connection · Leslie Lamport, the Temporal Logic of Actions.</strong> TLA describes actions as relationships between states and supports reasoning about sequences of behavior. That perspective helps formulate our distinction between a possible transition, an applied update, and a claim about it. <strong>Status:</strong> consulted as a formalization resource; Stream's fact/possible axis is not derived from TLA. Sources: Lamport's <a href="https://www.microsoft.com/en-us/research/publication/the-temporal-logic-of-actions/">“The Temporal Logic of Actions”</a> and <a href="https://lamport.azurewebsites.net/tla/book.html"><em>Specifying Systems</em></a>, whose overview was previously consulted.</p>
+</blockquote></section><section class="panel" id="section-8" data-index="8"><h2 id="7-frameworld-modeled-effect-and-record">7. Frame/world: modeled effect and record</h2>
+<p>Let <code>m0=0</code>, <code>m1=set(m0)=1</code>, and <code>e1=(in,0,1)</code>. The modeled result <code>m1</code> and a description <code>e1</code> have different roles even if produced by one process. A record can be a transient value or an entry in an ordered sequence; it need not be a separate file.</p>
+<pre><code class="language-text">┌─ EFFECT AND RECORD ─────────────────────────────────────┐
+│ modeled effect:     set(0) = 1                          │
+│ description:        e1 = (in,0,1)                       │
+│ retained sequence:  L1 = append([],e1)                  │
+│ reconstruction:     fold(0,L1) = 1, under a chosen rule│
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<p>One candidate <code>apply_entry(current,(in,b,a))</code> checks <code>current=b</code> and <code>set(b)=a</code>, then returns <code>a</code>. Alternatives store an operation or an after value and obtain the before value from current replay state. These forms retain different information and permit different checks. A cache or register-like view can be rebuilt from an ordered log <strong>if</strong> the initial state, rules, entries, and other needed inputs suffice.</p>
+<blockquote>
+<p><strong>Research lineage assessment · Martin Fowler and event sourcing.</strong> Fowler describes rebuilding application state by replaying an event log. The earlier Stream lineage assessment identified this as prior art for a reconstructible fold; whether it directly influenced the earliest Stream work is unconfirmed. Stream's particular addressed relation model remains its own research question. <strong>Status:</strong> prior art / comparison, direct influence unconfirmed. Source: Fowler, <a href="https://martinfowler.com/eaaDev/EventSourcing.html">“Event Sourcing”</a>; Muse lineage register L-017 and correction L-024.</p>
+</blockquote>
+<p>The earlier frame/world proposal concerns whether a claim is about the record/frame or about the modeled work. Our effect-versus-description example helps expose the issue, but it does not prove that writing a record always means frame or that every represented condition is world. An entry may describe the record itself. The next test is whether target, operands and established context determine the coordinate, and to construct a counterexample where they do not.</p>
+<blockquote>
+<p><strong>Research comparison · Niklas Luhmann, systems and environment.</strong> Luhmann's social systems theory uses a system/environment distinction and treats communication as constitutive of social systems. The earlier assessment considered this relevant to Stream's boundary inquiry, while also identifying differences in the role of action. <strong>Status:</strong> retrospective comparison, direct influence unconfirmed; not a derivation of Stream's frame/world bit. Source: <a href="https://www.ssoar.info/ssoar/bitstream/handle/document/81358/ssoar-2021-baraldi_et_al-Unlocking_Luhmann_A_Keyword_Introduction.pdf?isAllowed=y&amp;lnkname=ssoar-2021-baraldi_et_al-Unlocking_Luhmann_A_Keyword_Introduction.pdf&amp;sequence=1"><em>Unlocking Luhmann: A Keyword Introduction to Systems Theory</em></a>; Muse lineage register L-016.</p>
+</blockquote></section><section class="panel" id="section-9" data-index="9"><h2 id="8-readiness-and-the-research-frontier">8. Readiness and the research frontier</h2>
+<p>The current path reaches a concrete <strong>frame/world inquiry</strong>, not a completed initialization. The next stages in the earlier map include sign/substance and self/other, followed by phase, context crossings, and fact roles. Their coordinates and counts can be represented; their operational derivation and evidence requirements must be worked out.</p>
+<p>A first-entry readiness predicate is not yet defined. It must eventually specify at least the applicable seed and rule versions, representable input, how an entry is delimited and interpreted, the state or references required for its checks, how a result or refusal is produced, and what—if anything—is retained durably. It must also settle the relationship between construction, initial records, replay and first arbitrary input. A kind registry, books, external descriptor, specific CLI, or separate files are not assumed here merely because an implementation might use them.</p></section><section class="panel" id="section-10" data-index="10"><h2 id="9-candidate-construction-of-frameworld-and-signsubstance">9. Candidate construction of frame/world and sign/substance</h2>
+<p>This section proposes a runnable <em>classification skeleton</em> for the two levels. It answers how the four context positions can be constructed and used once their input roles are available. It does not claim that a bit discovers what an untyped value refers to, that a model controls external reality, or that the earlier semantic readings are already proved.</p>
+<h3 id="91-establish-two-independent-questions">9.1 Establish two independent questions</h3>
+<p>Take a claim or operation <code>e</code> and ask two distinct questions about its <strong>intended target and treatment</strong>:</p>
+<pre><code class="language-text">F(e): What is the claim about?
+      0 = the record/frame                 1 = modeled work/world
+
+S(e): What kind of operand is at issue?
+      0 = a representation or sign        1 = a thing or condition
+</code></pre>
+<p>These are supplied definitions in the candidate contract. The second distinction is not a test of whether a statement is true. “Thing or condition” is a role in the model; it does not itself prove the existence of an external physical object. An event that appends a sign may still be about a world-targeted claim. The storage location of the entry is not enough to decide <code>F</code>.</p>
+<h3 id="92-four-positions-from-two-binary-inputs">9.2 Four positions from two binary inputs</h3>
+<p>For selected bits <code>F,S ∈ {0,1}</code>, calculate a local context index:</p>
+<pre><code class="language-text">context := 2*F + S
+
+┌─ FOUR CANDIDATE CONTEXT POSITIONS ───────────────────────┐
+│ F=0 S=0: context=0   frame / sign                       │
+│ F=0 S=1: context=1   frame / substance                  │
+│ F=1 S=0: context=2   world / sign                       │
+│ F=1 S=1: context=3   world / substance                  │
+└─────────────────────────────────────────────────────────┘
+</code></pre>
+<p>This is a bijection for the four pairs. Recover the inputs with <code>F=floor(context/2)</code> and <code>S=context mod 2</code>. Given two independently available binary roles, all four positions can be encoded. Their existence as addresses does not demonstrate four inhabited Stream behaviors.</p>
+<h3 id="93-a-concrete-four-case-witness">9.3 A concrete four-case witness</h3>
+<p>The following examples use the same abstract word <code>membership</code>, and distinguish the <em>target</em> from the <em>role of the operand</em>. The examples are a proposed typing scheme; the reader must know what each operand denotes.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">S</th>
+<th>Candidate operand / question</th>
+<th>What the calculation concerns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td>A stored sign describing an entry's membership in a log segment</td>
+<td>A representation whose referent is record-side</td>
+</tr>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td>The modeled membership condition of that entry in that segment</td>
+<td>A record-side condition itself</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td>A stored sign describing an actor's membership in a group</td>
+<td>A representation whose referent is work-side</td>
+</tr>
+<tr>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td>The modeled membership condition of that actor in that group</td>
+<td>A work-side condition itself</td>
+</tr>
+</tbody>
+</table>
+<p>All four can be associated with the same equality or membership test, such as <code>member(B,x)=[x∈B]</code>. The calculation's operands and the role they are assigned determine what that result is about. A bit pattern <code>1</code> by itself cannot choose between these cases. If the external world is involved, correspondence between the model and the external condition requires appropriate observations and trust; the model's result alone does not establish it.</p>
+<h3 id="94-can-the-two-bits-be-inferred">9.4 Can the two bits be inferred?</h3>
+<p><strong>Candidate contextual inference.</strong> Suppose each operand has a known, unambiguous type carrying <code>target ∈ {frame,world}</code> and <code>role ∈ {sign,substance}</code>. Then define <code>F:=target_bit(operand.type)</code> and <code>S:=role_bit(operand.type)</code>. A reader can calculate <code>context=2*F+S</code> without storing these two bits separately in each entry, provided the applicable type definition is available and its interpretation is stable.</p>
+<p><strong>Counterexample.</strong> Consider two entries with identical raw payload <code>1</code> and identical comparison <code>eq(1,1)=1</code>. One claims the value represents a log-segment membership; the other claims it represents a group's membership. Their raw calculation and payload are identical, but the intended targets differ. Without a supplied type, reference, established context, or other distinguishing information, no deterministic decoder of that raw input can select both targets correctly. Similarly, a raw <code>1</code> can be a sign describing membership or a modeled membership condition; its representation role is not determined by the bit alone.</p>
+<p>Therefore the practical alternatives are: (1) carry the coordinates; (2) infer them from available, unambiguous typed operands or operation context; (3) reconstruct that context from prior state; or (4) report ambiguity when the available information does not determine them. These paths can coexist by entry type. A compact field may omit a coordinate only when the contract explains how the reader obtains it.</p>
+<h3 id="95-connect-the-candidate-to-the-existing-coordinate">9.5 Connect the candidate to the existing coordinate</h3>
+<p>For the compact 16-position layer, let <code>R∈{0,1,2,3}</code> be the relation, <code>D∈{0,1}</code> the later act direction, and <code>M∈{0,1}</code> the candidate claim mode. Define a <em>local packed index</em>:</p>
+<pre><code class="language-text">base16 := 8*M + 2*R + D             range 0..15
+frame32 := 16*F + base16            range 0..31
+context64 := 32*F + 16*S + base16   range 0..63
+</code></pre>
+<p>These equations show the 16 -&gt; 32 -&gt; 64 cardinality path under the stated independent-input assumptions. They are local examples. The earlier full 128-coordinate proposal uses different bit positions:</p>
+<pre><code class="language-text">c = 64*F + 32*S + 16*M + 8*O + 2*R + D
+</code></pre>
+<p>Here <code>O</code> is the proposed self/other coordinate. Its two choices must be supplied or derived before the full equation enumerates 128 combinations. The earlier compact <code>base16</code> values cannot be inserted unchanged into <code>c</code>, because the full layout reserves the weight-8 position for <code>O</code>. Given all fields, <code>F=floor(c/64) mod 2</code> and <code>S=floor(c/32) mod 2</code>. Coordinates classify addresses; they do not alone establish an admissible operation, fact, authority or external evidence.</p>
+<h3 id="96-proposed-next-test">9.6 Proposed next test</h3>
+<p>Construct a tiny typed reader with four examples like those above, first with the context bits explicit and then inferred from supplied type metadata. Verify that both methods select the same four positions. Remove or conflict the metadata and require an explicit unresolved result instead of silently choosing a coordinate. Only after that test should we evaluate whether any bit can be omitted for a particular entry form. Next, investigate <code>O</code>/self-other and formulate the first-entry readiness contract.</p>
+<blockquote>
+<p><strong>Verification resource · Lean 4.</strong> A proof assistant can express a precisely stated finite model and check proofs about it. For example, the four-pair context encoding and its inverse are candidates for an incremental Lean proof. Such a proof establishes the formalized claim under its assumptions; it does not automatically validate the mapping of those bits to real-world meaning. <strong>Status:</strong> owner welcomed incremental use; these proofs remain to be written. Source: <a href="https://leanprover.github.io/theorem_proving_in_lean4/Propositions-and-Proofs/"><em>Theorem Proving in Lean 4</em>, “Propositions and Proofs”</a>.</p>
+</blockquote></section><section class="panel" id="section-11" data-index="11"><h2 id="appendix-a-paths-and-unresolved-alternatives">Appendix A. Paths and unresolved alternatives</h2>
+<p><strong>A1 — First referent.</strong> P-001 result-first, P-002 occurrence-first, and P-003 transition-as-related-aspects remain open. The explanatory triple <code>(before,operation,after)</code> is not automatically three created entities.</p>
+<p><strong>A2 — Mark and crossing.</strong> Idempotent marking, <code>mark(0)=mark(1)=1</code>, differs from crossing <code>X(x)=1-x</code>. <code>X(X(x))=x</code>; <code>mark(mark(x))=mark(x)</code>. They need not commute. Neither is asserted as the final kernel law.</p>
+<p><strong>A3 — References.</strong> Choose a side later; have the mark provide a distinguished side; or retain the first crossing destination. A reference fixed to the first destination differs from one reset to the latest destination. Comparing a value against itself is guaranteed, while later comparisons can distinguish values.</p>
+<p><strong>A4 — Relation bridge.</strong> The earlier formal model uses assertion forms <code>M,C(M)</code> and direction forms <code>M,X(M)</code>, with <code>P</code> an ordered constructor and an interpretive mapping to the four names. Our <code>(d,q)</code> table is a proposed interpretation, not a proof that its comparison test is the historical <code>call</code>. <code>to</code> may also denote the destination role of the first crossing; that early role and the later four-relation position need not be identical.</p>
+<p><strong>A5 — Kind.</strong> A rule may itself serve as a kind reference, be a property of a previously identifiable kind, or recognize instances of a kind. <code>k_r(x)=[x=r]</code> gives a test; calling it a kind is a role assignment. <code>k_r(k_r)</code> is not typed by its present bit-input definition. “Kind is kind” remains a possibility, not a required opening step.</p>
+<p><strong>A6 — What carries forward.</strong> Result only; result plus difference; application plus result; or result plus operation identity. Binary <code>before=after XOR difference</code> recovers one preceding bit under the stated rule, not arbitrary history. An expression can describe an application without proving it occurred.</p>
+<p><strong>A7 — First occurrence.</strong> In <code>0,1,0,1</code>, the first and second appearances of <code>1</code> have equal values. A step position, a retained indicator, or reconstructible history can distinguish occurrences. A fixed initialization procedure can itself provide step context; no separate file is implied.</p>
+<p><strong>A8 — Permission and effect.</strong> <code>MAY_rule(x,y)=[X(x)=y]</code> checks compatibility with a transition rule. <code>MAY_allowed(A,t)=[t in A]</code> checks a supplied allowed set. <code>TO_cross(x)=X(x)</code> calculates a destination. <code>TO_check(x,y)=[X(x)=y]</code> coincides numerically with <code>MAY_rule</code> in this toy witness. Authorization, applicability, actual update and quantities are distinct obligations.</p></section><section class="panel" id="section-12" data-index="12"><h2 id="appendix-b-evidence-source-lineage-and-claims">Appendix B. Evidence, source lineage, and claims</h2>
+<p>The continuous whiteboard account is a synthesis of the local logic log and the working lab. The historical finite probe and Muse analysis supply candidate forms and the earlier roadmap. The spreadsheet is the detailed working ledger; the research register separates consulted, adapted and adopted sources.</p>
+<ul>
+<li><a href="STREAM-logic.md">Logic document</a> and <a href="STREAM-logic-log.md">condensed logic log</a>.</li>
+<li><a href="../artifacts/stream-init-ledger.ods">Initialization master workbook, OpenDocument</a> and <a href="../artifacts/stream-init-ledger.xlsx">Excel</a>.</li>
+<li><a href="../artifacts/stream-research-register.ods">Research register, OpenDocument</a> and <a href="../artifacts/stream-research-register.xlsx">Excel</a>.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/docs/creation/process/seed-workbook.md">Finite seed workbook</a> and <a href="https://github.com/babbworks/stream/blob/main/docs/creation/process/2026-11-27-finite-seed-model.md">finite seed process log</a>.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/design/stream/relations-and-matrix.md">Stream relations and coordinate model</a>; <a href="https://github.com/babbworks/stream/blob/main/docs/kernel-model/DIGEST.md">kernel model digest</a>.</li>
+<li>Muse research snapshot: <code>origin/lab/launch-vectors-muse</code> at <code>0123a81</code>, <code>labs/2026-11-30-primitives-verbs-lineage-muse/notes/primitives-and-first-four.md</code>.</li>
+<li>External source blocks throughout the paper distinguish documented lineage, work previously reviewed, retrospective comparison, and resources newly consulted on 5 December 2026. Their links lead to the cited texts or authoritative descriptions. Earlier notes record that STIT, dynamic logic and Kleene algebra were not in the owner's early purview; similarities must not be presented as original influence.</li>
+</ul>
+<p>This document is a research draft for subsequent editing, formalization and testing. It does not claim a finished kernel, a proof that all 128 positions have distinct useful behaviors, or readiness for arbitrary first entries.</p></section><section class="panel" id="section-13" data-index="13"><h2 id="appendix-c-master-formula-calculation-inventory-and-gtsr-reductions">Appendix C. Master formula, calculation inventory, and GTSR reductions</h2>
+<p>This appendix is a compact whiteboard notation for the <strong>research model so far</strong>. The master expression is a parametrized transition schema: its functions and initial conditions must be supplied or independently derived. It does not assert that the whole intended system, all behaviors, or a physical theory has been derived. The final reductions are candidate compressions to investigate, not established laws.</p>
+<h3 id="c1-one-master-unifying-transition-schema">C.1 One master unifying transition schema</h3>
+<pre><code class="language-text">┌─ PARAMETRIZED MASTER TRANSITION ───────────────────────────────────┐
+│ Given B0, K0, a rule family A,H,G and inputs u0,u1,...:           │
+│                                                                    │
+│ yn   := A(Bn,un)                                                   │
+│ Kn+1 := H(Kn,Bn,un,yn)                                            │
+│ Bn+1 := G(Bn,un,yn,Kn+1)                                          │
+│                                                                    │
+│ (Bn+1,Kn+1) := T_un(Bn,Kn)                                       │
+│                                                                    │
+│ (BN,KN) = T_u(N-1) ∘ ... ∘ T_u1 ∘ T_u0 (B0,K0)                  │
+└────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<p><code>B</code> is the chosen basket, <code>K</code> optional side information, <code>u</code> an input or operation selection, <code>A</code> the primary calculation, <code>H</code> the side calculation, and <code>G</code> the carry rule. Function composition is applied from right to left. A retained log <code>L</code> can be one component of <code>B</code> or <code>K</code>, or omitted in a transient calculation. A future readiness predicate <code>Ready(B,K,L,contracts)</code> is unresolved and is not an implicit output of the schema.</p>
+<h3 id="c2-calculation-inventory">C.2 Calculation inventory</h3>
+<pre><code class="language-text"> 1  B = {0,1}                                      [selected carrier]
+ 2  S0 := 0                                        [selected start]
+ 3  X(x) := 1-x                                    [candidate crossing]
+ 4  S1 := X(S0) = 1
+ 5  S2 := X(S1) = 0
+ 6  X(X(x)) = x                                    [binary involution]
+ 7  rO := S0 = 0;  rD := S1 = 1                   [selected references]
+ 8  eq(a,b) := [a=b]
+ 9  q(d,r) := [1-d=r] = d XOR r                    [d,r in B]
+10  relate(d,r) := (d,q(d,r))
+11  r = d XOR q                                    [recover reference]
+12  (d,q): (0,1),(1,1),(0,0),(1,0)               [candidate relation positions]
+13  k_r(x) := [x=r]                                [candidate reusable test]
+14  change := before XOR after
+15  before := after XOR change                     [binary reconstruction]
+16  set(m):=1; clear(m):=0; toggle(m):=1-m
+17  write(m,w):=w; toggle(m)=write(m,1-m)
+18  IN_test(B,x):=[x∈B]; IN_add(B,x):=B∪{x}       [supplied set operations]
+19  MAY_rule(x,y):=[X(x)=y]                        [rule compatibility]
+20  MAY_allowed(A,t):=[t∈A]                        [supplied allowed set]
+21  TO_cross(x):=X(x); TO_check(x,y):=[X(x)=y]
+22  mask := in + 2*is + 4*may + 8*to             [example flag weights]
+23  includes := [(mask AND required)=required]      [bit-mask containment]
+24  after := before XOR cross                       [two-bit field C]
+25  cross := before XOR after                       [two-bit field D]
+26  act := (R,D); |R×D|=4*2=8                    [candidate act layer]
+27  base16 := 8*M + 2*R + D; |{base16}|=16       [local packed layer]
+28  e1:=(in,0,1); L1:=append([],e1)
+29  fold(0,L1)=1                                   [under specified entry rule]
+30  frame32 := 16*F + base16                       [local packed layer]
+31  context64 := 32*F + 16*S + base16              [local packed layer]
+32  context4 := 2*F + S                            [target and operand role]
+33  c := 64*F+32*S+16*M+8*O+2*R+D                  [full candidate coordinate]
+34  F=floor(c/64) mod 2; S=floor(c/32) mod 2
+35  |{c}|=2*2*2*2*4*2=128                        [when fields vary independently]
+36  128*4=512                                      [four candidate phases]
+37  7+5+4=16; 7+8+4+2=21                         [illustrative bit budgets]
+38  Ready(B,K,L,contracts)=?                       [OPEN]
+</code></pre>
+<h3 id="c3-gtsr-reduction-attempt-i-one-state-transition-fold">C.3 GTSR reduction attempt I: one state-transition fold</h3>
+<pre><code class="language-text">Z0 := (B0,K0)
+Zn+1 := T_un(Zn)
+ZN := fold(T,Z0,[u0,...,uN-1])
+view := V(ZN)
+</code></pre>
+<p>This factors every specified step into a state <code>Z</code>, an input <code>u</code>, an update family <code>T</code>, and an optional view <code>V</code>. It can express the witnesses when <code>T</code> is defined to perform their operations. Its compression hides the content of those definitions: it does not derive the operation family, semantics, a log, evidence, or first-entry readiness. Views and sidecars may be calculated or carried as components of <code>Z</code>.</p>
+<h3 id="c4-gtsr-reduction-attempt-ii-distinction-transform-relation-carry">C.4 GTSR reduction attempt II: distinction, transform, relation, carry</h3>
+<pre><code class="language-text">seed/contract C
+    -&gt; select (state x, operation u, reference r)
+    -&gt; y := U_C(u,x)
+    -&gt; q := R_C(x,y,r)
+    -&gt; (x',k') := Carry_C(x,u,y,q,k)
+    -&gt; repeat; optionally encode/view as E_C(x',k')
+</code></pre>
+<p>For the binary witness choose <code>x=0</code>, <code>U_C(X,x)=1-x</code>, <code>r=0</code>, <code>R_C(x,y,r)=[y=r]</code>, and <code>Carry_C(...)= (y,(x XOR y))</code>. This yields <code>y=1</code>, <code>q=0</code>, and <code>(x',k')=(1,1)</code>. The schema makes reference selection, transformation, comparison, and retention visible. These are a proposed organizing language for a general theory of system relativity, not evidence that every system has been reduced to these operations or that all choices follow from one mark.</p></section></article><footer class="footer"><span class="chip">WORKING DRAFT</span> &nbsp; Calculations are conditional on their stated rules. Source: accompanying Markdown edition.</footer></main></div>
+<script>
+(function(){const tabs=[...document.querySelectorAll('.tab')],links=[...document.querySelectorAll('aside a')],panels=[...document.querySelectorAll('.panel')];function show(i,scroll){if(!Number.isInteger(i)||i<0||i>=panels.length)i=0;panels.forEach((p,n)=>p.hidden=n!==i);tabs.forEach((t,n)=>{t.classList.toggle('active',n===i);t.setAttribute('aria-pressed',String(n===i))});links.forEach((a,n)=>a.classList.toggle('active',n===i));if(scroll)document.querySelector('.controls').scrollIntoView({block:'start'});}tabs.forEach(t=>t.addEventListener('click',()=>{let i=Number(t.dataset.target);history.replaceState(null,'','#section-'+i);show(i,false)}));links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let i=Number(a.dataset.target);history.replaceState(null,'','#section-'+i);show(i,true)}));let m=location.hash.match(/^#section-([0-9]+)$/);show(m?Number(m[1]):0,false);})();
+</script></body></html>

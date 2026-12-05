@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/genero_record_calculus_test.py", line 65, in <module>
+    require(decoded[axis] == value, f"{axis} failed round trip")
+  File "<work>/experiments/assemble-map/traces/genero_record_calculus_test.py", line 48, in require
+    raise AssertionError(message)
+AssertionError: F failed round trip

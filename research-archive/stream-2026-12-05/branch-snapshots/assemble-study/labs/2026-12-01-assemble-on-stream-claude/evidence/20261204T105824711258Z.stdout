@@ -1,0 +1,11 @@
+{
+  "experiment": "genero-pack-set-composition-001",
+  "both_packs_apply": true,
+  "accepts_only_when_both_pass": true,
+  "missing_required_pack_refuses": true,
+  "bind_order_invariant": true,
+  "same_name_version_fork_refuses": true,
+  "duplicate_rule_id_refuses": true,
+  "valid_version_upgrade": true,
+  "upgrade_manifest_mutation_refuses": true
+}

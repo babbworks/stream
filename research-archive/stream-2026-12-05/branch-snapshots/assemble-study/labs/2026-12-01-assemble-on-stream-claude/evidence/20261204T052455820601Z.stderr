@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py", line 192, in <module>
+    assert c72_for(log, "JN-0401") == []
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py", line 162, in c72_for
+    h = header.decode(head)
+        ^^^^^^^^^^^^^^^^^^^
+  File "<work>/reader/python/stream01b/header.py", line 117, in decode
+    raise HeaderError(300, "header must be 5 or 10 symbols of the T1 alphabet")
+stream01b.header.HeaderError: header must be 5 or 10 symbols of the T1 alphabet

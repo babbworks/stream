@@ -1,0 +1,3 @@
+id,topic,claimants,what_overlaps,kind,evidence,source,redesign_note
+OVL-A-001,Operations source transfer,C-OPERATIONS C-WORK,"Earlier assessments say the transfer receipt is missing; later WORK source receipt is cited as evidence of local source transfer, while installation and live correlation remain unqualified.",stale,Do not equate source transfer with installed or live qualification.,docs/STATE-AND-DECISIONS.md | docs/HANDOFF.md,
+OVL-A-002,Tracking authority,C-WORK,Older sources describe Linear as required; later owner decision assigns authority to WORK/Tasktivity and repository registers and makes Linear optional.,stale,Preserve historical claims; apply the later explicit owner decision to its scope.,docs/STATE-AND-DECISIONS.md | docs/VISION-AND-SERVICES.md,

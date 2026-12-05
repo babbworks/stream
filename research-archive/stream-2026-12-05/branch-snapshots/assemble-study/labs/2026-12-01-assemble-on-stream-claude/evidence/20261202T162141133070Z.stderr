@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/view/build.py", line 14, in <module>
+    with (args.architecture / (filename + '.csv')).open(encoding='utf-8', newline='') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'labs/2026-12-01-assemble-on-stream-claude/notes/architecture/components.merged.csv'

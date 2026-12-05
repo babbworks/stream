@@ -1,0 +1,11 @@
+self-tests: pass
+entries file sha256: ea5430208980696439a2e53c2fd14eeeb6dd35a534f0cc2827f51e01a26cc51d
+entries: 20  fully correct: 20
+  F correct/ambiguous/wrong: 20/0/0
+  S correct/ambiguous/wrong: 20/0/0
+  O correct/ambiguous/wrong: 20/0/0
+refusals: none
+positions exhibited: 11 [2, 4, 10, 12, 68, 74, 76, 90, 98, 102, 110]
+self/other pairs (earn-its-bit coverage): 4/64 [2, 4, 68, 102]
+positions with one O only: 3 [74, 90, 98]
+wrote <lab>/traces/derive-function-o-results-001.csv

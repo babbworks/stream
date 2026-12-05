@@ -1,0 +1,70 @@
+--- a/experiments/v01b-reader/stream01b/kernel.py
++++ b/experiments/v01b-reader/stream01b/kernel.py
+@@ -819,11 +819,13 @@
+         if rel == "may" and D == 1 and link == "undo":
+             if not (self._is_root(actor) or target.actor == actor or self._owns(actor, target.slots.get("o"), {})):
+                 raise Refusal(705, "only the granter, the owner or a root may revoke")
++        debit_grant = None
+         if rel == "to" and D == 1 and link == "undo":
+             debited = target.slots.get("o")
+-            if not (self._is_root(actor) or self._owns(actor, debited, {})
+-                    or self._holds(actor, debited, ["pull"], parse_qty(target.body["m"]), {})[0] == "ok"):
+-                raise Refusal(705, f"reversing takes from {debited}, which needs its owner's authority")
++            if not (self._is_root(actor) or self._owns(actor, debited, {})):
++                res_d, debit_grant = self._holds(actor, debited, ["pull"], parse_qty(target.body["m"]), {})
++                if res_d != "ok":
++                    raise Refusal(705, f"reversing takes from {debited}, which needs its owner's authority")
+         # 3: only a root may make a book an issuer (an issuer can create quantities)
+         if rel == "is" and slots.get("o") == "thing:issuer" and not self._is_root(actor):
+             raise Refusal(705, "only a root may declare an issuer")
+@@ -851,6 +853,8 @@
+                 raise Refusal(705, f"{actor} has no authority over {slots.get('o') if rel in ('may', 'in') else slots['s']}")
+             if res == "exceeds":
+                 raise Refusal(707, "this exceeds what the granter holds")
++        if debit_grant is not None:
++            used_grant = debit_grant        # a reversal paid for by a grant spends one of its uses
+         if under is not None:
+             g = next((x for x in self.grants if x["pos"] == under), None)
+             if g is None or g["holder"] != actor or not self._grant_live(g):
+@@ -878,8 +882,13 @@
+                 if kind_ == "actuates":
+                     self.used.add(("actuates", p))
+         if used_grant is not None and used_grant.get("uses") is not None:
+-            used_grant["uses"] -= 1
+-            item.effects.append(f"used grant #{used_grant['pos']} ({used_grant['uses']} uses left)")
++            if rel == "may" and D == 0 and M == 0 and h.phase in ("instant", "end"):
++                # re-granting carves the child's uses out of the parent: uses are never multiplied
++                used_grant["uses"] -= b["uses"]
++                item.effects.append(f"{b['uses']} uses carved out of grant #{used_grant['pos']} ({used_grant['uses']} left)")
++            else:
++                used_grant["uses"] -= 1
++                item.effects.append(f"used grant #{used_grant['pos']} ({used_grant['uses']} uses left)")
+         if h.phase == "sample":
+             self.readings.append({"pos": self.n, "rel": rel, "slots": dict(slots), "value": b.get("m"),
+                                   "part": part, "time": str(self.time) if self.time is not None else None})
+--- a/experiments/v01b-reader/tests/test_kernel_full.py
++++ b/experiments/v01b-reader/tests/test_kernel_full.py
+@@ -206,9 +206,22 @@
+         self.ok(may("actor:carol", "book:ops", [12, 14], m="100.00", uses=2))              # 8 may delegate, 2 uses
+         self.refused(707, may("actor:bob", "book:ops", [14], m="10.00", uses=5, rec="actor:carol"))
+         self.refused(707, may("actor:bob", "book:ops", [14], m="10.00", rec="actor:carol"))
+-        self.ok(may("actor:bob", "book:ops", [14], m="10.00", uses=1, rec="actor:carol"))
++        self.ok(may("actor:bob", "book:ops", [14], m="10.00", uses=1, rec="actor:carol"))   # carves 1 of carol's 2
++        self.ok(may("actor:dan", "log:t", ["record"]))
++        self.ok(may("actor:dan", "book:ops", [14], m="10.00", uses=1, rec="actor:carol"))   # carves the last one
++        self.refused(705, may("actor:erin", "book:ops", [14], m="10.00", uses=1, rec="actor:carol"))   # carol's grant is used up
+         self.refused(704, may("actor:dan", "book:ops", [14], uses=-1))
+ 
++    def test_reversal_under_a_grant_spends_a_use(self):
++        self.ok(may("actor:alice", "log:t", ["record"]))                                   # 3
++        self.ok(to("book:ops", "book:acme", "1.00"))                                       # 4 acme is the owner's
++        self.ok(may("actor:alice", "book:ops", [14, 15]))                                  # 5
++        self.ok(may("actor:alice", "book:acme", ["pull"], m="100.00", uses=1))             # 6 one pull from acme
++        self.ok(to("book:ops", "book:acme", "10.00", rec="actor:alice"))                   # 7
++        self.ok(to("book:ops", "book:acme", "10.00", rec="actor:alice"))                   # 8
++        self.ok(to("book:ops", "book:acme", "10.00", D=1, cites=7, rec="actor:alice"))     # spends the use
++        self.refused(705, to("book:ops", "book:acme", "10.00", D=1, cites=8, rec="actor:alice"))
++
+     def test_time_cannot_go_backwards(self):
+         self.log.anchor(500)
+         with self.assertRaises(LogError) as e:

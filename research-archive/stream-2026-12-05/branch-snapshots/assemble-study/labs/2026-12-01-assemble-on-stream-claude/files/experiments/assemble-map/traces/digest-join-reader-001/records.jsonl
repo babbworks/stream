@@ -1,0 +1,49 @@
+STREAM/1 kernel=sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708
+AGAAA {"genesis":{"clock":"system","log":"boundary:genero-digest-join","policy":"sha256:fdf6235879d7e60b4f8a3053140fe45b8cff4b17c37bf26a8cb9603f4b95fc43","roots":["principal:work-system-owner"],"seed":"sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708","time-unit":"1s","tz":"UTC"},"rec":"principal:work-system-owner"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"boundary:genero-digest-join","rec":"principal:work-system-owner","s":"service:make-writer"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"boundary:genero-digest-join","rec":"principal:work-system-owner","s":"service:promotion-plan-builder"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"boundary:genero-digest-join","rec":"principal:work-system-owner","s":"service:join"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"boundary:genero-digest-join","rec":"principal:work-system-owner","s":"service:store"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"boundary:genero-digest-join","rec":"principal:work-system-owner","s":"service:publish"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"boundary:genero-digest-join","rec":"principal:work-system-owner","s":"unix:test-host:4242:reviewer"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"principal:work-system-owner","rec":"principal:work-system-owner","s":"service:make-writer"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"unix:test-host:4242:reviewer","rec":"principal:work-system-owner","s":"service:make-writer"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"service:join","rec":"principal:work-system-owner","s":"service:make-writer"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"service:store","rec":"principal:work-system-owner","s":"service:make-writer"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"boundary:genero-digest-join","rec":"principal:work-system-owner","s":"service:mach-process-monitor"}
+DHwAA {"for":"principal:work-system-owner","k":["record"],"o":"agent:researcher","rec":"principal:work-system-owner","s":"service:mach-process-monitor"}
+YnoAA {"for":"agent:researcher","m":"true","o":"thing:underway","rec":"service:mach-process-monitor","s":"item:mach-run:attempt-1:step-3:invocation-1","src":"service:mach-process-monitor"}
+Y3gAA {"cites":14,"for":"agent:researcher","o":"thing:underway","outcome":"succeeded","rec":"service:mach-process-monitor","s":"item:mach-run:attempt-1:step-3:invocation-1","src":"service:mach-process-monitor"}
+STREAM/1 refused pos=16 digest=ba488e66117ae14f2f8c120dbc9e3060711c91febf261d5e01da699c27723d68 code=602
+STREAM/1 refused pos=17 digest=663fad6bf417e78b0ea13450f1ebb636a49d2ce3638d493b686989fd48c0ebf1 code=601
+YnoAA {"for":"agent:researcher","m":"true","o":"thing:underway","rec":"service:mach-process-monitor","s":"item:mach-run:attempt-1:step-4:invocation-2","src":"service:mach-process-monitor"}
+Y3gAA {"cites":18,"for":"agent:researcher","o":"thing:underway","outcome":"failed","rec":"service:mach-process-monitor","s":"item:mach-run:attempt-1:step-4:invocation-2","src":"service:mach-process-monitor"}
+STREAM/1 refused pos=20 digest=4559d60bd43f92cb3333f4d909e71413c19a63086fdac915829c9eb0e3c183c7 code=600
+QHwAA {"for":"service:make-writer","k":"kind:return","o":"boundary:make-intake","rec":"service:make-writer","s":"thing:arrival-attempt-1","src":"agent:researcher"}
+Qn4AA {"for":"service:make-writer","k":"kind:sha256","m":"sha256:c94ad0fdf79faaefc45a6e474109aaf8bfaa75957092b9cad5297e0c2f6c869b","o":"property:execution-correlation-sha256","rec":"service:make-writer","s":"thing:digest-attempt-1","src":"service:mach-process-monitor"}
+An4AA {"ev":{"records":[22]},"for":"service:make-writer","k":"kind:sha256","m":"sha256:c94ad0fdf79faaefc45a6e474109aaf8bfaa75957092b9cad5297e0c2f6c869b","o":"property:execution-correlation-sha256","rec":"service:make-writer","s":"thing:digest-attempt-1"}
+An4AA {"for":"service:make-writer","k":"kind:sha256","m":"sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77","o":"property:manifest-sha256","rec":"service:make-writer","s":"thing:digest-attempt-1"}
+STREAM/1 refused pos=25 digest=04bef2f11c5f9bbbab7194d1eea51c7a8bff598de13149fee3a5e3c4a1f83ab6 code=610
+Qn4AA {"for":"service:make-writer","k":"kind:sha256","m":"sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77","o":"property:manifest-sha256","rec":"service:make-writer","s":"thing:digest-attempt-1","src":"agent:researcher"}
+DHwAA {"for":"principal:work-system-owner","k":[10],"o":"thing:digest-attempt-1","rec":"principal:work-system-owner","s":"unix:test-host:4242:reviewer","uses":1}
+STREAM/1 refused pos=28 digest=48453c13484a13e0244beed284e67a5d60e54747f3118108a7d614ee91249333 code=601
+Cn4AA {"cites":24,"ev":{"records":[22,26],"under":[27]},"for":"unix:test-host:4242:reviewer","k":"kind:sha256","m":"sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77","o":"property:manifest-sha256","rec":"service:make-writer","s":"thing:digest-attempt-1"}
+An4AA {"for":"service:join","k":"kind:sha256","m":"sha256:a5b2bb2af9f85776a3aabf8ece7b6000344a7b296f2f5290bd4e362558f8f510","o":"property:request-sha256","rec":"service:join","s":"thing:join-proposal-1"}
+Qn4AA {"for":"service:join","k":"kind:sha256","m":"sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2","o":"property:proposal-sha256","rec":"service:join","s":"thing:join-proposal-1","src":"service:join"}
+An4AA {"ev":{"records":[31]},"for":"service:join","k":"kind:sha256","m":"sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2","o":"property:proposal-sha256","rec":"service:join","s":"thing:join-proposal-1"}
+An4AA {"for":"service:join","k":"kind:sha256","m":"sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6","o":"property:baseline-sha256","rec":"service:join","s":"thing:join-proposal-1"}
+DHwAA {"for":"principal:work-system-owner","k":[10],"o":"thing:join-proposal-1","rec":"principal:work-system-owner","s":"unix:test-host:4242:reviewer","uses":2}
+Cn4AA {"batch":"j1-review:sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2","cites":32,"ev":{"under":[34]},"for":"unix:test-host:4242:reviewer","k":"kind:sha256","m":"sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2","o":"property:proposal-sha256","rec":"service:make-writer","s":"thing:join-proposal-1"}
+Cn4AA {"batch":"j1-review:sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2","cites":33,"ev":{"under":[34]},"for":"unix:test-host:4242:reviewer","k":"kind:sha256","m":"sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6","o":"property:baseline-sha256","rec":"service:make-writer","s":"thing:join-proposal-1"}
+DHwAA {"batch":"j1-review:sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2","for":"principal:work-system-owner","k":[80],"o":"boundary:join-isolated-bay","rec":"service:make-writer","s":"service:join","uses":1}
+UHwAA {"ev":{"under":[37]},"for":"service:join","k":"kind:join","o":"boundary:join-isolated-bay","rec":"service:make-writer","s":"thing:join-proposal-1","src":"service:join"}
+An4AA {"for":"service:store","k":"kind:sha256","m":"sha256:b999647a0c0bbb123e96d177feeca5024b9462943bc280d7b5a9387cd25a102d","o":"property:current-promotion","rec":"service:make-writer","s":"thing:store-standing"}
+An4AA {"for":"service:promotion-plan-builder","k":"kind:sha256","m":"sha256:484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3","o":"property:plan-sha256","rec":"service:promotion-plan-builder","s":"thing:s1-plan-484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3"}
+DHwAA {"for":"principal:work-system-owner","k":[10],"o":"thing:s1-plan-484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3","rec":"principal:work-system-owner","s":"unix:test-host:4242:reviewer","uses":1}
+Cn4AA {"batch":"s1-review:sha256:484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3","cites":40,"ev":{"under":[41]},"for":"unix:test-host:4242:reviewer","k":"kind:sha256","m":"sha256:484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3","o":"property:plan-sha256","rec":"service:make-writer","s":"thing:s1-plan-484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3"}
+DHwAA {"batch":"s1-review:sha256:484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3","for":"principal:work-system-owner","k":[72],"o":"boundary:store-production","rec":"service:make-writer","s":"service:store","uses":1}
+SHwAA {"batch":"s1-effects:thing:join-proposal-1","ev":{"under":[43]},"for":"service:store","k":"kind:join","o":"boundary:store-production","rec":"service:make-writer","s":"thing:join-proposal-1","src":"service:store"}
+A34AA {"batch":"s1-effects:thing:join-proposal-1","cites":39,"for":"service:store","k":"kind:sha256","m":"sha256:b999647a0c0bbb123e96d177feeca5024b9462943bc280d7b5a9387cd25a102d","o":"property:current-promotion","rec":"service:make-writer","s":"thing:store-standing"}
+An4AA {"batch":"s1-effects:thing:join-proposal-1","for":"service:store","k":"kind:sha256","m":"sha256:4783d284dc308c5170e556ddbf460b8ddfa824eb97f69db1745588a7663eb7bc","o":"property:current-promotion","rec":"service:make-writer","s":"thing:store-standing"}
+Qn4AA {"for":"service:publish","k":"kind:sha256","m":"sha256:a1c37df64e7581318435dc4b405c7c61fa8277d224aed0c69bec67af0f745176","o":"property:publication-evidence-sha256","rec":"service:publish","s":"thing:publication-build-1","src":"service:publish"}
+An4AA {"ev":{"records":[47]},"for":"service:publish","k":"kind:sha256","m":"sha256:a1c37df64e7581318435dc4b405c7c61fa8277d224aed0c69bec67af0f745176","o":"property:publication-evidence-sha256","rec":"service:publish","s":"thing:publication-build-1"}

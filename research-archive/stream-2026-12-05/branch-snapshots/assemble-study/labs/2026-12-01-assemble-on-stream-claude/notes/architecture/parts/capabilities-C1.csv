@@ -1,0 +1,5 @@
+id,component,capability,kind,inputs,outputs,status,source
+CAP-C1-001,C-MAKE,service capabilities,query,none,JSON capability envelope,stated,reference/make/docs/service-interface.md
+CAP-C1-002,C-MAKE,service records and record,query,"explicit record root; kind, native ID cursor and limit, or record ID",bounded native records in JSON envelope,stated,reference/make/docs/service-interface.md
+CAP-C1-003,C-MAKE,service dispatch inspection,query,explicit record root; Dispatch ID,native inspection with artifact and hash checks,stated,reference/make/docs/service-interface.md
+CAP-C1-004,C-MAKE,service export,command,explicit output and allowed artifact roots,bounded private projection and verified artifact index; make-export/v1 manifest,stated,reference/make/docs/service-interface.md

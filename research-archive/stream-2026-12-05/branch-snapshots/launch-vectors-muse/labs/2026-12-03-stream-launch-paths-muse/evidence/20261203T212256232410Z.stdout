@@ -1,0 +1,12 @@
+self-tests: pass
+generated 128 entries -> <lab>/traces/derive-function-o-64pair-entries-001.json
+entries file sha256: 3c41c56e406ae1e6702e4f21330bd182d461dd3d5bbfec520a893fc0f0fa9372
+entries: 128  fully correct: 128
+  F correct/ambiguous/wrong: 128/0/0
+  S correct/ambiguous/wrong: 128/0/0
+  O correct/ambiguous/wrong: 128/0/0
+positions (F,S,M,R,D) exhibited: 32 [0, 1, 2, 3, 4, 5, 8, 9, 10, 11, 12, 13, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 102, 103, 110, 111, 118, 119, 126, 127]
+coordinate self/other pairs: 16/64 [0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 21, 102, 103, 118, 119]
+coordinate positions with one O only: 0 []
+pairs passing (64 cells): 64/64
+wrote <lab>/traces/derive-function-o-64pair-results-001.csv

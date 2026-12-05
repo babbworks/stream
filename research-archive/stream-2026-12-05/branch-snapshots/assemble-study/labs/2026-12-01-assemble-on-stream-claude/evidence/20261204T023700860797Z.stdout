@@ -1,0 +1,76 @@
+{
+  "case_count": 11,
+  "cases": [
+    {
+      "case": "MAKE-authored Digest report at c66",
+      "result": "accept: candidate identity contract"
+    },
+    {
+      "case": "unknown Register owner",
+      "result": "refuse: subject owner is absent from Register"
+    },
+    {
+      "case": "c66 actor differs from declared subject owner",
+      "result": "refuse: candidate O bit conflicts with Register ownership"
+    },
+    {
+      "case": "host changed from configured native writer",
+      "result": "refuse: native writer host gate"
+    },
+    {
+      "case": "writer_host value used without authenticated recorder",
+      "result": "refuse: recorder principal is not authenticated service identity"
+    },
+    {
+      "case": "missing 709 log right",
+      "result": "refuse: missing active 709 log-write grant"
+    },
+    {
+      "case": "review c10 with authenticated other actor and 706 grant",
+      "result": "accept: candidate identity contract"
+    },
+    {
+      "case": "for impersonation",
+      "result": "refuse: for actor differs from authenticated reviewer"
+    },
+    {
+      "case": "revoked 706 grant",
+      "result": "refuse: missing active 706 record-for grant"
+    },
+    {
+      "case": "revoked 709 grant",
+      "result": "refuse: missing active 709 log-write grant"
+    },
+    {
+      "case": "two people behind shared Unix account",
+      "result": "identity limitation: same principal; individual human attribution unavailable"
+    }
+  ],
+  "experiment": "recorder-identity-contract-001",
+  "positions_checked": {
+    "10": [
+      "frame",
+      "sign",
+      "fact",
+      "other",
+      "is",
+      "into"
+    ],
+    "66": [
+      "world",
+      "sign",
+      "fact",
+      "self",
+      "is",
+      "into"
+    ]
+  },
+  "separation": [
+    "rec/service writer",
+    "for/authenticated reviewer",
+    "Register subject owner",
+    "709/log write right",
+    "706/record-for right"
+  ],
+  "status": "synthetic candidate adapter contract; not current runtime behavior"
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/digest_join_reader_composition_test.py", line 191, in <module>
+    assert process_finish["link"] == "undo"
+           ~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'link'

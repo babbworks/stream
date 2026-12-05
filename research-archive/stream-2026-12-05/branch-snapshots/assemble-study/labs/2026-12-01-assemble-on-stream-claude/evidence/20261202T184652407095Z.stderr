@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/dispatch_payload_test.py", line 108, in <module>
+    assert positions[12]['frame_world'] != positions[124]['frame_world'] \
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: GRANT and ASSIGN share R (may) but differ in F/S/M/O

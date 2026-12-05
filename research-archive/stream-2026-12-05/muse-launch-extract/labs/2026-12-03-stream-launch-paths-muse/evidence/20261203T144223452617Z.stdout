@@ -1,0 +1,29 @@
+ok   G01  Minimal log: GENESIS, then an intake from outside
+ok   G02  First entry is not GENESIS
+ok   G03  A second GENESIS
+ok   G04  GENESIS policy pack missing a policy
+ok   B01  Birth by first mention
+ok   B02  Strict mode refuses a birth
+ok   N01  Names are case-sensitive: book:Ops is a different, empty book
+ok   T01  Send from one's own book
+ok   T02  Overdraw is refused
+ok   T03  Hold, then post (sigma)
+ok   T04  Posting a hold twice
+ok   T05  Reverse a send (mu), and reversing twice
+ok   T06  Pull from another's book without a mandate
+ok   T07  Zero quantity; scale widens
+ok   D01  Stored O disagrees with derived O
+ok   P01  Request, then the other party grants (sigma nu: 20 -> 12)
+ok   P02  A transfer cannot settle a permission request (continuation arithmetic)
+ok   P03  A grant larger than the granter holds
+ok   H01  A move that takes time: begin, then end
+ok   H02  An end with no begin
+ok   E01  Record a reported line into the books, and not twice
+ok   E02  A reported line without a source
+ok   R01  A resource placed in a second place
+ok   X01  Time delta overflow
+ok   H01  Other-side transfer by a principal with no authority over the source
+ok   H02  Other-side property write by a principal with no authority
+ok   H03  A line cited `under` an unrelated grant does not spend or bypass the authorising grant
+
+27 of 27 vectors pass

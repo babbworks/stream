@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/publish_receipt_test.py", line 27, in <module>
+    OUT.mkdir(exist_ok=False)
+  File "/usr/lib/python3.11/pathlib.py", line 1117, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '<work>/experiments/assemble-map/traces/publish-receipt-001'

@@ -1,0 +1,30 @@
+{
+  "experiment": "genero-work-cycle-001",
+  "status": "synthetic domain calculus; not Stream reader conformance",
+  "trace_records": 18,
+  "stages_without_confirmed_coordinate": [
+    "Dispatch assignment",
+    "Run attempt",
+    "Digest and review"
+  ],
+  "checks": {
+    "128_coordinate_round_trip": true,
+    "single_axis_contrasts_preserve_other_digits": true,
+    "question_claim_and_grant_bind_same_revision_hash": true,
+    "changed_question_revision_stales_approval": true,
+    "arrival_binds_frozen_dispatch_and_exact_bytes": true,
+    "tampered_arrival_refused": true,
+    "stage_binds_proposal_and_baseline": true,
+    "stale_join_baseline_refused": true,
+    "delivery_binds_artifact_destination_and_request": true,
+    "wrong_destination_refused": true,
+    "wrong_request_refused": true,
+    "phase_kept_separate": true
+  },
+  "limitations": [
+    "synthetic identifiers and hashes",
+    "does not execute Assemble services, Stream kernel/Reader, a Pack runtime, or external effects",
+    "does not choose authority, topology, or coordinate mappings for uncovered stages",
+    "does not establish semantics for all 128 positions"
+  ]
+}

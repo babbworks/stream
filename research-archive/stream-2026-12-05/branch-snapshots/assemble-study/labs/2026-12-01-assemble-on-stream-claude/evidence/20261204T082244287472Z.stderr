@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/log_write_authority_contract_test.py", line 85, in <module>
+    assert not missing_709["accepted"] and missing_709["code"] == 709, missing_709
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'accepted': False, 'code': 403, 'reason': 'service:genero-writer is not known to this log', 'position': 5, 'coordinate': None}

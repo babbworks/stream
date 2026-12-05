@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:genero:pack-rules:1",
+  "title": "Genero Pack rule declaration format 1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "system", "name", "version", "evaluator", "rules"],
+  "properties": {
+    "format": {"const": "GENERO-PACK-RULES/1"},
+    "system": {"type": "string", "minLength": 1},
+    "name": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*$"},
+    "version": {"type": "integer", "minimum": 1},
+    "supersedes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "integer", "minimum": 1}
+      }
+    },
+    "evaluator": {"const": "genero-rule-evaluator/1"},
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/definitions/rule"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"version": {"minimum": 2}}},
+      "then": {"required": ["supersedes"]}
+    }
+  ],
+  "definitions": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "applies_to", "on_fail", "predicates"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*$"},
+        "applies_to": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["coordinate"],
+          "properties": {"coordinate": {"$ref": "#/definitions/coordinate"}}
+        },
+        "on_fail": {"enum": ["refuse", "flag"]},
+        "predicates": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"oneOf": [
+            {"$ref": "#/definitions/linked-prior-record"},
+            {"$ref": "#/definitions/linked-prior-grant"},
+            {"$ref": "#/definitions/matching-prior-record"}
+          ]}
+        }
+      }
+    },
+    "coordinate": {"type": "integer", "minimum": 0, "maximum": 127},
+    "same-fields": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["release", "collaboration", "manifest_sha256"]}
+    },
+    "linked-prior-record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "link", "coordinate", "same_fields"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*$"},
+        "kind": {"const": "linked-prior-record"},
+        "link": {"enum": ["cites", "ev.records"]},
+        "coordinate": {"$ref": "#/definitions/coordinate"},
+        "same_fields": {"$ref": "#/definitions/same-fields"}
+      }
+    },
+    "linked-prior-grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "link", "coordinate", "holder_from", "scope_from", "action"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*$"},
+        "kind": {"const": "linked-prior-grant"},
+        "link": {"const": "ev.under"},
+        "coordinate": {"$ref": "#/definitions/coordinate"},
+        "holder_from": {"type": "string", "minLength": 1},
+        "scope_from": {"type": "string", "minLength": 1},
+        "action": {"type": "integer", "minimum": 0}
+      }
+    },
+    "matching-prior-record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "coordinate", "same_fields"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9.-]*$"},
+        "kind": {"const": "matching-prior-record"},
+        "coordinate": {"$ref": "#/definitions/coordinate"},
+        "same_fields": {"$ref": "#/definitions/same-fields"},
+        "owner": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

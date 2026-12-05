@@ -1,0 +1,53 @@
+{
+ "short_round_trips": 20000,
+ "detect": {
+  "single_bit": "30/30",
+  "two_bits": "225/435 = 0.5172",
+  "random_symbol": "240/315 = 0.7619"
+ },
+ "extended_single_symbol_misses": 0,
+ "ranges_units": {
+  "12": 4095,
+  "14": 16383,
+  "18": 262143
+ },
+ "bytes_per_entry": [
+  {
+   "mean_gap": "5 min",
+   "A_14bit_no_check": 0.0,
+   "B_12bit_parity_anchor": 0.0,
+   "C_12bit_parity_ext18": 0.0
+  },
+  {
+   "mean_gap": "15 min",
+   "A_14bit_no_check": 0.0,
+   "B_12bit_parity_anchor": 0.285,
+   "C_12bit_parity_ext18": 0.063
+  },
+  {
+   "mean_gap": "30 min",
+   "A_14bit_no_check": 0.003,
+   "B_12bit_parity_anchor": 2.776,
+   "C_12bit_parity_ext18": 0.617
+  },
+  {
+   "mean_gap": "1 h",
+   "A_14bit_no_check": 0.285,
+   "B_12bit_parity_anchor": 8.657,
+   "C_12bit_parity_ext18": 1.924
+  },
+  {
+   "mean_gap": "6 h",
+   "A_14bit_no_check": 12.646,
+   "B_12bit_parity_anchor": 22.337,
+   "C_12bit_parity_ext18": 4.964
+  },
+  {
+   "mean_gap": "1 day",
+   "A_14bit_no_check": 22.336,
+   "B_12bit_parity_anchor": 25.75,
+   "C_12bit_parity_ext18": 6.733
+  }
+ ],
+ "anchor_bytes": 27
+}

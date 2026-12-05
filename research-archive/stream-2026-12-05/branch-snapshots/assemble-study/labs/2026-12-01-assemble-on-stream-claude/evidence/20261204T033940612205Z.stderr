@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/join_stage_recovery_test.py", line 130, in <module>
+    assert wrong_auth == "refused-exact-review"  # altered reviewed bytes are not the accepted proposal
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

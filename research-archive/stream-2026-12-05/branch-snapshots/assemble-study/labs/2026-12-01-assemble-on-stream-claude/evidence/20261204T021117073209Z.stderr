@@ -1,0 +1,22 @@
+ Downloading crates ...
+  Downloaded once_cell v1.21.4
+  Downloaded bitflags v2.13.2
+  Downloaded errno v0.3.15
+  Downloaded tempfile v3.27.0
+  Downloaded fastrand v2.5.0
+  Downloaded getrandom v0.4.3
+  Downloaded rustix v1.1.6
+  Downloaded libc v0.2.191
+  Downloaded linux-raw-sys v0.12.1
+   Compiling libc v0.2.191
+   Compiling rustix v1.1.6
+   Compiling getrandom v0.4.3
+   Compiling linux-raw-sys v0.12.1
+   Compiling bitflags v2.13.2
+   Compiling stream-kernel v0.1.0 (<work>/crates/stream-kernel)
+   Compiling fastrand v2.5.0
+   Compiling once_cell v1.21.4
+   Compiling stream-log v0.1.0 (<work>/crates/stream-log)
+   Compiling tempfile v3.27.0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.95s
+     Running tests/scenario.rs (<cache>/debug/deps/scenario-a9494678f4cb254a)

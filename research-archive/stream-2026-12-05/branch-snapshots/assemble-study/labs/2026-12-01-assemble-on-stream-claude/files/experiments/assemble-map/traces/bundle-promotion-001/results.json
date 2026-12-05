@@ -1,0 +1,23 @@
+{
+  "scope": "synthetic record and domain-harness probes",
+  "B1": {
+    "same_order_reproducible": true,
+    "member_change_changes_hash": true,
+    "duplicate_member_refused": true,
+    "reorder_changes_hash_and_stales_review": true,
+    "order_policy": "source-backed: the submitted members list order is retained and changes the canonical full-document hash; the planner separately sorts its generated proposal list",
+    "whole_document_hash": "sha256:002dbd18e41cffe63c9c01944252736c264f34435d1e9cc3706a3c79745d9c52",
+    "counterfactual_sorted_members_hash": "sha256:0b7b434e9c3c0ab479fa3a1f431050e1b5e09ccec4095a128beae4ae639ebab9"
+  },
+  "S1": {
+    "grant_binds_plan_baseline_and_ordered_join": true,
+    "stage_receipt_not_required_by_current_make_path": true,
+    "promotion_id_is_result_only": true,
+    "failure_before_database_commit_leaves_no_changes": true,
+    "crash_after_database_commit_leaves_recoverable_pending_exports": true,
+    "sync_completes_exports_and_git_idempotently": true,
+    "previous_production_standing_retained": true,
+    "source_context": "Plan 29 documents database transaction, pending export recovery, and latest-only rollback; built and rehearsed on a clone, not run on the live store.",
+    "limit": "this in-memory harness does not execute store promote, store sync, or store rollback."
+  }
+}

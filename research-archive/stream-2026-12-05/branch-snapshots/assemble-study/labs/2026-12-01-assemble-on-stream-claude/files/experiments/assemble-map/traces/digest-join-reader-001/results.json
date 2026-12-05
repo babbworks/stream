@@ -1,0 +1,834 @@
+{
+  "experiment": "digest-join-reader-001",
+  "status": "synthetic MAKE contracts; reference Reader executes Stream entries",
+  "make_source_contracts": {
+    "digest_receive": "verify frozen Dispatch/result, write immutable manifest, one arrival per Dispatch attempt",
+    "digest_review": "accept/rework/reject is separate; acceptance pins reviewed_sha256 and is immutable",
+    "join_request": "accepted Digest permits propose-only request; record-level approval remains required",
+    "join_proposal": "proposal must match accepted Digest, request hash, and Dispatch; Join review is separate",
+    "j1_release": "requires accepted Digest and exact accepted Join proposal; destination is staged-bay-only",
+    "s1": "Store promotion uses its own plan/review/grant; current MAKE path does not require a c80 staging receipt"
+  },
+  "candidate_digest_projection": {
+    "status": "accepted",
+    "manifest_sha256": "sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77",
+    "artifact_provenance": [
+      {
+        "path": "packets/packet.json",
+        "sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
+        "grade": "G3-process-attributed"
+      },
+      {
+        "path": "mapping.json",
+        "sha256": "sha256:0c896b0948c52e15e5a78a28327fdf7e5eff1d3d01e17788e6c0a662ab0438d2",
+        "grade": "G1-dispatch-bound"
+      }
+    ],
+    "execution_correlation_sha256": "sha256:c94ad0fdf79faaefc45a6e474109aaf8bfaa75957092b9cad5297e0c2f6c869b",
+    "review": {
+      "decision": "accept",
+      "reviewer": "unix:test-host:4242:reviewer",
+      "reviewed_sha256": "sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77"
+    }
+  },
+  "process_attribution": {
+    "stream_status": "synthetic target contract; Stream Reader executed",
+    "multi_file_digest": {
+      "grade_vector": [
+        {
+          "path": "packets/packet.json",
+          "sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
+          "grade": "G3-process-attributed"
+        },
+        {
+          "path": "mapping.json",
+          "sha256": "sha256:0c896b0948c52e15e5a78a28327fdf7e5eff1d3d01e17788e6c0a662ab0438d2",
+          "grade": "G1-dispatch-bound"
+        }
+      ],
+      "tampered_mapping_grade": "UNVERIFIED",
+      "packet_grade_after_mapping_tamper": "G3-process-attributed",
+      "digest_review_changes_grades": false,
+      "current_make_join_grade_gate": "none; accepted Digest and packet hashes are checked",
+      "candidate_join_pack_gate": {
+        "accepted": true,
+        "consumed_paths": [
+          "packets/packet.json"
+        ],
+        "minimum_grade": "G3-process-attributed",
+        "missing_grade_paths": [],
+        "below_minimum_paths": []
+      },
+      "candidate_join_pack_gate_after_packet_grade_downgrade": {
+        "accepted": false,
+        "consumed_paths": [
+          "packets/packet.json"
+        ],
+        "minimum_grade": "G3-process-attributed",
+        "missing_grade_paths": [],
+        "below_minimum_paths": [
+          "packets/packet.json"
+        ]
+      }
+    },
+    "candidate_coordinates": {
+      "98": {
+        "name": "START",
+        "nature": {
+          "F": "world",
+          "S": "substance",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        },
+        "phase": "instant",
+        "subject": "item:mach-run:attempt-1:step-3:invocation-1",
+        "state": "underway"
+      },
+      "99": {
+        "name": "FINISH",
+        "nature": {
+          "F": "world",
+          "S": "substance",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "out of"
+        },
+        "phase": "instant",
+        "subject": "item:mach-run:attempt-1:step-3:invocation-1",
+        "effect": "undo c98 underway property",
+        "cites": 14,
+        "outcome": "succeeded"
+      },
+      "failed_example": {
+        "start_c": 98,
+        "finish_c": 99,
+        "outcome": "failed",
+        "finish_link": "undo"
+      }
+    },
+    "relationship": "c99 cites the live c98 fact; exact XOR is 1 (D only); phase remains separate",
+    "failed_process": {
+      "start_c": 98,
+      "finish_c": 99,
+      "outcome": "failed",
+      "finish_link": "undo"
+    },
+    "evidence_envelope": {
+      "dispatch": "dispatch:attempt-1",
+      "dispatch_sha256": "sha256:fb1e3f7ff06d9d0f0f79c92b42958cd3cddf84965bfc8b42bd285e808dc3f215",
+      "route_sha256": "sha256:53f8f82ae1836b58b5e89d76e7c2d55d7e799e175be8b4c4a5d64fcd8f9b41e2",
+      "run_id": "mach-run:attempt-1",
+      "invocation_id": "mach-run:attempt-1:step-3:invocation-1",
+      "step_id": "flow-step-3",
+      "host_id": "host:deb",
+      "boot_id": "boot:example-1",
+      "pid": 4412,
+      "process_start_ticks": 991002,
+      "actual_tool": "codex",
+      "executable_sha256": "sha256:db742392fbb044ca6930ddf18cb8be36c5a7f390e8012edf9d01431aa8559af9",
+      "start_event_id": "mach-run:attempt-1:step-3:invocation-1:started",
+      "terminal_event_id": "mach-run:attempt-1:step-3:invocation-1:completed",
+      "manifest_sha256": "sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77",
+      "artifacts": [
+        {
+          "path": "packets/packet.json",
+          "sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
+          "producer_invocation_id": "mach-run:attempt-1:step-3:invocation-1",
+          "input_hashes": []
+        }
+      ],
+      "recorder_assurance": {
+        "identity": "service:mach-process-monitor",
+        "host_enrolled": true,
+        "event_chain_valid": true,
+        "host_signature_valid": true
+      },
+      "stream_entries": {
+        "start": {
+          "position": 14,
+          "c": 98,
+          "subject": "item:mach-run:attempt-1:step-3:invocation-1",
+          "phase": "instant"
+        },
+        "terminal": {
+          "position": 15,
+          "c": 99,
+          "subject": "item:mach-run:attempt-1:step-3:invocation-1",
+          "phase": "instant",
+          "cites": 14
+        },
+        "capture": {
+          "position": 21,
+          "c": 64,
+          "manifest_sha256": "sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77"
+        }
+      }
+    },
+    "envelope_sha256": "sha256:c94ad0fdf79faaefc45a6e474109aaf8bfaa75957092b9cad5297e0c2f6c869b",
+    "envelope_hash_records": {
+      "c66": {
+        "label": "c66-process-correlation-envelope",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 22,
+        "c": 66,
+        "link": null,
+        "nature": {
+          "F": "world",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      "c2": {
+        "label": "c2-process-correlation-envelope-hash",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 23,
+        "c": 2,
+        "link": null,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        }
+      }
+    },
+    "correlation_cases": [
+      {
+        "case": "exact return envelope",
+        "accepted": true,
+        "expected": true
+      },
+      {
+        "case": "wrong Run",
+        "accepted": false,
+        "expected": false
+      },
+      {
+        "case": "wrong invocation",
+        "accepted": false,
+        "expected": false
+      },
+      {
+        "case": "wrong terminal event",
+        "accepted": false,
+        "expected": false
+      },
+      {
+        "case": "wrong returned manifest",
+        "accepted": false,
+        "expected": false
+      },
+      {
+        "case": "wrong artifact producer",
+        "accepted": false,
+        "expected": false
+      },
+      {
+        "case": "wrong Dispatch",
+        "accepted": false,
+        "expected": false
+      }
+    ],
+    "grade_cases": {
+      "current_make_shape": "G1-dispatch-bound",
+      "persisted_run_link": "G2-run-bound",
+      "exact_invocation_and_manifest": "G3-process-attributed",
+      "mismatched_invocation": "G2-run-bound",
+      "tampered_process_identity": "G2-run-bound",
+      "unverified_recorder": "G2-run-bound"
+    }
+  },
+  "request": {
+    "schema": 1,
+    "digest": "thing:digest-attempt-1",
+    "dispatch": "dispatch:attempt-1",
+    "digest_sha256": "sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77",
+    "result_sha256": "sha256:cdedb7a73ecaffb3053481b10fc13cd59972c91a94d64d47a67677de6d2b69be",
+    "mode": "propose-only",
+    "record_approval": "Existing record review decisions remain required."
+  },
+  "j1": {
+    "proposal_sha256": "sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2",
+    "baseline_sha256": "sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6",
+    "source_provenance_sha256": "sha256:4aca948b022823d2f9330323dc3da4a57205ab5c83c793b0464d09ba0a596801",
+    "packet_stage_manifest_sha256": "sha256:e290d4a878ff64fcb134654874135bf78e3a079dd5d575e7294e83737ef00a79",
+    "row_lineage": [
+      {
+        "row_key": "ENT-1",
+        "packet_sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
+        "packet_refs": [
+          "article:one",
+          "event:one"
+        ]
+      }
+    ],
+    "proposal_c66_c2": {
+      "c66": {
+        "label": "join-reports-exact-proposal-c66",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 31,
+        "c": 66,
+        "link": null,
+        "nature": {
+          "F": "world",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      "c2": {
+        "label": "join-proposal-hash-c2",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 32,
+        "c": 2,
+        "link": null,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        }
+      }
+    },
+    "transform_envelope": {
+      "schema": 1,
+      "operation": "join.propose",
+      "dispatch": "dispatch:attempt-1",
+      "digest": "thing:digest-attempt-1",
+      "request_sha256": "sha256:a5b2bb2af9f85776a3aabf8ece7b6000344a7b296f2f5290bd4e362558f8f510",
+      "inputs": [
+        {
+          "path": "packets/packet.json",
+          "sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
+          "role": "packet",
+          "grade": "G3-process-attributed",
+          "execution_envelope_sha256": "sha256:c94ad0fdf79faaefc45a6e474109aaf8bfaa75957092b9cad5297e0c2f6c869b",
+          "stream_positions": {
+            "start": 14,
+            "terminal": 15,
+            "capture": 21
+          }
+        }
+      ],
+      "packet_stage_manifest_sha256": "sha256:e290d4a878ff64fcb134654874135bf78e3a079dd5d575e7294e83737ef00a79",
+      "workspace_source_hashes": {
+        "packet-stage.json": "sha256:e290d4a878ff64fcb134654874135bf78e3a079dd5d575e7294e83737ef00a79",
+        "research/news/inbox/articles.csv": "sha256:2d23fb198983f5cc4558a8046dfb791af2c92926d34f52694467d6bb3798db31",
+        "intel/entities.csv": "sha256:523b9515da9f25d74684fdf39e1a7fdacc23acb8956da63f9679d10c6da34c75"
+      },
+      "writes": [
+        {
+          "path": "intel/entities.csv",
+          "before_sha256": "sha256:523b9515da9f25d74684fdf39e1a7fdacc23acb8956da63f9679d10c6da34c75",
+          "after_sha256": "sha256:877d458de3387b4c8a8aa739bdf7d24ec5aa4cedce3ab3fbf8aeedb07655977a",
+          "row_lineage": [
+            {
+              "row_key": "ENT-1",
+              "packet_sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
+              "packet_refs": [
+                "article:one",
+                "event:one"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "review_and_stage_records": [
+      {
+        "label": "reviewer-attests-proposal-c10",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 35,
+        "c": 10,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      {
+        "label": "reviewer-attests-baseline-c10",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 36,
+        "c": 10,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      {
+        "label": "root-grants-isolated-stage-c12",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 37,
+        "c": 12,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "may",
+          "D": "into"
+        }
+      }
+    ],
+    "stage_result": "possible c80; no production membership or Store write"
+  },
+  "s1": {
+    "plan_sha256": "sha256:484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3",
+    "proposal_sha256": "sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2",
+    "source_provenance_sha256": "sha256:4aca948b022823d2f9330323dc3da4a57205ab5c83c793b0464d09ba0a596801",
+    "promotion_record_pins": [
+      "proposal_sha256",
+      "plan_sha256",
+      "digest_id",
+      "dispatch_id"
+    ],
+    "direct_provenance_hash_field_in_current_promotion_record": false,
+    "proposal_hash_changes_if_lineage_changes": true,
+    "plan_hash_changes_if_proposal_changes": true,
+    "final_current_promotion_hash": "sha256:4783d284dc308c5170e556ddbf460b8ddfa824eb97f69db1745588a7663eb7bc",
+    "effects": [
+      {
+        "label": "store-reports-production-membership-c72",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 44,
+        "c": 72,
+        "nature": {
+          "F": "world",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "in",
+          "D": "into"
+        }
+      },
+      {
+        "label": "store-withdraws-old-current-hash-c3",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 45,
+        "c": 3,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "out of"
+        }
+      },
+      {
+        "label": "store-asserts-new-current-hash-c2",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 46,
+        "c": 2,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        }
+      }
+    ]
+  },
+  "publish_candidate": {
+    "public_manifest": {
+      "schema": 1,
+      "join_id": "thing:join-proposal-1",
+      "dispatch_id": "dispatch:attempt-1",
+      "digest_id": "thing:digest-attempt-1",
+      "proposal_sha256": "sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2",
+      "scope_sha256": "sha256:341e619a6c922a60fb4166662eae7bb61b24f2b61a198ac08387db5f7a9ffc69",
+      "state": "unpublished",
+      "records": [
+        {
+          "id": "EVT-1",
+          "review_state": "A",
+          "publish_status": "eligible",
+          "public_copy": "Approved copy",
+          "source_urls": [
+            "https://example.invalid/source"
+          ]
+        }
+      ]
+    },
+    "channel_receipt": {
+      "state": "unpublished",
+      "edition_manifest_sha256": "sha256:bd792e9a82a00f1c99c2a482ded9f22d673e82d5e1919e8b71a9def1ddeee825",
+      "baseline_commit": "publish-baseline",
+      "renderer_sha256": "sha256:178bc93166c7dafeac3c7ff54b563c27107f4b170ac24e2d79692590000990a8",
+      "outputs": [
+        {
+          "path": "index.html",
+          "sha256": "sha256:cd6bfe750fef20cd783bcd281ebcb97d8ca40af7f6b5733c15822b59767f442e"
+        }
+      ]
+    },
+    "private_lineage_envelope": {
+      "schema": 1,
+      "s1_plan_sha256": "sha256:484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3",
+      "source_provenance_sha256": "sha256:4aca948b022823d2f9330323dc3da4a57205ab5c83c793b0464d09ba0a596801",
+      "row_lineage": [
+        {
+          "row_key": "ENT-1",
+          "packet_sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
+          "packet_refs": [
+            "article:one",
+            "event:one"
+          ]
+        }
+      ],
+      "input_grade_vector": [
+        {
+          "path": "packets/packet.json",
+          "sha256": "sha256:f9265c9991ba0765701f5cb123a55f3fd3b1f3d868fef059a5e3846ce36eb04a",
+          "grade": "G3-process-attributed"
+        },
+        {
+          "path": "mapping.json",
+          "sha256": "sha256:0c896b0948c52e15e5a78a28327fdf7e5eff1d3d01e17788e6c0a662ab0438d2",
+          "grade": "G1-dispatch-bound"
+        }
+      ],
+      "edition_manifest_sha256": "sha256:bd792e9a82a00f1c99c2a482ded9f22d673e82d5e1919e8b71a9def1ddeee825",
+      "channel_receipt_sha256": "sha256:0f90ee117c14226a3ef2cb95c3cd1648cd275345ac8f3e8e38607aec1aca9199",
+      "output_hashes": [
+        {
+          "path": "index.html",
+          "sha256": "sha256:cd6bfe750fef20cd783bcd281ebcb97d8ca40af7f6b5733c15822b59767f442e"
+        }
+      ]
+    },
+    "private_envelope_sha256": "sha256:a1c37df64e7581318435dc4b405c7c61fa8277d224aed0c69bec67af0f745176",
+    "c66_c2": {
+      "c66": {
+        "label": "publish-reports-unpublished-evidence-c66",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 47,
+        "c": 66,
+        "link": null,
+        "nature": {
+          "F": "world",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      "c2": {
+        "label": "publish-asserts-unpublished-evidence-hash-c2",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 48,
+        "c": 2,
+        "link": null,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      "xor": 64
+    },
+    "release_authorized": false,
+    "lens_projection": {
+      "lens_id": "lens:publication-evidence-and-release-boundary:v1",
+      "attribution": {
+        "status": "unassigned",
+        "note": "No inventor/engineer attribution is inferred without a source."
+      },
+      "scope": {
+        "edition_manifest_sha256": "sha256:bd792e9a82a00f1c99c2a482ded9f22d673e82d5e1919e8b71a9def1ddeee825",
+        "channel_receipt_sha256": "sha256:0f90ee117c14226a3ef2cb95c3cd1648cd275345ac8f3e8e38607aec1aca9199"
+      },
+      "record_projection": [
+        {
+          "record_id": "EVT-1",
+          "provenance_grade": "G3-process-attributed",
+          "evidence_review": "A",
+          "editorial_eligibility": "eligible",
+          "publication_lifecycle": "unpublished",
+          "external_delivery": "not-attempted"
+        }
+      ],
+      "lens_routes_actions": false
+    },
+    "lens_after_provenance_downgrade": {
+      "lens_id": "lens:publication-evidence-and-release-boundary:v1",
+      "attribution": {
+        "status": "unassigned",
+        "note": "No inventor/engineer attribution is inferred without a source."
+      },
+      "scope": {
+        "edition_manifest_sha256": "sha256:bd792e9a82a00f1c99c2a482ded9f22d673e82d5e1919e8b71a9def1ddeee825",
+        "channel_receipt_sha256": "sha256:0f90ee117c14226a3ef2cb95c3cd1648cd275345ac8f3e8e38607aec1aca9199"
+      },
+      "record_projection": [
+        {
+          "record_id": "EVT-1",
+          "provenance_grade": "G1-dispatch-bound",
+          "evidence_review": "A",
+          "editorial_eligibility": "eligible",
+          "publication_lifecycle": "unpublished",
+          "external_delivery": "not-attempted"
+        }
+      ],
+      "lens_routes_actions": false
+    },
+    "view_boundary": {
+      "can_present_lens_projection": true,
+      "lens_routes_actions": false,
+      "no_release_command_executed": true
+    },
+    "status_axes": {
+      "provenance_grade": "per-input vector in private envelope",
+      "evidence_review": "A/E/D per record",
+      "editorial_eligibility": "publish_status",
+      "publication_lifecycle": "unpublished; no release action modeled"
+    }
+  },
+  "c10_cannot_cite_c66": {
+    "label": "c10-cannot-continue-world-c66",
+    "accepted": false,
+    "code": 601,
+    "reason": "66 and 10 differ in bits a continuation can't change (1000000)",
+    "position": 28,
+    "c": null,
+    "link": null
+  },
+  "c66_cannot_records_link_c64": {
+    "label": "c66-records-c64-relation-mismatch",
+    "accepted": false,
+    "code": 610,
+    "reason": "records: turns a reported entry into an enacted one of the same relation and class",
+    "position": 25,
+    "c": null,
+    "link": null
+  },
+  "c10_cites_c2_manifest_fact": {
+    "label": "reviewer-attests-digest-hash-c10",
+    "accepted": true,
+    "code": 0,
+    "reason": "",
+    "position": 29,
+    "c": 10,
+    "link": "other side",
+    "nature": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "other",
+      "R": "is",
+      "D": "into"
+    }
+  },
+  "checked_natures": {
+    "2": [
+      "frame",
+      "sign",
+      "fact",
+      "self",
+      "is",
+      "into"
+    ],
+    "3": [
+      "frame",
+      "sign",
+      "fact",
+      "self",
+      "is",
+      "out of"
+    ],
+    "10": [
+      "frame",
+      "sign",
+      "fact",
+      "other",
+      "is",
+      "into"
+    ],
+    "12": [
+      "frame",
+      "sign",
+      "fact",
+      "other",
+      "may",
+      "into"
+    ],
+    "13": [
+      "frame",
+      "sign",
+      "fact",
+      "other",
+      "may",
+      "out of"
+    ],
+    "64": [
+      "world",
+      "sign",
+      "fact",
+      "self",
+      "in",
+      "into"
+    ],
+    "66": [
+      "world",
+      "sign",
+      "fact",
+      "self",
+      "is",
+      "into"
+    ],
+    "72": [
+      "world",
+      "sign",
+      "fact",
+      "other",
+      "in",
+      "into"
+    ],
+    "80": [
+      "world",
+      "sign",
+      "possible",
+      "self",
+      "in",
+      "into"
+    ],
+    "98": [
+      "world",
+      "substance",
+      "fact",
+      "self",
+      "is",
+      "into"
+    ],
+    "99": [
+      "world",
+      "substance",
+      "fact",
+      "self",
+      "is",
+      "out of"
+    ]
+  },
+  "findings": [
+    "c10 review of Digest bytes cites the frame-side c2 manifest fact; c10 cannot continue c66 because c66 changes F, outside v0.1b continuation bits",
+    "c66 cannot cite c64 by continuation or ev.records because their relation axes differ; Pack/service must bind the manifest to the c64 arrival using hashes",
+    "the c66 source label alone does not authenticate a worker",
+    "c98 establishes the owned resource's underway property; c99 cites and withdraws that same live property (XOR=1), with success/failure kept outside the coordinate and phase instant on both facts",
+    "the reference Reader accepts the exact c98/c99 continuation and refuses c99 without a cited c98; artifact-to-process identity is an additional Genero Pack/service predicate",
+    "a nonzero-exit process also earns c99 to withdraw underway, with failure preserved separately; duplicate c99 and c99 for a different subject are refused",
+    "current MAKE remains G1; the persisted Run envelope is a G2 target, and only the complete exact process/manifest binding reaches synthetic G3",
+    "Digest acceptance is a MAKE service gate and yields only a propose-only request; record decisions and exact J1 proposal review remain separate",
+    "J1 c12 permits only c80 isolated staging; its possible c80 does not alter actual production membership",
+    "S1 has a distinct exact-plan c2/c10/c12 grant and c72/c3/c2 effect batch; c80 is not a prerequisite in current MAKE",
+    "plan equality, accepted-state checks, and bindings among batch labels and hashes remain Pack/service rules, not generic Reader guarantees"
+  ],
+  "limitations": [
+    "synthetic dispatch, digest and proposal files, hashes, process events, recorder assurance and Store state",
+    "no MAKE command, Join service, Pack, or live adapter executed",
+    "the synthetic recorder assurance is a contract fixture, not cryptographic or host-security verification",
+    "the `for` executor as process-resource owner is a candidate mapping requiring enrollment/706 authority",
+    "current MAKE Digest does not persist Mach Run or invocation IDs; current Mach does not emit this durable event pair",
+    "review decision=accept is checked against modeled MAKE state; the c10 native fact carries the reviewed hash"
+  ],
+  "reader_log": [
+    "STREAM/1 kernel=sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708",
+    "AGAAA {\"genesis\":{\"clock\":\"system\",\"log\":\"boundary:genero-digest-join\",\"policy\":\"sha256:fdf6235879d7e60b4f8a3053140fe45b8cff4b17c37bf26a8cb9603f4b95fc43\",\"roots\":[\"principal:work-system-owner\"],\"seed\":\"sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708\",\"time-unit\":\"1s\",\"tz\":\"UTC\"},\"rec\":\"principal:work-system-owner\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"boundary:genero-digest-join\",\"rec\":\"principal:work-system-owner\",\"s\":\"service:make-writer\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"boundary:genero-digest-join\",\"rec\":\"principal:work-system-owner\",\"s\":\"service:promotion-plan-builder\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"boundary:genero-digest-join\",\"rec\":\"principal:work-system-owner\",\"s\":\"service:join\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"boundary:genero-digest-join\",\"rec\":\"principal:work-system-owner\",\"s\":\"service:store\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"boundary:genero-digest-join\",\"rec\":\"principal:work-system-owner\",\"s\":\"service:publish\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"boundary:genero-digest-join\",\"rec\":\"principal:work-system-owner\",\"s\":\"unix:test-host:4242:reviewer\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"principal:work-system-owner\",\"rec\":\"principal:work-system-owner\",\"s\":\"service:make-writer\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"unix:test-host:4242:reviewer\",\"rec\":\"principal:work-system-owner\",\"s\":\"service:make-writer\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"service:join\",\"rec\":\"principal:work-system-owner\",\"s\":\"service:make-writer\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"service:store\",\"rec\":\"principal:work-system-owner\",\"s\":\"service:make-writer\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"boundary:genero-digest-join\",\"rec\":\"principal:work-system-owner\",\"s\":\"service:mach-process-monitor\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[\"record\"],\"o\":\"agent:researcher\",\"rec\":\"principal:work-system-owner\",\"s\":\"service:mach-process-monitor\"}",
+    "YnoAA {\"for\":\"agent:researcher\",\"m\":\"true\",\"o\":\"thing:underway\",\"rec\":\"service:mach-process-monitor\",\"s\":\"item:mach-run:attempt-1:step-3:invocation-1\",\"src\":\"service:mach-process-monitor\"}",
+    "Y3gAA {\"cites\":14,\"for\":\"agent:researcher\",\"o\":\"thing:underway\",\"outcome\":\"succeeded\",\"rec\":\"service:mach-process-monitor\",\"s\":\"item:mach-run:attempt-1:step-3:invocation-1\",\"src\":\"service:mach-process-monitor\"}",
+    "STREAM/1 refused pos=16 digest=ba488e66117ae14f2f8c120dbc9e3060711c91febf261d5e01da699c27723d68 code=602",
+    "STREAM/1 refused pos=17 digest=663fad6bf417e78b0ea13450f1ebb636a49d2ce3638d493b686989fd48c0ebf1 code=601",
+    "YnoAA {\"for\":\"agent:researcher\",\"m\":\"true\",\"o\":\"thing:underway\",\"rec\":\"service:mach-process-monitor\",\"s\":\"item:mach-run:attempt-1:step-4:invocation-2\",\"src\":\"service:mach-process-monitor\"}",
+    "Y3gAA {\"cites\":18,\"for\":\"agent:researcher\",\"o\":\"thing:underway\",\"outcome\":\"failed\",\"rec\":\"service:mach-process-monitor\",\"s\":\"item:mach-run:attempt-1:step-4:invocation-2\",\"src\":\"service:mach-process-monitor\"}",
+    "STREAM/1 refused pos=20 digest=4559d60bd43f92cb3333f4d909e71413c19a63086fdac915829c9eb0e3c183c7 code=600",
+    "QHwAA {\"for\":\"service:make-writer\",\"k\":\"kind:return\",\"o\":\"boundary:make-intake\",\"rec\":\"service:make-writer\",\"s\":\"thing:arrival-attempt-1\",\"src\":\"agent:researcher\"}",
+    "Qn4AA {\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:c94ad0fdf79faaefc45a6e474109aaf8bfaa75957092b9cad5297e0c2f6c869b\",\"o\":\"property:execution-correlation-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\",\"src\":\"service:mach-process-monitor\"}",
+    "An4AA {\"ev\":{\"records\":[22]},\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:c94ad0fdf79faaefc45a6e474109aaf8bfaa75957092b9cad5297e0c2f6c869b\",\"o\":\"property:execution-correlation-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\"}",
+    "An4AA {\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77\",\"o\":\"property:manifest-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\"}",
+    "STREAM/1 refused pos=25 digest=04bef2f11c5f9bbbab7194d1eea51c7a8bff598de13149fee3a5e3c4a1f83ab6 code=610",
+    "Qn4AA {\"for\":\"service:make-writer\",\"k\":\"kind:sha256\",\"m\":\"sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77\",\"o\":\"property:manifest-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\",\"src\":\"agent:researcher\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[10],\"o\":\"thing:digest-attempt-1\",\"rec\":\"principal:work-system-owner\",\"s\":\"unix:test-host:4242:reviewer\",\"uses\":1}",
+    "STREAM/1 refused pos=28 digest=48453c13484a13e0244beed284e67a5d60e54747f3118108a7d614ee91249333 code=601",
+    "Cn4AA {\"cites\":24,\"ev\":{\"records\":[22,26],\"under\":[27]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:04e861b0f99031383541472bfc7dc5e754e5ff15a30de686f2208447b1821b77\",\"o\":\"property:manifest-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:digest-attempt-1\"}",
+    "An4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:a5b2bb2af9f85776a3aabf8ece7b6000344a7b296f2f5290bd4e362558f8f510\",\"o\":\"property:request-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
+    "Qn4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\",\"src\":\"service:join\"}",
+    "An4AA {\"ev\":{\"records\":[31]},\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
+    "An4AA {\"for\":\"service:join\",\"k\":\"kind:sha256\",\"m\":\"sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6\",\"o\":\"property:baseline-sha256\",\"rec\":\"service:join\",\"s\":\"thing:join-proposal-1\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[10],\"o\":\"thing:join-proposal-1\",\"rec\":\"principal:work-system-owner\",\"s\":\"unix:test-host:4242:reviewer\",\"uses\":2}",
+    "Cn4AA {\"batch\":\"j1-review:sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2\",\"cites\":32,\"ev\":{\"under\":[34]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2\",\"o\":\"property:proposal-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\"}",
+    "Cn4AA {\"batch\":\"j1-review:sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2\",\"cites\":33,\"ev\":{\"under\":[34]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:662e5ae22d92314fc0d6f8f5f3606656d947a0db957c57e5bca9cbd2fa89c8b6\",\"o\":\"property:baseline-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\"}",
+    "DHwAA {\"batch\":\"j1-review:sha256:dae42b55b5c138e6186534a6abcb2fc8b1d5158d9e0e1089b65a41a8f3745cd2\",\"for\":\"principal:work-system-owner\",\"k\":[80],\"o\":\"boundary:join-isolated-bay\",\"rec\":\"service:make-writer\",\"s\":\"service:join\",\"uses\":1}",
+    "UHwAA {\"ev\":{\"under\":[37]},\"for\":\"service:join\",\"k\":\"kind:join\",\"o\":\"boundary:join-isolated-bay\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\",\"src\":\"service:join\"}",
+    "An4AA {\"for\":\"service:store\",\"k\":\"kind:sha256\",\"m\":\"sha256:b999647a0c0bbb123e96d177feeca5024b9462943bc280d7b5a9387cd25a102d\",\"o\":\"property:current-promotion\",\"rec\":\"service:make-writer\",\"s\":\"thing:store-standing\"}",
+    "An4AA {\"for\":\"service:promotion-plan-builder\",\"k\":\"kind:sha256\",\"m\":\"sha256:484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3\",\"o\":\"property:plan-sha256\",\"rec\":\"service:promotion-plan-builder\",\"s\":\"thing:s1-plan-484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3\"}",
+    "DHwAA {\"for\":\"principal:work-system-owner\",\"k\":[10],\"o\":\"thing:s1-plan-484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3\",\"rec\":\"principal:work-system-owner\",\"s\":\"unix:test-host:4242:reviewer\",\"uses\":1}",
+    "Cn4AA {\"batch\":\"s1-review:sha256:484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3\",\"cites\":40,\"ev\":{\"under\":[41]},\"for\":\"unix:test-host:4242:reviewer\",\"k\":\"kind:sha256\",\"m\":\"sha256:484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3\",\"o\":\"property:plan-sha256\",\"rec\":\"service:make-writer\",\"s\":\"thing:s1-plan-484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3\"}",
+    "DHwAA {\"batch\":\"s1-review:sha256:484fa8964d5c6bc0499c3e39947e4bc8256e9726f308e2993903e92f2cef76f3\",\"for\":\"principal:work-system-owner\",\"k\":[72],\"o\":\"boundary:store-production\",\"rec\":\"service:make-writer\",\"s\":\"service:store\",\"uses\":1}",
+    "SHwAA {\"batch\":\"s1-effects:thing:join-proposal-1\",\"ev\":{\"under\":[43]},\"for\":\"service:store\",\"k\":\"kind:join\",\"o\":\"boundary:store-production\",\"rec\":\"service:make-writer\",\"s\":\"thing:join-proposal-1\",\"src\":\"service:store\"}",
+    "A34AA {\"batch\":\"s1-effects:thing:join-proposal-1\",\"cites\":39,\"for\":\"service:store\",\"k\":\"kind:sha256\",\"m\":\"sha256:b999647a0c0bbb123e96d177feeca5024b9462943bc280d7b5a9387cd25a102d\",\"o\":\"property:current-promotion\",\"rec\":\"service:make-writer\",\"s\":\"thing:store-standing\"}",
+    "An4AA {\"batch\":\"s1-effects:thing:join-proposal-1\",\"for\":\"service:store\",\"k\":\"kind:sha256\",\"m\":\"sha256:4783d284dc308c5170e556ddbf460b8ddfa824eb97f69db1745588a7663eb7bc\",\"o\":\"property:current-promotion\",\"rec\":\"service:make-writer\",\"s\":\"thing:store-standing\"}",
+    "Qn4AA {\"for\":\"service:publish\",\"k\":\"kind:sha256\",\"m\":\"sha256:a1c37df64e7581318435dc4b405c7c61fa8277d224aed0c69bec67af0f745176\",\"o\":\"property:publication-evidence-sha256\",\"rec\":\"service:publish\",\"s\":\"thing:publication-build-1\",\"src\":\"service:publish\"}",
+    "An4AA {\"ev\":{\"records\":[47]},\"for\":\"service:publish\",\"k\":\"kind:sha256\",\"m\":\"sha256:a1c37df64e7581318435dc4b405c7c61fa8277d224aed0c69bec67af0f745176\",\"o\":\"property:publication-evidence-sha256\",\"rec\":\"service:publish\",\"s\":\"thing:publication-build-1\"}"
+  ]
+}

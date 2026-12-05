@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/r3_publish_ack_test.py", line 93, in <module>
+    member = append_bundle({'R': 'in', 'D': 0, 'M': 0, 'phase': 'instant',
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/r3_publish_ack_test.py", line 82, in append_bundle
+    raise AssertionError(f'{result.code}: {result.reason}')
+AssertionError: 709: actor:contributor holds no right to write to this log
