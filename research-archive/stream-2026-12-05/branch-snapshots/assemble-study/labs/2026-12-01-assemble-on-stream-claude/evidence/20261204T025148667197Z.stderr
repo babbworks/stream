@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 149, in <module>
+    created = create_digest_identity(digest_id, actor, dispatch["id"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 66, in create_digest_identity
+    require_recorder_rights(recorder)
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 39, in require_recorder_rights
+    if not any(g["kind"] == "709" and g["holder"] == recorder and
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 39, in <genexpr>
+    if not any(g["kind"] == "709" and g["holder"] == recorder and
+                                      ~^^^^^^^^^^
+KeyError: 'holder'

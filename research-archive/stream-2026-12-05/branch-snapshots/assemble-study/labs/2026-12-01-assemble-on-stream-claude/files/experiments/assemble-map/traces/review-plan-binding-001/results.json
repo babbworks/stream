@@ -1,0 +1,371 @@
+{
+  "experiment": "review-plan-binding-001",
+  "valid": {
+    "reader_accepts_review_pair": true,
+    "pack_guard_refusal": [],
+    "review_rows": [
+      {
+        "label": "review-attestation-c10",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 9,
+        "c": 10
+      },
+      {
+        "label": "store-authority-c12",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 10,
+        "c": 12
+      }
+    ],
+    "plan_record": {
+      "position": 8,
+      "m": "sha256:fd9a5dc1ae6d8627a1f979383128dd0246d911ab7e0be6ac3f5de8d11f589290"
+    },
+    "reader_positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "c10_c12_same_native_batch": true
+  },
+  "Reader_does_not_bind_c10_measure_to_c2_measure": {
+    "reader_accepts_review_pair": true,
+    "pack_guard_refusal": [
+      "reviewed c10 measure differs from current plan",
+      "c10 and c2 measure differ"
+    ],
+    "review_rows": [
+      {
+        "label": "review-attestation-c10",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 9,
+        "c": 10
+      },
+      {
+        "label": "store-authority-c12",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 10,
+        "c": 12
+      }
+    ],
+    "plan_record": {
+      "position": 8,
+      "m": "sha256:fd9a5dc1ae6d8627a1f979383128dd0246d911ab7e0be6ac3f5de8d11f589290"
+    },
+    "reader_positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "c10_c12_same_native_batch": true
+  },
+  "Reader_does_not_require_c10_and_c12_same_batch_id": {
+    "reader_accepts_review_pair": true,
+    "pack_guard_refusal": [
+      "c10 and c12 do not share the plan's review batch id"
+    ],
+    "review_rows": [
+      {
+        "label": "review-attestation-c10",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 9,
+        "c": 10,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": 1,
+          "D": 0
+        }
+      },
+      {
+        "label": "store-authority-c12",
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 10,
+        "c": 12,
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": 2,
+          "D": 0
+        }
+      }
+    ],
+    "plan_record": {
+      "position": 8,
+      "m": "sha256:fd9a5dc1ae6d8627a1f979383128dd0246d911ab7e0be6ac3f5de8d11f589290"
+    },
+    "reader_positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "c10_c12_same_native_batch": false
+  },
+  "invalid_c12_actor_refuses_entire_atomic_pair": {
+    "reader_accepts_review_pair": false,
+    "pack_guard_refusal": [
+      "reviewer and grant actor differ"
+    ],
+    "review_rows": [
+      {
+        "label": "review-attestation-c10",
+        "accepted": false,
+        "code": 403,
+        "reason": "batch refused: entry 10 (403: principal:unregistered-reviewer is not known to this log)",
+        "position": 9,
+        "c": null
+      },
+      {
+        "label": "store-authority-c12",
+        "accepted": false,
+        "code": 403,
+        "reason": "batch refused: entry 10 (403: principal:unregistered-reviewer is not known to this log)",
+        "position": 10,
+        "c": null
+      }
+    ],
+    "plan_record": {
+      "position": 8,
+      "m": "sha256:fd9a5dc1ae6d8627a1f979383128dd0246d911ab7e0be6ac3f5de8d11f589290"
+    },
+    "reader_positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "c10_c12_same_native_batch": true
+  },
+  "full_effect_trace": [
+    {
+      "label": "join-authors-proposal",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 7,
+      "c": 2,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 0
+      }
+    },
+    {
+      "label": "plan-service-records-exact-digest",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 8,
+      "c": 2,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 0
+      }
+    },
+    {
+      "label": "review-attestation-c10",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 9,
+      "c": 10
+    },
+    {
+      "label": "store-authority-c12",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 10,
+      "c": 12
+    },
+    {
+      "label": "recorder-or-service-grant",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 11,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "store-prior-standing-c2",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 12,
+      "c": 2,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 0
+      }
+    },
+    {
+      "label": "store-reports-join-c72",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 13,
+      "c": 72,
+      "nature": {
+        "F": "world",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 0,
+        "D": 0
+      }
+    },
+    {
+      "label": "store-withdraws-prior-standing-c3",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 14,
+      "c": 3,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 1
+      }
+    },
+    {
+      "label": "store-establishes-new-standing-c2",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 15,
+      "c": 2,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 0
+      }
+    },
+    {
+      "label": "second-use-of-exhausted-c12-refused",
+      "accepted": false,
+      "code": 705,
+      "reason": "service:store has no authority over boundary:store-production",
+      "position": 16,
+      "c": null
+    }
+  ],
+  "exhausted_c12_replay_refused": {
+    "code": 705,
+    "reason": "service:store has no authority over boundary:store-production"
+  },
+  "final_current_promotion_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "checked_natures": {
+    "2": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "self",
+      "R": "is",
+      "D": "into"
+    },
+    "10": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "other",
+      "R": "is",
+      "D": "into"
+    },
+    "12": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "other",
+      "R": "may",
+      "D": "into"
+    },
+    "72": {
+      "F": "world",
+      "S": "sign",
+      "M": "fact",
+      "O": "other",
+      "R": "in",
+      "D": "into"
+    },
+    "3": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "self",
+      "R": "is",
+      "D": "out of"
+    }
+  },
+  "finding": "c2\u2192c10 can represent plan fact plus reviewer other-side attestation; c10+c12 can be one atomic batch. A Pack/service guard must compare the c2/c10 hash and enforce the shared plan batch id. Stable service:store remains the actor on c72.",
+  "limits": [
+    "plan digest and log are synthetic",
+    "Pack guard is modeled, not implemented as a Stream Pack",
+    "the exact MAKE plan serialization and enrolled identity were not executed"
+  ]
+}

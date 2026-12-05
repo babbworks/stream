@@ -1,0 +1,11 @@
+{
+  "experiment": "proposed-128-001",
+  "model": "proposed position meanings plus explicit Assemble domain guards; not a Stream reader or approved pack",
+  "checks": {
+    "review_for_revision_1_does_not_authorize_revision_2": true,
+    "stage_position_is_possible": true,
+    "staging_did_not_change_membership": true,
+    "promotion_remains_a_separate_unmodeled_gap": true
+  },
+  "limitations": "Synthetic identities and hashes; one sequential author; no authentication, storage, concurrency or real Assemble action."
+}

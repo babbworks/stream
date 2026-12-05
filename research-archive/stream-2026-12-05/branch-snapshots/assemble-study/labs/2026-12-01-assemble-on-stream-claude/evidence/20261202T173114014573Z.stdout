@@ -1,0 +1,39 @@
+{
+  "stream_main_commit": "0a26d6c25a8579cb57e16969f0564df8c49bc1f6",
+  "reader_revision": "r3",
+  "conformance_vectors": "ok   G01  Minimal log: GENESIS, then an intake from outside\nok   G02  First entry is not GENESIS\nok   G03  A second GENESIS\nok   G04  GENESIS policy pack missing a policy\nok   B01  Birth by first mention\nok   B02  Strict mode refuses a birth\nok   N01  Names are case-sensitive: book:Ops is a different, empty book\nok   T01  Send from one's own book\nok   T02  Overdraw is refused\nok   T03  Hold, then post (sigma)\nok   T04  Posting a hold twice\nok   T05  Reverse a send (mu), and reversing twice\nok   T06  Pull from another's book without a mandate\nok   T07  Zero quantity; scale widens\nok   D01  Stored O disagrees with derived O\nok   P01  Request, then the other party grants (sigma nu: 20 -> 12)\nok   P02  A transfer cannot settle a permission request (continuation arithmetic)\nok   P03  A grant larger than the granter holds\nok   H01  A move that takes time: begin, then end\nok   H02  An end with no begin\nok   E01  Record a reported line into the books, and not twice\nok   E02  A reported line without a source\nok   R01  A resource placed in a second place\nok   X01  Time delta overflow\nok   H01  Other-side transfer by a principal with no authority over the source\nok   H02  Other-side property write by a principal with no authority\nok   H03  A line cited `under` an unrelated grant does not spend or bypass the authorising grant\n\n27 of 27 vectors pass",
+  "reader_unit_tests": 46,
+  "Q2_matching_labels": {
+    "claim_coordinate": 10,
+    "grant_coordinate": 12,
+    "claim_subject": "thing:question-rev-v1",
+    "grant_boundary": "book:selection-question-rev-v1",
+    "scope_labels_align": true,
+    "reader_accepted_claim_and_grant": true
+  },
+  "Q2_mismatched_labels": {
+    "claim_coordinate": 10,
+    "grant_coordinate": 12,
+    "claim_subject": "thing:question-rev-v1",
+    "grant_boundary": "book:selection-question-rev-v2",
+    "scope_labels_align": false,
+    "reader_accepted_claim_and_grant": true
+  },
+  "J1_matching_labels": {
+    "claim_coordinate": 10,
+    "grant_coordinate": 12,
+    "claim_subject": "thing:proposal-rev-v1",
+    "grant_boundary": "book:stage-proposal-rev-v1-baseline-v1",
+    "scope_labels_align": true,
+    "reader_accepted_claim_and_grant": true
+  },
+  "J1_mismatched_labels": {
+    "claim_coordinate": 10,
+    "grant_coordinate": 12,
+    "claim_subject": "thing:proposal-rev-v1",
+    "grant_boundary": "book:stage-proposal-rev-v2-baseline-v2",
+    "scope_labels_align": false,
+    "reader_accepted_claim_and_grant": true
+  },
+  "scope": "synthetic c10/c12 reader acceptance; grant boundary IDs carry candidate scope labels, but Reader does not validate their hash meaning or relate them to the claim. No review, Join service, c80 stage, or production effect occurred."
+}

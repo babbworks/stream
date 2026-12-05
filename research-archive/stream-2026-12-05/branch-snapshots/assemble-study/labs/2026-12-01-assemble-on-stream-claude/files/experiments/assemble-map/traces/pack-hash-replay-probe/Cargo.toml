@@ -1,0 +1,10 @@
+[package]
+name = "pack-hash-replay-probe"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+stream-kernel = { path = "../../../../crates/stream-kernel" }
+stream-log = { path = "../../../../crates/stream-log" }
+
+[workspace]

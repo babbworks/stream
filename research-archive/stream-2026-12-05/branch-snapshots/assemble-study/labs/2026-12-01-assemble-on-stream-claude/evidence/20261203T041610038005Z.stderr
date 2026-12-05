@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/publish_receipt_test.py", line 71, in <module>
+    effect_payload_hash = digest(effect_request)
+                          ^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/publish_receipt_test.py", line 40, in digest
+    return 'sha256:' + hashlib.sha256(text.encode()).hexdigest()
+                                      ^^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'encode'

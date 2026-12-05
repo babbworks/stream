@@ -1,0 +1,10 @@
+{
+  "implementation": "javascript-candidate-evaluator/1",
+  "verdicts": [
+    "accept",
+    "accept",
+    "refuse"
+  ],
+  "pack_hashes_match_vectors": true,
+  "retrospective_lens_refuses_without_rewriting_history": true
+}

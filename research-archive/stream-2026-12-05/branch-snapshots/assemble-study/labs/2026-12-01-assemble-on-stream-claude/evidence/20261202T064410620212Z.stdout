@@ -1,0 +1,16 @@
+{
+  "experiment": "dispatch-authority-001",
+  "status": "synthetic relationship test from source-described contracts",
+  "controlled_contrast": {
+    "c8_vs_c12": "same F/S/M/O/D; R alone changes from membership (in) to permission (may)"
+  },
+  "checks": {
+    "assignment_alone_does_not_authorize_execution": true,
+    "exact_active_run_with_approval_and_binding_passes": true,
+    "mismatched_run_refused": true,
+    "waiting_approval_refused": true,
+    "terminal_run_refused": true,
+    "execution_approval_does_not_grant_join_authority": true
+  },
+  "limitations": "Synthetic run IDs and status responses; no live Mach API, identity authentication, distributed lease, concurrency or real worker actions tested."
+}

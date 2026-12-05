@@ -1,0 +1,16 @@
+{
+  "experiment": "join-promotion-header-001",
+  "positions": [
+    12,
+    72,
+    3
+  ],
+  "checks": {
+    "F_S_O_derived_from_roles_and_owner_state": true,
+    "M_R_D_and_phase_match_header": true,
+    "world_position_has_src_and_frame_positions_omit_it": true,
+    "role_presence_matches_relation": true,
+    "changing_only_O_is_refused_500": true
+  },
+  "wrong_O_refused": 500
+}

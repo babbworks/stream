@@ -1,0 +1,132 @@
+contract,id,version,exchanges_using_it,status
+make-service,CON-B-001,v1 (frozen Dispatch schema 1),0,implemented (source-described)
+news-researcher,CON-B-002,v1,0,implemented (source-described)
+regional-harness,CON-B-003,v1,0,implemented (source-described)
+native arrival schema,CON-B-004,1,0,implemented (source-described)
+join-service,CON-B-005,v1 (exact native Join authorization schema 1),0,implemented (source-described)
+ABC/MAKE native work request and preparation contracts,CON-B-006,unversioned name,1,source-described
+MAKE native preparation/recipe contracts,CON-B-007,unversioned name,1,source-described
+Scoped operations request/receipt contracts,CON-B-008,unversioned name,1,source-described
+Scoped source observations,CON-B-009,unversioned name,0,source-described
+abc-export,CON-B-010,v1,0,source-described
+make-export,CON-B-011,v1,0,source-described
+assemble-record-index and assemble-record-export (records-named legacy contracts),CON-B-012,v1,0,implemented (source-described)
+Reviewed regional edition export,CON-B-013,unversioned name,0,source-described
+Exact Git archive release plus deployment receipt,CON-B-014,unversioned name,0,source-described
+Consistent private checkpoint contract,CON-B-015,unversioned name,0,source-described
+External Linear provider and External GitHub provider bindings,CON-B-016,no automated connector declared,0,source-described
+Records to Explore boundary,CON-B-017,conceptual,0,stated (conceptual)
+assemble-specs/resource,CON-B-018,v1,0,implemented
+assemble-specs/general,CON-B-019,v1,0,implemented (draft)
+assemble-specs/organization-profile,CON-B-020,v1,0,implemented
+assemble-extension,CON-B-021,v1,0,designed (design spec; runtime registration not implemented)
+spatial-work-result,CON-B-022,v1 (proposed),0,proposed
+spatial-change-proposal,CON-B-023,v1 (proposed),0,proposed
+technical agreement (generic),CON-B-024,per agreement,0,designed
+ABC human contract (arrangement),CON-B-025,draft/adopted/active,0,implemented
+make-service/v1,CON-C1-001,v1,1,stated
+assemble-specs/resource/v1,CON-C1-002,v1,0,stated
+make-export/v1,CON-C1-003,v1,1,stated
+operator-make-request/v1,CON-C1-004,v1,1,stated
+preparation-library/v1,CON-C1-005,v1,0,stated
+make-api/v1,CON-C1-006,v1,0,stated
+tasktivity-basics-handoff/v1,CON-C1-007,v1,2,stated
+make-preparation-request/v1,CON-C1-008,v1,1,stated
+make-review-plan/v1,CON-C1-009,v1,0,stated
+make-question-bank-hygiene/v1,CON-C1-010,v1,0,stated
+make-bay-scope/v1,CON-C1-011,v1,0,stated
+assemble.activity/v1,CON-C1-012,v1,7,designed
+make-narrative-artifact/v1,CON-C1-013,v1,0,proposed
+make-stage envelope,CON-C2-001,make-stage/v1,0,implemented
+make-state envelope,CON-C2-002,make-state/v1,0,implemented
+machine-flows prompt document (handoff v0),CON-C2-003,mach: 1 / as-v0,0,implemented
+handoff v1 (first-class keys),CON-C2-004,"v1 (planned, LEGACY-353)",0,designed
+handoff v2 (deterministic runner),CON-C2-005,"v2 (planned, LEGACY-354)",0,designed
+result manifest,CON-C2-006,not versioned in files,0,proposed
+digest template and join contract (library),CON-C2-007,versioned per file,0,designed
+Operations Service contract,CON-C2-008,not versioned in files,0,stated
+news packet schema,CON-C2-009,1.0 and 1.1,0,designed
+Batch 0 shared names,CON-C2-010,spec of 2026-10-17,0,stated
+store promotion plan,CON-C2-011,plan with plan sha256,0,implemented
+"Bay log plans (attach-plan, review-plan, rerun-plan, adjustment-plan)",CON-C2-012,not versioned in files,0,implemented
+Work and Assembly boundary operations (Proposal A),CON-C2-013,proposed,0,proposed
+"shared platform contracts (typed resource reference, artifact manifest, action proposal, action receipt, typed review decision, relationship, service capability declaration, notification)",CON-C2-014,proposed,0,proposed
+ABC contract,CON-C2-015,proposed,0,proposed
+ABC native URN reference,CON-C2-016,urn:abc123:<uuid>:<uuid> pattern,0,implemented (field pattern)
+make-service,CON-D1-001,v1,0,implemented
+news-researcher,CON-D1-002,v1,0,implemented
+news-researcher-runtime,CON-D1-003,v1,0,implemented
+join-service,CON-D1-004,v1,0,implemented
+Operations service (operations-v1; also written ww-operations-v1),CON-D1-005,v1,0,implemented
+ww-lens-result,CON-D1-006,v1,0,implemented
+ww-source-observation,CON-D1-007,v1,0,implemented
+assemble.activity,CON-D1-008,v1,0,implemented
+assemble.fetch-article-link,CON-D1-009,v2,0,implemented
+assemble-basics-selection,CON-D1-010,v1,0,implemented
+assemble-basics-assessment,CON-D1-011,v1,0,implemented
+assemble-question-guidance,CON-D1-012,v1,0,proposed
+make-narrative-artifact,CON-D1-013,v1,0,implemented
+make-artifact-index,CON-D1-014,v2,0,implemented
+make-bay-event,CON-D1-015,v1,0,implemented
+regional-harness,CON-D1-016,v1,0,implemented
+autos-plan,CON-D1-017,v1,0,implemented
+work-integration-lock,CON-D1-018,v1,0,implemented
+assemble-module-ownership,CON-D1-019,v1,0,implemented
+assemble-research-file-map,CON-D1-020,v1,0,stated
+assemble-architecture-proposal,CON-D1-021,v1,0,proposed
+make-private-identifiers,CON-D1-022,v1,0,implemented
+mach (contract),CON-D1-023,v0 (final v1 pending),0,stated
+Tasktivity and Operations contract,CON-D1-024,not versioned in this batch,2,stated
+Contract Modification Request path,CON-D1-025,not versioned,1,designed
+ABC-to-MAKE handoff,CON-D1-026,not versioned,1,designed
+question-bank contract (proposed),CON-D1-027,proposed,1,proposed
+admin-register Join adapter (proposed),CON-D1-028,proposed,0,proposed
+internal publication target (proposed),CON-D1-029,proposed,1,proposed
+company-question request path (proposed),CON-D1-030,proposed,0,proposed
+adopt-and-activate path (proposed),CON-D1-031,proposed,0,proposed
+"shared foundation contracts (typed resource reference, artifact manifest, action proposal, action receipt, typed review decision, relationship, service capability declaration, notification)",CON-D1-032,proposed,0,proposed
+"ABC123 route and operation protocol (describe, plan, invoke, receipt)",CON-D1-033,proposed,0,proposed
+autos ... installation manifest and pins (Example Region manifest),CON-D1-034,not versioned,0,implemented
+tasktivity-service,CON-D2-001,v1,0,implemented
+operations-service,CON-D2-002,v1,0,implemented
+tasktivity-export,CON-D2-003,v1,0,implemented
+assemble-basics-selection,CON-D2-004,v1,0,implemented
+assemble-basics-assessment,CON-D2-005,v1,0,implemented
+tasktivity-basics-handoff,CON-D2-006,v1,0,implemented
+make-service,CON-D2-007,v1,0,implemented
+news-researcher,CON-D2-008,v1,0,implemented
+regional-harness,CON-D2-009,v1,0,stated
+join-service,CON-D2-010,v1,0,implemented
+assemble-service-hierarchy,CON-D2-011,v1,0,stated
+assemble.activity,CON-D2-012,v1,0,implemented
+assemble.fetch-article-link,CON-D2-013,v2,0,implemented
+make-export,CON-D2-014,v1,0,implemented
+make-artifact-index,CON-D2-015,v2,0,implemented
+make-issue-item-decision-plan,CON-D2-016,v1,0,implemented
+make-question-bank-hygiene,CON-D2-017,v1,0,implemented
+make-private-identifiers,CON-D2-018,v1,0,implemented
+ww-stream-intervals,CON-D2-019,v1,0,implemented
+operations-service/tasktivity-service protocol names (candidate),CON-D2-020,candidate,0,proposed
+Preparation and recipe contracts (native),CON-D2-021,native,0,stated
+Digest review and exact Join decision contracts (native),CON-D2-022,native,0,stated
+Dispatch native frozen schema,CON-D2-023,1 (native frozen Dispatch schema 1),0,stated
+abc123-plan,CON-E-001,v1,0,implemented
+abc-export,CON-E-002,v1,0,implemented
+ABC/MAKE native work request and preparation contracts,CON-E-003,unversioned name,1,stated
+ABC provider connection declaration (connections.json),CON-E-004,unversioned,0,implemented
+assemble-specs/resource,CON-E-005,v1,0,implemented
+assemble-operator-exchange,CON-E-006,v1,0,implemented
+assemble-record-export,CON-E-007,v1,0,implemented
+autos-dispatch-job,CON-E-008,v1,0,implemented
+"Autos system manifest (contract field, name not given in these files)",CON-E-009,unversioned,0,implemented
+Autos deployment (exact Git archive release plus deployment receipt),CON-E-010,unversioned,0,stated
+Autos assignment transfer envelope,CON-E-011,unversioned (envelope.json),1,implemented
+desk-edition,CON-E-012,v1,0,implemented
+regional-harness,CON-E-013,v1,0,stated
+Plan 29 store promote preview/apply on plan hash,CON-E-014,plan-level,1,implemented
+Join proposal and authorization,CON-E-015,unversioned,1,implemented
+Lens mathematics,CON-E-016,"v1 (dev/schemas/lens-mathematics-v1.md, in Workwarrior)",0,stated
+Service script contract (Workwarrior),CON-E-017,unversioned,0,stated
+ZAKO codebook and wire conventions (external specifications),CON-E-018,ZAKO-*-v1,0,proposed
+Sitesical projection of Assemble (not an approved API contract),CON-E-019,working design,0,proposed
+Technical checks keys on ABC contract drafts,CON-E-020,unversioned,0,implemented

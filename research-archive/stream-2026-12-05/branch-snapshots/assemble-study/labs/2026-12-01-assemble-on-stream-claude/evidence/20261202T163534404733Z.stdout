@@ -1,0 +1,11 @@
+{
+  "stream_main_commit": "0a26d6c25a8579cb57e16969f0564df8c49bc1f6",
+  "reader_revision": "r3",
+  "conformance_vectors": "27/27",
+  "reader_unit_tests": 46,
+  "p1_capture_coordinate": 5,
+  "p1_acknowledgement_carrier_coordinate": 6,
+  "acknowledges_targets_capture": true,
+  "duplicate_ack_refused_611": true,
+  "scope": "synthetic reader conformance probe; no Publish effect occurred"
+}

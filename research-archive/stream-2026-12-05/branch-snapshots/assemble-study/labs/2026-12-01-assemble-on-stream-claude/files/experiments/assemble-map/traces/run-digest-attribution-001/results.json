@@ -1,0 +1,184 @@
+{
+  "experiment": "run-digest-attribution-001",
+  "status": "synthetic target-contract probe; not current MAKE/Mach integration",
+  "source_revisions": {
+    "MAKE": "f670eb4",
+    "Mach": "ea804d6"
+  },
+  "coordinates": {
+    "98": {
+      "candidate": "START",
+      "nature": {
+        "F": "world",
+        "S": "substance",
+        "M": "fact",
+        "O": "self",
+        "R": "is",
+        "D": "into"
+      }
+    },
+    "99": {
+      "candidate": "FINISH",
+      "nature": {
+        "F": "world",
+        "S": "substance",
+        "M": "fact",
+        "O": "self",
+        "R": "is",
+        "D": "out of"
+      }
+    },
+    "64": {
+      "candidate": "CAPTURE",
+      "nature": {
+        "F": "world",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": "in",
+        "D": "into"
+      }
+    },
+    "2": {
+      "candidate": "CREATE",
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": "is",
+        "D": "into"
+      }
+    },
+    "66": {
+      "candidate": "JOURNAL",
+      "nature": {
+        "F": "world",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": "is",
+        "D": "into"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "exact route, native Run, child process and tool",
+      "accepted": true,
+      "expected": true,
+      "reason": "correlation accepted"
+    },
+    {
+      "case": "native Run changes machine",
+      "accepted": false,
+      "expected": false,
+      "reason": "native Run machine/writer differs from frozen route"
+    },
+    {
+      "case": "native Run changes actual tool",
+      "accepted": false,
+      "expected": false,
+      "reason": "native Run tool differs from frozen route"
+    },
+    {
+      "case": "receipt names a different Dispatch",
+      "accepted": false,
+      "expected": false,
+      "reason": "Run receipt Dispatch mismatch"
+    },
+    {
+      "case": "terminal event names another process",
+      "accepted": false,
+      "expected": false,
+      "reason": "process events refer to different Run/activity identities"
+    },
+    {
+      "case": "terminal event names another Run",
+      "accepted": false,
+      "expected": false,
+      "reason": "process events refer to different Run/activity identities"
+    },
+    {
+      "case": "provider tool differs from selected executor",
+      "accepted": false,
+      "expected": false,
+      "reason": "observed provider tool differs from frozen route"
+    },
+    {
+      "case": "exact before-run authority is absent",
+      "accepted": false,
+      "expected": false,
+      "reason": "exact before-run approval is absent"
+    },
+    {
+      "case": "launch failure has no started process",
+      "accepted": false,
+      "expected": false,
+      "reason": "no observed process start"
+    },
+    {
+      "case": "best-effort recorder unavailable",
+      "accepted": false,
+      "expected": false,
+      "reason": "process activity capture is unavailable"
+    },
+    {
+      "case": "nonzero process still FINISHes with failure outcome",
+      "accepted": true,
+      "expected": true,
+      "reason": "FINISH means process ended; outcome remains failed"
+    },
+    {
+      "case": "exact return correlation",
+      "accepted": true,
+      "expected": true,
+      "reason": "exact correlation"
+    },
+    {
+      "case": "correlation points to another Run",
+      "accepted": false,
+      "expected": false,
+      "reason": "unattributed to this child process"
+    },
+    {
+      "case": "correlation points to another manifest",
+      "accepted": false,
+      "expected": false,
+      "reason": "unattributed to this child process"
+    },
+    {
+      "case": "correlation points to another child process",
+      "accepted": false,
+      "expected": false,
+      "reason": "unattributed to this child process"
+    },
+    {
+      "case": "return has no process correlation",
+      "accepted": false,
+      "expected": false,
+      "reason": "unattributed to this child process"
+    },
+    {
+      "case": "hash-valid return without process correlation",
+      "accepted": true,
+      "expected": "byte-verified; executor unattributed",
+      "reason": "do not invent a c98/c99 claim from absent Mach linkage"
+    }
+  ],
+  "composed_rows": 5,
+  "full_coordinate_nature_preserved": true,
+  "crosslinks": {
+    "dispatch_to_run": true,
+    "run_to_activity": true,
+    "activity_to_return_manifest": true,
+    "capture_to_journal_hash": true
+  },
+  "limitations": [
+    "no live MAKE/Mach/Stream code executed",
+    "Mach activity JSONL is best-effort and not shown here to be tamper-proof",
+    "O=self for c98/c99 depends on the explicit work_owner = frozen executor actor assumption",
+    "actual MAKE route.receive does not currently bind Mach activity IDs/events into the Digest",
+    "correlation does not authenticate an individual human or prove returned content truth"
+  ]
+}

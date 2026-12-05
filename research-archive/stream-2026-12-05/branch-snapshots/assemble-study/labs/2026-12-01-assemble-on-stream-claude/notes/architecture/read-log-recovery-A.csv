@@ -1,0 +1,30 @@
+source,coverage,note
+docs/STATE-AND-DECISIONS.md,full,Consolidation account; retains source- and date-specific limitations.
+docs/HANDOFF.md,full,Consolidation account; retains source- and date-specific limitations.
+docs/VALIDATION.md,full,Consolidation account; retains source- and date-specific limitations.
+docs/IMPORT-POLICY.md,full,Consolidation account; retains source- and date-specific limitations.
+docs/VISION-AND-SERVICES.md,full,Consolidation account; retains source- and date-specific limitations.
+docs/CONTRACTS-LOGS-AND-VIEWS.md,full,Consolidation account; retains source- and date-specific limitations.
+README.md,full,Read during recovery; repository snapshot.
+docs/WORK-TRACKING.md,full,Read during recovery; repository snapshot.
+tracking/decisions.csv,full,Read during recovery; repository snapshot.
+tracking/tasks.csv,full,Read during recovery; repository snapshot.
+tracking/index.csv,full,Read during recovery; repository snapshot.
+docs/STREAM-APPLICABILITY-AND-READER.md,skim,Design comparison or source index; not treated as Assemble-native map evidence.
+docs/STREAM-READER-PROBES.md,skim,Design comparison or source index; not treated as Assemble-native map evidence.
+reference/README.md,skim,Design comparison or source index; not treated as Assemble-native map evidence.
+.gitignore,full,Repository guidance and ignore rules; no service contract inferred.
+AGENTS.md,full,Repository guidance and ignore rules; no service contract inferred.
+provenance/imports.json,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+provenance/sources.json,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+provenance/unresolved-source-references.json,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+reference/assessments/assemble-file-and-decision-index.md,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+reference/assessments/assemble-file-and-decision-index.svg,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+reference/assessments/github-issue-exchange-map.md,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+reference/assessments/sitesical-assemble-projection-crosswalk.md,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+reference/assessments/sitesical-next-agent-handoff-2026-11-29.md,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+reference/assessments/sitesical-state-assessment-2026-11-29.md,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+reference/assessments/work-map-reconciliation-proposal.md,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+reference/assessments/workwarrior-service-core-tool-index.md,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."
+tools/check_repository.py,skim,"Inspected summaries or partial sections; inventory, large assessment, code, or supporting projection is not fully analyzed."

@@ -1,0 +1,4 @@
+     Locking 12 packages to latest compatible versions
+   Compiling genero-pack-bootstrap-probe v0.1.0 (<work>/experiments/assemble-map/traces/pack-bootstrap-probe)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.98s
+     Running `<cache>/debug/genero-pack-bootstrap-probe`

@@ -1,0 +1,14 @@
+id,name,version,provider,consumers,fixes,keys,status,source
+CON-C1-001,make-service/v1,v1,C-MAKE,,"Local JSON process interface for capabilities, record reads, Dispatch inspection, and bounded export; no native mutation",native record ID; pagination cursor,stated,reference/make/docs/service-interface.md
+CON-C1-002,assemble-specs/resource/v1,v1,C-ASSEMBLE-SPECS,C-MAKE,Shared specification bundle resource format,,stated,reference/make-specs/specs/assemble/component.json | reference/make-specs/specs/assemble/README.md
+CON-C1-003,make-export/v1,v1,C-MAKE,C-OPERATOR-INDEX,Read-model export manifest and artifact index,,stated,reference/make-specs/specs/assemble/interfaces.json | reference/make/docs/service-interface.md
+CON-C1-004,operator-make-request/v1,v1,C-MAKE,C-OPERATOR,"Question request transport, exact hashes, native receive and receipt recovery",request key; exact request hash,stated,reference/make/docs/native-question-requests.md
+CON-C1-005,preparation-library/v1,v1,C-MAKE-PREPARATION,,"Versioned catalogue of selectable supporting text blocks; scope, keys and exact hashes",catalog key; catalog and source SHA-256,stated,reference/make/docs/preparation-bundles.md
+CON-C1-006,make-api/v1,v1,C-MAKE,,API envelope for resources and actions; mutations use native checks,,stated,reference/make/docs/api.md
+CON-C1-007,tasktivity-basics-handoff/v1,v1,C-TASKTIVITY,C-MAKE-PREPARATION,Optional selection reference binds task revision and selection hashes; attribution asserted,task ID and revision; selection hashes,stated,reference/make/docs/preparation-bundles.md
+CON-C1-008,make-preparation-request/v1,v1,C-MAKE-PREPARATION,C-OPERATOR,Immutable transport binds action and fields; native writer previews and applies,request key; SHA-256,stated,reference/make/docs/operator-preparation.md
+CON-C1-009,make-review-plan/v1,v1,C-MAKE,C-OPERATOR,"Account-bound preview binds question or bundle revision, content and decision",record revision; content hash; plan hash,stated,reference/make/docs/operator-review.md
+CON-C1-010,make-question-bank-hygiene/v1,v1,C-MAKE,,"Read-only report of duplicate candidates, routing and review state",,stated,reference/make/docs/question-bank-hygiene.md
+CON-C1-011,make-bay-scope/v1,v1,C-MAKE,,"Regional issue Bay scope binds purpose, grouping key, region and issue period",,stated,reference/make/docs/bay-grouping-guidance.md
+CON-C1-012,assemble.activity/v1,v1,C-MACH C-MAKE-NEWS-RESEARCHER,C-OPERATIONS,"Observation envelope distinguishes occurrence, collector observation and recording; delivery must preserve duplicate and conflict evidence",event_id,designed,reference/make/docs/architecture/activity-observation-contract.md
+CON-C1-013,make-narrative-artifact/v1,v1,C-MAKE,,"Proposed narrative metadata with package-local key, byte hashes, native lineage and artifact-only status",artifact key; body hash,proposed,reference/make/docs/narrative-artifact-contract-draft.md

@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 249, in <module>
+    main()
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 156, in main
+    candidate = guard(plan, join, records, reader)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 120, in guard
+    raise ValueError("c12 does not grant store promotion to the store service at this store: " + repr((records["promotion_grant"]["c"], c12)))
+ValueError: c12 does not grant store promotion to the store service at this store: (4, {'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': 'service:genero-writer', 'for': 'service:make-store', 's': 'service:make-store', 'o': 'store:rehearsal', 'k': [80], 'uses': 1, 'batch': 'store-promotion:f12b802bdd055e94bbbea6077d4578ae850623bb70e55f75df2fd5a5bd339640'})

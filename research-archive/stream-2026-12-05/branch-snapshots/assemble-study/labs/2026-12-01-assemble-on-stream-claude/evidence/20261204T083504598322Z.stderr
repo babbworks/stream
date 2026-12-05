@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/system_membership_lifecycle_test.py", line 77, in <module>
+    require(system_fact["accepted"] and system_fact["coordinate"] == 2,
+  File "<work>/experiments/assemble-map/traces/system_membership_lifecycle_test.py", line 31, in require
+    raise AssertionError(message)
+AssertionError: {'accepted': False, 'code': 403, 'reason': 'principal:system-publisher is not known to this log', 'position': 3, 'coordinate': None}

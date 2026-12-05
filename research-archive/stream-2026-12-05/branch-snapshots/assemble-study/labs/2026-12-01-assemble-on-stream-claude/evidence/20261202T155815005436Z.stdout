@@ -1,0 +1,18 @@
+{
+  "scope": "synthetic record and domain-harness probes",
+  "B1": {
+    "same_order_reproducible": true,
+    "member_change_changes_hash": true,
+    "duplicate_member_changes_hash": true,
+    "order_policy": "unresolved: ordered and unordered policies produce different outcomes",
+    "ordered_hash": "sha256:63349393c10cc68ebad49d7ec96e14525debf22a4a7b175866f89a670c67390e",
+    "unordered_hash": "sha256:63349393c10cc68ebad49d7ec96e14525debf22a4a7b175866f89a670c67390e"
+  },
+  "S1": {
+    "promotion_id_distinct_from_stage_receipt": true,
+    "prepare_failure_refused_without_store_changes": true,
+    "successful_promotion_updates_all_named_stores": true,
+    "previous_production_standing_retained": true,
+    "limit": "in-memory prepare/commit harness; crash during multi-store commit and rollback protocol not tested"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "experiment": "genero-pack-rule-replay-001",
+  "outcomes": [
+    "accept",
+    "accept",
+    "refuse"
+  ],
+  "versions_pinned_by_position": [
+    "sha256:431b514e1ffa272e224341f1974e8a467065b70a7c3697c92d57c5424dd73adf",
+    "sha256:ced32ede4eefe301bdbc2228e08d62b39452478b46a6c95a57897e6e954ad1a7",
+    "sha256:ced32ede4eefe301bdbc2228e08d62b39452478b46a6c95a57897e6e954ad1a7"
+  ],
+  "append_reopen_equal": true,
+  "historical_verdict_rewritten": false
+}

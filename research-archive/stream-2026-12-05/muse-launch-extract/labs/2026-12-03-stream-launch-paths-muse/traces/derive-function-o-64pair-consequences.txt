@@ -1,0 +1,64 @@
+cell 1 in D=0 M=0 instant: in authorization: self own, other grant:G1
+cell 2 in D=0 M=0 begin: in authorization: self own, other grant:G1
+cell 3 in D=0 M=0 end: in authorization: self own, other grant:G1
+cell 4 in D=0 M=0 sample: in authorization: self own, other grant:G1
+cell 5 in D=0 M=1 instant: in authorization: self own, other grant:G1
+cell 6 in D=0 M=1 begin: in authorization: self own, other grant:G1
+cell 7 in D=0 M=1 end: in authorization: self own, other grant:G1
+cell 8 in D=0 M=1 sample: in authorization: self own, other grant:G1
+cell 9 in D=1 M=0 instant: in authorization: self own, other grant:G2
+cell 10 in D=1 M=0 begin: in authorization: self own, other grant:G2
+cell 11 in D=1 M=0 end: in authorization: self own, other grant:G2
+cell 12 in D=1 M=0 sample: in authorization: self own, other grant:G2
+cell 13 in D=1 M=1 instant: in authorization: self own, other grant:G2
+cell 14 in D=1 M=1 begin: in authorization: self own, other grant:G2
+cell 15 in D=1 M=1 end: in authorization: self own, other grant:G2
+cell 16 in D=1 M=1 sample: in authorization: self own, other grant:G2
+cell 17 is D=0 M=0 instant: is authorization: self own, other grant:G3
+cell 18 is D=0 M=0 begin: is authorization: self own, other grant:G3
+cell 19 is D=0 M=0 end: is authorization: self own, other grant:G3
+cell 20 is D=0 M=0 sample: is authorization: self own, other grant:G3
+cell 21 is D=0 M=1 instant: is authorization: self own, other grant:G3
+cell 22 is D=0 M=1 begin: is authorization: self own, other grant:G3
+cell 23 is D=0 M=1 end: is authorization: self own, other grant:G3
+cell 24 is D=0 M=1 sample: is authorization: self own, other grant:G3
+cell 25 is D=1 M=0 instant: is authorization: self own, other grant:G3
+cell 26 is D=1 M=0 begin: is authorization: self own, other grant:G3
+cell 27 is D=1 M=0 end: is authorization: self own, other grant:G3
+cell 28 is D=1 M=0 sample: is authorization: self own, other grant:G3
+cell 29 is D=1 M=1 instant: is authorization: self own, other grant:G3
+cell 30 is D=1 M=1 begin: is authorization: self own, other grant:G3
+cell 31 is D=1 M=1 end: is authorization: self own, other grant:G3
+cell 32 is D=1 M=1 sample: is authorization: self own, other grant:G3
+cell 33 may D=0 M=0 instant: may holder: self actor:owner, other actor:alice
+cell 34 may D=0 M=0 begin: may holder: self actor:owner, other actor:alice
+cell 35 may D=0 M=0 end: may holder: self actor:owner, other actor:alice
+cell 36 may D=0 M=0 sample: may holder: self actor:owner, other actor:alice
+cell 37 may D=0 M=1 instant: may holder: self actor:owner, other actor:alice
+cell 38 may D=0 M=1 begin: may holder: self actor:owner, other actor:alice
+cell 39 may D=0 M=1 end: may holder: self actor:owner, other actor:alice
+cell 40 may D=0 M=1 sample: may holder: self actor:owner, other actor:alice
+cell 41 may D=1 M=0 instant: may holder: self actor:owner, other actor:alice
+cell 42 may D=1 M=0 begin: may holder: self actor:owner, other actor:alice
+cell 43 may D=1 M=0 end: may holder: self actor:owner, other actor:alice
+cell 44 may D=1 M=0 sample: may holder: self actor:owner, other actor:alice
+cell 45 may D=1 M=1 instant: may holder: self actor:owner, other actor:alice
+cell 46 may D=1 M=1 begin: may holder: self actor:owner, other actor:alice
+cell 47 may D=1 M=1 end: may holder: self actor:owner, other actor:alice
+cell 48 may D=1 M=1 sample: may holder: self actor:owner, other actor:alice
+cell 49 to D=0 M=0 instant: to inside-total-delta: self 0.00, other -10.00
+cell 50 to D=0 M=0 begin: to recorded-leg-side: self leg inside, other leg outside
+cell 51 to D=0 M=0 end: to inside-total-delta: self 0.00, other -10.00
+cell 52 to D=0 M=0 sample: to recorded-leg-side: self leg inside, other leg outside
+cell 53 to D=0 M=1 instant: to recorded-leg-side: self leg inside, other leg outside
+cell 54 to D=0 M=1 begin: to recorded-leg-side: self leg inside, other leg outside
+cell 55 to D=0 M=1 end: to recorded-leg-side: self leg inside, other leg outside
+cell 56 to D=0 M=1 sample: to recorded-leg-side: self leg inside, other leg outside
+cell 57 to D=1 M=0 instant: to inside-total-delta: self 0.00, other 10.00
+cell 58 to D=1 M=0 begin: to recorded-leg-side: self leg inside, other leg outside
+cell 59 to D=1 M=0 end: to inside-total-delta: self 0.00, other 10.00
+cell 60 to D=1 M=0 sample: to recorded-leg-side: self leg inside, other leg outside
+cell 61 to D=1 M=1 instant: to recorded-leg-side: self leg inside, other leg outside
+cell 62 to D=1 M=1 begin: to recorded-leg-side: self leg inside, other leg outside
+cell 63 to D=1 M=1 end: to recorded-leg-side: self leg inside, other leg outside
+cell 64 to D=1 M=1 sample: to recorded-leg-side: self leg inside, other leg outside

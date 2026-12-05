@@ -1,0 +1,68 @@
+table,row,problem,where
+components,C-MAKE-OPERATIONS-ADAPTER,addition duplicates an existing component id,components-additions-D2.csv
+capabilities,CAP-B-061,unknown component C-SPATIAL-WORK in component,B
+capabilities,CAP-D1-011,source path not in the repository: reference/work/docs/../README.md,D1
+capabilities,CAP-D1-017,source path not in the repository: reference/work-system/abc123-contract-architecture.md,D1
+capabilities,CAP-D1-021,source path not in the repository: reference/work/docs/../README.md,D1
+capabilities,CAP-D1-030,unknown component C-GENERATIVE-MODEL in component,D1
+records,REC-B-036,unknown component C-SPATIAL-WORK in owner_component,B
+records,REC-C1-004,no component id in any component column,C1
+records,REC-D1-020,source path not in the repository: reference/work-system/abc123-contract-architecture.md,D1
+records,REC-D1-023,source path not in the repository: reference/work-system/README.md,D1
+records,REC-D1-023,source path not in the repository: reference/work-system/reference/manifest.json,D1
+records,REC-D1-023,source path not in the repository: reference/work-system/role-coverage.csv,D1
+records,REC-D1-028,unknown component C-GENERATIVE-MODEL in owner_component,D1
+records,REC-E-032,unknown component C-INTEL-STORE in owner_component,E
+records,REC-E-033,unknown component C-INTEL-STORE in owner_component,E
+contracts,CON-B-021,unknown component C-SPATIAL-WORK in consumers,B
+contracts,CON-B-022,unknown component C-SPATIAL-WORK in provider,B
+contracts,CON-B-023,unknown component C-SPATIAL-WORK in provider,B
+contracts,CON-D1-018,source path not in the repository: reference/work/docs/../README.md,D1
+contracts,CON-D1-024,source path not in the repository: reference/work/docs/../README.md,D1
+contracts,CON-D1-032,source path not in the repository: reference/work-system/work-and-assembly-options.md,D1
+contracts,CON-D1-033,source path not in the repository: reference/work-system/abc123-contract-architecture.md,D1
+contracts,CON-E-018,unknown component C-ZAKO in provider,E
+exchanges,EXC-D1-001,source path not in the repository: reference/work/docs/../README.md,D1
+exchanges,EXC-D1-028,source path not in the repository: reference/work/docs/../README.md,D1
+exchanges,EXC-E-023,unknown component C-INTEL-STORE in to,E
+exchanges,EXC-E-025,unknown component C-INTEL-STORE in from,E
+exchanges,EXC-E-033,unknown component C-ZAKO in from,E
+roles,ROL-D1-001,no component id in any component column,D1
+roles,ROL-D1-002,no component id in any component column,D1
+roles,ROL-D1-003,no component id in any component column,D1
+roles,ROL-D1-004,no component id in any component column,D1
+roles,ROL-D1-005,no component id in any component column,D1
+roles,ROL-D1-006,no component id in any component column,D1
+roles,ROL-D1-007,no component id in any component column,D1
+roles,ROL-D1-008,source path not in the repository: reference/work-system/abc123-contract-architecture.md,D1
+roles,ROL-D1-008,no component id in any component column,D1
+roles,ROL-D1-009,no component id in any component column,D1
+roles,ROL-D1-010,no component id in any component column,D1
+roles,ROL-D1-011,source path not in the repository: reference/work-system/abc123-contract-architecture.md,D1
+roles,ROL-D1-011,no component id in any component column,D1
+roles,ROL-D1-012,source path not in the repository: reference/work/docs/../README.md,D1
+roles,ROL-D1-012,no component id in any component column,D1
+roles,ROL-D1-013,no component id in any component column,D1
+roles,ROL-D1-014,source path not in the repository: reference/work-system/README.md,D1
+roles,ROL-D1-014,source path not in the repository: reference/work-system/reference/manifest.json,D1
+roles,ROL-D1-014,source path not in the repository: reference/work-system/original-role-matrix.csv,D1
+roles,ROL-D1-014,no component id in any component column,D1
+roles,ROL-D1-015,no component id in any component column,D1
+roles,ROL-D1-016,source path not in the repository: reference/work/docs/../README.md,D1
+roles,ROL-D1-016,no component id in any component column,D1
+roles,ROL-D1-017,no component id in any component column,D1
+roles,ROL-D2-001,no component id in any component column,D2
+roles,ROL-D2-002,no component id in any component column,D2
+roles,ROL-D2-003,no component id in any component column,D2
+roles,ROL-D2-004,no component id in any component column,D2
+roles,ROL-D2-005,no component id in any component column,D2
+roles,ROL-D2-006,no component id in any component column,D2
+roles,ROL-D2-007,no component id in any component column,D2
+roles,ROL-D2-008,no component id in any component column,D2
+roles,ROL-D2-009,no component id in any component column,D2
+roles,ROL-D2-010,no component id in any component column,D2
+roles,ROL-D2-011,no component id in any component column,D2
+roles,ROL-D2-012,no component id in any component column,D2
+roles,ROL-D2-013,no component id in any component column,D2
+roles,ROL-D2-014,no component id in any component column,D2
+roles,ROL-D2-015,no component id in any component column,D2

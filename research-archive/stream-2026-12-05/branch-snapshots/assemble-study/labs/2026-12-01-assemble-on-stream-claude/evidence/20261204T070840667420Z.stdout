@@ -1,0 +1,68 @@
+{
+  "experiment": "store-promotion-stream-contract-001",
+  "make_source_commit": "f670eb493f848a8aa4b121b7f294b97a4cc2cc9c",
+  "synthetic_only": true,
+  "native_join": {
+    "id": "JN-0001",
+    "proposal_sha256": "24e946fde4de72d1fb002024278c880e754db795f851db06dc72ba4633ae4881",
+    "review_status": "accepted",
+    "digest": "DG-0001",
+    "dispatch": "DP-0001"
+  },
+  "native_promotion": {
+    "plan_sha256": "b797349134b1732f8bcb092cb7a8257c8082572c37f28013df704f5092b040d7",
+    "applied": true,
+    "promotion": {
+      "promotion_id": 1,
+      "join": "JN-0001",
+      "digest": "DG-0001",
+      "dispatch": "DP-0001",
+      "proposal_sha256": "24e946fde4de72d1fb002024278c880e754db795f851db06dc72ba4633ae4881",
+      "plan_sha256": "b797349134b1732f8bcb092cb7a8257c8082572c37f28013df704f5092b040d7",
+      "approved_by": "FIXTURE OWNER",
+      "approved_verified": true,
+      "export_state": "done",
+      "git_commit": "d33bee8e943f36f3856b3a02b0fbc5c5d8fb6f88",
+      "status": "applied"
+    }
+  },
+  "candidate_pack": {
+    "accepted": true,
+    "coordinates": {
+      "claim": 10,
+      "promotion_grant": 12,
+      "possible": 80
+    },
+    "natures": {
+      "claim": "frame/sign/fact/other/is/into",
+      "promotion_grant": "frame/sign/fact/other/may/into",
+      "possible": "world/sign/possible/self/in/into"
+    },
+    "reviewer": "principal:fixture-owner",
+    "native_reviewer": "FIXTURE OWNER",
+    "plan_sha256": "b797349134b1732f8bcb092cb7a8257c8082572c37f28013df704f5092b040d7"
+  },
+  "changed_plan_hash_mutation": {
+    "reader_still_accepts_original": true,
+    "candidate_pack_refused_changed_plan_hash": true,
+    "service_called": false,
+    "reason": "c80 does not name this exact plan under its c12 authority"
+  },
+  "post_effect_record": {
+    "coordinate": 64,
+    "nature": "world/sign/fact/self/in/into",
+    "receipt_sha256": "7056d04ff8a431d42e018149ad6112bf74f4572df88ede1b0b10b6d35641f750",
+    "c80_coordinate": 80,
+    "c80_state_after": "settled",
+    "xor_only_m_bit": 16,
+    "observed_membership_position": 16,
+    "authoritative_membership": null
+  },
+  "authorization_boundary": "The native apply API requires verified=True; this disposable fixture supplies that boundary explicitly. The candidate c10/c12 records bind plan identity and a grant, but the test does not prove a production Stream-to-Assembly identity adapter.",
+  "finding": "MAKE's real promotion API consumes the accepted Join from the native record root and a separately hashed store plan; it does not consume the isolated staged bay. The lab candidate can represent this promotion as c80 and a post-effect c64, preserving all six nature bits and changing only M. A c64 observation enters observed membership, not authoritative membership.",
+  "limits": [
+    "Synthetic seed, Join, dispatch, digest, store, and records were used in disposable temporary folders.",
+    "No real research data or live store was read or changed.",
+    "The candidate Pack and receipt encoding are lab-only; no deployed adapter exists."
+  ]
+}

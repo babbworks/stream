@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 249, in <module>
+    main()
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 156, in main
+    candidate = guard(plan, join, records, reader)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 109, in guard
+    raise ValueError("Stream Reader refused " + key + ": " + str(records[key]["code"]))
+ValueError: Stream Reader refused claim: 601

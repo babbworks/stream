@@ -1,0 +1,5 @@
+id,from,to,kind,strength,source
+DEP-C1-001,C-MAKE,C-ABC,informational dependency,,reference/make-specs/specs/assemble/component.json
+DEP-C1-002,C-MAKE,C-AUTOS,installation dependency,,reference/make-specs/specs/assemble/reconstruction.json
+DEP-C1-003,C-MAKE-DISPATCH,C-MAKE-PREPARATION,informational dependency,,reference/make-specs/specs/assemble/services/dispatch/component.json
+DEP-C1-004,C-MAKE-REVIEW,C-MAKE-NEWS-RESEARCHER,informational dependency,,reference/make-specs/specs/assemble/services/review/component.json

@@ -1,0 +1,10 @@
+path,words,read,why,state_changes,one_line
+reference/work/docs/service-boundaries.md,1306,full,,17,"Recommended service boundaries, ownership and legacy research retirement plan"
+reference/work/docs/service-hierarchy.json,208,full,,3,JSON listing of top-level services and MAKE microservices with providers
+reference/work/docs/sync-policy.md,403,full,,7,"Source sync, checkpoint and private-data snapshot policy with tracking authority note"
+reference/work/docs/tasktivity-operations-contract.md,2567,full,,25,"Tasktivity and Operations boundary contract: statuses, provenance, handoffs, CLI, checkpoints"
+reference/work/docs/tasktivity-operations-gap-map.md,36760,full,,83,Dated gap map and long log of continuation checkpoints plus open owner-question table
+reference/work/registers/company-layer-gaps/company-layer-gaps.csv,629,full,,13,Five-row register of company-layer gaps with owner questions and acceptance
+reference/work/registers/company-layer-gaps/index.csv,30,full,,4,Index of the company-layer gap sheet set
+reference/work/tasks/2026-11-19-initial-make-and-work-items.md,1332,full,,17,Initial seven MAKE and WORK task intake descriptions
+reference/work/tasks/cards/TASK-OPS-002.md,459,full,,9,"Task card for exposing Operations as an independent command, marked complete"

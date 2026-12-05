@@ -1,0 +1,45 @@
+{
+  "experiment": "stage-operand-mutations-001",
+  "cases": [
+    {
+      "name": "valid-c80",
+      "c": 80,
+      "accepted": true,
+      "kind": "pending",
+      "membership_present": false
+    },
+    {
+      "name": "wrong-grant-action",
+      "c": 80,
+      "accepted": true,
+      "kind": "pending",
+      "membership_present": false
+    },
+    {
+      "name": "wrong-proposal",
+      "c": 80,
+      "accepted": true,
+      "kind": "pending",
+      "membership_present": false
+    },
+    {
+      "name": "wrong-baseline-boundary",
+      "c": 80,
+      "accepted": true,
+      "kind": "pending",
+      "membership_present": false
+    },
+    {
+      "name": "fact-c64-substitution",
+      "c": 64,
+      "accepted": true,
+      "kind": "establishment",
+      "membership_present": true
+    }
+  ],
+  "limits": [
+    "Synthetic identities and boundaries; no MAKE Join command or Pack ran.",
+    "This records Reader acceptance and projection, not permission to stage.",
+    "All non-M mutations retain c80 world/sign/possible/self/in/into; the c64 case changes only M to fact."
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "experiment": "promotion-plan-identity-001",
+  "plan_sha256": "sha256:67a58347ad9c1d973f552c2e633b82bfbb3c0e356bf55eda10d71586ee7a4345",
+  "plan_actor": "service:store-promote-67a58347ad9c1d973f552c2e633b82bfbb3c0e356bf55eda10d71586ee7a4345",
+  "changed_plan_actor": "service:store-promote-2efc41b8dacefb32a4ba60eb5b69aab2aed202529867deb687c117c5af548cb8",
+  "rows": [
+    {
+      "label": "recorder-authority",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 2,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "recorder-authority",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 3,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "recorder-authority",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 4,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "recorder-authority",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 5,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "join-authors-proposal",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 6,
+      "c": 2,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 0
+      }
+    },
+    {
+      "label": "plan-bound-c12",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 7,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "adapter-may-record-for-plan-actor",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 8,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "plan-bound-c72",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 9,
+      "c": 72,
+      "nature": {
+        "F": "world",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 0,
+        "D": 0
+      }
+    },
+    {
+      "label": "recorder-for-changed-plan-actor",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 10,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "changed-plan-c72",
+      "accepted": false,
+      "code": 705,
+      "reason": "service:store-promote-2efc41b8dacefb32a4ba60eb5b69aab2aed202529867deb687c117c5af548cb8 has no authority over boundary:store-production",
+      "position": 11,
+      "c": null
+    }
+  ],
+  "accepted_plan_records": true,
+  "changed_plan_actor_refused_for_store_effect": true,
+  "candidate_natures_preserved": {
+    "plan-bound-c12": true,
+    "plan-bound-c72": true
+  },
+  "limits": [
+    "synthetic plan digest; not MAKE's production plan serializer",
+    "a Pack/service must authenticate the hash-named principal and ensure each c72 Join is in its committed plan",
+    "the test does not claim the generic Reader understands plan hashes or capability names",
+    "c3 remains Store-owned and follows the committed state change separately"
+  ]
+}

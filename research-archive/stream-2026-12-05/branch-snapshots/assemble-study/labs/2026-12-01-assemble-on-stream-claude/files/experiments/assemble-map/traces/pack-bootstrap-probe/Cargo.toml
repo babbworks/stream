@@ -1,0 +1,9 @@
+[package]
+name = "genero-pack-bootstrap-probe"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+stream-log = { path = "../../../../crates/stream-log" }

@@ -1,0 +1,27 @@
+{
+  "accepted_path": true,
+  "refusals": [
+    {
+      "case": "wrong destination",
+      "refused": true,
+      "reason": "destination or artifact differs from grant"
+    },
+    {
+      "case": "tampered artifact hash",
+      "refused": true,
+      "reason": "arrival hash differs from authorized artifact"
+    },
+    {
+      "case": "wrong request id",
+      "refused": true,
+      "reason": "arrival request id differs from grant"
+    },
+    {
+      "case": "acknowledges wrong record",
+      "refused": true,
+      "reason": "acknowledgement must cite the arrival record"
+    }
+  ],
+  "reader_execution": "not run; r3 acknowledges reader is not present in this lab base",
+  "records": 3
+}

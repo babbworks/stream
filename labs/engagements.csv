@@ -125,3 +125,5 @@ lab,ref,how
 2026-12-02-f3-f4-probe-muse,file:experiments/f3-f4-probe/f4_ack.py,changes
 2026-12-02-f3-f4-probe-muse,file:experiments/f3-f4-probe/t1-expected.jsonl,changes
 2026-12-02-f3-f4-probe-muse,file:experiments/f3-f4-probe/t1_encodings.py,changes
+2026-12-05-initialization-synthesis-and-session-robotics-codex,section:relativity-of-data,uses
+2026-12-05-initialization-synthesis-and-session-robotics-codex,section:relations-and-matrix,uses

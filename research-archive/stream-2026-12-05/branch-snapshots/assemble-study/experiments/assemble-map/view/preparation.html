@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Question preparation seam · Assemble matrix test</title>
+<style>
+body{margin:0;background:#f4f3ed;color:#192b34;font:15px/1.55 system-ui,sans-serif}header{background:#163b3a;color:white;padding:24px max(20px,calc((100vw - 1100px)/2))}header a{color:#a7dec4}main{max-width:1100px;margin:auto;padding:24px}h1,h2,h3{font-family:Georgia,serif}.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.card,.box{background:white;border:1px solid #d8e0db;border-radius:8px;padding:16px}.coord{font:700 20px ui-monospace,monospace;color:#12675f}.tuple{font-family:ui-monospace,monospace;color:#42554e}.axis{background:#e4efe8;padding:2px 5px;border-radius:3px}.timeline{border-collapse:collapse;width:100%;background:white}.timeline th,.timeline td{border:1px solid #d8e0db;padding:10px;text-align:left;vertical-align:top}.timeline th{background:#eaf1ec}.pass{color:#176b58;font-weight:bold}.fail{color:#9b3c27;font-weight:bold}.note{border-left:4px solid #d7a052;background:#fff8e8;padding:12px}.small{color:#687770;font-size:13px}code{background:#eef1ed;padding:2px 4px}
+</style>
+<header><a href="./">← Architecture map</a> · <a href="matrix.html">All 128 combinations</a> · <a href="authorization.html">Assignment/permission test</a> · <a href="crosswalk.html">All seam annotations</a></header>
+<main>
+<h1>Question preparation: test the relationships</h1>
+<p>This test uses Assemble's documented question and bundle rules to examine three matrix positions as combinations. The proposed names are omitted from the comparison: the question is what changes when one header dimension changes.</p>
+<section class="pairs">
+<article class="card"><h2>Possible membership → actual membership</h2><p><span class="coord">c=24</span> → <span class="coord">c=8</span></p><p class="tuple">frame · sign · <span class="axis">possible → fact</span> · other · in · into</p><p>One axis changes: M. The position meanings describe proposed/invited membership versus a member entering a boundary. In Assemble terms, a proposed question selection is not yet the question snapshot that the bundle actually contains.</p></article>
+<article class="card"><h2>Membership → property claim</h2><p><span class="coord">c=8</span> → <span class="coord">c=10</span></p><p class="tuple">frame · sign · fact · other · <span class="axis">in → is</span> · into</p><p>One axis changes: R. Membership of a question in the bundle is distinct from the accepted/rejected/rework property recorded for that exact question revision.</p></article>
+</section>
+<h2>Records and rule checks</h2>
+<table class="timeline"><thead><tr><th>Step</th><th>Assemble record relationship</th><th>Coordinate</th><th>Result</th></tr></thead><tbody>
+<tr><td>1 · propose selection</td><td>Question revision invited into bundle; not yet a member</td><td>c=24</td><td>Possible membership</td></tr>
+<tr><td>2 · select question</td><td>Exact question revision and content hash become a bundle member</td><td>c=8</td><td>Actual membership</td></tr>
+<tr><td>3 · review question</td><td>Reviewer records a decision against the question's exact content hash</td><td>c=10</td><td>Property claim, separately bound</td></tr>
+<tr><td>4 · review bundle</td><td>Separate reviewer decision against exact composition hash</td><td>c=10</td><td>Bundle acceptance does not imply question acceptance</td></tr>
+<tr><td>5 · edit question</td><td>Question content changes from revision 1 to revision 2</td><td>c=3 (candidate)</td><td>Old membership and question review become stale; finalization blocked</td></tr>
+<tr><td>6 · refresh and re-review</td><td>New membership snapshot, question review and bundle review bind current hashes</td><td>c=24 → 8; c=10 twice</td><td class="pass">Ready under documented rules</td></tr>
+<tr><td>7 · freeze Dispatch</td><td>Finalization emits immutable Dispatch binding reviewed inputs, recipe and occurrence</td><td>Unassigned</td><td>Position left open; no English-name guess</td></tr>
+</tbody></table>
+<h2>What the record test established</h2>
+<ul><li>Question membership and question review are different relations (<code>in</code> versus <code>is</code>).</li><li>M changes a proposed/invited membership into actual membership without changing F, S, O, R or D.</li><li>A content revision stales the question's membership snapshot and review. The bundle review remains bound to its old composition until the bundle itself is refreshed; that substantive edit then requires renewed bundle review.</li><li>The source does not make a frozen Dispatch equivalent to execution permission. That relationship needs its own contract and test.</li></ul>
+<p class="note">These are proposed coordinate readings tested against source-described constraints, not production Stream records or a validated Verb Pack. The source is a sanitized imported snapshot dated 2026-12-01; the map reflects its claims and does not freshly verify implementation.</p>
+<p class="small">Record file: <code>experiments/assemble-map/traces/preparation-matrix-001/preparation-matrix-records.jsonl</code>. Results: <code>experiments/assemble-map/traces/preparation-matrix-001/results.json</code>. Source: Assemble <code>reference/make/docs/preparation-bundles.md</code>, especially “Records and decisions” and “Exact finalization”; see also <code>reference/make-specs/specs/assemble/services/preparation/interfaces.json</code>.</p>
+</main></html>

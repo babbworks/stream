@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-03-stream-launch-paths-muse",
+  "title": "Stream launch paths",
+  "question": "What are the rock-solid, language-agnostic principles for launching Stream, and what is the complete named map of every alternate path the kernel and the CLI can take from the moment of launch — with the admission rule at each step, the cost in steps and compute, and the derivation (the math path from the mark to the 128 positions) given pride of place — so that opening sequences can be controlled at a fine-tuned level for industrial, agricultural, military and deep-space operation?",
+  "author": "muse",
+  "created": "2026-12-03",
+  "kind": "changes",
+  "base": {
+    "commit": "0a26d6c25a8579cb57e16969f0564df8c49bc1f6",
+    "from": null
+  },
+  "removed": [],
+  "engages": []
+}

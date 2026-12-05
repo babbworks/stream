@@ -1,0 +1,71 @@
+source,coverage,note
+reference/make-specs/specs/assemble/README.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/commands.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/component.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/evidence.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/interfaces.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/layout.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/reconstruction.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/dispatch/README.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/dispatch/commands.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/dispatch/component.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/dispatch/evidence.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/dispatch/interfaces.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/dispatch/layout.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/dispatch/reconstruction.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/dispatch/terms.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/preparation/README.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/preparation/commands.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/preparation/component.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/preparation/evidence.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/preparation/interfaces.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/preparation/layout.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/preparation/reconstruction.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/preparation/terms.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/review/README.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/review/commands.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/review/component.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/review/evidence.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/review/interfaces.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/review/layout.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/review/reconstruction.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/services/review/terms.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make-specs/specs/assemble/terms.json,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/service-interface.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/preparation-bundles.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/issue-item-review-contract.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/operator-export.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/api.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/native-question-requests.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/operator-preparation.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/operator-review.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/question-adjustment-context.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/question-bank-hygiene.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/regional-routing.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/returns-console.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/dispatch-console.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/bay-grouping-guidance.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/design.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/doctor.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/README.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/agent-references/basics-make-handoff.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/agent-references/issue-package-editing.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/agent-references/question-refinement.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/backlog/27-tracker/README.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/backlog/27-tracker/index.csv,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/backlog/README.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/gaps.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/handoff-2026-11-12.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/handoff-v0.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/ledger.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/local-pipeline.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/architecture/activity-observation-contract.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/bay-event-log.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/narrative-artifact-contract-draft.md,full,Read during recovery; imported snapshot describes source-date claims.
+reference/make/docs/architecture/scan-purpose-contract-preview.md,skim,"Read structured summary or portions; large historical tracker, repetitive examples, or hash inventory; not full extraction."
+reference/make/docs/glossary.md,skim,"Read structured summary or portions; large historical tracker, repetitive examples, or hash inventory; not full extraction."
+reference/make/docs/backlog/27-tracker/artifacts.csv,skim,"Read structured summary or portions; large historical tracker, repetitive examples, or hash inventory; not full extraction."
+reference/make/docs/backlog/27-tracker/items.csv,skim,"Read structured summary or portions; large historical tracker, repetitive examples, or hash inventory; not full extraction."
+reference/make/docs/backlog/27-tracker/log.csv,skim,"Read structured summary or portions; large historical tracker, repetitive examples, or hash inventory; not full extraction."
+reference/make/docs/research-dissolution.json,skim,"Read structured summary or portions; large historical tracker, repetitive examples, or hash inventory; not full extraction."
+reference/make/docs/backlog/27-tracker/decisions.csv,full,Decision questions and status read; snapshot status may be stale.

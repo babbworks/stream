@@ -1,0 +1,10 @@
+{
+  "gap1": "composition holds: ATTEST c10 + GRANT c12 share the revision hash, differ only in R",
+  "gap2": "composition holds: CREATE c2 + ADMIT c8 per member + SUPERSEDE c3; composition hash is the hash of the member snapshot hashes",
+  "gap3": "composition holds: CAPTURE c64 + records link; captured hash equals the frozen composition hash; no `to` used",
+  "gap4": "composition holds: ATTEST c10 + GRANT c12 scoped to proposal hash + baseline hash; a different baseline is a different grant",
+  "gap5": "composition holds: GRANT c12 + JOIN c72 + SUPERSEDE c3; promotion id distinct from stage receipt; cross-store atomicity is a domain protocol (named limit, not tested here)",
+  "gap6": "composition holds as a record form: GRANT c12 + CAPTURE c64 + acknowledges citing the delivery; executing the acknowledgement needs the r3 reader (round 14), not the r2 reader in this lab",
+  "gap7": "confirmed gap: identical retry replays (same key, same content); changed content under the same key is a conflict, recorded not applied; the kernel supplies only the 611 exact-duplicate refusal"
+}
+16 records, 7 gaps checked

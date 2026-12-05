@@ -1,0 +1,25 @@
+{
+  "experiment": "genero-128-reconciliation-001",
+  "source": "published lab 2026-11-30-primitives-verbs-lineage-muse, verb-table-0-127.html",
+  "table_rows": 128,
+  "header_nature_matches_coordinate": "128/128",
+  "composition_coordinate_rows": 13,
+  "fresh_verdicts_for_composition_rows": {
+    "Agree": 10,
+    "Fills open": 1,
+    "Split": 2
+  },
+  "confirmed_compositions": {
+    "candidate_names_match_expected_at_c2_c8_c10_c12_c64_c72_c3": true,
+    "all_six_header_dimensions_match_numeric_coordinates": true,
+    "c8_admit_is_a_fresh_fill_of_an_open_cell": true,
+    "c3_supersede_is_marked_split_against_amend": true,
+    "ten_rows_agree_one_fills_open_two_are_split": true,
+    "P1_acknowledges_kind_remains_unpositioned": true
+  },
+  "limits": [
+    "candidate verbs and rules remain open and are not owner-adopted",
+    "coordinate crosswalk does not prove operation signatures or composition guards",
+    "the fresh table reports thin corpus support and unresolved twin/homonym decisions"
+  ]
+}

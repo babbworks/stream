@@ -117,3 +117,7 @@ from the authenticated submitter.
   - The full Register and index are held in memory.
   - Closes are verified by recomputing from the start of the log, not from a
     checkpoint.
+
+## Research and educational content
+
+The [research handoff](labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/HANDOFF.md) and [content catalog guide](labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/CONTENT-CATALOG.md) index working papers, explainers, diagrams, archived lab branches and provenance. Open the [content index](labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/CONTENT-INDEX.html) in a local browser for search and filters. Research snapshots are not automatically approved standard text or site-ready publications.

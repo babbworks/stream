@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/publish_receipt_test.py", line 199, in <module>
+    release = append({'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': owner,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/publish_receipt_test.py", line 187, in append
+    raise AssertionError(f'{result.code}: {result.reason}')
+AssertionError: 704: valid is {from, until} in whole seconds

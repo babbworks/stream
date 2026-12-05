@@ -1,0 +1,28 @@
+{
+  "experiment": "promotion-stage-independence-001",
+  "status": "synthetic plan-input boundary probe passed",
+  "source_basis": [
+    "MAKE assembly.promote.plan_join",
+    "assembly.promote.build_plan",
+    "assembly.promote.apply_plan",
+    "MAKE docs/store.md"
+  ],
+  "checks": {
+    "stage_receipt_is_not_a_promotion_plan_input": true,
+    "promotion_plan_binds_join_proposal_hash": true,
+    "promotion_plan_binds_store_baseline": true,
+    "batch_order_changes_the_plan": true,
+    "candidate_c12_scope_is_exact_plan_not_stage_receipt": true,
+    "c12_c72_c3_full_natures_and_separate_phase": true
+  },
+  "observed_model": {
+    "unStaged_plan_sha256": "1ca649b9ddda14713f537edf73b85027e9dcfbf334f498e562edd436fddf2e86",
+    "with_stage_receipt_plan_sha256": "1ca649b9ddda14713f537edf73b85027e9dcfbf334f498e562edd436fddf2e86",
+    "changed_proposal_plan_sha256": "2b145fd0a7289c1894ccccc91b6cd47d9255aaac791218483e60d2023383a3e3",
+    "changed_store_plan_sha256": "6e41c6e7a7c40f115c38ffb8fc89078955392991cfd8086f358301ec2d579068",
+    "ordered_batch_plan_sha256": "96b084c9437c4db9531c7ae37b80136b5e35967197a6b99a27837ab0df9dcc7f",
+    "reordered_batch_plan_sha256": "a984e3fc330483eab4cd1e87180f55937d824fa73a1ea791e2dbd4188cc503e2"
+  },
+  "interpretation": "MAKE's S1 promotion can plan directly from an accepted Join without consuming c80 bay evidence. Genero should bind the S1 c12 to the exact promotion plan, starting Store state, ordered Join set and proposal hashes; c80 remains a separate staging/review effect unless a future service contract makes it mandatory.",
+  "limits": "The harness mirrors a subset of source plan hashing; it does not execute build_plan/apply_plan, check the real Store, or assert that an owner must choose this Genero design."
+}

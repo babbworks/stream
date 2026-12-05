@@ -1,0 +1,7 @@
+{
+  "experiment": "sign-substance-earning-001",
+  "single_bit": "S",
+  "failed_invocation_has_ACT_without_CAPTURE": true,
+  "unattributed_arrival_has_CAPTURE_without_claimed_ACT": true,
+  "successful_work_and_receipt_subjects_are_distinct": true
+}

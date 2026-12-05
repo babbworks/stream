@@ -1,0 +1,381 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stream session robotics | speculative white paper</title><style>
+:root{--ink:#172b3b;--sub:#496071;--navy:#112c40;--teal:#087d79;--mint:#d9efeb;--gold:#dfad51;--paper:#fff;--bg:#f2f5f3;--line:#dbe4e2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.68 system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{background:var(--navy);color:#fff;padding:16px 5vw;display:flex;justify-content:space-between;align-items:center;gap:15px}.brand{font-weight:800;letter-spacing:.12em;font-size:13px}.top small{color:#b9d8d5}.layout{max-width:1560px;margin:auto;display:grid;grid-template-columns:235px minmax(0,1fr);gap:34px;padding:30px 5vw 70px}
+aside{position:sticky;top:20px;align-self:start}aside h2{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--sub);margin:0 0 12px}aside a{display:block;text-decoration:none;color:var(--sub);padding:7px 10px;border-left:2px solid transparent;font-size:14px}aside a span{color:#90a7a7;margin-right:10px;font-size:11px}aside a.active{color:var(--teal);border-color:var(--teal);font-weight:700;background:#e3f1ee}main{min-width:0}.intro{padding:15px 0 20px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}.intro h1{font-size:clamp(30px,5vw,58px);line-height:1.08;letter-spacing:-.04em;margin:8px 0 12px}.intro p{max-width:760px;color:var(--sub);margin:0}.controls{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 18px}.tab{background:white;border:1px solid #c9d9d6;border-radius:30px;color:#355461;padding:8px 13px;cursor:pointer;font-size:13px;font-weight:650}.tab.active{background:var(--teal);border-color:var(--teal);color:#fff}.tab:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.paper{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 9px 35px #1737380b;overflow:hidden}.panel{padding:clamp(22px,4vw,54px);border-bottom:1px solid var(--line)}.panel:last-child{border-bottom:0}.panel[hidden]{display:none}.panel h1{font-size:clamp(26px,3.5vw,42px);line-height:1.15;letter-spacing:-.03em;margin:0 0 20px}.panel h2{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.025em;margin:0 0 20px}.panel h3{font-size:20px;margin-top:35px}.panel p{max-width:830px}.panel a{color:#087d79;overflow-wrap:anywhere}blockquote{background:#eaf5f2;border-left:4px solid var(--teal);margin:24px 0;padding:8px 20px;border-radius:0 8px 8px 0}pre{background:#102b3b;color:#e7f9f3;padding:20px 22px;border-left:4px solid #42b8a3;border-radius:5px;line-height:1.55;overflow-x:auto;font-size:13px;white-space:pre;font-family:ui-monospace,"DejaVu Sans Mono",monospace}code{font-family:ui-monospace,"DejaVu Sans Mono",monospace;background:#edf4f2;color:#155b59;padding:.08em .25em;border-radius:3px;font-size:.88em}pre code{background:none;color:inherit;padding:0;font-size:inherit}table{border-collapse:collapse;margin:20px 0;width:100%;font-size:14px;line-height:1.45;display:block;overflow-x:auto}th{background:#e3efec;color:#183c3f;text-align:left}th,td{padding:11px 12px;border:1px solid #d8e5e1;vertical-align:top}tr:nth-child(even) td{background:#f7faf8}li{margin:7px 0}.footer{color:var(--sub);font-size:13px;padding:20px 2px}.chip{display:inline-block;background:#fff1d5;color:#7e5410;border-radius:4px;font-size:11px;font-weight:800;padding:3px 7px}
+@media(max-width:800px){.layout{display:block;padding:22px 16px 50px}aside{position:static;margin-bottom:18px}aside nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:4px}aside a{white-space:nowrap;border-left:0;border-bottom:2px solid transparent}aside a.active{border-bottom-color:var(--teal)}aside h2{margin-bottom:5px}.top{padding:14px 16px}.top small{display:none}.controls{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.tab{white-space:nowrap;flex:none}.panel{padding:24px 20px}pre{font-size:12px}}
+@page{size:A4;margin:18mm 17mm 19mm;@bottom-center{content:"STREAM · WORKING DRAFT  |  " counter(page);font:8pt sans-serif;color:#647d80}}@media print{body{background:white;font:10pt/1.48 "DejaVu Sans",sans-serif}.top,.intro,.controls,aside,.footer{display:none!important}.layout{display:block;padding:0;margin:0;max-width:none}.paper{box-shadow:none;border:0;border-radius:0;overflow:visible}.panel,.panel[hidden]{display:block!important;padding:0;border:0;break-before:page}.panel:first-child{break-before:auto}.panel h1{font-size:24pt}.panel h2{font-size:19pt;break-after:avoid}.panel h3{font-size:13pt;break-after:avoid}pre{white-space:pre-wrap;overflow:visible;font-size:8pt;break-inside:avoid;background:#edf5f2!important;color:#163532!important;border:1px solid #bed8d1;border-left:4px solid #087d79;print-color-adjust:exact}pre code{color:#163532!important}table{display:table;overflow:visible;font-size:8pt;break-inside:auto}tr{break-inside:avoid}th,td{padding:5pt}blockquote{break-inside:avoid}a{color:#065f5b!important;overflow-wrap:anywhere}}
+</style></head><body><header class="top"><div class="brand">STREAM / RESEARCH</div><small>SESSION ROBOTICS · SPECULATIVE · 05 DEC 2026</small></header><div class="layout"><aside><h2>Navigate the paper</h2><nav aria-label="Paper sections"><a href="#section-0" data-target="0"><span>00</span>Overview</a><a href="#section-1" data-target="1"><span>01</span>Vision</a><a href="#section-2" data-target="2"><span>02</span>Proposition</a><a href="#section-3" data-target="3"><span>03</span>What persists</a><a href="#section-4" data-target="4"><span>04</span>Operating loop</a><a href="#section-5" data-target="5"><span>05</span>Baskets &amp; replay</a><a href="#section-6" data-target="6"><span>06</span>Fixed-repertoire</a><a href="#section-7" data-target="7"><span>07</span>Sensing &amp; models</a><a href="#section-8" data-target="8"><span>08</span>Force identity</a><a href="#section-9" data-target="9"><span>09</span>Human control</a><a href="#section-10" data-target="10"><span>10</span>Lenses</a><a href="#section-11" data-target="11"><span>11</span>Forgetting</a><a href="#section-12" data-target="12"><span>12</span>Measurement</a><a href="#section-13" data-target="13"><span>13</span>Experiments</a><a href="#section-14" data-target="14"><span>14</span>Hypothesis</a><a href="#section-15" data-target="15"><span>15</span>Stream sources</a><a href="#section-16" data-target="16"><span>16</span>Research</a></nav></aside><main><div class="intro"><div class="eyebrow">Research paper · 01</div><h1>A temporary world<br>for machines.</h1><p>A speculative exploration of session-local logs, compact lenses, bounded intelligence, and human direction for devices and robots.</p></div><div class="controls" aria-label="Choose a section"><button type="button" class="tab" data-target="0" aria-controls="section-0">Overview</button><button type="button" class="tab" data-target="1" aria-controls="section-1">Vision</button><button type="button" class="tab" data-target="2" aria-controls="section-2">Proposition</button><button type="button" class="tab" data-target="3" aria-controls="section-3">What persists</button><button type="button" class="tab" data-target="4" aria-controls="section-4">Operating loop</button><button type="button" class="tab" data-target="5" aria-controls="section-5">Baskets &amp; replay</button><button type="button" class="tab" data-target="6" aria-controls="section-6">Fixed-repertoire</button><button type="button" class="tab" data-target="7" aria-controls="section-7">Sensing &amp; models</button><button type="button" class="tab" data-target="8" aria-controls="section-8">Force identity</button><button type="button" class="tab" data-target="9" aria-controls="section-9">Human control</button><button type="button" class="tab" data-target="10" aria-controls="section-10">Lenses</button><button type="button" class="tab" data-target="11" aria-controls="section-11">Forgetting</button><button type="button" class="tab" data-target="12" aria-controls="section-12">Measurement</button><button type="button" class="tab" data-target="13" aria-controls="section-13">Experiments</button><button type="button" class="tab" data-target="14" aria-controls="section-14">Hypothesis</button><button type="button" class="tab" data-target="15" aria-controls="section-15">Stream sources</button><button type="button" class="tab" data-target="16" aria-controls="section-16">Research</button></div><article class="paper"><section class="panel" id="section-0" data-index="0"><h1 id="stream-as-a-temporary-operating-world-for-machines">Stream as a temporary operating world for machines</h1>
+<p><strong>Speculative white paper | 5 December 2026</strong><br />
+<strong>Assumption for this paper:</strong> a future Stream release has a complete, interoperable kernel, reader, relation model, 128-position vocabulary, authority model, and lens ecosystem. The present research has not established all of those capabilities. This paper explores what could be built if they were realized.</p></section><section class="panel" id="section-1" data-index="1"><h2 id="an-invitation-to-imagine">An invitation to imagine</h2>
+<p>Imagine a machine that wakes into a fresh stream. It receives a small identity, a task, a current description of its surroundings, and a set of boundaries within which it may act. As the task proceeds, it records observations, proposals, decisions, outcomes, and measurements. From that accumulating stream it constructs the world it needs for the task: what is present, what has happened, what remains possible, and what a human operator has allowed.</p>
+<p>When the session ends, the task stream and its derived views can disappear. The next session begins without relying on that session's history. The machine still has a way to execute rules and interact with its body, but its working narrative is freshly established. Rather than asking a large model to continually rediscover every constraint, a compact, explicit system could provide a shared set of relationships and operations within which a modest perception or language component works.</p>
+<p>This is a vision of <strong>local, bounded intelligence with legible human control</strong>. A machine's apparent competence would come from the combination of a physical body, a known action repertoire, fresh observations, explicit rules, a session-local log, and computations over that log. Stream would be the common architecture for expressing and inspecting their relationships. Whether it improves cost, safety, or performance is an empirical question; the aim is to design experiments that could answer it.</p></section><section class="panel" id="section-2" data-index="2"><h2 id="1-the-proposition">1. The proposition</h2>
+<p>The proposal is to use a Stream session as a <strong>temporary operating world</strong>: a bounded history from which a device derives the state and decisions needed during one activation. The log records the information the system chooses to preserve during the session. A reader applies defined operations and lenses to obtain views that guide authorized action. At termination the session data, working views, and task-specific state are discarded according to a declared lifecycle.</p>
+<p>The machine is not literally without memory. It needs working registers and buffers; sensors, control loops, and communication interfaces have state; and some execution substrate must provide the kernel or access to it. The relevant engineering target is <strong>minimal local retained task history and minimal durable local storage</strong>, with working memory and computation measured explicitly.</p>
+<p>The proposal has two families:</p>
+<ol>
+<li><strong>A machine with a pre-programmed repertoire.</strong> Stream organizes existing actions, records their outcomes, and lets session lenses adjust bounded choices to improve the current run.</li>
+<li><strong>A sensor-equipped machine with a small learned model.</strong> A model translates uncertain observations or language into candidate structured descriptions and actions. Stream constrains and evaluates those candidates against the session's rules, references, observations, and authority before a separate controller acts.</li>
+</ol>
+<p>The aspiration is not to claim that 128 addresses alone know how to move a joint, understand a room, verify a sensor, or establish authority. The vocabulary would organize explicitly defined operations; the machine still needs the implementations, capabilities, and information appropriate to its task.</p></section><section class="panel" id="section-3" data-index="3"><h2 id="2-what-survives-between-sessions">2. What survives between sessions?</h2>
+<p>“Nothing retained” needs an exact scope. Session-specific data can be discarded, while some prior structure must remain available to start the next session. A clear contract would list every persistence domain rather than use the single word <em>stateless</em>.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Needed during a session</th>
+<th>Possible after the session</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kernel, decoder, verifier</td>
+<td>Rules for reading and applying the declared protocol</td>
+<td>Firmware, a loaded image, or a trusted host may retain it</td>
+</tr>
+<tr>
+<td>Device description and safety limits</td>
+<td>Physical capabilities, calibration, safe control boundaries</td>
+<td>May persist locally or be supplied and verified at startup</td>
+</tr>
+<tr>
+<td>Learned model, if used</td>
+<td>Perception or language inference</td>
+<td>Weights may persist locally or reside on a host; they embody prior training</td>
+</tr>
+<tr>
+<td>Active Stream log</td>
+<td>Task inputs, observations, decisions and outcomes</td>
+<td>Volatile local or host-resident; removed at session end under the contract</td>
+</tr>
+<tr>
+<td>Baskets, sidecars and lens views</td>
+<td>Working summaries, live state, counters and references</td>
+<td>Rebuilt or discarded; not carried into the next session</td>
+</tr>
+<tr>
+<td>External systems and physical world</td>
+<td>Tools, people, objects, actuator position</td>
+<td>Can change during a session and do not reset simply because a log disappears</td>
+</tr>
+</tbody>
+</table>
+<p>A session that forgets its log does <strong>not</strong> erase model training, firmware, environmental traces, other devices' copies, sensor infrastructure, network logs, or physical effects. A strict “no prior session memory” profile must identify and govern those other copies too. Depending on storage technology, verified destruction or cryptographic erasure may require dedicated mechanisms; merely deleting a file or dropping a reference is not proof of physical erasure.</p>
+<h3 id="three-placement-patterns">Three placement patterns</h3>
+<pre><code class="language-text">A. Volatile on-device session
+   [read-only kernel + device controller] &lt;-&gt; [RAM session log + views]
+
+B. Host-carried session
+   [device: controller + small adapter] &lt;-wire/Wi-Fi-&gt;
+   [trusted nearby host: kernel + volatile log + lenses]
+
+C. Hybrid session
+   [device: local safety/control + small working basket] &lt;-&gt;
+   [host: model, complete session log, higher-level lenses]
+</code></pre>
+<p>Pattern A has no network dependency during the session but consumes local volatile storage. Pattern B can minimize the device's own task-history storage but moves the memory, computation, and availability requirements to the host. Pattern C supports immediate local limits and richer session analysis, at the cost of a more complex synchronization contract. In all three, the log must physically reside somewhere while it is available; a remote log does not make the system as a whole memoryless.</p></section><section class="panel" id="section-4" data-index="4"><h2 id="3-from-activation-to-a-bounded-operating-loop">3. From activation to a bounded operating loop</h2>
+<pre><code class="language-text">┌─ 1. ACTIVATE ────────────────────────────────────────────────────┐
+│ Load or reach a compatible kernel; verify the device profile,   │
+│ safety controller, authority root, and selected session rules.  │
+└────────────────────────────────┬────────────────────────────────┘
+                                 ↓
+┌─ 2. ESTABLISH A FRESH SESSION ───────────────────────────────────┐
+│ Create a session ID and empty session log; introduce the task,  │
+│ permitted actions, limits, clock source and evidence profile.   │
+└────────────────────────────────┬────────────────────────────────┘
+                                 ↓
+┌─ 3. OBSERVE AND FORM A LOCAL VIEW ───────────────────────────────┐
+│ Capture current observations; record their source and uncertainty│
+│ as needed; fold the session prefix or update an equivalent view.│
+└────────────────────────────────┬────────────────────────────────┘
+                                 ↓
+┌─ 4. PROPOSE, CHECK, DISPATCH, OBSERVE ───────────────────────────┐
+│ Generate bounded candidates; check authority and preconditions; │
+│ dispatch through a controller; record receipts and outcomes.    │
+└────────────────────────────────┬────────────────────────────────┘
+                                 ↓
+┌─ 5. REVIEW, ADJUST, OR STOP ─────────────────────────────────────┐
+│ Lenses calculate stated measures; operators can narrow authority │
+│ or stop; a constrained rule may select a new in-session choice. │
+└────────────────────────────────┬────────────────────────────────┘
+                                 ↓
+┌─ 6. END AND DISCARD ─────────────────────────────────────────────┐
+│ Bring the machine to its defined safe state; resolve or mark    │
+│ outstanding effects; dispose of session data under its policy.  │
+└─────────────────────────────────────────────────────────────────┘
+</code></pre>
+<p>The exact order of log commit, dispatch, receipt, and observation must be defined by the implementation. There is a real crash window between a physical action and learning or recording its result. A reader rebuilding state must not dispatch the physical action again. A command identifier, device-side duplicate handling where available, explicit <code>unknown</code> outcomes, and fresh observation can help reconcile the window; none alone proves exactly-once physical execution.</p>
+<p>The repository's agent design already distinguishes proposal, authorization, dispatch, receipt and observed outcome, and states that replay must not repeat effects. Those distinctions are especially important for devices. The experience of event-sourced systems similarly shows why replay and external side effects need to be separated. <a href="https://github.com/babbworks/stream/blob/main/design/stream/people-and-agents.md">Stream agent design</a>; <a href="https://martinfowler.com/eaaDev/EventSourcing.html">Martin Fowler, Event Sourcing</a>.</p></section><section class="panel" id="section-5" data-index="5"><h2 id="4-baskets-sidecars-and-the-session-fold">4. Baskets, sidecars, and the session fold</h2>
+<p>A complete session history can be viewed as:</p>
+<pre><code class="language-text">Lₙ = [e₁, e₂, ..., eₙ]
+
+Sₙ = fold(stepᵥ, S₀, Lₙ)
+</code></pre>
+<p>Here <code>Sₙ</code> is a modeled view of the session under exact rule version <code>v</code>. A basket carries what a subsequent operation needs, while sidecar calculations provide selected summaries or references. For example:</p>
+<pre><code class="language-text">basket = (current task, relevant object IDs, active grant,
+          last accepted outcome, latest sensor freshness)
+
+sidecar = (successful cycles, elapsed time, bounded tuning choice)
+</code></pre>
+<p>The next step might combine a new observation with that basket, evaluate one or more lenses, and produce an action candidate. These are examples, not mandatory payloads. Every sidecar must have a defined update and evidence basis; it may be derived on demand or maintained as a volatile incremental view.</p>
+<h3 id="full-replay-versus-incremental-carry">Full replay versus incremental carry</h3>
+<table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Session memory</th>
+<th>Processing cost</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Full prefix replay for each decision</td>
+<td>Small streaming accumulator plus access to the log</td>
+<td>Potentially grows with the prefix</td>
+<td>Recomputes the required view from scratch</td>
+</tr>
+<tr>
+<td>Incremental view</td>
+<td>A bounded current summary plus access to the log as required</td>
+<td>Processes each new entry into the summary</td>
+<td>Can be checked against replay where sufficient evidence remains</td>
+</tr>
+<tr>
+<td>Bounded window</td>
+<td>Storage bounded by a chosen window or aggregate</td>
+<td>Bounded only for supported queries</td>
+<td>Earlier distinctions may become unrecoverable</td>
+</tr>
+<tr>
+<td>Remote log and view</td>
+<td>Small device-side buffer</td>
+<td>Network and host computation</td>
+<td>Depends on link, host, freshness, and their retention policy</td>
+</tr>
+</tbody>
+</table>
+<p>For <code>N</code> decisions, if each decision scans a growing prefix of roughly one new entry, full replay examines about <code>1+2+...+N = N(N+1)/2</code> entry instances. With an exact incremental fold and constant work per entry, the corresponding update work can be linear in <code>N</code>, although memory depends on the view. Real workloads, indexing, non-constant operations, and sampling rates change the result. A lens over an unbounded number of distinct objects may itself require growing state. The session cannot be both arbitrarily long and guaranteed to fit finite storage without dropping information, compressing under a defined rule, or stopping.</p>
+<p>The project's <a href="https://github.com/babbworks/stream/blob/main/design/stream/relativity-of-data.md">relativity-of-data design</a> expresses state as a fold over an ordered log and treats checkpoints and views as alternative computations that must agree with the defined result. The <a href="https://github.com/babbworks/stream/blob/main/spec/lenses/README.md">lens register</a> asks a lens to name its method, inputs, scope, clock, units, outputs and version. Those are design foundations for this proposal; the robotics architecture itself is speculative.</p></section><section class="panel" id="section-6" data-index="6"><h2 id="5-machine-family-i-a-fixed-repertoire-device">5. Machine family I: a fixed-repertoire device</h2>
+<p>Consider a tabletop sorting machine with pre-programmed actions: wait, observe, route an item along one of two enclosed paths, verify a sensor, pause, and stop. A separate local controller executes the physical motions and enforces its machine limits. Stream does not need to synthesize motor trajectories for this device. It coordinates the conditions under which existing actions are selected and records their results.</p>
+<h3 id="start-up">Start-up</h3>
+<p>At activation the machine:</p>
+<ol>
+<li>Loads or contacts the session reader and verifies a compatible device profile.</li>
+<li>Checks its safety controller and obtains fresh position and sensor conditions.</li>
+<li>Creates a new session with a stated task and permitted action set.</li>
+<li>Starts with an empty task history and no carried-over tuning from the last session.</li>
+</ol>
+<p>A machine with no stored task history cannot assume that the physical machine or environment returned to a known state when a prior session ended. Fresh observation, homing, human setup, or a verified safe starting condition must establish what is needed.</p>
+<h3 id="a-worked-invented-session">A worked, invented session</h3>
+<p>The following entries are illustrative semantic descriptions, <strong>not actual Stream wire syntax or a confirmed verb mapping</strong>:</p>
+<pre><code class="language-text">01 SESSION_START   task=sort profile=two-path-v1
+02 OBSERVE         item=A sensor=entry confidence=valid
+03 PROPOSE         action=route-A item=A parameter=setting-1
+04 CHECK           grant=active preconditions=pass
+05 DISPATCH        command=id-1 action=route-A
+06 RECEIPT         command=id-1 status=accepted-by-controller
+07 OBSERVE         item=A outcome=completed duration=7 seconds
+08 OBSERVE         item=B sensor=entry confidence=valid
+09 PROPOSE         action=route-B item=B parameter=setting-1
+10 DISPATCH        command=id-2 action=route-B
+11 OBSERVE         item=B outcome=completed duration=8 seconds
+12 LENS_RESULT     completed=2 elapsed=15 seconds
+</code></pre>
+<p>For this illustrative completed-cycle window:</p>
+<pre><code class="language-text">throughput = completed cycles / measured cycle time
+           = 2 / (7 + 8)
+           = 0.133 cycles per second, approximately
+</code></pre>
+<p>This is invented arithmetic, not measured performance. A real throughput lens must define its time interval, overlapping work, missing outcomes and units; elapsed wall time is not always the sum of individual cycle durations.</p>
+<h3 id="in-session-adjustment">In-session adjustment</h3>
+<p>Give the session a bounded goal, such as increasing completed cycles per unit time <strong>subject to</strong> independent safety and quality limits. Suppose the machine has two manufacturer-approved settings, A and B. A candidate session rule could:</p>
+<pre><code class="language-text">1. Accumulate completed outcomes for the current setting.
+2. If a declared minimum sample and quality condition are met,
+   calculate the stated throughput lens.
+3. Select the next setting only from {A, B} under the declared rule.
+4. Record the decision and its supporting lens inputs.
+5. Stop adjustment if evidence is insufficient or a limit is reached.
+</code></pre>
+<p>This is <strong>session adaptation within a pre-approved action set</strong>. It does not require modifying the kernel, rewriting controller code, or changing firmware. If the session is discarded, the next session starts without its tuning results unless the operator explicitly authorizes some separate persistence mechanism. Calling this recursive improvement is plausible only in the limited sense of repeatedly evaluating and adjusting during the session; improvement must be measured, not assumed.</p></section><section class="panel" id="section-7" data-index="7"><h2 id="6-machine-family-ii-sensing-and-a-small-learned-world-model">6. Machine family II: sensing and a small learned world model</h2>
+<p>Now imagine a mobile manipulator or humanoid given a constrained task in a prepared space. It has sensors and a library of verified low-level skills. A small learned model may interpret speech or classify observations, but it is not granted unconstrained actuator authority.</p>
+<pre><code class="language-text">human task + current sensor input
+                ↓
+small perception / language model
+                ↓
+candidate objects, relations, uncertainty, and action proposals
+                ↓
+Stream session: identity, references, grants, state and lenses
+                ↓
+typed checks and a bounded skill request
+                ↓
+independent low-level and safety controllers
+                ↓
+new observation and attributed outcome
+</code></pre>
+<p>The model's output is a <strong>proposal or observation</strong>, not an automatically established fact. A candidate may say “object A is in region B” or “request skill C”; the system can record the model identity, confidence or uncertainty, timestamp, and supporting sensor reference where the profile requires them. A separate rule decides whether the evidence is adequate to act. An uncertain, stale, missing or conflicting observation is not equivalent to a confirmed negative.</p>
+<p>The “world” reconstructed from a session is a <strong>task-specific working model</strong>: for example, a few known regions, objects, relationships, active skills, and outstanding uncertainties. It is not a complete model of the world. Sensor samples or summaries must be current enough for the proposed action, and physical feedback loops must operate at the rates their controllers require.</p>
+<h3 id="how-stream-might-reduce-the-models-burden">How Stream might reduce the model's burden</h3>
+<p>The proposed division of work is:</p>
+<ul>
+<li><strong>Learned component:</strong> interpret ambiguous language or sensor patterns and propose a limited set of structured candidates.</li>
+<li><strong>Stream rules and views:</strong> maintain the session's known relations, declared constraints, prior outcomes, and operator commands; evaluate defined checks.</li>
+<li><strong>Controllers:</strong> execute an authorized skill within physical limits and return feedback.</li>
+<li><strong>Human operator:</strong> choose the mission, scope, available skills, interruption conditions, and escalation path.</li>
+</ul>
+<p>This could reduce repeated high-level reasoning if structured rules and session views replace some model calls. It could also increase overhead: parsing, logging, replay, cross-checks, network transfer, and additional model calls may outweigh the savings. Whether the combined system uses less compute or energy, reacts faster, or performs more reliably than a strong baseline requires measurement on the same task and hardware.</p>
+<p>Research such as <a href="https://proceedings.mlr.press/v229/zitkovich23a.html">RT-2</a> explores vision-language-action models that translate learned knowledge into robot actions. <a href="https://arxiv.org/abs/2409.12514">TinyVLA</a> explores smaller and faster manipulation models. Those works motivate comparison; they do not establish that Stream reduces the resources those systems require or replaces their capabilities.</p></section><section class="panel" id="section-8" data-index="8"><h2 id="7-a-bounded-force-identity-and-what-it-can-select">7. A bounded “force identity” and what it can select</h2>
+<p>Assume a released Stream defines a stable 128-position coordinate and compatible operation contracts. A seven-bit position could select one of 128 categories; a complete command may also need phase, subject, object, kind, parameters, units, limits, authority and references.</p>
+<p>One possible decision interface is:</p>
+<pre><code class="language-text">candidate = (position, device, target, parameters, evidence)
+
+enabled(candidate, session) =
+    recognized(position)
+    AND authorized(actor, candidate, session)
+    AND preconditions(candidate, current_view)
+    AND evidence_is_adequate(candidate)
+    AND within_declared_limits(candidate)
+</code></pre>
+<p>Each predicate must be defined by the chosen profile. A compact mask can accelerate some checks after the applicable masks and contexts are available. It does not establish that a sensor is correct, a person is out of harm's way, or a command is authorized in every scope. Nor is a valid coordinate a motor-control law.</p>
+<p>The phrase <strong>force identity</strong> is a candidate name for an address that selects a relationship or act category. Its meaning must be bound to a versioned implementation and explicit operands; the number alone is not self-interpreting.</p></section><section class="panel" id="section-9" data-index="9"><h2 id="8-human-direction-and-operational-boundaries">8. Human direction and operational boundaries</h2>
+<p>The proposed advantage for a human operator is that control can be expressed at several finite, inspectable levels:</p>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>Example of an operational effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Goal</td>
+<td>Set a bounded task and measurable outcome</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>Restrict regions, devices, objects or time window</td>
+</tr>
+<tr>
+<td>Skill availability</td>
+<td>Enable only a declared set of device skills</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>Set approved parameter bounds within the controller's certified limits</td>
+</tr>
+<tr>
+<td>Authority</td>
+<td>Grant, narrow or revoke who may request which action</td>
+</tr>
+<tr>
+<td>Evidence</td>
+<td>Require particular observations or freshness before action</td>
+</tr>
+<tr>
+<td>Intervention</td>
+<td>Pause or stop the machine and inspect the last known state</td>
+</tr>
+</tbody>
+</table>
+<p>For control to be meaningful, a change must reach the enforcement point in time. A human-facing “stop” in a log or network interface is not a substitute for a locally available protective stop where the hazard assessment requires one. Local control must define how it behaves on stale observations, log-capacity exhaustion, network loss, power loss, or an uncertain command outcome. NASA's guidance discusses protective measures including mechanical constraints, automatic shutoffs and emergency stops; applicability depends on the machine and environment. <a href="https://www.nasa.gov/reference/10-0-crew-interfaces-vol-2/">NASA crew interfaces and robotics guidance</a>.</p></section><section class="panel" id="section-10" data-index="10"><h2 id="9-what-a-session-lens-could-do">9. What a session lens could do</h2>
+<p>A lens is a defined computation over a stated scope of evidence. It can produce a result for a person or for a bounded selection rule. It does not gain authority merely because it outputs a recommendation.</p>
+<table>
+<thead>
+<tr>
+<th>Candidate session lens</th>
+<th>Inputs</th>
+<th>Output</th>
+<th>Design issue</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activity</td>
+<td>Ordered accepted/observed entries</td>
+<td>Counts and transitions</td>
+<td>Must separate command, receipt and actual outcome</td>
+</tr>
+<tr>
+<td>Duration</td>
+<td>Matched start/end observations and clock</td>
+<td>Intervals, idle time</td>
+<td>Open spans and clock quality need rules</td>
+</tr>
+<tr>
+<td>Quality</td>
+<td>Outcome measurements and expected criteria</td>
+<td>Success and error rates</td>
+<td>A missing observation is not a success</td>
+</tr>
+<tr>
+<td>Resource</td>
+<td>Energy or resource evidence with units</td>
+<td>Consumption per outcome</td>
+<td>Estimates and measurements must be distinguished</td>
+</tr>
+<tr>
+<td>Grant</td>
+<td>Current authorized scope and candidate action</td>
+<td>Allowed, refused or unresolved</td>
+<td>A mask alone cannot replace all context</td>
+</tr>
+<tr>
+<td>Adaptation</td>
+<td>Versioned goal, outcomes, bounds and evidence</td>
+<td>Next bounded setting or no recommendation</td>
+<td>Feedback must not silently widen authority</td>
+</tr>
+</tbody>
+</table>
+<p>These lens families are illustrative applications of Stream's lens methodology. The project register names families such as Burroughs, Bundy, Frick and Pacioli, but does not claim that every robotics lens above has already been implemented. The proposed Regeneration family is expressly research-stage in that register.</p></section><section class="panel" id="section-11" data-index="11"><h2 id="10-what-forgetting-gives-and-takes-away">10. What “forgetting” gives and takes away</h2>
+<p>Session disposal could reduce retained task history and make each run's scope easier to understand. It also gives up useful information. A machine that does not retain prior task histories cannot learn from them during a future run unless something else retains and supplies that information.</p>
+<p>It also cannot reconstruct an unrecorded condition from a log that has been discarded. Persistent maintenance records, calibration changes, cumulative wear, audit requirements, unresolved incidents, and obligations to other systems therefore need explicit treatment. An operator may choose strict session forgetting for some tasks and authorize a separately governed maintenance or incident record for others. Those are different retention policies and should not be conflated.</p>
+<p>A model with fixed weights can still embody prior training, even if its session-specific context is erased. A robot can also encounter physical changes caused by earlier activity. Thus a machine may begin with <strong>no prior session log</strong> while still operating in a world and on hardware shaped by the past.</p></section><section class="panel" id="section-12" data-index="12"><h2 id="11-engineering-limits-and-comparison-to-alternatives">11. Engineering limits and comparison to alternatives</h2>
+<p>An honest assessment compares the complete system, not just the size of one field:</p>
+<pre><code class="language-text">total cost = kernel and controller
+           + active log storage or host service
+           + working baskets and lens state
+           + sensor processing and any model inference
+           + communication, checks and human intervention
+</code></pre>
+<p>Measure at least:</p>
+<ul>
+<li>Peak and average device RAM; nonvolatile storage and firmware footprint; host memory and storage if used.</li>
+<li>Log bytes per observation, decision and outcome, including shared declarations and references.</li>
+<li>Worst-case and percentile decision latency; low-level control-loop deadlines; data freshness.</li>
+<li>Energy per accepted outcome, including host and communication energy when measurable.</li>
+<li>Task completion, quality failures, missed or unsafe conditions, false refusals, and recovery time.</li>
+<li>Operator interventions, time to narrow or revoke authority, and behavior on lost connectivity.</li>
+<li>Session-end data remaining on every participating device and service, with a stated verification method.</li>
+</ul>
+<p>Compare the same physical task, hardware, sensors and safety envelope across: a conventional controller; Stream with the same fixed repertoire; a model-led system; and a small-model-plus-Stream system. Separately measure a full-replay implementation and an incremental-view implementation. Session length and number of distinct objects must vary, or memory and replay costs can be hidden by a short demonstration.</p>
+<p>Lower model call counts, shorter messages, or fewer database queries are intermediate measures. They do not alone show lower total compute, stronger control, or improved task performance.</p></section><section class="panel" id="section-13" data-index="13"><h2 id="12-a-research-program">12. A research program</h2>
+<p><strong>Experiment 1 — deterministic simulator.</strong> Implement a small simulated fixed-repertoire machine with a volatile session log, a replay-only reader, an incremental basket, a throughput lens, and bounded two-setting adaptation. Check that replay and incremental views agree; replay dispatches no effects; capacity and missing-observation cases have explicit outcomes.</p>
+<p><strong>Experiment 2 — session destruction and restart.</strong> End a session, clear the declared volatile state, and start another with different simulated environmental conditions. Confirm that the new task state does not depend on the prior log, and identify every component that retains data. Simulate interruption between intent, dispatch, receipt and observation.</p>
+<p><strong>Experiment 3 — small-model proposal layer.</strong> Add a small perception or language component that emits structured candidates with uncertainty. Compare model calls, latency, energy, task success and refusals against a model-led baseline. Feed ambiguous and stale observations and check that the rule layer returns unresolved or requests new evidence where defined.</p>
+<p><strong>Experiment 4 — hardware-in-the-loop.</strong> Replace only the simulated controller with a supervised, bounded device or digital twin interface. Test protective limits independently, link loss, sensor dropouts, repeated command IDs, and operator stop. Advance to physical deployment only under the applicable device-specific engineering and risk process.</p>
+<p><strong>Experiment 5 — controlled scale study.</strong> Increase session duration, entry rate, and number of active references. Compare prefix replay, incremental views, bounded windows and host-carried sessions. Report the complete system cost and any loss of reconstructibility.</p></section><section class="panel" id="section-14" data-index="14"><h2 id="13-closing-hypothesis">13. Closing hypothesis</h2>
+<p>A future Stream implementation could provide a machine with a temporary, inspectable operating world: a current session of observations, relationships, permissions, actions, results, and measurements, interpreted by a small set of shared operations. Pre-programmed machines could use it to coordinate and adapt their existing capabilities. Sensor-equipped machines could use it to connect uncertain learned proposals to explicit human-directed rules and bounded control.</p>
+<p>The possibility is compelling because it puts the <strong>relationships around an action</strong> into a form that can be calculated and inspected. Its practical value depends on the details: the kernel and device contracts, the completeness and freshness of evidence, the cost of views, the treatment of physical effects, and the discipline of session termination. Those details are the work of the proposed research program.</p></section><section class="panel" id="section-15" data-index="15"><h2 id="appendix-a-relevant-stream-source-map">Appendix A. Relevant Stream source map</h2>
+<ul>
+<li><a href="STREAM-initialization-white-paper.md">Stream initialization white paper</a>: candidate seed, relation positions, baskets, sidecars, act directions and context axes.</li>
+<li><a href="../artifacts/stream-init-ledger.ods">Master initialization workbook</a>: especially Synthesis lineage, Relation calculator, Fields and acts, Frame fold paths, Context construction, and Baskets and sidecars.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/spec/lenses/README.md">Lens register</a>: lens families, inputs, method identity and evidence requirements.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/design/stream/relativity-of-data.md">Relativity of data</a>: log, fold, views and computational costs.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/design/stream/people-and-agents.md">People and agents</a>: proposal, approval, dispatch, receipt, observation, acceptance, and replay without external effects.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/design/stream/unfolding-kernel.md">Unfolding kernel</a>: guarded transitions and declared prerequisites; research proposal, not a released implementation.</li>
+<li><a href="https://github.com/babbworks/stream/blob/main/design/stream/relations-and-matrix.md">Relations and matrix</a>: candidate in/is/may/to contracts and 128-coordinate proposal.</li>
+</ul></section><section class="panel" id="section-16" data-index="16"><h2 id="appendix-b-external-research-and-provenance">Appendix B. External research and provenance</h2>
+<ul>
+<li>Zitkovich and colleagues, <a href="https://proceedings.mlr.press/v229/zitkovich23a.html">“RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control”</a>, 2023: an example of the end-to-end model-led approach used here as a comparison.</li>
+<li>Wen and colleagues, <a href="https://arxiv.org/abs/2409.12514">“TinyVLA: Towards Fast, Data-Efficient Vision-Language-Action Models for Robotic Manipulation”</a>, 2024: research into a more compact model family, not evidence of the proposed Stream integration.</li>
+<li>Fowler, <a href="https://martinfowler.com/eaaDev/EventSourcing.html">“Event Sourcing”</a>, 2005: reconstruction and the challenge of replay with external effects.</li>
+<li>NASA, <a href="https://www.nasa.gov/reference/10-0-crew-interfaces-vol-2/">“Crew Interfaces: Automated and Robotic Systems”</a>: examples of protective measures for robotic systems, not a substitute for a device-specific assessment.</li>
+<li>Lamport and Merz, <a href="https://arxiv.org/abs/1703.05121">“Auxiliary Variables in TLA+”</a>: a formal comparison for adding tracked state to a specification, not a claim that Stream sidecars are identical.</li>
+</ul>
+<p>Sources and claims were consulted for this speculative paper on 5 December 2026. No experiment in this paper has been run, and the worked session numbers are invented for explanation.</p></section></article><footer class="footer"><span class="chip">WORKING DRAFT</span> &nbsp; Speculative research. Sources and assumptions are recorded in the accompanying Markdown edition.</footer></main></div>
+<script>
+(function(){const tabs=[...document.querySelectorAll('.tab')],links=[...document.querySelectorAll('aside a')],panels=[...document.querySelectorAll('.panel')];function show(i,scroll){if(!Number.isInteger(i)||i<0||i>=panels.length)i=0;panels.forEach((p,n)=>p.hidden=n!==i);tabs.forEach((t,n)=>{t.classList.toggle('active',n===i);t.setAttribute('aria-pressed',String(n===i))});links.forEach((a,n)=>a.classList.toggle('active',n===i));if(scroll)document.querySelector('.controls').scrollIntoView({block:'start'});}tabs.forEach(t=>t.addEventListener('click',()=>{let i=Number(t.dataset.target);history.replaceState(null,'','#section-'+i);show(i,false)}));links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let i=Number(a.dataset.target);history.replaceState(null,'','#section-'+i);show(i,true)}));let m=location.hash.match(/^#section-([0-9]+)$/);show(m?Number(m[1]):0,false);})();
+</script></body></html>
