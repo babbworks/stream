@@ -1,0 +1,302 @@
+test_actor_is_the_for_not_the_recorder (test_bundy.Projection.test_actor_is_the_for_not_the_recorder) ... FAIL
+test_clip_and_filter_after_pairing (test_bundy.Projection.test_clip_and_filter_after_pairing) ... FAIL
+test_duplicate_begin_pairs_by_cites (test_bundy.Projection.test_duplicate_begin_pairs_by_cites) ... FAIL
+test_failed_batch_refuses_every_entry (test_bundy.Projection.test_failed_batch_refuses_every_entry) ... ok
+test_hand_worked_answer_and_addresses (test_bundy.Projection.test_hand_worked_answer_and_addresses) ... FAIL
+test_handoff_workload (test_bundy.Projection.test_handoff_workload) ... ok
+test_late_end_changes_full_result_not_prefix (test_bundy.Projection.test_late_end_changes_full_result_not_prefix) ... FAIL
+test_mixed_workload_counts_and_invariants (test_bundy.Projection.test_mixed_workload_counts_and_invariants) ... ok
+test_one_actor_overlapping_and_consecutive_runs (test_bundy.Projection.test_one_actor_overlapping_and_consecutive_runs) ... FAIL
+test_open_span_outside_window_is_excluded_not_dropped (test_bundy.Projection.test_open_span_outside_window_is_excluded_not_dropped) ... ok
+test_partial_replay_refuses_batches (test_bundy.Projection.test_partial_replay_refuses_batches) ... ok
+test_prefix_hash_ignores_later_suffix (test_bundy.Projection.test_prefix_hash_ignores_later_suffix) ... ok
+test_prefix_preserves_then_closes_intervals (test_bundy.Projection.test_prefix_preserves_then_closes_intervals) ... FAIL
+test_prefix_with_refusal_inside_and_outside (test_bundy.Projection.test_prefix_with_refusal_inside_and_outside) ... FAIL
+test_refused_begin_is_listed_and_rest_projects (test_bundy.Projection.test_refused_begin_is_listed_and_rest_projects) ... FAIL
+test_refused_end_leaves_begin_open (test_bundy.Projection.test_refused_end_leaves_begin_open) ... FAIL
+test_reported_boundaries_are_included_today (test_bundy.Projection.test_reported_boundaries_are_included_today) ... FAIL
+test_retired_begin_is_excluded (test_bundy.Projection.test_retired_begin_is_excluded) ... ok
+test_window_and_union (test_bundy.Projection.test_window_and_union) ... FAIL
+test_zero_length_interval_is_closed (test_bundy.Projection.test_zero_length_interval_is_closed) ... ok
+test_every_hand_position (test_incremental.Equivalence.test_every_hand_position) ... FAIL
+test_intervening_framing_has_no_position_snapshot (test_incremental.Equivalence.test_intervening_framing_has_no_position_snapshot) ... ok
+test_sampled_large_prefixes (test_incremental.Equivalence.test_sampled_large_prefixes) ... FAIL
+test_temporal_progress (test_incremental.Equivalence.test_temporal_progress) ... FAIL
+test_unsupported_blocks_future_results (test_incremental.Equivalence.test_unsupported_blocks_future_results) ... ok
+
+======================================================================
+FAIL: test_actor_is_the_for_not_the_recorder (test_bundy.Projection.test_actor_is_the_for_not_the_recorder)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 180, in test_actor_is_the_for_not_the_recorder
+    self.assertEqual((r['run_time'],r['actor_time'],r['wall_coverage'],r['peak_concurrency']),(20,20,20,1))
+AssertionError: Tuples differ: (0, 0, 0, 0) != (20, 20, 20, 1)
+
+First differing element 0:
+0
+20
+
+- (0, 0, 0, 0)
+?           ^
+
++ (20, 20, 20, 1)
+?  +   +   +   ^
+
+
+======================================================================
+FAIL: test_clip_and_filter_after_pairing (test_bundy.Projection.test_clip_and_filter_after_pairing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 63, in test_clip_and_filter_after_pairing
+    self.assertEqual((r['run_time'],r['actor_time'],r['wall_coverage'],r['peak_concurrency']),(10,10,10,1))
+AssertionError: Tuples differ: (0, 0, 0, 0) != (10, 10, 10, 1)
+
+First differing element 0:
+0
+10
+
+- (0, 0, 0, 0)
+?           ^
+
++ (10, 10, 10, 1)
+?  +   +   +   ^
+
+
+======================================================================
+FAIL: test_duplicate_begin_pairs_by_cites (test_bundy.Projection.test_duplicate_begin_pairs_by_cites)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 139, in test_duplicate_begin_pairs_by_cites
+    self.assertEqual((r['run_time'],r['actor_time'],r['wall_coverage'],r['peak_concurrency']),(20,20,20,1))
+AssertionError: Tuples differ: (0, 0, 0, 0) != (20, 20, 20, 1)
+
+First differing element 0:
+0
+20
+
+- (0, 0, 0, 0)
+?           ^
+
++ (20, 20, 20, 1)
+?  +   +   +   ^
+
+
+======================================================================
+FAIL: test_hand_worked_answer_and_addresses (test_bundy.Projection.test_hand_worked_answer_and_addresses)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 16, in test_hand_worked_answer_and_addresses
+    self.assertEqual([result[k] for k in ('run_time','actor_time','wall_coverage','peak_concurrency')],[130,130,90,3])
+AssertionError: Lists differ: [0, 0, 0, 0] != [130, 130, 90, 3]
+
+First differing element 0:
+0
+130
+
+- [0, 0, 0, 0]
+?           ^
+
++ [130, 130, 90, 3]
+?  ++   ++   +   ^
+
+
+======================================================================
+FAIL: test_late_end_changes_full_result_not_prefix (test_bundy.Projection.test_late_end_changes_full_result_not_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 230, in test_late_end_changes_full_result_not_prefix
+    self.assertEqual((before['run_time'],before['actor_time'],before['wall_coverage'],before['peak_concurrency']),(130,130,90,3))
+AssertionError: Tuples differ: (0, 0, 0, 0) != (130, 130, 90, 3)
+
+First differing element 0:
+0
+130
+
+- (0, 0, 0, 0)
+?           ^
+
++ (130, 130, 90, 3)
+?  ++   ++   +   ^
+
+
+======================================================================
+FAIL: test_one_actor_overlapping_and_consecutive_runs (test_bundy.Projection.test_one_actor_overlapping_and_consecutive_runs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 100, in test_one_actor_overlapping_and_consecutive_runs
+    self.assertEqual((r['run_time'],r['actor_time'],r['wall_coverage'],r['peak_concurrency']),(150,120,120,2))
+AssertionError: Tuples differ: (0, 0, 0, 0) != (150, 120, 120, 2)
+
+First differing element 0:
+0
+150
+
+- (0, 0, 0, 0)
++ (150, 120, 120, 2)
+
+======================================================================
+FAIL: test_prefix_preserves_then_closes_intervals (test_bundy.Projection.test_prefix_preserves_then_closes_intervals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 26, in test_prefix_preserves_then_closes_intervals
+    self.assertEqual({(x['begin'],x['age']) for x in early['open_spans']},{(4,45),(6,15),(8,5)})
+AssertionError: Items in the first set but not the second:
+(4, 55)
+(8, 55)
+(6, 55)
+Items in the second set but not the first:
+(4, 45)
+(6, 15)
+(8, 5)
+
+======================================================================
+FAIL: test_prefix_with_refusal_inside_and_outside (test_bundy.Projection.test_prefix_with_refusal_inside_and_outside)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 326, in test_prefix_with_refusal_inside_and_outside
+    self.assertEqual((before['run_time'],before['actor_time'],before['wall_coverage'],before['peak_concurrency']),(130,130,90,3))
+AssertionError: Tuples differ: (0, 0, 0, 0) != (130, 130, 90, 3)
+
+First differing element 0:
+0
+130
+
+- (0, 0, 0, 0)
+?           ^
+
++ (130, 130, 90, 3)
+?  ++   ++   +   ^
+
+
+======================================================================
+FAIL: test_refused_begin_is_listed_and_rest_projects (test_bundy.Projection.test_refused_begin_is_listed_and_rest_projects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 267, in test_refused_begin_is_listed_and_rest_projects
+    self.assertEqual((r['run_time'],r['actor_time'],r['wall_coverage'],r['peak_concurrency']),(20,20,20,1))
+AssertionError: Tuples differ: (0, 0, 0, 0) != (20, 20, 20, 1)
+
+First differing element 0:
+0
+20
+
+- (0, 0, 0, 0)
+?           ^
+
++ (20, 20, 20, 1)
+?  +   +   +   ^
+
+
+======================================================================
+FAIL: test_refused_end_leaves_begin_open (test_bundy.Projection.test_refused_end_leaves_begin_open)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 285, in test_refused_end_leaves_begin_open
+    self.assertEqual([(x['begin'],x['age']) for x in r['open_spans']],[(2,110)])
+AssertionError: Lists differ: [(2, 120)] != [(2, 110)]
+
+First differing element 0:
+(2, 120)
+(2, 110)
+
+- [(2, 120)]
+?       ^
+
++ [(2, 110)]
+?       ^
+
+
+======================================================================
+FAIL: test_reported_boundaries_are_included_today (test_bundy.Projection.test_reported_boundaries_are_included_today)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 208, in test_reported_boundaries_are_included_today
+    self.assertEqual((r['run_time'],r['actor_time'],r['wall_coverage'],r['peak_concurrency']),(20,20,20,1))
+AssertionError: Tuples differ: (0, 0, 0, 0) != (20, 20, 20, 1)
+
+First differing element 0:
+0
+20
+
+- (0, 0, 0, 0)
+?           ^
+
++ (20, 20, 20, 1)
+?  +   +   +   ^
+
+
+======================================================================
+FAIL: test_window_and_union (test_bundy.Projection.test_window_and_union)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_bundy.py", line 70, in test_window_and_union
+    with self.assertRaisesRegex(ValueError,'evaluation precedes accepted evidence'):
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_every_hand_position (test_incremental.Equivalence.test_every_hand_position)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_incremental.py", line 30, in test_every_hand_position
+    self.assertEqual(self.compare_prefixes(HAND,(T0,T0+120),T0+120,lambda _:True),15)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/bundy-projection/test_incremental.py", line 24, in compare_prefixes
+    for field in FIELDS:self.assertEqual(actual[field],reference[field],f'position {pos}, {field}')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'actor': 'actor:tool', 'subject': 'thing[75 chars]600}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'actor': 'actor:tool', 'subject': 'thing:c0000-tool', 'begin': 8, 'end': 10, 'start': 1767225600, 'finish': 1767225600}
+
+- []
++ [{'actor': 'actor:tool',
++   'begin': 8,
++   'end': 10,
++   'finish': 1767225600,
++   'start': 1767225600,
++   'subject': 'thing:c0000-tool'}] : position 10, intervals
+
+======================================================================
+FAIL: test_sampled_large_prefixes (test_incremental.Equivalence.test_sampled_large_prefixes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_incremental.py", line 34, in test_sampled_large_prefixes
+    self.assertEqual(self.compare_prefixes(MIXED,(T0,T0+7*86400),T0+7*86400,lambda p:p<=100 or p in (500,1000,2500,5000,9108)),105)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/bundy-projection/test_incremental.py", line 24, in compare_prefixes
+    for field in FIELDS:self.assertEqual(actual[field],reference[field],f'position {pos}, {field}')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [{'actor': 'actor:agent-00', 'subject': 't[78 chars]295}]
+
+Second list contains 1 additional elements.
+First extra element 0:
+{'actor': 'actor:agent-00', 'subject': 'thing:job-01029', 'begin': 9, 'end': 13, 'start': 1767254295, 'finish': 1767254295}
+
+- []
++ [{'actor': 'actor:agent-00',
++   'begin': 9,
++   'end': 13,
++   'finish': 1767254295,
++   'start': 1767254295,
++   'subject': 'thing:job-01029'}] : position 13, intervals
+
+======================================================================
+FAIL: test_temporal_progress (test_incremental.Equivalence.test_temporal_progress)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/bundy-projection/test_incremental.py", line 44, in test_temporal_progress
+    self.assertEqual({(x['begin'],x['age']) for x in s['open_spans']},{(4,45),(6,15),(8,5)})
+AssertionError: Items in the first set but not the second:
+(4, 55)
+(8, 55)
+(6, 55)
+Items in the second set but not the first:
+(4, 45)
+(6, 15)
+(8, 5)
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.828s
+
+FAILED (failures=15)

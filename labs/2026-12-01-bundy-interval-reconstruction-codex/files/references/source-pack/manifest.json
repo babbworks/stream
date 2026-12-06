@@ -1,0 +1,575 @@
+{
+  "title": "Bundy and Reader source pack",
+  "created_for_lab": "2026-12-01-bundy-interval-reconstruction-codex",
+  "snapshot_policy": "Curated read-only copies for lab review. The originating repositories remain authoritative; this manifest pins each source revision and file hash.",
+  "repositories": {
+    "stream-current": {
+      "remote": "https://github.com/babbworks/stream",
+      "commit": "290b6978a255ba890a5cd809305d4efd09654b6c"
+    },
+    "stream-reader-round14": {
+      "remote": "https://github.com/babbworks/stream",
+      "commit": "2e8acaecd5c1be37bdad68f303e6ff434b730042"
+    },
+    "workwarrior-prior-art": {
+      "remote": "git@github.com:niagaraassembly/workwarrior.git",
+      "commit": "683e5c439fb7cb2962a2ebd1bd7db5335e53b671"
+    },
+    "workwarrior-standard-research": {
+      "remote": "git@github.com:babbworks/ww-standard.git",
+      "commit": "85e4f476fc01ec213ab861273d55bec6bff5325c"
+    },
+    "make-adjacent-consumer": {
+      "remote": "git@github.com:niagaraassembly/make.git",
+      "commit": "f670eb493f848a8aa4b121b7f294b97a4cc2cc9c"
+    }
+  },
+  "files": [
+    {
+      "source_id": "stream-current",
+      "source_path": "spec/versions/v0.1b.md",
+      "snapshot_path": "stream/spec/versions/v0.1b.md",
+      "sha256": "cf899584dc1612424491f1093acbf138dd1931277ec057ec169729dc1b99c571",
+      "role": "normative-stream"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "spec/kernel.descriptor",
+      "snapshot_path": "stream/spec/kernel.descriptor",
+      "sha256": "fed5b36e80bad10c0545aa82ad5996175cebeb56e0af166162ddb5ff0c09202b",
+      "role": "normative-stream"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "spec/lenses/README.md",
+      "snapshot_path": "stream/spec/lenses/README.md",
+      "sha256": "9845e08d804aab4e4f088e7a068e2f0f3b7f227d091ee5a73728304923396e56",
+      "role": "normative-stream"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "spec/lenses/bundy/draft.md",
+      "snapshot_path": "stream/spec/lenses/bundy/draft.md",
+      "sha256": "7219ad3419ac5b3c8a18b20a433373a6cc723a372a4da583a99f839a1c509899",
+      "role": "normative-stream"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "docs/overview/stream-overview.md",
+      "snapshot_path": "stream/docs/overview/stream-overview.md",
+      "sha256": "8bb449752737b8f83991d4a033226be2dac8141006bd626fa3934f70e13021e9",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "docs/creation/analysis/06-lineage-concepts-burroughs-to-lovelace.md",
+      "snapshot_path": "stream/docs/creation/analysis/06-lineage-concepts-burroughs-to-lovelace.md",
+      "sha256": "06cebe88155067dcc82b4bc4110d7d76190278493d51da78ced0488fdaa13400",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/README.md",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/README.md",
+      "sha256": "d2e1a5db34b3789272c252773b73a6a08c1c59166b23569f43e569920c1758fc",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/README.md",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/README.md",
+      "sha256": "22386df504f4aac81bf68448e9b7591678ee28bc3574d1fa261088f04b43935b",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/build_cases.py",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/build_cases.py",
+      "sha256": "d0e0d374404478eca3a1299ab5f7032d498ad00b173e8977c8b33dde0ddd159f",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/generate.py",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/generate.py",
+      "sha256": "cfe781a954b83dde61a798f84c9fa1dd930fe673761424f5966cde083621191f",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/README.md",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/README.md",
+      "sha256": "89a4170cd3fc81c7dc3fcce9ae93bb3f3af29881310481d7364c049cb64954ff",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/edge-scenarios.md",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/edge-scenarios.md",
+      "sha256": "8f76fc8ed3d63169a77822b2fdf7169d9a93f67a7971dffbafc84caa076603db",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/manifest.json",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/manifest.json",
+      "sha256": "247751f9add907e984007d9d66f7cded3f120f0777121a42d210679073593971",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/workshop.stream",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/workshop.stream",
+      "sha256": "af17098c01fbf2d7d5c9b0cf0525f51eb099fe7687cab761ac3d61699c84a6f6",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/workshop.stream.policy.json",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/workshop.stream.policy.json",
+      "sha256": "fdf6235879d7e60b4f8a3053140fe45b8cff4b17c37bf26a8cb9603f4b95fc43",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/LICENSE",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/LICENSE",
+      "sha256": "ac1c2fc172e7c98a8c87437a1672a04ae7cf538acb57e5f7dffc6eb1fb137e28",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/README.md",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/README.md",
+      "sha256": "558c183cb1bb61e405fb85bee07a3138f0af9ba3cd0cfe60c817e9d5a1148953",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/eventlog.csv",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/eventlog.csv",
+      "sha256": "807c88b8547963ff2fc7723e1bf185bbbd3fb1599896527d7f524dfb4e493e55",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/README.md",
+      "snapshot_path": "stream-reader-round14/reader/python/README.md",
+      "sha256": "22841d9ffbd8f3f80a0b7ece24b217848cb670d02fa9f562410063e205b1b042",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/spec/spec-v0.1b.md",
+      "snapshot_path": "stream-reader-round14/reader/python/spec/spec-v0.1b.md",
+      "sha256": "332fc38b89e1b0375ab3a724c7b1a8b6aa4b2560ea49a935d2044dd727c4f6cc",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/spec/kernel-descriptor-v0.1b.txt",
+      "snapshot_path": "stream-reader-round14/reader/python/spec/kernel-descriptor-v0.1b.txt",
+      "sha256": "40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/kernel.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/kernel.py",
+      "sha256": "5984b7d03f655a4de29781e93e2c25cbd2cf7736da29a91d37c550c20fd06ce2",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/header.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/header.py",
+      "sha256": "6a0651f47158a1c6b4860bbe40876e0377d29c0e888a231872eb74f97bf6e1ef",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/logfile.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/logfile.py",
+      "sha256": "e962f8edc44ebc39168960d1943289507924866c465771a45a2a8a056487d00d",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/model.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/model.py",
+      "sha256": "05ccc8c8708ccfbc5c601cb57d3028741fe396997df5a0392990a583db46a4cc",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "workwarrior-prior-art",
+      "source_path": "services/stream/lenses/bundy.sh",
+      "snapshot_path": "workwarrior/services/stream/lenses/bundy.sh",
+      "sha256": "e2206b74174a45394da0b3a3b70842660e26329702ac0cf49f8db7aeb53859f7",
+      "role": "prior-art"
+    },
+    {
+      "source_id": "workwarrior-prior-art",
+      "source_path": "dev/schemas/lens-mathematics-v1.md",
+      "snapshot_path": "workwarrior/dev/schemas/lens-mathematics-v1.md",
+      "sha256": "9c83293a95212709cf4ba2ae9999db63c300b079080fa2c630165216f79ddc35",
+      "role": "prior-art"
+    },
+    {
+      "source_id": "workwarrior-prior-art",
+      "source_path": "dev/schemas/punch-posting-v1.md",
+      "snapshot_path": "workwarrior/dev/schemas/punch-posting-v1.md",
+      "sha256": "37fe459fb8e11f47401a3fa07c1b238249d69d7da4ceb879c7e841f99bbbe866",
+      "role": "prior-art"
+    },
+    {
+      "source_id": "workwarrior-prior-art",
+      "source_path": "dev/schemas/stream-event-v1.md",
+      "snapshot_path": "workwarrior/dev/schemas/stream-event-v1.md",
+      "sha256": "a2e6396330a21b5cdd200b6082028d8175db4aed21242d1475a58785830254ad",
+      "role": "prior-art"
+    },
+    {
+      "source_id": "workwarrior-prior-art",
+      "source_path": "dev/schemas/actors-v1.md",
+      "snapshot_path": "workwarrior/dev/schemas/actors-v1.md",
+      "sha256": "64b5f59bf4941dccf9818ad680919ab9c0f22e812c35533958693428f25ec7da",
+      "role": "prior-art"
+    },
+    {
+      "source_id": "workwarrior-prior-art",
+      "source_path": "dev/specs/2026-07-12-stream-actor-axis-design.md",
+      "snapshot_path": "workwarrior/dev/specs/2026-07-12-stream-actor-axis-design.md",
+      "sha256": "ec2b2320bf33630cdfb1ca6b61c7c79bc1cc80bd86e98afe962aac18f04f6f21",
+      "role": "prior-art"
+    },
+    {
+      "source_id": "workwarrior-prior-art",
+      "source_path": "dev/tasks/cards/TASK-STRM-003.md",
+      "snapshot_path": "workwarrior/dev/tasks/cards/TASK-STRM-003.md",
+      "sha256": "eacb5c9d669bffc73ee6a9fec5d9fa757642136e2598da12ef540afeddd3f99e",
+      "role": "prior-art"
+    },
+    {
+      "source_id": "workwarrior-prior-art",
+      "source_path": "dev/tasks/cards/TASK-STRM-004.md",
+      "snapshot_path": "workwarrior/dev/tasks/cards/TASK-STRM-004.md",
+      "sha256": "81f0927b597de8c0e0045d4c5417e731539ea1cfc1aed3be347ffd02cdf4945b",
+      "role": "prior-art"
+    },
+    {
+      "source_id": "workwarrior-prior-art",
+      "source_path": "dev/tasks/cards/TASK-STRM-005.md",
+      "snapshot_path": "workwarrior/dev/tasks/cards/TASK-STRM-005.md",
+      "sha256": "1c6cb77c5fbd311c347b5bfe25fb6b44b0ead1516b135849bc0e29b0d1fcdded",
+      "role": "prior-art"
+    },
+    {
+      "source_id": "workwarrior-standard-research",
+      "source_path": "times-research/times-synthesis-one.md",
+      "snapshot_path": "ww-standard/times-research/times-synthesis-one.md",
+      "sha256": "d696ec691602a62ed574427407b9f6115281034483cf77c4fc4b79273657c303",
+      "role": "prior-art"
+    },
+    {
+      "source_id": "workwarrior-standard-research",
+      "source_path": "times-research/cooper usages stream.md",
+      "snapshot_path": "ww-standard/times-research/cooper usages stream.md",
+      "sha256": "b9360cc0e00e2e35b38d3727258ccb5f0595d9a1365d08e756e314c378d031e6",
+      "role": "prior-art"
+    },
+    {
+      "source_id": "make-adjacent-consumer",
+      "source_path": "domains/regional_news/resources/research/routines/OPERATIONS-TELEMETRY.md",
+      "snapshot_path": "make/domains/regional_news/resources/research/routines/OPERATIONS-TELEMETRY.md",
+      "sha256": "b2c5d9fb744195fed81157100c2595a44c613107822d76631d674fdbda8db0df",
+      "role": "adjacent-consumer"
+    },
+    {
+      "source_id": "make-adjacent-consumer",
+      "source_path": "services/operations/operations_bridge.py",
+      "snapshot_path": "make/services/operations/operations_bridge.py",
+      "sha256": "2aa31c1bb8a286bbcbc2c80b581606c53f40cbef858df048eb1a4e1ed62c135e",
+      "role": "adjacent-consumer"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/check_cases.py",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/check_cases.py",
+      "sha256": "f1b2f6cad99194ce408ee2ff92f01e515dea310e3e424dbb56e449c5942e360e",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/check_reproducibility.py",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/check_reproducibility.py",
+      "sha256": "483d96e390391d5b4e37f2841d1b1a80d8f5cb0176163b93fa2381b2cc28e46d",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify.py",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify.py",
+      "sha256": "d4b104c87647025c062e3dc6f80e0bb2c310c51bdc15e7812d85bf95dda4f66e",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify_cases.py",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify_cases.py",
+      "sha256": "8c2438642f37bd81aff34b8bee05dab409b148188993837d08f712b46f81d31c",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify_edges.py",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify_edges.py",
+      "sha256": "f370b4e9279c892538898430739f82a8c497180ede2fdb75a3f18292f2645c57",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/compare.py",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/compare.py",
+      "sha256": "4d93cbb57e4656fac2da75c88c5edcbcf8866b1293f94a6432c5ad160f4f50f5",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/answer-key.md",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/answer-key.md",
+      "sha256": "089ad2c84ff24acd675b20914b3ccb946647550850ddef7dd1ec6a07b38877d7",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/case.stream",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/case.stream",
+      "sha256": "bd3418f9d492a9d39ff84ba303a05f36d2c8745f65cd2c75510a23878c96b46a",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/case.stream.policy.json",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/case.stream.policy.json",
+      "sha256": "fdf6235879d7e60b4f8a3053140fe45b8cff4b17c37bf26a8cb9603f4b95fc43",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/manifest.json",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/manifest.json",
+      "sha256": "7d0fdeca31ebf19b9ca3ba5968b94f4ef11807a3712ede7ce1758c33101f58b3",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/case.stream",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/case.stream",
+      "sha256": "76a31832e566fc7923037b3e9e5311190cfc23545941607fc2eb32c199681bc6",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/case.stream.policy.json",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/case.stream.policy.json",
+      "sha256": "fdf6235879d7e60b4f8a3053140fe45b8cff4b17c37bf26a8cb9603f4b95fc43",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-current",
+      "source_path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/manifest.json",
+      "snapshot_path": "stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/manifest.json",
+      "sha256": "2eaee67de08274d19dc046ad2e45f9ef6b388ce7a7ca76af7e8707f5f619a4f5",
+      "role": "research-fixture"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/README.md",
+      "snapshot_path": "stream-reader-round14/reader/python/README.md",
+      "sha256": "22841d9ffbd8f3f80a0b7ece24b217848cb670d02fa9f562410063e205b1b042",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/run_vectors.py",
+      "snapshot_path": "stream-reader-round14/reader/python/run_vectors.py",
+      "sha256": "5a61a4982e965ed52cf4f0b8918043ffd240852ad8b84526f9ff36382220c8fe",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/spec/SOURCES.sha256",
+      "snapshot_path": "stream-reader-round14/reader/python/spec/SOURCES.sha256",
+      "sha256": "59723b35fb7024447c265c36b96041a8ff4be1b79997de3da1875f86b31c6351",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/spec/core-v0.1b.jsonl",
+      "snapshot_path": "stream-reader-round14/reader/python/spec/core-v0.1b.jsonl",
+      "sha256": "020a69916d02eeefcc461b8c5309eb3c7caaae6730dfafcd90620147d55717f2",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/spec/hardening-v0.1c.jsonl",
+      "snapshot_path": "stream-reader-round14/reader/python/spec/hardening-v0.1c.jsonl",
+      "sha256": "9bd7020f7bfa1a979207c94a27eb995a0c01aff42edc4be34fccb59e4126b249",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/spec/kernel-descriptor-v0.1b.txt",
+      "snapshot_path": "stream-reader-round14/reader/python/spec/kernel-descriptor-v0.1b.txt",
+      "sha256": "40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/spec/spec-v0.1b.md",
+      "snapshot_path": "stream-reader-round14/reader/python/spec/spec-v0.1b.md",
+      "sha256": "332fc38b89e1b0375ab3a724c7b1a8b6aa4b2560ea49a935d2044dd727c4f6cc",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/__init__.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/__init__.py",
+      "sha256": "628158a1a825c6c2834543ca783e15e3193eba9171d2fb0878bf32a8225cc32c",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/canon.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/canon.py",
+      "sha256": "340d546330c948165329a1a6f749f676a3a6e8cf0be745efcf8e8b6460fc8250",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/cli.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/cli.py",
+      "sha256": "b065fb8aa03de8e4438ff11592b570a232aa345f9739db09ab8bc36db1c9f79c",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/header.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/header.py",
+      "sha256": "6a0651f47158a1c6b4860bbe40876e0377d29c0e888a231872eb74f97bf6e1ef",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/kernel.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/kernel.py",
+      "sha256": "5984b7d03f655a4de29781e93e2c25cbd2cf7736da29a91d37c550c20fd06ce2",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/labels.json",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/labels.json",
+      "sha256": "aa9e8c61244f332a3000f0761dad70a2948458e2985473139f78030429a08ac8",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/logfile.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/logfile.py",
+      "sha256": "e962f8edc44ebc39168960d1943289507924866c465771a45a2a8a056487d00d",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/model.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/model.py",
+      "sha256": "05ccc8c8708ccfbc5c601cb57d3028741fe396997df5a0392990a583db46a4cc",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/names.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/names.py",
+      "sha256": "0163f2f287596195e63131e69c3ee790055c0aa15ee1513657ede4218f5a4acf",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/pacing.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/pacing.py",
+      "sha256": "75210700de1e5e6edca886941fb6db83a0d68ca551bf74d07587645164a2e500",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/server.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/server.py",
+      "sha256": "680713b480611165166f183f66624eeaa999ac915d0331f4dd3a8ff7475c4e36",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/vectors.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/vectors.py",
+      "sha256": "9b0e92b2a3f392780b709fcfef0d46c910330fc47c83ee5852f520cd2b6df6a9",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/views.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/views.py",
+      "sha256": "12b5dfb04c1c62e18f190d70445d404562956b67137b7e45c7c238aa1d3e0590",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/web/index.html",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/web/index.html",
+      "sha256": "d92826132babe4c7dc03968ca478d04c8349414a914b64d783dad81d206f77d9",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/stream01b/writer.py",
+      "snapshot_path": "stream-reader-round14/reader/python/stream01b/writer.py",
+      "sha256": "c3628dc7cbc0a84593f10293b6fcaedd0cf0003584d8e05ed57304e62ffdd18f",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/terminal.py",
+      "snapshot_path": "stream-reader-round14/reader/python/terminal.py",
+      "sha256": "84832ab0eb2dc3309e223a27d3befb4b49fb80e5bb3d4a1061a03326b1a9de0b",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/tests/test_hardening.py",
+      "snapshot_path": "stream-reader-round14/reader/python/tests/test_hardening.py",
+      "sha256": "4744b82566e065c7178c4b5917c716c77c7ca9940cbea8c50ce733a5da1027ab",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/tests/test_kernel_full.py",
+      "snapshot_path": "stream-reader-round14/reader/python/tests/test_kernel_full.py",
+      "sha256": "dec944c64dba82766ba971e2db70347c16b9a6048d3dcb561aa66fce708c9a2e",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/tests/test_pacing.py",
+      "snapshot_path": "stream-reader-round14/reader/python/tests/test_pacing.py",
+      "sha256": "bf959ddb5946d83e1a038c0127c7be6ccb953fb6b60efd335815f2475459530a",
+      "role": "reader-implementation-snapshot"
+    },
+    {
+      "source_id": "stream-reader-round14",
+      "source_path": "reader/python/tests/test_reader.py",
+      "snapshot_path": "stream-reader-round14/reader/python/tests/test_reader.py",
+      "sha256": "0dd1734731c931cee63c35ad18f9141a53de2d9889633aee79ec5c9aabbae6e5",
+      "role": "reader-implementation-snapshot"
+    }
+  ]
+}

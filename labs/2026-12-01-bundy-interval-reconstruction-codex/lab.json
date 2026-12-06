@@ -16,6 +16,10 @@
       "how": "uses"
     },
     {
+      "ref": "lab:2026-12-01-bundy-interval-reconstruction-codex",
+      "how": "changes"
+    },
+    {
       "ref": "file:experiments/bundy-projection/README.md",
       "how": "changes",
       "auto": true
@@ -87,6 +91,416 @@
     },
     {
       "ref": "file:experiments/bundy-projection/test_incremental.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/INDEX.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:reading-room/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:reading-room/app.js",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:reading-room/bundy-results.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:reading-room/bundy-results.js",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:reading-room/index.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:reading-room/serve.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:reading-room/style.css",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/library.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/make/domains/regional_news/resources/research/routines/OPERATIONS-TELEMETRY.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/make/services/operations/operations_bridge.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/manifest.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/run_vectors.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/spec/SOURCES.sha256",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/spec/core-v0.1b.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/spec/hardening-v0.1c.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/spec/kernel-descriptor-v0.1b.txt",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/spec/spec-v0.1b.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/__init__.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/canon.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/cli.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/header.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/labels.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/logfile.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/model.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/names.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/pacing.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/server.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/vectors.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/views.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/web/index.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/stream01b/writer.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/terminal.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/tests/test_hardening.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/tests/test_kernel_full.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/tests/test_pacing.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream-reader-round14/reader/python/tests/test_reader.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/docs/creation/analysis/06-lineage-concepts-burroughs-to-lovelace.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/docs/overview/stream-overview.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/build_cases.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/answer-key.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/case.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/case.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/manifest.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/edge-scenarios.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/case.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/case.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/manifest.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/check_cases.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/check_reproducibility.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/manifest.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/workshop.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/workshop.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/generate.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/LICENSE",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/compare.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/eventlog.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify_cases.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify_edges.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/spec/kernel.descriptor",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/spec/lenses/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/spec/lenses/bundy/draft.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/stream/spec/versions/v0.1b.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/workwarrior/dev/schemas/actors-v1.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/workwarrior/dev/schemas/lens-mathematics-v1.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/workwarrior/dev/schemas/punch-posting-v1.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/workwarrior/dev/schemas/stream-event-v1.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/workwarrior/dev/specs/2026-07-12-stream-actor-axis-design.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/workwarrior/dev/tasks/cards/TASK-STRM-003.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/workwarrior/dev/tasks/cards/TASK-STRM-004.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/workwarrior/dev/tasks/cards/TASK-STRM-005.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/workwarrior/services/stream/lenses/bundy.sh",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/ww-standard/times-research/cooper usages stream.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:references/source-pack/ww-standard/times-research/times-synthesis-one.md",
       "how": "changes",
       "auto": true
     }
