@@ -1,0 +1,220 @@
+{
+  "id": "2026-12-06-replay-experiment-worktree-recovery-codex",
+  "title": "Replay experiment worktree recovery",
+  "question": "How can uncommitted Bundy interval and mixed synthetic workload experiments be preserved with reproducible fixtures and source provenance without adopting their methods?",
+  "author": "codex",
+  "created": "2026-12-06",
+  "kind": "changes",
+  "base": {
+    "commit": "fd397901e3c7e75f5221e66b6798571e46333c1e",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:notes/recovery-overview.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/baseline.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/bundy.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/compare_incremental.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/design-notes.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/fixtures/answer-key/case.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/fixtures/answer-key/case.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/fixtures/handoffs/case.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/fixtures/handoffs/case.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/fixtures/mixed/workshop.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/fixtures/mixed/workshop.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/incremental-notes.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/incremental.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/test_bundy.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-bundy-interval-reconstruction-codex-worktree/experiments/bundy-projection/test_incremental.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/build_cases.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/cases/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/cases/answer-key/answer-key.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/cases/answer-key/case.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/cases/answer-key/case.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/cases/answer-key/manifest.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/cases/edge-scenarios.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/cases/handoffs/case.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/cases/handoffs/case.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/cases/handoffs/manifest.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/check_cases.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/check_reproducibility.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/data/manifest.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/data/workshop.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/data/workshop.stream.policy.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/generate.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/public-sample/LICENSE",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/public-sample/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/public-sample/compare.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/public-sample/eventlog.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/verify.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/verify_cases.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovered-worktrees/stream-lab--2026-12-01-mixed-synthetic-stream-workload-codex-worktree/experiments/mixed-workload/verify_edges.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:recovery-manifest.csv",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "experiment": "genero-trusted-writer-rehearsal-001",
+  "status": "synthetic adapter contract rehearsal against Stream Python v0.1b; not production auth",
+  "profile_packs": [
+    {
+      "name": "release-integrity",
+      "version": 2,
+      "sha256": "sha256:9df1ee774f75b1e81cffcf7e848c9f7c8bb8291f57c3ed6883c666768bf6305d"
+    },
+    {
+      "name": "system-admission-core",
+      "version": 1,
+      "sha256": "sha256:00ea55211ee0ffc57ca6d1be2df5ce3a88bc27491f00dc2b290b7a2ac2a47b3b"
+    }
+  ],
+  "positions": {
+    "2": {
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "self",
+        "is",
+        "into"
+      ],
+      "candidate": "CREATE"
+    },
+    "8": {
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "in",
+        "into"
+      ],
+      "candidate": "ADMIT"
+    },
+    "10": {
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "is",
+        "into"
+      ],
+      "candidate": "ATTEST"
+    },
+    "12": {
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "may",
+        "into"
+      ],
+      "candidate": "GRANT"
+    },
+    "24": {
+      "nature": [
+        "frame",
+        "sign",
+        "possible",
+        "other",
+        "in",
+        "into"
+      ],
+      "candidate": "INVITE"
+    }
+  },
+  "results": {
+    "valid_adapter_path": {
+      "c2": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 8,
+        "coordinate": 2,
+        "actor": "principal:system-publisher"
+      },
+      "c10": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 9,
+        "coordinate": 10,
+        "actor": "principal:collaboration-owner"
+      },
+      "c12_business": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 6,
+        "coordinate": 12
+      },
+      "c24": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 10,
+        "coordinate": 24,
+        "actor": "principal:system-operator"
+      },
+      "c8": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 11,
+        "coordinate": 8,
+        "actor": "principal:system-operator",
+        "policy_evidence": {
+          "release_identity": 8,
+          "approval": 9,
+          "invitation": 10,
+          "business_grant": 6
+        }
+      },
+      "reopened_policy": {
+        "accepted": true,
+        "evidence_positions": {
+          "release_identity": 8,
+          "approval": 9,
+          "invitation": 10,
+          "business_grant": 6
+        }
+      },
+      "member_position": 11,
+      "append_replay_equal": true
+    },
+    "caller_rec_override": {
+      "accepted": false,
+      "reason": "identity-fields-are-derived-by-adapter"
+    },
+    "caller_for_override": {
+      "accepted": false,
+      "reason": "identity-fields-are-derived-by-adapter"
+    },
+    "unknown_credential": {
+      "accepted": false,
+      "reason": "credential-not-recognized"
+    },
+    "unguarded_reader_bypass": {
+      "direct_reader_accepts_c8_without_c24": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 10,
+        "coordinate": 8
+      },
+      "adapter_refuses_same_path_without_c24": {
+        "accepted": false,
+        "reason": "prior-matching-invitation-required"
+      }
+    },
+    "reader_missing_709": {
+      "accepted": false,
+      "code": 709,
+      "reason": "service:genero-writer holds no right to write to this log",
+      "position": 11,
+      "coordinate": null,
+      "actor": "principal:system-operator"
+    },
+    "reader_missing_706": {
+      "accepted": false,
+      "code": 706,
+      "reason": "service:genero-writer holds no grant to record for principal:system-operator",
+      "position": 9,
+      "coordinate": null,
+      "actor": "principal:system-operator"
+    },
+    "adapter_missing_business_grant": {
+      "accepted": false,
+      "reason": "prior-scoped-admission-grant-required"
+    },
+    "adapter_missing_exact_approval": {
+      "invite": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 9,
+        "coordinate": 24,
+        "actor": "principal:system-operator"
+      },
+      "admission": {
+        "accepted": false,
+        "reason": "prior-exact-release-approval-required"
+      }
+    },
+    "adapter_wrong_manifest_digest": {
+      "accepted": false,
+      "reason": "prior-matching-release-identity-required"
+    }
+  },
+  "separate_authority_contract": {
+    "709": "recorder may append to this log",
+    "706": "recorder may write for this authenticated actor",
+    "business": "actor holds action-8 grant over this collaboration",
+    "pack_guard": "c2/c10/c24 prefix evidence required before c8"
+  },
+  "limits": [
+    "FixtureAuthenticator uses a synthetic token map; no real credential is authenticated",
+    "Python v0.1b is the tested reference Reader, not the Rust v0a path",
+    "Pack profile is trusted adapter configuration, not a Stream BIND or positioned record",
+    "No external service effect, installation, or production activation occurs",
+    "A direct unguarded LogFile.append bypasses the c24 policy; all writers must pass through the adapter"
+  ]
+}

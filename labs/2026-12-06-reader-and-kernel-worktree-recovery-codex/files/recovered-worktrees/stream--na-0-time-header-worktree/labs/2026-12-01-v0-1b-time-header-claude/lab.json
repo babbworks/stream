@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-01-v0-1b-time-header-claude",
+  "title": "v0.1b time header",
+  "question": "Can the short header carry a 12-bit time delta and two parity bits, with the extended header carrying a wider delta for long gaps, and a body field for finer time, while the 24 v0.1b vectors still hold?",
+  "author": "claude",
+  "created": "2026-12-01",
+  "kind": "changes",
+  "base": {
+    "commit": "bd225990f206e38b9ccbf2e76b2aa8f04ef53b5b",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/v0.1b.md",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/v01b-time-header/layout.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "lab:2026-12-01-v0-1b-reference-reader-claude",
+      "how": "uses"
+    }
+  ]
+}

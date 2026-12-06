@@ -1,0 +1,274 @@
+{
+  "scope": "ASM-003: the P1 delivery and S1 promotion lifecycles under failure, in one shared log and in grouped/owner-scoped logs. Synthetic records only; no live service.",
+  "lifecycles": [
+    "L-P1 (grant c12 -> arrival c64 -> ack c10)",
+    "L-S1 (grant c12 -> DB commit -> JOIN c72 -> SUPERSEDE c3)"
+  ],
+  "cases": {
+    "causal-cut": {
+      "shared": {
+        "cost": {
+          "lookups": 1,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "prefix-closed: grant + arrival, ack not yet seen",
+        "dangling_refs": 0,
+        "detected": "automatic",
+        "indistinguishable": false
+      },
+      "scoped": {
+        "cost": {
+          "lookups": 1,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "destination log held, release log missing: arrival + ack visible, grant invisible; ack is well-formed but its release cannot be checked",
+        "dangling_refs": 0,
+        "grant_visible": false,
+        "detected": "needs a cross-log read to notice the gap",
+        "indistinguishable": false
+      }
+    },
+    "duplicate-delivery": {
+      "shared": {
+        "cost": {
+          "lookups": 2,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "one arrival recorded; the duplicate is refused (611 if identical, conflict if bytes differ) before any second c64",
+        "detected": "automatic (local idempotency check + 611)",
+        "indistinguishable": true
+      },
+      "scoped": {
+        "cost": {
+          "lookups": 2,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "one arrival recorded; the duplicate is refused (611 if identical, conflict if bytes differ) before any second c64",
+        "detected": "automatic (local idempotency check + 611)",
+        "indistinguishable": true
+      }
+    },
+    "out-of-order-delivery": {
+      "shared": {
+        "cost": {
+          "lookups": 1,
+          "retries": 1,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "ack held until its cited arrival is present, then recorded in arrival order; log order and causal order differ by one position",
+        "detected": "automatic (link validation fails first)",
+        "indistinguishable": false
+      },
+      "scoped": {
+        "cost": {
+          "lookups": 1,
+          "retries": 1,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "ack present in the destination log before its arrival; a reader must buffer the ack until the arrival appears in the same log \u2014 the read index, not the log, restores causal order",
+        "detected": "needs the read index to buffer and re-check",
+        "indistinguishable": false
+      }
+    },
+    "coordinator-crash": {
+      "shared": {
+        "cost": {
+          "lookups": 0,
+          "retries": 0,
+          "reconciliations": 1,
+          "extra_records": 0
+        },
+        "view": "DB committed, c72/c3 appended once by recovery; no duplicate membership result",
+        "detected": "needs the reconciliation pass (the log alone cannot tell a crash from a grant with no effect yet)",
+        "indistinguishable": false
+      },
+      "scoped": {
+        "cost": {
+          "lookups": 1,
+          "retries": 0,
+          "reconciliations": 1,
+          "extra_records": 0
+        },
+        "view": "DB committed, c72/c3 appended once by recovery; no duplicate membership result; recovery consulted the promotion log to locate the grant",
+        "detected": "needs the reconciliation pass (the log alone cannot tell a crash from a grant with no effect yet)",
+        "indistinguishable": false
+      }
+    },
+    "unavailable-service": {
+      "shared": {
+        "cost": {
+          "lookups": 0,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "grant visible to every reader; no arrival, no ack; the stuck state (live grant, no effect) is observable in the one log",
+        "detected": "automatic (the pending grant is in the log)",
+        "indistinguishable": false
+      },
+      "scoped": {
+        "cost": {
+          "lookups": 0,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "grant visible only to readers of the release-owner log; a destination-log reader sees nothing pending; the stuck state is observable only to whoever reads the grant log",
+        "detected": "needs a read of the grant log to notice",
+        "indistinguishable": false
+      }
+    },
+    "effect-before-acknowledgement": {
+      "shared": {
+        "cost": {
+          "lookups": 0,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "one log shows grant, no c72: every reader agrees the effect is unreported; the store state and the log state are read in one place",
+        "detected": "automatic (grant without report in one log)",
+        "indistinguishable": false
+      },
+      "scoped": {
+        "cost": {
+          "lookups": 0,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "grant-log reader sees grant, no report; a store-side reader sees the committed DB with no log report; the two views disagree until c72 is appended \u2014 the gap is visible only to a reader holding both logs",
+        "detected": "needs a reader holding both logs",
+        "indistinguishable": false
+      }
+    },
+    "replay": {
+      "shared": {
+        "cost": {
+          "lookups": 2,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "replay returns the existing receipt (the ack entry); no second arrival, no second ack; the 611 refusal is in the same log as the original",
+        "detected": "automatic (611 exact-duplicate refusal)",
+        "indistinguishable": false
+      },
+      "scoped": {
+        "cost": {
+          "lookups": 3,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "replay returns the existing receipt only if the key check consults the destination log; a replay that lands in another log is not a duplicate there and needs the cross-log key lookup to be caught",
+        "detected": "needs the cross-log idempotency lookup",
+        "indistinguishable": false
+      }
+    },
+    "revoked-authority": {
+      "shared": {
+        "cost": {
+          "lookups": 1,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "grant -> revoke -> attempted arrival in one sequence; the revocation is ordered before the effect attempt, so G3 fails by a single sequence scan",
+        "detected": "automatic (one ordered scan)",
+        "indistinguishable": false
+      },
+      "scoped": {
+        "cost": {
+          "lookups": 1,
+          "retries": 0,
+          "reconciliations": 1,
+          "extra_records": 0
+        },
+        "view": "revoke in the release log, attempted arrival in the destination log; \"effect after revocation\" is decidable only after merging both logs and comparing causal links",
+        "detected": "needs the cross-log merge",
+        "indistinguishable": false
+      }
+    },
+    "schema-change": {
+      "shared": {
+        "cost": {
+          "lookups": 1,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "v2 form appears at one sequence position; the change point is visible to all readers in the same order; old readers refuse 101 from there on",
+        "detected": "automatic (101 at the change position)",
+        "indistinguishable": false
+      },
+      "scoped": {
+        "cost": {
+          "lookups": 2,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "v2 ack in the destination log, v1 grant in the release log; a reader must negotiate the form per log, and a cross-log reference can dangle on version, not just on presence",
+        "detected": "needs a per-log version check",
+        "indistinguishable": false
+      }
+    },
+    "partial-access": {
+      "shared": {
+        "cost": {
+          "lookups": 1,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "all-or-nothing: a reader with access sees the grant, arrival and ack together; a reader without access sees nothing; there is no per-owner privacy boundary",
+        "detected": "automatic (one boundary)",
+        "indistinguishable": false
+      },
+      "scoped": {
+        "cost": {
+          "lookups": 1,
+          "retries": 0,
+          "reconciliations": 0,
+          "extra_records": 0
+        },
+        "view": "destination-log reader sees arrival + ack, not the grant; the ack is verifiable (it cites an arrival in a held log) but the release cannot be checked; references into unheld logs dangle by access, not by absence",
+        "dangling_refs": 0,
+        "detected": "needs the reader to report which logs it holds",
+        "indistinguishable": false
+      }
+    }
+  },
+  "limits": [
+    "No production Stream log or Assemble service was run.",
+    "Synthetic IDs and hashes; no real artifact was read and no real effect (DB commit, delivery) occurred.",
+    "Coordination costs are counts of lookups, retries, reconciliation queries and extra records in this model, not measured latencies.",
+    "The r3 reader was not run for the topology comparison itself: the 611 duplicate refusal and 101 unknown-key refusal are cited from the recorded r3 evidence (P1 run 20261202T193023618326Z; reader r3, Stream main 0a26d6c, 27/27 vectors, 46 tests).",
+    "This does not choose a topology and does not claim a production deployment."
+  ],
+  "indistinguishable_cases": [
+    "duplicate-delivery"
+  ],
+  "differing_cases": [
+    "causal-cut",
+    "out-of-order-delivery",
+    "coordinator-crash",
+    "unavailable-service",
+    "effect-before-acknowledgement",
+    "replay",
+    "revoked-authority",
+    "schema-change",
+    "partial-access"
+  ]
+}

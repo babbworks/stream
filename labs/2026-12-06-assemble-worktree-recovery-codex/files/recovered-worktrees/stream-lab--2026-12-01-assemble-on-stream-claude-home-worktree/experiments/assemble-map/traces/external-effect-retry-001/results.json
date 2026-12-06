@@ -1,0 +1,21 @@
+{
+  "experiment": "external-effect-retry-001",
+  "status": "synthetic service/provider contract; no Stream verb position assigned",
+  "checks": {
+    "lost_ack_after_external_apply_is_observable_as_uncertain": true,
+    "restart_lookup_recovers_existing_receipt": true,
+    "reconciliation_does_not_reapply_effect": true,
+    "identical_retry_returns_original_receipt": true,
+    "changed_payload_same_key_refused": true,
+    "changed_destination_same_key_refused": true,
+    "provider_without_lookup_or_idempotency_stops_for_manual_reconciliation": true,
+    "weak_provider_effect_not_repeated": true,
+    "no_matrix_coordinate_assigned": true
+  },
+  "limits": [
+    "single-threaded in-memory provider/service model",
+    "does not prove atomic request persistence or concurrent check-and-append",
+    "does not prove any real provider's receipt durability or key semantics",
+    "exactly-once behavior depends on provider lookup or idempotency support"
+  ]
+}

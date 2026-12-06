@@ -1,0 +1,110 @@
+--- a/experiments/v01b-reader/stream01b/kernel.py
++++ b/experiments/v01b-reader/stream01b/kernel.py
+@@ -274,9 +274,12 @@
+             self._ev("segment.open", segment=self.segment)
+         elif kind == "time":
+             try:
+-                self.time = Decimal(f["t"])
++                t = Decimal(f["t"])
+             except Exception:
+                 raise LogError(102, "time anchor not readable", line_no)
++            if self.time is not None and t < self.time:
++                raise LogError(203, "time anchor goes backwards", line_no)
++            self.time = t
+             self._ev("time.anchor", t=str(self.time))
+         elif kind == "bind":
+             try:
+@@ -534,6 +537,8 @@
+         if not g["live"] or g["uses"] == 0:
+             return False
+         v = g.get("valid") or {}
++        if v and self.time is None:
++            return False                    # a window can't be checked without the log's time
+         if self.time is not None:
+             if "from" in v and self.time < Decimal(v["from"]):
+                 return False
+@@ -679,8 +684,8 @@
+                 raise Refusal(601, f"{t.c} and {c} differ in bits a continuation can't change ({d & ~CONTINUATION_BITS:07b})")
+             if d & 16 and not (t.c & 16 and not c & 16):
+                 raise Refusal(601, "settling goes from pending to committed")
+-            if bool(d & 8) != (actor != t.actor):
+-                raise Refusal(601, "O flips exactly when the other party records the continuation")
++            if d & 16 and bool(d & 8) != (actor != t.actor):
++                raise Refusal(601, "a settlement flips O exactly when the other party records it")
+             if d & 16:
+                 if t.kind != "pending" or t.state != "live":
+                     raise Refusal(602, f"#{t.pos} is not an open pending item")
+@@ -778,10 +783,27 @@
+         if rel == "to" and target is not None and link in ("undo", "settle") and target.slots.get("k") != slots.get("k"):
+             raise Refusal(704, "unit differs from the cited entry")
+         used_grant = None
+-        if O == 1 and not (M == 1 and link is None) and link != "other side":
+-            if rel == "may":
+-                res, used_grant = self._holds(actor, slots.get("o"), b.get("k") or [], limit, births)
+-            elif rel == "to":
++        committed = not (M == 1 and link is None)
++        # Granting and revoking need authority over what is granted over, whoever the holder is:
++        # a holder granting to themselves (O = 0) must not bypass the check.
++        if rel == "may" and committed and D == 0:
++            res, used_grant = self._holds(actor, slots.get("o"), b.get("k") or [], limit, births)
++            if res == "none":
++                raise Refusal(705, f"{actor} has no authority over {slots.get('o')}")
++            if res == "exceeds":
++                raise Refusal(707, "this exceeds what the granter holds")
++        if rel == "may" and D == 1 and link == "undo":
++            if not (self._is_root(actor) or target.actor == actor or self._owns(actor, slots.get("o"), births)):
++                raise Refusal(705, "only the granter, the owner or a root may revoke")
++        # Putting even one's own member into someone else's boundary needs that boundary's authority.
++        if rel == "in" and committed and D == 0 and "o" in slots and not self._is_root(actor) \
++                and not self._owns(actor, slots["o"], births):
++            res, g = self._holds(actor, slots["o"], [c], None, births)
++            if res != "ok":
++                raise Refusal(705, f"{actor} has no authority over {slots['o']}")
++            used_grant = used_grant or g
++        if O == 1 and committed and link != "other side" and rel != "may":
++            if rel == "to":
+                 res, used_grant = self._holds(actor, slots["s"], [c], q, births)
+                 if res != "ok":
+                     res, used_grant = self._holds(actor, slots["s"], ["pull"], q, births)
+--- a/experiments/v01b-reader/tests/test_kernel_full.py
++++ b/experiments/v01b-reader/tests/test_kernel_full.py
+@@ -154,6 +154,39 @@
+         self.refused(705, to("book:ops", "book:bob", "5.00", rec="actor:bob"))
+ 
+ 
++class Security(Base):
++    def test_no_self_grant_over_anothers_book(self):
++        self.ok(may("actor:alice", "log:t", ["record"]))
++        self.refused(705, may("actor:alice", "book:ops", [14], rec="actor:alice"))
++
++    def test_no_joining_anothers_boundary(self):
++        self.ok(may("actor:alice", "log:t", ["record"]))
++        self.ok({"R": "in", "D": 0, "M": 0, "phase": "instant", "rec": OWN, "s": "doc-1", "o": "team:core"})
++        self.refused(705, {"R": "in", "D": 0, "M": 0, "phase": "instant", "rec": "actor:alice", "s": "note-9", "o": "team:core"})
++
++    def test_only_granter_owner_or_root_revokes(self):
++        self.ok(may("actor:alice", "log:t", ["record"]))                      # 3
++        self.ok(may("actor:bob", "log:t", ["record"]))                        # 4
++        self.ok(may("actor:bob", "book:ops", [14], m="10.00"))               # 5
++        self.refused(705, may("actor:bob", "book:ops", [14], D=1, cites=5, m="10.00", rec="actor:alice"))
++
++    def test_time_cannot_go_backwards(self):
++        self.log.anchor(500)
++        with self.assertRaises(LogError) as e:
++            self.log.reader()
++        self.assertEqual(e.exception.code, 203)
++
++    def test_window_needs_time(self):
++        with tempfile.TemporaryDirectory() as d:
++            log = LogFile(Path(d) / "n.log")
++            log.init(OWN, log_name="log:n")                                   # no time anchor
++            log.append([to("outside:EUR", "book:ops", "5.00")])
++            log.append([may("actor:alice", "log:n", ["record"])])
++            log.append([may("actor:alice", "book:ops", [14], valid={"until": 9_999_999_999})])
++            res = log.append([to("book:ops", "book:alice", "1.00", rec="actor:alice")])
++            self.assertEqual(res[0].code, 705)
++
++
+ class Batches(Base):
+     def test_all_or_nothing(self):
+         self.ok(to("book:ops", "book:acme", "100.00", batch="x1"), to("book:acme", "book:ops", "40.00", batch="x1"))

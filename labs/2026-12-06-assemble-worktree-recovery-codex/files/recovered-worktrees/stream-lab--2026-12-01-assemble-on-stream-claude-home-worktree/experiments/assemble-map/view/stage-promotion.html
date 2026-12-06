@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genero · Join staging and Store promotion</title>
+<style>
+:root{color-scheme:light;--ink:#172b3a;--muted:#526676;--line:#cbd7df;--paper:#f5f8fa;--blue:#dceefa;--blue-edge:#25688f;--gold:#fff0ce;--gold-edge:#9c6b12;--green:#dcf3e8;--green-edge:#26744a;--violet:#eee8fb;--violet-edge:#674e9a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}main{max-width:1120px;margin:auto;padding:32px 24px 56px}h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.12;margin:0 0 10px}h2{font-size:1.2rem;margin:34px 0 12px}.lede{max-width:800px;color:var(--muted);margin:0 0 22px}.callout{padding:14px 17px;border-left:4px solid var(--gold-edge);background:#fff9eb;border-radius:5px;margin:20px 0 24px}.diagram{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;overflow:auto}.diagram svg{display:block;width:100%;min-width:720px;height:auto}.node{stroke-width:2}.node-label{font:700 16px system-ui,sans-serif;fill:var(--ink)}.node-sub{font:12px system-ui,sans-serif;fill:var(--muted)}.edge{stroke:#667987;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.edge-label{font:12px system-ui,sans-serif;fill:#455d6e}.legend{display:flex;gap:10px;flex-wrap:wrap;margin:13px 2px 0;color:var(--muted);font-size:.88rem}.pill{border-radius:99px;padding:3px 10px;background:#eef3f6}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:white}table{width:100%;border-collapse:collapse;min-width:800px}th,td{text-align:left;padding:11px 13px;vertical-align:top;border-bottom:1px solid #e3eaf0}th{background:#edf3f7;font-size:.85rem;letter-spacing:.02em}tr:last-child td{border-bottom:0}code{font: .88em ui-monospace,SFMono-Regular,monospace}.nature{white-space:nowrap;color:#2c4d63}.kind{font-weight:700}.foot{color:var(--muted);font-size:.91rem;margin-top:16px}.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.links a{color:#185f88}
+</style>
+</head>
+<body><main>
+<h1>One accepted Join, two source-supported paths</h1>
+<p class="lede">Genero’s candidate record calculus keeps optional J1 staging distinct from S1 Store promotion. The 128-position names are labels; each position keeps its full bit-derived nature.</p>
+<div class="callout"><strong>Source finding:</strong> MAKE can promote an accepted Join directly. Its S1 plan is bound to the Store snapshot, ordered Join proposals and exact proposal hashes; it does not consume a staged-bay receipt. If staging occurs first, promotion still needs its own c12 permission.</div>
+<section class="diagram" aria-label="Flow diagram comparing direct promotion with optional staging followed by promotion">
+<svg viewBox="0 0 1000 420" role="img" aria-labelledby="title desc">
+<title id="title">Optional staging and direct promotion paths</title><desc id="desc">An accepted Join proposal can go directly through a scoped promotion grant, Join, and supersede. A separate optional path reviews and stages into a bay, then uses a second grant for the same promotion plan.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#667987"/></marker></defs>
+<rect x="28" y="160" width="190" height="72" rx="12" fill="#edf3f7" stroke="#718795" class="node"/><text x="123" y="190" text-anchor="middle" class="node-label">Accepted Join</text><text x="123" y="212" text-anchor="middle" class="node-sub">exact proposal hash</text>
+<path d="M218 184 C260 184 250 74 300 74" class="edge"/><path d="M218 208 C260 208 250 340 300 340" class="edge"/><text x="233" y="125" class="edge-label">direct S1</text><text x="233" y="280" class="edge-label">optional J1 review/stage</text>
+<rect x="300" y="38" width="190" height="72" rx="12" fill="var(--blue)" stroke="var(--blue-edge)" class="node"/><text x="395" y="68" text-anchor="middle" class="node-label">c12 · GRANT</text><text x="395" y="90" text-anchor="middle" class="node-sub">exact S1 plan + baseline</text>
+<rect x="300" y="302" width="190" height="72" rx="12" fill="var(--gold)" stroke="var(--gold-edge)" class="node"/><text x="395" y="332" text-anchor="middle" class="node-label">c10 + c12</text><text x="395" y="354" text-anchor="middle" class="node-sub">proposal review + J1 grant</text>
+<path d="M490 74 L570 74" class="edge"/><path d="M490 338 L570 338" class="edge"/>
+<rect x="570" y="38" width="160" height="72" rx="12" fill="var(--green)" stroke="var(--green-edge)" class="node"/><text x="650" y="68" text-anchor="middle" class="node-label">c72 · JOIN</text><text x="650" y="90" text-anchor="middle" class="node-sub">Store commit</text>
+<rect x="570" y="302" width="160" height="72" rx="12" fill="var(--gold)" stroke="var(--gold-edge)" class="node"/><text x="650" y="332" text-anchor="middle" class="node-label">c80 · STAGE</text><text x="650" y="354" text-anchor="middle" class="node-sub">isolated bay only</text>
+<rect x="800" y="302" width="170" height="72" rx="12" fill="var(--blue)" stroke="var(--blue-edge)" class="node"/><text x="885" y="332" text-anchor="middle" class="node-label">new c12 grant</text><text x="885" y="354" text-anchor="middle" class="node-sub">S1 is separate</text>
+<path d="M730 338 L800 338" class="edge"/><path d="M885 302 C885 190 770 74 730 74" class="edge"/><text x="780" y="185" class="edge-label">same S1 plan</text>
+<rect x="800" y="38" width="170" height="72" rx="12" fill="var(--violet)" stroke="var(--violet-edge)" class="node"/><text x="885" y="68" text-anchor="middle" class="node-label">c3 · SUPERSEDE</text><text x="885" y="90" text-anchor="middle" class="node-sub">post-commit standing</text>
+<path d="M730 74 L800 74" class="edge"/>
+</svg>
+<div class="legend"><span class="pill">Blue · S1 authority</span><span class="pill">Green · Store effect</span><span class="pill">Gold · optional staging</span><span class="pill">Violet · post-commit standing</span></div>
+</section>
+<h2>Positions keep their bit nature</h2>
+<div class="table-wrap"><table><thead><tr><th>Coordinate</th><th>Candidate name</th><th>F/S/M/O/R/D</th><th>Use here</th></tr></thead><tbody>
+<tr><td>c10</td><td class="kind">ATTEST</td><td class="nature">frame · sign · fact · other · is · into</td><td>Exact proposal review claim</td></tr>
+<tr><td>c12</td><td class="kind">GRANT</td><td class="nature">frame · sign · fact · other · may · into</td><td>Separate, scoped authority for staging or S1 promotion</td></tr>
+<tr><td>c80</td><td class="kind">STAGE</td><td class="nature">world · sign · possible · self · in · into</td><td>Receipt-backed isolated bay; not production membership</td></tr>
+<tr><td>c72</td><td class="kind">JOIN</td><td class="nature">world · sign · fact · other · in · into</td><td>Per-Join Store membership effect</td></tr>
+<tr><td>c3</td><td class="kind">SUPERSEDE</td><td class="nature">frame · sign · fact · self · is · out of</td><td>Standing change after the commit</td></tr>
+</tbody></table></div>
+<p class="foot">Phase is separate from the coordinate; every row here uses proposed <code>instant</code>. Verb names are proposed labels and do not override F/S/M/O/R/D. A future Genero contract may require staging before promotion, but MAKE’s current promotion path does not.</p>
+<nav class="links"><a href="../notes/stage-promotion-composition-001.md">Source-grounded composition note</a><a href="../traces/stage-promotion-composition-001/results.json">Synthetic trace results</a><a href="../traces/stage-promotion-composition-001/records.jsonl">Positioned records</a></nav>
+</main></body></html>

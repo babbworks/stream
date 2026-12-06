@@ -1,0 +1,17 @@
+{
+  "experiment": "join-commit-001",
+  "status": "synthetic test of owner-confirmed composition",
+  "composition": "ATTEST c10 + GRANT c12 scoped to exact proposal and baseline + Join-service baseline check; accepted stage is STAGE c80",
+  "checks": {
+    "attestation_and_scoped_grant_allow_matching_stage": true,
+    "stale_baseline_refused": true,
+    "changed_proposal_hash_refused": true,
+    "no_attestation_refused": true,
+    "no_grant_refused": true,
+    "only_accepted_case_creates_stage_record": true,
+    "stage_does_not_change_production_membership": true,
+    "c10_c12_differ_only_in_relation": true
+  },
+  "outside_scope": "Production promotion remains separate: owner-confirmed GRANT c12 + JOIN c72 + SUPERSEDE c3, with cross-store atomicity as a domain protocol.",
+  "limitations": "Synthetic hashes and service state; no live Join command, concurrent store, cross-store transaction or production promotion."
+}

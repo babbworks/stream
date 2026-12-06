@@ -1,0 +1,7 @@
+{
+  "stale": "stale-baseline",
+  "first": "applied",
+  "retry_after_replay": "replay",
+  "changed_request_same_key": "key-conflict",
+  "limitations": "Sequential prototype; check and append are not atomic across concurrent writers. No authentication, remote provider, receipt-loss simulation or actual Join effect."
+}

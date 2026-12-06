@@ -1,0 +1,33 @@
+{
+  "scope": "synthetic record-form and domain-guard test",
+  "reader_execution": "not run; r3 acknowledges reader is not present in this lab base",
+  "external_effect": "not performed",
+  "accepted_path": true,
+  "refusals": [
+    {
+      "case": "wrong destination",
+      "refused": true,
+      "reason": "destination or artifact differs from grant"
+    },
+    {
+      "case": "tampered artifact hash",
+      "refused": true,
+      "reason": "arrival hash differs from authorized artifact"
+    },
+    {
+      "case": "wrong request id",
+      "refused": true,
+      "reason": "arrival request id differs from grant"
+    },
+    {
+      "case": "acknowledges wrong record",
+      "refused": true,
+      "reason": "acknowledgement must cite the arrival record"
+    }
+  ],
+  "limits": [
+    "The harness asserts domain guards; it does not prove kernel enforcement.",
+    "The r3 reader must validate acknowledges=[2] against the accepted log.",
+    "A-089 still needs a domain definition for what counts as delivery and a valid receipt."
+  ]
+}

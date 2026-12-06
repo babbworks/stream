@@ -1,0 +1,130 @@
+{
+  "experiment": "sign-substance-earning-001",
+  "source_basis": [
+    "published 128 candidate table: c96 ACT and c64 CAPTURE",
+    "MAKE f670eb4: regional-routing.md, regional_route.py, pipeline.py",
+    "Mach current c8f1e90: lib/mach_exec.py exec_ai and continue_prompt_run",
+    "run-digest-attribution-001.md: receive does not reconcile provider activity to artifact"
+  ],
+  "contrast": {
+    "c96": {
+      "candidate": "ACT",
+      "nature": {
+        "F": "world",
+        "S": "substance",
+        "M": "fact",
+        "O": "self",
+        "R": "in",
+        "D": "into"
+      }
+    },
+    "c64": {
+      "candidate": "CAPTURE",
+      "nature": {
+        "F": "world",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": "in",
+        "D": "into"
+      }
+    },
+    "changed_axis": "S only"
+  },
+  "cases": {
+    "failed_invocation": {
+      "provider_invoked": true,
+      "provider_exit": 1,
+      "return_hash_verified": false,
+      "records": [
+        {
+          "label": "provider work attempted",
+          "coordinate": 96,
+          "candidate": "ACT",
+          "nature": {
+            "F": "world",
+            "S": "substance",
+            "M": "fact",
+            "O": "self",
+            "R": "in",
+            "D": "into"
+          },
+          "subject": "run:regional-1:attempt-1",
+          "dispatch": "dispatch:regional-1"
+        }
+      ],
+      "receipt": null
+    },
+    "verified_but_unattributed_arrival": {
+      "provider_invoked": null,
+      "provider_exit": null,
+      "return_hash_verified": true,
+      "records": [],
+      "receipt": {
+        "label": "verified returned artifact",
+        "coordinate": 64,
+        "candidate": "CAPTURE",
+        "nature": {
+          "F": "world",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "in",
+          "D": "into"
+        },
+        "subject": "artifact:regional-1",
+        "dispatch": "dispatch:regional-1",
+        "artifact_hash": "sha256:verified-return"
+      }
+    },
+    "successful_correlated_return": {
+      "provider_invoked": true,
+      "provider_exit": 0,
+      "return_hash_verified": true,
+      "records": [
+        {
+          "label": "provider work",
+          "coordinate": 96,
+          "candidate": "ACT",
+          "nature": {
+            "F": "world",
+            "S": "substance",
+            "M": "fact",
+            "O": "self",
+            "R": "in",
+            "D": "into"
+          },
+          "subject": "run:regional-1:attempt-1",
+          "dispatch": "dispatch:regional-1"
+        }
+      ],
+      "receipt": {
+        "label": "verified returned artifact",
+        "coordinate": 64,
+        "candidate": "CAPTURE",
+        "nature": {
+          "F": "world",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "in",
+          "D": "into"
+        },
+        "subject": "artifact:regional-1",
+        "dispatch": "dispatch:regional-1",
+        "artifact_hash": "sha256:verified-return"
+      },
+      "service_binding": {
+        "run": "run:regional-1:attempt-1",
+        "dispatch": "dispatch:regional-1",
+        "artifact": "artifact:regional-1",
+        "artifact_hash": "sha256:verified-return"
+      }
+    }
+  },
+  "limits": [
+    "This is a synthetic candidate contract, not an implemented 128-position Reader or live integration.",
+    "The O=self owner mapping for c96 remains open; no production c96 mapping is adopted.",
+    "Service identity, hash equality, and the work-to-artifact edge must be checked outside these coordinates."
+  ]
+}

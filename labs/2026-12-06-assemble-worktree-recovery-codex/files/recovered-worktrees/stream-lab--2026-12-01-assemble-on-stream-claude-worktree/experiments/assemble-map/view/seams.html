@@ -1,0 +1,86 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assemble seams and Stream verbs</title><style>body{margin:0;background:#f4f3ed;color:#192b34;font:16px/1.55 system-ui,sans-serif}header{background:#163b3a;color:white;padding:30px max(24px,calc((100vw - 1200px)/2))}a{color:#a7dec4}main{max-width:1200px;margin:auto;padding:24px}h1,h2{font-family:Georgia,serif}table{border-collapse:collapse;background:white;width:100%;font-size:14px}th,td{text-align:left;vertical-align:top;padding:12px;border:1px solid #d8e0db}th{background:#eaf1ec}td:first-child{font-weight:bold;color:#12675f}code{overflow-wrap:anywhere}.wrap{overflow-x:auto}</style></head><body><header><a href="./">← Architecture map</a> · <a href="matrix.html">128-position matrix</a> · <a href="crosswalk.html">Assemble event crosswalk</a> · <a href="crosswalk.html">Event-by-event crosswalk</a></header><main><div class="wrap"><h1>Assemble seam relationships in Stream</h1>
+<p>Working comparison, not an adopted Verb Pack. The earlier 64-verb list in <code>design/stream/verbs-and-phases.md</code> belongs to the earlier Rust verb/phase system. The proposed names for 128 positions in <code>labs/2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-127.html</code> are a proposed naming pass over a different coordinate model; its labels and F/S/O interpretation are under discussion. Reader r2's derived coordinates are implementation results and must not automatically be assigned the proposed table's names. Neither list is a complete domain contract.</p>
+<p>For this study, the owner has directed us to use the 128 proposed names as the primary vocabulary and the 64 as historical comparisons. This selects the direction of the study; it does not by itself change a Stream version or approve a pack. Each proposed name retains its full coordinate: <code>c = 64F + 32S + 16M + 8O + 2R + D</code>, corresponding in this naming pass to frame/world, sign/substance, fact/possible, self/other, relation and direction. Phase is separate. <code>experiments/assemble-map/traces/positions-128.csv</code> preserves all 128 names, coordinate dimensions and proposed meanings for inspection. A position is a combination of header types; its proposed name is only a shorthand. See the matrix for the full coordinate grid.</p>
+<table>
+<thead>
+<tr>
+<th>Seam</th>
+<th>Assemble act</th>
+<th>64-verb candidate</th>
+<th>128-table candidate</th>
+<th>What must be demonstrated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intent → preparation</td>
+<td>Capture original question</td>
+<td>CAPTURE, CREATE</td>
+<td>CAPTURE c64 or CREATE c2, depending on whether capture or registration</td>
+<td>Distinguish bytes, native identity and revisions; do not equate both events.</td>
+</tr>
+<tr>
+<td>Question → review</td>
+<td>Approve exact wording</td>
+<td>INSPECT, ATTEST, COMMIT candidates</td>
+<td>INSPECT c106 and ATTEST c10 candidates; approval needs separate interpretation</td>
+<td>Reviewer identity, exact hash and scope; candidate labels alone do not establish approval.</td>
+</tr>
+<tr>
+<td>Bundle → Dispatch</td>
+<td>Freeze reviewed composition</td>
+<td>BIND, COMMIT, CREATE candidates</td>
+<td>CREATE c2; STAGE c80 describes a trial, not necessarily freezing</td>
+<td>Exact bindings, immutable snapshot, separate execution authorization.</td>
+</tr>
+<tr>
+<td>Dispatch → worker</td>
+<td>Assign bounded work</td>
+<td>ASSIGN; SEND for transport</td>
+<td>ASSIGN c124 candidate; SEND c79 describes a quantity leaving a boundary</td>
+<td>Separate assignment, grant, transport and execution; do not treat copied artifacts as conserved quantities without a justified unit.</td>
+</tr>
+<tr>
+<td>Worker → digest</td>
+<td>Receive sealed evidence</td>
+<td>RECEIVE, VERIFY, REPORT</td>
+<td>INSPECT c106, ATTEST c10 candidates; RECEIVE c78 is quantity-specific</td>
+<td>Verify bytes, declared schema and attribution; distinguish receipt from truth and approval.</td>
+</tr>
+<tr>
+<td>Digest → Join</td>
+<td>Accept digest and approve exact change</td>
+<td>INSPECT, ATTEST, COMMIT candidates</td>
+<td>No automatic ACCEPT match: c6 and c110 explicitly concern quantities; c107 REJECT concerns a property</td>
+<td>Independent package and record decisions; bind proposal and current baseline atomically.</td>
+</tr>
+<tr>
+<td>Join → Bay / store</td>
+<td>Stage, then promote</td>
+<td>OPEN, BIND, COMMIT candidates</td>
+<td>STAGE c80 is a candidate for trial placement, not production promotion</td>
+<td>Isolation, baseline check, exact writes and recovery; staging must not silently promote.</td>
+</tr>
+<tr>
+<td>Publish → destination</td>
+<td>Build draft, release and deliver</td>
+<td>CREATE, GRANT, SEND, ACK candidates</td>
+<td>SEND c79 and ACCEPT c6/c110 specify quantities and cannot be applied to artifact copies by name alone</td>
+<td>Separate built artifact, owner release, external delivery, acknowledgement and uncertain outcomes.</td>
+</tr>
+<tr>
+<td>Request → external effect</td>
+<td>Retry after lost acknowledgement</td>
+<td>SEND / ACK candidates</td>
+<td>No safe alias from verb name alone</td>
+<td>Stable request identity, provider-side idempotence when available, retained receipts and reconciliation.</td>
+</tr>
+</tbody>
+</table>
+<h2>Persistent seam experiment</h2>
+<p><code>experiments/assemble-map/traces/seams-002/assemble-seams.log</code> is a real, persistent <strong>synthetic r2 log</strong>, with its policy pack and <code>results.json</code>. It records a stale Join decision, a worker attempt to enact a decision, the worker's reported claim and a repeated budget effect. A successful run observed: stale-baseline assertion accepted; worker enactment refused (705) when the owner had created the decision; worker report accepted as an observation; and repeated transfer applied twice (100 → 80). These are reader behaviors, not a production test of Assemble or a Verb Pack implementation.</p>
+<p>The first preserved attempt in <code>seams-001/</code> failed its assertion: the decision object did not exist before the worker wrote it, allowing the worker to create it. That exposed an ownership/birth seam and was fixed for the second run by first recording the owner-created decision. Neither run authenticates real identities or checks real artifact hashes. The failed test also changed lab files, which the lab test wrapper correctly reported; this is an experiment output, not a passing recorded test.</p>
+<p><code>gateway-001/assemble-gateway.log</code> holds a second synthetic experiment. A small sequential interpreter replays the current baseline and receipt, rejects a stale request, records one internal effect, recognizes an identical retry, and rejects changed content under the same key. This is an executable sketch of domain checks, not an implementation of the proposed 128 named positions or a production gateway: check and append are not atomic across writers, and there is no real identity, remote effect or lost acknowledgement. </p>
+<h2>Pack hypothesis</h2>
+<p>A future Assemble Verb Pack could define domain action names such as <code>review-question</code>, <code>freeze-dispatch</code> and <code>approve-join</code> as <strong>typed compositions</strong>, not merely aliases: declare underlying relation/position and phase, required operands and evidence, scope, authority, exact hashes, allowed transitions and idempotence. Only use a synonym when it preserves the proposed position's semantics; if it does not, split the action, propose another interpretation, or record a gap. A label cannot add enforcement to the kernel by itself. The coordinates and domain semantics need explicit review before a pack can be built or claimed to run.</p>
+<p>Next experiments should put question/bundle revision changes, Join baseline changes, loss of acknowledgement, immutable artifact hashes and actual scoped grants through an explicit candidate interpreter, then compare a shared log with linked service logs. The <a href="matrix.html">128-position matrix</a> shows the combinations; the <a href="crosswalk.html">event-by-event crosswalk</a> annotates candidate cells and explicit gaps.</p></div></main></body></html>

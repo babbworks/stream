@@ -1,0 +1,128 @@
+{
+  "experiment": "stage-operand-mutations-001",
+  "reader": "local Stream v0.1b Python reference Reader",
+  "cases": [
+    {
+      "name": "valid-c80",
+      "grant": {
+        "coordinate": 12,
+        "actions": [
+          64,
+          80
+        ],
+        "boundary": "boundary:stage-proposal-1-baseline-1"
+      },
+      "record": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 8,
+        "c": 80
+      },
+      "record_kind": "pending",
+      "subject": "thing:proposal-1",
+      "target_boundary": "boundary:stage-proposal-1-baseline-1",
+      "membership_locations": [],
+      "membership_present": false
+    },
+    {
+      "name": "wrong-grant-action",
+      "grant": {
+        "coordinate": 12,
+        "actions": [
+          10
+        ],
+        "boundary": "boundary:stage-proposal-1-baseline-1"
+      },
+      "record": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 8,
+        "c": 80
+      },
+      "record_kind": "pending",
+      "subject": "thing:proposal-1",
+      "target_boundary": "boundary:stage-proposal-1-baseline-1",
+      "membership_locations": [],
+      "membership_present": false
+    },
+    {
+      "name": "wrong-proposal",
+      "grant": {
+        "coordinate": 12,
+        "actions": [
+          64,
+          80
+        ],
+        "boundary": "boundary:stage-proposal-1-baseline-1"
+      },
+      "record": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 8,
+        "c": 80
+      },
+      "record_kind": "pending",
+      "subject": "thing:proposal-2",
+      "target_boundary": "boundary:stage-proposal-1-baseline-1",
+      "membership_locations": [],
+      "membership_present": false
+    },
+    {
+      "name": "wrong-baseline-boundary",
+      "grant": {
+        "coordinate": 12,
+        "actions": [
+          64,
+          80
+        ],
+        "boundary": "boundary:stage-proposal-1-baseline-1"
+      },
+      "record": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 8,
+        "c": 80
+      },
+      "record_kind": "pending",
+      "subject": "thing:proposal-1",
+      "target_boundary": "boundary:stage-proposal-1-baseline-2",
+      "membership_locations": [],
+      "membership_present": false
+    },
+    {
+      "name": "fact-c64-substitution",
+      "grant": {
+        "coordinate": 12,
+        "actions": [
+          64,
+          80
+        ],
+        "boundary": "boundary:stage-proposal-1-baseline-1"
+      },
+      "record": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 8,
+        "c": 64
+      },
+      "record_kind": "establishment",
+      "subject": "thing:proposal-1",
+      "target_boundary": "boundary:stage-proposal-1-baseline-1",
+      "membership_locations": [
+        "obs"
+      ],
+      "membership_present": true
+    }
+  ],
+  "finding": "The Reader accepts c80 with an action-mismatched live grant, a different proposal subject, and a different baseline boundary; each stays pending. Changing only M to c64 is accepted as factual membership and updates the observation projection.",
+  "limits": [
+    "Synthetic identities and boundaries; no MAKE Join command or Pack ran.",
+    "This records Reader acceptance and projection, not permission to stage.",
+    "All non-M mutations retain c80 world/sign/possible/self/in/into; the c64 case changes only M to fact."
+  ]
+}

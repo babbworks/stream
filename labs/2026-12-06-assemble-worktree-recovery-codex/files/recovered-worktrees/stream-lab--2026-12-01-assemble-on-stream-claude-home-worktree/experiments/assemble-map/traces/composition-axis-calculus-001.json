@@ -1,0 +1,188 @@
+{
+  "experiment": "composition-axis-calculus-001",
+  "source": "positions-128.csv and assemble-128-compositions.csv",
+  "contrasts": [
+    {
+      "context": "Q2/J1",
+      "left": {
+        "coordinate": 10,
+        "candidate": "ATTEST",
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      "right": {
+        "coordinate": 12,
+        "candidate": "GRANT",
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "may",
+          "D": "into"
+        }
+      },
+      "changed_axes": [
+        "R"
+      ],
+      "changed_axis_names": [
+        "relation"
+      ],
+      "interpretation": "review claim paired with a scoped permission"
+    },
+    {
+      "context": "B1",
+      "left": {
+        "coordinate": 2,
+        "candidate": "CREATE",
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      "right": {
+        "coordinate": 3,
+        "candidate": "SUPERSEDE",
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "out of"
+        }
+      },
+      "changed_axes": [
+        "D"
+      ],
+      "changed_axis_names": [
+        "into/out-of"
+      ],
+      "interpretation": "new bundle identity paired with old-standing withdrawal"
+    },
+    {
+      "context": "B1 ↔ S1",
+      "left": {
+        "coordinate": 8,
+        "candidate": "ADMIT",
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "in",
+          "D": "into"
+        }
+      },
+      "right": {
+        "coordinate": 12,
+        "candidate": "GRANT",
+        "nature": {
+          "F": "frame",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "may",
+          "D": "into"
+        }
+      },
+      "changed_axes": [
+        "R"
+      ],
+      "changed_axis_names": [
+        "relation"
+      ],
+      "interpretation": "bundle membership compared with execution/promotion permission"
+    },
+    {
+      "context": "D1/P1 ↔ S1",
+      "left": {
+        "coordinate": 64,
+        "candidate": "CAPTURE",
+        "nature": {
+          "F": "world",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "in",
+          "D": "into"
+        }
+      },
+      "right": {
+        "coordinate": 72,
+        "candidate": "JOIN",
+        "nature": {
+          "F": "world",
+          "S": "sign",
+          "M": "fact",
+          "O": "other",
+          "R": "in",
+          "D": "into"
+        }
+      },
+      "changed_axes": [
+        "O"
+      ],
+      "changed_axis_names": [
+        "self/other"
+      ],
+      "interpretation": "self-side arrival compared with other-side Store membership"
+    },
+    {
+      "context": "Digest candidate",
+      "left": {
+        "coordinate": 64,
+        "candidate": "CAPTURE",
+        "nature": {
+          "F": "world",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "in",
+          "D": "into"
+        }
+      },
+      "right": {
+        "coordinate": 66,
+        "candidate": "JOURNAL",
+        "nature": {
+          "F": "world",
+          "S": "sign",
+          "M": "fact",
+          "O": "self",
+          "R": "is",
+          "D": "into"
+        }
+      },
+      "changed_axes": [
+        "R"
+      ],
+      "changed_axis_names": [
+        "relation"
+      ],
+      "interpretation": "captured arrival compared with MAKE-authored journal fact"
+    }
+  ],
+  "findings": [
+    "c10/c12 differs only on R: assertion and permission are distinct relation slots.",
+    "c2/c3 differs only on D: establishment and withdrawal point in opposite directions.",
+    "c8/c12 differs only on R: membership does not encode permission.",
+    "c64/c72 differs only on O: arrival and Store membership reverse self/other orientation.",
+    "c64/c66 differs only on R: arrival and a service-authored property claim are distinct relations."
+  ],
+  "limits": [
+    "A coordinate contrast does not make either entry the input or output of the other.",
+    "Composition validity still requires typed subjects, evidence, authority, hashes, and service guards.",
+    "Candidate verb names and earning rules remain proposals; phase remains separate from F/S/M/O/R/D."
+  ]
+}

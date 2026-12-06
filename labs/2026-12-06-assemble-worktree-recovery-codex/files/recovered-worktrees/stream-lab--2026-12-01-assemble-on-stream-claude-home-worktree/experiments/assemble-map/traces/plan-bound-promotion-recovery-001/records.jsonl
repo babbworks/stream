@@ -1,0 +1,25 @@
+STREAM/1 kernel=sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708
+AGAAA {"genesis":{"clock":"system","log":"boundary:genero-plan-recovery","policy":"sha256:fdf6235879d7e60b4f8a3053140fe45b8cff4b17c37bf26a8cb9603f4b95fc43","roots":["principal:reviewer"],"seed":"sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708","time-unit":"1s","tz":"UTC"},"rec":"principal:reviewer"}
+DHwAA {"for":"principal:reviewer","k":["record"],"o":"boundary:genero-plan-recovery","rec":"principal:reviewer","s":"service:genero-adapter"}
+DHwAA {"for":"principal:reviewer","k":["record"],"o":"principal:reviewer","rec":"principal:reviewer","s":"service:genero-adapter"}
+DHwAA {"for":"principal:reviewer","k":["record"],"o":"boundary:genero-plan-recovery","rec":"principal:reviewer","s":"service:plan-builder"}
+DHwAA {"for":"principal:reviewer","k":["record"],"o":"boundary:genero-plan-recovery","rec":"principal:reviewer","s":"service:store"}
+DHwAA {"for":"principal:reviewer","k":["record"],"o":"service:store","rec":"principal:reviewer","s":"service:genero-adapter"}
+DHwAA {"for":"principal:reviewer","k":["record"],"o":"boundary:genero-plan-recovery","rec":"principal:reviewer","s":"service:join"}
+An4AA {"k":"kind:sha256","m":"sha256:ca265faf61e9cb28862bc281c7f20eec31937764d05569b73918b5a756e88f20","o":"thing:proposal-hash","rec":"service:join","s":"join:JN-0401"}
+An4AA {"k":"kind:sha256","m":"sha256:79ab2da7c4ced831492c30e6bcf74a893b305b651a3cbaff0877daa79bde3e1f","o":"thing:proposal-hash","rec":"service:join","s":"join:JN-0402"}
+An4AA {"for":"service:store","k":"kind:sha256","m":"sha256:6bf0a291ffaf91b2a8bd03e5cf2542222f1db7049346e98f7c8a81003e7b8316","o":"thing:current-promotion","rec":"service:genero-adapter","s":"thing:store-standing"}
+An4AA {"k":"kind:sha256","m":"sha256:55624f5cd0a12b7becc5fe404b2f895ade67ff9824e8c0320d4a1075eeb5261e","o":"thing:plan-sha256","rec":"service:plan-builder","s":"thing:promotion-plan-55624f5cd0a12b7becc5fe404b2f895ade67ff9824e8c0320d4a1075eeb5261e"}
+Cn4AA {"batch":"review:sha256:55624f5cd0a12b7becc5fe404b2f895ade67ff9824e8c0320d4a1075eeb5261e","cites":11,"for":"principal:reviewer","k":"kind:sha256","m":"sha256:55624f5cd0a12b7becc5fe404b2f895ade67ff9824e8c0320d4a1075eeb5261e","o":"thing:plan-sha256","rec":"service:genero-adapter","s":"thing:promotion-plan-55624f5cd0a12b7becc5fe404b2f895ade67ff9824e8c0320d4a1075eeb5261e"}
+DHwAA {"batch":"review:sha256:55624f5cd0a12b7becc5fe404b2f895ade67ff9824e8c0320d4a1075eeb5261e","for":"principal:reviewer","k":[72],"o":"boundary:store-production","rec":"service:genero-adapter","s":"service:store","uses":2}
+SHwAA {"batch":"effect:JN-0401","ev":{"under":[13]},"for":"service:store","k":"kind:join","o":"boundary:store-production","rec":"service:genero-adapter","s":"join:JN-0401","src":"service:store"}
+A34AA {"batch":"effect:JN-0401","cites":10,"for":"service:store","k":"kind:sha256","m":"sha256:6bf0a291ffaf91b2a8bd03e5cf2542222f1db7049346e98f7c8a81003e7b8316","o":"thing:current-promotion","rec":"service:genero-adapter","s":"thing:store-standing"}
+An4AA {"batch":"effect:JN-0401","for":"service:store","k":"kind:sha256","m":"sha256:b0d6f88f44e1afa6357bde2dbf1178cda9e0e551fbc51612f9233dd87db5f9f5","o":"thing:current-promotion","rec":"service:genero-adapter","s":"thing:store-standing"}
+DXwAA {"cites":13,"for":"principal:reviewer","k":[72],"o":"boundary:store-production","rec":"service:genero-adapter","s":"service:store"}
+STREAM/1 refused pos=18 digest=3bddea7074e5a155ae3fdf2023264392af6db1143b556fc1148ba186dd23dae3 code=610
+An4AA {"k":"kind:sha256","m":"sha256:d251518f8590ab36ae213e26579b74b13e9cc1751e8e9ce68dfb74392f104900","o":"thing:plan-sha256","rec":"service:plan-builder","s":"thing:promotion-plan-d251518f8590ab36ae213e26579b74b13e9cc1751e8e9ce68dfb74392f104900"}
+Cn4AA {"batch":"review:sha256:d251518f8590ab36ae213e26579b74b13e9cc1751e8e9ce68dfb74392f104900","cites":19,"for":"principal:reviewer","k":"kind:sha256","m":"sha256:d251518f8590ab36ae213e26579b74b13e9cc1751e8e9ce68dfb74392f104900","o":"thing:plan-sha256","rec":"service:genero-adapter","s":"thing:promotion-plan-d251518f8590ab36ae213e26579b74b13e9cc1751e8e9ce68dfb74392f104900"}
+DHwAA {"batch":"review:sha256:d251518f8590ab36ae213e26579b74b13e9cc1751e8e9ce68dfb74392f104900","for":"principal:reviewer","k":[72],"o":"boundary:store-production","rec":"service:genero-adapter","s":"service:store","uses":1}
+SHwAA {"batch":"effect:JN-0402","ev":{"under":[21]},"for":"service:store","k":"kind:join","o":"boundary:store-production","rec":"service:genero-adapter","s":"join:JN-0402","src":"service:store"}
+A34AA {"batch":"effect:JN-0402","cites":16,"for":"service:store","k":"kind:sha256","m":"sha256:b0d6f88f44e1afa6357bde2dbf1178cda9e0e551fbc51612f9233dd87db5f9f5","o":"thing:current-promotion","rec":"service:genero-adapter","s":"thing:store-standing"}
+An4AA {"batch":"effect:JN-0402","for":"service:store","k":"kind:sha256","m":"sha256:73d6bfaca2961929176b17a35fcc3c2c8461d3d536fd0e8fbbd94bdac7d20074","o":"thing:current-promotion","rec":"service:genero-adapter","s":"thing:store-standing"}

@@ -1,0 +1,20 @@
+{
+  "id": "2026-12-06-local-worktree-recovery-codex",
+  "title": "Local worktree recovery",
+  "question": "Which uncommitted lab and experiment worktree artifacts can be preserved on main with complete provenance, without implying adoption into the canonical Stream design or implementation?",
+  "author": "codex",
+  "created": "2026-12-06",
+  "kind": "changes",
+  "base": {
+    "commit": "fd397901e3c7e75f5221e66b6798571e46333c1e",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:notes/recovery-overview.md",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}

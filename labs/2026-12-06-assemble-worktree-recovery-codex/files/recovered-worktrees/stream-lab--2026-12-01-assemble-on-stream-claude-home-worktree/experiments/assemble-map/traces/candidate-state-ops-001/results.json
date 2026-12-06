@@ -1,0 +1,29 @@
+{
+  "experiment": "candidate-state-ops-001",
+  "status": "candidate domain contract; no current Stream or Assemble service executed",
+  "position_pair": {
+    "CREATE": 2,
+    "SUPERSEDE": 3,
+    "single_changed_coordinate": "D: into \u2192 out of"
+  },
+  "checks": {
+    "amend_is_c2_create_plus_c3_supersede": true,
+    "old_record_retained_and_successor_current": true,
+    "one_property_standing_after_amend": true,
+    "create_for_a_new_property_succeeds": true,
+    "create_competing_current_property_refused": true,
+    "injected_between_operations_leaves_no_partial_group": true,
+    "missing_old_claim_refused": true,
+    "subject_property_mismatch_refused": true,
+    "duplicate_replacement_identity_refused": true,
+    "withdraw_without_successor_retains_history": true,
+    "amend_projection_replays_identically": true,
+    "withdrawal_projection_replays_identically": true
+  },
+  "open_contracts": [
+    "c3 SUPERSEDE versus WITHDRAW naming for no-successor case",
+    "atomicity boundary for c2+c3 batch; harness does not prove kernel storage atomicity",
+    "phase assignment remains separate and unspecified",
+    "idempotent retry and changed-payload conflict remain separate X1 contract work"
+  ]
+}
