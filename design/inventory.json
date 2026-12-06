@@ -16,13 +16,6 @@
       "disposition": null
     },
     {
-      "path": "CLAUDE.md",
-      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
-      "status": "unreviewed",
-      "posts": [],
-      "disposition": null
-    },
-    {
       "path": "Cargo.lock",
       "sha256": "b1f2783c560d4390145f2ac2be16979f71292ca0e1a14e2da27715745c0e156d",
       "status": "unreviewed",
@@ -37,8 +30,8 @@
       "disposition": null
     },
     {
-      "path": "README.md",
-      "sha256": "8726756b5ac3a66e04f04c8b7079f9bf573b28fbdb56fd0ce8e46362d1f9171b",
+      "path": "CLAUDE.md",
+      "sha256": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -234,36 +227,6 @@
         }
       ],
       "disposition": null
-    },
-    {
-      "path": "docs/creation/HANDOVER.md",
-      "sha256": "d409ac9ee0f1c4d5b66e51b7b6fec9cb8cd7f9df58fb2ba0b61e15386a1a148d",
-      "status": "classified-not-published",
-      "posts": [],
-      "disposition": {
-        "action": "hold",
-        "reason": "Contains historical operational instructions or links described as private; use an appropriately sourced adaptation if needed."
-      }
-    },
-    {
-      "path": "docs/creation/LINEAGE.md",
-      "sha256": "576348a3bb321d7f50ccd4519388bc744fe8d7d2a128e649dfbaf25224dabb30",
-      "status": "classified-not-published",
-      "posts": [],
-      "disposition": {
-        "action": "link-only",
-        "reason": "Repository navigation or maintained register; link from relevant notes."
-      }
-    },
-    {
-      "path": "docs/creation/README.md",
-      "sha256": "261c58fa9304f5c2be4ea6a5f086b04609be27e53a7d5f2686886210fd3a47cd",
-      "status": "classified-not-published",
-      "posts": [],
-      "disposition": {
-        "action": "link-only",
-        "reason": "Repository navigation or maintained register; link from relevant notes."
-      }
     },
     {
       "path": "docs/creation/analysis/01-origin.md",
@@ -480,6 +443,26 @@
       }
     },
     {
+      "path": "docs/creation/HANDOVER.md",
+      "sha256": "d409ac9ee0f1c4d5b66e51b7b6fec9cb8cd7f9df58fb2ba0b61e15386a1a148d",
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "hold",
+        "reason": "Contains historical operational instructions or links described as private; use an appropriately sourced adaptation if needed."
+      }
+    },
+    {
+      "path": "docs/creation/LINEAGE.md",
+      "sha256": "576348a3bb321d7f50ccd4519388bc744fe8d7d2a128e649dfbaf25224dabb30",
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
+    },
+    {
       "path": "docs/creation/lineage/lineage.json",
       "sha256": "72555ef0ce6296334c4ed92909ec031f98e956c6b54aca5b1b95be0bd9376c54",
       "status": "classified-not-published",
@@ -522,16 +505,6 @@
         }
       ],
       "disposition": null
-    },
-    {
-      "path": "docs/creation/process/README.md",
-      "sha256": "a73d47572dadeed5d208c6d6799b035ec5ef04b33c36dcaa282bae97a5f84a1f",
-      "status": "classified-not-published",
-      "posts": [],
-      "disposition": {
-        "action": "link-only",
-        "reason": "Repository navigation or maintained register; link from relevant notes."
-      }
     },
     {
       "path": "docs/creation/process/probes/Cargo.lock",
@@ -584,6 +557,16 @@
       }
     },
     {
+      "path": "docs/creation/process/README.md",
+      "sha256": "a73d47572dadeed5d208c6d6799b035ec5ef04b33c36dcaa282bae97a5f84a1f",
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
+    },
+    {
       "path": "docs/creation/process/seed-workbook.md",
       "sha256": "1e624df6488f9a430e5c4b5c2d6e7e88e86fda3c7aff6f634083e9b72ac9603c",
       "status": "published",
@@ -594,6 +577,16 @@
         }
       ],
       "disposition": null
+    },
+    {
+      "path": "docs/creation/README.md",
+      "sha256": "261c58fa9304f5c2be4ea6a5f086b04609be27e53a7d5f2686886210fd3a47cd",
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
+      }
     },
     {
       "path": "docs/creation/review/01-structured-reading.md",
@@ -953,13 +946,6 @@
       }
     },
     {
-      "path": "docs/labs/README.md",
-      "sha256": "9aedf8f10f1f9b6be8ffcb2dff70d18c6766c3e3d3e603ebe6cb7a6e7064ce98",
-      "status": "deferred-labs",
-      "posts": [],
-      "disposition": null
-    },
-    {
       "path": "docs/labs/lab-pages/2026-11-29-unfolding-kernel-muse.html",
       "sha256": "fc4dc94fcc48aee939798dbc612399caa7453f4a06bb5bde11d8c60a9db1adb5",
       "status": "deferred-labs",
@@ -976,6 +962,13 @@
     {
       "path": "docs/labs/lab-pages/index.html",
       "sha256": "562eef6be3ef09f96e87cb3e1650771d5f99a157063211009b27ced0af418cb2",
+      "status": "deferred-labs",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/labs/README.md",
+      "sha256": "9aedf8f10f1f9b6be8ffcb2dff70d18c6766c3e3d3e603ebe6cb7a6e7064ce98",
       "status": "deferred-labs",
       "posts": [],
       "disposition": null
@@ -1093,6 +1086,26 @@
       "disposition": null
     },
     {
+      "path": "docs/lenses/bundy/technical-overview.md",
+      "sha256": "4092b2d9800616b9f842ff291b01dde7d12e24829a6d2c00d549c6cad2b72959",
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "publish-verbatim",
+        "reason": "Reader-facing technical synthesis for Bundy; intended for verbatim Telegraph publication while retaining its exploratory status."
+      }
+    },
+    {
+      "path": "docs/lenses/bundy/vision.md",
+      "sha256": "aac35863effceb39915179048079b8175025688a47c3270f3b46a388b2195b6f",
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Exploratory white paper linked from the Stream start page; its source Markdown remains the canonical text."
+      }
+    },
+    {
       "path": "docs/loom/LOOM-DESIGN-v0.1.md",
       "sha256": "bf8fd2d58828921bf73f3ae64a6e077344fa4acf91c29702a30f1ca776dc8dab",
       "status": "adapted",
@@ -1120,16 +1133,6 @@
       }
     },
     {
-      "path": "docs/overview/README.md",
-      "sha256": "4c4934db51745e5593acbcb96630c549804ab04f91fbf5624d00fdef0c59e4f3",
-      "status": "classified-not-published",
-      "posts": [],
-      "disposition": {
-        "action": "link-only",
-        "reason": "Repository navigation or maintained register; link from relevant notes."
-      }
-    },
-    {
       "path": "docs/overview/current-design-vision.md",
       "sha256": "6539f6d93430bca7411816b6010194649c4b37c3dbe8b92c5acb8f3fb238afdc",
       "status": "published",
@@ -1149,16 +1152,6 @@
       }
     },
     {
-      "path": "docs/overview/interface/README.md",
-      "sha256": "c6b299bb4f55589e34dce57b069f2efc4cd8f1e38c60d7a2fde1f798dea5c4c1",
-      "status": "classified-not-published",
-      "posts": [],
-      "disposition": {
-        "action": "link-only",
-        "reason": "Repository navigation or maintained register; link from relevant notes."
-      }
-    },
-    {
       "path": "docs/overview/interface/now-agent-operator.dc.html",
       "sha256": "44fb9da1b6fb2fd9b8404b8a71be71825997a799857d31d9b4665406219a4308",
       "status": "classified-not-published",
@@ -1166,6 +1159,16 @@
       "disposition": {
         "action": "link-only",
         "reason": "Interactive HTML or Mermaid diagrams need a suitable reader instead of lossy Telegraph conversion."
+      }
+    },
+    {
+      "path": "docs/overview/interface/README.md",
+      "sha256": "c6b299bb4f55589e34dce57b069f2efc4cd8f1e38c60d7a2fde1f798dea5c4c1",
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
       }
     },
     {
@@ -1191,6 +1194,16 @@
       "disposition": {
         "action": "publish-verbatim",
         "reason": "Reader-facing dated design or format document; preserve its original status."
+      }
+    },
+    {
+      "path": "docs/overview/README.md",
+      "sha256": "4c4934db51745e5593acbcb96630c549804ab04f91fbf5624d00fdef0c59e4f3",
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Repository navigation or maintained register; link from relevant notes."
       }
     },
     {
@@ -1241,13 +1254,6 @@
     {
       "path": "experiments/mark-boundary/.gitignore",
       "sha256": "862263fa1f46c20f0d1e4dac5ffcc75abd55c08211b2c3864c5f8764b9d87793",
-      "status": "unreviewed",
-      "posts": [],
-      "disposition": null
-    },
-    {
-      "path": "experiments/mark-boundary/README.md",
-      "sha256": "278764b296efa4bc77a43ba77ed0c11c18dc0f34ae84bcc799a3a72e2b025007",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1519,6 +1525,13 @@
       "disposition": null
     },
     {
+      "path": "experiments/mark-boundary/README.md",
+      "sha256": "278764b296efa4bc77a43ba77ed0c11c18dc0f34ae84bcc799a3a72e2b025007",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "experiments/mark-boundary/src/checker.py",
       "sha256": "7dbf65f5f054ddd2a575f7591dd810766398b2708e582515070e3bbe21c03342",
       "status": "unreviewed",
@@ -1568,6 +1581,26 @@
       "disposition": null
     },
     {
+      "path": "output/pdf/bundy-technical-overview.pdf",
+      "sha256": "42f87765aa681f6cfb9587b636418eafe40f3c662305918183636e7fb62ce475",
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Typeset distribution copy linked from the Stream start page; the Markdown file is the editable source."
+      }
+    },
+    {
+      "path": "output/pdf/bundy-vision.pdf",
+      "sha256": "fdcc0187a96d0fccae2460c1909dedd9faa9dee158249cce20bd185632a94b42",
+      "status": "classified-not-published",
+      "posts": [],
+      "disposition": {
+        "action": "link-only",
+        "reason": "Typeset distribution copy linked from the Stream start page; the Markdown file is the editable source."
+      }
+    },
+    {
       "path": "packs/agent-ops@1.pack",
       "sha256": "4e78a87529eac61668f8742e0704d51f025d265a10d6f19939bbca5c046b404e",
       "status": "unreviewed",
@@ -1577,13 +1610,6 @@
     {
       "path": "packs/si-units@1.pack",
       "sha256": "42cefac14349f7e96ef15374fd7392d366c0d42ee8ff534c9f4f5fcce587e24f",
-      "status": "unreviewed",
-      "posts": [],
-      "disposition": null
-    },
-    {
-      "path": "reader/README.md",
-      "sha256": "5d3a3ddccebb60f24158037195b19e2b69fa57891a1dbade177316e1d76d41cc",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1673,13 +1699,6 @@
       "disposition": null
     },
     {
-      "path": "reader/python/spec/SOURCES.sha256",
-      "sha256": "d188fb6c7bce959ed5d581d7425df7eb25a84301fe97dd94a148868dc9d9d310",
-      "status": "unreviewed",
-      "posts": [],
-      "disposition": null
-    },
-    {
       "path": "reader/python/spec/core-v0.1b.jsonl",
       "sha256": "020a69916d02eeefcc461b8c5309eb3c7caaae6730dfafcd90620147d55717f2",
       "status": "unreviewed",
@@ -1696,6 +1715,13 @@
     {
       "path": "reader/python/spec/kernel-descriptor-v0.1b.txt",
       "sha256": "40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "reader/python/spec/SOURCES.sha256",
+      "sha256": "d188fb6c7bce959ed5d581d7425df7eb25a84301fe97dd94a148868dc9d9d310",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1848,6 +1874,20 @@
       "disposition": null
     },
     {
+      "path": "reader/README.md",
+      "sha256": "5d3a3ddccebb60f24158037195b19e2b69fa57891a1dbade177316e1d76d41cc",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "README.md",
+      "sha256": "8726756b5ac3a66e04f04c8b7079f9bf573b28fbdb56fd0ce8e46362d1f9171b",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "reports/2026-11-29-conversation-to-repository-continuity.md",
       "sha256": "bf27660fcfe33d90813557cc2c633b56bd69a6d79386b60215614826996b10ad",
       "status": "unreviewed",
@@ -1972,13 +2012,6 @@
       "disposition": null
     },
     {
-      "path": "spec/decisions/README.md",
-      "sha256": "78c485f0d1f415328af51d625af806698cd502bacc1b18eb65caf61402f05ba7",
-      "status": "unreviewed",
-      "posts": [],
-      "disposition": null
-    },
-    {
       "path": "spec/decisions/decisions.csv",
       "sha256": "273b59102105ea59b62ab77610310912f86b2b3a0e187b49aa693ea41a525434",
       "status": "unreviewed",
@@ -1988,6 +2021,13 @@
     {
       "path": "spec/decisions/options.csv",
       "sha256": "a6a7cf98e511c3e8d563ba21a97fd3f7bbcb14f3acb790b0fe450c61daaa99df",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "spec/decisions/README.md",
+      "sha256": "78c485f0d1f415328af51d625af806698cd502bacc1b18eb65caf61402f05ba7",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -2003,15 +2043,15 @@
       }
     },
     {
-      "path": "spec/lenses/README.md",
-      "sha256": "1a08a5a784e034bf01e27a6f7f4d899c1ec913e9cbe13adc3b6fa4622e0f7d39",
+      "path": "spec/lenses/bundy/draft.md",
+      "sha256": "40b8bd5bc72ef5bdc9cf4a6b8aadee06ebe0d178956f73f04e547014733fc774",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
-      "path": "spec/lenses/bundy/draft.md",
-      "sha256": "40b8bd5bc72ef5bdc9cf4a6b8aadee06ebe0d178956f73f04e547014733fc774",
+      "path": "spec/lenses/README.md",
+      "sha256": "1a08a5a784e034bf01e27a6f7f4d899c1ec913e9cbe13adc3b6fa4622e0f7d39",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -2055,13 +2095,6 @@
       }
     },
     {
-      "path": "spec/versions/README.md",
-      "sha256": "64b68f0a6f790af91a0717b81bfacabce770892604f4ec10bbc11927bf3f97c3",
-      "status": "unreviewed",
-      "posts": [],
-      "disposition": null
-    },
-    {
       "path": "spec/versions/index.json",
       "sha256": "7998f4c5ea0bc4a8c8418e5749dfe335f7a19239d2d5e39dedfcc98502280406",
       "status": "unreviewed",
@@ -2076,6 +2109,13 @@
       "disposition": null
     },
     {
+      "path": "spec/versions/README.md",
+      "sha256": "64b68f0a6f790af91a0717b81bfacabce770892604f4ec10bbc11927bf3f97c3",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "spec/versions/v0.1b.md",
       "sha256": "cf899584dc1612424491f1093acbf138dd1931277ec057ec169729dc1b99c571",
       "status": "unreviewed",
@@ -2085,13 +2125,6 @@
     {
       "path": "tools/README.md",
       "sha256": "d6425b106fe96d6b21100ca5db2bd789d463b64855447ce0e80791473c719d23",
-      "status": "unreviewed",
-      "posts": [],
-      "disposition": null
-    },
-    {
-      "path": "web/README.md",
-      "sha256": "ebf6745936a2b2f9ef1a950298c4733303b75e467f232a8829974e3baaedb9a2",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -2127,6 +2160,13 @@
     {
       "path": "web/index.html",
       "sha256": "3b45f606de9a8d1ebe037059e22c7f8f2d96dc29cb853cb9124dc8e9a174244d",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "web/README.md",
+      "sha256": "ebf6745936a2b2f9ef1a950298c4733303b75e467f232a8829974e3baaedb9a2",
       "status": "unreviewed",
       "posts": [],
       "disposition": null

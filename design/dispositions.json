@@ -182,5 +182,21 @@
   "spec/loom/LOOM-RUN-FORM.md": {
     "action": "publish-verbatim",
     "reason": "Reader-facing dated design or format document; preserve its original status."
+  },
+  "docs/lenses/bundy/technical-overview.md": {
+    "action": "publish-verbatim",
+    "reason": "Reader-facing technical synthesis for Bundy; intended for verbatim Telegraph publication while retaining its exploratory status."
+  },
+  "docs/lenses/bundy/vision.md": {
+    "action": "link-only",
+    "reason": "Exploratory white paper linked from the Stream start page; its source Markdown remains the canonical text."
+  },
+  "output/pdf/bundy-technical-overview.pdf": {
+    "action": "link-only",
+    "reason": "Typeset distribution copy linked from the Stream start page; the Markdown file is the editable source."
+  },
+  "output/pdf/bundy-vision.pdf": {
+    "action": "link-only",
+    "reason": "Typeset distribution copy linked from the Stream start page; the Markdown file is the editable source."
   }
 }
