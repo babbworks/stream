@@ -11,3 +11,7 @@ Preserved 69 changed or untracked files from seven source worktrees. The materia
 ## What was learned
 
 These files include code and proposals that may change behavior. They remain isolated as recovery snapshots for review; none is promoted into the canonical reader, kernel, specification, or owner-approved design by this action. See [the recovery overview](files/notes/recovery-overview.md).
+
+## Continuing updates
+
+This Lab’s question and published files are frozen. To add follow-up research without changing that record, append a dated note with `python3 design/tools/record.py lab note <lab-id> "..." --by <author>`. Then rebuild the site’s Stream pages. The note is additive; the original focus and file hashes remain fixed.

@@ -11,3 +11,7 @@ Preserved 39 changed or untracked files from two experiment worktrees: 15 Bundy 
 ## What was learned
 
 The fixtures and scripts are available for later replay and review. Their results and methods remain experimental; this recovery does not adopt them as reader behavior or a standard. See [the recovery overview](files/notes/recovery-overview.md).
+
+## Continuing updates
+
+This Lab’s question and published files are frozen. To add follow-up research without changing that record, append a dated note with `python3 design/tools/record.py lab note <lab-id> "..." --by <author>`. Then rebuild the site’s Stream pages. The note is additive; the original focus and file hashes remain fixed.

@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "files": {
+    "AGENTS.md": "d1ca9609bbb2d3f185978a26e60a5df858eefdb876bf5f2ec81c05a383c5e3c0",
+    "CLAUDE.md": "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    "README.md": "a30ecc07aaaad1a1fe357febd9eff5345da1d6c6bcce51d563586ac23136d108",
+    "artifacts/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "changes.patch": "d7d05c68155baa9bb4226ae508f85bfc0f31e5cbc8b78fa509acc73b2b1e0678",
+    "evidence/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files.csv": "223a0e511b296a565a2c45518ed11057808b8490f68ae75e807941bddc641d4c",
+    "files/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "files/notes/recovery-overview.md": "2cbaa307c2a99fbe34cc2cf85d7931f1443d19e7c419acc98dde17a1f02590f7",
+    "lab.json": "ff2c0f58afcb04f9da0531a28a948b53ca7a95a3a7c0cb206764c0ccd44332a3",
+    "notes/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "notes/landing.md": "1f7d6ac6706c374ce2359aaf01ed038ca542bf8be084b8b4fefac6d3aec0d8d5"
+  }
+}

@@ -17,3 +17,7 @@ See [the recovery index](files/notes/recovery-overview.md) for the snapshot map.
 ## What was learned
 
 The recovered files include overlapping work and alternative versions. Per-worktree snapshots and hashes retain their lineage for later review while leaving selection and adoption decisions open.
+
+## Continuing updates
+
+This Lab’s question and published files are frozen. To add follow-up research without changing that record, append a dated note with `python3 design/tools/record.py lab note <lab-id> "..." --by <author>`. Then rebuild the site’s Stream pages. The note is additive; the original focus and file hashes remain fixed.
