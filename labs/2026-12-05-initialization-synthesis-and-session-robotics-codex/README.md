@@ -18,7 +18,7 @@ The HTML editions are self-contained and can be opened locally in a browser; the
 
 ### Workbooks in `artifacts/`
 
-- `stream-init-ledger.ods` and `.xlsx`: the master initialization workbook, with 38 sheets including the lineage, calculators, frame/context and basket paths.
+- `stream-init-ledger.ods` and `.xlsx`: the master initialization workbook, now with 39 sheets including an `Open work` pickup view. The authoritative review task and 470 per-file dispositions live in the repository-owned CSV sheet set at `design/work-queue/`; its generated workbook is `design/work-queue/work-queue.xlsx`.
 - `stream-research-register.ods` and `.xlsx`: the research and lineage register, including the paper's source-provenance sheet.
 
 The workbook copies are independent files in different formats, not live-synchronized. They use repository or public source references in place of host-specific paths; formulas and sheet counts were checked when making these copies. Third-party source PDFs are linked, not redistributed.

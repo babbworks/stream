@@ -1,0 +1,3 @@
+id,file,sheet_name,title,description,owner,source,generated_by,updated,rows
+open-items,open-items.csv,Open items,Open Stream work items,Assignable project work and pickup status,Stream project,Stream main repository,mach sheets build,2026-12-06,1
+recovery-review,recovery-review.csv,Recovery review,Recovered file review,Per-file dispositions for the 470 recovered worktree files,Stream project,Three 2026-12-06 recovery manifests,mach sheets build,2026-12-06,470
