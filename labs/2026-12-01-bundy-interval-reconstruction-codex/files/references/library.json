@@ -1,0 +1,2487 @@
+{
+  "title": "Lens Lab library",
+  "version": 1,
+  "documents": [
+    {
+      "id": "register",
+      "title": "Lens register",
+      "short": "Lens register",
+      "group": "LENSES",
+      "section": "lenses",
+      "type": "REGISTER",
+      "description": "Lens families, lineage, and distinctions between methods.",
+      "path": "spec/lenses/README.md",
+      "tags": [
+        "lens families"
+      ],
+      "related": [
+        "bundy",
+        "reader-demand-survey",
+        "stream-spec"
+      ]
+    },
+    {
+      "id": "bundy",
+      "title": "Bundy interval reconstruction",
+      "short": "Bundy draft",
+      "group": "LENSES",
+      "section": "lenses",
+      "type": "DRAFT",
+      "description": "The public-facing candidate method, awaiting a version decision.",
+      "path": "spec/lenses/bundy/draft.md",
+      "tags": [
+        "Bundy",
+        "method"
+      ],
+      "related": [
+        "lab",
+        "operations",
+        "bundy-experiment"
+      ]
+    },
+    {
+      "id": "lab",
+      "title": "Bundy lab",
+      "short": "Lab overview",
+      "group": "BUNDY LAB",
+      "section": "bundy",
+      "type": "ACTIVE LAB",
+      "description": "Scope, current findings, and current status.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/README.md",
+      "tags": [
+        "orientation"
+      ],
+      "related": [
+        "lab-index",
+        "questions",
+        "bundy-owner-review-worksheet"
+      ]
+    },
+    {
+      "id": "lab-notes",
+      "title": "Initial comparison",
+      "short": "First findings",
+      "group": "BUNDY LAB",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "Where the STREAM draft, Workwarrior Operations method, and Rust fold differ.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/initial-comparison.md",
+      "tags": [
+        "history",
+        "method",
+        "prior art"
+      ],
+      "related": [
+        "bundy",
+        "operations",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "lab-index",
+      "title": "Bundy research paths",
+      "short": "Research paths",
+      "group": "BUNDY LAB",
+      "section": "bundy",
+      "type": "INDEX",
+      "description": "Topic-based reading paths and paired evidence for the lab notes.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/notes/INDEX.md",
+      "tags": [
+        "navigation"
+      ],
+      "related": [
+        "questions",
+        "round14-reader-compatibility",
+        "bundy-boundary-evidence-pairing"
+      ]
+    },
+    {
+      "id": "reading-room",
+      "title": "Bundy Lab reading room",
+      "short": "Reading room",
+      "group": "LAB WORKBENCH",
+      "section": "process",
+      "type": "LOCAL TOOL",
+      "description": "The local HTML and Python interface used to browse, compare, and inspect the lab material.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/reading-room/README.md",
+      "tags": [
+        "reading room",
+        "tooling",
+        "navigation"
+      ],
+      "related": [
+        "lab-index",
+        "source-manifest",
+        "bundy-experiment"
+      ]
+    },
+    {
+      "id": "bundy-experiment",
+      "title": "Bundy reader experiment",
+      "short": "Reader experiment",
+      "group": "BUNDY LAB",
+      "section": "bundy",
+      "type": "EXPERIMENT",
+      "description": "Tested candidate interval projection over Reader output and synthetic logs.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/experiments/bundy-projection/README.md",
+      "tags": [
+        "experiment",
+        "evidence"
+      ],
+      "related": [
+        "answer-key",
+        "round14-reader-compatibility"
+      ]
+    },
+    {
+      "id": "incremental",
+      "title": "Incremental Bundy investigation",
+      "short": "Incremental updates",
+      "group": "BUNDY LAB",
+      "section": "bundy",
+      "type": "EXPERIMENT",
+      "description": "Restricted incremental updates compared with full replay.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/experiments/bundy-projection/incremental-notes.md",
+      "tags": [
+        "performance",
+        "cache"
+      ],
+      "related": [
+        "bundy-incremental-dependency-map",
+        "bundy-resource-cost-map"
+      ]
+    },
+    {
+      "id": "design-notes",
+      "title": "Reader contract and composition",
+      "short": "Reader & composition",
+      "group": "BUNDY LAB",
+      "section": "bundy",
+      "type": "DESIGN ANALYSIS",
+      "description": "Reader boundary, composition, and resource considerations.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/experiments/bundy-projection/design-notes.md",
+      "tags": [
+        "Reader",
+        "architecture"
+      ],
+      "related": [
+        "reader-lens-operating-model",
+        "reader-demand-survey"
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Bundy question register",
+      "short": "Questions",
+      "group": "BUNDY LAB",
+      "section": "bundy",
+      "type": "WORKING REGISTER",
+      "description": "Open questions, evidence, and next steps.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/question-register.md",
+      "tags": [
+        "questions",
+        "decisions"
+      ],
+      "related": [
+        "bundy-owner-review-worksheet",
+        "lab-index"
+      ]
+    },
+    {
+      "id": "template",
+      "title": "Candidate lens design template",
+      "short": "Lens template",
+      "group": "BUNDY LAB",
+      "section": "bundy",
+      "type": "WORKING TEMPLATE",
+      "description": "Reusable questions about evidence, controls, operation, and verification.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/lens-design-template.md",
+      "tags": [
+        "template"
+      ],
+      "related": [
+        "reader-demand-survey",
+        "lens-demand-manifest-sketch"
+      ]
+    },
+    {
+      "id": "workload",
+      "title": "Synthetic workshop workload",
+      "short": "Synthetic workload",
+      "group": "SYNTHETIC DATA",
+      "section": "data",
+      "type": "DEVELOPMENT ARTIFACT",
+      "description": "Reproducible mixed STREAM data for lens research.",
+      "path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/README.md",
+      "tags": [
+        "dataset",
+        "synthetic"
+      ],
+      "related": [
+        "answer-key",
+        "handoffs"
+      ]
+    },
+    {
+      "id": "regeneration",
+      "title": "Regeneration research",
+      "short": "Regeneration",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "UPSTREAM RESEARCH",
+      "description": "Historical research candidate about repeated work and longer-term state.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/ww-standard/times-research/times-synthesis-one.md",
+      "tags": [
+        "prior art",
+        "Regeneration"
+      ],
+      "related": [
+        "reader-demand-queue-plan-process-regeneration",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "operations",
+      "title": "Workwarrior lens mathematics",
+      "short": "Operations methods",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Historical Operations calculation rules, included as optional prior art.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/workwarrior/dev/schemas/lens-mathematics-v1.md",
+      "tags": [
+        "prior art",
+        "Workwarrior"
+      ],
+      "related": [
+        "bundy",
+        "prior-art",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "answer-key",
+      "title": "Hand-worked answer key",
+      "short": "Answer key",
+      "group": "SYNTHETIC DATA",
+      "section": "data",
+      "type": "FIXTURE",
+      "description": "Independent expected intervals and calculations for the small fixture.",
+      "path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/answer-key.md",
+      "tags": [
+        "fixture"
+      ],
+      "related": [
+        "bundy-experiment"
+      ]
+    },
+    {
+      "id": "handoffs",
+      "title": "Fixture and handoff suite",
+      "short": "Handoff suite",
+      "group": "SYNTHETIC DATA",
+      "section": "data",
+      "type": "FIXTURE SUITE",
+      "description": "Human, agent, tool, and machine scenarios with stated limits.",
+      "path": "labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/README.md",
+      "tags": [
+        "fixture",
+        "handoffs"
+      ],
+      "related": [
+        "bundy-actor-attribution",
+        "workload"
+      ]
+    },
+    {
+      "id": "stream-spec",
+      "title": "STREAM v0.1b specification",
+      "short": "v0.1b spec",
+      "group": "STREAM FOUNDATIONS",
+      "section": "research",
+      "type": "SPECIFICATION",
+      "description": "The current target specification for Bundy.",
+      "path": "spec/versions/v0.1b.md",
+      "tags": [
+        "specification",
+        "v0.1b"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "occurrence-time-trace",
+        "bundy"
+      ]
+    },
+    {
+      "id": "overview",
+      "title": "STREAM overview",
+      "short": "STREAM overview",
+      "group": "STREAM FOUNDATIONS",
+      "section": "research",
+      "type": "CONTEXT",
+      "description": "Wider record, replay, and view model.",
+      "path": "docs/overview/stream-overview.md",
+      "tags": [
+        "STREAM"
+      ],
+      "related": [
+        "register",
+        "stream-spec"
+      ]
+    },
+    {
+      "id": "lineage",
+      "title": "Lens lineage concepts",
+      "short": "Lineage",
+      "group": "STREAM FOUNDATIONS",
+      "section": "research",
+      "type": "HISTORY",
+      "description": "Historical influences and associated design concepts.",
+      "path": "docs/creation/analysis/06-lineage-concepts-burroughs-to-lovelace.md",
+      "tags": [
+        "history"
+      ],
+      "related": [
+        "register",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "process",
+      "title": "Design and lab process",
+      "short": "Lab process",
+      "group": "WORKING METHOD",
+      "section": "process",
+      "type": "PROCESS",
+      "description": "How STREAM design work and lab findings are recorded.",
+      "path": "design/README.md",
+      "tags": [
+        "process"
+      ],
+      "related": [
+        "lab",
+        "lab-index"
+      ]
+    },
+    {
+      "id": "prior-art",
+      "title": "Workwarrior prior-art guide",
+      "short": "Prior-art guide",
+      "group": "HISTORICAL PRIOR ART",
+      "section": "research",
+      "type": "SOURCE GUIDE",
+      "description": "Workwarrior sources are optional prior art, not STREAM method requirements.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/README.md",
+      "tags": [
+        "prior art",
+        "provenance"
+      ],
+      "related": [
+        "operations",
+        "bundy",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-manifest",
+      "title": "Source pack manifest",
+      "short": "Source manifest",
+      "group": "HISTORICAL PRIOR ART",
+      "section": "research",
+      "type": "PROVENANCE",
+      "description": "Pinned repository revisions and SHA-256 hashes for snapshots.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/manifest.json",
+      "tags": [
+        "provenance"
+      ],
+      "related": [
+        "prior-art",
+        "round14-reader-compatibility"
+      ]
+    },
+    {
+      "id": "source-stream-spec-versions-v0-1b-md",
+      "title": "V0.1B",
+      "short": "V0.1B",
+      "group": "STREAM SPEC & LINEAGE",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `spec/versions/v0.1b.md` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/spec/versions/v0.1b.md",
+      "tags": [
+        "stream spec & lineage",
+        "normative-stream"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-spec-kernel-descriptor",
+      "title": "Kernel",
+      "short": "Kernel",
+      "group": "STREAM SPEC & LINEAGE",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `spec/kernel.descriptor` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/spec/kernel.descriptor",
+      "tags": [
+        "stream spec & lineage",
+        "normative-stream"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-spec-lenses-readme-md",
+      "title": "Readme",
+      "short": "Readme",
+      "group": "STREAM SPEC & LINEAGE",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `spec/lenses/README.md` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/spec/lenses/README.md",
+      "tags": [
+        "stream spec & lineage",
+        "normative-stream"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-spec-lenses-bundy-draft-md",
+      "title": "Draft",
+      "short": "Draft",
+      "group": "STREAM SPEC & LINEAGE",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `spec/lenses/bundy/draft.md` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/spec/lenses/bundy/draft.md",
+      "tags": [
+        "stream spec & lineage",
+        "normative-stream"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-docs-overview-stream-overview-md",
+      "title": "Stream Overview",
+      "short": "Stream Overview",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `docs/overview/stream-overview.md` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/docs/overview/stream-overview.md",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-docs-creation-analysis-06-lineage-concepts-burroughs-to-lovelace-md",
+      "title": "06 Lineage Concepts Burroughs To Lovelace",
+      "short": "06 Lineage Concepts Burrough",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `docs/creation/analysis/06-lineage-concepts-burroughs-to-lovelace.md` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/docs/creation/analysis/06-lineage-concepts-burroughs-to-lovelace.md",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-readme-md",
+      "title": "Readme",
+      "short": "Readme",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/README.md` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/README.md",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-readme-md",
+      "title": "Readme",
+      "short": "Readme",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/README.md` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/README.md",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-build-cases-py",
+      "title": "Build Cases",
+      "short": "Build Cases",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/build_cases.py` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/build_cases.py",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-generate-py",
+      "title": "Generate",
+      "short": "Generate",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/generate.py` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/generate.py",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-cases-readme-md",
+      "title": "Readme",
+      "short": "Readme",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/README.md` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/README.md",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-cases-edge-scenarios-md",
+      "title": "Edge Scenarios",
+      "short": "Edge Scenarios",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/edge-scenarios.md` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/edge-scenarios.md",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-data-manifest-json",
+      "title": "Manifest",
+      "short": "Manifest",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/manifest.json` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/manifest.json",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-data-workshop-stream",
+      "title": "Workshop",
+      "short": "Workshop",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/workshop.stream` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/workshop.stream",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-data-workshop-stream-policy-json",
+      "title": "Workshop.Stream.Policy",
+      "short": "Workshop.Stream.Policy",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/workshop.stream.policy.json` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/data/workshop.stream.policy.json",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-public-sample-license",
+      "title": "License",
+      "short": "License",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/LICENSE` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/LICENSE",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-public-sample-readme-md",
+      "title": "Readme",
+      "short": "Readme",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/README.md` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/README.md",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-public-sample-eventlog-csv",
+      "title": "Eventlog",
+      "short": "Eventlog",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/eventlog.csv` from stream-current; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/eventlog.csv",
+      "tags": [
+        "synthetic workload sources",
+        "research-fixture"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-readme-md",
+      "title": "Readme",
+      "short": "Readme",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `reader/python/README.md` from stream-reader-round14; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/README.md",
+      "tags": [
+        "round-14 reader snapshot",
+        "reader-implementation-snapshot"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-spec-spec-v0-1b-md",
+      "title": "Spec V0.1B",
+      "short": "Spec V0.1B",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `reader/python/spec/spec-v0.1b.md` from stream-reader-round14; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/spec/spec-v0.1b.md",
+      "tags": [
+        "round-14 reader snapshot",
+        "reader-implementation-snapshot"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-spec-kernel-descriptor-v0-1b-txt",
+      "title": "Kernel Descriptor V0.1B",
+      "short": "Kernel Descriptor V0.1B",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `reader/python/spec/kernel-descriptor-v0.1b.txt` from stream-reader-round14; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/spec/kernel-descriptor-v0.1b.txt",
+      "tags": [
+        "round-14 reader snapshot",
+        "reader-implementation-snapshot"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-kernel-py",
+      "title": "Kernel",
+      "short": "Kernel",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `reader/python/stream01b/kernel.py` from stream-reader-round14; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/kernel.py",
+      "tags": [
+        "round-14 reader snapshot",
+        "reader-implementation-snapshot"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-header-py",
+      "title": "Header",
+      "short": "Header",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `reader/python/stream01b/header.py` from stream-reader-round14; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/header.py",
+      "tags": [
+        "round-14 reader snapshot",
+        "reader-implementation-snapshot"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-logfile-py",
+      "title": "Logfile",
+      "short": "Logfile",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `reader/python/stream01b/logfile.py` from stream-reader-round14; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/logfile.py",
+      "tags": [
+        "round-14 reader snapshot",
+        "reader-implementation-snapshot"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-model-py",
+      "title": "Model",
+      "short": "Model",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `reader/python/stream01b/model.py` from stream-reader-round14; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/model.py",
+      "tags": [
+        "round-14 reader snapshot",
+        "reader-implementation-snapshot"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-workwarrior-services-stream-lenses-bundy-sh",
+      "title": "Bundy",
+      "short": "Bundy",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `services/stream/lenses/bundy.sh` from workwarrior-prior-art; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/workwarrior/services/stream/lenses/bundy.sh",
+      "tags": [
+        "workwarrior prior art",
+        "prior-art"
+      ],
+      "related": [
+        "source-manifest",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "source-workwarrior-dev-schemas-lens-mathematics-v1-md",
+      "title": "Lens Mathematics V1",
+      "short": "Lens Mathematics V1",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `dev/schemas/lens-mathematics-v1.md` from workwarrior-prior-art; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/workwarrior/dev/schemas/lens-mathematics-v1.md",
+      "tags": [
+        "workwarrior prior art",
+        "prior-art"
+      ],
+      "related": [
+        "source-manifest",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "source-workwarrior-dev-schemas-punch-posting-v1-md",
+      "title": "Punch Posting V1",
+      "short": "Punch Posting V1",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `dev/schemas/punch-posting-v1.md` from workwarrior-prior-art; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/workwarrior/dev/schemas/punch-posting-v1.md",
+      "tags": [
+        "workwarrior prior art",
+        "prior-art"
+      ],
+      "related": [
+        "source-manifest",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "source-workwarrior-dev-schemas-stream-event-v1-md",
+      "title": "Stream Event V1",
+      "short": "Stream Event V1",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `dev/schemas/stream-event-v1.md` from workwarrior-prior-art; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/workwarrior/dev/schemas/stream-event-v1.md",
+      "tags": [
+        "workwarrior prior art",
+        "prior-art"
+      ],
+      "related": [
+        "source-manifest",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "source-workwarrior-dev-schemas-actors-v1-md",
+      "title": "Actors V1",
+      "short": "Actors V1",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `dev/schemas/actors-v1.md` from workwarrior-prior-art; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/workwarrior/dev/schemas/actors-v1.md",
+      "tags": [
+        "workwarrior prior art",
+        "prior-art"
+      ],
+      "related": [
+        "source-manifest",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "source-workwarrior-dev-specs-2026-07-12-stream-actor-axis-design-md",
+      "title": "2026 07 12 Stream Actor Axis Design",
+      "short": "2026 07 12 Stream Actor Axis",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `dev/specs/2026-07-12-stream-actor-axis-design.md` from workwarrior-prior-art; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/workwarrior/dev/specs/2026-07-12-stream-actor-axis-design.md",
+      "tags": [
+        "workwarrior prior art",
+        "prior-art"
+      ],
+      "related": [
+        "source-manifest",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "source-workwarrior-dev-tasks-cards-task-strm-003-md",
+      "title": "Task Strm 003",
+      "short": "Task Strm 003",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `dev/tasks/cards/TASK-STRM-003.md` from workwarrior-prior-art; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/workwarrior/dev/tasks/cards/TASK-STRM-003.md",
+      "tags": [
+        "workwarrior prior art",
+        "prior-art"
+      ],
+      "related": [
+        "source-manifest",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "source-workwarrior-dev-tasks-cards-task-strm-004-md",
+      "title": "Task Strm 004",
+      "short": "Task Strm 004",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `dev/tasks/cards/TASK-STRM-004.md` from workwarrior-prior-art; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/workwarrior/dev/tasks/cards/TASK-STRM-004.md",
+      "tags": [
+        "workwarrior prior art",
+        "prior-art"
+      ],
+      "related": [
+        "source-manifest",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "source-workwarrior-dev-tasks-cards-task-strm-005-md",
+      "title": "Task Strm 005",
+      "short": "Task Strm 005",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `dev/tasks/cards/TASK-STRM-005.md` from workwarrior-prior-art; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/workwarrior/dev/tasks/cards/TASK-STRM-005.md",
+      "tags": [
+        "workwarrior prior art",
+        "prior-art"
+      ],
+      "related": [
+        "source-manifest",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "source-ww-standard-times-research-times-synthesis-one-md",
+      "title": "Times Synthesis One",
+      "short": "Times Synthesis One",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `times-research/times-synthesis-one.md` from workwarrior-standard-research; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/ww-standard/times-research/times-synthesis-one.md",
+      "tags": [
+        "workwarrior prior art",
+        "prior-art"
+      ],
+      "related": [
+        "source-manifest",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "source-ww-standard-times-research-cooper-usages-stream-md",
+      "title": "Cooper Usages Stream",
+      "short": "Cooper Usages Stream",
+      "group": "WORKWARRIOR PRIOR ART",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `times-research/cooper usages stream.md` from workwarrior-standard-research; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/ww-standard/times-research/cooper usages stream.md",
+      "tags": [
+        "workwarrior prior art",
+        "prior-art"
+      ],
+      "related": [
+        "source-manifest",
+        "prior-art"
+      ]
+    },
+    {
+      "id": "source-make-domains-regional-news-resources-research-routines-operations-telemetry-md",
+      "title": "Operations Telemetry",
+      "short": "Operations Telemetry",
+      "group": "ADJACENT CONSUMER",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `domains/regional_news/resources/research/routines/OPERATIONS-TELEMETRY.md` from make-adjacent-consumer; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/make/domains/regional_news/resources/research/routines/OPERATIONS-TELEMETRY.md",
+      "tags": [
+        "adjacent consumer",
+        "adjacent-consumer"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-make-services-operations-operations-bridge-py",
+      "title": "Operations Bridge",
+      "short": "Operations Bridge",
+      "group": "ADJACENT CONSUMER",
+      "section": "research",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Snapshot of `services/operations/operations_bridge.py` from make-adjacent-consumer; open the source manifest for its pinned revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/make/services/operations/operations_bridge.py",
+      "tags": [
+        "adjacent consumer",
+        "adjacent-consumer"
+      ],
+      "related": [
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "agent-self-observation",
+      "title": "Agent self-observation for lens development",
+      "short": "Agent self-observation for l",
+      "group": "SYNTHETIC DATA",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "Proposal captured as BQ-24. No recording is enabled by this note. An explicitly started STREAM recording of lens-development work could supply a real event sequence for Bundy and future",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/agent-self-observation.md",
+      "tags": [
+        "synthetic data",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bq-round-2",
+      "title": "Bundy questions, round 2 (worked 2026-12-02, by Muse)",
+      "short": "Bundy questions, round 2 (wo",
+      "group": "DECISIONS & SYNTHESIS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "A second pass over the lab's question register (BQ-01–BQ-22). Every answer below is a **proposal with evidence**, not a decision: nothing here adopts a method, changes a version, or set",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bq-round-2.md",
+      "tags": [
+        "decisions & synthesis",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bq03-refusals",
+      "title": "BQ-03, round 3: per-position refusal handling (2026-12-02, Muse)",
+      "short": "BQ-03, round 3: per-position",
+      "group": "BUNDY LAB RESEARCH",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "Follows the round-2 proposal in `notes/bq-round-2.md` (BQ-03, part b). Implemented in the experiment; not adopted as a method. The question stays Exploring: the implementation is eviden",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bq03-refusals.md",
+      "tags": [
+        "bundy lab research",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-actor-attribution",
+      "title": "Bundy actor attribution and handoff filters (BQ-51)",
+      "short": "Bundy actor attribution and ",
+      "group": "TIME, ACTORS & WINDOWS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "This note examines actor meaning in the current v0.1b target and the candidate Bundy projection. It does not choose a method rule. `actor = for, else rec` is a Reader-derived actor fiel",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-actor-attribution.md",
+      "tags": [
+        "time, actors & windows",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-boundary-evidence-pairing",
+      "title": "Bundy boundary evidence and citation pairing",
+      "short": "Bundy boundary evidence and ",
+      "group": "PAIRING & ELIGIBILITY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** method investigation. This note separates what v0.1b Reader replay establishes from the Bundy adapter's current selector and unresolved method choices. No evidence part or r",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-boundary-evidence-pairing.md",
+      "tags": [
+        "pairing & eligibility",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-boundary-slot-matrix",
+        "bundy-cross-actor-citation-audit",
+        "bundy-boundary-predicate-sketch"
+      ]
+    },
+    {
+      "id": "bundy-boundary-predicate-sketch",
+      "title": "Bundy boundary predicate and result basis sketch (BQ-54)",
+      "short": "Bundy boundary predicate and",
+      "group": "PAIRING & ELIGIBILITY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** reusable design sketch, not an adopted Bundy rule or API. It consolidates the Reader/Lens separation from the operating model and the Bundy-specific open questions in BQ-01–",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-boundary-predicate-sketch.md",
+      "tags": [
+        "pairing & eligibility",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-boundary-predicate-walkthrough",
+      "title": "Boundary predicate walkthrough: hand answer-key fixture (BQ-54)",
+      "short": "Boundary predicate walkthrou",
+      "group": "PAIRING & ELIGIBILITY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "This is a hand-ledger of the existing 15-position synthetic answer-key case through `bundy-boundary-predicate-sketch.md`. It is not a new replay, test, or general conformance vector. Fi",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-boundary-predicate-walkthrough.md",
+      "tags": [
+        "pairing & eligibility",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-boundary-slot-matrix",
+      "title": "Bundy boundary identity and slot matrix (BQ-52, BQ-53)",
+      "short": "Bundy boundary identity and ",
+      "group": "PAIRING & ELIGIBILITY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "This is a static comparison of v0.1b round-14 wording, the Python Reader end path and the current Bundy adapter. It does not change Reader validity or select a Bundy method. “No equalit",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-boundary-slot-matrix.md",
+      "tags": [
+        "pairing & eligibility",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-coverage-contract-status",
+      "title": "Coverage status against the current Reader contract (BQ-55)",
+      "short": "Coverage status against the ",
+      "group": "COVERAGE & RESULT STATUS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** implementation-neutral analysis of the Reader r3 contract and Bundy experiment. This is not an API, a Bundy method decision, or a claim that query access control is implemen",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-coverage-contract-status.md",
+      "tags": [
+        "coverage & result status",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-coverage-denominators",
+      "title": "Bundy coverage has several denominators (BQ-55)",
+      "short": "Bundy coverage has several d",
+      "group": "COVERAGE & RESULT STATUS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** hand analysis and illustrative result basis for the existing answer-key fixture. The names below are explanatory labels, not a schema or selected coverage contract. **Scope ",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-coverage-denominators.md",
+      "tags": [
+        "coverage & result status",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-cross-actor-citation-audit",
+      "title": "Cross-actor cited-end audit (BQ-05, BQ-51, BQ-52)",
+      "short": "Cross-actor cited-end audit ",
+      "group": "PAIRING & ELIGIBILITY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** source and code-path analysis, not a conformance test and not a Bundy rule. No Reader/kernel code or fixtures were changed. In v0.1b §5.2 the Reader derives `actor = for, el",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-cross-actor-citation-audit.md",
+      "tags": [
+        "pairing & eligibility",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-dashboard-query-basis-walkthrough",
+      "title": "Bundy dashboard: fixed and moving query bases (BQ-10/12/50)",
+      "short": "Bundy dashboard: fixed and m",
+      "group": "OPERATIONS & PERFORMANCE",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** hypothetical hand calculation to separate source-prefix refresh, evaluation refresh and control changes. It is not a new fixture, API, or selected Bundy method. Use candidat",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-dashboard-query-basis-walkthrough.md",
+      "tags": [
+        "operations & performance",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-disposition-delivery-tradeoff",
+      "title": "Bundy disposition delivery: full ledger or queryable provenance? (BQ-55)",
+      "short": "Bundy disposition delivery: ",
+      "group": "OPERATIONS & PERFORMANCE",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "This is a service/result-shape analysis, not a Reader API or implementation proposal. It compares two ways to make source-level explanation available without confusing a compact lens re",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-disposition-delivery-tradeoff.md",
+      "tags": [
+        "operations & performance",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-incremental-dependency-map",
+      "title": "Bundy incremental-update dependency map (BQ-20)",
+      "short": "Bundy incremental-update dep",
+      "group": "OPERATIONS & PERFORMANCE",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** semantic dependency analysis, not an incremental algorithm, cache design, Bundy method decision, or implementation proposal. The existing adapter accepts a narrow stream of ",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-incremental-dependency-map.md",
+      "tags": [
+        "operations & performance",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-lab-synthesis-checklist",
+      "title": "Bundy lab synthesis checklist",
+      "short": "Bundy lab synthesis checklis",
+      "group": "DECISIONS & SYNTHESIS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** preparation for a later owner review and implementation queue. This is not a method adoption, a public draft update, or authorization to implement the candidate rules. The l",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-lab-synthesis-checklist.md",
+      "tags": [
+        "decisions & synthesis",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-method-record",
+      "title": "Bundy method record (first filled instance, BQ-22)",
+      "short": "Bundy method record (first f",
+      "group": "DECISIONS & SYNTHESIS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "A proposal, not an adopted method. This fills the lens design template (`notes/lens-design-template.md`) with the Bundy experiment as it stands after round 2, so the template's §9 (veri",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-method-record.md",
+      "tags": [
+        "decisions & synthesis",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-owner-review-worksheet",
+      "title": "Bundy owner-review worksheet",
+      "short": "Bundy owner-review worksheet",
+      "group": "DECISIONS & SYNTHESIS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** decision-neutral. Every choice below is intentionally unselected. The worksheet turns the lab's open questions into a reviewable set of options with evidence, consequences a",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-owner-review-worksheet.md",
+      "tags": [
+        "decisions & synthesis",
+        "Bundy"
+      ],
+      "related": [
+        "questions",
+        "bundy-lab-synthesis-checklist",
+        "bundy-boundary-evidence-pairing"
+      ]
+    },
+    {
+      "id": "bundy-reader-status-responsibility",
+      "title": "Reader versus Bundy status responsibility (BQ-57)",
+      "short": "Reader versus Bundy status r",
+      "group": "COVERAGE & RESULT STATUS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** source review of the current Python Reader and Bundy adapter. It describes available evidence and gaps; it does not change the Reader contract or define a public status API.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-reader-status-responsibility.md",
+      "tags": [
+        "coverage & result status",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-resource-cost-map",
+      "title": "Bundy projection resource-cost map (BQ-20)",
+      "short": "Bundy projection resource-co",
+      "group": "OPERATIONS & PERFORMANCE",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** code-path analysis plus interpretation of already recorded local observations. No benchmark was run for this note, no production budget is proposed, and no cache or algorith",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-resource-cost-map.md",
+      "tags": [
+        "operations & performance",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-incremental-dependency-map",
+        "incremental",
+        "reader-lens-operating-model"
+      ]
+    },
+    {
+      "id": "bundy-result-status-and-freshness",
+      "title": "Bundy result status and freshness (BQ-57)",
+      "short": "Bundy result status and fres",
+      "group": "COVERAGE & RESULT STATUS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** decision-neutral status analysis for saved views and refreshing dashboards. It does not define a UI label set, result schema or cache policy. The dashboard walkthrough separ",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-result-status-and-freshness.md",
+      "tags": [
+        "coverage & result status",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-rule-coverage-matrix",
+      "title": "Bundy rule coverage: exercised behavior versus open method questions",
+      "short": "Bundy rule coverage: exercis",
+      "group": "BUNDY LAB RESEARCH",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** audit of existing experimental adapter and lab evidence. “Exercised” means a fixture currently pins behavior. It does not mean the behavior is approved as a Bundy method. “O",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-rule-coverage-matrix.md",
+      "tags": [
+        "bundy lab research",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-saved-view-audit",
+      "title": "Audit of the Bundy saved-view example (BQ-12/57)",
+      "short": "Audit of the Bundy saved-vie",
+      "group": "COVERAGE & RESULT STATUS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** review of `saved-view-example.json`, not a replacement descriptor or a schema decision. The JSON remains unchanged. The example pins the hand-case input digest, source posit",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-saved-view-audit.md",
+      "tags": [
+        "coverage & result status",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "bundy-window-open-time-semantics",
+      "title": "Bundy window and open-time semantics (BQ-50)",
+      "short": "Bundy window and open-time s",
+      "group": "TIME, ACTORS & WINDOWS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "This is an analysis of the current adapter and v0.1b vocabulary, not an adopted Bundy rule. It separates three coordinates that have so far been easy to conflate: 1. **Replay cutoff**: ",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bundy-window-open-time-semantics.md",
+      "tags": [
+        "time, actors & windows",
+        "Bundy"
+      ],
+      "related": [
+        "occurrence-time-trace",
+        "bundy-actor-attribution",
+        "bundy-dashboard-query-basis-walkthrough"
+      ]
+    },
+    {
+      "id": "continuation-checkpoint",
+      "title": "Reader–Lens goal checkpoint",
+      "short": "Reader–Lens goal checkpoint",
+      "group": "BUNDY LAB RESEARCH",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Goal:** develop the implementation-neutral Reader–Lens model and use the current lens register to guide Reader design, while keeping lens methods unadopted and avoiding Reader/kernel ",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/continuation-checkpoint.md",
+      "tags": [
+        "bundy lab research",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "initial-comparison",
+      "title": "Initial comparison: three interval approaches",
+      "short": "Initial comparison: three in",
+      "group": "BUNDY LAB RESEARCH",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "This is an initial analysis, not an approved method or a conformance result. The lab is based on STREAM main at `2e8acae`; the Bundy draft under review is in PR #20 and is not part of t",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/initial-comparison.md",
+      "tags": [
+        "bundy lab research",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "lens-data-access",
+      "title": "Lens data-access choices",
+      "short": "Lens data-access choices",
+      "group": "READER CONTRACT & MANIFEST",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "Working framework for BQ-25. These choices are candidates for review, not a STREAM or lens standard. The immutable log is the source evidence. A reader validates and replays it under a ",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/lens-data-access.md",
+      "tags": [
+        "reader contract & manifest",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "lens-demand-manifest-evaluation",
+      "title": "Evaluating the lens-demand manifest sketch",
+      "short": "Evaluating the lens-demand m",
+      "group": "READER CONTRACT & MANIFEST",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** research exercise only. This evaluates the sketch against Bundy, Board, Sessions and Shewhart; it does not turn the YAML-like outline into a schema or require a particular R",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/lens-demand-manifest-evaluation.md",
+      "tags": [
+        "reader contract & manifest",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "lens-demand-manifest-sketch",
+      "title": "Lens demand manifest sketch",
+      "short": "Lens demand manifest sketch",
+      "group": "READER CONTRACT & MANIFEST",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** discussion aid inside the lab. This YAML-like shape is not a schema, API, Reader implementation contract or approved lens method. It tests whether one compact declaration ca",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/lens-demand-manifest-sketch.md",
+      "tags": [
+        "reader contract & manifest",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "lens-design-template",
+      "title": "Candidate lens design template",
+      "short": "Candidate lens design templa",
+      "group": "BUNDY LAB RESEARCH",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "A reusable working checklist being tested in the Bundy lab. It is not an approved standard. A family name groups ideas; each result-changing computation needs an identifiable method and",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/lens-design-template.md",
+      "tags": [
+        "bundy lab research",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "occurrence-time-trace",
+      "title": "Round-14 occurrence-time trace",
+      "short": "Round-14 occurrence-time tra",
+      "group": "TIME, ACTORS & WINDOWS",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** hand analysis of existing evidence. No Reader or kernel code changed; no Bundy rule is adopted. The candidate occurrence values below apply the v0.1b statements that a time ",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/occurrence-time-trace.md",
+      "tags": [
+        "time, actors & windows",
+        "Bundy"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "stream-spec",
+        "bundy-window-open-time-semantics",
+        "bundy-experiment"
+      ]
+    },
+    {
+      "id": "question-register",
+      "title": "Bundy lab question register",
+      "short": "Bundy lab question register",
+      "group": "BUNDY LAB RESEARCH",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "This is the working queue for the lab. IDs stay stable as questions evolve. **Open** means unresolved; **Exploring** means an approach has been proposed or examined; **Resolved** requir",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/question-register.md",
+      "tags": [
+        "bundy lab research",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "reader-demand-adjacent-candidates",
+      "title": "Adjacent lens candidates versus Reader-wide capabilities",
+      "short": "Adjacent lens candidates ver",
+      "group": "READER DEMANDS BY LENS FAMILY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** classification hypothesis for the lens inventory. The candidates below appear in the register's related design evidence; they are not all established as lens families. This ",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/reader-demand-adjacent-candidates.md",
+      "tags": [
+        "reader demands by lens family",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "reader-demand-board-sessions",
+      "title": "Board and Sessions: Reader demand comparison",
+      "short": "Board and Sessions: Reader d",
+      "group": "READER DEMANDS BY LENS FAMILY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** research notes. This compares two families that can help someone understand work that appears to be underway. It does not define either method, add a heartbeat event to STRE",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/reader-demand-board-sessions.md",
+      "tags": [
+        "reader demands by lens family",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "reader-demand-burroughs-hollerith",
+      "title": "Burroughs and Hollerith: event retrieval and matrix demands",
+      "short": "Burroughs and Hollerith: eve",
+      "group": "READER DEMANDS BY LENS FAMILY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** preliminary Reader-design analysis, based on the lens register and project lineage notes. It does not adopt a lens method or require Reader to materialize a matrix. The hist",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/reader-demand-burroughs-hollerith.md",
+      "tags": [
+        "reader demands by lens family",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "reader-demand-frick-baldwin",
+      "title": "Frick and Baldwin: Reader demand around state and versions",
+      "short": "Frick and Baldwin: Reader de",
+      "group": "READER DEMANDS BY LENS FAMILY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** preliminary lineage-to-Reader analysis. The STREAM lens register describes Frick as transitions/state history and Baldwin as version comparison and field deltas. Those are d",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/reader-demand-frick-baldwin.md",
+      "tags": [
+        "reader demands by lens family",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "reader-demand-queue-plan-process-regeneration",
+      "title": "Erlang, Gantt, Shewhart and Regeneration: joins, baselines and long horizons",
+      "short": "Erlang, Gantt, Shewhart and ",
+      "group": "READER DEMANDS BY LENS FAMILY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** preliminary Reader demand analysis. Erlang, Gantt and Shewhart are proposed STREAM families; Regeneration is an upstream research candidate. These notes identify evidence sh",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/reader-demand-queue-plan-process-regeneration.md",
+      "tags": [
+        "reader demands by lens family",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "reader-demand-survey",
+      "title": "Reader demand survey across the lens register",
+      "short": "Reader demand survey across ",
+      "group": "READER DEMANDS BY LENS FAMILY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** preliminary analysis for Reader design. The family descriptions come from `spec/lenses/README.md`; this survey infers likely evidence and query demands from those descriptio",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/reader-demand-survey.md",
+      "tags": [
+        "reader demands by lens family",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "reader-demand-time-series",
+      "title": "Pacioli, Felt, Dey, Cooper and Grant: Reader demand for quantities and series",
+      "short": "Pacioli, Felt, Dey, Cooper a",
+      "group": "READER DEMANDS BY LENS FAMILY",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** preliminary cross-family analysis. The register draws on several Workwarrior Operations methods and STREAM design directions. The calculations below are candidate inputs/out",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/reader-demand-time-series.md",
+      "tags": [
+        "reader demands by lens family",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "reader-lens-operating-model",
+      "title": "Reader–Lens operating model (working proposal)",
+      "short": "Reader–Lens operating model ",
+      "group": "READER CONTRACT & MANIFEST",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** lab analysis only. This is implementation-neutral and does not change STREAM, Reader code, or any lens method. The current lens register is an inventory of families and desi",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/reader-lens-operating-model.md",
+      "tags": [
+        "reader contract & manifest",
+        "Bundy"
+      ],
+      "related": [
+        "reader-demand-survey",
+        "design-notes",
+        "bundy-resource-cost-map"
+      ]
+    },
+    {
+      "id": "round14-reader-compatibility",
+      "title": "Round 14 reader compatibility check",
+      "short": "Round 14 reader compatibilit",
+      "group": "READER CONTRACT & MANIFEST",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "Date: 2026-12-02. This is a lab finding, not a Bundy method decision or a reader acceptance decision. - STREAM v0.1b round 14, current main commit `200385c`. - Python reader r3 at the s",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/round14-reader-compatibility.md",
+      "tags": [
+        "reader contract & manifest",
+        "Bundy"
+      ],
+      "related": [
+        "stream-spec",
+        "reader-lens-operating-model",
+        "occurrence-time-trace",
+        "bundy-experiment"
+      ]
+    },
+    {
+      "id": "synthetic-fixture-measured-shapes",
+      "title": "Measured shapes in the existing synthetic fixtures",
+      "short": "Measured shapes in the exist",
+      "group": "SYNTHETIC DATA",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** descriptive replay of authored fictional data, not a real-world timing study, method decision, new test, or benchmark. The 15-position answer-key example is intentionally sm",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/synthetic-fixture-measured-shapes.md",
+      "tags": [
+        "synthetic data",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "synthetic-timing-assumption-audit",
+      "title": "Synthetic timing assumptions and rounded examples",
+      "short": "Synthetic timing assumptions",
+      "group": "SYNTHETIC DATA",
+      "section": "bundy",
+      "type": "RESEARCH NOTE",
+      "description": "**Status:** qualification note prompted by review of the current Bundy examples. It identifies where the timing values came from; it does not calibrate a realistic work-time distributio",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/notes/synthetic-timing-assumption-audit.md",
+      "tags": [
+        "synthetic data",
+        "Bundy"
+      ],
+      "related": [
+        "bundy-experiment",
+        "stream-spec",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-check-cases-py",
+      "title": "Check Cases",
+      "short": "Check Cases",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/check_cases.py`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/check_cases.py",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-check-reproducibility-py",
+      "title": "Check Reproducibility",
+      "short": "Check Reproducibility",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/check_reproducibility.py`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/check_reproducibility.py",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-verify-py",
+      "title": "Verify",
+      "short": "Verify",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify.py`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify.py",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-verify-cases-py",
+      "title": "Verify Cases",
+      "short": "Verify Cases",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify_cases.py`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify_cases.py",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-verify-edges-py",
+      "title": "Verify Edges",
+      "short": "Verify Edges",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify_edges.py`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/verify_edges.py",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-public-sample-compare-py",
+      "title": "Compare",
+      "short": "Compare",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/compare.py`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/public-sample/compare.py",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-cases-answer-key-answer-key-md",
+      "title": "Answer Key",
+      "short": "Answer Key",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/answer-key.md`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/answer-key.md",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-cases-answer-key-case-stream",
+      "title": "Case",
+      "short": "Case",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/case.stream`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/case.stream",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-cases-answer-key-case-stream-policy-json",
+      "title": "Case.Stream.Policy",
+      "short": "Case.Stream.Policy",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/case.stream.policy.json`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/case.stream.policy.json",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-cases-answer-key-manifest-json",
+      "title": "Manifest",
+      "short": "Manifest",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/manifest.json`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/answer-key/manifest.json",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-cases-handoffs-case-stream",
+      "title": "Case",
+      "short": "Case",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/case.stream`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/case.stream",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-cases-handoffs-case-stream-policy-json",
+      "title": "Case.Stream.Policy",
+      "short": "Case.Stream.Policy",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/case.stream.policy.json`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/case.stream.policy.json",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-labs-2026-12-01-mixed-synthetic-stream-workload-codex-files-experiments-mixed-workload-cases-handoffs-manifest-json",
+      "title": "Manifest",
+      "short": "Manifest",
+      "group": "SYNTHETIC WORKLOAD SOURCES",
+      "section": "data",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Pinned source snapshot of `labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/manifest.json`. Use the source manifest for repository revision and digest.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream/labs/2026-12-01-mixed-synthetic-stream-workload-codex/files/experiments/mixed-workload/cases/handoffs/manifest.json",
+      "tags": [
+        "synthetic workload",
+        "fixture source"
+      ],
+      "related": [
+        "source-manifest",
+        "workload",
+        "answer-key"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-run-vectors-py",
+      "title": "Run Vectors",
+      "short": "Run Vectors",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/run_vectors.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/run_vectors.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-spec-sources-sha256",
+      "title": "Sources.Sha256",
+      "short": "Sources.Sha256",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/spec/SOURCES.sha256`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/spec/SOURCES.sha256",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-spec-core-v0-1b-jsonl",
+      "title": "Core V0.1B",
+      "short": "Core V0.1B",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/spec/core-v0.1b.jsonl`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/spec/core-v0.1b.jsonl",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-spec-hardening-v0-1c-jsonl",
+      "title": "Hardening V0.1C",
+      "short": "Hardening V0.1C",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/spec/hardening-v0.1c.jsonl`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/spec/hardening-v0.1c.jsonl",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-init-py",
+      "title": "  Init  ",
+      "short": "  Init  ",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/stream01b/__init__.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/__init__.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-canon-py",
+      "title": "Canon",
+      "short": "Canon",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/stream01b/canon.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/canon.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-cli-py",
+      "title": "Cli",
+      "short": "Cli",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/stream01b/cli.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/cli.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-labels-json",
+      "title": "Labels",
+      "short": "Labels",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/stream01b/labels.json`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/labels.json",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-names-py",
+      "title": "Names",
+      "short": "Names",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/stream01b/names.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/names.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-pacing-py",
+      "title": "Pacing",
+      "short": "Pacing",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/stream01b/pacing.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/pacing.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-server-py",
+      "title": "Server",
+      "short": "Server",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/stream01b/server.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/server.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-vectors-py",
+      "title": "Vectors",
+      "short": "Vectors",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/stream01b/vectors.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/vectors.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-views-py",
+      "title": "Views",
+      "short": "Views",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/stream01b/views.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/views.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-web-index-html",
+      "title": "Index.Html",
+      "short": "Index.Html",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/stream01b/web/index.html`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/web/index.html",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-stream01b-writer-py",
+      "title": "Writer",
+      "short": "Writer",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/stream01b/writer.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/stream01b/writer.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-terminal-py",
+      "title": "Terminal",
+      "short": "Terminal",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/terminal.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/terminal.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-tests-test-hardening-py",
+      "title": "Test Hardening",
+      "short": "Test Hardening",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/tests/test_hardening.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/tests/test_hardening.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-tests-test-kernel-full-py",
+      "title": "Test Kernel Full",
+      "short": "Test Kernel Full",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/tests/test_kernel_full.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/tests/test_kernel_full.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-tests-test-pacing-py",
+      "title": "Test Pacing",
+      "short": "Test Pacing",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/tests/test_pacing.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/tests/test_pacing.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    },
+    {
+      "id": "source-stream-reader-round14-reader-python-tests-test-reader-py",
+      "title": "Test Reader",
+      "short": "Test Reader",
+      "group": "ROUND-14 READER SNAPSHOT",
+      "section": "bundy",
+      "type": "SOURCE SNAPSHOT",
+      "description": "Round-14 Reader snapshot of `reader/python/tests/test_reader.py`; see source manifest for its pinned revision and hash.",
+      "path": "labs/2026-12-01-bundy-interval-reconstruction-codex/files/references/source-pack/stream-reader-round14/reader/python/tests/test_reader.py",
+      "tags": [
+        "Reader",
+        "round 14",
+        "implementation"
+      ],
+      "related": [
+        "round14-reader-compatibility",
+        "source-manifest"
+      ]
+    }
+  ]
+}

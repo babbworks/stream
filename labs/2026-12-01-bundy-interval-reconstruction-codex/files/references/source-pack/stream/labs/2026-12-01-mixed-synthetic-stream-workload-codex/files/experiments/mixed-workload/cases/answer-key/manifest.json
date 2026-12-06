@@ -1,0 +1,24 @@
+{
+  "cutoff_offset": 116,
+  "entries": 15,
+  "event_counts": {
+    "agent-begin": 1,
+    "agent-end": 1,
+    "assignment": 1,
+    "human-begin": 1,
+    "human-end": 1,
+    "intake": 1,
+    "link": 1,
+    "machine-begin": 1,
+    "parent": 1,
+    "queue": 1,
+    "spend": 1,
+    "tool-begin": 1,
+    "tool-end": 1,
+    "unqueue": 1
+  },
+  "scenario": "answer-key",
+  "sha256": "bd3418f9d492a9d39ff84ba303a05f36d2c8745f65cd2c75510a23878c96b46a",
+  "start_epoch": 1767225600,
+  "synthetic": true
+}

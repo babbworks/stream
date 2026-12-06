@@ -6,45 +6,33 @@ How should Bundy pair interval boundaries and report run time, actor time, wall 
 
 ## Working documents
 
-- [Projection experiment](files/experiments/bundy-projection/README.md) — a narrow v0.1b reader adapter and tested calculations.
-- [Question register](notes/question-register.md) — status, evidence and next steps.
-- [Candidate lens design template](notes/lens-design-template.md) — reusable questions tested through Bundy.
-- [Initial comparison](notes/initial-comparison.md) — historical methods as optional design evidence.
-- [Agent self-observation proposal](notes/agent-self-observation.md) — an opt-in, observable STREAM trace of lens-development work.
-- [Lens data-access choices](notes/lens-data-access.md) — when to replay source logs or reuse reader projections and caches.
-- [Reader–Lens operating model](notes/reader-lens-operating-model.md) — implementation-neutral source/projection boundaries, access modes, lens demand map, cache rules, operating modes, and prioritized experiments. It explicitly keeps detailed Bundy mechanics open.
-- [Reader demand survey](notes/reader-demand-survey.md) — semithorough pass across all registered families, including query shapes, likely Reader pressure, evidence gaps, shared capabilities, and an order for deeper lens studies.
-- [Continuation checkpoint](notes/continuation-checkpoint.md) — active goal state and the restart point for the ongoing lens-by-lens Reader demand review.
-- [Board and Sessions comparison](notes/reader-demand-board-sessions.md) — detailed contrast between point-in-time open state, liveness evidence and gap-inferred sessions, with Reader query shapes and distinguishing cases.
-- [Frick and Baldwin comparison](notes/reader-demand-frick-baldwin.md) — state-transition history versus version/field comparison, with current-spec caveats, prefix/snapshot demands and concurrency questions.
-- [Time-series lens comparison](notes/reader-demand-time-series.md) — Pacioli, Felt, Dey, Cooper and Grant: units, buckets, signal features, time-zone projection, finite differences and cache dependencies.
-- [Burroughs and Hollerith comparison](notes/reader-demand-burroughs-hollerith.md) — source-addressed listing, retry identity, ordering/pagination, sparse time/object grouping and provenance.
-- [Queue, plan, process and Regeneration analysis](notes/reader-demand-queue-plan-process-regeneration.md) — proposed Erlang/Gantt/Shewhart joins and baselines, plus qualification requirements for the upstream Regeneration candidate.
-- [Adjacent candidate classification](notes/reader-demand-adjacent-candidates.md) — separates possible lens families from Reader-wide provenance, coverage and authority capabilities or method primitives.
-- [Lens-demand manifest sketch](notes/lens-demand-manifest-sketch.md) — a research-only declaration shape that separates semantic requirements, serving preferences, common filter vocabulary, method dials and presentation.
-- [Manifest evaluation](notes/lens-demand-manifest-evaluation.md) — field-by-field comparison across Bundy, Board, Sessions and Shewhart, plus candidate common result basis and cache invalidation cases.
-- [Occurrence-time trace](notes/occurrence-time-trace.md) — decoded round-14 fixture values, candidate event-time calculation, Reader output comparison and unresolved anchor/refusal edge cases.
-- [Bundy rule coverage matrix](notes/bundy-rule-coverage-matrix.md) — what the existing experiment tests, what its code currently does, and which method decisions remain open.
-- [Boundary evidence and citation pairing](notes/bundy-boundary-evidence-pairing.md) — separates Reader validity, Bundy eligibility and user selection; records cites evidence and unresolved evidence-part rules.
-- [Bundy window and open-time semantics](notes/bundy-window-open-time-semantics.md) — separates replay cutoff, half-open report window and evaluation instant, with unresolved endpoint and open-span cases.
-- [Bundy actor attribution and handoff filters](notes/bundy-actor-attribution.md) — distinguishes Reader actor from recorder, interval attribution from actor filtering, and overlap from real handoff evidence.
-- [Cross-actor cited-end audit](notes/bundy-cross-actor-citation-audit.md) — compares v0.1b same-`c` end semantics with actor and slot equality; records the untested Reader/Bundy boundary.
-- [Boundary identity and slot matrix](notes/bundy-boundary-slot-matrix.md) — maps what `cites` and same-`c` do and do not establish across boundary fields, Reader validation and Bundy filtering.
-- [Boundary predicate and result basis sketch](notes/bundy-boundary-predicate-sketch.md) — separates Reader replay, Bundy eligibility, cite pairing, selection, measures and presentation, with candidate provenance and dispositions.
-- [Boundary predicate walkthrough](notes/bundy-boundary-predicate-walkthrough.md) — hand-applies the stages to the 15-position answer key and audits result coverage and provenance gaps.
-- [Disposition delivery tradeoff](notes/bundy-disposition-delivery-tradeoff.md) — compares a full per-position ledger with compact results, streamed pages and queryable provenance across Bundy and other lens families.
-- [Coverage denominators](notes/bundy-coverage-denominators.md) — explains the source, Reader, eligibility, pairing, selection and measure denominators using the existing answer key.
-- [Measured synthetic fixture shapes](notes/synthetic-fixture-measured-shapes.md) — describes duration and overlap results from the two larger fixtures, with the pre-round-14 time-basis limitation.
-- [Coverage status against the current Reader contract](notes/bundy-coverage-contract-status.md) — separates exact structural counts from unsupported time measures and visibility-sensitive source totals.
-- [Bundy resource-cost map](notes/bundy-resource-cost-map.md) — traces current memory/time growth and interprets previously recorded local observations without making a scale claim.
-- [Bundy incremental dependency map](notes/bundy-incremental-dependency-map.md) — distinguishes append updates, moving windows and evaluation, and invalidation from corrections or visibility changes.
-- [Bundy dashboard query-basis walkthrough](notes/bundy-dashboard-query-basis-walkthrough.md) — hand-calculates what changes with a new close, a moving evaluation instant, a wider window and an actor filter.
-- [Bundy result status and freshness](notes/bundy-result-status-and-freshness.md) — separates target freshness, scope completeness, visibility, semantic support and per-record disposition.
-- [Reader versus Bundy status responsibility](notes/bundy-reader-status-responsibility.md) — maps current Reader evidence to lens-owned eligibility, pairing, selection and measure claims.
-- [Bundy saved-view audit](notes/bundy-saved-view-audit.md) — checks reproducibility, method/Reader/spec identity, visibility and the current time mismatch in the existing proposal.
-- [Bundy lab synthesis checklist](notes/bundy-lab-synthesis-checklist.md) — groups evidence, owner decisions, Reader dependencies and possible later implementation/verification work.
-- [Bundy owner-review worksheet](notes/bundy-owner-review-worksheet.md) — lists high-impact method questions, alternatives, consequences and dependencies with no choices selected.
-- [Synthetic timing assumptions](notes/synthetic-timing-assumption-audit.md) — identifies why example times are rounded and which generator distributions are authored rather than empirically calibrated.
+The [research paths index](files/notes/INDEX.md) groups the notes by design question and pairs evidence that should be read together. The local Lens Lab reading room loads its searchable catalog from `files/references/library.json`; it groups sources by topic and exposes paired-document links, comparison, and the Bundy results explorer.
+
+### Start here
+
+- [Question register](notes/question-register.md) — status, evidence, and next steps.
+- [Candidate lens design template](notes/lens-design-template.md) — reusable questions about evidence, controls, operation, and verification.
+- [Bundy owner-review worksheet](notes/bundy-owner-review-worksheet.md) — alternatives and consequences, with no choices selected.
+- [Bundy synthesis checklist](notes/bundy-lab-synthesis-checklist.md) — findings, owner decisions, Reader dependencies, and possible follow-up.
+
+### Reader and other lens demands
+
+- [Reader–Lens operating model](notes/reader-lens-operating-model.md) and [Reader demand survey](notes/reader-demand-survey.md) — implementation-neutral serving concepts and demands across lens families.
+- [Manifest sketch](notes/lens-demand-manifest-sketch.md) and [manifest evaluation](notes/lens-demand-manifest-evaluation.md) — candidate shared language for semantic requirements, serving preferences, filters, and method controls.
+- Detailed lens comparisons: [Board and Sessions](notes/reader-demand-board-sessions.md), [Frick and Baldwin](notes/reader-demand-frick-baldwin.md), [time-series lenses](notes/reader-demand-time-series.md), [Burroughs and Hollerith](notes/reader-demand-burroughs-hollerith.md), [queue/plan/process/Regeneration](notes/reader-demand-queue-plan-process-regeneration.md), and [adjacent candidates](notes/reader-demand-adjacent-candidates.md).
+
+### Bundy mechanics and operations
+
+- [Projection experiment](files/experiments/bundy-projection/README.md), [rule coverage](notes/bundy-rule-coverage-matrix.md), and [round-14 Reader compatibility](notes/round14-reader-compatibility.md).
+- Pairing and eligibility: [evidence pairing](notes/bundy-boundary-evidence-pairing.md), [slot matrix](notes/bundy-boundary-slot-matrix.md), [predicate sketch](notes/bundy-boundary-predicate-sketch.md), [walkthrough](notes/bundy-boundary-predicate-walkthrough.md), and [coverage denominators](notes/bundy-coverage-denominators.md).
+- Time and actors: [occurrence-time trace](notes/occurrence-time-trace.md), [window/open-time semantics](notes/bundy-window-open-time-semantics.md), [actor attribution](notes/bundy-actor-attribution.md), and [cross-actor citation audit](notes/bundy-cross-actor-citation-audit.md).
+- Results and cost: [status and freshness](notes/bundy-result-status-and-freshness.md), [incremental dependencies](notes/bundy-incremental-dependency-map.md), [resource cost](notes/bundy-resource-cost-map.md), [saved-view audit](notes/bundy-saved-view-audit.md), and [result-delivery tradeoff](notes/bundy-disposition-delivery-tradeoff.md).
+
+### Source pack and provenance
+
+- [Source-pack guide](files/references/README.md) explains which material is normative, implementation evidence, prior art, or an adjacent consumer example.
+- [Pinned source manifest](files/references/source-pack/manifest.json) records repository revisions and SHA-256 hashes for each snapshot.
+- The pack contains 78 curated snapshots: the v0.1b spec, lens register and draft, round-14 Reader files, synthetic-workload generators, fixtures and checks, Workwarrior prior art, Workwarrior Standard research, and one adjacent MAKE consumer example. The searchable catalog contains 135 items. Original repositories remain authoritative.
 
 ## What was done
 
