@@ -3,11 +3,13 @@
 import argparse
 import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'reader/python'))
+READER_PYTHON=Path(os.environ.get('STREAM_READER_PYTHON', ROOT/'reader/python'))
+sys.path.insert(0,str(READER_PYTHON))
 from stream01b.logfile import LogFile
 from stream01b.kernel import Reader, _batch_id
 
@@ -138,7 +140,10 @@ def project(path,window,evaluation,actors=None,prefix=None):
     return {'basis':{'log_sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest(),
                      'last_position':reader.n,'prefix_sha256':prefix_sha256,'selection':'v0.1b is/activity boundaries','window':[lo,hi],
                      'evaluation':evaluation,'actors':sorted(actors) if actors is not None else None,
-                     'method':'experimental-bundy-is-activity (unversioned)','time_unit':'seconds'},
+                     'method':'experimental-bundy-is-activity (unversioned)',
+                     'reader':os.environ.get('STREAM_READER_ID','reader/python bundled at lab base'),
+                     'spec':os.environ.get('STREAM_SPEC_ID','v0.1b at lab base'),
+                     'time_unit':'seconds'},
             'run_time':sum(x['finish']-x['start'] for x in closed),
             'actor_time':sum(union_length(v) for v in groups.values()),
             'wall_coverage':union_length([(x['start'],x['finish']) for x in closed]),

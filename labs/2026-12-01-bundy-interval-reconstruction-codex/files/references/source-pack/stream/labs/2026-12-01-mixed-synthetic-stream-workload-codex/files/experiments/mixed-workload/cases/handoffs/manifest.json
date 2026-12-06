@@ -1,0 +1,27 @@
+{
+  "cutoff_offset": 26938,
+  "entries": 2327,
+  "event_counts": {
+    "agent-begin": 150,
+    "agent-end": 150,
+    "assignment": 150,
+    "handoff": 150,
+    "human-begin": 150,
+    "human-end": 150,
+    "link": 150,
+    "machine-begin": 150,
+    "machine-end": 150,
+    "parent": 150,
+    "pause": 38,
+    "queue": 150,
+    "result": 150,
+    "resume": 38,
+    "tool-begin": 150,
+    "tool-end": 150,
+    "unqueue": 150
+  },
+  "scenario": "handoffs",
+  "sha256": "76a31832e566fc7923037b3e9e5311190cfc23545941607fc2eb32c199681bc6",
+  "start_epoch": 1767225600,
+  "synthetic": true
+}

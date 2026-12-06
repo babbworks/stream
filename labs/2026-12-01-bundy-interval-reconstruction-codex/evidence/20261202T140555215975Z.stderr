@@ -1,0 +1,53 @@
+test_the_kernel_continuation_mask_is_D_O_M (test_hardening.Algebra.test_the_kernel_continuation_mask_is_D_O_M) ... ok
+test_other_side_property_write_needs_authority (test_hardening.OtherSide.test_other_side_property_write_needs_authority) ... ok
+test_other_side_transfer_needs_the_same_authority_as_a_direct_one (test_hardening.OtherSide.test_other_side_transfer_needs_the_same_authority_as_a_direct_one) ... ok
+test_under_an_unrelated_grant_does_not_hide_the_authorizing_grant (test_hardening.UnderGrant.test_under_an_unrelated_grant_does_not_hide_the_authorizing_grant)
+Finding 2: `under` replaced the grant that authorised the act, so a one-use grant was never spent. ... ok
+test_unknown_value (test_kernel_full.Absence.test_unknown_value) ... ok
+test_acknowledgement_posts_nothing_and_is_recorded_once (test_kernel_full.Acknowledges.test_acknowledgement_posts_nothing_and_is_recorded_once) ... ok
+test_all_or_nothing (test_kernel_full.Batches.test_all_or_nothing) ... ok
+test_revoking_a_parent_ends_the_child (test_kernel_full.Chains.test_revoking_a_parent_ends_the_child) ... ok
+test_stored_bits_filled_in (test_kernel_full.Compose.test_stored_bits_filled_in) ... ok
+test_actuates (test_kernel_full.Evidence.test_actuates) ... ok
+test_anticipates (test_kernel_full.Evidence.test_anticipates) ... ok
+test_realises (test_kernel_full.Evidence.test_realises) ... ok
+test_records_adjust (test_kernel_full.Evidence.test_records_adjust) ... ok
+test_under_with_uses (test_kernel_full.Evidence.test_under_with_uses) ... ok
+test_refused_positions_survive_replay (test_kernel_full.Framing.test_refused_positions_survive_replay) ... ok
+test_seal_and_segment (test_kernel_full.Framing.test_seal_and_segment) ... ok
+test_tamper_is_caught (test_kernel_full.Framing.test_tamper_is_caught) ... ok
+test_declared_issuer_may_go_negative (test_kernel_full.Issuer.test_declared_issuer_may_go_negative) ... ok
+test_invalid_fact_form (test_kernel_full.Packs.test_invalid_fact_form) ... ok
+test_loosen_refused (test_kernel_full.Packs.test_loosen_refused) ... ok
+test_tighten_alias_invalid (test_kernel_full.Packs.test_tighten_alias_invalid) ... ok
+test_no_joining_anothers_boundary (test_kernel_full.Security.test_no_joining_anothers_boundary) ... ok
+test_no_retiring_anothers_item (test_kernel_full.Security.test_no_retiring_anothers_item) ... ok
+test_no_self_grant_over_anothers_book (test_kernel_full.Security.test_no_self_grant_over_anothers_book) ... ok
+test_only_granter_owner_or_root_revokes (test_kernel_full.Security.test_only_granter_owner_or_root_revokes) ... ok
+test_only_root_declares_issuer (test_kernel_full.Security.test_only_root_declares_issuer) ... ok
+test_regrant_needs_delegation_and_is_capped (test_kernel_full.Security.test_regrant_needs_delegation_and_is_capped) ... ok
+test_reversal_under_a_grant_spends_a_use (test_kernel_full.Security.test_reversal_under_a_grant_spends_a_use) ... ok
+test_reversing_needs_authority_over_the_debited_book (test_kernel_full.Security.test_reversing_needs_authority_over_the_debited_book) ... ok
+test_settle_must_match_the_hold (test_kernel_full.Security.test_settle_must_match_the_hold) ... ok
+test_time_cannot_go_backwards (test_kernel_full.Security.test_time_cannot_go_backwards) ... ok
+test_undo_must_match_the_cited_entry (test_kernel_full.Security.test_undo_must_match_the_cited_entry) ... ok
+test_window_needs_time (test_kernel_full.Security.test_window_needs_time) ... ok
+test_delta_does_not_move_the_clock (test_kernel_full.Time.test_delta_does_not_move_the_clock)
+Round 14 (d-020): time for authority comes only from time anchors. ... ok
+test_validity_window (test_kernel_full.Time.test_validity_window) ... ok
+test_paced_equals_unpaced (test_pacing.Pacing.test_paced_equals_unpaced) ... ok
+test_refused_position_kept_on_replay (test_reader.Behaviour.test_refused_position_kept_on_replay) ... ok
+test_retire_releases_a_hold (test_reader.Behaviour.test_retire_releases_a_hold) ... ok
+test_rules (test_reader.Canonical.test_rules) ... ok
+test_alphabet (test_reader.Header.test_alphabet) ... ok
+test_overflow_refused (test_reader.Header.test_overflow_refused) ... ok
+test_round_trip_random (test_reader.Header.test_round_trip_random) ... ok
+test_names (test_reader.Names.test_names) ... ok
+test_trace_and_laws (test_reader.StartUp.test_trace_and_laws) ... ok
+test_all (test_reader.Vectors.test_all) ... ok
+test_hold (test_reader.Views.test_hold) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.901s
+
+OK

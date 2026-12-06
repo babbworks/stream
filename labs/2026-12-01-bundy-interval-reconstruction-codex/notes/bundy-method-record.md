@@ -5,6 +5,11 @@ A proposal, not an adopted method. This fills the lens design template
 after round 2, so the template's §9 (verification and decisions) has one
 worked instance to point at.
 
+This record is a historical round-2 snapshot. Its reader citation, test
+count, and compatibility status are superseded by
+[`round14-reader-compatibility.md`](round14-reader-compatibility.md); the
+current experiment remains unversioned and is not adopted.
+
 ## 1. Purpose and scope
 
 Reconstruct and report selected work intervals, open recorded work,
