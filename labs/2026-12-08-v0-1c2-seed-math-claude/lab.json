@@ -1,0 +1,14 @@
+{
+  "id": "2026-12-08-v0-1c2-seed-math-claude",
+  "title": "v0.1c2 seed math",
+  "question": "Can the kernel's tables be computed at start-up from nothing but a first distinction, step by step, with every stipulation named, instead of being supplied?",
+  "author": "claude",
+  "created": "2026-12-08",
+  "kind": "changes",
+  "base": {
+    "commit": "886b758c18f56a6d426104c3d8468f3fc61e236f",
+    "from": null
+  },
+  "removed": [],
+  "engages": []
+}

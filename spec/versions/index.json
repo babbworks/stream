@@ -60,6 +60,24 @@
       "issues": [],
       "discussions": [],
       "supersedes": "v0.1b"
+    },
+    {
+      "id": "v0.1c2",
+      "label": "v0.1c2",
+      "title": "STREAM v0.1c2: seed math (experimental variant of v0.1c)",
+      "date": "2026-12-08",
+      "summary": "Experimental variant: the kernel computes its tables at start-up from a first distinction, step by step, with every stipulation named, and seals the result into GENESIS. Does not replace v0.1c.",
+      "format": "markdown",
+      "source": "spec/versions/v0.1c2.md",
+      "related": [
+        {"label": "Main iteration (v0.1c)", "path": "spec/versions/v0.1c.md"}
+      ],
+      "status": "draft",
+      "labs": ["2026-12-08-v0-1c2-seed-math-claude"],
+      "release": null,
+      "issues": [],
+      "discussions": [],
+      "supersedes": null
     }
   ]
 }
