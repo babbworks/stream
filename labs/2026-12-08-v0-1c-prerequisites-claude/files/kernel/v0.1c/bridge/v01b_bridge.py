@@ -32,6 +32,10 @@ sys.path.insert(0, str(ROOT / "reader" / "python"))
 import stream_wire as w  # noqa: E402
 from stream01b import header as hdr, vectors as v1, writer  # noqa: E402
 from stream01b.kernel import Reader  # noqa: E402
+sys.path.insert(0, str(HERE.parent / "kernel"))
+from stream01c import Reader01c  # noqa: E402
+
+KERNEL_REFS = {"kernel:time": 8, "kernel:pack": 9, "kernel:peer": 10}   # seed items (proposal P1)
 
 SOURCES = [ROOT / "reader/python/spec/core-v0.1b.jsonl", ROOT / "reader/python/spec/hardening-v0.1c.jsonl"]
 OUT = HERE.parent / "vectors" / "kernel-v0.1b-in-v0.1c.jsonl"
@@ -44,7 +48,12 @@ DIVERGENCES = {
     "core-v0.1b#H02": (2, {"accept": False, "code": 125}, "v01c-link-byte",
             "the line cites itself; a v0.1c link can only point back, so the wire refuses it before the kernel's 603"),
 }
-# Carried but not yet different: X01's delta of 16384 is written by the v0.1c wire as a varint (d-061), but the
+KERNEL_DIVERGENCES = {
+    # where the v0.1c kernel (stream01c) decides differently from v0.1b, on purpose
+    "core-v0.1b#X01": (2, {"accept": True}, "d-061",
+                       "a time delta of 16384 is ordinary in v0.1c; v0.1b's 14-bit header refused it (302)"),
+}
+# Carried but not yet different under the v0.1b kernel: X01's delta of 16384 is written by the v0.1c wire as a varint (d-061), but the
 # v0.1b kernel used for replay still refuses it with 302. It will accept once the guards run on v0.1c rules.
 
 
@@ -70,6 +79,8 @@ class Writer:
         self.pos = 0
 
     def ref(self, name, role, fi, pending):
+        if name in KERNEL_REFS:
+            return {"reg": KERNEL_REFS[name]}
         if name in self.paths:
             return {"reg": self.register.index(self.paths[name])}
         if name in pending:
@@ -170,7 +181,7 @@ class Writer:
 def to_v01b(fact, labels, posmap_back, steps):
     """A decoded v0.1c fact back to a v0.1b line, names from the label pack."""
     def name(x):
-        return labels[x["id"]]
+        return labels.get(x["id"], x["id"])          # kernel:time and the other seed items keep their own ids
     x = fact.get("extras", {})
     if "genesis" in x:
         g = x["genesis"]
@@ -216,7 +227,7 @@ def to_v01b(fact, labels, posmap_back, steps):
     return f
 
 
-def bridge(vec):
+def bridge(vec, kernel="v0.1b"):
     by_hash, by_placeholder = v1._packs()
     probe = Reader(policy_resolver=by_hash.get)
     wr = Writer(probe.K, lambda p: by_placeholder.get(p, p).split(":", 1)[-1] if p in by_placeholder
@@ -233,7 +244,7 @@ def bridge(vec):
     data = w.encode(wr.items + [{"control": "seal"}])
     _, entries, _ = w.read_log(data)
     back = {v1c: v1p for v1p, v1c in wr.posmap.items()}
-    reader = Reader(policy_resolver=by_hash.get)
+    reader = (Reader01c if kernel == "v0.1c" else Reader)(policy_resolver=by_hash.get)
     reader.open([f"STREAM/1 kernel=sha256:{reader.K}"])
     for e in entries:
         f = to_v01b(e["facts"][0], wr.labels, back, wr.steps)
@@ -241,18 +252,18 @@ def bridge(vec):
         if "genesis" in f:
             f["rec"] = f["genesis"]["roots"][0] if f["genesis"]["roots"] else "actor:none"
         try:
-            res = reader.submit(writer.line_of(f))
+            res = reader.submit_fact(f, e["digest"]) if kernel == "v0.1c" else reader.submit(writer.line_of(f))
             verdicts[v1p] = {"accept": res.accepted, **({} if res.accepted else {"code": res.code}), "at": "kernel"}
         except hdr.HeaderError as ex:
             verdicts[v1p] = {"accept": False, "code": ex.code, "at": "kernel"}
     return data, wr, verdicts, reader
 
 
-def compare(vec, verdicts, reader, key):
+def compare(vec, verdicts, reader, key, kernel="v0.1b"):
     """Differences from the v0.1b expectations, minus the declared divergences."""
     problems, diverged = [], []
     want = {e["pos"]: e for e in vec["expect"]}
-    div = DIVERGENCES.get(key)
+    div = (KERNEL_DIVERGENCES if kernel == "v0.1c" else {}).get(key) or DIVERGENCES.get(key)
     for i in sorted(set(want) | set(verdicts)):
         if i not in want:
             continue

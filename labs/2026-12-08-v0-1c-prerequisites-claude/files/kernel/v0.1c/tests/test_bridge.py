@@ -35,5 +35,27 @@ class Bridge(unittest.TestCase):
         self.assertEqual(n, len(STORED))
 
 
+    def test_v01c_kernel(self):
+        """The same vectors through the v0.1c kernel step (stream01c): X01 now accepted (d-061)."""
+        for src in b.SOURCES:
+            for line in src.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                vec = json.loads(line)
+                key = f"{src.stem}#{vec['id']}"
+                with self.subTest(key):
+                    data, wr, verdicts, reader = b.bridge(vec, "v0.1c")
+                    problems, _ = b.compare(vec, verdicts, reader, key, "v0.1c")
+                    self.assertEqual(problems, [])
+
+    def test_anchor_vectors(self):
+        for line in (HERE / "vectors" / "kernel-v0.1c-anchors.jsonl").read_text(encoding="utf-8").splitlines():
+            vec = json.loads(line)
+            with self.subTest(vec["id"]):
+                data, wr, verdicts, reader = b.bridge(vec, "v0.1c")
+                problems, _ = b.compare(vec, verdicts, reader, "anchors#" + vec["id"], "v0.1c")
+                self.assertEqual(problems, [])
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -37,6 +37,11 @@
       "auto": true
     },
     {
+      "ref": "file:kernel/v0.1c/kernel/stream01c.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:kernel/v0.1c/tests/test_bridge.py",
       "how": "changes",
       "auto": true
@@ -53,6 +58,11 @@
     },
     {
       "ref": "file:kernel/v0.1c/vectors/kernel-v0.1b-in-v0.1c.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-anchors.jsonl",
       "how": "changes",
       "auto": true
     },
