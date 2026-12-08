@@ -1,9 +1,10 @@
-"""Generate kernel/v0.1c/vectors/wire-v0.1c.jsonl from the reference codec.
+"""Generate kernel/v0.1c/vectors/wire-v0.1c.jsonl from the reference codec (spec v0.1c round 2).
 
     python3 -I kernel/v0.1c/wire/make_vectors.py
 
-Every vector holds its logical items, the exact bytes (hex) and the resolved
-entries; error vectors hold bytes and the expected refusal code.
+Every vector holds its logical items, the exact bytes (hex), the resolved entries and
+the spec elements it covers; error vectors hold bytes and the expected refusal code.
+Round 2 follows proposals P1-P10 of spec/versions/v0.1c.md section 11.2 (not yet decided).
 """
 import json
 import sys
@@ -15,51 +16,64 @@ import stream_wire as w  # noqa: E402
 
 K = "11" * 32
 P = "00" * 32
-GEN = {"c": 0, "phase": "instant", "est": False, "roles": "",
+LOG, OWNER = {"reg": 11}, {"reg": 12}          # GENESIS births the log at 1.0.s and the root recorder at 1.0.rec
+TIME, PACK, PEER = {"reg": 8}, {"reg": 9}, {"reg": 10}
+GEN = {"c": 0, "phase": "instant", "est": False, "roles": "s", "carry": {"s": {"new": True}},
        "extras": {"rec": {"new": True}, "genesis": {"clock": "utc", "log": "ops", "policy": "22" * 32,
                                                     "seed": "33" * 32, "roots": ["owner"], "time-unit": "s", "tz": "UTC"}}}
-OWNER = {"reg": 8}          # the first birth after the 8 seed kinds: GENESIS 1.0.rec
+
+
+def book(prop, m, rec=OWNER, extra=None):
+    """A bookkeeping entry (P1): an `is` fact on the log, k a kernel property."""
+    x = {"rec": rec}
+    x.update(extra or {})
+    return {"entry": [{"c": 34, "phase": "instant", "est": False, "roles": "skm",
+                       "carry": {"s": LOG, "k": prop, "m": m}, "extras": x}]}
 
 
 def head(*rest):
     return [{"control": "preamble", "kernel": K}, {"control": "segment", "prev": P},
-            {"entry": [GEN]}, {"control": "anchor", "t": 1796630400, "rec": OWNER}] + list(rest)
+            {"entry": [GEN]}, book(TIME, {"int": 1796630400})] + list(rest)
 
 
 OK = []
+COMMON = ["v01c-control-records", "v01c-lead-byte", "v01c-seal-chain", "v01c-kernel-genesis", "v01c-bookkeeping-entries"]
 
-OK.append(("W01", "GENESIS alone, sealed", head({"control": "seal"})))
+OK.append(("W01", "GENESIS (births the log at 1.0.s) and a time anchor entry, sealed", COMMON, head({"control": "seal"})))
 
-# alice is born as a grant holder; book ops and book acme born by first mention
-OK.append(("W02", "Grant, pending payment under it, settlement as a 3-byte move record (sigma)", head(
+OK.append(("W02", "Grant, pending payment under it, settlement as a 4-byte move record (sigma)",
+           COMMON + ["v01c-move-record", "v01c-units-steps", "d-070"], head(
     {"entry": [{"c": 44, "phase": "instant", "est": False, "roles": "sokm",
                 "carry": {"s": {"new": True}, "o": {"new": True}, "k": ["pull"], "m": {"steps": 50000}},
                 "extras": {"rec": OWNER, "uses": 3}}]},
     {"entry": [{"c": 62, "phase": "instant", "est": False, "roles": "sokm",
-                "carry": {"s": {"reg": 10}, "o": {"new": True}, "k": {"new": True}, "m": {"steps": 12000}},
-                "t": 60, "links": [{"kind": "under", "back": 1}], "extras": {"rec": {"reg": 9}, "step": 2}}]},
+                "carry": {"s": {"reg": 14}, "o": {"new": True}, "k": {"new": True}, "m": {"steps": 12000}},
+                "t": 60, "links": [{"kind": "under", "back": 1}], "extras": {"rec": {"reg": 13}, "step": 2}}]},
     {"entry": [{"move": ["sigma"], "cites": 1, "t": 30}]},
     {"control": "seal"})))
 
-OK.append(("W03", "Meter readings in a batch: context states cell, phase, subject, object, kind, recorder and cadence; each reading is a lead byte and its value", head(
+OK.append(("W03", "Meter readings under a context entry: each reading names context 0 and carries only its value; time from the context's cadence",
+           COMMON + ["v01c-context-entry", "v01c-context-ref", "v01c-context-scope", "v01c-default-mask", "d-064", "d-065"], head(
     {"entry": [{"c": 2, "phase": "instant", "est": False, "roles": "sok",
                 "carry": {"s": {"new": True}, "o": {"new": True}, "k": {"new": True}}, "extras": {"rec": OWNER}}]},
-    {"control": "batch", "context": {"c": 98, "phase": "sample", "est": False, "roles": "sokm",
-                                      "s": {"reg": 9}, "o": {"reg": 10}, "k": {"reg": 11}, "rec": OWNER, "cadence": 900}},
-    {"entry": [{"carry": {"m": {"dec": 1240, "scale": 2}}}]},
-    {"entry": [{"carry": {"m": {"dec": 1251, "scale": 2}}}]},
-    {"entry": [{"carry": {"m": {"dec": 1263, "scale": 2}}}]},
-    {"control": "close"},
+    {"entry": [{"c": 98, "phase": "sample", "est": False, "roles": "sokm",
+                "carry": {"s": {"reg": 13}, "o": {"reg": 14}, "k": {"reg": 15}},
+                "extras": {"rec": OWNER, "context": {"mask": "m", "cadence": 900}}}]},
+    {"entry": [{"context": 0, "carry": {"m": {"dec": 1240, "scale": 2}}}]},
+    {"entry": [{"context": 0, "carry": {"m": {"dec": 1251, "scale": 2}}}]},
+    {"entry": [{"context": 0, "carry": {"m": {"dec": 1263, "scale": 2}}}]},
     {"control": "seal"})))
 
-OK.append(("W04", "Compound entry: a reported claim of an amount owed (world-sign-to, fact) carrying a possible transfer; the second fact inherits the slots and carries its own header", head(
-    {"entry": [{"c": 94 - 16, "phase": "instant", "est": False, "roles": "sokm",
+OK.append(("W04", "Compound entry: a reported claim of an amount owed carrying a possible transfer; the second fact inherits the values and carries its own header",
+           COMMON + ["v01c-compound-groups", "v01c-inheritance"], head(
+    {"entry": [{"c": 78, "phase": "instant", "est": False, "roles": "sokm",
                 "carry": {"s": {"new": True}, "o": {"new": True}, "k": {"new": True}, "m": {"steps": 400}},
                 "extras": {"rec": OWNER, "src": OWNER}},
                {"c": 62, "phase": "instant", "est": False, "roles": "sokm", "carry": {}}]},
     {"control": "seal"})))
 
-OK.append(("W05", "Birth and label in one entry: fact 1 labels the subject born in fact 0 (reference back 0, fact 0, role s)", head(
+OK.append(("W05", "Birth and label in one entry: fact 1 labels the subject born in fact 0 (reference back 0, fact 0, role s)",
+           COMMON + ["v01c-refs", "v01c-register"], head(
     {"entry": [{"c": 2, "phase": "instant", "est": False, "roles": "sok",
                 "carry": {"s": {"new": True}, "o": {"new": True}, "k": {"new": True}}, "extras": {"rec": OWNER}},
                {"c": 2, "phase": "instant", "est": False, "roles": "sokm",
@@ -67,86 +81,109 @@ OK.append(("W05", "Birth and label in one entry: fact 1 labels the subject born 
                           "m": {"str": "crate"}}}]},
     {"control": "seal"})))
 
-OK.append(("W06", "Batch back-reference: line 2 uses the thing born on line 1 (reference back 1)", head(
-    {"control": "batch", "context": {"rec": OWNER}},
+OK.append(("W06", "All-or-nothing batch (mode 0) with a back-reference: line 2 uses the thing born on line 1",
+           COMMON + ["v01c-batches", "v01c-refs", "d-048"], head(
+    {"control": "batch", "mode": 0},
     {"entry": [{"c": 2, "phase": "instant", "est": False, "roles": "sok",
-                "carry": {"s": {"new": True}, "o": {"new": True}, "k": {"new": True}}}]},
+                "carry": {"s": {"new": True}, "o": {"new": True}, "k": {"new": True}}, "extras": {"rec": OWNER}}]},
     {"entry": [{"c": 0, "phase": "instant", "est": False, "roles": "so",
-                "carry": {"s": {"back": 1, "fact": 0, "role": "s"}, "o": {"reg": 8}}}]},
+                "carry": {"s": {"back": 1, "fact": 0, "role": "s"}, "o": OWNER}, "extras": {"rec": OWNER}}]},
     {"control": "close"},
     {"control": "seal"})))
 
-OK.append(("W07", "Reversal as a move record (mu) with a reason", head(
+OK.append(("W07", "Reversal as a move record (mu) with a reason", COMMON + ["v01c-move-record"], head(
     {"entry": [{"c": 46, "phase": "instant", "est": False, "roles": "sokm",
                 "carry": {"s": {"new": True}, "o": {"new": True}, "k": {"new": True}, "m": {"steps": 1000}},
                 "extras": {"rec": OWNER}}]},
     {"entry": [{"move": ["mu"], "cites": 1, "extras": {"reason": "duplicate"}}]},
     {"control": "seal"})))
 
-OK.append(("W08", "Peer pin and a peer evidence reference", head(
-    {"control": "peer", "log": "44" * 32, "chain": "55" * 32},
+OK.append(("W08", "Peer pin entry and a peer evidence reference", COMMON, head(
+    book(PEER, {"hash2": ["44" * 32, "55" * 32]}),
     {"entry": [{"c": 110, "phase": "instant", "est": False, "roles": "sokm",
                 "carry": {"s": {"new": True}, "o": {"new": True}, "k": {"new": True}, "m": {"steps": 12000}},
                 "links": [{"kind": "peer", "peer": 0, "pos": 4}], "extras": {"rec": OWNER, "src": OWNER}}]},
     {"control": "seal"})))
 
-OK.append(("W09", "Bind, refusal journal, a second segment citing the chain", head(
-    {"control": "bind", "pack": "66" * 32, "rec": OWNER},
+OK.append(("W09", "Bind entry, refusal journal, a second segment citing the chain", COMMON, head(
+    book(PACK, {"hash": "66" * 32}),
     {"control": "refusal", "pos": 2, "digest": "77" * 32, "code": 705},
     {"control": "seal"})))
 
+lines = [{"c": 62, "phase": "instant", "est": False, "roles": "sokm",
+          "carry": {"s": {"new": True}, "o": {"new": True}, "k": {"new": True}, "m": {"steps": 100}}, "extras": {"rec": OWNER}}]
+lines += [{"carry": {"m": {"steps": 100 + i}}} for i in range(1, 17)]
+OK.append(("W10", "A 17-fact compound entry (no fixed limit) and a link to its fact 16 (escaped fact index)",
+           COMMON + ["v01c-compound-groups", "v01c-link-byte", "d-066"], head(
+    {"entry": lines},
+    {"entry": [{"c": 2, "phase": "instant", "est": False, "roles": "so", "carry": {"s": OWNER, "o": LOG},
+                "links": [{"kind": "cites", "back": 1, "fact": 16}], "extras": {"rec": OWNER}}]},
+    {"control": "seal"})))
 
-def hexs(b):
-    return b.hex()
+OK.append(("W11", "Each-on-its-own batch (mode 1); a delegated grant and its amendment (adjust, cites)",
+           COMMON + ["v01c-batches", "v01c-grant-amendment", "v01c-deference", "v01c-extras-13-14", "d-067", "d-069"], head(
+    {"control": "batch", "mode": 1},
+    {"entry": [{"c": 44, "phase": "instant", "est": False, "roles": "sokm",
+                "carry": {"s": {"new": True}, "o": {"new": True}, "k": ["record", "grant"], "m": {"steps": 900}},
+                "extras": {"rec": OWNER, "uses": 10, "delegated": True}}]},
+    {"entry": [{"c": 44, "phase": "instant", "est": False, "roles": "sokm",
+                "carry": {"s": {"back": 1, "fact": 0, "role": "s"}, "o": {"back": 1, "fact": 0, "role": "o"},
+                          "k": ["record"], "m": {"steps": 500}},
+                "links": [{"kind": "cites", "back": 1}], "extras": {"rec": OWNER, "adjust": True}}]},
+    {"control": "close"},
+    {"control": "seal"})))
 
 
 def with_second_segment(items):
     data = w.encode(items)
-    _, _, _ = w.read_log(data)
-    its, _, _ = w.read_log(data)
-    chain = its[-1]["chain"]
-    more = items + [{"control": "segment", "prev": chain},
+    chain = w.read_log(data)[0][-1]["chain"]
+    return items + [{"control": "segment", "prev": chain},
                     {"entry": [{"c": 0, "phase": "instant", "est": False, "roles": "so",
-                                "carry": {"s": {"reg": 8}, "o": {"reg": 8}}, "extras": {"rec": OWNER}}]},
+                                "carry": {"s": OWNER, "o": LOG}, "extras": {"rec": OWNER}}]},
                     {"control": "seal"}]
-    return more
 
 
 ERR = []
 
 
-def err(i, note, data, code):
-    ERR.append({"id": i, "note": note, "hex": data.hex(), "expect": {"code": code}})
+def err(i, note, data, code, covers):
+    ERR.append({"id": i, "note": note, "hex": data.hex(), "expect": {"code": code}, "covers": covers})
 
 
 def main():
     out = []
-    for vid, note, items in OK:
+    for vid, note, covers, items in OK:
         if vid == "W09":
             items = with_second_segment(items)
         data = w.encode(items)
         its, entries, register = w.read_log(data)
-        out.append({"id": vid, "note": note, "items": items, "hex": hexs(data), "bytes": len(data),
+        out.append({"id": vid, "note": note, "covers": covers, "items": items, "hex": data.hex(), "bytes": len(data),
                     "entries": entries, "register_size": len(register), "chain": its[-1]["chain"]})
     base = w.encode(head({"control": "seal"}))
     pre = w.encode(head())
     err("E01", "non-minimal varint (time 0 written as 0x80 0x00)",
-        pre + bytes([0x80 | w.F_H | w.F_T, 2, 0b11000000, 0x80, 0x00]), 120)
-    err("E02", "reserved header bit set", pre + bytes([0x80 | w.F_H, 2, 0b11000001]), 122)
-    err("E03", "a move record with a header", pre + bytes([0x80 | w.F_H | w.F_M, 2, 0b11000000, 4, 1]), 124)
-    err("E04", "no header outside a batch", pre + bytes([0x80]), 123)
+        pre + bytes([0x80 | w.F_H | w.F_T, 2, 0b11000000, 0x80, 0x00]), 120, ["v01c-lead-byte"])
+    err("E02", "reserved header bit set", pre + bytes([0x80 | w.F_H, 2, 0b11000001]), 122, ["v01c-lead-byte"])
+    err("E03", "a move record with a header", pre + bytes([0x80 | w.F_H | w.F_M, 2, 0b11000000, 4, 1]), 124, ["v01c-move-record"])
+    err("E04", "fact 0 without a header names a context not assigned in this segment", pre + bytes([0x80, 0x00]), 128,
+        ["v01c-context-ref", "v01c-context-scope"])
     err("E05", "back-reference outside a batch",
-        pre + bytes([0x80 | w.F_H | w.F_V, 0, 0b11011000, 0b1100]) + w.enc_ref({"back": 1, "fact": 0, "role": "s"}) + w.enc_ref({"reg": 8}), 125)
+        pre + bytes([0x80 | w.F_H | w.F_V, 0, 0b11011000, 0b1100]) + w.enc_ref({"back": 1, "fact": 0, "role": "s"}) + w.enc_ref({"reg": 12}), 125,
+        ["v01c-refs"])
     bad = bytearray(base)
     bad[-40] ^= 1
-    err("E06", "seal hash does not match the segment", bytes(bad), 202)
-    err("E07", "a batch is open at the seal", pre + bytes([w.CONTROL["batch"], 0]) + base[-65:], 127)
-    err("E08", "settle (sigma) cites a committed entry",
-        pre + bytes([0x80 | w.F_M, 4, 1]), 602)
-    err("E09", "unknown control code", pre + bytes([0x3F]), 121)
-    err("E10", "missing preamble", base[38:], 110)
-    err("E11", "zero quantity on a transfer",
-        pre + bytes([0x80 | w.F_H, 62, 0b11000010]) + w.uvarint(0), 710)
+    err("E06", "seal hash does not match the segment", bytes(bad), 202, ["v01c-seal-chain"])
+    err("E07", "a batch is open at the seal", pre + bytes([w.CONTROL["batch"], 0]) + base[-65:], 127, ["v01c-batches"])
+    err("E08", "settle (sigma) cites a committed entry", pre + bytes([0x80 | w.F_M, 4, 1]), 602, ["v01c-move-record"])
+    err("E09", "unknown control code", pre + bytes([0x3F]), 121, ["v01c-control-records"])
+    err("E10", "missing preamble", base[38:], 110, ["v01c-control-records"])
+    err("E11", "zero quantity on a transfer", pre + bytes([0x80 | w.F_H, 62, 0b11000010]) + w.uvarint(0), 710, ["v01c-units-steps"])
+    err("E12", "round 1's anchor control code 0x04 is no longer a control record", pre + bytes([0x04, 0]), 121,
+        ["v01c-control-records", "d-059"])
+    err("E13", "batch mode 2 is reserved", pre + bytes([w.CONTROL["batch"], 2]), 122, ["v01c-batches"])
+    err("E14", "an escaped link fact index below 15",
+        pre + bytes([0x80 | w.F_H | w.F_V | w.F_L, 2, 0b11011000, 0b1100]) + w.enc_ref({"reg": 12}) + w.enc_ref({"reg": 11})
+        + bytes([1, 0x0F]) + w.uvarint(1) + w.uvarint(3), 122, ["v01c-link-byte"])
     for e in ERR:
         try:
             w.read_log(bytes.fromhex(e["hex"]))
@@ -159,7 +196,7 @@ def main():
         for v in out + ERR:
             f.write(json.dumps(v, sort_keys=True, ensure_ascii=False) + "\n")
     for v in out:
-        print(v["id"], v["bytes"], "bytes;", [len(bytes.fromhex(v["hex"]))])
+        print(v["id"], v["bytes"], "bytes; last entry", v["entries"][-1]["size"], "bytes")
     print(len(out), "ok vectors,", len(ERR), "error vectors ->", path.relative_to(HERE.parents[2]))
 
 

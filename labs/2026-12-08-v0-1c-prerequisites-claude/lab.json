@@ -45,6 +45,11 @@
       "ref": "file:kernel/v0.1c/wire/make_vectors.py",
       "how": "changes",
       "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/wire/walkthrough.py",
+      "how": "changes",
+      "auto": true
     }
   ]
 }

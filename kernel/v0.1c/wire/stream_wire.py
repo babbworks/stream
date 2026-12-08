@@ -8,13 +8,13 @@ Logical items (JSON-able):
   {"control": "preamble", "kernel": hex64}
   {"control": "segment", "prev": hex64}
   {"control": "seal"}                         hash and chain are computed
-  {"control": "anchor", "t": int, "rec": ref}
-  {"control": "bind", "pack": hex64, "rec": ref}
   {"control": "refusal", "pos": int, "digest": hex64, "code": int}
-  {"control": "batch", "context": {...}}      context keys: c, phase, est, roles, s, o, k, rec, cadence
+  {"control": "batch", "mode": 0 | 1}         0 all or nothing, 1 each on its own (round 2, P8)
   {"control": "close"}
-  {"control": "peer", "log": hex64, "chain": hex64}
   {"entry": [fact, ...]}
+Round 2 (spec v0.1c round 2): time anchors, binds and peer pins are entries (P1); an entry
+names a context by number (P2, "context": n on fact 0); a context entry has the extra
+"context": {"mask": "sokm"-subset, "cadence": n}; link fact indexes escape at 15 (P7).
 A fact: {"c", "phase", "est", "roles"} (header), "move" + "cites" (move record),
 "carry": {role: value}, "t", "links": [...], "extras": {...}.
 A ref: {"reg": n} | {"new": true} | {"pack": p, "item": i} | {"back": n, "fact": f, "role": r}.
@@ -28,19 +28,30 @@ PHASE_NAMES = {v: k for k, v in PHASES.items()}
 ROLES = "sokm"
 ROLE_CODES = {"s": 0, "o": 1, "k": 2, "m": 3, "rec": 4, "for": 5, "src": 6}
 ROLE_NAMES = {v: k for k, v in ROLE_CODES.items()}
-CONTROL = {"preamble": 0x01, "segment": 0x02, "seal": 0x03, "anchor": 0x04, "bind": 0x05,
-           "refusal": 0x06, "batch": 0x07, "close": 0x08, "peer": 0x09}
+CONTROL = {"preamble": 0x01, "segment": 0x02, "seal": 0x03, "refusal": 0x06, "batch": 0x07, "close": 0x08}
 CONTROL_NAMES = {v: k for k, v in CONTROL.items()}
 LINKS = {"cites": 0, "records": 1, "actuates": 2, "anticipates": 3, "realises": 4,
          "under": 5, "acknowledges": 6, "retire": 7, "peer": 8}
 LINK_NAMES = {v: k for k, v in LINKS.items()}
 MOVES = {"mu": 1, "nu": 2, "sigma": 4}
 EXTRAS = ["rec", "for", "src", "valid", "uses", "adjust", "reason", "outcome", "model",
-          "horizon", "reach", "genesis", "step"]
+          "horizon", "reach", "genesis", "step", "context", "delegated"]
 OUTCOMES = {"completed": 0, "failed": 1}
 REACH = {"holder": 0, "members": 1, "transitive": 2}
 ACTION_WORDS = ["record", "bind", "anchor", "pull", "grant"]
 F_H, F_V, F_T, F_L, F_X, F_M, F_C = 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01
+SEED_REGISTER = ["seed:principal", "seed:boundary", "seed:kind", "seed:pack", "seed:book", "seed:thing",
+                 "seed:unit", "seed:item", "kernel:time", "kernel:pack", "kernel:peer"]   # births start at 11 (P1)
+KERNEL_PROPS = {8: "time", 9: "pack", 10: "peer"}
+DEFAULT_MASK = {"to": "m", "is": "m", "may": "m", "in": "s"}                         # d-065, kernel table
+
+
+def role_mask(roles):
+    return sum(1 << (3 - i) for i, r in enumerate(ROLES) if r in roles)
+
+
+def mask_roles(mask):
+    return "".join(r for i, r in enumerate(ROLES) if mask & (1 << (3 - i)))
 
 
 class WireError(Exception):
@@ -176,6 +187,10 @@ def enc_value(rel, role, v):
         return b"\x02" + uvarint(zigzag(v["dec"])) + bytes([v["scale"]])
     if "ref" in v:
         return b"\x03" + enc_ref(v["ref"])
+    if "hash" in v:
+        return b"\x04" + bytes.fromhex(v["hash"])
+    if "hash2" in v:
+        return b"\x05" + bytes.fromhex(v["hash2"][0]) + bytes.fromhex(v["hash2"][1])
     raise ValueError(f"bad value {v}")
 
 
@@ -207,6 +222,10 @@ def dec_value(rd, rel, role):
         return {"dec": unzigzag(rd.uvarint()), "scale": rd.byte()}
     if tag == 3:
         return {"ref": dec_ref(rd)}
+    if tag == 4:
+        return {"hash": bytes(rd.take(32)).hex()}
+    if tag == 5:
+        return {"hash2": [bytes(rd.take(32)).hex(), bytes(rd.take(32)).hex()]}
     raise WireError(122, "unknown value tag")
 
 
@@ -247,6 +266,10 @@ def enc_extras(x):
             if not 0 <= v <= 18:
                 raise ValueError("step places 0-18")
             body += bytes([v])
+        elif k == "context":
+            body += bytes([role_mask(v.get("mask", ""))]) + uvarint(v.get("cadence", 0))
+        elif k == "delegated":
+            pass
     return uvarint(mask) + body
 
 
@@ -296,6 +319,13 @@ def dec_extras(rd):
             if b > 18:
                 raise WireError(710, "step above 18 places")
             x[k] = b
+        elif k == "context":
+            m = rd.byte()
+            if m & 0xF0:
+                raise WireError(122, "reserved context mask bits")
+            x[k] = {"mask": mask_roles(m), "cadence": rd.uvarint()}
+        elif k == "delegated":
+            x[k] = True
     return x
 
 
@@ -322,24 +352,33 @@ def dec_header(rd):
 
 # ---- facts and items ---------------------------------------------------------
 
-def _needs_mask(f):
+def default_roles(roles, rel, ctx):
+    """Roles a fact carries when V is clear (d-065): the named context's mask, else the kernel table.
+    Pack and setup declarations (steps 2 and 3) are not known to the codec; see the spec, section 2.6."""
+    if ctx is not None and ctx.get("mask") is not None:
+        return "".join(r for r in ROLES if r in ctx["mask"] and r in roles)
+    d = DEFAULT_MASK[rel]
+    return d if d in roles else ""
+
+
+def _needs_mask(f, eff, ctx):
     carry = f.get("carry", {})
     if "move" in f:
         return bool(carry)
-    if set(carry) == {"m"}:
-        return False
-    if not carry and "c" in f and "m" not in f.get("roles", ""):
-        return False
-    return True
+    return "".join(r for r in ROLES if r in carry) != default_roles(eff["roles"], rel_of(eff["c"]), ctx)
 
 
-def enc_fact(f, more, rel):
+def enc_fact(f, more, eff, ctx, first):
     lead, body = 0x80, b""
     if "c" in f:
         if "move" in f:
             raise ValueError("a move record carries no header")
         lead |= F_H
         body += enc_header(f)
+    elif first and "move" not in f:
+        if "context" not in f:
+            raise ValueError("fact 0 without a header must name a context")
+        body += uvarint(f["context"])
     if "move" in f:
         lead |= F_M
         m = 0
@@ -347,9 +386,10 @@ def enc_fact(f, more, rel):
             m |= MOVES[name]
         body += bytes([m]) + uvarint(f["cites"])
     carry = f.get("carry", {})
-    if _needs_mask(f):
+    if _needs_mask(f, eff, ctx):
         lead |= F_V
-        body += bytes([sum(1 << (3 - i) for i, r in enumerate(ROLES) if r in carry)])
+        body += bytes([role_mask(carry)])
+    rel = rel_of(eff["c"])
     for r in ROLES:
         if r in carry:
             body += enc_value(rel, r, carry[r])
@@ -363,7 +403,10 @@ def enc_fact(f, more, rel):
             if ln["kind"] == "peer":
                 body += bytes([LINKS["peer"] << 4]) + uvarint(ln["peer"]) + uvarint(ln["pos"])
             else:
-                body += bytes([LINKS[ln["kind"]] << 4 | ln.get("fact", 0)]) + uvarint(ln["back"])
+                fi = ln.get("fact", 0)
+                body += bytes([LINKS[ln["kind"]] << 4 | min(fi, 15)]) + uvarint(ln["back"])
+                if fi >= 15:
+                    body += uvarint(fi)
     if f.get("extras"):
         lead |= F_X
         body += enc_extras(f["extras"])
@@ -373,7 +416,7 @@ def enc_fact(f, more, rel):
 
 
 def _effective(f, pos, facts_so_far, ctx, cells):
-    """Header of a fact: explicit, by move from the cited entry, from the previous fact, or from the batch."""
+    """Header of a fact: explicit, by move from the cited entry, from the previous fact, or from the named context."""
     if "c" in f:
         return {k: f[k] for k in ("c", "phase", "est", "roles")}
     if "move" in f:
@@ -386,7 +429,7 @@ def _effective(f, pos, facts_so_far, ctx, cells):
     if facts_so_far:
         p = facts_so_far[-1]
         return {k: p[k] for k in ("c", "phase", "est", "roles")}
-    if "c" in ctx:
+    if ctx is not None:
         return {k: ctx[k] for k in ("c", "phase", "est", "roles")}
     raise WireError(123, "no header and no context")
 
@@ -409,7 +452,7 @@ def encode(items):
     out = bytearray()
     seg_start, prev = 0, bytes(32)
     first_segment = True
-    ctx, pos, cells = {}, 0, {}
+    contexts, pos, cells = [], 0, {}
     for it in items:
         if "control" in it:
             k = it["control"]
@@ -421,46 +464,31 @@ def encode(items):
                 first_segment = False
                 prev = bytes.fromhex(it["prev"])
                 out += code + prev
+                contexts = []                                  # contexts live within one segment (d-063)
             elif k == "seal":
                 h = hashlib.sha256(bytes(out[seg_start:])).digest()
                 chain = hashlib.sha256(prev + h).digest()
                 out += code + h + chain
                 prev, seg_start = chain, len(out)
-            elif k == "anchor":
-                out += code + uvarint(it["t"]) + enc_ref(it["rec"])
-            elif k == "bind":
-                out += code + bytes.fromhex(it["pack"]) + enc_ref(it["rec"])
             elif k == "refusal":
                 out += code + uvarint(it["pos"]) + bytes.fromhex(it["digest"]) + uvarint(it["code"])
-                pos += 0
             elif k == "batch":
-                ctx = dict(it.get("context", {}))
-                mask, body = 0, b""
-                if "c" in ctx:
-                    mask |= 1
-                    body += enc_header(ctx)
-                for i, r in enumerate(["s", "o", "k", "rec"]):
-                    if r in ctx:
-                        mask |= 2 << i
-                        body += enc_ref(ctx[r])
-                if "cadence" in ctx:
-                    mask |= 0x20
-                    body += uvarint(ctx["cadence"])
-                out += code + bytes([mask]) + body
+                out += code + bytes([it.get("mode", 0)])
             elif k == "close":
                 out += code
-                ctx = {}
-            elif k == "peer":
-                out += code + bytes.fromhex(it["log"]) + bytes.fromhex(it["chain"])
         else:
             pos += 1
             facts = it["entry"]
+            ctx = contexts[facts[0]["context"]] if "context" in facts[0] else None
             done = []
             for i, f in enumerate(facts):
                 eff = _effective(f, pos, done, ctx, cells)
-                out += enc_fact(f, i < len(facts) - 1, rel_of(eff["c"]))
+                out += enc_fact(f, i < len(facts) - 1, eff, ctx, i == 0)
                 done.append(eff)
             cells[pos] = done[0]
+            cx = facts[0].get("extras", {}).get("context")
+            if cx is not None:
+                contexts.append({**done[0], "mask": cx.get("mask", ""), "cadence": cx.get("cadence", 0)})
     return bytes(out)
 
 
@@ -471,9 +499,9 @@ def read_log(data):
     rd = Reader(data)
     items, entries = [], []
     seg_start, prev = 0, bytes(32)
-    batch, pos, cells = None, 0, {}
+    batch, pos, cells, contexts = None, 0, {}, []
     first_segment = True
-    register = [f"seed:{k}" for k in ["principal", "boundary", "kind", "pack", "book", "thing", "unit", "item"]]
+    register = list(SEED_REGISTER)
     born = {}
     first = True
     while not rd.done():
@@ -484,21 +512,31 @@ def read_log(data):
         first = False
         if lead & 0x80:
             pos += 1
-            ctx = batch["ctx"] if batch else {}
-            facts = []
+            facts, ctx = [], None
             while True:
-                facts.append(_read_fact(rd, lead, pos, facts, ctx, cells, batch, register, born))
+                f, ctx = _read_fact(rd, lead, pos, facts, ctx, contexts, cells, batch, register, born)
+                facts.append(f)
                 if not lead & F_C:
                     break
-                if len(facts) >= 16:
-                    raise WireError(126, "at most 16 facts in an entry")
                 lead = rd.byte()
                 if not lead & 0x80:
                     raise WireError(126, "a compound continuation must be a fact")
             cells[pos] = facts[0]
             raw = bytes(data[start:rd.i])
             entries.append({"pos": pos, "size": len(raw), "digest": hashlib.sha256(raw).hexdigest(), "facts": facts})
-            items.append({"entry": pos})
+            it = {"entry": pos}
+            x = facts[0].get("extras", {})
+            if "context" in x:
+                if "c" not in facts[0] or facts[0].get("via") != "header":
+                    raise WireError(123, "a context entry states its own header")
+                contexts.append({k: facts[0][k] for k in ("c", "phase", "est", "roles", "slots")}
+                                | {"mask": x["context"]["mask"], "cadence": x["context"]["cadence"],
+                                   "rec": x.get("rec")})
+                it["context"] = len(contexts) - 1
+            k_slot = facts[0]["slots"].get("k")
+            if facts[0]["c"] == 34 and isinstance(k_slot, dict) and k_slot.get("reg") in KERNEL_PROPS:
+                it["kernel"] = KERNEL_PROPS[k_slot["reg"]]          # a bookkeeping entry (P1)
+            items.append(it)
             continue
         if lead not in CONTROL_NAMES:
             raise WireError(121, f"unknown control code {lead:#04x}")
@@ -517,6 +555,7 @@ def read_log(data):
             if got != prev:
                 raise WireError(201, "segment does not cite the previous chain")
             it["prev"] = got.hex()
+            contexts = []
         elif k == "seal":
             if batch is not None:
                 raise WireError(127, "a batch is open at a seal")
@@ -527,50 +566,40 @@ def read_log(data):
                 raise WireError(202, "seal or chain mismatch")
             it["hash"], it["chain"] = h.hex(), chain.hex()
             prev, seg_start = chain, rd.i
-        elif k == "anchor":
-            it["t"], it["rec"] = rd.uvarint(), _identity(dec_ref(rd), pos, 0, "rec", [], batch, register, born)
-        elif k == "bind":
-            it["pack"] = rd.take(32).hex()
-            it["rec"] = _identity(dec_ref(rd), pos, 0, "rec", [], batch, register, born)
         elif k == "refusal":
             it["pos"], it["digest"], it["code"] = rd.uvarint(), rd.take(32).hex(), rd.uvarint()
         elif k == "batch":
             if batch is not None:
                 raise WireError(127, "batches do not nest")
-            mask = rd.byte()
-            if mask & 0xC0:
-                raise WireError(122, "reserved batch context bits")
-            ctx = {}
-            if mask & 1:
-                ctx.update(dec_header(rd))
-            for i, r in enumerate(["s", "o", "k", "rec"]):
-                if mask & (2 << i):
-                    ctx[r] = dec_ref(rd)
-                    if "new" in ctx[r] or "back" in ctx[r]:
-                        raise WireError(122, "batch context names only existing identities")
-            if mask & 0x20:
-                ctx["cadence"] = rd.uvarint()
-            it["context"] = dict(ctx)
-            batch = {"ctx": ctx, "first": pos + 1}
+            mode = rd.byte()
+            if mode > 1:
+                raise WireError(122, "unknown batch mode")
+            it["mode"] = mode
+            batch = {"first": pos + 1, "mode": mode}
         elif k == "close":
             if batch is None:
                 raise WireError(127, "close without a batch")
             batch = None
-        elif k == "peer":
-            it["log"], it["chain"] = rd.take(32).hex(), rd.take(32).hex()
         items.append(it)
     if batch is not None:
         raise WireError(127, "the log ends inside a batch")
     return items, entries, register
 
 
-def _read_fact(rd, lead, pos, facts, ctx, cells, batch, register, born):
+def _read_fact(rd, lead, pos, facts, ctx, contexts, cells, batch, register, born):
     fi = len(facts)
     f = {}
     if lead & F_H and lead & F_M:
         raise WireError(124, "a move record carries no header")
     if lead & F_H:
         f.update(dec_header(rd))
+        f["via"] = "header"
+    elif fi == 0 and not lead & F_M:
+        n = rd.uvarint()
+        if n >= len(contexts):
+            raise WireError(128, "context number not assigned in this segment")
+        ctx = contexts[n]
+        f["context"] = n
     if lead & F_M:
         m = rd.byte()
         if m == 0 or m & ~7:
@@ -580,6 +609,9 @@ def _read_fact(rd, lead, pos, facts, ctx, cells, batch, register, born):
         if f["cites"] == 0:
             raise WireError(125, "a move must cite an earlier entry")
     eff = _effective(f, pos, facts, ctx, cells)
+    for key in ("via", "context"):
+        if key in f:
+            eff[key] = f[key]
     rel = rel_of(eff["c"])
     if lead & F_V:
         mask = rd.byte()
@@ -589,7 +621,7 @@ def _read_fact(rd, lead, pos, facts, ctx, cells, batch, register, born):
     elif "move" in f:
         carried = []
     else:
-        carried = ["m"] if "m" in eff["roles"] else []
+        carried = list(default_roles(eff["roles"], rel, ctx))
     slots = {}
     if "move" in f:
         slots = dict(cells[pos - f["cites"]]["slots"])
@@ -599,17 +631,18 @@ def _read_fact(rd, lead, pos, facts, ctx, cells, batch, register, born):
         if r not in eff["roles"]:
             raise WireError(123, f"value carried for absent role {r}")
         slots[r] = _identity(dec_value(rd, rel, r), pos, fi, r, facts, batch, register, born)
+    missing = []
     for r in eff["roles"]:
         if r in slots:
             continue
         if facts and r in facts[-1]["slots"]:
             slots[r] = facts[-1]["slots"][r]
-        elif r in ctx:
-            slots[r] = _identity(ctx[r], pos, fi, r, facts, batch, register, born)
+        elif ctx is not None and r in ctx["slots"]:
+            slots[r] = ctx["slots"][r]
         else:
-            raise WireError(123, f"role {r} has no value and no context")
+            missing.append(r)
     eff["slots"] = slots
-    eff["t"] = rd.uvarint() if lead & F_T else ctx.get("cadence", 0)
+    eff["t"] = rd.uvarint() if lead & F_T else (ctx["cadence"] if ctx else 0)
     if lead & F_L:
         links = []
         for _ in range(rd.uvarint()):
@@ -625,7 +658,12 @@ def _read_fact(rd, lead, pos, facts, ctx, cells, batch, register, born):
             back = rd.uvarint()
             if back == 0 or pos - back < 1:
                 raise WireError(125, "a link must point back to an existing entry")
-            links.append({"kind": LINK_NAMES[kind], "path": f"{pos - back}.{lb & 0x0F}"})
+            tf = lb & 0x0F
+            if tf == 15:
+                tf = rd.uvarint()
+                if tf < 15:
+                    raise WireError(122, "escaped fact index below 15")
+            links.append({"kind": LINK_NAMES[kind], "path": f"{pos - back}.{tf}"})
         eff["links"] = links
     if lead & F_X:
         x = dec_extras(rd)
@@ -633,8 +671,12 @@ def _read_fact(rd, lead, pos, facts, ctx, cells, batch, register, born):
             if k in x:
                 x[k] = _identity(x[k], pos, fi, k, facts, batch, register, born)
         eff["extras"] = x
+    if missing and not (fi == 0 and "context" in eff.get("extras", {})):   # a context may leave roles open
+        raise WireError(123, f"role {missing[0]} has no value and no context")
+    if ctx is not None and ctx.get("rec") is not None and "rec" not in eff.get("extras", {}):
+        eff["rec_from_context"] = ctx["rec"]
     eff["path"] = f"{pos}.{fi}"
-    return eff
+    return eff, ctx
 
 
 def _identity(v, pos, fi, role, facts, batch, register, born):
@@ -643,7 +685,7 @@ def _identity(v, pos, fi, role, facts, batch, register, born):
         return v
     if "ref" in v:
         return {"ref": _identity(v["ref"], pos, fi, role, facts, batch, register, born)}
-    if "steps" in v or "str" in v or "int" in v or "dec" in v:
+    if "steps" in v or "str" in v or "int" in v or "dec" in v or "hash" in v or "hash2" in v:
         return v
     if v.get("new"):
         path = f"{pos}.{fi}.{role}"

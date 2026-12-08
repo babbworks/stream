@@ -698,3 +698,8 @@ number,id,kind,first_seen
 697,v01c-kernel-effects,rule,2026-12-08
 698,v01c-kernel-pipeline,logic,2026-12-08
 699,v01c-kernel-genesis,rule,2026-12-08
+700,W10,vector,2026-12-08
+701,W11,vector,2026-12-08
+702,E12,vector,2026-12-08
+703,E13,vector,2026-12-08
+704,E14,vector,2026-12-08

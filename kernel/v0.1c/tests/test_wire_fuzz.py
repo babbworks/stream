@@ -13,15 +13,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "wire"))
 import stream_wire as w  # noqa: E402
 
 K, P = "11" * 32, "00" * 32
-OWNER = {"reg": 8}
-GEN = {"c": 0, "phase": "instant", "est": False, "roles": "",
+OWNER = {"reg": 12}
+GEN = {"c": 0, "phase": "instant", "est": False, "roles": "s", "carry": {"s": {"new": True}},
        "extras": {"rec": {"new": True}, "genesis": {"clock": "utc", "log": "fuzz", "policy": "22" * 32,
                                                     "seed": "33" * 32, "roots": ["owner"], "time-unit": "s", "tz": "UTC"}}}
 
 
 def random_log(rng):
     items = [{"control": "preamble", "kernel": K}, {"control": "segment", "prev": P}, {"entry": [GEN]}]
-    pos, reg = 1, 9                        # next Register index after the seed kinds and the root
+    pos, reg = 1, 13                       # next Register index after the seed items, the log and the root
+    ctxs = 0                               # contexts written in the current segment
     pending, committed = [], []
     for _ in range(rng.randint(1, 40)):
         kind = rng.choice(["birth", "pay", "settle", "reverse", "batch", "compound", "anchor", "seal"])
@@ -45,12 +46,16 @@ def random_log(rng):
             tgt = committed.pop(rng.randrange(len(committed)))
             items.append({"entry": [{"move": ["mu"], "cites": pos + 1 - tgt, "extras": {"reason": "fuzz"}}]})
             pos += 1
-        elif kind == "batch" and reg > 10:
-            items.append({"control": "batch", "context": {"c": 98, "phase": "sample", "est": False, "roles": "sokm",
-                                                           "s": {"reg": 9}, "o": {"reg": 10}, "k": {"reg": 9}, "rec": OWNER,
-                                                           "cadence": rng.randint(1, 900)}})
+        elif kind == "batch" and reg > 14:
+            items.append({"entry": [{"c": 98, "phase": "sample", "est": False, "roles": "sokm",
+                                     "carry": {"s": {"reg": 13}, "o": {"reg": 14}, "k": {"reg": 13}},
+                                     "extras": {"rec": OWNER, "context": {"mask": "m", "cadence": rng.randint(1, 900)}}}]})
+            pos += 1
+            n = ctxs
+            ctxs += 1
+            items.append({"control": "batch", "mode": rng.randint(0, 1)})
             for _ in range(rng.randint(1, 20)):
-                items.append({"entry": [{"carry": {"m": {"dec": rng.randint(-10**6, 10**6), "scale": rng.randint(0, 6)}}}]})
+                items.append({"entry": [{"context": n, "carry": {"m": {"dec": rng.randint(-10**6, 10**6), "scale": rng.randint(0, 6)}}}]})
                 pos += 1
             items.append({"control": "close"})
         elif kind == "compound":
@@ -60,11 +65,15 @@ def random_log(rng):
                                     {"c": 62, "phase": "instant", "est": False, "roles": "sokm", "carry": {}}]})
             pos += 1; reg += 3
         elif kind == "anchor":
-            items.append({"control": "anchor", "t": 1796630400 + rng.randint(0, 10**6), "rec": OWNER})
+            items.append({"entry": [{"c": 34, "phase": "instant", "est": False, "roles": "skm",
+                                     "carry": {"s": {"reg": 11}, "k": {"reg": 8}, "m": {"int": 1796630400 + rng.randint(0, 10**6)}},
+                                     "extras": {"rec": OWNER}}]})
+            pos += 1
         elif kind == "seal":
             items.append({"control": "seal"})
             data = w.encode(items)
             items.append({"control": "segment", "prev": w.read_log(data)[0][-1]["chain"]})
+            ctxs = 0
     items.append({"control": "seal"})
     return items
 
