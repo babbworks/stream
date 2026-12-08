@@ -750,3 +750,8 @@ number,id,kind,first_seen
 749,v01c-late-birth,rule,2026-12-08
 750,v01c-views,rule,2026-12-08
 751,v01c-label-pack,format,2026-12-08
+752,v01c-rv-proposals,question,2026-12-08
+753,v01c-rv-open,question,2026-12-08
+754,v01c-rv-g1,question,2026-12-08
+755,v01c-rv-g2,question,2026-12-08
+756,v01c-rv-g3,question,2026-12-08
