@@ -1,0 +1,13 @@
+[package]
+name = "stream-v01c"
+description = "STREAM v0.1c: the wire decoder and the native kernel (section 13), conforming to the reference kernel's verdicts and end states."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+sha2 = { workspace = true }
+unicode-normalization = { version = "0.1", default-features = false }
+
+[dev-dependencies]
+serde_json = "1"

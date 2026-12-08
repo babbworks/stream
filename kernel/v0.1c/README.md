@@ -1,7 +1,7 @@
 # Kernel v0.1c
 
 **State on 8 December 2026:** every choice in the v0.1c draft is decided (d-059 to d-091; the
-owner accepted the round-2 review pack). The native kernel passes all 47 vectors. For the current
+owner accepted the round-2 review pack). The native kernel passes all 49 vectors, and a Rust port (`crates/stream-v01c`) reproduces its verdicts and end states. For the current
 picture, how to run everything and what comes next, read
 [`docs/creation/HANDOVER-2026-12-08.md`](../../docs/creation/HANDOVER-2026-12-08.md). The text
 below is the earlier record and is kept as written.
@@ -14,7 +14,8 @@ below is the earlier record and is kept as written.
 | `bridge/v01b_bridge.py` | Re-encodes v0.1b vectors in v0.1c and compares verdicts and state |
 | `reader/view.py` | The reference view and label packs |
 | `cli/stream` | `stream init`, `view`, `verify` |
-| `vectors/` | Wire, re-encoded v0.1b, anchors, step-2 and step-3 vectors |
+| `vectors/` | Wire, re-encoded v0.1b, anchors, step-2, step-3 and coverage vectors; `native-v0.1c.jsonl` fixtures for other kernels |
+| `bridge/export_native.py` | Writes the fixtures: each vector's bytes, verdicts and whole end state |
 | `tests/` | `test_wire`, `test_wire_fuzz`, `test_bridge`, `test_kernel_native`, `test_view`, `test_cli`, `test_laws` |
 
 **Scope redefined by the owner on 2026-12-08 (decision d-039).** v0.1c is now the next iteration

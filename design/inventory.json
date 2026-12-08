@@ -24,14 +24,14 @@
     },
     {
       "path": "Cargo.lock",
-      "sha256": "b1f2783c560d4390145f2ac2be16979f71292ca0e1a14e2da27715745c0e156d",
+      "sha256": "f2c182553fe74debf943a333e58774526f767fc9f9792678be222319335d1827",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "Cargo.toml",
-      "sha256": "09dba3418963c156c5531dae2cd77ed7ef66cdddd052d2e955803c9229f67a35",
+      "sha256": "b313b59f6ce6037fba14e176f25a79c85b73550345a98b3674002b3f86a7f29d",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -196,6 +196,48 @@
       "disposition": null
     },
     {
+      "path": "crates/stream-v01c/Cargo.toml",
+      "sha256": "52bf126d4d877cc818feab0a6287f8718d8a4f51dec0505be9d7b50d6ecb8059",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "crates/stream-v01c/src/kernel.rs",
+      "sha256": "ade489c01b0809e44321fb05bfb15d473d12a0569a52db234b15c78f9cad9612",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "crates/stream-v01c/src/lib.rs",
+      "sha256": "cbdb92dfe72926d8f31ab8d4e3853877a9d7a23ba744baf262e680c61e9506c7",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "crates/stream-v01c/src/wire.rs",
+      "sha256": "ebfd3465935c7826eec9b3da4f594032e3a41ded06a4950a373ab7369b5de083",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "crates/stream-v01c/tests/native.rs",
+      "sha256": "79a6f0fdf8cccae3d1c02321aa409cea8e6c9afc2dfe588bea30f6bba144a8cd",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "crates/stream-v01c/tests/wire.rs",
+      "sha256": "565bf05700bdd012bf82ba3c69a60b47568e99dbfa371e8422c719a2d5080071",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "crates/stream-wasm/Cargo.toml",
       "sha256": "b7eae77cb2ed7345aeb5d2debc250b8bb614bbed6f0356cb52ca04519f18cc5a",
       "status": "unreviewed",
@@ -242,7 +284,7 @@
     },
     {
       "path": "docs/creation/HANDOVER-2026-12-08.md",
-      "sha256": "9a40af6c46bed40dfc19ca37755aa05626c8568a24c6017cb5322a86e34a4961",
+      "sha256": "b9154afe40be087cc1f9907adc0603b8adc1ff559cbcfb385d86548900fd1569",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1592,7 +1634,14 @@
     },
     {
       "path": "kernel/v0.1c/README.md",
-      "sha256": "cbb0432595e3831e515e26cc3aa8b319a7d143f71778acd3597c1f98ff37949e",
+      "sha256": "5732263471edb14248ec22b8992bc45d84197652ee3cf51152d696a3e6e85127",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/bridge/export_native.py",
+      "sha256": "c49291d5d980a63652bf900c7edda82eec4e233afbe8eccc4cae50fdf57cde78",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1655,7 +1704,7 @@
     },
     {
       "path": "kernel/v0.1c/tests/test_kernel_native.py",
-      "sha256": "1ed6e1cb6a8411477517184156be443d9244273537a1c0e30563b73b820982a0",
+      "sha256": "7ca732f0c8d9f76383b12b379d8c03bf21d4562a24c2f242c46fd9c324b89f4e",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1710,6 +1759,13 @@
       "disposition": null
     },
     {
+      "path": "kernel/v0.1c/vectors/kernel-v0.1c-coverage.jsonl",
+      "sha256": "d1fe13a49eea42fc241b44a92883ed8494211dcb8c1dc6be43d0b53439c906a9",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "kernel/v0.1c/vectors/kernel-v0.1c-step2.jsonl",
       "sha256": "2531e80e91f4bf8aed9c3794259b05b1046ae7e96392d9da45ed8e79677fe5c2",
       "status": "unreviewed",
@@ -1719,6 +1775,13 @@
     {
       "path": "kernel/v0.1c/vectors/kernel-v0.1c-step3.jsonl",
       "sha256": "db5defd9fca953d3cfcde87a32581ba12e2c77bb610e43ac40cbeb22086c78b9",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/vectors/native-v0.1c.jsonl",
+      "sha256": "6c5ae531a7ccb285bc0b4462d2d32c8ad7f120a39bf3db37419d4abdeb45c2c5",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -13236,7 +13299,7 @@
     },
     {
       "path": "spec/versions/v0.1c.md",
-      "sha256": "e7f572a7722085bfb153646814b5b55bde90ffaecf8e2e5802e025075bd88701",
+      "sha256": "e6b5d087f743e450eed04ff724927f5a39120e9ef76baa440f3472eaab3a7216",
       "status": "unreviewed",
       "posts": [],
       "disposition": null

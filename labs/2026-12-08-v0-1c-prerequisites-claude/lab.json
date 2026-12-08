@@ -32,6 +32,51 @@
       "how": "uses"
     },
     {
+      "ref": "file:Cargo.lock",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:Cargo.toml",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:crates/stream-v01c/Cargo.toml",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:crates/stream-v01c/src/kernel.rs",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:crates/stream-v01c/src/lib.rs",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:crates/stream-v01c/src/wire.rs",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:crates/stream-v01c/tests/native.rs",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:crates/stream-v01c/tests/wire.rs",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/inventory.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:design/register/concordance-ambiguous.txt",
       "how": "changes",
       "auto": true
@@ -42,7 +87,22 @@
       "auto": true
     },
     {
+      "ref": "file:design/registers/stream-concordance.ods",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:design/registers/stream-concordance.xlsx",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/registers/stream-implementations.ods",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/registers/stream-implementations.xlsx",
       "how": "changes",
       "auto": true
     },
@@ -57,7 +117,22 @@
       "auto": true
     },
     {
+      "ref": "file:docs/creation/HANDOVER-2026-12-08.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:docs/wire/byte-walkthrough.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/bridge/export_native.py",
       "how": "changes",
       "auto": true
     },
@@ -132,12 +207,22 @@
       "auto": true
     },
     {
+      "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-coverage.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-step2.jsonl",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-step3.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/vectors/native-v0.1c.jsonl",
       "how": "changes",
       "auto": true
     },
