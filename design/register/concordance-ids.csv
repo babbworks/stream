@@ -688,3 +688,13 @@ number,id,kind,first_seen
 687,v01c-units-steps,rule,2026-12-08
 688,v01c-refusal-codes,row,2026-12-08
 689,v01c-round2-proposals,question,2026-12-08
+690,v01c-kernel-identities,rule,2026-12-08
+691,v01c-kernel-derivation,logic,2026-12-08
+692,v01c-kernel-births,rule,2026-12-08
+693,v01c-kernel-laws,law,2026-12-08
+694,v01c-kernel-links,rule,2026-12-08
+695,v01c-kernel-guards,rule,2026-12-08
+696,v01c-kernel-authority,rule,2026-12-08
+697,v01c-kernel-effects,rule,2026-12-08
+698,v01c-kernel-pipeline,logic,2026-12-08
+699,v01c-kernel-genesis,rule,2026-12-08
