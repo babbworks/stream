@@ -1,0 +1,39 @@
+"""The v0.1b kernel vectors, re-encoded in the v0.1c wire, give the same verdicts and end states
+(apart from the declared divergences), and the stored bytes are reproduced exactly.
+
+    python3 -I kernel/v0.1c/tests/test_bridge.py
+"""
+import json
+import sys
+import unittest
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(HERE / "bridge"))
+import v01b_bridge as b  # noqa: E402
+
+STORED = {json.loads(l)["id"]: json.loads(l) for l in b.OUT.read_text(encoding="utf-8").splitlines() if l}
+
+
+class Bridge(unittest.TestCase):
+    def test_every_vector_carried(self):
+        n = 0
+        for src in b.SOURCES:
+            for line in src.read_text(encoding="utf-8").splitlines():
+                if not line.strip():
+                    continue
+                vec = json.loads(line)
+                key = f"{src.stem}#{vec['id']}"
+                with self.subTest(key):
+                    data, wr, verdicts, reader = b.bridge(vec)
+                    problems, diverged = b.compare(vec, verdicts, reader, key)
+                    self.assertEqual(problems, [])
+                    self.assertEqual(len(diverged), 1 if key in b.DIVERGENCES else 0)
+                    vid = ("K-" if src.stem == "core-v0.1b" else "KX-") + vec["id"]
+                    self.assertEqual(STORED[vid]["hex"], data.hex())
+                    n += 1
+        self.assertEqual(n, len(STORED))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

@@ -1,0 +1,296 @@
+"""Re-encode the v0.1b kernel vectors in the v0.1c wire format, and prove nothing the kernel needs is lost.
+
+    python3 -I kernel/v0.1c/bridge/v01b_bridge.py          # writes kernel/v0.1c/vectors/kernel-v0.1b-in-v0.1c.jsonl
+
+For each v0.1b vector (reader/python/spec/core-v0.1b.jsonl and hardening-v0.1c.jsonl):
+
+1. Each line is written as a v0.1c entry: names become identities (a birth on first mention,
+   a Register index after), quantities become step counts of the unit's declared step, `cites`
+   and `ev` become links, the rest become extras. Names go into a label pack (path -> name),
+   which is how v0.1c keeps names out of the log (d-047).
+2. A line the v0.1c wire cannot carry is refused by the writer with the wire's code and
+   kept out of the log; that is a verdict too.
+3. The v0.1c bytes are decoded, turned back into v0.1b lines using the label pack, and
+   replayed through the v0.1b reference kernel (reader/python/stream01b).
+4. Each line's verdict (accepted, or refused with a code) and the vector's end state must
+   equal the v0.1b expectations, except where a v0.1c decision changes the outcome on
+   purpose (DIVERGENCES, each with its decision).
+
+This checks that the v0.1c wire carries what the kernel needs. It is not yet a v0.1c
+kernel: the guards still run in the v0.1b reference kernel (spec v0.1c section 13).
+"""
+# implements: v01c-kernel-pipeline v01c-kernel-identities
+import json
+import sys
+from decimal import Decimal
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(HERE.parent / "wire"))
+sys.path.insert(0, str(ROOT / "reader" / "python"))
+import stream_wire as w  # noqa: E402
+from stream01b import header as hdr, vectors as v1, writer  # noqa: E402
+from stream01b.kernel import Reader  # noqa: E402
+
+SOURCES = [ROOT / "reader/python/spec/core-v0.1b.jsonl", ROOT / "reader/python/spec/hardening-v0.1c.jsonl"]
+OUT = HERE.parent / "vectors" / "kernel-v0.1b-in-v0.1c.jsonl"
+REL = ["in", "is", "may", "to"]
+LIMIT_STEP = 2                      # grant limits: two decimal places (v0.1b vectors use 50.00)
+DIVERGENCES = {
+    # source#vector id (ids repeat across files): (line, v0.1c verdict, basis, why). Lines differ on purpose; every other line must match.
+    "core-v0.1b#T07": (4, {"accept": False, "code": 412}, "d-057",
+            "v0.1b widens a unit's scale on use; v0.1c fixes the step at birth, so 0.001 EUR (step 0.01) cannot be written"),
+    "core-v0.1b#H02": (2, {"accept": False, "code": 125}, "v01c-link-byte",
+            "the line cites itself; a v0.1c link can only point back, so the wire refuses it before the kernel's 603"),
+}
+# Carried but not yet different: X01's delta of 16384 is written by the v0.1c wire as a varint (d-061), but the
+# v0.1b kernel used for replay still refuses it with 302. It will accept once the guards run on v0.1c rules.
+
+
+class Unencodable(Exception):
+    def __init__(self, code, why):
+        super().__init__(why)
+        self.code = code
+
+
+def places(q):
+    return len(q.split(".")[1]) if "." in q else 0
+
+
+class Writer:
+    """Turns v0.1b lines into v0.1c items, keeping the label pack."""
+
+    def __init__(self, kernel_hex, policy_hex):
+        self.items = [{"control": "preamble", "kernel": kernel_hex}, {"control": "segment", "prev": "00" * 32}]
+        self.policy_hex, self.kernel_hex = policy_hex, kernel_hex
+        self.labels = {}          # identity path -> name
+        self.paths = {}           # name -> identity path
+        self.steps = {}           # unit name -> decimal places
+        self.pos = 0
+
+    def ref(self, name, role, fi, pending):
+        if name in self.paths:
+            return {"reg": self.register.index(self.paths[name])}
+        if name in pending:
+            raise Unencodable(125, f"{name} named twice in the line that first mentions it")
+        pending[name] = f"{self.pos + 1}.{fi}.{role}"
+        return {"new": True}
+
+    def entry(self, f):
+        pending = {}
+        self.register = w.read_log(w.encode(self.items))[2] if len(self.items) > 2 else list(w.SEED_REGISTER)
+        if "genesis" in f:
+            g = f["genesis"]
+            fact = {"c": 0, "phase": "instant", "est": False, "roles": "s", "carry": {"s": self.ref(g["log"], "s", 0, pending)},
+                    "extras": {"rec": self.ref(g["roots"][0] if g["roots"] else "actor:none", "rec", 0, pending),
+                               "genesis": {"clock": g["clock"], "log": g["log"], "policy": self.policy_hex(g["policy"]),
+                                           "seed": self.kernel_hex, "roots": g["roots"], "time-unit": g["time-unit"],
+                                           "tz": g["tz"]}}}
+            return {"entry": [fact]}, pending
+        st = f.get("stored") or {"F": 1 if "src" in f else 0, "S": 0, "O": 0}
+        rel = f["R"]
+        c = 64 * st["F"] + 32 * st["S"] + 16 * f["M"] + 8 * st["O"] + 2 * REL.index(rel) + f["D"]
+        body = writer.body_of(f)
+        roles = "".join(r for r in "sokm" if r in body)
+        carry = {}
+        for r in "so":
+            if r in body:
+                carry[r] = self.ref(body[r], r, 0, pending)
+        if "k" in body:
+            if rel == "may":
+                carry["k"] = [a for a in body["k"]]
+                if any(isinstance(a, str) and a not in w.ACTION_WORDS for a in carry["k"]):
+                    raise Unencodable(122, "unknown action word")
+            else:
+                carry["k"] = self.ref(body["k"], "k", 0, pending)
+        extras = {}
+        if "m" in body:
+            m = body["m"]
+            if rel == "to":
+                unit = body.get("k")
+                if unit not in self.steps:
+                    self.steps[unit] = places(m)
+                    extras["step"] = self.steps[unit]
+                if places(m) > self.steps[unit]:
+                    raise Unencodable(412, f"{m} is finer than the step of {unit}")
+                carry["m"] = {"steps": int(Decimal(m).scaleb(self.steps[unit]))}
+            elif rel == "may":
+                if places(m) > LIMIT_STEP:
+                    raise Unencodable(412, "limit finer than its step")
+                carry["m"] = {"steps": int(Decimal(m).scaleb(LIMIT_STEP))}
+            elif rel == "in":
+                carry["m"] = self.ref(m, "m", 0, pending)
+            else:
+                carry["m"] = {"str": m} if isinstance(m, str) else {"int": m}
+        fact = {"c": c, "phase": f.get("phase", "instant"), "est": bool(f.get("estimate")), "roles": roles, "carry": carry}
+        if f.get("delta"):
+            fact["t"] = f["delta"]
+        links = []
+        if "cites" in f:
+            links.append({"kind": "cites", "back": self.pos + 1 - self.v1_to_v1c(f["cites"])})
+        for kind, targets in (f.get("ev") or {}).items():
+            for t in targets:
+                links.append({"kind": kind, "back": self.pos + 1 - self.v1_to_v1c(t)})
+        if links:
+            fact["links"] = links
+        for k in ("rec", "for", "src"):
+            if k in body:
+                extras[k] = self.ref(body[k], k, 0, pending)
+        for k in ("uses", "reason", "outcome", "adjust"):
+            if k in body:
+                extras[k] = body[k]
+        if extras:
+            fact["extras"] = extras
+        return {"entry": [fact]}, pending
+
+    def v1_to_v1c(self, v1pos):
+        if v1pos not in self.posmap:
+            raise Unencodable(125, f"cites v0.1b position {v1pos}, which is not in the v0.1c log")
+        return self.posmap[v1pos]
+
+    def add(self, f, v1pos):
+        try:
+            item, pending = self.entry(f)
+            trial = self.items + [item]
+            w.read_log(w.encode(trial + [{"control": "seal"}]))
+        except Unencodable as e:
+            return {"accept": False, "code": e.code, "at": "writer"}
+        except w.WireError as e:
+            return {"accept": False, "code": e.code, "at": "wire"}
+        self.items = trial
+        self.pos += 1
+        self.posmap[v1pos] = self.pos
+        for name, path in pending.items():
+            self.paths[name] = path
+            self.labels[path] = name
+        return None
+
+
+def to_v01b(fact, labels, posmap_back, steps):
+    """A decoded v0.1c fact back to a v0.1b line, names from the label pack."""
+    def name(x):
+        return labels[x["id"]]
+    x = fact.get("extras", {})
+    if "genesis" in x:
+        g = x["genesis"]
+        return {"genesis": {"clock": g["clock"], "log": g["log"], "policy": "sha256:" + g["policy"],
+                            "roots": g["roots"], "seed": "sha256:" + g["seed"], "time-unit": g["time-unit"], "tz": g["tz"]}}
+    c = fact["c"]
+    rel = REL[c >> 1 & 3]
+    f = {"D": c & 1, "M": c >> 4 & 1, "R": rel, "phase": fact["phase"],
+         "stored": {"F": c >> 6 & 1, "S": c >> 5 & 1, "O": c >> 3 & 1}}
+    sl = fact["slots"]
+    for r in "so":
+        if r in sl:
+            f[r] = name(sl[r])
+    if "k" in sl:
+        f["k"] = list(sl["k"]) if rel == "may" else name(sl["k"])
+    if "m" in sl:
+        m = sl["m"]
+        if rel == "to":
+            q = Decimal(m["steps"]).scaleb(-steps[f["k"]])
+            f["m"] = format(q, "f")
+        elif rel == "may":
+            f["m"] = format(Decimal(m["steps"]).scaleb(-LIMIT_STEP), "f")
+        elif rel == "in":
+            f["m"] = name(m)
+        else:
+            f["m"] = m.get("str", m.get("int"))
+    elif rel == "may":
+        f["m"] = None
+    if fact.get("t"):
+        f["delta"] = fact["t"]
+    for ln in fact.get("links", []):
+        tgt = posmap_back[int(ln["path"].split(".")[0])]
+        if ln["kind"] == "cites":
+            f["cites"] = tgt
+        else:
+            f.setdefault("ev", {}).setdefault(ln["kind"], []).append(tgt)
+    for k in ("rec", "for", "src"):
+        if k in x:
+            f[k] = name(x[k])
+    for k in ("uses", "reason", "outcome", "adjust"):
+        if k in x:
+            f[k] = x[k]
+    return f
+
+
+def bridge(vec):
+    by_hash, by_placeholder = v1._packs()
+    probe = Reader(policy_resolver=by_hash.get)
+    wr = Writer(probe.K, lambda p: by_placeholder.get(p, p).split(":", 1)[-1] if p in by_placeholder
+                else "ee" * 32)
+    wr.posmap = {}
+    verdicts = {}                     # v0.1b line index (1-based) -> writer verdict, for lines kept out of the log
+    for i, f in enumerate(vec["lines"], 1):
+        ff = json.loads(json.dumps(f))
+        if "genesis" in ff:
+            ff["genesis"]["policy"] = ff["genesis"]["policy"]
+        bad = wr.add(ff, i)
+        if bad:
+            verdicts[i] = bad
+    data = w.encode(wr.items + [{"control": "seal"}])
+    _, entries, _ = w.read_log(data)
+    back = {v1c: v1p for v1p, v1c in wr.posmap.items()}
+    reader = Reader(policy_resolver=by_hash.get)
+    reader.open([f"STREAM/1 kernel=sha256:{reader.K}"])
+    for e in entries:
+        f = to_v01b(e["facts"][0], wr.labels, back, wr.steps)
+        v1p = back[e["pos"]]
+        if "genesis" in f:
+            f["rec"] = f["genesis"]["roots"][0] if f["genesis"]["roots"] else "actor:none"
+        try:
+            res = reader.submit(writer.line_of(f))
+            verdicts[v1p] = {"accept": res.accepted, **({} if res.accepted else {"code": res.code}), "at": "kernel"}
+        except hdr.HeaderError as ex:
+            verdicts[v1p] = {"accept": False, "code": ex.code, "at": "kernel"}
+    return data, wr, verdicts, reader
+
+
+def compare(vec, verdicts, reader, key):
+    """Differences from the v0.1b expectations, minus the declared divergences."""
+    problems, diverged = [], []
+    want = {e["pos"]: e for e in vec["expect"]}
+    div = DIVERGENCES.get(key)
+    for i in sorted(set(want) | set(verdicts)):
+        if i not in want:
+            continue
+        got, exp = verdicts.get(i, {}), want[i]
+        same = got.get("accept") == exp["accept"] and (exp["accept"] or got.get("code") == exp.get("code"))
+        if div and div[0] == i:
+            ok = got.get("accept") == div[1]["accept"] and got.get("code") == div[1].get("code")
+            (diverged if ok else problems).append(f"line {i}: v0.1b {exp}, v0.1c {got} ({div[2]}: {div[3]})")
+        elif not same:
+            problems.append(f"line {i}: expected {exp}, got {got}")
+    if "state" in vec and not div:
+        problems += v1._check_state(vec["id"], "end", vec["state"], reader)
+    return problems, diverged
+
+
+def main():
+    out, failed = [], 0
+    for src in SOURCES:
+        for line in src.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            vec = json.loads(line)
+            data, wr, verdicts, reader = bridge(vec)
+            key = f"{src.stem}#{vec['id']}"
+            problems, diverged = compare(vec, verdicts, reader, key)
+            failed += bool(problems)
+            print(("ok   " if not problems else "FAIL ") + f"{vec['id']:4} {len(data):4} bytes  {vec['title'][:60]}")
+            for p in problems + diverged:
+                print("       " + p)
+            out.append({"id": ("K-" if src.stem == "core-v0.1b" else "KX-") + vec["id"], "source": f"{src.relative_to(ROOT)}#{vec['id']}", "title": vec["title"],
+                        "hex": data.hex(), "bytes": len(data), "labels": wr.labels, "steps": wr.steps,
+                        "verdicts": {str(k): v for k, v in sorted(verdicts.items())},
+                        "diverges": [{"basis": DIVERGENCES[key][2], "note": d} for d in diverged],
+                        "covers": ["v01c-kernel-pipeline", "v01c-kernel-identities", "v01c-kernel-guards"]})
+    OUT.write_text("".join(json.dumps(v, sort_keys=True) + "\n" for v in out), encoding="utf-8")
+    print(f"\n{len(out) - failed} of {len(out)} v0.1b vectors carried by the v0.1c wire -> {OUT.relative_to(ROOT)}")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

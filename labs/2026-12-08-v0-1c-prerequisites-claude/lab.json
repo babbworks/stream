@@ -32,12 +32,27 @@
       "how": "uses"
     },
     {
+      "ref": "file:kernel/v0.1c/bridge/v01b_bridge.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/tests/test_bridge.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:kernel/v0.1c/tests/test_wire.py",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:kernel/v0.1c/tests/test_wire_fuzz.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/vectors/kernel-v0.1b-in-v0.1c.jsonl",
       "how": "changes",
       "auto": true
     },
