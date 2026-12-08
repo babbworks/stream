@@ -119,3 +119,5 @@ d-062,a,2026-12-08,selected,potential,SHA-256(previous chain ‖ segment hash) o
 d-062,b,2026-12-08,set-aside,established,Chain over hex text,v0.1b,Doubles hashed bytes and ties the chain to a text spelling
 d-045,b,2026-12-08,selected,established,Always store all 7 bits,d-024; v0.1c §5,Selected by the owner 2026-12-08 (C8): costs nothing in a byte-aligned header
 d-045,a,2026-12-08,set-aside,potential,"Store M, R, D; derive F, S, O where a resolver can, store them only where it cannot",64-pair probe 2026-12-03 (128/128),"Derivation stays, as a check against the stored bits"
+d-063,a,2026-12-08,selected,potential,Within the current segment only: a context must be written after the segment's open record,BL40; v0.1c §2.7,
+d-063,b,2026-12-08,set-aside,potential,Anywhere earlier in the log,BL40,"More reuse, but a segment could no longer be read on its own after a seal"

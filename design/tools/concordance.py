@@ -42,6 +42,7 @@ TOPICS = {
     "v0.1c C3 inheritance": ("Header and values inherited from cited entry, previous fact, batch context", ["BL33", "inherits", "Inheritance"]),
     "v0.1c C4 carried values": ("V clear carries m only", ["carried-values mask", "carries `m`"]),
     "v0.1c C5 batches": ("Batch open/close with shared context", ["d-005", "d-048", "BL34", "batch open", "batch context"]),
+    "v0.1c context scope": ("Contexts named only within the current segment (if BL40 is adopted)", ["d-063", "BL40", "BL43", "v01c-context-scope"]),
     "v0.1c C6 time delta": ("Varint delta with optional cadence", ["d-061", "d-037", "cadence"]),
     "v0.1c C7 chain": ("Chain over raw 32-byte values", ["d-062", "previous chain"]),
     "v0.1c C8 stored bits": ("All seven bits stored and checked", ["d-045", "d-024", "d-051"]),
