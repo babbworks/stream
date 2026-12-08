@@ -94,9 +94,14 @@ class Index:
         self.edges, self.cited = [], []              # (from, to, relation, where); (id, where, how)
         self.pending = []                            # data-from values resolved once every mark is known
         self.ambiguous = {}                          # short register id -> its qualified homes
+        self.qualified = {}                          # short id -> its qualified ids (workbook:sheet:id or file:id)
 
     def define(self, eid, **kw):
         short = kw["kind"].startswith("row:") or kw["kind"] == "vector"
+        if short:                                    # every short id also has a qualified id, unique by its home
+            q = qualify(eid, kw)
+            self.qualified.setdefault(eid, []).append(q)
+            self.defs[q] = dict(kw, short=eid)
         if short and (eid in self.ambiguous or (eid in self.defs and (self.defs[eid]["kind"].startswith("row:")
                                                                      or self.defs[eid]["kind"] == "vector"))):
             first = self.defs.pop(eid, None)
@@ -281,7 +286,8 @@ def problems(ix):
         allowed = {l.strip() for l in BASELINE.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
     for eid, homes in ix.ambiguous.items():
         if eid in allowed:
-            out.append(("warn", eid, "short id used by several rows or vectors; cite it with its workbook and sheet, or its file", ", ".join(homes)))
+            out.append(("info", eid, "short id shared by several rows or vectors (before d-088); cite one by its qualified id",
+                        ", ".join(ix.qualified.get(eid, homes))))
         else:                                       # d-088: new short ids must be unique
             out.append(("error", eid, "a new short id used more than once (d-088): give one of them another id", ", ".join(homes)))
     for eid, homes in ix.dups.items():
@@ -289,7 +295,8 @@ def problems(ix):
     for eid, where, how in ix.cited:
         if eid not in ix.defs and (eid, where) not in seen:
             seen.add((eid, where))
-            if eid in ix.ambiguous:
+            if eid in ix.ambiguous:                   # a bare shared id names no single element
+                out.append(("warn", eid, "cited bare but shared; use a qualified id: " + ", ".join(ix.qualified[eid]), where))
                 continue
             if how == "link" and not re.fullmatch(FIXED, eid):
                 level = "info"                            # a link to an ordinary heading, not an element
@@ -297,9 +304,18 @@ def problems(ix):
                 level = "error" if how in ("from", "implements", "tests", "decides", "supersedes") else "warn"
             out.append((level, eid, f"cited ({how}) but not defined", where))
     for eid, d in ix.defs.items():
-        if not ix.refs.get(eid) and d["kind"] not in ("decision", "vector") and not d["kind"].startswith("row:"):
+        if not ix.refs.get(eid) and d["kind"] not in ("decision", "vector") and not d["kind"].startswith("row:") and "short" not in d:
             out.append(("info", eid, "defined but never cited", fmt_where(d)))
     return out
+
+
+def qualify(eid, kw):
+    """The qualified id of a register row or vector: <workbook>:<sheet>:<id> or <vector file>:<id>."""
+    if kw["kind"].startswith("row:"):
+        wb = kw["home"].split("#")[0].rsplit("/", 1)[-1].rsplit(".", 1)[0]
+        sheet = re.sub(r"[^a-z0-9]+", "-", kw["kind"][4:].lower()).strip("-")
+        return f"{wb}:{sheet}:{eid}"
+    return f"{kw['home'].rsplit('/', 1)[-1].removesuffix('.jsonl')}:{eid}"
 
 
 def fmt_where(d):
@@ -389,6 +405,11 @@ def main(argv):
     ix = build_index()
     if cmd == "where" and len(argv) == 2:
         eid, d = argv[1], ix.defs.get(argv[1])
+        if not d and eid in ix.ambiguous:
+            print(f"{eid}: shared by several rows or vectors; name one:")
+            for q in ix.qualified[eid]:
+                print(f"  {q:50} {fmt_where(ix.defs[q])}")
+            return 1
         print(f"{eid}: " + (f"{d['kind']} '{d['name']}' defined at {fmt_where(d)}" if d else "not defined"))
         for w, how in sorted(set(ix.refs.get(eid, []))):
             print(f"  {how:10} {w}")
