@@ -748,3 +748,5 @@ number,id,kind,first_seen
 747,v01c-native-kernel,rule,2026-12-08
 748,v01c-kernel-bridge,rule,2026-12-08
 749,v01c-late-birth,rule,2026-12-08
+750,v01c-views,rule,2026-12-08
+751,v01c-label-pack,format,2026-12-08

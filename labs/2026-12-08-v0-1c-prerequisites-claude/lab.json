@@ -52,12 +52,22 @@
       "auto": true
     },
     {
+      "ref": "file:kernel/v0.1c/reader/view.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:kernel/v0.1c/tests/test_bridge.py",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:kernel/v0.1c/tests/test_kernel_native.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/tests/test_view.py",
       "how": "changes",
       "auto": true
     },
