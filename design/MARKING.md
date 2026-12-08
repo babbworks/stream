@@ -62,4 +62,4 @@ python3 design/tools/concordance.py check         # errors: a dependency, implem
 python3 design/tools/concordance.py build         # rewrites design/registers/stream-concordance and the number ledger
 ```
 
-`check` runs with the repository checks in `AGENTS.md`. A short register or vector id used in more than one place (B01, W01 …) is reported as ambiguous: cite it with its workbook and sheet or its file, and give new rows ids no other sheet uses.
+`check` runs with the repository checks in `AGENTS.md`. Every register row and vector also has a **qualified id**, unique by its home: `<workbook>:<sheet>:<id>` for a row (sheet in lower case with dashes, as `stream-init-ledger:operation-ledger:B01`) and `<vector file>:<id>` for a vector (as `wire-v0.1c:W01`). Short ids shared before d-088 (listed in `design/register/concordance-ambiguous.txt`: B01, W01 …) stay as they are, since ids are public link targets; `where B01` lists their qualified ids, and citing a shared id bare is a warning. Give new rows ids no other sheet uses: a new shared short id is an error (d-088).
