@@ -41,7 +41,24 @@ REACH = {"holder": 0, "members": 1, "transitive": 2}
 ACTION_WORDS = ["record", "bind", "anchor", "pull", "grant"]
 F_H, F_V, F_T, F_L, F_X, F_M, F_C = 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01
 SEED_REGISTER = ["seed:principal", "seed:boundary", "seed:kind", "seed:pack", "seed:book", "seed:thing",
-                 "seed:unit", "seed:item", "kernel:time", "kernel:pack", "kernel:peer"]   # births start at 11 (P1)
+                 "seed:unit", "seed:item", "kernel:time", "kernel:pack", "kernel:peer",
+                 "seed:outside"]                     # births start at 12 (P1, P12)
+SEED_KINDS = {0, 1, 2, 3, 4, 5, 6, 7, 11}           # Register indexes that are kinds at the start (P11)
+
+
+class Register(list):
+    """Identities in birth order, with each identity's kind (a Register index, or None for a role default)."""
+    def __init__(self, items=()):
+        super().__init__(items)
+        self.kinds = [2] * len(self)                 # every seed item is a kind or a kernel property: kind "kind"
+        self.kind_set = set(SEED_KINDS)
+
+    def add(self, path, kind):
+        self.append(path)
+        self.kinds.append(kind)
+        if kind == 2:
+            self.kind_set.add(len(self) - 1)
+        return len(self) - 1
 KERNEL_PROPS = {8: "time", 9: "pack", 10: "peer"}
 DEFAULT_MASK = {"to": "m", "is": "m", "may": "m", "in": "s"}                         # d-065, kernel table
 
@@ -143,7 +160,8 @@ def enc_ref(r):
     if "reg" in r:
         return uvarint(r["reg"] << 2 | 0)
     if r.get("new"):
-        return uvarint(0 << 2 | 1)
+        k = r.get("kind")
+        return uvarint((0 if k is None else 1 if k == "new" else k + 2) << 2 | 1)
     if "pack" in r:
         return uvarint(r["item"] << 2 | 2) + uvarint(r["pack"])
     if "back" in r:
@@ -156,10 +174,8 @@ def dec_ref(rd):
     tag, n = v & 3, v >> 2
     if tag == 0:
         return {"reg": n}
-    if tag == 1:
-        if n != 0:
-            raise WireError(122, "reserved birth hint")
-        return {"new": True}
+    if tag == 1:                                     # born here; n names its kind (P11)
+        return {"new": True, "kind": None if n == 0 else "new" if n == 1 else n - 2}
     if tag == 2:
         return {"pack": rd.uvarint(), "item": n}
     fb = rd.byte()
@@ -509,7 +525,7 @@ def read_log(data):
     seg_start, prev = 0, bytes(32)
     batch, pos, cells, contexts = None, 0, {}, []
     first_segment = True
-    register = list(SEED_REGISTER)
+    register = Register(SEED_REGISTER)
     born = {}
     first = True
     while not rd.done():
@@ -699,13 +715,18 @@ def _identity(v, pos, fi, role, facts, batch, register, born):
         return v
     if v.get("new"):
         path = f"{pos}.{fi}.{role}"
-        register.append(path)
-        born[path] = len(register) - 1
-        return {"id": path, "reg": born[path]}
+        kind = v.get("kind")
+        if kind == "new":                            # a new kind, born just before the identity (P11)
+            kind = register.add(path + "~kind", 2)
+            born[path + "~kind"] = kind
+        elif kind is not None and kind not in register.kind_set:
+            raise WireError(400, "a birth names a kind that is not a kind")
+        born[path] = register.add(path, kind)
+        return {"id": path, "reg": born[path], "kind": kind}
     if "reg" in v:
         if v["reg"] >= len(register):
             raise WireError(400, "unknown Register index")
-        return {"id": register[v["reg"]], "reg": v["reg"]}
+        return {"id": register[v["reg"]], "reg": v["reg"], "kind": register.kinds[v["reg"]]}
     if "pack" in v:
         return {"id": f"pack{v['pack']}#{v['item']}"}
     if "back" in v:
@@ -717,5 +738,5 @@ def _identity(v, pos, fi, role, facts, batch, register, born):
         path = f"{pos - v['back']}.{v['fact']}.{v['role']}"
         if path not in born:
             raise WireError(125, f"back-reference {path} names nothing born there")
-        return {"id": path, "reg": born[path]}
+        return {"id": path, "reg": born[path], "kind": register.kinds[born[path]]}
     raise WireError(123, "unresolvable reference")

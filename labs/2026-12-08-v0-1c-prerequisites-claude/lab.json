@@ -32,6 +32,11 @@
       "how": "uses"
     },
     {
+      "ref": "file:docs/wire/byte-walkthrough.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:kernel/v0.1c/bridge/v01b_bridge.py",
       "how": "changes",
       "auto": true

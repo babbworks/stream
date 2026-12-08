@@ -6,7 +6,7 @@ Status: vectors of v0.1c round 2. They follow the draft's proposals P1-P10 (spec
 
 ## W01: GENESIS (births the log at 1.0.s) and a time anchor entry, sealed
 
-242 bytes. Chain `2e6c8391e4e9f6ce…`.
+242 bytes. Chain `c61d411709eb1099…`.
 
 | Offset | Bytes | Field | Meaning |
 |---:|---|---|---|
@@ -19,9 +19,9 @@ Status: vectors of v0.1c round 2. They follow the draft's proposals P1-P10 (spec
 | 71 | `c4` | lead byte | entry fact; flags H X |
 | 72 | `00` | header byte 1 | c = 0 (F0 S0 M0 O0 R0 D0): enacted, sign, fact, self, in, into; label OPEN |
 | 73 | `d0` | header byte 2 | phase instant, not an estimate, roles present: s |
-| 74 | `01` | ref | born here (a new identity) |
+| 74 | `01` | ref | born here, of its role's default kind |
 | 75 | `81 10` | extras mask | present: rec, genesis |
-| 77 | `01` | ref | born here (a new identity) |
+| 77 | `01` | ref | born here, of its role's default kind |
 | 78 | `03 75 74 63` | genesis: clock | 'utc' |
 | 82 | `03 6f 70 73` | genesis: log label | 'ops' |
 | 86 | `22 22 22 22 … 22 22 (32 bytes)` | genesis: policy hash | 32-byte hash |
@@ -34,21 +34,21 @@ Status: vectors of v0.1c round 2. They follow the draft's proposals P1-P10 (spec
 | 164 | `22` | header byte 1 | c = 34 (F0 S1 M0 O0 R1 D0): enacted, substance, fact, self, is, into; label CONFIGURE |
 | 165 | `d6` | header byte 2 | phase instant, not an estimate, roles present: skm |
 | 166 | `0b` | carried-values mask | carries skm |
-| 167 | `2c` | ref | Register index 11 |
+| 167 | `30` | ref | Register index 12 |
 | 168 | `20` | ref | Register index 8 |
 | 169 | `01` | value tag | integer |
 | 170 | `80 9e b3 b1 0d` | value | 3593260800 |
 | 175 | `01` | extras mask | present: rec |
-| 176 | `30` | ref | Register index 12 |
+| 176 | `34` | ref | Register index 13 |
 | 177 | `03` | lead byte | control record seal |
-| 178 | `53 27 8c 50 … e1 59 (32 bytes)` | segment hash | SHA-256 of every byte before this seal's lead byte |
-| 210 | `2e 6c 83 91 … 1c 79 (32 bytes)` | chain | SHA-256(previous chain ‖ segment hash), over raw bytes |
+| 178 | `43 fd bd 8f … 34 35 (32 bytes)` | segment hash | SHA-256 of every byte before this seal's lead byte |
+| 210 | `c6 1d 41 17 … d2 03 (32 bytes)` | chain | SHA-256(previous chain ‖ segment hash), over raw bytes |
 
 Every byte accounted for: 242 of 242.
 
 ## W02: Grant, pending payment under it, settlement as a 4-byte move record (sigma)
 
-277 bytes. Chain `6b27aa17dd13e463…`.
+277 bytes. Chain `8e417a653179a6cd…`.
 
 | Offset | Bytes | Field | Meaning |
 |---:|---|---|---|
@@ -61,9 +61,9 @@ Every byte accounted for: 242 of 242.
 | 71 | `c4` | lead byte | entry fact; flags H X |
 | 72 | `00` | header byte 1 | c = 0 (F0 S0 M0 O0 R0 D0): enacted, sign, fact, self, in, into; label OPEN |
 | 73 | `d0` | header byte 2 | phase instant, not an estimate, roles present: s |
-| 74 | `01` | ref | born here (a new identity) |
+| 74 | `01` | ref | born here, of its role's default kind |
 | 75 | `81 10` | extras mask | present: rec, genesis |
-| 77 | `01` | ref | born here (a new identity) |
+| 77 | `01` | ref | born here, of its role's default kind |
 | 78 | `03 75 74 63` | genesis: clock | 'utc' |
 | 82 | `03 6f 70 73` | genesis: log label | 'ops' |
 | 86 | `22 22 22 22 … 22 22 (32 bytes)` | genesis: policy hash | 32-byte hash |
@@ -76,52 +76,52 @@ Every byte accounted for: 242 of 242.
 | 164 | `22` | header byte 1 | c = 34 (F0 S1 M0 O0 R1 D0): enacted, substance, fact, self, is, into; label CONFIGURE |
 | 165 | `d6` | header byte 2 | phase instant, not an estimate, roles present: skm |
 | 166 | `0b` | carried-values mask | carries skm |
-| 167 | `2c` | ref | Register index 11 |
+| 167 | `30` | ref | Register index 12 |
 | 168 | `20` | ref | Register index 8 |
 | 169 | `01` | value tag | integer |
 | 170 | `80 9e b3 b1 0d` | value | 3593260800 |
 | 175 | `01` | extras mask | present: rec |
-| 176 | `30` | ref | Register index 12 |
+| 176 | `34` | ref | Register index 13 |
 | 177 | `e4` | lead byte | entry fact; flags H V X |
 | 178 | `2c` | header byte 1 | c = 44 (F0 S1 M0 O1 R2 D0): enacted, substance, fact, other, may, into; label LICENCE |
 | 179 | `de` | header byte 2 | phase instant, not an estimate, roles present: sokm |
 | 180 | `0f` | carried-values mask | carries sokm |
-| 181 | `01` | ref | born here (a new identity) |
-| 182 | `01` | ref | born here (a new identity) |
+| 181 | `01` | ref | born here, of its role's default kind |
+| 182 | `01` | ref | born here, of its role's default kind |
 | 183 | `01` | action count | 1 |
 | 184 | `07` | action | action word pull |
 | 185 | `d0 86 03` | quantity | 50000 steps of the unit |
 | 188 | `11` | extras mask | present: rec, uses |
-| 189 | `30` | ref | Register index 12 |
+| 189 | `34` | ref | Register index 13 |
 | 190 | `03` | uses | 3 |
 | 191 | `fc` | lead byte | entry fact; flags H V T L X |
 | 192 | `3e` | header byte 1 | c = 62 (F0 S1 M1 O1 R3 D0): enacted, substance, possible, other, to, into; label TENDER |
 | 193 | `de` | header byte 2 | phase instant, not an estimate, roles present: sokm |
 | 194 | `0f` | carried-values mask | carries sokm |
-| 195 | `38` | ref | Register index 14 |
-| 196 | `01` | ref | born here (a new identity) |
-| 197 | `01` | ref | born here (a new identity) |
+| 195 | `3c` | ref | Register index 15 |
+| 196 | `01` | ref | born here, of its role's default kind |
+| 197 | `01` | ref | born here, of its role's default kind |
 | 198 | `e0 5d` | quantity | 12000 steps of the unit |
 | 200 | `3c` | time delta | 60 time units after the previous entry |
 | 201 | `01` | link count | 1 |
 | 202 | `50` | link byte | kind under, target fact 0 |
 | 203 | `01` | link distance | 1 entry back |
 | 204 | `81 20` | extras mask | present: rec, step |
-| 206 | `34` | ref | Register index 13 |
+| 206 | `38` | ref | Register index 14 |
 | 207 | `02` | step | 2 |
 | 208 | `92` | lead byte | entry fact; flags T M |
 | 209 | `04` | move byte | moves sigma |
 | 210 | `01` | cited entry | 1 entry back |
 | 211 | `1e` | time delta | 30 time units after the previous entry |
 | 212 | `03` | lead byte | control record seal |
-| 213 | `ed 82 46 db … ba e7 (32 bytes)` | segment hash | SHA-256 of every byte before this seal's lead byte |
-| 245 | `6b 27 aa 17 … e8 df (32 bytes)` | chain | SHA-256(previous chain ‖ segment hash), over raw bytes |
+| 213 | `5f 97 9a 7c … a8 b5 (32 bytes)` | segment hash | SHA-256 of every byte before this seal's lead byte |
+| 245 | `8e 41 7a 65 … 35 f7 (32 bytes)` | chain | SHA-256(previous chain ‖ segment hash), over raw bytes |
 
 Every byte accounted for: 277 of 277.
 
 ## W03: Meter readings under a context entry: each reading names context 0 and carries only its value; time from the context's cadence
 
-282 bytes. Chain `89d04dde714e1590…`.
+282 bytes. Chain `89a9d861b9a307b4…`.
 
 | Offset | Bytes | Field | Meaning |
 |---:|---|---|---|
@@ -134,9 +134,9 @@ Every byte accounted for: 277 of 277.
 | 71 | `c4` | lead byte | entry fact; flags H X |
 | 72 | `00` | header byte 1 | c = 0 (F0 S0 M0 O0 R0 D0): enacted, sign, fact, self, in, into; label OPEN |
 | 73 | `d0` | header byte 2 | phase instant, not an estimate, roles present: s |
-| 74 | `01` | ref | born here (a new identity) |
+| 74 | `01` | ref | born here, of its role's default kind |
 | 75 | `81 10` | extras mask | present: rec, genesis |
-| 77 | `01` | ref | born here (a new identity) |
+| 77 | `01` | ref | born here, of its role's default kind |
 | 78 | `03 75 74 63` | genesis: clock | 'utc' |
 | 82 | `03 6f 70 73` | genesis: log label | 'ops' |
 | 86 | `22 22 22 22 … 22 22 (32 bytes)` | genesis: policy hash | 32-byte hash |
@@ -149,30 +149,30 @@ Every byte accounted for: 277 of 277.
 | 164 | `22` | header byte 1 | c = 34 (F0 S1 M0 O0 R1 D0): enacted, substance, fact, self, is, into; label CONFIGURE |
 | 165 | `d6` | header byte 2 | phase instant, not an estimate, roles present: skm |
 | 166 | `0b` | carried-values mask | carries skm |
-| 167 | `2c` | ref | Register index 11 |
+| 167 | `30` | ref | Register index 12 |
 | 168 | `20` | ref | Register index 8 |
 | 169 | `01` | value tag | integer |
 | 170 | `80 9e b3 b1 0d` | value | 3593260800 |
 | 175 | `01` | extras mask | present: rec |
-| 176 | `30` | ref | Register index 12 |
+| 176 | `34` | ref | Register index 13 |
 | 177 | `e4` | lead byte | entry fact; flags H V X |
 | 178 | `02` | header byte 1 | c = 2 (F0 S0 M0 O0 R1 D0): enacted, sign, fact, self, is, into; label CREATE |
 | 179 | `dc` | header byte 2 | phase instant, not an estimate, roles present: sok |
 | 180 | `0e` | carried-values mask | carries sok |
-| 181 | `01` | ref | born here (a new identity) |
-| 182 | `01` | ref | born here (a new identity) |
-| 183 | `01` | ref | born here (a new identity) |
+| 181 | `01` | ref | born here, of its role's default kind |
+| 182 | `01` | ref | born here, of its role's default kind |
+| 183 | `01` | ref | born here, of its role's default kind |
 | 184 | `01` | extras mask | present: rec |
-| 185 | `30` | ref | Register index 12 |
+| 185 | `34` | ref | Register index 13 |
 | 186 | `e4` | lead byte | entry fact; flags H V X |
 | 187 | `62` | header byte 1 | c = 98 (F1 S1 M0 O0 R1 D0): reported, substance, fact, self, is, into; label START |
 | 188 | `1e` | header byte 2 | phase sample, not an estimate, roles present: sokm |
 | 189 | `0e` | carried-values mask | carries sok |
-| 190 | `34` | ref | Register index 13 |
-| 191 | `38` | ref | Register index 14 |
-| 192 | `3c` | ref | Register index 15 |
+| 190 | `38` | ref | Register index 14 |
+| 191 | `3c` | ref | Register index 15 |
+| 192 | `40` | ref | Register index 16 |
 | 193 | `81 40` | extras mask | present: rec, context |
-| 195 | `30` | ref | Register index 12 |
+| 195 | `34` | ref | Register index 13 |
 | 196 | `01` | context | 1 |
 | 197 | `84 07` | context | 900 |
 | 199 | `80` | lead byte | entry fact; flags none |
@@ -191,8 +191,8 @@ Every byte accounted for: 277 of 277.
 | 214 | `de 13` | value | 2526 |
 | 216 | `02` | value | 2 |
 | 217 | `03` | lead byte | control record seal |
-| 218 | `43 0e 40 ae … ae 07 (32 bytes)` | segment hash | SHA-256 of every byte before this seal's lead byte |
-| 250 | `89 d0 4d de … e7 0e (32 bytes)` | chain | SHA-256(previous chain ‖ segment hash), over raw bytes |
+| 218 | `56 75 99 e4 … 0b 30 (32 bytes)` | segment hash | SHA-256 of every byte before this seal's lead byte |
+| 250 | `89 a9 d8 61 … 74 dd (32 bytes)` | chain | SHA-256(previous chain ‖ segment hash), over raw bytes |
 
 Every byte accounted for: 282 of 282.
 

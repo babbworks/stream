@@ -61,7 +61,9 @@ def lead_meaning(b):
 
 def ref_meaning(v):
     tag, n = v & 3, v >> 2
-    return ["Register index %d" % n, "born here (a new identity)", "pack item %d (pack number follows)" % n,
+    born = "born here, of " + ("its role's default kind" if n == 0 else "a new kind born with it" if n == 1
+                               else f"the kind at Register {n - 2}")
+    return ["Register index %d" % n, born, "pack item %d (pack number follows)" % n,
             "back-reference %d (fact and role byte follows)" % n][tag]
 
 

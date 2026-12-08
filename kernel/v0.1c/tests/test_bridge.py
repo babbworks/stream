@@ -55,6 +55,19 @@ class Bridge(unittest.TestCase):
         """Amendments, deference, contexts and batch modes (KG, KD, KC, KB)."""
         self._run("kernel-v0.1c-step2.jsonl")
 
+    def test_identity_mode(self):
+        """Every vector through the v0.1c kernel with no labels: identities are kind and Register index only."""
+        files = [(s, s.stem) for s in b.SOURCES] + [(HERE / "vectors" / n, n) for n in
+                                                    ("kernel-v0.1c-anchors.jsonl", "kernel-v0.1c-step2.jsonl")]
+        for src, stem in files:
+            for line in src.read_text(encoding="utf-8").splitlines():
+                vec = json.loads(line)
+                key = f"{stem}#{vec['id']}"
+                with self.subTest(key):
+                    data, wr, verdicts, reader = b.bridge(vec, "v0.1c", identity=True)
+                    problems, _ = b.compare(vec, verdicts, reader, key, "v0.1c", wr.tokens)
+                    self.assertEqual(problems, [])
+
     def _run(self, name):
         for line in (HERE / "vectors" / name).read_text(encoding="utf-8").splitlines():
             vec = json.loads(line)

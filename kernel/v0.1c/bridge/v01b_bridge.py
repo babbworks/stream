@@ -36,6 +36,10 @@ sys.path.insert(0, str(HERE.parent / "kernel"))
 from stream01c import Reader01c  # noqa: E402
 
 KERNEL_REFS = {"kernel:time": 8, "kernel:pack": 9, "kernel:peer": 10}   # seed items (proposal P1)
+SEED_KIND_REG = {"principal": 0, "boundary": 1, "kind": 2, "pack": 3, "book": 4, "thing": 5, "unit": 6, "item": 7,
+                 "outside": 11}                                       # seed kinds (P11, P12)
+SEED_KIND_NAME = {v: k for k, v in SEED_KIND_REG.items()}
+from stream01b import names  # noqa: E402
 
 SOURCES = [ROOT / "reader/python/spec/core-v0.1b.jsonl", ROOT / "reader/python/spec/hardening-v0.1c.jsonl"]
 OUT = HERE.parent / "vectors" / "kernel-v0.1b-in-v0.1c.jsonl"
@@ -80,15 +84,44 @@ class Writer:
         self.contexts = []        # (relation, unit) of each context in the segment, for lines that name one
         self.open_batch = False
 
-    def ref(self, name, role, fi, pending):
+    def ref(self, name, role, fi, pending, default):
+        """An identity ref for a name: a Register index if known, else a birth that states its kind (P11)."""
         if name in KERNEL_REFS:
             return {"reg": KERNEL_REFS[name]}
-        if name in self.paths:
-            return {"reg": self.register.index(self.paths[name])}
-        if name in pending:
+        try:
+            canon = names.canonical(name, default)
+        except names.NameError_ as e:
+            raise Unencodable(400, str(e))
+        if canon in self.paths:
+            return {"reg": self.register.index(self.paths[canon])}
+        if canon in pending:
             raise Unencodable(125, f"{name} named twice in the line that first mentions it")
-        pending[name] = f"{self.pos + 1}.{fi}.{role}"
-        return {"new": True}
+        path = f"{self.pos + 1}.{fi}.{role}"
+        kind = self.kind_ref(names.split(canon)[0], path, pending)
+        pending[canon] = path
+        return {"new": True, "kind": kind}
+
+    def kind_ref(self, kl, path, pending):
+        """The kind of a birth: a seed kind, a kind already born, or a new kind born with it."""
+        if kl in SEED_KIND_REG:
+            return SEED_KIND_REG[kl]
+        if f"kind:{kl}" in self.paths:
+            return self.register.index(self.paths[f"kind:{kl}"])
+        if f"kind:{kl}" in pending:
+            raise Unencodable(125, f"kind {kl} born twice in one line")
+        pending[f"kind:{kl}"] = path + "~kind"
+        return "new"
+
+    def kind_as_value(self, kl, role, pending):
+        """A kind named in a k slot (`in`, `is`): the kind identity itself."""
+        if kl in SEED_KIND_REG:
+            return {"reg": SEED_KIND_REG[kl]}
+        if f"kind:{kl}" in self.paths:
+            return {"reg": self.register.index(self.paths[f"kind:{kl}"])}
+        if f"kind:{kl}" in pending:
+            raise Unencodable(125, f"kind {kl} named twice in the line that first mentions it")
+        pending[f"kind:{kl}"] = f"{self.pos + 1}.0.{role}"
+        return {"new": True, "kind": 2}
 
     def entry(self, f):
         pending = {}
@@ -96,8 +129,10 @@ class Writer:
         self.register = w.read_log(w.encode(self.items + closing))[2] if len(self.items) > 2 else list(w.SEED_REGISTER)
         if "genesis" in f:
             g = f["genesis"]
-            fact = {"c": 0, "phase": "instant", "est": False, "roles": "s", "carry": {"s": self.ref(g["log"], "s", 0, pending)},
-                    "extras": {"rec": self.ref(g["roots"][0] if g["roots"] else "actor:none", "rec", 0, pending),
+            self.log_name = g["log"]
+            fact = {"c": 0, "phase": "instant", "est": False, "roles": "s",
+                    "carry": {"s": self.ref(g["log"], "s", 0, pending, "boundary")},
+                    "extras": {"rec": self.ref(g["roots"][0] if g["roots"] else "actor:none", "rec", 0, pending, "principal"),
                                "genesis": {"clock": g["clock"], "log": g["log"], "policy": self.policy_hex(g["policy"]),
                                            "seed": self.kernel_hex, "roots": g["roots"], "time-unit": g["time-unit"],
                                            "tz": g["tz"]}}}
@@ -119,21 +154,39 @@ class Writer:
         body = {k: v for k, v in writer.body_of(f).items() if k != "context"}
         roles = "".join(r for r in "sokm" if r in body)
         carry = {}
+        kl = None
+        if rel in ("in", "is") and "k" in body:
+            try:
+                kl = names.split(body["k"])[1]
+            except names.NameError_ as e:
+                raise Unencodable(400, str(e))
+        if rel == "to":
+            dflt = {"s": "book", "o": "book"}
+        elif rel == "in":
+            dflt = {"s": kl or ("item" if "m" in body else "thing"), "o": "boundary"}
+        elif rel == "is":
+            dflt = {"s": "thing", "o": "thing"}
+        else:
+            dflt = {"s": "principal", "o": "boundary" if body.get("o") == getattr(self, "log_name", None) else "thing"}
         for r in "so":
             if r in body:
-                carry[r] = self.ref(body[r], r, 0, pending)
+                carry[r] = self.ref(body[r], r, 0, pending, dflt[r])
         if "k" in body:
             if rel == "may":
                 carry["k"] = [a for a in body["k"]]
                 if any(isinstance(a, str) and a not in w.ACTION_WORDS for a in carry["k"]):
                     raise Unencodable(122, "unknown action word")
+            elif rel == "to":
+                carry["k"] = self.ref(body["k"], "k", 0, pending, "unit")
+            elif body["k"] in KERNEL_REFS:
+                carry["k"] = {"reg": KERNEL_REFS[body["k"]]}
             else:
-                carry["k"] = self.ref(body["k"], "k", 0, pending)
+                carry["k"] = self.kind_as_value(kl, "k", pending)
         extras = {}
         if "m" in body:
             m = body["m"]
             if rel == "to":
-                unit = body.get("k")
+                unit = names.canonical(body["k"], "unit")
                 if unit not in self.steps:
                     self.steps[unit] = places(m)
                     extras["step"] = self.steps[unit]
@@ -145,7 +198,7 @@ class Writer:
                     raise Unencodable(412, "limit finer than its step")
                 carry["m"] = {"steps": int(Decimal(m).scaleb(LIMIT_STEP))}
             elif rel == "in":
-                carry["m"] = self.ref(m, "m", 0, pending)
+                carry["m"] = self.ref(m, "m", 0, pending, "thing")
             else:
                 carry["m"] = {"str": m} if isinstance(m, str) else {"int": m}
         fact = {"c": c, "phase": f.get("phase", "instant"), "est": bool(f.get("estimate")), "roles": roles, "carry": carry}
@@ -161,13 +214,13 @@ class Writer:
             fact["links"] = links
         for k in ("rec", "for", "src"):
             if k in body:
-                extras[k] = self.ref(body[k], k, 0, pending)
+                extras[k] = self.ref(body[k], k, 0, pending, "principal")
         for k in ("uses", "reason", "outcome", "adjust", "delegated"):
             if k in body:
                 extras[k] = body[k]
         if "context" in f:
             extras["context"] = f["context"]
-            self.contexts.append((rel, body.get("k")))
+            self.contexts.append((rel, names.canonical(body["k"], "unit") if rel == "to" else body.get("k")))
         if extras:
             fact["extras"] = extras
         return {"entry": [fact]}, pending
@@ -200,15 +253,30 @@ class Writer:
         return None
 
 
-def to_v01b(fact, labels, posmap_back, steps):
-    """A decoded v0.1c fact back to a v0.1b line, names from the label pack."""
+def token(x):
+    """The kernel's name for an identity in identity mode: its kind and its Register index, no label."""
+    reg, kind = x["reg"], x.get("kind")
+    if reg in (8, 9, 10):
+        return x["id"]
+    if kind == 2 or reg in SEED_KIND_NAME:            # a kind itself
+        return "kind:" + SEED_KIND_NAME.get(reg, f"k{reg}")
+    return f"{SEED_KIND_NAME.get(kind, f'k{kind}')}:r{reg}"
+
+
+def to_v01b(fact, labels, posmap_back, steps, identity=False):
+    """A decoded v0.1c fact back to a v0.1b line: names from the label pack, or in identity mode
+    tokens made from each identity's kind and Register index (section 13.1)."""
     def name(x):
+        if identity:
+            return token(x)
         return labels.get(x["id"], x["id"])          # kernel:time and the other seed items keep their own ids
     x = fact.get("extras", {})
     if "genesis" in x:
         g = x["genesis"]
-        return {"genesis": {"clock": g["clock"], "log": g["log"], "policy": "sha256:" + g["policy"],
-                            "roots": g["roots"], "seed": "sha256:" + g["seed"], "time-unit": g["time-unit"], "tz": g["tz"]}}
+        roots = [name(x["rec"])] if identity else g["roots"]
+        return {"genesis": {"clock": g["clock"], "log": name(fact["slots"]["s"]) if identity else g["log"],
+                            "policy": "sha256:" + g["policy"], "roots": roots, "seed": "sha256:" + g["seed"],
+                            "time-unit": g["time-unit"], "tz": g["tz"]}}
     c = fact["c"]
     rel = REL[c >> 1 & 3]
     f = {"D": c & 1, "M": c >> 4 & 1, "R": rel, "phase": fact["phase"],
@@ -222,7 +290,7 @@ def to_v01b(fact, labels, posmap_back, steps):
     if "m" in sl:
         m = sl["m"]
         if rel == "to":
-            q = Decimal(m["steps"]).scaleb(-steps[f["k"]])
+            q = Decimal(m["steps"]).scaleb(-steps[sl["k"]["reg"]])   # the unit's step, from its birth on the wire
             f["m"] = format(q, "f")
         elif rel == "may":
             f["m"] = format(Decimal(m["steps"]).scaleb(-LIMIT_STEP), "f")
@@ -253,7 +321,7 @@ def to_v01b(fact, labels, posmap_back, steps):
     return f
 
 
-def bridge(vec, kernel="v0.1b"):
+def bridge(vec, kernel="v0.1b", identity=False):
     by_hash, by_placeholder = v1._packs()
     probe = Reader(policy_resolver=by_hash.get)
     wr = Writer(probe.K, lambda p: by_placeholder.get(p, p).split(":", 1)[-1] if p in by_placeholder
@@ -271,11 +339,16 @@ def bridge(vec, kernel="v0.1b"):
     items, entries, _ = w.read_log(data)
     back = {v1c: v1p for v1p, v1c in wr.posmap.items()}
     by_pos = {e["pos"]: e for e in entries}
+    unit_steps = {}                                   # unit Register index -> places, from `step` on the wire (d-057)
+    for e in entries:
+        for fct in e["facts"]:
+            if "step" in fct.get("extras", {}) and "k" in fct["slots"]:
+                unit_steps[fct["slots"]["k"]["reg"]] = fct["extras"]["step"]
     reader = (Reader01c if kernel == "v0.1c" else Reader)(policy_resolver=by_hash.get)
     reader.open([f"STREAM/1 kernel=sha256:{reader.K}"])
 
     def fields_of(e):
-        f = to_v01b(e["facts"][0], wr.labels, back, wr.steps)
+        f = to_v01b(e["facts"][0], wr.labels, back, unit_steps, identity)
         if "genesis" in f:
             f["rec"] = f["genesis"]["roots"][0] if f["genesis"]["roots"] else "actor:none"
         return f
@@ -308,10 +381,16 @@ def bridge(vec, kernel="v0.1b"):
             except hdr.HeaderError as ex:
                 res = type("R", (), {"accepted": False, "code": ex.code})()
             record(e["pos"], res)
+    wr.tokens = {}
+    if identity:                                       # label -> token, to read expected states in identity mode
+        reg = w.read_log(data)[2]
+        for canon, path in wr.paths.items():
+            i = reg.index(path)
+            wr.tokens[canon] = token({"id": path, "reg": i, "kind": reg.kinds[i]})
     return data, wr, verdicts, reader
 
 
-def compare(vec, verdicts, reader, key, kernel="v0.1b"):
+def compare(vec, verdicts, reader, key, kernel="v0.1b", tokens=None):
     """Differences from the v0.1b expectations, minus the declared divergences."""
     problems, diverged = [], []
     want = {e["pos"]: e for e in vec["expect"]}
@@ -328,8 +407,34 @@ def compare(vec, verdicts, reader, key, kernel="v0.1b"):
         elif not same:
             problems.append(f"line {i}: expected {exp}, got {got}")
     if "state" in vec and not div:
-        problems += v1._check_state(vec["id"], "end", vec["state"], reader)
+        state = translate(vec["state"], tokens) if tokens else vec["state"]
+        problems += v1._check_state(vec["id"], "end", state, reader)
     return problems, diverged
+
+
+def translate(state, tok):
+    """Expected end state written with names, rewritten with identity-mode tokens."""
+    def t(n):
+        return tok.get(n, n)
+
+    def unit_local(u):
+        return t(f"unit:{u}").split(":", 1)[1]
+    out = {}
+    for part in ("books", "observed", "reserved"):
+        if part in state:
+            out[part] = {f"{t(k.rsplit('/', 1)[0])}/{unit_local(k.rsplit('/', 1)[1])}": v for k, v in state[part].items()}
+    if "reg" in state:
+        out["reg"] = {f"{t(k.split('/')[0])}/{t('thing:' + k.split('/', 1)[1]).split(':', 1)[1]}": v
+                      for k, v in state["reg"].items()}
+    if "owners" in state:
+        out["owners"] = {t(k): (t(v) if isinstance(v, str) else [t(x) for x in v]) for k, v in state["owners"].items()}
+    if "members" in state:
+        out["members"] = {t(k): [t(x) for x in v] for k, v in state["members"].items()}
+    if "grants" in state:
+        out["grants"] = [dict(g, holder=t(g["holder"]), over=t(g["over"])) for g in state["grants"]]
+    for k in state:
+        out.setdefault(k, state[k])
+    return out
 
 
 def main():

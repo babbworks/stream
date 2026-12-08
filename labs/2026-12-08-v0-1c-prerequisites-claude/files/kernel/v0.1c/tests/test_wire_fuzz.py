@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "wire"))
 import stream_wire as w  # noqa: E402
 
 K, P = "11" * 32, "00" * 32
-OWNER = {"reg": 12}
+OWNER = {"reg": 13}
 GEN = {"c": 0, "phase": "instant", "est": False, "roles": "s", "carry": {"s": {"new": True}},
        "extras": {"rec": {"new": True}, "genesis": {"clock": "utc", "log": "fuzz", "policy": "22" * 32,
                                                     "seed": "33" * 32, "roots": ["owner"], "time-unit": "s", "tz": "UTC"}}}
@@ -21,7 +21,7 @@ GEN = {"c": 0, "phase": "instant", "est": False, "roles": "s", "carry": {"s": {"
 
 def random_log(rng):
     items = [{"control": "preamble", "kernel": K}, {"control": "segment", "prev": P}, {"entry": [GEN]}]
-    pos, reg = 1, 13                       # next Register index after the seed items, the log and the root
+    pos, reg = 1, 14                       # next Register index after the seed items, the log and the root
     ctxs = 0                               # contexts written in the current segment
     pending, committed = [], []
     for _ in range(rng.randint(1, 40)):
@@ -46,9 +46,9 @@ def random_log(rng):
             tgt = committed.pop(rng.randrange(len(committed)))
             items.append({"entry": [{"move": ["mu"], "cites": pos + 1 - tgt, "extras": {"reason": "fuzz"}}]})
             pos += 1
-        elif kind == "batch" and reg > 14:
+        elif kind == "batch" and reg > 15:
             items.append({"entry": [{"c": 98, "phase": "sample", "est": False, "roles": "sokm",
-                                     "carry": {"s": {"reg": 13}, "o": {"reg": 14}, "k": {"reg": 13}},
+                                     "carry": {"s": {"reg": 14}, "o": {"reg": 15}, "k": {"reg": 14}},
                                      "extras": {"rec": OWNER, "context": {"mask": "m", "cadence": rng.randint(1, 900)}}}]})
             pos += 1
             n = ctxs
@@ -66,7 +66,7 @@ def random_log(rng):
             pos += 1; reg += 3
         elif kind == "anchor":
             items.append({"entry": [{"c": 34, "phase": "instant", "est": False, "roles": "skm",
-                                     "carry": {"s": {"reg": 11}, "k": {"reg": 8}, "m": {"int": 1796630400 + rng.randint(0, 10**6)}},
+                                     "carry": {"s": {"reg": 12}, "k": {"reg": 8}, "m": {"int": 1796630400 + rng.randint(0, 10**6)}},
                                      "extras": {"rec": OWNER}}]})
             pos += 1
         elif kind == "seal":
