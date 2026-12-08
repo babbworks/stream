@@ -2,7 +2,7 @@
 
 How to give a part of the standard a stable id, cite one, and check them. The concordance (`design/registers/stream-concordance`) is built from these marks, so anything not marked cannot be found by it. Applies to current work: v0.1c and later spec pages, the glossary, kernel code, vectors, registers and new lab notes. Historical documents (`docs/`, `research-archive/`) are indexed later, per document.
 
-Status: written 2026-12-08 (BL38). The mark syntax is in use now; the scanner and the `check`, `where`, `impact` and `new` commands come with concordance v2.
+Status: written 2026-12-08 (BL38). The scanner is `design/tools/concordance.py` (v2); it finds nothing by matching words.
 
 ## 1. What gets an id
 
@@ -30,7 +30,7 @@ Lower case, digits and hyphens. Never rename or reuse an id: the website links t
 {: #v01c-context-scope data-kind="rule" data-name="Context scope" data-from="d-063"}
 ```
 
-`data-kind` is one of: `term`, `rule`, `row`, `format`, `law`, `logic`, `math`, `question`. `data-from` lists the ids it depends on, separated by spaces. A table row that needs its own id gets a one-row table or a following line `{: #id …}` naming the row in `data-name`.
+`data-kind` is one of: `term`, `rule`, `row`, `format`, `law`, `logic`, `math`, `question`. `data-from` lists the ids it depends on, separated by commas or spaces; in design prose a bare name means an element of the same section. A table row that needs its own id gets a one-row table or a following line `{: #id …}` naming the row in `data-name`.
 
 **Code**: a comment on the line before the function or constant that implements it.
 
@@ -54,6 +54,12 @@ Write the id every time; never rely on a word or phrase to identify something.
 
 ## 5. Checking
 
-Until concordance v2 is built: `python3 design/tools/concordance.py show <id>` lists where an id appears, and `python3 design/tools/record.py elements check` checks design prose marks.
+```sh
+python3 design/tools/concordance.py where <id>    # definition (file and lines) and every reference
+python3 design/tools/concordance.py impact <id>   # everything that depends on it; read before changing it
+python3 design/tools/concordance.py new <id>      # is the id free, and the number it will get
+python3 design/tools/concordance.py check         # errors: a dependency, implements, covers or decision target that names nothing; an id defined twice
+python3 design/tools/concordance.py build         # rewrites design/registers/stream-concordance and the number ledger
+```
 
-With v2: `where <id>` (exact file and lines), `impact <id>` (everything that depends on it; read before changing it), `check` (dangling citations, unmarked rules, ids used twice, orphans), `new <kind>` (the next id and its number). `check` runs with the repository checks in `AGENTS.md`.
+`check` runs with the repository checks in `AGENTS.md`. A short register or vector id used in more than one place (B01, W01 …) is reported as ambiguous: cite it with its workbook and sheet or its file, and give new rows ids no other sheet uses.

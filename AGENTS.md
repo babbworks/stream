@@ -25,7 +25,7 @@ Read its README first.
 | Account-category pairs and their phrases | `design/registers/stream-accounting-pairs` |
 | Test runs, vectors, benchmarks | `design/registers/stream-test-results` |
 | Kernel construction by language | `design/registers/stream-implementations` |
-| Where any id or topic appears across the project | `design/registers/stream-concordance` (generated: `python3 design/tools/concordance.py build`; `… show <id>` prints one) |
+| Where any element is defined and referenced, and what depends on it | `design/registers/stream-concordance` (generated: `python3 design/tools/concordance.py build`; `where`, `impact`, `check`, `new`); marking rules in `design/MARKING.md` |
 | Open decisions written as prose, with defaults | `design/stream/persistent-questions.md` |
 | Tasks for contributors to pick up | `design/work-queue/` (CSV is the source; rebuild with `mach sheets build design/work-queue`) |
 
@@ -68,5 +68,6 @@ python3 -m unittest design.tests.test_design design.tests.test_inventory \
   design.tests.test_publish
 python3 design/tools/record.py elements check
 python3 design/tools/record.py lab check
+python3 design/tools/concordance.py check
 cargo test
 ```
