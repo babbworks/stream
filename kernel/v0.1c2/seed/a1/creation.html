@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stream init</title>
+<meta name="claude:search" content="A paced replay of how STREAM's 128-position verb table is computed from a single distinction, step by step, then named. Plain black-on-white typewriter look, like an early UNIX terminal printout, with Next, Back and Play controls. A creation sequence, seed derivation walkthrough and teletype-style animation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a founding record, said plainly
+   IDEA a teletype printout from 1971 beside the table it is building
+   PICTURE the 128 positions as a 16 by 8 grid that appears, groups, then takes its names
+   COLOUR paper white, black ink, one red for the step being made; night is black paper, white ink
+   TYPE IBM Plex Mono throughout, the lettering of a terminal
+   LAYOUT laptop: printout left, grid right, controls under the title; phone: title, grid, controls, printout */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#e9e9e6);--dim:light-dark(#8a8a8a,#7b7b78);--rule:light-dark(#d9d9d9,#2c2c2c);--mark:light-dark(#c8102e,#ff5a5f);--cell:light-dark(#f4f4f2,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:15px/1.5 "IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;overflow-x:clip}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{padding:clamp(20px,3vw,40px) max(4vw,16px) 0;max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.05;letter-spacing:-.02em;font-weight:600;margin:0 0 6px}
+.sub{color:var(--dim);margin:0 0 18px;max-width:68ch}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:10px 0}
+.ctl button{min-height:44px;min-width:44px;padding:0 14px;background:transparent;border:1px solid var(--ink);border-radius:0;cursor:pointer}
+.ctl button:hover{background:var(--ink);color:var(--bg)}
+.ctl button:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ctl label{display:flex;gap:6px;align-items:center;color:var(--dim)}
+.ctl select{font:inherit;font-size:16px;min-height:44px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:0;padding:0 6px}
+.where{margin-left:auto;white-space:nowrap}
+.where b{color:var(--mark);font-weight:600}
+.bar{height:2px;background:var(--rule);margin-top:-1px}
+.bar i{display:block;height:2px;background:var(--mark);width:0;transition:width .4s}
+</style>
+<header class="top">
+<h1>stream init</h1>
+<p class="sub">From nothing to the 128-position table, as computed by seed attempt A1 (v0.1c2), then named. Every number below is the program's own output.</p>
+<div class="ctl" role="toolbar" aria-label="Playback">
+<button id="back" type="button" aria-label="Back">&lt; back</button>
+<button id="next" type="button" aria-label="Next">next &gt;</button>
+<button id="play" type="button" aria-pressed="false">play</button>
+<label for="pace">pace <select id="pace"><option value="2500">fast</option><option value="5000" selected>steady</option><option value="9000">slow</option></select></label>
+<button id="again" type="button">restart</button>
+<span class="where" id="where"></span>
+</div>
+<div class="bar"><i id="prog"></i></div>
+</header>
+
+<style>
+.stage{max-width:1240px;margin:0 auto;padding:18px max(4vw,16px) 40px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,3vw,40px);align-items:start}
+.paper{height:min(72vh,620px);overflow-y:auto;padding-right:6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.6}
+.paper .h{font-weight:600}
+.paper .d{color:var(--dim)}
+.paper .ok{color:var(--ink)}
+.paper .ok::before{content:"ok  ";color:var(--mark)}
+.paper .old{color:var(--dim)}
+.cur{display:inline-block;width:.6em;height:1.1em;vertical-align:-.2em;background:var(--ink);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.fig{position:sticky;top:12px}
+.cap{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font-size:13px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:7.5em repeat(8,minmax(0,1fr));gap:2px;font-size:10px;line-height:1.15}
+.grid .rh,.grid .ch{color:var(--dim);display:flex;align-items:flex-end;overflow:hidden;white-space:nowrap;font-size:10px}
+.grid .rh{align-items:center}
+.grid .ch{justify-content:center;text-align:center;padding-bottom:3px;white-space:normal;line-height:1.2}
+.c{aspect-ratio:2.1/1;background:transparent;border:1px solid transparent;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;letter-spacing:-.03em;transition:background .3s,border-color .3s,color .3s;color:transparent;font-size:9px}
+.c.on{border-color:var(--rule);color:var(--dim)}
+.c.grp{background:var(--cell)}
+.c.hot{border-color:var(--mark);color:var(--mark)}
+.c.nm{color:var(--ink)}
+.c.idle{color:var(--dim)}
+.small{display:grid;place-items:center;min-height:300px;font-size:clamp(18px,3vw,26px);text-align:center;line-height:1.4}
+.small table{border-collapse:collapse;font-size:15px}
+.small td,.small th{border:1px solid var(--ink);padding:6px 12px;text-align:center;font-weight:400}
+.small th{color:var(--dim)}
+.seal{font-size:clamp(15px,2.3vw,22px);overflow-wrap:anywhere;max-width:22ch;line-height:1.35}
+.seal b{color:var(--mark);font-weight:600}
+@media (max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}.fig{position:static}.paper{height:min(56vh,460px)}.grid{grid-template-columns:5.2em repeat(8,minmax(0,1fr))}.c{font-size:7px}.grid .rh{font-size:8.5px}}
+</style>
+<main class="stage">
+<section class="fig" aria-label="The table" id="fig"></section>
+<section class="paper" id="paper" aria-live="polite"></section>
+</main>
+
+<style>
+.foot{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--dim);font-size:13px;border-top:1px solid var(--rule);padding-top:12px}
+</style>
+<footer class="foot">Source: kernel/v0.1c2/seed/a1 (seed.py, labels.py, label_sources.json) on the claude/spec-register branch of babbworks/stream. Keys: space or right arrow for next, left arrow for back, p to play or pause.</footer>
+
+<script>
+{
+const D = {"trace":[{"step":"S0","name":"void","op":"start with nothing","result":{"state":"empty"}},{"step":"S1","name":"distinction","op":"draw a mark: unmarked and marked","result":{"carrier":[0,1]},"table":[1]},{"step":"S2","name":"crossing and calling","op":"X(x) = the other state; call(a, b)","result":{"X":[1,0]},"law":["crossing twice returns","calling is idempotent"],"table":[2,3]},{"step":"S3","name":"comparison","op":"eq; q(d, r) = eq(X(d), r); relate(d, r) = (d, q)","result":{"relations":4},"law":"comparison is total","table":[4,5,6]},{"step":"S4","name":"change","op":"change = X(eq(before, after)); direction = before where changed","result":{},"law":"before is recoverable from after and change","table":[7]},{"step":"S5","name":"one-bit functions","op":"enumerate all maps from the carrier to itself","result":{"count":4},"table":[8]},{"step":"S6","name":"axes and positions","op":"product of the axes; phases as (opens, closes)","result":{"positions":128,"weights":[64,32,16,8,2,1],"phases":4,"entry_types":512},"law":"enumeration index equals the weighted sum (weights fall out of the product order)","table":[9,10,11,12]},{"step":"S7","name":"moves and monoid","op":"generators from one-bit functions; closure; orbits","result":{"elements":8,"continuations":768,"roots":8,"stems":16,"stem_size":8},"law":["mu and nu are involutions; sigma is idempotent","the generated set is closed under composition","each stem shares F, S and R"],"table":[13,14,15,16,17]},{"step":"S8","name":"relation laws","op":"each law checked on a structure built from the carrier","result":{},"law":["in: containment transitive and irreflexive","is: the same value twice changes nothing","to: legs conserve the total; the reverse returns","may: authority is a fixed point and chains reach the root"],"table":[18]},{"step":"S9","name":"seal","op":"SHA-256 of the canonical tables","result":{"bytes":3517,"seed":"0698d3dbb07386f4149b9fc7cf2198180d0a8caf4a756b9301e2f8924650e268"}}],"relations":[[0,1],[1,1],[0,0],[1,0]],"stems":{"0,0,0":"ENCLOSURE","0,0,1":"CLAIM","0,0,2":"PERMISSION","0,0,3":"POSTING","0,1,0":"OPERATION","0,1,1":"SETTING","0,1,2":"CLEARANCE","0,1,3":"SUPPLY","1,0,0":"ENROLMENT","1,0,1":"NOTATION","1,0,2":"SHARING","1,0,3":"MESSAGE","1,1,0":"PRESENCE","1,1,1":"PROGRESS","1,1,2":"ACCESS","1,1,3":"MOVEMENT"},"roots":{"0,0":"ENTRY","0,1":"EXIT","1,0":"ASSERTION","1,1":"WITHDRAWAL","2,0":"ALLOWANCE","2,1":"REVOCATION","3,0":"TRANSFER","3,1":"REVERSAL"},"verbs":{"0":"OPEN","1":"SEAL","10":"ATTEST","100":"UNLOCK","101":"TRIP","102":"LOAD","103":"EXPENSE","104":"ATTEND","105":"DEPART","106":"INSPECT","107":"REJECT","108":"CLEAR","109":"DENY","11":"DISPUTE","110":"DELIVER","111":"PAY","112":"TRY","113":"PARK","114":"AIM","115":"CONDEMN","116":"PETITION","117":null,"118":"FETCH","119":"FORECAST","12":"GRANT","120":"BOOK","121":"RELINQUISH","122":"AGREE","123":"COMPLETE","124":"ASSIGN","125":"DELEGATE_EVENT","126":"INVOICE","127":"QUOTE","13":"REVOKE","14":"CREDIT","15":"DISBURSE","16":"NEST","17":"UNNEST","18":"DECLARE","19":"RETRACT","2":"CREATE","20":"REQUEST","21":"EXPIRE","22":"RESERVE","23":"BUDGET","24":"INVITE","25":"SPLIT","26":"ALLEGE","27":"DISAVOW","28":"DELEGATE","29":"RECALL","3":"SUPERSEDE","30":"PLEDGE","31":"ALLOT","32":"RESUME","33":"SUSPEND","34":"CONFIGURE","35":"UNSET","36":"REINSTATE","37":"LOCK","38":"CHARGE","39":"DISCHARGE","4":"AUTHORISE","40":"INTAKE","41":"RETURN","42":"GRADE","43":"DEGRADE","44":"LICENCE","45":"FORBID","46":"DRAW","47":"TAP","48":"REHEARSE","49":"MOTHBALL","5":"SURRENDER","50":"AUTOMATE","51":"DEPRECATE","52":"APPLY","53":"LAPSE","54":"ORDER","55":"PROJECT","56":"TRIAL","57":"RECLAIM","58":"SPECIFY","59":"WAIVE","6":"ACCEPT","60":"OFFER","61":"WARN","62":"TENDER","63":"BILL","64":"CAPTURE","65":"DISCARD","66":"JOURNAL","67":"STRIKE","68":"SHARE","69":"RESTRICT","7":"SPEND","70":"LEARN","71":"GIVE","72":"JOIN","73":"LEAVE","74":"NOTE","75":"WITHDRAW","76":"ALLOW","77":"BAR","78":"RECEIVE","79":"SEND","8":"ADMIT","80":"STAGE","81":"PACK","82":"ESTIMATE","83":"QUESTION","84":"ASK","85":"VOID","86":"EARMARK","87":"SAVE","88":"SCHEDULE","89":"CANCEL","9":"RELEASE","90":"RECOMMEND","91":"RESCHEDULE","92":"DEPUTISE","93":"DEFER","94":"QUERY","95":"REMIND","96":"ACT","97":"PAUSE","98":"START","99":"FINISH"},"pack":"a194f23cce113ffa0db0e0d213022f631819e313164be3acf2274939f5ba4904"};
+const AX = ["F","S","M","O","R","D"];
+const READ = {F:["enacted","reported"],S:["sign","substance"],M:["fact","possible"],O:["self","other"],R:["in","is","may","to"],D:["into","out of"]};
+const pos = (F,S,M,O,R,Dd) => 64*F+32*S+16*M+8*O+2*R+Dd;
+const rows = []; for (let F=0;F<2;F++) for (let S=0;S<2;S++) for (let R=0;R<4;R++) rows.push([F,S,R]);
+const cols = []; for (let M=0;M<2;M++) for (let O=0;O<2;O++) for (let Dd=0;Dd<2;Dd++) cols.push([M,O,Dd]);
+const stemName = r => D.stems[r.join(",")];
+const rootName = (R,Dd) => D.roots[R+","+Dd];
+const verb = c => D.verbs[String(c)];
+const T = Object.fromEntries(D.trace.map(r => [r.step, r]));
+const laws = s => { const l = T[s].law; return l ? (Array.isArray(l) ? l : [l]) : []; };
+
+/* figure modes: blank, mark, cross, rel, change, fn, grid(level) */
+const F = {
+  blank: () => `<div class="small"><span class="cur"></span></div>`,
+  mark: () => `<div class="small"><table><tr><td>&nbsp;&nbsp;</td><td>&#9632;</td></tr><tr><th>0 unmarked</th><th>1 marked</th></tr></table></div>`,
+  cross: () => `<div class="small"><table><tr><th>x</th><th>X(x)</th><th>X(X(x))</th></tr>${[0,1].map(x=>`<tr><td>${x}</td><td>${T.S2.result.X[x]}</td><td>${x}</td></tr>`).join("")}</table></div>`,
+  rel: (named) => `<div class="small"><table><tr><th>d</th><th>q</th><th>relation</th></tr>${D.relations.map((r,i)=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${named?["in","is","may","to"][i]:"r"+i}</td></tr>`).join("")}</table></div>`,
+  change: () => `<div class="small"><table><tr><th>before</th><th>after</th><th>change</th></tr>${[[0,0],[0,1],[1,0],[1,1]].map(([b,a])=>`<tr><td>${b}</td><td>${a}</td><td>${b===a?0:1}</td></tr>`).join("")}</table></div>`,
+  fn: (named) => `<div class="small"><table><tr><th>f</th><th>f(0)</th><th>f(1)</th></tr>${[["identity",0,1],["set",1,1],["clear",0,0],["toggle",1,0]].map((f,i)=>`<tr><td>${named?f[0]:"f"+i}</td><td>${f[1]}</td><td>${f[2]}</td></tr>`).join("")}</table></div>`,
+  seal: () => `<div class="small"><div class="seal">${T.S9.result.bytes} bytes of tables<br>sha-256<br><b>${T.S9.result.seed}</b></div></div>`
+};
+function grid(o){
+  const cap = `<div class="cap"><span>${o.cap||""}</span><span>${o.right||""}</span></div>`;
+  let h = `<div class="grid"><div class="ch"></div>`;
+  h += cols.map(([M,O,Dd]) => `<div class="ch">${o.colNames?READ.M[M]+" "+READ.O[O]+"<br>"+(Dd?"out of":"into"):""+M+O+Dd}</div>`).join("");
+  rows.forEach((r,ri) => {
+    const [F_,S,R] = r;
+    h += `<div class="rh">${o.rowNames?stemName(r):o.rootNames?rootName(R,0).slice(0,5)+" "+F_+S:""+F_+S+(R>>1)+(R&1)}</div>`;
+    cols.forEach(([M,O,Dd]) => {
+      const c = pos(F_,S,M,O,R,Dd);
+      const shown = c < (o.upto ?? 128);
+      let cls = "c" + (shown ? " on" : "") + (o.group && shown && ri%2===0 ? " grp" : "") + (o.hot && o.hot(c) ? " hot" : "");
+      let txt = c;
+      if (o.names) { const v = verb(c); txt = v ? v.replace("_EVENT","·E").slice(0,10) : "reading"; cls += v ? " nm" : " idle"; }
+      if (o.idiom && c === 98) txt = "MEASURE";
+      h += `<div class="${cls}" title="${shown?"c = "+c:""}">${shown?txt:""}</div>`;
+    });
+  });
+  return cap + h + `</div>`;
+}
+
+/* frames: [label, figure(), lines[]] ; line prefix: "# " heading, "- " dim, "+ " ok */
+const W = T.S6.result.weights;
+const frames = [
+ ["S0 void", F.blank, ["# S0  void", "- "+T.S0.op, "state: empty"]],
+ ["S1 distinction", F.mark, ["# S1  distinction", "- "+T.S1.op, "carrier = {"+T.S1.result.carrier.join(", ")+"}"]],
+ ["S2 crossing", F.cross, ["# S2  crossing and calling", "- "+T.S2.op, "X = ["+T.S2.result.X+"]", ...laws("S2").map(l=>"+ "+l)]],
+ ["S3 comparison", ()=>F.rel(false), ["# S3  comparison", "- "+T.S3.op, "relations: "+T.S3.result.relations, ...laws("S3").map(l=>"+ "+l)]],
+ ["S4 change", F.change, ["# S4  change", "- "+T.S4.op, ...laws("S4").map(l=>"+ "+l)]],
+ ["S5 functions", ()=>F.fn(false), ["# S5  one-bit functions", "- "+T.S5.op, "count: "+T.S5.result.count]],
+ ["S6 positions", ()=>grid({upto:128,cap:"positions c = 0 .. 127",right:"F S M O R D"}), ["# S6  axes and positions", "- "+T.S6.op, "axes: F S M O R(2) D", "weights: "+W.join(" "), "positions: "+T.S6.result.positions, "phases: "+T.S6.result.phases+"   entry types: "+T.S6.result.entry_types, ...laws("S6").map(l=>"+ "+l)]],
+ ["S7 monoid", ()=>grid({group:true,hot:c=>c===0||c===1||c===8||c===9,cap:"16 stems (rows) x 8 inflections",right:"mu: c^1  nu: c^8  sigma: c&~16"}), ["# S7  moves and monoid", "- "+T.S7.op, "mu = c xor 1   nu = c xor 8   sigma = c and not 16", "elements: "+T.S7.result.elements+"   continuations: "+T.S7.result.continuations, "roots: "+T.S7.result.roots+"   stems: "+T.S7.result.stems+", "+T.S7.result.stem_size+" positions each", ...laws("S7").map(l=>"+ "+l)]],
+ ["S8 laws", ()=>grid({group:true,cap:"relation laws hold on every row",right:"in is may to"}), ["# S8  relation laws", "- "+T.S8.op, ...laws("S8").map(l=>"+ "+l)]],
+ ["S9 seal", F.seal, ["# S9  seal", "- "+T.S9.op, "bytes: "+T.S9.result.bytes, "seed: "+T.S9.result.seed, "", "- no word has been used yet."]],
+ ["N1 carrier", F.mark, ["# N1  carrier", "0 -> unmarked", "1 -> marked"]],
+ ["N2 operations", F.cross, ["# N2  operations", "table 2 -> crossing", "table 3 -> calling"]],
+ ["N3 relations", ()=>F.rel(true), ["# N3  relations", ...D.relations.map((r,i)=>"("+r+") -> "+["in","is","may","to"][i])]],
+ ["N4 axes", ()=>grid({group:true,colNames:true,cap:"columns read as mood, person, direction",right:""}), ["# N4  axes", ...AX.map(a=>a+"  "+READ[a].join(" / "))]],
+ ["N5 generators", ()=>F.fn(true), ["# N5  generators", "toggle on D -> mu", "toggle on O -> nu", "clear on M -> sigma", "functions -> identity, set, clear, toggle"]],
+ ["N6 roots", ()=>grid({group:true,rootNames:true,colNames:true,cap:"8 roots by R and D",right:""}), ["# N6  roots", ...[0,1,2,3].map(R=>"R="+R+"  "+rootName(R,0)+" / "+rootName(R,1))]],
+ ["N7 stems", ()=>grid({group:true,rowNames:true,colNames:true,cap:"16 stems",right:""}), ["# N7  stems", ...rows.map(r=>r.join(",")+"  "+stemName(r))]],
+ ["N8 cells", ()=>grid({group:true,rowNames:true,colNames:true,names:true,cap:"128 verbs, sample phase",right:"117 keeps its regular reading"}), ["# N8  phases and cells", "phases: sample, end, begin, instant", "cells named: "+Object.values(D.verbs).filter(Boolean).length+" of 128", "117 -> regular reading"]],
+ ["N9 idioms", ()=>grid({group:true,rowNames:true,colNames:true,names:true,idiom:true,hot:c=>c===98,cap:"one idiom",right:"(98, sample) = MEASURE"}), ["# N9  idioms", "(98, 0, 0) -> MEASURE", "", "- names are a pack. pack hash "+D.pack.slice(0,16)+"...", "- the seed hash does not change: "+T.S9.result.seed.slice(0,16)+"..."]],
+];
+
+const paper = document.getElementById("paper"), fig = document.getElementById("fig");
+const where = document.getElementById("where"), prog = document.getElementById("prog");
+const playBtn = document.getElementById("play"), pace = document.getElementById("pace");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let i = -1, typing = null, timer = null, playing = false;
+const cur = document.createElement("span"); cur.className = "cur";
+const bottom = () => { paper.scrollTop = paper.scrollHeight; };
+
+function lineEl(t){
+  const e = document.createElement("div");
+  if (t.startsWith("# ")) { e.className = "h"; t = t.slice(2); }
+  else if (t.startsWith("- ")) { e.className = "d"; t = t.slice(2); }
+  else if (t.startsWith("+ ")) { e.className = "ok"; t = t.slice(2); }
+  return [e, t];
+}
+function finishTyping(){ if (typing) { typing.done(); typing = null; } }
+function render(n, animate){
+  finishTyping(); clearTimeout(timer);
+  i = n;
+  const [label, figf, lines] = frames[i];
+  fig.innerHTML = figf();
+  where.innerHTML = `<b>${label}</b> &nbsp;${i+1}/${frames.length}`;
+  prog.style.width = ((i+1)/frames.length*100)+"%";
+  for (const old of paper.children) old.classList.add("old");
+  if (i === 0) paper.textContent = "";
+  const block = document.createElement("div"); block.style.marginBottom = "1em"; paper.appendChild(block);
+  const els = lines.map(lineEl);
+  els.forEach(([e]) => block.appendChild(e));
+  if (!animate || reduce) { els.forEach(([e,t]) => e.textContent = t || " "); block.lastChild.appendChild(cur); bottom(); afterType(); return; }
+  let li = 0, ci = 0, stop = false;
+  const done = () => { stop = true; els.forEach(([e,t]) => e.textContent = t || " "); block.lastChild.appendChild(cur); bottom(); };
+  typing = { done };
+  (function tick(){
+    if (stop) return;
+    if (li >= els.length) { typing = null; block.lastChild.appendChild(cur); afterType(); return; }
+    const [e,t] = els[li];
+    ci = Math.min(t.length, ci + 2);
+    e.textContent = t.slice(0, ci) || " "; e.appendChild(cur); bottom();
+    if (ci >= t.length) { li++; ci = 0; }
+    setTimeout(tick, 14);
+  })();
+}
+function afterType(){
+  clearTimeout(timer);
+  if (playing) {
+    if (i < frames.length-1) timer = setTimeout(() => render(i+1, true), +pace.value);
+    else setPlay(false);
+  }
+}
+function setPlay(v){ playing = v; playBtn.setAttribute("aria-pressed", v); playBtn.textContent = v ? "pause" : "play"; if (v) { if (i >= frames.length-1) restart(); else if (!typing) afterType(); } else clearTimeout(timer); }
+function next(){ if (typing) { finishTyping(); afterType(); return; } if (i < frames.length-1) render(i+1, true); }
+function back(){ if (i <= 0) return; const t = i-1; paper.textContent = ""; for (let k=0;k<=t;k++) render(k,false); }
+function restart(){ paper.textContent = ""; render(0, true); }
+
+document.getElementById("next").addEventListener("click", next);
+document.getElementById("back").addEventListener("click", back);
+document.getElementById("again").addEventListener("click", () => { setPlay(false); restart(); });
+playBtn.addEventListener("click", () => setPlay(!playing));
+pace.addEventListener("change", () => { if (playing && !typing) afterType(); });
+addEventListener("keydown", e => {
+  if (e.target.closest("select")) return;
+  if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); next(); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); back(); }
+  else if (e.key === "p") setPlay(!playing);
+});
+render(0, true);
+}
+</script>
+</body>
+</html>
