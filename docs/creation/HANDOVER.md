@@ -2,6 +2,8 @@
 
 Last updated 2026-11-23. Read this first in a new session, then the files it points to.
 
+**Newer: [`HANDOVER-2026-12-08.md`](HANDOVER-2026-12-08.md)** covers v0.1c as decided on 8 December (wire format, native kernel, CLI, concordance, what comes next). Read it first; this page still holds the origins, vocabulary and working conventions.
+
 ## 1. What this is
 
 STREAM is a design, and now a first implementation, for **one append-only log of acts** by people, machines and AI agents, recording what each act consumed (time, energy, CPU, tokens, material, money). Balances, boards, traces, reports and the applications themselves are all **functions of that log**.

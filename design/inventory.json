@@ -241,8 +241,15 @@
       "disposition": null
     },
     {
+      "path": "docs/creation/HANDOVER-2026-12-08.md",
+      "sha256": "9a40af6c46bed40dfc19ca37755aa05626c8568a24c6017cb5322a86e34a4961",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "docs/creation/HANDOVER.md",
-      "sha256": "d409ac9ee0f1c4d5b66e51b7b6fec9cb8cd7f9df58fb2ba0b61e15386a1a148d",
+      "sha256": "0b3a7ab5b5b76859ff8c59fce58a5b4ca2d7fef781788c4bed83e830927d3a8e",
       "status": "classified-not-published",
       "posts": [],
       "disposition": {
@@ -1585,7 +1592,7 @@
     },
     {
       "path": "kernel/v0.1c/README.md",
-      "sha256": "906d6a8fc73a12686e86f34848b9deede29f4e90fceb21fdb0847c09725ec9c4",
+      "sha256": "cbb0432595e3831e515e26cc3aa8b319a7d143f71778acd3597c1f98ff37949e",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
