@@ -1088,8 +1088,13 @@
     {
       "path": "docs/lenses/bundy/technical-overview.md",
       "sha256": "4092b2d9800616b9f842ff291b01dde7d12e24829a6d2c00d549c6cad2b72959",
-      "status": "classified-not-published",
-      "posts": [],
+      "status": "published",
+      "posts": [
+        {
+          "id": "bn-d8f3cda34261",
+          "url": "https://telegra.ph/Bundy-Lens-Technical-Overview-12-08"
+        }
+      ],
       "disposition": {
         "action": "publish-verbatim",
         "reason": "Reader-facing technical synthesis for Bundy; intended for verbatim Telegraph publication while retaining its exploratory status."
