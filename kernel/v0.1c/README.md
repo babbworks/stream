@@ -1,5 +1,22 @@
 # Kernel v0.1c
 
+**State on 8 December 2026:** every choice in the v0.1c draft is decided (d-059 to d-091; the
+owner accepted the round-2 review pack). The native kernel passes all 47 vectors. For the current
+picture, how to run everything and what comes next, read
+[`docs/creation/HANDOVER-2026-12-08.md`](../../docs/creation/HANDOVER-2026-12-08.md). The text
+below is the earlier record and is kept as written.
+
+| Path | What it is |
+|---|---|
+| `wire/` | Codec (`stream_wire.py`), vector maker, byte walkthrough |
+| `kernel/kernel01c.py` | The native kernel: bytes in, verdicts out, no names |
+| `kernel/stream01c.py` | The bridge kernel (v0.1b Reader over the v0.1c wire) |
+| `bridge/v01b_bridge.py` | Re-encodes v0.1b vectors in v0.1c and compares verdicts and state |
+| `reader/view.py` | The reference view and label packs |
+| `cli/stream` | `stream init`, `view`, `verify` |
+| `vectors/` | Wire, re-encoded v0.1b, anchors, step-2 and step-3 vectors |
+| `tests/` | `test_wire`, `test_wire_fuzz`, `test_bridge`, `test_kernel_native`, `test_view`, `test_cli`, `test_laws` |
+
 **Scope redefined by the owner on 2026-12-08 (decision d-039).** v0.1c is now the next iteration
 of the kernel: it implements the decisions of the 6-8 December review, d-040 to d-056 in
 `spec/decisions/decisions.csv`. Among them: binary as the hashed form (d-046), identity paths
