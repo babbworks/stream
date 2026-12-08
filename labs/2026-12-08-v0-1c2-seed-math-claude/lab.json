@@ -10,5 +10,57 @@
     "from": null
   },
   "removed": [],
-  "engages": []
+  "engages": [
+    {
+      "ref": "file:kernel/v0.1c/wire/stream_wire.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/CANON.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/build.sh",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/creation_log.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/label_sources.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/labels.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/tests/test_seed.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/seed.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/seed.c",
+      "how": "changes"
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/seed.asm",
+      "how": "changes"
+    },
+    {
+      "ref": "file:kernel/v0.1c/wire/stream_wire.py",
+      "how": "uses"
+    }
+  ]
 }

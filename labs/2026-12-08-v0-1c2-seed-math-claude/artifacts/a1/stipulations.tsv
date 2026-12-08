@@ -1,0 +1,9 @@
+ST01	machine	Representation, equality, iteration, sequencing and Python integers are supplied by the machine.
+ST02	machine	SHA-256 is supplied, for the seal.
+ST03	reading	The two states of the first distinction are read as 0 (unmarked) and 1 (marked), counted as len(()) and len(((),)).
+ST04	reading	Each later axis is a further distinction of the same kind (a carrier of two states).
+ST05	order	The order of the axes is F, S, M, O, R, D; it fixes the weights.
+ST06	bridge	The four relation positions are ordered by (crossed q, d): this is the white paper's interpretive bridge R = 2(1 - q) + d.
+ST07	choice	Generators: toggle on D (mu), toggle on O (nu), clear on M (sigma); set is left out (d-041 and round 1 decisions).
+ST08	format	Canonical bytes use 8-bit entries, a one-byte table tag, a two-byte big-endian count and a one-byte entry width (CANON.md).
+ST09	reading	Direction is defined only where a change happened; 'no direction' is written as the size of the carrier (2).

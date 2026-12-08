@@ -694,3 +694,14 @@ lab,ref,how
 2026-12-08-v0-1c-prerequisites-claude,file:kernel/v0.1c/vectors/wire-v0.1c.jsonl,changes
 2026-12-08-v0-1c-prerequisites-claude,file:spec/versions/v0.1b.md,uses
 2026-12-08-v0-1c-prerequisites-claude,file:spec/decisions/decisions.csv,uses
+2026-12-08-v0-1c2-seed-math-claude,file:kernel/v0.1c/wire/stream_wire.py,changes
+2026-12-08-v0-1c2-seed-math-claude,file:kernel/v0.1c2/seed/a1/CANON.md,changes
+2026-12-08-v0-1c2-seed-math-claude,file:kernel/v0.1c2/seed/a1/build.sh,changes
+2026-12-08-v0-1c2-seed-math-claude,file:kernel/v0.1c2/seed/a1/creation_log.py,changes
+2026-12-08-v0-1c2-seed-math-claude,file:kernel/v0.1c2/seed/a1/label_sources.json,changes
+2026-12-08-v0-1c2-seed-math-claude,file:kernel/v0.1c2/seed/a1/labels.py,changes
+2026-12-08-v0-1c2-seed-math-claude,file:kernel/v0.1c2/tests/test_seed.py,changes
+2026-12-08-v0-1c2-seed-math-claude,file:kernel/v0.1c2/seed/a1/seed.py,changes
+2026-12-08-v0-1c2-seed-math-claude,file:kernel/v0.1c2/seed/a1/seed.c,changes
+2026-12-08-v0-1c2-seed-math-claude,file:kernel/v0.1c2/seed/a1/seed.asm,changes
+2026-12-08-v0-1c2-seed-math-claude,file:kernel/v0.1c/wire/stream_wire.py,uses
