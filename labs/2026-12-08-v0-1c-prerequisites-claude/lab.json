@@ -120,6 +120,21 @@
       "ref": "file:kernel/v0.1c/wire/walkthrough.py",
       "how": "changes",
       "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/creation.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/label_sources.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/seed.py",
+      "how": "changes",
+      "auto": true
     }
   ]
 }
