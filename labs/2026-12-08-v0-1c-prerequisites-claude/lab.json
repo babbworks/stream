@@ -42,12 +42,22 @@
       "auto": true
     },
     {
+      "ref": "file:kernel/v0.1c/kernel/kernel01c.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:kernel/v0.1c/kernel/stream01c.py",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:kernel/v0.1c/tests/test_bridge.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/tests/test_kernel_native.py",
       "how": "changes",
       "auto": true
     },

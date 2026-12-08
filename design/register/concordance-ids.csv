@@ -745,3 +745,6 @@ number,id,kind,first_seen
 744,KB02,vector,2026-12-08
 745,W12,vector,2026-12-08
 746,v01c-birth-kinds,format,2026-12-08
+747,v01c-native-kernel,rule,2026-12-08
+748,v01c-kernel-bridge,rule,2026-12-08
+749,v01c-late-birth,rule,2026-12-08

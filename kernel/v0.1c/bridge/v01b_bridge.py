@@ -406,7 +406,7 @@ def compare(vec, verdicts, reader, key, kernel="v0.1b", tokens=None):
             (diverged if ok else problems).append(f"line {i}: v0.1b {exp}, v0.1c {got} ({div[2]}: {div[3]})")
         elif not same:
             problems.append(f"line {i}: expected {exp}, got {got}")
-    if "state" in vec and not div:
+    if "state" in vec and not div and reader is not None:
         state = translate(vec["state"], tokens) if tokens else vec["state"]
         problems += v1._check_state(vec["id"], "end", state, reader)
     return problems, diverged
@@ -463,3 +463,68 @@ def main():
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+# ---------------------------------------------------------------- the native v0.1c kernel
+def native(vec):
+    """Run a vector through the native v0.1c kernel (kernel01c): bytes in, verdicts and state out.
+    The writer's own refusals (lines the wire cannot carry) are verdicts too."""
+    sys.path.insert(0, str(HERE.parent / "kernel"))
+    from kernel01c import Kernel
+    by_hash, _ = v1._packs()
+    data, wr, writer_verdicts, _ = bridge(vec, "v0.1c", identity=True)
+    k = Kernel(lambda h: by_hash.get("sha256:" + h))
+    got = k.run(data)
+    back = {v1c: v1p for v1p, v1c in wr.posmap.items()}
+    verdicts = {i: v for i, v in writer_verdicts.items() if v.get("at") in ("writer", "wire")}
+    for pos, v in got.items():
+        verdicts[back[pos]] = {"accept": v.accepted, **({} if v.accepted else {"code": v.code}), "at": "native",
+                               **({"warnings": v.warnings} if v.warnings else {})}
+    return data, wr, verdicts, k
+
+
+def native_state_problems(vec, wr, k):
+    """The vector's expected end state, read against the native kernel by Register index."""
+    if "state" not in vec:
+        return []
+    reg = w.read_log(w.encode(wr.items + [{"control": "seal"}]))[2]
+    back = {v1c: v1p for v1p, v1c in wr.posmap.items()}
+
+    def r(name, default):
+        canon = names.canonical(name, default)
+        return reg.index(wr.paths[canon]) if canon in wr.paths else None
+    out, st = [], vec["state"]
+    for part, store in (("books", "auth"), ("observed", "obs")):
+        for key, want in st.get(part, {}).items():
+            book, unit = key.rsplit("/", 1)
+            b, u = r(book, "book"), r(unit, "unit")
+            have = k.balance(b, u, store) if b is not None and u is not None else Decimal(0)
+            if have != Decimal(want):
+                out.append(f"{part} {key}: expected {want}, got {have}")
+    for key, want in st.get("reserved", {}).items():
+        book, unit = key.rsplit("/", 1)
+        b, u = r(book, "book"), r(unit, "unit")
+        have = k._qty(u, k.reserved.get((b, u), 0)) if b is not None else Decimal(0)
+        if have != Decimal(want):
+            out.append(f"reserved {key}: expected {want}, got {have}")
+    for boundary, members in st.get("members", {}).items():
+        bd = r(boundary, "boundary")
+        have = sorted(m for m, where in k.members["auth"].items() if bd in where)
+        if have != sorted(r(m, "thing") for m in members):
+            out.append(f"members of {boundary}: expected {members}, got Register {have}")
+    if "in_progress" in st:
+        have = sorted(back[p] for p, it in k.items.items() if it.kind == "inprogress" and it.state == "live")
+        if have != sorted(st["in_progress"]):
+            out.append(f"in progress: expected {st['in_progress']}, got {have}")
+    for g in st.get("grants", []):
+        holder, over = r(g["holder"], "principal"), r(g["over"], "book")
+        ok = any(x["live"] and x["holder"] == holder and x["over"] == over and x["actions"] == g["actions"]
+                 and (g.get("limit") is None or x["limit"] == Decimal(g["limit"])) for x in k.grants)
+        if not ok:
+            out.append(f"grant {g} not found")
+    for name, owner in st.get("owners", {}).items():
+        s = k.sym.get(r(name, "thing"))
+        want = r(owner, "principal") if isinstance(owner, str) else tuple(r(o, "principal") for o in owner)
+        if s is None or s.owner != want:
+            out.append(f"owner of {name}: expected {owner}")
+    return out
