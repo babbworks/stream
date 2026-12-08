@@ -105,3 +105,7 @@ d-056,b,2026-12-08,set-aside,possible,Roles as is properties on the person,,Gran
 d-038,a,2026-12-08,set-aside,possible,Only roots may write time anchors,spec §5.6.1 item 7 pattern,Blocks delegated clocks such as a device recorder.
 d-038,b,2026-12-08,selected,possible,"Anchors need a grant over the log (action anchor), as bind needs bind",v0.1c §6,Provisional; follows the existing bind pattern.
 d-038,c,2026-12-08,set-aside,possible,Any recorder may write anchors,reader as built,Leaves the authority clock open to any recorder.
+d-057,a,2026-12-08,selected,potential,"Whole counts of the unit's declared step (10^-places, 0-18), declared by the unit's pack or by the step extra at its birth; 412 when missing",v0.1c §8; codec extra step,
+d-057,b,2026-12-08,set-aside,established,Decimal strings with scale inferred from data (v0.1b §5.1),v0.1b §5.1,Cannot hold exact integers without a declared step
+d-058,a,2026-12-08,selected,potential,"Register indices in birth order after the eight seed kinds; refs tagged registered, born here, pack item, back-reference",v0.1c §3.2,
+d-058,b,2026-12-08,set-aside,established,Names written inline as strings (v0.1b),v0.1b §5.1,Spelling becomes identity; larger records
