@@ -23,7 +23,7 @@ Lower case, digits and hyphens. Never rename or reuse an id: the website links t
 
 ## 3. Marking
 
-**Markdown** (spec, glossary, design prose, lab notes): the line after the paragraph, table or list it marks.
+**Markdown** (spec, glossary, design prose): the line after the paragraph, table or list it marks. Marks inside `labs/` do not define anything: a lab keeps copies, and the living copy outside the lab is the definition.
 
 ```
 **Context scope (d-063).** A line may name only a context written in the current segment.

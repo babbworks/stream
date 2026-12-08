@@ -235,7 +235,7 @@ def build_index():
         except UnicodeDecodeError:
             continue
     for path, lines in texts.items():
-        if path.endswith(".md") and area(path) != "Lab copies":
+        if path.endswith(".md") and not path.startswith("labs/"):   # labs cite elements; living copies define them
             scan_markdown(ix, path, lines)
         if path.endswith(".jsonl") and path.startswith("kernel/"):
             scan_vectors(ix, path, lines)
