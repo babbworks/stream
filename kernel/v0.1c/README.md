@@ -1,6 +1,20 @@
 # Kernel v0.1c
 
-v0.1c is the v0.1b kernel hardened. The kernel text does not grow: the fixed core stays small
+**Scope redefined by the owner on 2026-12-08 (decision d-039).** v0.1c is now the next iteration
+of the kernel: it implements the decisions of the 6-8 December review, d-040 to d-056 in
+`spec/decisions/decisions.csv`. Among them: binary as the hashed form (d-046), identity paths
+(d-047), compound groups (d-044), sequential batch checking (d-048), 8 roots and 16 stems (d-041),
+setup policies written into GENESIS by the Reader (d-050). The working register is
+`design/registers/stream-spec-register`. The hardening work below carries into v0.1c unchanged;
+most of it was already adopted into v0.1b@13-14.
+
+Before the kernel text can be written, v0.1c still needs: the byte-layout spec and its test
+vectors (d-046), the identity path and batch-reference grammar (d-047, d-048), the compound group
+edge rules (d-044), the per-form stored-bit rule (d-045), and decision d-038.
+
+## Original scope (2026-12-01)
+
+v0.1c was first defined as the v0.1b kernel hardened. The kernel text does not grow: the fixed core stays small
 and the 8-element link monoid stays at 8 (see `HARDENING.md`, "Why the monoid stays at eight").
 What changes is that rules which v0.1b left to the reader's good behaviour are now stated, tested
 and shipped with evidence.
