@@ -25,6 +25,7 @@ Read its README first.
 | Account-category pairs and their phrases | `design/registers/stream-accounting-pairs` |
 | Test runs, vectors, benchmarks | `design/registers/stream-test-results` |
 | Kernel construction by language | `design/registers/stream-implementations` |
+| Where any id or topic appears across the project | `design/registers/stream-concordance` (generated: `python3 design/tools/concordance.py build`; `… show <id>` prints one) |
 | Open decisions written as prose, with defaults | `design/stream/persistent-questions.md` |
 | Tasks for contributors to pick up | `design/work-queue/` (CSV is the source; rebuild with `mach sheets build design/work-queue`) |
 

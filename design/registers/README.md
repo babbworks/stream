@@ -11,6 +11,7 @@ Living workbooks for the Stream standard. Each is kept as `.ods` (master) and
 | `stream-accounting-pairs` | The 28 account-category pairs and 56 directional phrases |
 | `stream-test-results` | Test runs, vectors and benchmarks |
 | `stream-implementations` | Kernel construction across languages |
+| `stream-concordance` | Generated, not edited: where every tracked id and topic (for example v0.1c C9) is defined and referenced across spec, decisions, registers, prose, code, vectors, labs and docs. Rebuild with `python3 design/tools/concordance.py build`, then write the `.ods` with LibreOffice |
 
 `stream-init-ledger` and `stream-research-register` were first produced by the
 lab `labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/`;

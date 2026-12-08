@@ -109,3 +109,13 @@ d-057,a,2026-12-08,selected,potential,"Whole counts of the unit's declared step 
 d-057,b,2026-12-08,set-aside,established,Decimal strings with scale inferred from data (v0.1b §5.1),v0.1b §5.1,Cannot hold exact integers without a declared step
 d-058,a,2026-12-08,selected,potential,"Register indices in birth order after the eight seed kinds; refs tagged registered, born here, pack item, back-reference",v0.1c §3.2,
 d-058,b,2026-12-08,set-aside,established,Names written inline as strings (v0.1b),v0.1b §5.1,Spelling becomes identity; larger records
+d-059,a,2026-12-08,selected,potential,"Control codes for framing only; anchor, bind and peer pin as entries naming a recorder",v0.1c §2.3 (to be revised); lab WORKLOG C1,
+d-059,b,2026-12-08,set-aside,potential,"All bookkeeping (including anchor, bind, peer pin) as one-byte control codes",v0.1c §2.3 round 1,Records that carry a recorder and need authority would be entries in all but name
+d-060,a,2026-12-08,selected,potential,Lead byte: entry bit plus seven presence flags H V T L X M C,v0.1c §2.4; vectors W01-W09,
+d-060,b,2026-12-08,set-aside,established,Text lines with named fields (v0.1b),v0.1b §2,Kept as the text form; not the binary form
+d-061,a,2026-12-08,selected,potential,"Varint delta in the log's time unit, with an optional batch cadence","v0.1c §2.4, §2.7",
+d-061,b,2026-12-08,set-aside,established,Fixed 14-bit delta; overflow refused and an anchor inserted (d-037),v0.1b §3.1,A varint has no overflow and costs one byte for small deltas
+d-062,a,2026-12-08,selected,potential,SHA-256(previous chain ‖ segment hash) over raw 32-byte values,"v0.1c §2.8; fuzz 0/67,448 undetected flips",
+d-062,b,2026-12-08,set-aside,established,Chain over hex text,v0.1b,Doubles hashed bytes and ties the chain to a text spelling
+d-045,b,2026-12-08,selected,established,Always store all 7 bits,d-024; v0.1c §5,Selected by the owner 2026-12-08 (C8): costs nothing in a byte-aligned header
+d-045,a,2026-12-08,set-aside,potential,"Store M, R, D; derive F, S, O where a resolver can, store them only where it cannot",64-pair probe 2026-12-03 (128/128),"Derivation stays, as a check against the stored bits"

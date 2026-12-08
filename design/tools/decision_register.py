@@ -55,9 +55,14 @@ def _latest(drows, orows):
     latest = {}
     for row in drows:
         latest[row["id"]] = row
-    options = {}
+    # An option may be restated on a later row (for example when a provisional
+    # choice is reversed); the latest row for each option is its current state.
+    current = {}
     for row in orows:
-        options.setdefault(row["decision"], []).append(row)
+        current[(row["decision"], row["option"])] = row
+    options = {}
+    for (did, _), row in current.items():
+        options.setdefault(did, []).append(row)
     return latest, options
 
 
