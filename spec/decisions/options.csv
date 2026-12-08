@@ -102,3 +102,6 @@ d-055,a,2026-12-08,selected,potential,"Each grant states its reach: holder only 
 d-055,b,2026-12-08,set-aside,possible,"Grants always reach members, with exceptions listed",,Over-grants by default; real offices delegate unevenly
 d-056,a,2026-12-08,selected,potential,Holding a role is an in entry; role details are is entries on the role; people may be in many boundaries; a physical thing is in one place; nothing is in the same boundary twice at once,d-033,
 d-056,b,2026-12-08,set-aside,possible,Roles as is properties on the person,,Grants cannot flow to role holders
+d-038,a,2026-12-08,set-aside,possible,Only roots may write time anchors,spec §5.6.1 item 7 pattern,Blocks delegated clocks such as a device recorder.
+d-038,b,2026-12-08,selected,possible,"Anchors need a grant over the log (action anchor), as bind needs bind",v0.1c §6,Provisional; follows the existing bind pattern.
+d-038,c,2026-12-08,set-aside,possible,Any recorder may write anchors,reader as built,Leaves the authority clock open to any recorder.

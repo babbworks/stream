@@ -1,0 +1,45 @@
+{
+  "id": "2026-12-08-v0-1c-prerequisites-claude",
+  "title": "v0.1c prerequisites",
+  "question": "What wire format, identity and batch grammar, compound-group rules, stored-bit rule and time-anchor authority does kernel v0.1c need before its text can be written?",
+  "author": "claude",
+  "created": "2026-12-08",
+  "kind": "changes",
+  "base": {
+    "commit": "886b758c18f56a6d426104c3d8468f3fc61e236f",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:kernel/v0.1c/tests/test_wire.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/wire/make_vectors.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:spec/versions/v0.1c.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:kernel/v0.1c/wire/stream_wire.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:kernel/v0.1c/vectors/wire-v0.1c.jsonl",
+      "how": "changes"
+    },
+    {
+      "ref": "file:spec/versions/v0.1b.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/decisions/decisions.csv",
+      "how": "uses"
+    }
+  ]
+}

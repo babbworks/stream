@@ -8,9 +8,19 @@ setup policies written into GENESIS by the Reader (d-050). The working register 
 `design/registers/stream-spec-register`. The hardening work below carries into v0.1c unchanged;
 most of it was already adopted into v0.1b@13-14.
 
-Before the kernel text can be written, v0.1c still needs: the byte-layout spec and its test
-vectors (d-046), the identity path and batch-reference grammar (d-047, d-048), the compound group
-edge rules (d-044), the per-form stored-bit rule (d-045), and decision d-038.
+The five prerequisites were written on 2026-12-08 in lab `2026-12-08-v0-1c-prerequisites-claude`
+(choices proposed, not adopted; reasoning in the lab's `notes/WORKLOG.md`):
+
+| File | What it is |
+|---|---|
+| `spec/versions/v0.1c.md` | The v0.1c draft, round 1: wire format, identity paths, compound groups, stored bits, time anchors |
+| `wire/stream_wire.py` | Reference encoder, decoder and resolver for the wire format |
+| `wire/make_vectors.py` | Regenerates the wire vectors from the codec |
+| `vectors/wire-v0.1c.jsonl` | 9 log vectors and 11 error vectors |
+| `tests/test_wire.py` | Runs the wire vectors (`python3 -I kernel/v0.1c/tests/test_wire.py`) |
+
+Next: the kernel text itself (guards and effects over identities and facts), and v0.1b's kernel
+vectors re-encoded in the v0.1c wire format.
 
 ## Original scope (2026-12-01)
 

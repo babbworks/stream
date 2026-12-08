@@ -41,6 +41,25 @@
       "issues": [],
       "discussions": [],
       "supersedes": "v0a"
+    },
+    {
+      "id": "v0.1c",
+      "label": "v0.1c",
+      "title": "STREAM v0.1c specification (draft)",
+      "date": "2026-12-08",
+      "summary": "The next kernel iteration (d-039): byte-aligned binary as the hashed form, identity paths, compound groups, batches with shared context, declared unit steps, and the review decisions d-040 to d-056. Round 1 writes the wire format and its prerequisites.",
+      "format": "markdown",
+      "source": "spec/versions/v0.1c.md",
+      "related": [
+        {"label": "Wire codec (reference)", "path": "kernel/v0.1c/wire/stream_wire.py"},
+        {"label": "Wire vectors", "path": "kernel/v0.1c/vectors/wire-v0.1c.jsonl"}
+      ],
+      "status": "draft",
+      "labs": ["2026-12-08-v0-1c-prerequisites-claude"],
+      "release": null,
+      "issues": [],
+      "discussions": [],
+      "supersedes": "v0.1b"
     }
   ]
 }
