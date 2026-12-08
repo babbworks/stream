@@ -12,16 +12,6 @@
   "removed": [],
   "engages": [
     {
-      "ref": "file:kernel/v0.1c/tests/test_wire.py",
-      "how": "changes",
-      "auto": true
-    },
-    {
-      "ref": "file:kernel/v0.1c/wire/make_vectors.py",
-      "how": "changes",
-      "auto": true
-    },
-    {
       "ref": "file:spec/versions/v0.1c.md",
       "how": "changes"
     },
@@ -40,6 +30,21 @@
     {
       "ref": "file:spec/decisions/decisions.csv",
       "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/tests/test_wire.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/tests/test_wire_fuzz.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/wire/make_vectors.py",
+      "how": "changes",
+      "auto": true
     }
   ]
 }

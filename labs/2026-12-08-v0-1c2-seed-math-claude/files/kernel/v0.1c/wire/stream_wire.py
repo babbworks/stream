@@ -408,6 +408,7 @@ def encode(items):
     """Encode logical items to bytes, computing seals."""
     out = bytearray()
     seg_start, prev = 0, bytes(32)
+    first_segment = True
     ctx, pos, cells = {}, 0, {}
     for it in items:
         if "control" in it:
@@ -416,7 +417,9 @@ def encode(items):
             if k == "preamble":
                 out += code + MAGIC + bytes([WIRE_VERSION]) + bytes.fromhex(it["kernel"])
             elif k == "segment":
-                seg_start, prev = len(out), bytes.fromhex(it["prev"])
+                seg_start = 0 if first_segment else len(out)   # the first segment's seal covers the preamble
+                first_segment = False
+                prev = bytes.fromhex(it["prev"])
                 out += code + prev
             elif k == "seal":
                 h = hashlib.sha256(bytes(out[seg_start:])).digest()
@@ -469,6 +472,7 @@ def read_log(data):
     items, entries = [], []
     seg_start, prev = 0, bytes(32)
     batch, pos, cells = None, 0, {}
+    first_segment = True
     register = [f"seed:{k}" for k in ["principal", "boundary", "kind", "pack", "book", "thing", "unit", "item"]]
     born = {}
     first = True
@@ -507,7 +511,8 @@ def read_log(data):
                 raise WireError(110, "bad magic or wire version")
             it["kernel"] = rd.take(32).hex()
         elif k == "segment":
-            seg_start = start
+            seg_start = 0 if first_segment else start      # the first segment's seal covers the preamble
+            first_segment = False
             got = bytes(rd.take(32))
             if got != prev:
                 raise WireError(201, "segment does not cite the previous chain")

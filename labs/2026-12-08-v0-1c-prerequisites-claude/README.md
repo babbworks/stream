@@ -25,3 +25,4 @@ The reasoning for every choice is in `notes/WORKLOG.md`.
 
 1. A two-pass decoder (read, then resolve) could not decode values carried by move records. Replaced by one resolving pass.
 2. Error vector E05 first carried a header without role `s`, so it tested 123 instead of 125. Corrected.
+3. **Fuzzing found an unprotected preamble (2026-12-08, later the same day).** `tests/test_wire_fuzz.py` flipped 3,000 random bits in 30 generated logs; 146 flips went undetected, all inside the preamble's kernel hash. The codec started the first segment's seal at the segment-open record, while the spec (§2.8) says the first seal covers the preamble. The codec now matches the spec; the vectors were regenerated; an exhaustive check of all 67,448 single-bit flips in 10 logs now finds every one.

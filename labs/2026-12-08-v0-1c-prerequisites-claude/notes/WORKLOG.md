@@ -103,3 +103,12 @@ it without changing the format.
 - Adopt or change C1-C13 (§11 of the spec).
 - Confirm d-038 option b (recorded provisional) and d-045 option b (C8).
 - d-003, d-005 and d-037 would be superseded for the binary form when C1, C5 and C6 are adopted.
+
+## Addendum: fuzz testing (later on 2026-12-08)
+
+Added `kernel/v0.1c/tests/test_wire_fuzz.py`: 300 random valid logs decode and re-encode
+identically; 3,000 random single-bit flips must all be refused with a WireError; truncations
+must be refused or decode cleanly, never crash. It found one defect: the first segment's seal
+did not cover the preamble, so the kernel hash in the preamble could be altered undetected.
+Fixed in the codec to match spec §2.8; vectors regenerated (hashes and chains changed; content
+unchanged). Exhaustive check after the fix: 0 of 67,448 single-bit flips undetected.

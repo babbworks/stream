@@ -27,7 +27,7 @@ Outputs in `artifacts/a1/`: `tables.bin`, `trace.jsonl`, `stipulations.tsv`, `st
 - The assembly seed is 2,428 bytes of machine code (4,456 bytes as a stripped executable).
 - Nine stipulations remain (`artifacts/a1/stipulations.tsv`): two from the machine, three readings, one ordering, the relation bridge, the choice of generators and the byte format.
 - Names: 127 of 128 cells named (cell 117 keeps its regular reading by decision d-043); no duplicates; no stem or root reuses a verb. Label pack hash `a194f23cce113ffa0db0e0d213022f631819e313164be3acf2274939f5ba4904`.
-- The creation log is 2,535 bytes: preamble naming the kernel by the seed hash, GENESIS carrying it, one entry per step, sealed. Chain `cfd37454950deca8a12f6ddfd466a3ab402d26963f37b9b3272260dbb43b098b`.
+- The creation log is 2,535 bytes: preamble naming the kernel by the seed hash, GENESIS carrying it, one entry per step, sealed. Chain `1cad928cf738e89d89fe6873091b0fda66682cf9324b7917e50024be1299c4c4` (recomputed after the v0.1c codec fix that makes the first seal cover the preamble; the first value, cfd37454…, came from the codec before that fix).
 
 ## Failed attempts
 
