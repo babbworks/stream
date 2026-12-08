@@ -1,0 +1,187 @@
+decision,option,date,status,grounding,summary,evidence,note
+d-001,a,2026-12-01,selected,established,"Phase bits are (opens, closes), written directly in the header",spec:v0.1b#3.1; reader r2 27/27 vectors,Direct bits cost nothing: the v0.1b header is a new layout with new vectors.
+d-001,b,2026-12-01,set-aside,supported,"Lookup table for phase now; renumber to (opens, closes) at the freeze",direction lab §15 Q10,The decided position in iteration 7; set aside when the spec wrote the bits directly.
+d-002,a,2026-12-01,superseded,supported,"T1 check bits: two parities, even and odd, covering the 32 type bits",spec:v0.1b round 10,"Decided, then superseded by d-011: round 11 found the 30-bit header has no room for check bits."
+d-003,a,2026-12-01,selected,established,"Kernel bookkeeping as STREAM/1 framing lines (segment open, seal, time anchor, bind, refusal)",spec:v0.1b#2.2,
+d-004,a,2026-12-01,selected,established,A refused entry takes a position; a refusal line records it,spec:v0.1b#2.3,
+d-005,a,2026-12-01,selected,established,Batches share a batch field; a batch is all or nothing,spec:v0.1b#2.4,
+d-006,a,2026-12-01,selected,established,Closing by a retire field on a same-position entry,spec:v0.1b#5.6,
+d-007,a,2026-12-01,selected,established,Unknown body keys refused (101); sig is reserved,spec:v0.1b#2.5,
+d-008,a,2026-12-01,selected,established,"Value types for is, plus the form of may's action list","spec:v0.1b#5.2,#5.4",
+d-009,a,2026-12-01,selected,established,GENESIS is an entry (c=0) with no role bits,spec:v0.1b#4.1,
+d-010,a,2026-12-01,selected,established,"A line is at most 65,536 bytes, the largest a 14-bit delta can name",spec:v0.1b#2.1,
+d-011,a,2026-12-01,proposed,supported,"14-bit delta, no short-header check (as v0.1, as built)",reader r2 27/27 vectors,The built behaviour; the open question is whether the missing check is acceptable.
+d-011,b,2026-12-01,proposed,potential,12-bit delta + two parity bits,spec:v0.1b#3.2,"Defined, not built; needs a new vector set."
+d-012,a,2026-12-02,selected,established,"Authority is checked on the target, independently of O; O flips for settlements only",reader-authority-fix lab run 20261201T191151533512Z; reader r2 27/27 vectors,
+d-012,b,2026-12-02,set-aside,supported,O decides authority (the holder's O bit is the check),hardening lab F1 probe,"The pre-fix behaviour: the guard exempted other-side lines, so a record-only principal could move another book's money. Set aside by F1."
+d-013,a,2026-12-02,selected,established,Time anchors cannot go backwards (203); a validity window is not live until the log knows the time,reader-authority-fix lab run 20261201T191151533512Z,
+d-014,a,2026-12-02,selected,established,"Re-granting needs the grant action, capped by the parent's uses and validity; child uses are carved out of the parent",reader-authority-fix lab run 20261201T191151533512Z,
+d-014,b,2026-12-02,set-aside,supported,Child uses are not carved out; delegation multiplies uses,hardening lab F2 probe; vector H03,The pre-fix behaviour: a one-use grant became unlimited. Set aside by F2.
+d-015,a,2026-12-02,selected,established,Only a root may declare an issuer,reader-authority-fix lab run 20261201T191151533512Z,
+d-015,b,2026-12-02,set-aside,possible,No restriction on who declares an issuer,,The pre-fix behaviour; no argument for keeping it is on record.
+d-016,a,2026-12-02,selected,established,Reversals and revocations need authority over the thing they undo; a reversal spends a use,reader-authority-fix lab run 20261201T191151533512Z,
+d-016,b,2026-12-02,set-aside,supported,Reversals need no authority over the target,hardening lab F1/F2 probes,The pre-fix behaviour; the probes show it lets a principal undo what it has no authority over.
+d-017,a,2026-12-02,selected,established,An other-side continuation gets no exemption from the authority guard,"hardening lab run 20261201T204234247988Z; vectors H01, H02",
+d-017,b,2026-12-02,set-aside,supported,Other-side lines skip the guard (the F1 exemption),hardening lab F1,The pre-fix guard; set aside because it let a record-only principal move money or rewrite a property.
+d-018,a,2026-12-02,selected,established,"A line citing under draws its authority from that grant alone, and spends it; recorder rights are checked separately",hardening lab run 20261201T204234247988Z; vector H03,
+d-018,b,2026-12-02,set-aside,supported,under replaces the authorising grant,hardening lab F2,"The pre-fix behaviour: a limited grant was never spent, so a one-use grant became unlimited."
+d-019,a,2026-12-02,selected,established,Ship hardening vectors H01-H03 with the kernel,hardening lab run 20261201T204234247988Z,
+d-019,b,2026-12-02,set-aside,possible,Keep the vectors in the lab only,,The status quo ante; shipping them makes the fix checkable by every reader.
+d-020,a,2026-12-01,proposed,supported,Time for authority comes only from time anchors; entry deltas order entries but do not move the authority clock,HARDENING.md F3 options,"Strongest; makes item 13 load-bearing: with no anchors no window is ever live, and someone must write anchors."
+d-020,b,2026-12-01,proposed,potential,Bound each delta by a policy maximum (time.max-delta) and refuse beyond it,HARDENING.md F3 options,"Bounds the hole instead of closing it: a recorder can still push time forward, just slower; the bound is a policy value."
+d-020,c,2026-12-01,proposed,potential,Leave it; state in the spec that validity windows trust the recorder's clock,HARDENING.md F3 options,"Honest but weak; its safety depends on the threat model: fine for a single-writer log, a real hole for many writers."
+d-021,a,2026-12-01,proposed,supported,An other-side line posts again (the current behaviour),hardening lab F4 probe,The probe: one logical transfer of 10.00 ends at 480 and 20. The double-post shape.
+d-021,b,2026-12-01,proposed,potential,An other-side line is an acknowledgement and posts nothing,HARDENING.md F4,"The hardening note points this way, but a pure acknowledgement cannot be a state write at all, so it needs a new record form."
+d-021,c,2026-12-02,proposed,possible,An other-side re-post of the same legs is idempotent by citation (a no-op),,"Suggested by Muse 2026-12-02, not from the lab record; needs the kernel to dedupe by citation."
+d-022,a,2026-12-01,selected,established,"Option 9 maps onto existing fields: normal D 0, reversal D 1, edge phase, compound linked entries",direction lab §14 D-01; corpus,"No widening, no extra bit."
+d-022,b,2026-12-01,set-aside,supported,D1b: direction per relation,direction-bit test 4/5,Fails the ACT end: corpus and preset disagree.
+d-022,c,2026-12-01,set-aside,possible,Widen the header with a dedicated direction bit,,Ruled out by the mapping: the existing fields already carry the four modes.
+d-023,a,2026-12-01,selected,established,"ACT end: D 0, phase end (the corpus wins)",direction lab §14 D-02; corpus 75 entries,
+d-023,b,2026-12-01,set-aside,supported,ACT end: D 1 (preset QToB4),bitpack header preset QToB4,Would read as an undo; the corpus says D 0.
+d-024,a,2026-12-01,selected,established,Honest: 7 bits stored and checked; the 6-bit form survives only as a compact profile; no verb-table lookup,direction lab §14 D-03; derive_context v2 6/75,
+d-024,b,2026-12-01,set-aside,supported,6 stored bits + a verb table (the original claim),Stage D: derive_context v2 best 6/75; verb-keyed control 75/75,The stored form is really 6 bits plus a verb table; the table is not a derivation.
+d-025,a,2026-12-01,selected,established,"Book key is (boundary, unit); unit symbols cannot collide across kinds",direction lab §14 D-11; §7.1,
+d-025,b,2026-12-01,set-aside,supported,"Book key is (boundary, kind)",Nov 29 approval,The Nov 29 decision (d-026); superseded because unit is the quantity's kind.
+d-026,a,2026-11-29,superseded,supported,"Book key is (boundary, kind), with the canonical-unit rule as the book-explosion prevention",Nov 29 decision,Approved 2026-11-29; superseded by d-025 on 2026-12-01.
+d-027,a,2026-12-01,proposed,potential,Trait set as specified in §7.4 (a kind's role signature),direction lab §7.4,Optional before the first build.
+d-028,a,2026-12-01,selected,established,v1 logs stay under v1 for now; a converter comes later,direction lab §15 Q15,
+d-029,a,2026-12-01,selected,established,F = enacted vs reported; O = the affected party is not the actor,direction lab §15 Q1; spec §5.2,
+d-030,a,2026-12-01,selected,established,Class rule (§7.3) and intake from outside:<unit> (§7.2),direction lab §15 Q2; spec §5.3,
+d-031,a,2026-12-01,selected,established,The kernel knows assign (A) and offer (B); retain (C) and standing acceptance (D) are policy,direction lab §15 Q4; spec §5.7,
+d-032,a,2026-12-01,superseded,established,Each line in a batch is typed against the state before the batch,direction lab §15 Q6; spec §2.4,Superseded on 2026-12-08 by d-048.
+d-033,a,2026-12-01,selected,established,resource.second-place is refused,direction lab §15 Q7,
+d-033,b,2026-12-01,set-aside,possible,Allow a resource a second place,,The alternative the question names; no argument for it is on record.
+d-034,a,2026-12-01,selected,established,"Bootstrap transcript published per kernel; printing into a log is an audit option, off by default",direction lab §15 Q8; spec §11,
+d-035,a,2026-12-01,selected,established,"may's operation is named self-apply; DIGEST's grid is kept (may is about a crossing, works by self-application)",direction lab §15 Q9; spec §5.4,
+d-036,a,2026-12-01,superseded,established,"T1 stays the stored form; readers offer compact (T4c) and complete (T4f) text headers alongside T2, T3 and the glyph sets",direction lab §15 Q12; spec §3.2,Superseded on 2026-12-08 by d-046.
+d-037,a,2026-12-01,selected,established,14-bit delta; the unit is fixed in GENESIS; overflow is refused and the writer inserts a time anchor,direction lab §15 Q13; spec §3.1,
+d-020,a,2026-12-02,selected,supported,Time for authority comes only from time anchors; entry deltas order entries but do not move the authority clock,probe lab 2026-12-02-f3-f4-probe-muse (runs 20261202T063325195634Z),Selected by the owner 2026-12-02. The option as written needs an anchor-authority rule; that is d-038.
+d-020,b,2026-12-02,set-aside,potential,Bound each delta by a policy maximum (time.max-delta) and refuse beyond it,probe lab 2026-12-02-f3-f4-probe-muse,"Set aside 2026-12-02: the owner chose anchors-only. The probe showed the bound is a rate limit (two entries, not one) that leaves the anchor path open."
+d-020,c,2026-12-02,set-aside,potential,Leave it; state in the spec that validity windows trust the recorder's clock,probe lab 2026-12-02-f3-f4-probe-muse,Set aside 2026-12-02: the owner chose anchors-only. The probe showed one accepted entry (delta=200) or one anchor expires a 100-second window.
+d-021,a,2026-12-02,set-aside,supported,An other-side line posts again (the current behaviour),probe lab 2026-12-02-f3-f4-probe-muse (runs 20261202T063434311250Z),Set aside 2026-12-02: the owner chose the acknowledgement form. The probe reproduced the double-post exactly (480/20 after one logical 10.00).
+d-021,b,2026-12-02,selected,supported,An other-side line is an acknowledgement and posts nothing,probe lab 2026-12-02-f3-f4-probe-muse (runs 20261202T063434311250Z),"Selected by the owner 2026-12-02. The record form is the `acknowledges` evidence kind (spec §5.5, round 14). The contract as probed is loose (any grant over s or o qualifies as a party); tightening it is an implementation detail of the selected option."
+d-021,c,2026-12-02,set-aside,possible,An other-side re-post of the same legs is idempotent by citation (a no-op),probe lab 2026-12-02-f3-f4-probe-muse,Set aside 2026-12-02: the owner chose the acknowledgement form. The probe showed idempotence caps exact duplicates at one double-post and does not prevent it; a different amount still posts.
+d-038,a,2026-12-02,proposed,possible,Only roots may write time anchors,spec §5.6.1 item 7 pattern (only a root may declare an issuer),"Candidate from Muse 2026-12-02, from the spec's existing patterns, not a lab finding."
+d-038,b,2026-12-02,proposed,possible,Anchors need a grant over the log,spec §2.1 bind pattern (root or holder of 'bind'),"Candidate from Muse 2026-12-02, from the spec's existing patterns, not a lab finding."
+d-038,c,2026-12-02,proposed,possible,Any recorder may write anchors (the current behaviour),reader as built; framing lines carry no authority check,"Candidate from Muse 2026-12-02, from the spec's existing patterns, not a lab finding."
+d-039,a,2026-12-08,set-aside,established,v0.1c is the v0.1b kernel hardened (kernel/v0.1c/README.md as of 2026-12-01),kernel/v0.1c/README.md,Prior definition; its hardening content stays on record and carries into v0.1c
+d-039,b,2026-12-08,selected,potential,"v0.1c is the next iteration, implementing the decisions of the 6-8 December review (d-040 to d-056)",design/registers/stream-spec-register,
+d-040,a,2026-12-08,selected,established,"F = where the act takes place: 0 enacted in this log, 1 reported from outside and needs a source; frame/world are its labels",d-029; v0.1b §5.2,
+d-040,b,2026-12-08,set-aside,possible,"Two readings: reported/enacted for the kernel, frame/world for the verb list",,Two readings of one bit invite drift
+d-041,a,2026-12-08,set-aside,supported,"8 roots from R and D, with F, S, M, O as inflections",glyph-primitives.md §5 (2026-12-01),Kept for reading and labels within option c
+d-041,b,2026-12-08,set-aside,supported,"16 stems from F, S, R, with M, O, D as inflections (the monoid's moves)",stream-init-ledger Move algebra; Stems,Kept for the algebra within option c
+d-041,c,2026-12-08,selected,supported,Both: 8 roots for reading and labels; 16 stems for the algebra and kernel tables,,
+d-042,a,2026-12-08,selected,potential,"Roots ENTRY, EXIT, ASSERTION, WITHDRAWAL, ALLOWANCE, REVOCATION, TRANSFER, REVERSAL; stems ENCLOSURE, CLAIM, PERMISSION, POSTING, OPERATION, SETTING, CLEARANCE, SUPPLY, ENROLMENT, NOTATION, SHARING, MESSAGE, PRESENCE, PROGRESS, ACCESS, MOVEMENT",stream-init-ledger Roots; Stems,
+d-042,b,2026-12-08,set-aside,possible,"Stem names reused from member verbs (e.g. NOTE, ATTEND)",,Collides with verb names
+d-043,a,2026-12-08,selected,potential,"110 DELIVER, 108 CLEAR, 121 RELINQUISH, 85 VOID, 117 regular reading, MEASURE at (98, sample), ACK a control record",stream-init-ledger Verb candidates review columns,
+d-044,a,2026-12-08,selected,potential,"Compound groups: a main fact then continuation facts, each with its own M, committed when the group closes",BitLedger v3 §7 compound mode,
+d-044,b,2026-12-08,set-aside,possible,"One fact per entry, linked by evidence links",,Loses atomicity of a single event
+d-045,a,2026-12-08,selected,potential,"Store M, R, D; derive F, S, O where a resolver can, store them only where it cannot",64-pair probe 2026-12-03 (128/128),
+d-045,b,2026-12-08,set-aside,established,Always store all 7 bits,d-024,Kept as the fallback for entry forms without a reliable resolver
+d-046,a,2026-12-08,selected,potential,Byte-aligned binary is canonical and hashed; text forms are views,Benchmarks 2026-12-07 (replay 300k entries/s with JSON),
+d-046,b,2026-12-08,set-aside,established,Canonical JSON with the T1 header (v0.1b),d-036,Re-expansion cost on verify
+d-047,a,2026-12-08,selected,potential,Path entry.fact.role inside a log; GENESIS hash plus path across logs; pack hash plus index for pack items; short serial ids or alias labels; English names are labels,,
+d-047,b,2026-12-08,set-aside,established,String names as identity (v0.1b),v0.1b §5.1,Spelling becomes identity
+d-048,a,2026-12-08,selected,potential,"In order, each line seeing earlier lines of the batch; all-or-nothing commit; references point back only, by batch position",,
+d-048,b,2026-12-08,set-aside,established,Each line against the state before the batch (v0.1b),d-032,Cannot use things created earlier in the same batch once identities are computed
+d-049,a,2026-12-08,selected,potential,"Birth kind fixed and coarse, decides S; taxonomy as in entries; subkinds keep their parent's class",,
+d-049,b,2026-12-08,set-aside,possible,Allow reclassifying a thing's birth kind,,Would change S of past entries
+d-050,a,2026-12-08,selected,established,The kernel holds policy names and allowed values only; the Reader writes every value into GENESIS,"master-design-note §12.3, §18",
+d-050,b,2026-12-08,set-aside,possible,Kernel defaults for omitted policies,,Contradicts §18: the kernel ships no defaults
+d-051,a,2026-12-08,selected,established,Refuse when writing and record the refusal; replay never re-judges,v0.1b refusal 500,
+d-051,b,2026-12-08,set-aside,possible,Accept and mark the bit unresolved,,The writer is present and can correct the entry
+d-052,a,2026-12-08,selected,potential,"Setup policy resolve.unknown-bits: refuse or accept-unresolved, written into GENESIS",,
+d-052,b,2026-12-08,set-aside,possible,Always refuse,,Loses incomplete reports
+d-052,c,2026-12-08,set-aside,possible,Always accept,,No strict option
+d-053,a,2026-12-08,selected,potential,"Three-valued: match, non-match, unresolved; views show matches plus a count of unresolved",,
+d-053,b,2026-12-08,set-aside,possible,Unknown never matches,,Hides entries
+d-053,c,2026-12-08,set-aside,possible,Unknown always matches,,Overstates results
+d-054,a,2026-12-08,selected,potential,End cites its begin with the same cell; end without begin or a second end refused; a sample in an open interval cites its begin; a lone sample stands alone; intervals may stay open across seals; instants pair with nothing,,
+d-054,b,2026-12-08,set-aside,possible,Allow an end to differ from its begin by one sigma,,Kept simple: an interval is one act; settling is a separate step
+d-055,a,2026-12-08,selected,potential,"Each grant states its reach: holder only (default), direct members, or transitive; position grants go to role boundaries; selective authority by DELEGATE; sub-boundaries for recurring patterns",,
+d-055,b,2026-12-08,set-aside,possible,"Grants always reach members, with exceptions listed",,Over-grants by default; real offices delegate unevenly
+d-056,a,2026-12-08,selected,potential,Holding a role is an in entry; role details are is entries on the role; people may be in many boundaries; a physical thing is in one place; nothing is in the same boundary twice at once,d-033,
+d-056,b,2026-12-08,set-aside,possible,Roles as is properties on the person,,Grants cannot flow to role holders
+d-038,a,2026-12-08,set-aside,possible,Only roots may write time anchors,spec §5.6.1 item 7 pattern,Blocks delegated clocks such as a device recorder.
+d-038,b,2026-12-08,selected,possible,"Anchors need a grant over the log (action anchor), as bind needs bind",v0.1c §6,Provisional; follows the existing bind pattern.
+d-038,c,2026-12-08,set-aside,possible,Any recorder may write anchors,reader as built,Leaves the authority clock open to any recorder.
+d-057,a,2026-12-08,selected,potential,"Whole counts of the unit's declared step (10^-places, 0-18), declared by the unit's pack or by the step extra at its birth; 412 when missing",v0.1c §8; codec extra step,
+d-057,b,2026-12-08,set-aside,established,Decimal strings with scale inferred from data (v0.1b §5.1),v0.1b §5.1,Cannot hold exact integers without a declared step
+d-058,a,2026-12-08,selected,potential,"Register indices in birth order after the eight seed kinds; refs tagged registered, born here, pack item, back-reference",v0.1c §3.2,
+d-058,b,2026-12-08,set-aside,established,Names written inline as strings (v0.1b),v0.1b §5.1,Spelling becomes identity; larger records
+d-059,a,2026-12-08,selected,potential,"Control codes for framing only; anchor, bind and peer pin as entries naming a recorder",v0.1c §2.3 (to be revised); lab WORKLOG C1,
+d-059,b,2026-12-08,set-aside,potential,"All bookkeeping (including anchor, bind, peer pin) as one-byte control codes",v0.1c §2.3 round 1,Records that carry a recorder and need authority would be entries in all but name
+d-060,a,2026-12-08,selected,potential,Lead byte: entry bit plus seven presence flags H V T L X M C,v0.1c §2.4; vectors W01-W09,
+d-060,b,2026-12-08,set-aside,established,Text lines with named fields (v0.1b),v0.1b §2,Kept as the text form; not the binary form
+d-061,a,2026-12-08,selected,potential,"Varint delta in the log's time unit, with an optional batch cadence","v0.1c §2.4, §2.7",
+d-061,b,2026-12-08,set-aside,established,Fixed 14-bit delta; overflow refused and an anchor inserted (d-037),v0.1b §3.1,A varint has no overflow and costs one byte for small deltas
+d-062,a,2026-12-08,selected,potential,SHA-256(previous chain ‖ segment hash) over raw 32-byte values,"v0.1c §2.8; fuzz 0/67,448 undetected flips",
+d-062,b,2026-12-08,set-aside,established,Chain over hex text,v0.1b,Doubles hashed bytes and ties the chain to a text spelling
+d-045,b,2026-12-08,selected,established,Always store all 7 bits,d-024; v0.1c §5,Selected by the owner 2026-12-08 (C8): costs nothing in a byte-aligned header
+d-045,a,2026-12-08,set-aside,potential,"Store M, R, D; derive F, S, O where a resolver can, store them only where it cannot",64-pair probe 2026-12-03 (128/128),"Derivation stays, as a check against the stored bits"
+d-063,a,2026-12-08,selected,potential,Within the current segment only: a context must be written after the segment's open record,BL40; v0.1c §2.7,
+d-063,b,2026-12-08,set-aside,potential,Anywhere earlier in the log,BL40,"More reuse, but a segment could no longer be read on its own after a seal"
+d-011,c,2026-12-08,selected,supported,"Moot in v0.1c: byte-aligned header, seven stored bits, varint delta; no header check bits","v0.1c §2.4-2.5, §5",
+d-011,a,2026-12-08,set-aside,supported,"14-bit delta, no short-header check",reader r2,Applies to v0.1b only
+d-011,b,2026-12-08,set-aside,potential,12-bit delta + two parity bits,spec:v0.1b#3.2,Not needed in the binary form
+d-027,b,2026-12-08,selected,potential,"Optional: declared by packs, not required by the kernel",owner 2026-12-08,
+d-027,a,2026-12-08,set-aside,potential,"Trait set as specified in §7.4, adopted now",direction lab §7.4,Not needed for the v0.1c kernel
+d-064,a,2026-12-08,selected,potential,Context entries named by a short ref; batches keep a mode only,BL40; d-063,
+d-064,b,2026-12-08,set-aside,potential,Batch open record carries the context; implicit inheritance from the previous line,"v0.1c round 1 C3, C5",A line could not be read on its own
+d-064,c,2026-12-08,set-aside,potential,Batch record holding members (pos.member),BL37,Loses per-line positions and streaming
+d-065,a,2026-12-08,selected,potential,Five-step order ending in a kernel table by relation,BL43,
+d-065,b,2026-12-08,set-aside,potential,V clear always carries m only (round 1 C4),v0.1c §2.6,Not flexible enough
+d-066,a,2026-12-08,selected,potential,Fact index escape: 15 means a varint follows,BL32,
+d-066,b,2026-12-08,set-aside,potential,At most 16 facts,v0.1c round 1 C11,Splits large journal entries
+d-067,a,2026-12-08,selected,potential,Amendment entry with `adjust` citing the grant,BL42,
+d-067,b,2026-12-08,set-aside,established,Revoke and grant again,v0.1b §5.6.1,"Breaks identity, children and history"
+d-068,a,2026-12-08,selected,potential,"`for`, advance limit, correction by reversal",BL39,
+d-068,b,2026-12-08,set-aside,potential,No further rules,v0.1c round 1,A wrong anchor could never be corrected
+d-069,a,2026-12-08,selected,potential,"Deference: accepted with a warning, three policy levels",BL41,
+d-069,b,2026-12-08,set-aside,potential,Authority alone decides; no warning,v0.1b §5.6.1,Ignores delegated custom
+d-070,a,2026-12-08,selected,potential,Any non-empty combination; legality by continuation rules,v0.1c §2.11,
+d-070,b,2026-12-08,set-aside,potential,One move per record,,Costs a record per step of a compound move
+d-003,a,2026-12-08,superseded,established,"Kernel bookkeeping as STREAM/1 framing lines (segment open, seal, time anchor, bind, refusal)",spec:v0.1b#2.2,Superseded for v0.1c by d-059
+d-005,a,2026-12-08,superseded,established,Batches share a batch field; a batch is all or nothing,spec:v0.1b#2.4,Superseded for v0.1c by d-064
+d-071,a,2026-12-08,selected,potential,"is entries on the log (1.0.s) with kernel properties time, pack, peer as seed items 8-10",review pack P1,
+d-071,b,2026-12-08,set-aside,potential,Control records (round 1),review pack P1,Not chosen by the owner
+d-072,a,2026-12-08,selected,potential,A varint after fact 0's lead byte when it has no header and is not a move; 128 if unassigned,review pack P2,
+d-072,b,2026-12-08,set-aside,potential,A lead-byte flag,review pack P2,Not chosen by the owner
+d-073,a,2026-12-08,selected,potential,"715 beyond the limit; after a reversed anchor later entries are re-checked and marked unsupported, not refused",review pack P3,
+d-073,b,2026-12-08,set-aside,potential,Retroactive refusal,review pack P3,Not chosen by the owner
+d-074,a,2026-12-08,selected,potential,A cites link,review pack P4,
+d-074,b,2026-12-08,set-aside,potential,A move record,review pack P4,Not chosen by the owner
+d-075,a,2026-12-08,selected,potential,Codes 950-952 in a 9xx range of process warnings; acknowledge keeps the act pending,review pack P5,
+d-075,b,2026-12-08,set-aside,potential,Refusal codes,review pack P5,Not chosen by the owner
+d-076,a,2026-12-08,selected,potential,"13 context (mask, cadence), 14 delegated",review pack P6,
+d-076,b,2026-12-08,set-aside,potential,Separate control records,review pack P6,Not chosen by the owner
+d-077,a,2026-12-08,selected,potential,Nibble 15 means a varint index follows,review pack P7,
+d-077,b,2026-12-08,set-aside,potential,A wider link byte,review pack P7,Not chosen by the owner
+d-078,a,2026-12-08,selected,potential,"A mode byte: 0 all or nothing, 1 each on its own",review pack P8,
+d-078,b,2026-12-08,set-aside,potential,Two control codes,review pack P8,Not chosen by the owner
+d-079,a,2026-12-08,selected,potential,Yes: numbering does not depend on refusals,review pack P9,
+d-079,b,2026-12-08,set-aside,potential,Indexes reused,review pack P9,Not chosen by the owner
+d-080,a,2026-12-08,selected,potential,"Yes: role s present, the log boundary born",review pack P10,
+d-080,b,2026-12-08,set-aside,potential,No subject for bookkeeping,review pack P10,Not chosen by the owner
+d-081,a,2026-12-08,selected,potential,"In its ref: role default, a new kind born with it, or a kind's Register index",review pack P11,
+d-081,b,2026-12-08,set-aside,potential,Kinds from labels,review pack P11,Not chosen by the owner
+d-082,a,2026-12-08,selected,potential,Seed item 11,review pack P12,
+d-082,b,2026-12-08,set-aside,potential,A name prefix,review pack P12,Not chosen by the owner
+d-083,a,2026-12-08,selected,potential,"One, GENESIS's recorder (superseded in effect by G3)",review pack P13,
+d-083,b,2026-12-08,set-aside,potential,Text roots,review pack P13,Not chosen by the owner
+d-084,a,2026-12-08,selected,potential,"It is born where next used, keeping its number and stated kind",review pack P14,
+d-084,b,2026-12-08,set-aside,potential,The reference is refused,review pack P14,Not chosen by the owner
+d-085,a,2026-12-08,selected,potential,"Views are computed, never written back; a label pack is canonical JSON of path to label, hashed with SHA-256",review pack P15,
+d-085,b,2026-12-08,set-aside,potential,No pack format,review pack P15,Not chosen by the owner
+d-086,a,2026-12-08,selected,potential,Yes with adjust and a reason; otherwise the amount must match (601),review pack O1,
+d-086,b,2026-12-08,set-aside,potential,Never,review pack O1,Not chosen by the owner
+d-087,a,2026-12-08,selected,potential,"Yes, if bound before the first line that relies on it",review pack O2,
+d-087,b,2026-12-08,set-aside,potential,"Contexts, setup and kernel table only",review pack O2,Not chosen by the owner
+d-088,a,2026-12-08,selected,potential,Yes for new ids; the existing duplicates stay and are cited with sheet or file,review pack O3,
+d-088,b,2026-12-08,set-aside,potential,Warnings only,review pack O3,Not chosen by the owner
+d-089,a,2026-12-08,selected,potential,The unit the grant names in extra 15 unit; anchoring grants count the log's time unit; a limit with neither is refused (412),review pack G1,
+d-089,b,2026-12-08,set-aside,potential,The unit of the first act under the grant,review pack G1,Not chosen by the owner
+d-090,a,2026-12-08,selected,potential,"Kernel property issuer, seed item 12, set by a root with a bookkeeping entry; births start at 13",review pack G2,
+d-090,b,2026-12-08,set-aside,potential,Only outside books issue,review pack G2,Not chosen by the owner
+d-091,a,2026-12-08,selected,potential,"GENESIS as a compound entry: each further fact births a principal into the log, and each is a root",review pack G3,
+d-091,b,2026-12-08,set-aside,potential,A list of births in the genesis extra,review pack G3,Not chosen by the owner

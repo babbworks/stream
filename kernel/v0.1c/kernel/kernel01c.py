@@ -21,10 +21,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "wire"))
 import stream_wire as w  # noqa: E402
 
 PRINCIPAL, BOUNDARY, KIND, PACK, BOOK, THING, UNIT, ITEM = range(8)
-TIME, PACKPROP, PEER, OUTSIDE = 8, 9, 10, 11
+TIME, PACKPROP, PEER, OUTSIDE, ISSUER = 8, 9, 10, 11, 12
 REL = ["in", "is", "may", "to"]
 CONTINUATION_BITS = 0b0011001
-LIMIT_PLACES = 2                       # grant limits are written with two decimal places (see the bridge)
 POLICIES = ["births.objects", "births.books", "births.kinds", "births.units", "births.principals",
             "class.inference", "ownership.for-without-grant", "resource.second-place", "issuer",
             "wire.type", "time.unit", "verbose-genesis", "step.limit"]
@@ -81,6 +80,7 @@ class Kernel:
         self.steps = {}                    # unit index -> decimal places (d-057)
         self.verdicts, self.warnings = {}, {}
         self.packs, self.peers = [], []
+        self.issuers = set()                   # books declared issuers by a root (d-090)
 
     # ------------------------------------------------------------ the log
     def run(self, data):
@@ -124,8 +124,11 @@ class Kernel:
         self.pos = pos
         work = copy.deepcopy(self) if len(entry["facts"]) > 1 else self
         try:
-            for fact in entry["facts"]:
-                work._fact(pos, fact)
+            if "genesis" in entry["facts"][0].get("extras", {}):
+                work._genesis(pos, entry["facts"])
+            else:
+                for fact in entry["facts"]:
+                    work._fact(pos, fact)
         except Refusal as r:
             return Verdict(pos, False, r.code, r.reason)
         if work is not self:
@@ -181,15 +184,37 @@ class Kernel:
         k = self._look(s.kind, births) if s else None
         return k.cls if k else "record"
 
-    def _is_issuer(self, book, births):
+    def _is_issuer(self, book, unit, births):
+        """Outside books issue by their kind; a book a root declared an issuer issues record-class units (d-090)."""
         s = self._look(book, births)
-        return s is not None and s.kind == OUTSIDE
+        if s is not None and s.kind == OUTSIDE:
+            return True
+        return book in self.issuers and self._class(unit, births) != "resource"
 
     def _qty(self, unit, steps):
         return Decimal(steps).scaleb(-self.steps.get(unit, 0))
 
-    def _limit(self, steps):
-        return None if steps is None else Decimal(steps).scaleb(-LIMIT_PLACES)
+    @staticmethod
+    def _within(amount, lim):
+        """An amount (unit, steps) is within a limit (unit, steps) of the same unit (d-089)."""
+        return lim is None or (amount is not None and amount[0] == lim[0] and amount[1] <= lim[1])
+
+    @staticmethod
+    def _min(a, b):
+        if a is None or b is None:
+            return a if b is None else b
+        return (a[0], min(a[1], b[1])) if a[0] == b[0] else (a[0], -1)
+
+    def _grant_limit(self, sl, x, actions):
+        """A grant's limit counts steps of the unit it names (extra `unit`); an anchoring grant counts the
+        log's time unit; a limit with neither is refused (412). d-089."""
+        if "m" not in sl:
+            return None
+        if "unit" in x:
+            return (self._id(x["unit"]), sl["m"]["steps"])
+        if "anchor" in actions:
+            return ("time", sl["m"]["steps"])
+        raise Refusal(412, "a grant's limit names no unit")
 
     # ------------------------------------------------------------ authority
     def _grant_live(self, g, depth=0):
@@ -216,9 +241,7 @@ class Kernel:
             return set(), lim
         pa, pl = self._effective(p, depth + 1)
         acts &= pa
-        if pl is not None:
-            lim = pl if lim is None else min(lim, pl)
-        return acts, lim
+        return acts, self._min(lim, pl)
 
     def _holds(self, actor, over, actions, limit, births, clip=True):
         if self._root(actor) or self._owns(actor, over, births):
@@ -231,7 +254,7 @@ class Kernel:
                 continue
             found = True
             acts, lim = self._effective(g) if clip else (set(g["actions"]), g["limit"])
-            if set(actions) <= acts and (lim is None or (limit is not None and limit <= lim)):
+            if set(actions) <= acts and self._within(limit, lim):
                 return "ok", g
         return ("exceeds" if found else "none"), None
 
@@ -257,7 +280,7 @@ class Kernel:
             raise Refusal(403, "every entry names its recorder (rec)")
         rel = REL[fact["c"] >> 1 & 3]
         sl = fact["slots"]
-        if rel == "is" and isinstance(sl.get("k"), dict) and sl["k"].get("reg") in (TIME, PACKPROP, PEER):
+        if rel == "is" and isinstance(sl.get("k"), dict) and sl["k"].get("reg") in (TIME, PACKPROP, PEER, ISSUER):
             return self._bookkeeping(pos, fact, x)
         if "context" in x:
             rec, actor = self._actor(fact, x, {})
@@ -279,7 +302,8 @@ class Kernel:
                 raise Refusal(403, "the recorder or actor is not known to this log")
         return rec, actor
 
-    def _genesis(self, pos, fact):
+    def _genesis(self, pos, facts):
+        fact = facts[0]
         if self.roots:
             raise Refusal(211, "a log has one GENESIS")
         if pos != 1:
@@ -306,14 +330,39 @@ class Kernel:
         if lk not in self.sym and lk not in births:
             births[lk] = Sym(kind=KIND, owner=self.roots)
         births[self.log] = Sym(kind=lk, owner=self.roots)
+        # Further facts each birth a principal into the log; each is a root (d-091).
+        for f in facts[1:]:
+            sl = f["slots"]
+            if w.rel_of(f["c"]) != "in" or "s" not in sl or self._id(sl.get("o")) != self.log \
+                    or not self._born_here(sl["s"], pos):
+                raise Refusal(212, "a further GENESIS fact births a root into the log")
+            r = self._id(sl["s"])
+            k = self._kind_of(sl["s"], PRINCIPAL)
+            if k not in self.sym and k not in births:
+                births[k] = Sym(kind=KIND, owner=None)
+            births[r] = Sym(kind=k, owner=r, principal=True)
+            self.roots = self.roots + (r,)
+        for s in births.values():
+            if s.kind == KIND and s.owner is None:
+                s.owner = self.roots
         self.sym.update(births)
-        self.members["auth"].setdefault(rec, {})[self.log] = 1
+        for r in self.roots:
+            self.members["auth"].setdefault(r, {})[self.log] = 1
         self.items[pos] = Item(pos, 0, "instant", rec, rec, fact, {}, kind="genesis")
 
     def _bookkeeping(self, pos, fact, x):
         rec, actor = self._actor(fact, x, {})
         prop = fact["slots"]["k"]["reg"]
         m = fact["slots"].get("m", {})
+        if prop == ISSUER:
+            if not self._root(actor):
+                raise Refusal(705, "only a root may declare an issuer")
+            book = self._id(fact["slots"].get("s"))
+            if book not in self.sym:
+                raise Refusal(400, "the book is not known")
+            (self.issuers.add if m.get("int", 0) else self.issuers.discard)(book)
+            self.items[pos] = Item(pos, fact["c"], fact["phase"], actor, rec, fact, {"s": book}, kind="bookkeeping")
+            return
         if prop in (PACKPROP, PEER):
             action = "bind" if prop == PACKPROP else "record"
             if not self._root(actor) and self._holds(actor, self.log, [action], None, {})[0] != "ok":
@@ -326,9 +375,9 @@ class Kernel:
             if self.time is not None and t < self.time:
                 raise Refusal(203, "time anchor goes backwards")
             if not self._root(actor):
-                if self._holds(actor, self.log, ["anchor"], Decimal(0), {})[0] != "ok":
+                if self._holds(actor, self.log, ["anchor"], ("time", 0), {})[0] != "ok":
                     raise Refusal(705, "no authority to anchor time in this log")
-                advance = Decimal(t - (self.time if self.time is not None else t))
+                advance = ("time", t - (self.time if self.time is not None else t))
                 verdict, g = self._holds(actor, self.log, ["anchor"], advance, {})
                 if verdict != "ok":
                     raise Refusal(715, "the anchor advances the clock past its grant's limit")
@@ -347,12 +396,15 @@ class Kernel:
         if self._id(sl.get("s")) != g["holder"]:
             raise Refusal(601, "an amendment names the same holder as its grant")
         acts = list(sl["k"]) if "k" in sl else list(g["actions"])
-        lim = self._limit(sl["m"]["steps"]) if "m" in sl else g["limit"]
+        if "m" in sl and "unit" not in x and g["limit"] is not None:
+            lim = (g["limit"][0], sl["m"]["steps"])          # an amendment keeps the grant's unit
+        else:
+            lim = self._grant_limit(sl, x, acts) if "m" in sl else g["limit"]
         uses = x.get("uses", g["uses"])
 
         def le(a, b):
             return b is None or (a is not None and a <= b)
-        if set(acts) <= set(g["actions"]) and le(lim, g["limit"]) and le(uses, g["uses"]):
+        if set(acts) <= set(g["actions"]) and self._within(lim, g["limit"]) and le(uses, g["uses"]):
             if not (actor in (g["granter"], g["holder"]) or self._root(actor) or self._owns(actor, g["over"], {})):
                 raise Refusal(705, "no standing to amend this grant")
         elif self._holds(actor, g["over"], acts, lim, {}, clip=False)[0] != "ok" or \
@@ -436,6 +488,10 @@ class Kernel:
             if "o" in sl:
                 o = sl["o"]
                 slots["o"] = self._birth(o, pos, BOUNDARY if self._id(o) == self.log else THING, actor, births)
+            if "unit" in x:                                  # the unit of the grant's limit (d-089)
+                u = self._birth(x["unit"], pos, UNIT, actor, births)
+                if "step" in x and u in births:
+                    self.steps[u] = x["step"]
         if "src" in x:
             slots["src"] = self._birth(x["src"], pos, PRINCIPAL, actor, births, principal=True)
 
@@ -496,8 +552,9 @@ class Kernel:
             if d & 16:
                 if t.kind != "pending" or t.state != "live":
                     raise Refusal(602, "the cited entry is not an open pending item")
-                if rel == "to" and "m" in t.fact["slots"] and sl.get("m") != t.fact["slots"]["m"]:
-                    raise Refusal(601, "settling posts the pending amount")
+                if rel == "to" and "m" in t.fact["slots"] and sl.get("m") != t.fact["slots"]["m"] \
+                        and not (x.get("adjust") and x.get("reason")):
+                    raise Refusal(601, "settling posts the pending amount, unless it adjusts with a reason (d-086)")
                 link = "settle"
             elif d & 1 and D == 1:
                 if t.kind != "establishment" or t.state != "live":
@@ -567,7 +624,10 @@ class Kernel:
         q = sl["m"]["steps"] if rel == "to" and "m" in sl else None
         if q is not None and q <= 0:
             raise Refusal(710, "quantity must be greater than zero")
-        limit = self._limit(sl["m"]["steps"]) if rel == "may" and "m" in sl else None
+        limit = None
+
+        if rel == "may" and limit is None and "m" in sl:
+            limit = self._grant_limit(sl, x, list(sl.get("k") or []))
 
         # guards (13.6) ------------------------------------------------------------
         establishing = phase in ("instant", "end") and M == 0
@@ -579,13 +639,13 @@ class Kernel:
             kf, kt = (slots["s"], slots["k"]), (slots["o"], slots["k"])
             if D == 1:
                 tq = target.fact["slots"]["m"]["steps"]
-                if self.books[part].get(kt, 0) < tq and not self._is_issuer(slots["o"], births):
+                if self.books[part].get(kt, 0) < tq and not self._is_issuer(slots["o"], slots["k"], births):
                     raise Refusal(703, "reversing would take the book below zero")
             elif phase != "sample":
                 avail = self.books[part].get(kf, 0) - self.reserved.get(kf, 0)
                 if link == "settle":
                     avail += target.fact["slots"]["m"]["steps"]
-                if avail < q and not self._is_issuer(slots["s"], births):
+                if avail < q and not self._is_issuer(slots["s"], slots["k"], births):
                     raise Refusal(703, "not enough available")
         if D == 1 and link == "undo":
             if rel == "in" and slots.get("o") not in self.members[part].get(slots["s"], {}):
@@ -621,7 +681,7 @@ class Kernel:
         if rel == "to" and D == 1 and link == "undo":
             debited = target.slots.get("o")
             if not (self._root(actor) or self._owns(actor, debited, {})):
-                res_d, debit_grant = self._holds(actor, debited, ["pull"], self._qty(slots["k"], target.fact["slots"]["m"]["steps"]), {})
+                res_d, debit_grant = self._holds(actor, debited, ["pull"], (slots["k"], target.fact["slots"]["m"]["steps"]), {})
                 if res_d != "ok":
                     raise Refusal(705, "reversing takes from a book that needs its owner's authority")
         if rel == "in" and committed and D == 0 and "o" in slots and not self._root(actor) \
@@ -632,7 +692,7 @@ class Kernel:
             used_grant = used_grant or g
         if O == 1 and committed and rel != "may":
             if rel == "to":
-                qd = self._qty(slots["k"], q) if q is not None else None
+                qd = (slots["k"], q) if q is not None else None
                 res, used_grant = self._holds(actor, slots["s"], [c], qd, births)
                 if res != "ok":
                     res, used_grant = self._holds(actor, slots["s"], ["pull"], qd, births)

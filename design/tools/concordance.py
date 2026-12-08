@@ -30,6 +30,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "design/registers/stream-concordance.xlsx"
 LEDGER = ROOT / "design/register/concordance-ids.csv"
+BASELINE = ROOT / "design/register/concordance-ambiguous.txt"     # duplicates that predate d-088
 REGISTERS = ROOT / "design/registers"
 SCOPE = ("spec/", "design/", "kernel/", "docs/wire/", "labs/", "AGENTS.md", "README.md", "crates/", "reader/")
 TEXT = {".md", ".csv", ".py", ".json", ".jsonl", ".rs", ".c", ".h", ".asm", ".toml", ".txt", ".sh", ".html"}
@@ -81,7 +82,8 @@ def in_scope(path):
 def tracked():
     out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout
-    skip = {str(OUT.relative_to(ROOT)), str(OUT.with_suffix(".ods").relative_to(ROOT)), str(LEDGER.relative_to(ROOT))}
+    skip = {str(OUT.relative_to(ROOT)), str(OUT.with_suffix(".ods").relative_to(ROOT)), str(LEDGER.relative_to(ROOT)),
+            str(BASELINE.relative_to(ROOT))}
     return sorted({p for p in out.splitlines() if p not in skip and in_scope(p)})
 
 
@@ -274,8 +276,14 @@ def ledger(ix, write):
 
 def problems(ix):
     out, seen = [], set()
+    allowed = set()
+    if BASELINE.exists():
+        allowed = {l.strip() for l in BASELINE.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
     for eid, homes in ix.ambiguous.items():
-        out.append(("warn", eid, "short id used by several rows or vectors; cite it with its workbook and sheet, or its file", ", ".join(homes)))
+        if eid in allowed:
+            out.append(("warn", eid, "short id used by several rows or vectors; cite it with its workbook and sheet, or its file", ", ".join(homes)))
+        else:                                       # d-088: new short ids must be unique
+            out.append(("error", eid, "a new short id used more than once (d-088): give one of them another id", ", ".join(homes)))
     for eid, homes in ix.dups.items():
         out.append(("error", eid, "defined more than once", ", ".join([fmt_where(ix.defs[eid])] + homes)))
     for eid, where, how in ix.cited:

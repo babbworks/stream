@@ -1,6 +1,6 @@
 """stream: the v0.1c command line (prototype).
 
-  stream init <dir> --log <label> --root <label> [options]   compute the seed, play the creation, write a new log
+  stream init <dir> --log <label> --root <label>[,<label>…] [options]   compute the seed, play the creation, write a new log
   stream view <dir> [--json] [--verdicts]                    read a log, with its label pack
   stream verify <dir>                                        check seals and the chain, and run the kernel
 
@@ -160,15 +160,27 @@ def canonical(obj):
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
 
 
-def kind_ref(label, default, labels, path):
-    """The kind a birth states (P11), read from the label's prefix: a seed kind or a new kind."""
-    head = label.split(":", 1)[0] if ":" in label else None
-    if head is None:
-        return SEED_KINDS[default]
-    if head in SEED_KINDS:
-        return SEED_KINDS[head]
-    labels[path + "~kind"] = "kind:" + head
-    return "new"
+class Births:
+    """Predicts Register indexes in decode order, so a kind born earlier in GENESIS can be named again."""
+    def __init__(self, first=13):
+        self.next, self.kinds = first, {}
+
+    def kind_ref(self, label, default, labels, path):
+        """The kind a birth states (d-081): a seed kind, a kind born earlier, or a new kind."""
+        head = label.split(":", 1)[0] if ":" in label else None
+        if head is None:
+            kind = SEED_KINDS[default]
+        elif head in SEED_KINDS:
+            kind = SEED_KINDS[head]
+        elif head in self.kinds:
+            kind = self.kinds[head]
+        else:
+            labels[path + "~kind"] = "kind:" + head
+            self.kinds[head] = self.next
+            self.next += 1
+            kind = "new"
+        self.next += 1
+        return kind
 
 
 def init(a):
@@ -205,15 +217,24 @@ def init(a):
     d.mkdir(parents=True, exist_ok=True)
     policy = {"policy": "stream/0.1c", "values": dict(STARTER)}
     policy_hash = hashlib.sha256(canonical(policy)).hexdigest()
-    labels = {"1.0.s": a.log, "1.0.rec": a.root}
-    log_kind = kind_ref(a.log, "boundary", labels, "1.0.s")
-    root_kind = kind_ref(a.root, "principal", labels, "1.0.rec")
+    roots = [r.strip() for r in a.root.split(",") if r.strip()]
+    labels = {"1.0.s": a.log, "1.0.rec": roots[0]}
+    b = Births()
+    log_kind = b.kind_ref(a.log, "boundary", labels, "1.0.s")
+    root_kind = b.kind_ref(roots[0], "principal", labels, "1.0.rec")
+    more = []                                       # each further root is born into the log (d-091)
+    for i, r in enumerate(roots[1:], 1):
+        labels[f"1.{i}.s"] = r
+        more.append({"c": 0, "phase": "instant", "est": False, "roles": "so",
+                     "carry": {"s": {"new": True, "kind": b.kind_ref(r, "principal", labels, f"1.{i}.s")},
+                               "o": {"back": 0, "fact": 0, "role": "s"}}})
     t0 = a.time if a.time is not None else int(time.time())
     genesis = {"c": 0, "phase": "instant", "est": False, "roles": "s", "carry": {"s": {"new": True, "kind": log_kind}},
                "extras": {"rec": {"new": True, "kind": root_kind},
                           "genesis": {"clock": a.clock, "log": a.log, "policy": policy_hash, "seed": kernel,
-                                      "roots": [a.root], "time-unit": a.time_unit, "tz": a.tz}}}
-    items = [{"control": "preamble", "kernel": kernel}, {"control": "segment", "prev": "00" * 32}, {"entry": [genesis]}]
+                                      "roots": roots, "time-unit": a.time_unit, "tz": a.tz}}}
+    items = [{"control": "preamble", "kernel": kernel}, {"control": "segment", "prev": "00" * 32},
+             {"entry": [genesis] + more}]
     reg = w.read_log(w.encode(items + [{"control": "seal"}]))[2]
     log_reg, root_reg = reg.index("1.0.s"), reg.index("1.0.rec")
     items.append({"entry": [{"c": 34, "phase": "instant", "est": False, "roles": "skm",
@@ -232,7 +253,8 @@ def init(a):
     verdicts = Kernel(lambda h: policy["values"] if h == policy_hash else None).run(data)
     ok = all(v.accepted for v in verdicts.values())
     out(theme.title("genesis"), pace)
-    out(theme.detail(f"log {a.log} (1.0.s, Register {log_reg})   root {a.root} (1.0.rec, Register {root_reg})"), pace)
+    out(theme.detail(f"log {a.log} (1.0.s, Register {log_reg})   root {roots[0]} (1.0.rec, Register {root_reg})"
+                     + "".join(f"   root {r} (1.{i}.s)" for i, r in enumerate(roots[1:], 1))), pace)
     out(theme.detail(f"time anchored at {t0}   policy sha256:{policy_hash[:16]}…"), pace)
     out(theme.detail(f"{len(data)} bytes, {len(entries)} entries, kernel verdicts: {'all accepted' if ok else verdicts}"), pace)
     out(theme.seal(f"chain {parsed[-1]['chain']}"), pace)
@@ -289,7 +311,7 @@ def main(argv=None):
     i = sub.add_parser("init", help="compute the seed, play the creation, write a new log")
     i.add_argument("dir")
     i.add_argument("--log", required=True, help="the log's label, such as log:ops")
-    i.add_argument("--root", required=True, help="the root's label, such as actor:owner")
+    i.add_argument("--root", required=True, help="the roots' labels, such as actor:owner or actor:owner,actor:auditor")
     i.add_argument("--theme", choices=sorted(THEMES), default="nasa")
     i.add_argument("--pace", choices=sorted(PACE), default="steady")
     i.add_argument("--tz", default="UTC")

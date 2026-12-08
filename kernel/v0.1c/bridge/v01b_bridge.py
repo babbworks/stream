@@ -35,7 +35,7 @@ from stream01b.kernel import Reader  # noqa: E402
 sys.path.insert(0, str(HERE.parent / "kernel"))
 from stream01c import Reader01c  # noqa: E402
 
-KERNEL_REFS = {"kernel:time": 8, "kernel:pack": 9, "kernel:peer": 10}   # seed items (proposal P1)
+KERNEL_REFS = {"kernel:time": 8, "kernel:pack": 9, "kernel:peer": 10, "kernel:issuer": 12}   # seed items (d-071, d-090)
 SEED_KIND_REG = {"principal": 0, "boundary": 1, "kind": 2, "pack": 3, "book": 4, "thing": 5, "unit": 6, "item": 7,
                  "outside": 11}                                       # seed kinds (P11, P12)
 SEED_KIND_NAME = {v: k for k, v in SEED_KIND_REG.items()}
@@ -99,6 +99,7 @@ class Writer:
         path = f"{self.pos + 1}.{fi}.{role}"
         kind = self.kind_ref(names.split(canon)[0], path, pending)
         pending[canon] = path
+        self.next_reg += 1                            # the identity's Register index, in decode order
         return {"new": True, "kind": kind}
 
     def kind_ref(self, kl, path, pending):
@@ -107,9 +108,11 @@ class Writer:
             return SEED_KIND_REG[kl]
         if f"kind:{kl}" in self.paths:
             return self.register.index(self.paths[f"kind:{kl}"])
-        if f"kind:{kl}" in pending:
-            raise Unencodable(125, f"kind {kl} born twice in one line")
+        if f"kind:{kl}" in pending:                   # born earlier in this entry: its index is already fixed
+            return self.pending_index[f"kind:{kl}"]
         pending[f"kind:{kl}"] = path + "~kind"
+        self.pending_index[f"kind:{kl}"] = self.next_reg
+        self.next_reg += 1
         return "new"
 
     def kind_as_value(self, kl, role, pending):
@@ -121,12 +124,15 @@ class Writer:
         if f"kind:{kl}" in pending:
             raise Unencodable(125, f"kind {kl} named twice in the line that first mentions it")
         pending[f"kind:{kl}"] = f"{self.pos + 1}.0.{role}"
+        self.pending_index[f"kind:{kl}"] = self.next_reg
+        self.next_reg += 1
         return {"new": True, "kind": 2}
 
     def entry(self, f):
         pending = {}
         closing = [{"control": "close"}] if self.open_batch else []
         self.register = w.read_log(w.encode(self.items + closing))[2] if len(self.items) > 2 else list(w.SEED_REGISTER)
+        self.next_reg, self.pending_index = len(self.register), {}
         if "genesis" in f:
             g = f["genesis"]
             self.log_name = g["log"]
@@ -136,7 +142,12 @@ class Writer:
                                "genesis": {"clock": g["clock"], "log": g["log"], "policy": self.policy_hex(g["policy"]),
                                            "seed": self.kernel_hex, "roots": g["roots"], "time-unit": g["time-unit"],
                                            "tz": g["tz"]}}}
-            return {"entry": [fact]}, pending
+            facts = [fact]
+            for i, root in enumerate(g["roots"][1:], 1):     # each further root is born into the log (d-091)
+                facts.append({"c": 0, "phase": "instant", "est": False, "roles": "so",
+                              "carry": {"s": self.ref(root, "s", i, pending, "principal"),
+                                        "o": {"back": 0, "fact": 0, "role": "s"}}})
+            return {"entry": facts}, pending
         if "use_context" in f:                        # a line that names a context and carries only m
             n = f["use_context"]
             rel, unit = self.contexts[n]
@@ -187,6 +198,7 @@ class Writer:
             m = body["m"]
             if rel == "to":
                 unit = names.canonical(body["k"], "unit")
+                self.last_unit = unit
                 if unit not in self.steps:
                     self.steps[unit] = places(m)
                     extras["step"] = self.steps[unit]
@@ -194,9 +206,23 @@ class Writer:
                     raise Unencodable(412, f"{m} is finer than the step of {unit}")
                 carry["m"] = {"steps": int(Decimal(m).scaleb(self.steps[unit]))}
             elif rel == "may":
-                if places(m) > LIMIT_STEP:
-                    raise Unencodable(412, "limit finer than its step")
-                carry["m"] = {"steps": int(Decimal(m).scaleb(LIMIT_STEP))}
+                acts = body.get("k") or []
+                # The v0.1b vectors write limits without a unit; their only currency is EUR.
+                unit = None if "anchor" in acts else f.get("unit", getattr(self, "last_unit", None) or "unit:EUR")
+                if unit is not None:                         # the grant names the unit of its limit (d-089)
+                    unit = names.canonical(unit, "unit")
+                    if unit not in self.steps:               # a unit first named by a grant declares its step
+                        self.steps[unit] = LIMIT_STEP
+                        extras["step"] = LIMIT_STEP
+                    places_u = self.steps[unit]
+                    if places(m) > places_u:
+                        raise Unencodable(412, "limit finer than its unit's step")
+                    carry["m"] = {"steps": int(Decimal(m).scaleb(places_u))}
+                    extras["unit"] = self.ref(unit, "unit", 0, pending, "unit")
+                else:                                        # an anchoring grant counts the log's time unit
+                    if Decimal(m) != Decimal(m).to_integral_value():
+                        raise Unencodable(412, "a time limit counts whole time units")
+                    carry["m"] = {"steps": int(Decimal(m))}
             elif rel == "in":
                 carry["m"] = self.ref(m, "m", 0, pending, "thing")
             else:
@@ -293,7 +319,8 @@ def to_v01b(fact, labels, posmap_back, steps, identity=False):
             q = Decimal(m["steps"]).scaleb(-steps[sl["k"]["reg"]])   # the unit's step, from its birth on the wire
             f["m"] = format(q, "f")
         elif rel == "may":
-            f["m"] = format(Decimal(m["steps"]).scaleb(-LIMIT_STEP), "f")
+            u = x.get("unit")
+            f["m"] = format(Decimal(m["steps"]).scaleb(-steps.get(u["reg"], LIMIT_STEP)), "f") if u else str(m["steps"])
         elif rel == "in":
             f["m"] = name(m)
         else:
@@ -342,8 +369,11 @@ def bridge(vec, kernel="v0.1b", identity=False):
     unit_steps = {}                                   # unit Register index -> places, from `step` on the wire (d-057)
     for e in entries:
         for fct in e["facts"]:
-            if "step" in fct.get("extras", {}) and "k" in fct["slots"]:
-                unit_steps[fct["slots"]["k"]["reg"]] = fct["extras"]["step"]
+            x = fct.get("extras", {})
+            if "step" in x:                          # the unit born with this fact: its k, or a grant's unit
+                u = x.get("unit") or fct["slots"].get("k")
+                if isinstance(u, dict):
+                    unit_steps[u["reg"]] = x["step"]
     reader = (Reader01c if kernel == "v0.1c" else Reader)(policy_resolver=by_hash.get)
     reader.open([f"STREAM/1 kernel=sha256:{reader.K}"])
 
@@ -518,8 +548,11 @@ def native_state_problems(vec, wr, k):
             out.append(f"in progress: expected {st['in_progress']}, got {have}")
     for g in st.get("grants", []):
         holder, over = r(g["holder"], "principal"), r(g["over"], "book")
+        def limit_of(x):
+            lim = x["limit"]
+            return None if lim is None else (k._qty(lim[0], lim[1]) if isinstance(lim[0], int) else Decimal(lim[1]))
         ok = any(x["live"] and x["holder"] == holder and x["over"] == over and x["actions"] == g["actions"]
-                 and (g.get("limit") is None or x["limit"] == Decimal(g["limit"])) for x in k.grants)
+                 and (g.get("limit") is None or limit_of(x) == Decimal(g["limit"])) for x in k.grants)
         if not ok:
             out.append(f"grant {g} not found")
     for name, owner in st.get("owners", {}).items():
