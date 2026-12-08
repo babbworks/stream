@@ -273,6 +273,7 @@ def enc_extras(x):
     return uvarint(mask) + body
 
 
+# implements: v01c-extras-13-14
 def dec_extras(rd):
     mask = rd.uvarint()
     if mask >> len(EXTRAS):
@@ -331,6 +332,7 @@ def dec_extras(rd):
 
 # ---- header bytes ------------------------------------------------------------
 
+# implements: v01c-stored-bits
 def enc_header(f):
     roles = 0
     for i, r in enumerate(ROLES):
@@ -352,6 +354,7 @@ def dec_header(rd):
 
 # ---- facts and items ---------------------------------------------------------
 
+# implements: v01c-default-mask d-065
 def default_roles(roles, rel, ctx):
     """Roles a fact carries when V is clear (d-065): the named context's mask, else the kernel table.
     Pack and setup declarations (steps 2 and 3) are not known to the codec; see the spec, section 2.6."""
@@ -368,6 +371,7 @@ def _needs_mask(f, eff, ctx):
     return "".join(r for r in ROLES if r in carry) != default_roles(eff["roles"], rel_of(eff["c"]), ctx)
 
 
+# implements: v01c-lead-byte v01c-link-byte v01c-context-ref
 def enc_fact(f, more, eff, ctx, first):
     lead, body = 0x80, b""
     if "c" in f:
@@ -415,6 +419,7 @@ def enc_fact(f, more, eff, ctx, first):
     return bytes([lead]) + body
 
 
+# implements: v01c-header-source v01c-inheritance
 def _effective(f, pos, facts_so_far, ctx, cells):
     """Header of a fact: explicit, by move from the cited entry, from the previous fact, or from the named context."""
     if "c" in f:
@@ -434,6 +439,7 @@ def _effective(f, pos, facts_so_far, ctx, cells):
     raise WireError(123, "no header and no context")
 
 
+# implements: v01c-move-record d-070
 def apply_moves(c, moves):
     for m in moves:
         if m == "mu":
@@ -447,6 +453,7 @@ def apply_moves(c, moves):
     return c
 
 
+# implements: v01c-control-records v01c-seal-chain v01c-context-scope
 def encode(items):
     """Encode logical items to bytes, computing seals."""
     out = bytearray()
@@ -492,6 +499,7 @@ def encode(items):
     return bytes(out)
 
 
+# implements: v01c-control-records v01c-batches v01c-seal-chain v01c-bookkeeping-entries v01c-context-entry
 def read_log(data):
     """Decode and resolve a whole log. Returns (items, entries, register).
     Verifies the preamble, segments, seals and chain; resolves headers, values,
@@ -586,6 +594,7 @@ def read_log(data):
     return items, entries, register
 
 
+# implements: v01c-lead-byte v01c-header-source v01c-inheritance v01c-context-ref v01c-link-byte v01c-compound-groups
 def _read_fact(rd, lead, pos, facts, ctx, contexts, cells, batch, register, born):
     fi = len(facts)
     f = {}
@@ -679,6 +688,7 @@ def _read_fact(rd, lead, pos, facts, ctx, contexts, cells, batch, register, born
     return eff, ctx
 
 
+# implements: v01c-refs v01c-register v01c-kernel-births
 def _identity(v, pos, fi, role, facts, batch, register, born):
     """Turn a decoded ref into an identity. Births get a path and the next Register index."""
     if not isinstance(v, dict):
