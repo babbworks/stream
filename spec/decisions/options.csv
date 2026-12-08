@@ -143,3 +143,45 @@ d-070,a,2026-12-08,selected,potential,Any non-empty combination; legality by con
 d-070,b,2026-12-08,set-aside,potential,One move per record,,Costs a record per step of a compound move
 d-003,a,2026-12-08,superseded,established,"Kernel bookkeeping as STREAM/1 framing lines (segment open, seal, time anchor, bind, refusal)",spec:v0.1b#2.2,Superseded for v0.1c by d-059
 d-005,a,2026-12-08,superseded,established,Batches share a batch field; a batch is all or nothing,spec:v0.1b#2.4,Superseded for v0.1c by d-064
+d-071,a,2026-12-08,selected,potential,"is entries on the log (1.0.s) with kernel properties time, pack, peer as seed items 8-10",review pack P1,
+d-071,b,2026-12-08,set-aside,potential,Control records (round 1),review pack P1,Not chosen by the owner
+d-072,a,2026-12-08,selected,potential,A varint after fact 0's lead byte when it has no header and is not a move; 128 if unassigned,review pack P2,
+d-072,b,2026-12-08,set-aside,potential,A lead-byte flag,review pack P2,Not chosen by the owner
+d-073,a,2026-12-08,selected,potential,"715 beyond the limit; after a reversed anchor later entries are re-checked and marked unsupported, not refused",review pack P3,
+d-073,b,2026-12-08,set-aside,potential,Retroactive refusal,review pack P3,Not chosen by the owner
+d-074,a,2026-12-08,selected,potential,A cites link,review pack P4,
+d-074,b,2026-12-08,set-aside,potential,A move record,review pack P4,Not chosen by the owner
+d-075,a,2026-12-08,selected,potential,Codes 950-952 in a 9xx range of process warnings; acknowledge keeps the act pending,review pack P5,
+d-075,b,2026-12-08,set-aside,potential,Refusal codes,review pack P5,Not chosen by the owner
+d-076,a,2026-12-08,selected,potential,"13 context (mask, cadence), 14 delegated",review pack P6,
+d-076,b,2026-12-08,set-aside,potential,Separate control records,review pack P6,Not chosen by the owner
+d-077,a,2026-12-08,selected,potential,Nibble 15 means a varint index follows,review pack P7,
+d-077,b,2026-12-08,set-aside,potential,A wider link byte,review pack P7,Not chosen by the owner
+d-078,a,2026-12-08,selected,potential,"A mode byte: 0 all or nothing, 1 each on its own",review pack P8,
+d-078,b,2026-12-08,set-aside,potential,Two control codes,review pack P8,Not chosen by the owner
+d-079,a,2026-12-08,selected,potential,Yes: numbering does not depend on refusals,review pack P9,
+d-079,b,2026-12-08,set-aside,potential,Indexes reused,review pack P9,Not chosen by the owner
+d-080,a,2026-12-08,selected,potential,"Yes: role s present, the log boundary born",review pack P10,
+d-080,b,2026-12-08,set-aside,potential,No subject for bookkeeping,review pack P10,Not chosen by the owner
+d-081,a,2026-12-08,selected,potential,"In its ref: role default, a new kind born with it, or a kind's Register index",review pack P11,
+d-081,b,2026-12-08,set-aside,potential,Kinds from labels,review pack P11,Not chosen by the owner
+d-082,a,2026-12-08,selected,potential,Seed item 11,review pack P12,
+d-082,b,2026-12-08,set-aside,potential,A name prefix,review pack P12,Not chosen by the owner
+d-083,a,2026-12-08,selected,potential,"One, GENESIS's recorder (superseded in effect by G3)",review pack P13,
+d-083,b,2026-12-08,set-aside,potential,Text roots,review pack P13,Not chosen by the owner
+d-084,a,2026-12-08,selected,potential,"It is born where next used, keeping its number and stated kind",review pack P14,
+d-084,b,2026-12-08,set-aside,potential,The reference is refused,review pack P14,Not chosen by the owner
+d-085,a,2026-12-08,selected,potential,"Views are computed, never written back; a label pack is canonical JSON of path to label, hashed with SHA-256",review pack P15,
+d-085,b,2026-12-08,set-aside,potential,No pack format,review pack P15,Not chosen by the owner
+d-086,a,2026-12-08,selected,potential,Yes with adjust and a reason; otherwise the amount must match (601),review pack O1,
+d-086,b,2026-12-08,set-aside,potential,Never,review pack O1,Not chosen by the owner
+d-087,a,2026-12-08,selected,potential,"Yes, if bound before the first line that relies on it",review pack O2,
+d-087,b,2026-12-08,set-aside,potential,"Contexts, setup and kernel table only",review pack O2,Not chosen by the owner
+d-088,a,2026-12-08,selected,potential,Yes for new ids; the existing duplicates stay and are cited with sheet or file,review pack O3,
+d-088,b,2026-12-08,set-aside,potential,Warnings only,review pack O3,Not chosen by the owner
+d-089,a,2026-12-08,selected,potential,The unit the grant names in extra 15 unit; anchoring grants count the log's time unit; a limit with neither is refused (412),review pack G1,
+d-089,b,2026-12-08,set-aside,potential,The unit of the first act under the grant,review pack G1,Not chosen by the owner
+d-090,a,2026-12-08,selected,potential,"Kernel property issuer, seed item 12, set by a root with a bookkeeping entry; births start at 13",review pack G2,
+d-090,b,2026-12-08,set-aside,potential,Only outside books issue,review pack G2,Not chosen by the owner
+d-091,a,2026-12-08,selected,potential,"GENESIS as a compound entry: each further fact births a principal into the log, and each is a root",review pack G3,
+d-091,b,2026-12-08,set-aside,potential,A list of births in the genesis extra,review pack G3,Not chosen by the owner

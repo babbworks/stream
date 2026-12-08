@@ -35,14 +35,14 @@ LINKS = {"cites": 0, "records": 1, "actuates": 2, "anticipates": 3, "realises": 
 LINK_NAMES = {v: k for k, v in LINKS.items()}
 MOVES = {"mu": 1, "nu": 2, "sigma": 4}
 EXTRAS = ["rec", "for", "src", "valid", "uses", "adjust", "reason", "outcome", "model",
-          "horizon", "reach", "genesis", "step", "context", "delegated"]
+          "horizon", "reach", "genesis", "step", "context", "delegated", "unit"]
 OUTCOMES = {"completed": 0, "failed": 1}
 REACH = {"holder": 0, "members": 1, "transitive": 2}
 ACTION_WORDS = ["record", "bind", "anchor", "pull", "grant"]
 F_H, F_V, F_T, F_L, F_X, F_M, F_C = 0x40, 0x20, 0x10, 0x08, 0x04, 0x02, 0x01
 SEED_REGISTER = ["seed:principal", "seed:boundary", "seed:kind", "seed:pack", "seed:book", "seed:thing",
                  "seed:unit", "seed:item", "kernel:time", "kernel:pack", "kernel:peer",
-                 "seed:outside"]                     # births start at 12 (P1, P12)
+                 "seed:outside", "kernel:issuer"]    # births start at 13 (d-071, d-082, d-090)
 SEED_KINDS = {0, 1, 2, 3, 4, 5, 6, 7, 11}           # Register indexes that are kinds at the start (P11)
 
 
@@ -59,7 +59,7 @@ class Register(list):
         if kind == 2:
             self.kind_set.add(len(self) - 1)
         return len(self) - 1
-KERNEL_PROPS = {8: "time", 9: "pack", 10: "peer"}
+KERNEL_PROPS = {8: "time", 9: "pack", 10: "peer", 12: "issuer"}
 DEFAULT_MASK = {"to": "m", "is": "m", "may": "m", "in": "s"}                         # d-065, kernel table
 
 
@@ -258,7 +258,7 @@ def enc_extras(x):
             continue
         mask |= 1 << i
         v = x[k]
-        if k in ("rec", "for", "src"):
+        if k in ("rec", "for", "src", "unit"):
             body += enc_ref(v)
         elif k == "valid":
             flags = (1 if "from" in v else 0) | (2 if "until" in v else 0)
@@ -298,7 +298,7 @@ def dec_extras(rd):
     for i, k in enumerate(EXTRAS):
         if not mask & (1 << i):
             continue
-        if k in ("rec", "for", "src"):
+        if k in ("rec", "for", "src", "unit"):
             x[k] = dec_ref(rd)
         elif k == "valid":
             flags = rd.byte()
@@ -692,7 +692,7 @@ def _read_fact(rd, lead, pos, facts, ctx, contexts, cells, batch, register, born
         eff["links"] = links
     if lead & F_X:
         x = dec_extras(rd)
-        for k in ("rec", "for", "src"):
+        for k in ("rec", "for", "src", "unit"):
             if k in x:
                 x[k] = _identity(x[k], pos, fi, k, facts, batch, register, born)
         eff["extras"] = x

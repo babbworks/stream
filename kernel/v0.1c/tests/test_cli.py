@@ -38,6 +38,10 @@ class Cli(unittest.TestCase):
             self.assertIn("all accepted", text)
             code, text = run("view", f"{t}/nasa", "--verdicts")
             self.assertIn("log:ops", text)
+            code, text = run("init", f"{t}/two", "--log", "log:ops", "--root", "actor:owner,actor:auditor",
+                             "--pace", "off", "--time", "1796630400")
+            self.assertEqual(code, 0, text)
+            self.assertIn("root actor:auditor", text)
             with self.assertRaises(SystemExit):
                 run("init", f"{t}/nasa", "--log", "log:ops", "--root", "actor:owner", "--pace", "off")
 

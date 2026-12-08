@@ -32,6 +32,31 @@
       "how": "uses"
     },
     {
+      "ref": "file:design/register/concordance-ambiguous.txt",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/register/concordance-ids.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/registers/stream-concordance.xlsx",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/review/2026-12-08-v0.1c-round2.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/tools/concordance.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:docs/wire/byte-walkthrough.md",
       "how": "changes",
       "auto": true
@@ -112,6 +137,11 @@
       "auto": true
     },
     {
+      "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-step3.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:kernel/v0.1c/wire/make_vectors.py",
       "how": "changes",
       "auto": true
@@ -133,6 +163,16 @@
     },
     {
       "ref": "file:kernel/v0.1c2/seed/a1/seed.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:spec/decisions/decisions.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:spec/decisions/options.csv",
       "how": "changes",
       "auto": true
     }

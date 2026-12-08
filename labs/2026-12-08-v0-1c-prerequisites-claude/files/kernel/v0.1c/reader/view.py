@@ -52,8 +52,10 @@ class View:
         self.steps = {}
         for e in self.entries:
             for f in e["facts"]:
-                if "step" in f.get("extras", {}) and "k" in f["slots"]:
-                    self.steps[f["slots"]["k"]["reg"]] = f["extras"]["step"]
+                x = f.get("extras", {})
+                u = x.get("unit") or f["slots"].get("k")
+                if "step" in x and isinstance(u, dict):
+                    self.steps[u["reg"]] = x["step"]
 
     def name(self, x):
         if not isinstance(x, dict):
@@ -72,8 +74,8 @@ class View:
         if isinstance(v, list):
             return "[" + ", ".join(str(a) for a in v) + "]"
         if isinstance(v, dict) and "steps" in v:
-            unit = fact["slots"].get("k", {}).get("reg") if rel == "to" else None
-            places = self.steps.get(unit, 2 if rel == "may" else 0)
+            u = fact["slots"].get("k") if rel == "to" else fact.get("extras", {}).get("unit")
+            places = self.steps.get(u.get("reg") if isinstance(u, dict) else None, 0)
             return format(Decimal(v["steps"]).scaleb(-places), "f")
         if isinstance(v, dict) and ("id" in v or "reg" in v):
             return self.name(v)
