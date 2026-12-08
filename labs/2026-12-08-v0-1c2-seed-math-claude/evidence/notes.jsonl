@@ -1,0 +1,1 @@
+{"time": "2026-12-08T21:19:11+00:00", "by": "claude", "text": "Lean 4 project for seed A1 written as the unfolding (kernel/v0.1c2/lean): one module per step S0-S9, stipulations in one file, names in a module no proof imports. Not built here: the session's network policy blocked downloading the Lean toolchain (403); build locally with lake build."}

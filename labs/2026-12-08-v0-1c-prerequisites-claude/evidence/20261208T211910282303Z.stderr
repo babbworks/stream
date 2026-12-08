@@ -1,0 +1,23 @@
+E
+======================================================================
+ERROR: test_init_view_verify (__main__.Cli.test_init_view_verify)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/kernel/v0.1c/tests/test_cli.py", line 30, in test_init_view_verify
+    code, text = run("init", d, "--log", "log:ops", "--root", "actor:owner", "--theme", theme,
+                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     "--pace", "off", "--time", "1796630400")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/kernel/v0.1c/tests/test_cli.py", line 20, in run
+    code = stream.main(list(args))
+  File "<work>/kernel/v0.1c/cli/stream.py", line 307, in main
+    return {"init": init, "view": view, "verify": verify}[a.cmd](a)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "<work>/kernel/v0.1c/cli/stream.py", line 175, in init
+    import seed
+ModuleNotFoundError: No module named 'seed'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+FAILED (errors=1)

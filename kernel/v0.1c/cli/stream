@@ -1,0 +1,3 @@
+#!/bin/sh
+# stream: the v0.1c command line (prototype). See kernel/v0.1c/cli/stream.py.
+exec python3 -I "$(dirname "$0")/stream.py" "$@"
