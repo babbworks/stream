@@ -77,6 +77,8 @@ class Writer:
         self.paths = {}           # name -> identity path
         self.steps = {}           # unit name -> decimal places
         self.pos = 0
+        self.contexts = []        # (relation, unit) of each context in the segment, for lines that name one
+        self.open_batch = False
 
     def ref(self, name, role, fi, pending):
         if name in KERNEL_REFS:
@@ -90,7 +92,8 @@ class Writer:
 
     def entry(self, f):
         pending = {}
-        self.register = w.read_log(w.encode(self.items))[2] if len(self.items) > 2 else list(w.SEED_REGISTER)
+        closing = [{"control": "close"}] if self.open_batch else []
+        self.register = w.read_log(w.encode(self.items + closing))[2] if len(self.items) > 2 else list(w.SEED_REGISTER)
         if "genesis" in f:
             g = f["genesis"]
             fact = {"c": 0, "phase": "instant", "est": False, "roles": "s", "carry": {"s": self.ref(g["log"], "s", 0, pending)},
@@ -99,10 +102,21 @@ class Writer:
                                            "seed": self.kernel_hex, "roots": g["roots"], "time-unit": g["time-unit"],
                                            "tz": g["tz"]}}}
             return {"entry": [fact]}, pending
+        if "use_context" in f:                        # a line that names a context and carries only m
+            n = f["use_context"]
+            rel, unit = self.contexts[n]
+            m = f["m"]
+            if rel == "to":
+                if places(m) > self.steps[unit]:
+                    raise Unencodable(412, f"{m} is finer than the step of {unit}")
+                mv = {"steps": int(Decimal(m).scaleb(self.steps[unit]))}
+            else:
+                mv = {"str": m} if isinstance(m, str) else {"int": m}
+            return {"entry": [{"context": n, "carry": {"m": mv}}]}, pending
         st = f.get("stored") or {"F": 1 if "src" in f else 0, "S": 0, "O": 0}
         rel = f["R"]
         c = 64 * st["F"] + 32 * st["S"] + 16 * f["M"] + 8 * st["O"] + 2 * REL.index(rel) + f["D"]
-        body = writer.body_of(f)
+        body = {k: v for k, v in writer.body_of(f).items() if k != "context"}
         roles = "".join(r for r in "sokm" if r in body)
         carry = {}
         for r in "so":
@@ -148,9 +162,12 @@ class Writer:
         for k in ("rec", "for", "src"):
             if k in body:
                 extras[k] = self.ref(body[k], k, 0, pending)
-        for k in ("uses", "reason", "outcome", "adjust"):
+        for k in ("uses", "reason", "outcome", "adjust", "delegated"):
             if k in body:
                 extras[k] = body[k]
+        if "context" in f:
+            extras["context"] = f["context"]
+            self.contexts.append((rel, body.get("k")))
         if extras:
             fact["extras"] = extras
         return {"entry": [fact]}, pending
@@ -161,10 +178,15 @@ class Writer:
         return self.posmap[v1pos]
 
     def add(self, f, v1pos):
+        if "batch" in f:                              # {"batch": "open", "mode": 0|1} or {"batch": "close"}
+            self.items.append({"control": "batch", "mode": f.get("mode", 0)} if f["batch"] == "open" else {"control": "close"})
+            self.open_batch = f["batch"] == "open"
+            return None
         try:
             item, pending = self.entry(f)
             trial = self.items + [item]
-            w.read_log(w.encode(trial + [{"control": "seal"}]))
+            tail = [{"control": "close"}] if self.open_batch else []
+            w.read_log(w.encode(trial + tail + [{"control": "seal"}]))
         except Unencodable as e:
             return {"accept": False, "code": e.code, "at": "writer"}
         except w.WireError as e:
@@ -221,9 +243,13 @@ def to_v01b(fact, labels, posmap_back, steps):
     for k in ("rec", "for", "src"):
         if k in x:
             f[k] = name(x[k])
-    for k in ("uses", "reason", "outcome", "adjust"):
+    if "rec" not in f and fact.get("rec_from_context"):
+        f["rec"] = name(fact["rec_from_context"])
+    for k in ("uses", "reason", "outcome", "adjust", "delegated"):
         if k in x:
             f[k] = x[k]
+    if "context" in x:
+        f["context"] = x["context"]
     return f
 
 
@@ -242,20 +268,46 @@ def bridge(vec, kernel="v0.1b"):
         if bad:
             verdicts[i] = bad
     data = w.encode(wr.items + [{"control": "seal"}])
-    _, entries, _ = w.read_log(data)
+    items, entries, _ = w.read_log(data)
     back = {v1c: v1p for v1p, v1c in wr.posmap.items()}
+    by_pos = {e["pos"]: e for e in entries}
     reader = (Reader01c if kernel == "v0.1c" else Reader)(policy_resolver=by_hash.get)
     reader.open([f"STREAM/1 kernel=sha256:{reader.K}"])
-    for e in entries:
+
+    def fields_of(e):
         f = to_v01b(e["facts"][0], wr.labels, back, wr.steps)
-        v1p = back[e["pos"]]
         if "genesis" in f:
             f["rec"] = f["genesis"]["roots"][0] if f["genesis"]["roots"] else "actor:none"
-        try:
-            res = reader.submit_fact(f, e["digest"]) if kernel == "v0.1c" else reader.submit(writer.line_of(f))
-            verdicts[v1p] = {"accept": res.accepted, **({} if res.accepted else {"code": res.code}), "at": "kernel"}
-        except hdr.HeaderError as ex:
-            verdicts[v1p] = {"accept": False, "code": ex.code, "at": "kernel"}
+        return f
+
+    def record(pos, res):
+        verdicts[back[pos]] = {"accept": res.accepted, **({} if res.accepted else {"code": res.code}), "at": "kernel",
+                               **({"warnings": [x["code"] for x in res.warnings]} if getattr(res, "warnings", None) else {})}
+
+    group, mode = None, 0
+    for it in items:
+        if it.get("control") == "batch":
+            group, mode = [], it["mode"]
+        elif it.get("control") == "close":
+            if kernel == "v0.1c":
+                for pos, res in zip(group, reader.submit_batch_01c([fields_of(by_pos[p]) for p in group], mode,
+                                                                    [by_pos[p]["digest"] for p in group])):
+                    record(pos, res)
+            else:
+                for pos, res in zip(group, reader.submit_batch([writer.line_of(fields_of(by_pos[p])) for p in group])):
+                    record(pos, res)
+            group = None
+        elif "entry" in it:
+            if group is not None:
+                group.append(it["entry"])
+                continue
+            e = by_pos[it["entry"]]
+            f = fields_of(e)
+            try:
+                res = reader.submit_fact(f, e["digest"]) if kernel == "v0.1c" else reader.submit(writer.line_of(f))
+            except hdr.HeaderError as ex:
+                res = type("R", (), {"accepted": False, "code": ex.code})()
+            record(e["pos"], res)
     return data, wr, verdicts, reader
 
 
@@ -268,7 +320,8 @@ def compare(vec, verdicts, reader, key, kernel="v0.1b"):
         if i not in want:
             continue
         got, exp = verdicts.get(i, {}), want[i]
-        same = got.get("accept") == exp["accept"] and (exp["accept"] or got.get("code") == exp.get("code"))
+        same = got.get("accept") == exp["accept"] and (exp["accept"] or got.get("code") == exp.get("code")) \
+            and ("warnings" not in exp or got.get("warnings", []) == exp["warnings"])
         if div and div[0] == i:
             ok = got.get("accept") == div[1]["accept"] and got.get("code") == div[1].get("code")
             (diverged if ok else problems).append(f"line {i}: v0.1b {exp}, v0.1c {got} ({div[2]}: {div[3]})")

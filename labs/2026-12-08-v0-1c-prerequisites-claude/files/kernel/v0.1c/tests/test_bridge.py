@@ -49,11 +49,18 @@ class Bridge(unittest.TestCase):
                     self.assertEqual(problems, [])
 
     def test_anchor_vectors(self):
-        for line in (HERE / "vectors" / "kernel-v0.1c-anchors.jsonl").read_text(encoding="utf-8").splitlines():
+        self._run("kernel-v0.1c-anchors.jsonl")
+
+    def test_step2_vectors(self):
+        """Amendments, deference, contexts and batch modes (KG, KD, KC, KB)."""
+        self._run("kernel-v0.1c-step2.jsonl")
+
+    def _run(self, name):
+        for line in (HERE / "vectors" / name).read_text(encoding="utf-8").splitlines():
             vec = json.loads(line)
             with self.subTest(vec["id"]):
                 data, wr, verdicts, reader = b.bridge(vec, "v0.1c")
-                problems, _ = b.compare(vec, verdicts, reader, "anchors#" + vec["id"], "v0.1c")
+                problems, _ = b.compare(vec, verdicts, reader, name + "#" + vec["id"], "v0.1c")
                 self.assertEqual(problems, [])
 
 

@@ -67,6 +67,11 @@
       "auto": true
     },
     {
+      "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-step2.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:kernel/v0.1c/wire/make_vectors.py",
       "how": "changes",
       "auto": true
