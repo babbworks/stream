@@ -1,6 +1,30 @@
 # Kernel v0.1c
 
-v0.1c is the v0.1b kernel hardened. The kernel text does not grow: the fixed core stays small
+**Scope redefined by the owner on 2026-12-08 (decision d-039).** v0.1c is now the next iteration
+of the kernel: it implements the decisions of the 6-8 December review, d-040 to d-056 in
+`spec/decisions/decisions.csv`. Among them: binary as the hashed form (d-046), identity paths
+(d-047), compound groups (d-044), sequential batch checking (d-048), 8 roots and 16 stems (d-041),
+setup policies written into GENESIS by the Reader (d-050). The working register is
+`design/registers/stream-spec-register`. The hardening work below carries into v0.1c unchanged;
+most of it was already adopted into v0.1b@13-14.
+
+The five prerequisites were written on 2026-12-08 in lab `2026-12-08-v0-1c-prerequisites-claude`
+(choices proposed, not adopted; reasoning in the lab's `notes/WORKLOG.md`):
+
+| File | What it is |
+|---|---|
+| `spec/versions/v0.1c.md` | The v0.1c draft, round 1: wire format, identity paths, compound groups, stored bits, time anchors |
+| `wire/stream_wire.py` | Reference encoder, decoder and resolver for the wire format |
+| `wire/make_vectors.py` | Regenerates the wire vectors from the codec |
+| `vectors/wire-v0.1c.jsonl` | 9 log vectors and 11 error vectors |
+| `tests/test_wire.py` | Runs the wire vectors (`python3 -I kernel/v0.1c/tests/test_wire.py`) |
+
+Next: the kernel text itself (guards and effects over identities and facts), and v0.1b's kernel
+vectors re-encoded in the v0.1c wire format.
+
+## Original scope (2026-12-01)
+
+v0.1c was first defined as the v0.1b kernel hardened. The kernel text does not grow: the fixed core stays small
 and the 8-element link monoid stays at 8 (see `HARDENING.md`, "Why the monoid stays at eight").
 What changes is that rules which v0.1b left to the reader's good behaviour are now stated, tested
 and shipped with evidence.

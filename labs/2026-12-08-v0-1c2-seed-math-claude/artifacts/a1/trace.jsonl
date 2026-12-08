@@ -1,0 +1,10 @@
+{"name": "void", "op": "start with nothing", "result": {"state": "empty"}, "step": "S0"}
+{"name": "distinction", "op": "draw a mark: unmarked and marked", "result": {"carrier": [0, 1]}, "step": "S1", "table": [1]}
+{"law": ["crossing twice returns", "calling is idempotent"], "name": "crossing and calling", "op": "X(x) = the other state; call(a, b)", "result": {"X": [1, 0]}, "step": "S2", "table": [2, 3]}
+{"law": "comparison is total", "name": "comparison", "op": "eq; q(d, r) = eq(X(d), r); relate(d, r) = (d, q)", "result": {"relations": 4}, "step": "S3", "table": [4, 5, 6]}
+{"law": "before is recoverable from after and change", "name": "change", "op": "change = X(eq(before, after)); direction = before where changed", "result": {}, "step": "S4", "table": [7]}
+{"name": "one-bit functions", "op": "enumerate all maps from the carrier to itself", "result": {"count": 4}, "step": "S5", "table": [8]}
+{"law": "enumeration index equals the weighted sum (weights fall out of the product order)", "name": "axes and positions", "op": "product of the axes; phases as (opens, closes)", "result": {"entry_types": 512, "phases": 4, "positions": 128, "weights": [64, 32, 16, 8, 2, 1]}, "step": "S6", "table": [9, 10, 11, 12]}
+{"law": ["mu and nu are involutions; sigma is idempotent", "the generated set is closed under composition", "each stem shares F, S and R"], "name": "moves and monoid", "op": "generators from one-bit functions; closure; orbits", "result": {"continuations": 768, "elements": 8, "roots": 8, "stem_size": 8, "stems": 16}, "step": "S7", "table": [13, 14, 15, 16, 17]}
+{"law": ["in: containment transitive and irreflexive", "is: the same value twice changes nothing", "to: legs conserve the total; the reverse returns", "may: authority is a fixed point and chains reach the root"], "name": "relation laws", "op": "each law checked on a structure built from the carrier", "result": {}, "step": "S8", "table": [18]}
+{"name": "seal", "op": "SHA-256 of the canonical tables", "result": {"bytes": 3517, "seed": "0698d3dbb07386f4149b9fc7cf2198180d0a8caf4a756b9301e2f8924650e268"}, "step": "S9"}

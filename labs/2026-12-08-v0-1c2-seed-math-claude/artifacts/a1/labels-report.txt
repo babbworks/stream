@@ -1,0 +1,5 @@
+cells named: 127 of 128; unnamed (regular reading only): 117
+duplicate cell names: none
+stem or root names reused as verbs: none
+roots 8, stems 16, phases 4, idioms 1
+label pack hash: a194f23cce113ffa0db0e0d213022f631819e313164be3acf2274939f5ba4904

@@ -1,0 +1,752 @@
+number,id,kind,first_seen
+1,v01c-context-scope,rule,2026-12-08
+2,log,definition,2026-12-08
+3,is-it-enough,,2026-12-08
+4,X09,row:Pairs,2026-12-08
+5,X10,row:Pairs,2026-12-08
+6,X11,row:Pairs,2026-12-08
+7,X12,row:Pairs,2026-12-08
+8,X13,row:Pairs,2026-12-08
+9,X14,row:Pairs,2026-12-08
+10,C01,row:Pairs,2026-12-08
+11,C02,row:Pairs,2026-12-08
+12,C03,row:Pairs,2026-12-08
+13,C04,row:Pairs,2026-12-08
+14,X01,row:Pairs,2026-12-08
+15,B01,row:Pairs,2026-12-08
+16,B02,row:Pairs,2026-12-08
+17,B03,row:Pairs,2026-12-08
+18,B04,row:Pairs,2026-12-08
+19,R01,row:Pairs,2026-12-08
+20,R02,row:Pairs,2026-12-08
+21,R03,row:Pairs,2026-12-08
+22,R04,row:Pairs,2026-12-08
+23,R05,row:Pairs,2026-12-08
+24,R06,row:Pairs,2026-12-08
+25,X02,row:Pairs,2026-12-08
+26,X03,row:Pairs,2026-12-08
+27,X04,row:Pairs,2026-12-08
+28,X05,row:Pairs,2026-12-08
+29,X06,row:Pairs,2026-12-08
+30,X07,row:Pairs,2026-12-08
+31,X08,row:Pairs,2026-12-08
+32,CS01,row:Construction steps,2026-12-08
+33,CS02,row:Construction steps,2026-12-08
+34,CS03,row:Construction steps,2026-12-08
+35,CS04,row:Construction steps,2026-12-08
+36,P08,row:Before the mark,2026-12-08
+37,P09,row:Before the mark,2026-12-08
+38,P10,row:Before the mark,2026-12-08
+39,P11,row:Before the mark,2026-12-08
+40,P12,row:Before the mark,2026-12-08
+41,P13,row:Before the mark,2026-12-08
+42,P14,row:Before the mark,2026-12-08
+43,P15,row:Before the mark,2026-12-08
+44,P16,row:Before the mark,2026-12-08
+45,P17,row:Before the mark,2026-12-08
+46,P00,row:Before the mark,2026-12-08
+47,P18,row:Before the mark,2026-12-08
+48,P19,row:Before the mark,2026-12-08
+49,P20,row:Before the mark,2026-12-08
+50,P21,row:Before the mark,2026-12-08
+51,P22,row:Before the mark,2026-12-08
+52,P23,row:Before the mark,2026-12-08
+53,P24,row:Before the mark,2026-12-08
+54,P01,row:Before the mark,2026-12-08
+55,P02,row:Before the mark,2026-12-08
+56,P03,row:Before the mark,2026-12-08
+57,P04,row:Before the mark,2026-12-08
+58,P05,row:Before the mark,2026-12-08
+59,P06,row:Before the mark,2026-12-08
+60,P07,row:Before the mark,2026-12-08
+61,C09,row:Core contracts,2026-12-08
+62,C10,row:Core contracts,2026-12-08
+63,C08,row:Core contracts,2026-12-08
+64,T08,row:First transitions v0,2026-12-08
+65,T09,row:First transitions v0,2026-12-08
+66,T10,row:First transitions v0,2026-12-08
+67,T11,row:First transitions v0,2026-12-08
+68,T12,row:First transitions v0,2026-12-08
+69,T13,row:First transitions v0,2026-12-08
+70,T00,row:First transitions v0,2026-12-08
+71,T01,row:First transitions v0,2026-12-08
+72,T02,row:First transitions v0,2026-12-08
+73,T03,row:First transitions v0,2026-12-08
+74,T04,row:First transitions v0,2026-12-08
+75,T05,row:First transitions v0,2026-12-08
+76,T06,row:First transitions v0,2026-12-08
+77,T07,row:First transitions v0,2026-12-08
+78,F09,row:First value derivation,2026-12-08
+79,F10,row:First value derivation,2026-12-08
+80,F11,row:First value derivation,2026-12-08
+81,F05,row:First value derivation,2026-12-08
+82,F06,row:First value derivation,2026-12-08
+83,F07,row:First value derivation,2026-12-08
+84,F08,row:First value derivation,2026-12-08
+85,C05,row:Operation ledger,2026-12-08
+86,C06,row:Operation ledger,2026-12-08
+87,C07,row:Operation ledger,2026-12-08
+88,D01,row:Operation ledger,2026-12-08
+89,D02,row:Operation ledger,2026-12-08
+90,D03,row:Operation ledger,2026-12-08
+91,A01,row:Operation ledger,2026-12-08
+92,D04,row:Operation ledger,2026-12-08
+93,D05,row:Operation ledger,2026-12-08
+94,D06,row:Operation ledger,2026-12-08
+95,D07,row:Operation ledger,2026-12-08
+96,D08,row:Operation ledger,2026-12-08
+97,E01,row:Operation ledger,2026-12-08
+98,E02,row:Operation ledger,2026-12-08
+99,E03,row:Operation ledger,2026-12-08
+100,E04,row:Operation ledger,2026-12-08
+101,E05,row:Operation ledger,2026-12-08
+102,A02,row:Operation ledger,2026-12-08
+103,F01,row:Operation ledger,2026-12-08
+104,F02,row:Operation ledger,2026-12-08
+105,F03,row:Operation ledger,2026-12-08
+106,F04,row:Operation ledger,2026-12-08
+107,G01,row:Operation ledger,2026-12-08
+108,G02,row:Operation ledger,2026-12-08
+109,G03,row:Operation ledger,2026-12-08
+110,G04,row:Operation ledger,2026-12-08
+111,G05,row:Operation ledger,2026-12-08
+112,G06,row:Operation ledger,2026-12-08
+113,A03,row:Operation ledger,2026-12-08
+114,H01,row:Operation ledger,2026-12-08
+115,H02,row:Operation ledger,2026-12-08
+116,H03,row:Operation ledger,2026-12-08
+117,H04,row:Operation ledger,2026-12-08
+118,H05,row:Operation ledger,2026-12-08
+119,H06,row:Operation ledger,2026-12-08
+120,H07,row:Operation ledger,2026-12-08
+121,H08,row:Operation ledger,2026-12-08
+122,H09,row:Operation ledger,2026-12-08
+123,B05,row:Operation ledger,2026-12-08
+124,Q09,row:Questions and evidence,2026-12-08
+125,Q10,row:Questions and evidence,2026-12-08
+126,Q11,row:Questions and evidence,2026-12-08
+127,Q12,row:Questions and evidence,2026-12-08
+128,Q13,row:Questions and evidence,2026-12-08
+129,Q14,row:Questions and evidence,2026-12-08
+130,Q15,row:Questions and evidence,2026-12-08
+131,Q16,row:Questions and evidence,2026-12-08
+132,Q17,row:Questions and evidence,2026-12-08
+133,Q18,row:Questions and evidence,2026-12-08
+134,Q01,row:Questions and evidence,2026-12-08
+135,Q19,row:Questions and evidence,2026-12-08
+136,Q20,row:Questions and evidence,2026-12-08
+137,Q21,row:Questions and evidence,2026-12-08
+138,Q22,row:Questions and evidence,2026-12-08
+139,Q23,row:Questions and evidence,2026-12-08
+140,Q24,row:Questions and evidence,2026-12-08
+141,Q02,row:Questions and evidence,2026-12-08
+142,Q03,row:Questions and evidence,2026-12-08
+143,Q04,row:Questions and evidence,2026-12-08
+144,Q05,row:Questions and evidence,2026-12-08
+145,Q06,row:Questions and evidence,2026-12-08
+146,Q07,row:Questions and evidence,2026-12-08
+147,Q08,row:Questions and evidence,2026-12-08
+148,R1,row:Reference and in,2026-12-08
+149,R2,row:Reference and in,2026-12-08
+150,M2,row:Reference and in,2026-12-08
+151,M3,row:Reference and in,2026-12-08
+152,P016,row:Self-other pairs,2026-12-08
+153,P017,row:Self-other pairs,2026-12-08
+154,P018,row:Self-other pairs,2026-12-08
+155,P019,row:Self-other pairs,2026-12-08
+156,P020,row:Self-other pairs,2026-12-08
+157,P021,row:Self-other pairs,2026-12-08
+158,P022,row:Self-other pairs,2026-12-08
+159,P023,row:Self-other pairs,2026-12-08
+160,P032,row:Self-other pairs,2026-12-08
+161,P033,row:Self-other pairs,2026-12-08
+162,P000,row:Self-other pairs,2026-12-08
+163,P034,row:Self-other pairs,2026-12-08
+164,P035,row:Self-other pairs,2026-12-08
+165,P036,row:Self-other pairs,2026-12-08
+166,P037,row:Self-other pairs,2026-12-08
+167,P038,row:Self-other pairs,2026-12-08
+168,P039,row:Self-other pairs,2026-12-08
+169,P048,row:Self-other pairs,2026-12-08
+170,P049,row:Self-other pairs,2026-12-08
+171,P050,row:Self-other pairs,2026-12-08
+172,P051,row:Self-other pairs,2026-12-08
+173,P001,row:Self-other pairs,2026-12-08
+174,P052,row:Self-other pairs,2026-12-08
+175,P053,row:Self-other pairs,2026-12-08
+176,P054,row:Self-other pairs,2026-12-08
+177,P055,row:Self-other pairs,2026-12-08
+178,P064,row:Self-other pairs,2026-12-08
+179,P065,row:Self-other pairs,2026-12-08
+180,P066,row:Self-other pairs,2026-12-08
+181,P067,row:Self-other pairs,2026-12-08
+182,P068,row:Self-other pairs,2026-12-08
+183,P069,row:Self-other pairs,2026-12-08
+184,P002,row:Self-other pairs,2026-12-08
+185,P070,row:Self-other pairs,2026-12-08
+186,P071,row:Self-other pairs,2026-12-08
+187,P080,row:Self-other pairs,2026-12-08
+188,P081,row:Self-other pairs,2026-12-08
+189,P082,row:Self-other pairs,2026-12-08
+190,P083,row:Self-other pairs,2026-12-08
+191,P084,row:Self-other pairs,2026-12-08
+192,P085,row:Self-other pairs,2026-12-08
+193,P086,row:Self-other pairs,2026-12-08
+194,P087,row:Self-other pairs,2026-12-08
+195,P003,row:Self-other pairs,2026-12-08
+196,P096,row:Self-other pairs,2026-12-08
+197,P097,row:Self-other pairs,2026-12-08
+198,P098,row:Self-other pairs,2026-12-08
+199,P099,row:Self-other pairs,2026-12-08
+200,P100,row:Self-other pairs,2026-12-08
+201,P101,row:Self-other pairs,2026-12-08
+202,P102,row:Self-other pairs,2026-12-08
+203,P103,row:Self-other pairs,2026-12-08
+204,P112,row:Self-other pairs,2026-12-08
+205,P113,row:Self-other pairs,2026-12-08
+206,P004,row:Self-other pairs,2026-12-08
+207,P114,row:Self-other pairs,2026-12-08
+208,P115,row:Self-other pairs,2026-12-08
+209,P116,row:Self-other pairs,2026-12-08
+210,P117,row:Self-other pairs,2026-12-08
+211,P118,row:Self-other pairs,2026-12-08
+212,P119,row:Self-other pairs,2026-12-08
+213,P005,row:Self-other pairs,2026-12-08
+214,P006,row:Self-other pairs,2026-12-08
+215,P007,row:Self-other pairs,2026-12-08
+216,S09,row:Sources and scope,2026-12-08
+217,S10,row:Sources and scope,2026-12-08
+218,S11,row:Sources and scope,2026-12-08
+219,S12,row:Sources and scope,2026-12-08
+220,S13,row:Sources and scope,2026-12-08
+221,S01,row:Sources and scope,2026-12-08
+222,S02,row:Sources and scope,2026-12-08
+223,S03,row:Sources and scope,2026-12-08
+224,S04,row:Sources and scope,2026-12-08
+225,S05,row:Sources and scope,2026-12-08
+226,S06,row:Sources and scope,2026-12-08
+227,S07,row:Sources and scope,2026-12-08
+228,S08,row:Sources and scope,2026-12-08
+229,ST09,row:Stipulations,2026-12-08
+230,ST01,row:Stipulations,2026-12-08
+231,ST02,row:Stipulations,2026-12-08
+232,ST03,row:Stipulations,2026-12-08
+233,ST04,row:Stipulations,2026-12-08
+234,ST05,row:Stipulations,2026-12-08
+235,ST06,row:Stipulations,2026-12-08
+236,ST07,row:Stipulations,2026-12-08
+237,ST08,row:Stipulations,2026-12-08
+238,E09,row:Structures emerge,2026-12-08
+239,E10,row:Structures emerge,2026-12-08
+240,E06,row:Structures emerge,2026-12-08
+241,E07,row:Structures emerge,2026-12-08
+242,E08,row:Structures emerge,2026-12-08
+243,W08,row:Whiteboard spine,2026-12-08
+244,W00,row:Whiteboard spine,2026-12-08
+245,W01,row:Whiteboard spine,2026-12-08
+246,W02,row:Whiteboard spine,2026-12-08
+247,W03,row:Whiteboard spine,2026-12-08
+248,W04,row:Whiteboard spine,2026-12-08
+249,W05,row:Whiteboard spine,2026-12-08
+250,W06,row:Whiteboard spine,2026-12-08
+251,W07,row:Whiteboard spine,2026-12-08
+252,BL09,row:Backlog,2026-12-08
+253,BL10,row:Backlog,2026-12-08
+254,BL11,row:Backlog,2026-12-08
+255,BL12,row:Backlog,2026-12-08
+256,BL13,row:Backlog,2026-12-08
+257,BL14,row:Backlog,2026-12-08
+258,BL15,row:Backlog,2026-12-08
+259,BL16,row:Backlog,2026-12-08
+260,BL17,row:Backlog,2026-12-08
+261,BL18,row:Backlog,2026-12-08
+262,BL01,row:Backlog,2026-12-08
+263,BL19,row:Backlog,2026-12-08
+264,BL20,row:Backlog,2026-12-08
+265,BL21,row:Backlog,2026-12-08
+266,BL22,row:Backlog,2026-12-08
+267,BL23,row:Backlog,2026-12-08
+268,BL24,row:Backlog,2026-12-08
+269,BL25,row:Backlog,2026-12-08
+270,BL26,row:Backlog,2026-12-08
+271,BL27,row:Backlog,2026-12-08
+272,BL28,row:Backlog,2026-12-08
+273,BL02,row:Backlog,2026-12-08
+274,BL29,row:Backlog,2026-12-08
+275,BL30,row:Backlog,2026-12-08
+276,BL31,row:Backlog,2026-12-08
+277,BL32,row:Backlog,2026-12-08
+278,BL33,row:Backlog,2026-12-08
+279,BL34,row:Backlog,2026-12-08
+280,BL35,row:Backlog,2026-12-08
+281,BL36,row:Backlog,2026-12-08
+282,BL37,row:Backlog,2026-12-08
+283,BL38,row:Backlog,2026-12-08
+284,BL03,row:Backlog,2026-12-08
+285,BL39,row:Backlog,2026-12-08
+286,BL40,row:Backlog,2026-12-08
+287,BL41,row:Backlog,2026-12-08
+288,BL42,row:Backlog,2026-12-08
+289,BL43,row:Backlog,2026-12-08
+290,BL04,row:Backlog,2026-12-08
+291,BL05,row:Backlog,2026-12-08
+292,BL06,row:Backlog,2026-12-08
+293,BL07,row:Backlog,2026-12-08
+294,BL08,row:Backlog,2026-12-08
+295,D9,row:Decisions,2026-12-08
+296,D10,row:Decisions,2026-12-08
+297,D11,row:Decisions,2026-12-08
+298,D12,row:Decisions,2026-12-08
+299,D13,row:Decisions,2026-12-08
+300,D15,row:Decisions,2026-12-08
+301,D16,row:Decisions,2026-12-08
+302,D17,row:Decisions,2026-12-08
+303,D18,row:Decisions,2026-12-08
+304,D1,row:Decisions,2026-12-08
+305,D2,row:Decisions,2026-12-08
+306,D3,row:Decisions,2026-12-08
+307,D4,row:Decisions,2026-12-08
+308,D5,row:Decisions,2026-12-08
+309,D6,row:Decisions,2026-12-08
+310,D7,row:Decisions,2026-12-08
+311,D8,row:Decisions,2026-12-08
+312,DOC09,row:Documents,2026-12-08
+313,DOC10,row:Documents,2026-12-08
+314,DOC11,row:Documents,2026-12-08
+315,DOC12,row:Documents,2026-12-08
+316,DOC13,row:Documents,2026-12-08
+317,DOC14,row:Documents,2026-12-08
+318,DOC15,row:Documents,2026-12-08
+319,DOC16,row:Documents,2026-12-08
+320,DOC01,row:Documents,2026-12-08
+321,DOC02,row:Documents,2026-12-08
+322,DOC03,row:Documents,2026-12-08
+323,DOC04,row:Documents,2026-12-08
+324,DOC05,row:Documents,2026-12-08
+325,DOC06,row:Documents,2026-12-08
+326,DOC07,row:Documents,2026-12-08
+327,DOC08,row:Documents,2026-12-08
+328,G07,row:Goals and approaches,2026-12-08
+329,G08,row:Goals and approaches,2026-12-08
+330,G09,row:Goals and approaches,2026-12-08
+331,G10,row:Goals and approaches,2026-12-08
+332,K09,row:Kernel rules,2026-12-08
+333,K10,row:Kernel rules,2026-12-08
+334,K01,row:Kernel rules,2026-12-08
+335,K02,row:Kernel rules,2026-12-08
+336,K03,row:Kernel rules,2026-12-08
+337,K04,row:Kernel rules,2026-12-08
+338,K05,row:Kernel rules,2026-12-08
+339,K06,row:Kernel rules,2026-12-08
+340,K07,row:Kernel rules,2026-12-08
+341,K08,row:Kernel rules,2026-12-08
+342,OA09,row:Operation adjustments,2026-12-08
+343,OA10,row:Operation adjustments,2026-12-08
+344,OA01,row:Operation adjustments,2026-12-08
+345,OA02,row:Operation adjustments,2026-12-08
+346,OA03,row:Operation adjustments,2026-12-08
+347,OA04,row:Operation adjustments,2026-12-08
+348,OA05,row:Operation adjustments,2026-12-08
+349,OA06,row:Operation adjustments,2026-12-08
+350,OA07,row:Operation adjustments,2026-12-08
+351,OA08,row:Operation adjustments,2026-12-08
+352,PK01,row:Packs,2026-12-08
+353,PK02,row:Packs,2026-12-08
+354,PK03,row:Packs,2026-12-08
+355,PK04,row:Packs,2026-12-08
+356,PK05,row:Packs,2026-12-08
+357,PK06,row:Packs,2026-12-08
+358,PK07,row:Packs,2026-12-08
+359,RD09,row:Reader design,2026-12-08
+360,RD10,row:Reader design,2026-12-08
+361,RD01,row:Reader design,2026-12-08
+362,RD02,row:Reader design,2026-12-08
+363,RD03,row:Reader design,2026-12-08
+364,RD04,row:Reader design,2026-12-08
+365,RD05,row:Reader design,2026-12-08
+366,RD06,row:Reader design,2026-12-08
+367,RD07,row:Reader design,2026-12-08
+368,RD08,row:Reader design,2026-12-08
+369,RP0,row:Representation profiles,2026-12-08
+370,RP1,row:Representation profiles,2026-12-08
+371,RP2,row:Representation profiles,2026-12-08
+372,RP3,row:Representation profiles,2026-12-08
+373,RP4,row:Representation profiles,2026-12-08
+374,RP5,row:Representation profiles,2026-12-08
+375,RM09,row:Runtime moments,2026-12-08
+376,RM10,row:Runtime moments,2026-12-08
+377,RM11,row:Runtime moments,2026-12-08
+378,RM12,row:Runtime moments,2026-12-08
+379,RM01,row:Runtime moments,2026-12-08
+380,RM02,row:Runtime moments,2026-12-08
+381,RM03,row:Runtime moments,2026-12-08
+382,RM04,row:Runtime moments,2026-12-08
+383,RM05,row:Runtime moments,2026-12-08
+384,RM06,row:Runtime moments,2026-12-08
+385,RM07,row:Runtime moments,2026-12-08
+386,RM08,row:Runtime moments,2026-12-08
+387,B09,row:Benchmarks,2026-12-08
+388,B06,row:Benchmarks,2026-12-08
+389,B07,row:Benchmarks,2026-12-08
+390,B08,row:Benchmarks,2026-12-08
+391,TR01,row:Test runs,2026-12-08
+392,TR02,row:Test runs,2026-12-08
+393,TR03,row:Test runs,2026-12-08
+394,TR04,row:Test runs,2026-12-08
+395,authority-and-packs-traced-authority,logic,2026-12-08
+396,authority-and-packs-actor,math,2026-12-08
+397,authority-and-packs-what-version-1-enforces,,2026-12-08
+398,authority-and-packs-submission,logic,2026-12-08
+399,authority-and-packs-declaration-conflict,logic,2026-12-08
+400,authority-and-packs-pack-format,grammar,2026-12-08
+401,authority-and-packs-pack-identity,math,2026-12-08
+402,authority-and-packs-should-acting-as-root-need-more-than-one-root,,2026-12-08
+403,authority-and-packs-how-is-a-recorder-authenticated,,2026-12-08
+404,authority-and-packs-should-pack-conflicts-always-refuse,,2026-12-08
+405,entry-grammar-line,grammar,2026-12-08
+406,entry-grammar-entry,definition,2026-12-08
+407,entry-grammar-type-byte,math,2026-12-08
+408,entry-grammar-primitives,grammar,2026-12-08
+409,entry-grammar-canonical,logic,2026-12-08
+410,entry-grammar-one-spelling,logic,2026-12-08
+411,entry-grammar-validity,logic,2026-12-08
+412,entry-grammar-where-the-page-and-version-1-differ,,2026-12-08
+413,entry-grammar-where-do-implementation-limits-belong,,2026-12-08
+414,entry-grammar-which-characters-are-spaces,,2026-12-08
+415,entry-grammar-how-will-other-spellings-be-framed-on-the-wire,,2026-12-08
+416,entry-grammar-what-replaces-sha-256,,2026-12-08
+417,integrity-and-replay-address,math,2026-12-08
+418,integrity-and-replay-segment-digest,math,2026-12-08
+419,integrity-and-replay-chain,math,2026-12-08
+420,integrity-and-replay-tamper,logic,2026-12-08
+421,integrity-and-replay-late-valid,logic,2026-12-08
+422,integrity-and-replay-apply,math,2026-12-08
+423,integrity-and-replay-conformance,logic,2026-12-08
+424,integrity-and-replay-limits-of-version-1,,2026-12-08
+425,integrity-and-replay-who-witnesses-the-chain,,2026-12-08
+426,integrity-and-replay-more-than-one-writer,,2026-12-08
+427,integrity-and-replay-verifying-a-long-history-cheaply,,2026-12-08
+428,kernel-identity-identity,math,2026-12-08
+429,kernel-identity-preamble,grammar,2026-12-08
+430,kernel-identity-core-rules,logic,2026-12-08
+431,kernel-identity-how-does-a-running-log-move-to-a-new-kernel,,2026-12-08
+432,kernel-identity-is-the-page-sufficient-on-its-own,,2026-12-08
+433,loom-one-effect,logic,2026-12-08
+434,loom-constructs,grammar,2026-12-08
+435,loom-unit-types,grammar,2026-12-08
+436,loom-weakest,math,2026-12-08
+437,loom-no-retroactive,logic,2026-12-08
+438,loom-where-this-stands-against-version-1,,2026-12-08
+439,loom-where-do-rules-run,,2026-12-08
+440,loom-how-much-general-programming,,2026-12-08
+441,loom-who-may-adopt-an-application,,2026-12-08
+442,one-log-log,definition,2026-12-08
+443,one-log-pure-view,logic,2026-12-08
+444,one-log-authority-rule,logic,2026-12-08
+445,one-log-register,definition,2026-12-08
+446,one-log-result-identity,math,2026-12-08
+447,one-log-cache,definition,2026-12-08
+448,one-log-pack,definition,2026-12-08
+449,one-log-what-version-1-holds,,2026-12-08
+450,one-log-how-is-a-view-declared-so-that-it-can-be-checked,,2026-12-08
+451,one-log-how-does-state-beyond-one-log-work,,2026-12-08
+452,people-and-agents-distinctions,logic,2026-12-08
+453,people-and-agents-approval,logic,2026-12-08
+454,people-and-agents-effects,logic,2026-12-08
+455,people-and-agents-enabled,math,2026-12-08
+456,people-and-agents-likely,math,2026-12-08
+457,people-and-agents-now,logic,2026-12-08
+458,people-and-agents-how-is-an-approval-tied-to-exactly-what-it-approved,,2026-12-08
+459,people-and-agents-how-do-independent-organisations-reconcile,,2026-12-08
+460,people-and-agents-how-can-people-contest-a-record-about-them,,2026-12-08
+461,defaults,logic,2026-12-08
+462,evidence-classes,logic,2026-12-08
+463,what-stays-fixed,,2026-12-08
+464,does-one-vocabulary-cover-real-work,,2026-12-08
+465,is-the-economy-real-for-readers,,2026-12-08
+466,what-does-a-record-establish-about-the-world,,2026-12-08
+467,relations-and-matrix-in-is,math,2026-12-08
+468,relations-and-matrix-may-to,math,2026-12-08
+469,relations-and-matrix-coordinate,math,2026-12-08
+470,relations-and-matrix-count,math,2026-12-08
+471,relations-and-matrix-meaning,math,2026-12-08
+472,relations-and-matrix-earn,logic,2026-12-08
+473,relations-and-matrix-not-transport,logic,2026-12-08
+474,relations-and-matrix-can-all-128-be-inhabited,,2026-12-08
+475,relations-and-matrix-can-the-stored-bits-recover-the-context,,2026-12-08
+476,relations-and-matrix-what-happens-across-row-boundaries,,2026-12-08
+477,relations-and-matrix-how-do-pairs-account-relations-map,,2026-12-08
+478,relativity-of-data-postulates,logic,2026-12-08
+479,relativity-of-data-append-rule,math,2026-12-08
+480,relativity-of-data-fold,math,2026-12-08
+481,relativity-of-data-view,definition,2026-12-08
+482,relativity-of-data-state-in-time,math,2026-12-08
+483,relativity-of-data-entry-cost,math,2026-12-08
+484,relativity-of-data-legs-sum,math,2026-12-08
+485,relativity-of-data-balance-and-close,math,2026-12-08
+486,relativity-of-data-remainder,math,2026-12-08
+487,relativity-of-data-utilisation,math,2026-12-08
+488,relativity-of-data-balance-at-position,math,2026-12-08
+489,relativity-of-data-seal-chain,math,2026-12-08
+490,relativity-of-data-retry,math,2026-12-08
+491,relativity-of-data-gaps,math,2026-12-08
+492,relativity-of-data-do-the-shared-verbs-reach-other-domains,,2026-12-08
+493,relativity-of-data-does-a-larger-frame-pay-off-for-readers,,2026-12-08
+494,relativity-of-data-which-applications-are-not-folds,,2026-12-08
+495,starting-inquiry-replay-test,logic,2026-12-08
+496,starting-inquiry-compact-validity,logic,2026-12-08
+497,starting-inquiry-act,math,2026-12-08
+498,starting-inquiry-time-envelope,logic,2026-12-08
+499,starting-inquiry-do-shorter-spellings-cost-fewer-tokens,,2026-12-08
+500,starting-inquiry-what-does-native-parsing-cost,,2026-12-08
+501,starting-inquiry-which-source-definition-wins-where-specifications-disagree,,2026-12-08
+502,text-wire-header-round-trip,math,2026-12-08
+503,text-wire-header-text-capacity,math,2026-12-08
+504,text-wire-header-run-form,grammar,2026-12-08
+505,text-wire-header-control-rule,logic,2026-12-08
+506,text-wire-header-short-header,math,2026-12-08
+507,text-wire-header-extension,math,2026-12-08
+508,text-wire-header-absence,logic,2026-12-08
+509,text-wire-header-header-canonical,logic,2026-12-08
+510,text-wire-header-freeze-gates,logic,2026-12-08
+511,text-wire-header-successor-rules,logic,2026-12-08
+512,text-wire-header-what-happens-when-the-time-difference-overflows,,2026-12-08
+513,text-wire-header-how-does-a-header-announce-its-version,,2026-12-08
+514,text-wire-header-which-control-character-grid-is-right,,2026-12-08
+515,the-books-balance-key,definition,2026-12-08
+516,the-books-book-rules,logic,2026-12-08
+517,the-books-transformation,math,2026-12-08
+518,the-books-implied-posting,math,2026-12-08
+519,the-books-conversion-price,logic,2026-12-08
+520,the-books-balance-table,grammar,2026-12-08
+521,the-books-close-hash,math,2026-12-08
+522,the-books-pairing,logic,2026-12-08
+523,the-books-allotment,math,2026-12-08
+524,the-books-one-person-on-two-machines-at-once,,2026-12-08
+525,the-books-closing-without-replaying-everything,,2026-12-08
+526,unfolding-kernel-supplied,logic,2026-12-08
+527,unfolding-kernel-expressions,grammar,2026-12-08
+528,unfolding-kernel-containment,math,2026-12-08
+529,unfolding-kernel-occurrence,math,2026-12-08
+530,unfolding-kernel-membership-change,math,2026-12-08
+531,unfolding-kernel-boundary-effect,math,2026-12-08
+532,unfolding-kernel-lifecycle,grammar,2026-12-08
+533,unfolding-kernel-principal,logic,2026-12-08
+534,unfolding-kernel-finite-closure,math,2026-12-08
+535,unfolding-kernel-transition,math,2026-12-08
+536,unfolding-kernel-consume-produce,math,2026-12-08
+537,unfolding-kernel-conservation,logic,2026-12-08
+538,unfolding-kernel-prefix,logic,2026-12-08
+539,unfolding-kernel-is-recursion-worth-its-engine,,2026-12-08
+540,unfolding-kernel-when-may-absence-support-a-conclusion,,2026-12-08
+541,unfolding-kernel-what-is-the-smallest-bootstrap-grammar,,2026-12-08
+542,unfolding-kernel-which-mechanisms-are-fixed,,2026-12-08
+543,verbs-and-phases-widest-scope,logic,2026-12-08
+544,verbs-and-phases-type-space,math,2026-12-08
+545,verbs-and-phases-phase-claim,logic,2026-12-08
+546,verbs-and-phases-profile,definition,2026-12-08
+547,verbs-and-phases-version-1,,2026-12-08
+548,verbs-and-phases-do-64-verbs-cover-enough-domains,,2026-12-08
+549,verbs-and-phases-which-further-families-deserve-a-letter,,2026-12-08
+550,verbs-and-phases-should-case-say-how-a-value-is-known,,2026-12-08
+551,W09,vector,2026-12-08
+552,E11,vector,2026-12-08
+553,d-002,decision,2026-12-08
+554,d-012,decision,2026-12-08
+555,d-013,decision,2026-12-08
+556,d-014,decision,2026-12-08
+557,d-015,decision,2026-12-08
+558,d-016,decision,2026-12-08
+559,d-017,decision,2026-12-08
+560,d-018,decision,2026-12-08
+561,d-019,decision,2026-12-08
+562,d-022,decision,2026-12-08
+563,d-023,decision,2026-12-08
+564,d-024,decision,2026-12-08
+565,d-025,decision,2026-12-08
+566,d-026,decision,2026-12-08
+567,d-028,decision,2026-12-08
+568,d-029,decision,2026-12-08
+569,d-030,decision,2026-12-08
+570,d-031,decision,2026-12-08
+571,d-033,decision,2026-12-08
+572,d-034,decision,2026-12-08
+573,d-035,decision,2026-12-08
+574,d-037,decision,2026-12-08
+575,d-020,decision,2026-12-08
+576,d-021,decision,2026-12-08
+577,d-039,decision,2026-12-08
+578,d-040,decision,2026-12-08
+579,d-041,decision,2026-12-08
+580,d-042,decision,2026-12-08
+581,d-044,decision,2026-12-08
+582,d-046,decision,2026-12-08
+583,d-047,decision,2026-12-08
+584,d-048,decision,2026-12-08
+585,d-049,decision,2026-12-08
+586,d-050,decision,2026-12-08
+587,d-051,decision,2026-12-08
+588,d-052,decision,2026-12-08
+589,d-053,decision,2026-12-08
+590,d-054,decision,2026-12-08
+591,d-055,decision,2026-12-08
+592,d-056,decision,2026-12-08
+593,d-036,decision,2026-12-08
+594,d-032,decision,2026-12-08
+595,d-057,decision,2026-12-08
+596,d-058,decision,2026-12-08
+597,d-060,decision,2026-12-08
+598,d-061,decision,2026-12-08
+599,d-062,decision,2026-12-08
+600,d-045,decision,2026-12-08
+601,d-063,decision,2026-12-08
+602,d-001,decision,2026-12-08
+603,d-004,decision,2026-12-08
+604,d-006,decision,2026-12-08
+605,d-007,decision,2026-12-08
+606,d-008,decision,2026-12-08
+607,d-009,decision,2026-12-08
+608,d-010,decision,2026-12-08
+609,d-003,decision,2026-12-08
+610,d-005,decision,2026-12-08
+611,d-059,decision,2026-12-08
+612,d-011,decision,2026-12-08
+613,d-027,decision,2026-12-08
+614,d-038,decision,2026-12-08
+615,d-043,decision,2026-12-08
+616,d-064,decision,2026-12-08
+617,d-065,decision,2026-12-08
+618,d-066,decision,2026-12-08
+619,d-067,decision,2026-12-08
+620,d-068,decision,2026-12-08
+621,d-069,decision,2026-12-08
+622,d-070,decision,2026-12-08
+623,term-distinction,term,2026-12-08
+624,term-carrier,term,2026-12-08
+625,term-crossing,term,2026-12-08
+626,term-calling,term,2026-12-08
+627,term-relation,term,2026-12-08
+628,term-stipulation,term,2026-12-08
+629,term-seed-hash,term,2026-12-08
+630,term-label-pack,term,2026-12-08
+631,term-axis,term,2026-12-08
+632,term-cell,term,2026-12-08
+633,term-phase,term,2026-12-08
+634,term-move,term,2026-12-08
+635,term-monoid,term,2026-12-08
+636,term-continuation,term,2026-12-08
+637,term-stem,term,2026-12-08
+638,term-table-root,term,2026-12-08
+639,term-verb,term,2026-12-08
+640,term-log,term,2026-12-08
+641,term-record,term,2026-12-08
+642,term-control-record,term,2026-12-08
+643,term-entry,term,2026-12-08
+644,term-fact,term,2026-12-08
+645,term-compound-group,term,2026-12-08
+646,term-position,term,2026-12-08
+647,term-path,term,2026-12-08
+648,term-lead-byte,term,2026-12-08
+649,term-role,term,2026-12-08
+650,term-register,term,2026-12-08
+651,term-context,term,2026-12-08
+652,term-batch,term,2026-12-08
+653,term-segment,term,2026-12-08
+654,term-seal,term,2026-12-08
+655,term-chain,term,2026-12-08
+656,term-genesis,term,2026-12-08
+657,term-refusal,term,2026-12-08
+658,term-log-root,term,2026-12-08
+659,term-grant,term,2026-12-08
+660,term-time-anchor,term,2026-12-08
+661,term-authority-clock,term,2026-12-08
+662,term-deference,term,2026-12-08
+663,term-reader,term,2026-12-08
+664,term-pack,term,2026-12-08
+665,term-step,term,2026-12-08
+666,v01c-control-records,format,2026-12-08
+667,v01c-bookkeeping-entries,format,2026-12-08
+668,v01c-lead-byte,format,2026-12-08
+669,v01c-header-source,rule,2026-12-08
+670,v01c-inheritance,rule,2026-12-08
+671,v01c-default-mask,rule,2026-12-08
+672,v01c-batches,rule,2026-12-08
+673,v01c-context-entry,format,2026-12-08
+674,v01c-context-ref,format,2026-12-08
+675,v01c-seal-chain,format,2026-12-08
+676,v01c-link-byte,format,2026-12-08
+677,v01c-extras-13-14,row,2026-12-08
+678,v01c-move-record,format,2026-12-08
+679,v01c-refs,format,2026-12-08
+680,v01c-register,rule,2026-12-08
+681,v01c-compound-groups,rule,2026-12-08
+682,v01c-stored-bits,rule,2026-12-08
+683,v01c-anchor-authority,rule,2026-12-08
+684,v01c-anchor-limits,rule,2026-12-08
+685,v01c-grant-amendment,rule,2026-12-08
+686,v01c-deference,rule,2026-12-08
+687,v01c-units-steps,rule,2026-12-08
+688,v01c-refusal-codes,row,2026-12-08
+689,v01c-round2-proposals,question,2026-12-08
+690,v01c-kernel-identities,rule,2026-12-08
+691,v01c-kernel-derivation,logic,2026-12-08
+692,v01c-kernel-births,rule,2026-12-08
+693,v01c-kernel-laws,law,2026-12-08
+694,v01c-kernel-links,rule,2026-12-08
+695,v01c-kernel-guards,rule,2026-12-08
+696,v01c-kernel-authority,rule,2026-12-08
+697,v01c-kernel-effects,rule,2026-12-08
+698,v01c-kernel-pipeline,logic,2026-12-08
+699,v01c-kernel-genesis,rule,2026-12-08
+700,W10,vector,2026-12-08
+701,W11,vector,2026-12-08
+702,E12,vector,2026-12-08
+703,E13,vector,2026-12-08
+704,E14,vector,2026-12-08
+705,K-G01,vector,2026-12-08
+706,K-G02,vector,2026-12-08
+707,K-G03,vector,2026-12-08
+708,K-G04,vector,2026-12-08
+709,K-B01,vector,2026-12-08
+710,K-B02,vector,2026-12-08
+711,K-N01,vector,2026-12-08
+712,K-T01,vector,2026-12-08
+713,K-T02,vector,2026-12-08
+714,K-T03,vector,2026-12-08
+715,K-T04,vector,2026-12-08
+716,K-T05,vector,2026-12-08
+717,K-T06,vector,2026-12-08
+718,K-T07,vector,2026-12-08
+719,K-D01,vector,2026-12-08
+720,K-P01,vector,2026-12-08
+721,K-P02,vector,2026-12-08
+722,K-P03,vector,2026-12-08
+723,K-H01,vector,2026-12-08
+724,K-H02,vector,2026-12-08
+725,K-E01,vector,2026-12-08
+726,K-E02,vector,2026-12-08
+727,K-R01,vector,2026-12-08
+728,K-X01,vector,2026-12-08
+729,KX-H01,vector,2026-12-08
+730,KX-H02,vector,2026-12-08
+731,KX-H03,vector,2026-12-08
+732,KA01,vector,2026-12-08
+733,KA02,vector,2026-12-08
+734,KA03,vector,2026-12-08
+735,KA04,vector,2026-12-08
+736,KG01,vector,2026-12-08
+737,KG02,vector,2026-12-08
+738,KG03,vector,2026-12-08
+739,KG04,vector,2026-12-08
+740,KG05,vector,2026-12-08
+741,KD01,vector,2026-12-08
+742,KC01,vector,2026-12-08
+743,KB01,vector,2026-12-08
+744,KB02,vector,2026-12-08
+745,W12,vector,2026-12-08
+746,v01c-birth-kinds,format,2026-12-08
+747,v01c-native-kernel,rule,2026-12-08
+748,v01c-kernel-bridge,rule,2026-12-08
+749,v01c-late-birth,rule,2026-12-08
+750,v01c-views,rule,2026-12-08
+751,v01c-label-pack,format,2026-12-08
