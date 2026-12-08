@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/stream-kernel", "crates/stream-log", "crates/stream-books", "crates/stream-codec", "crates/stream-cli", "crates/stream-wasm"]
+members = ["crates/stream-kernel", "crates/stream-log", "crates/stream-books", "crates/stream-codec", "crates/stream-cli", "crates/stream-wasm", "crates/stream-v01c"]
 
 [workspace.package]
 version = "0.1.0"
