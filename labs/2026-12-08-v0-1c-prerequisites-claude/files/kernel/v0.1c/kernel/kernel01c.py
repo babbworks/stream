@@ -65,6 +65,8 @@ class Item:
     state: str = "live"
     link: str = None
     target: int = None
+    anchor: int = None        # a time anchor: the time it set
+    grant: int = None         # a time anchor: the grant it was made under, if any
 
 
 class Kernel:
@@ -350,10 +352,43 @@ class Kernel:
             self.members["auth"].setdefault(r, {})[self.log] = 1
         self.items[pos] = Item(pos, 0, "instant", rec, rec, fact, {}, kind="genesis")
 
+    @staticmethod
+    def _cited(fact):
+        """The position a fact continues: the entry a move record cites (its fact 0, section 2.11), else
+        its cites link."""
+        if "move" in fact:
+            return int(fact["cites"].split(".")[0])
+        return next((int(l["path"].split(".")[0]) for l in fact.get("links", []) if l["kind"] == "cites"), None)
+
+    # implements: v01c-anchor-reversal
+    def _reverse_anchor(self, pos, fact, rec, actor, prop, cited):
+        """mu on a time anchor (section 6): the clock returns to the previous live anchor. Only a time
+        anchor can be continued; any other move or citation of a bookkeeping entry is refused."""
+        if fact["c"] & 1 and cited is None:
+            raise Refusal(600, "an undo cites the entry it undoes")
+        t = self.items.get(cited)
+        if t is None or t.kind == "genesis":
+            raise Refusal(600, "cites: no such entry")
+        if prop != TIME or t.anchor is None or fact["c"] ^ t.c != 1:
+            raise Refusal(601, "of bookkeeping entries, only a time anchor can be continued, and only by undoing it")
+        if t.state != "live":
+            raise Refusal(602, "the anchor is already undone")
+        granter = next((g["granter"] for g in self.grants if g["pos"] == t.grant), None)
+        if not (self._root(actor) or (granter is not None and actor == granter)):
+            raise Refusal(705, "only a root or the granter of the anchor's grant may reverse it")
+        t.state = "undone"
+        live = [i for i in self.items.values() if i.anchor is not None and i.state == "live"]
+        self.time = max(live, key=lambda i: i.pos).anchor if live else None
+        self.items[pos] = Item(pos, fact["c"], fact["phase"], actor, rec, fact, {}, kind="bookkeeping",
+                               link="undo", target=t.pos)
+
     def _bookkeeping(self, pos, fact, x):
         rec, actor = self._actor(fact, x, {})
         prop = fact["slots"]["k"]["reg"]
         m = fact["slots"].get("m", {})
+        cited = self._cited(fact)
+        if fact["c"] & 1 or cited is not None:
+            return self._reverse_anchor(pos, fact, rec, actor, prop, cited)
         if prop == ISSUER:
             if not self._root(actor):
                 raise Refusal(705, "only a root may declare an issuer")
@@ -372,6 +407,7 @@ class Kernel:
             if "int" not in m:
                 raise Refusal(102, "time anchor not readable")
             t = m["int"]
+            g = None
             if self.time is not None and t < self.time:
                 raise Refusal(203, "time anchor goes backwards")
             if not self._root(actor):
@@ -384,6 +420,9 @@ class Kernel:
                 if g is not None and g["uses"] is not None:
                     g["uses"] -= 1
             self.time = t
+            self.items[pos] = Item(pos, fact["c"], fact["phase"], actor, rec, fact, {}, kind="bookkeeping",
+                                   anchor=t, grant=g["pos"] if g is not None else None)
+            return
         self.items[pos] = Item(pos, fact["c"], fact["phase"], actor, rec, fact, {}, kind="bookkeeping")
 
     def _amend(self, pos, fact, x):
@@ -444,7 +483,7 @@ class Kernel:
         births = {}
         rec, actor = self._actor(fact, x, births)
         links = fact.get("links", [])
-        cites = next((int(l["path"].split(".")[0]) for l in links if l["kind"] == "cites"), None)
+        cites = self._cited(fact)                 # a move record's citation or a cites link (d-070, 13.5)
 
         # identities and births (13.3) --------------------------------------
         slots = {}

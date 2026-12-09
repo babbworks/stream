@@ -36,8 +36,8 @@ class ElementTests(RepoCase):
 class RealIndexTests(unittest.TestCase):
     def test_the_stream_index_is_complete_and_current(self):
         found = elements.collect(Repo(ROOT))
-        self.assertEqual(len(found), 150)
-        self.assertEqual(sum(e["kind"] == "question" for e in found), 46)
+        self.assertEqual(len(found), 151)
+        self.assertEqual(sum(e["kind"] == "question" for e in found), 47)
         self.assertEqual(found, registers.read(ROOT / "design/register/elements.csv"))
 
 

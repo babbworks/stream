@@ -14,7 +14,7 @@ import v01b_bridge as b  # noqa: E402
 
 FILES = [(s, s.stem) for s in b.SOURCES] + [(HERE / "vectors" / n, n) for n in
                                             ("kernel-v0.1c-anchors.jsonl", "kernel-v0.1c-step2.jsonl",
-                                             "kernel-v0.1c-step3.jsonl", "kernel-v0.1c-coverage.jsonl")]
+                                             "kernel-v0.1c-step3.jsonl", "kernel-v0.1c-coverage.jsonl", "kernel-v0.1c-moves.jsonl")]
 
 
 class Native(unittest.TestCase):
@@ -31,7 +31,7 @@ class Native(unittest.TestCase):
                         problems += b.native_state_problems(vec, wr, k)
                     self.assertEqual(problems, [])
                     n += 1
-        self.assertEqual(n, 49)
+        self.assertEqual(n, 52)
 
 
 if __name__ == "__main__":

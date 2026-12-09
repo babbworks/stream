@@ -2,7 +2,7 @@
 
     python3 -I kernel/v0.1c/bridge/export_native.py
 
-Writes kernel/v0.1c/vectors/native-v0.1c.jsonl: one line per kernel vector (the 49 run by
+Writes kernel/v0.1c/vectors/native-v0.1c.jsonl: one line per kernel vector (the 52 run by
 tests/test_kernel_native.py), with the exact log bytes the native kernel reads, the policy packs
 it may resolve, and what the reference kernel (kernel01c) decided: each verdict (accepted, code,
 warnings) and its whole end state, by Register index, in whole steps. Another kernel conforms when,
@@ -21,7 +21,7 @@ import v01b_bridge as b  # noqa: E402
 OUT = HERE / "vectors" / "native-v0.1c.jsonl"
 FILES = [(s, s.stem) for s in b.SOURCES] + [(HERE / "vectors" / n, n) for n in
                                             ("kernel-v0.1c-anchors.jsonl", "kernel-v0.1c-step2.jsonl",
-                                             "kernel-v0.1c-step3.jsonl", "kernel-v0.1c-coverage.jsonl")]
+                                             "kernel-v0.1c-step3.jsonl", "kernel-v0.1c-coverage.jsonl", "kernel-v0.1c-moves.jsonl")]
 
 
 def act(a):

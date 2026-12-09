@@ -83,6 +83,7 @@ class Writer:
         self.pos = 0
         self.contexts = []        # (relation, unit) of each context in the segment, for lines that name one
         self.open_batch = False
+        self.unit_at = {}         # v0.1b line -> the unit of its transfer, for move records that carry an amount
 
     def ref(self, name, role, fi, pending, default):
         """An identity ref for a name: a Register index if known, else a birth that states its kind (P11)."""
@@ -159,6 +160,18 @@ class Writer:
             else:
                 mv = {"str": m} if isinstance(m, str) else {"int": m}
             return {"entry": [{"context": n, "carry": {"m": mv}}]}, pending
+        if "move" in f:                               # a move record: {"move": ["mu"|"nu"|"sigma", ...], "cites": line}
+            fact = {"move": list(f["move"]), "cites": self.pos + 1 - self.v1_to_v1c(f["cites"])}
+            if "m" in f:                              # a value that differs from the cited entry's, in its unit
+                unit = self.unit_at[f["cites"]]
+                if places(f["m"]) > self.steps[unit]:
+                    raise Unencodable(412, f"{f['m']} is finer than the step of {unit}")
+                fact["carry"] = {"m": {"steps": int(Decimal(f["m"]).scaleb(self.steps[unit]))}}
+            extras = {k: self.ref(f[k], k, 0, pending, "principal") for k in ("rec", "for", "src") if k in f}
+            extras.update({k: f[k] for k in ("reason", "adjust") if k in f})
+            if extras:
+                fact["extras"] = extras
+            return {"entry": [fact]}, pending
         st = f.get("stored") or {"F": 1 if "src" in f else 0, "S": 0, "O": 0}
         rel = f["R"]
         c = 64 * st["F"] + 32 * st["S"] + 16 * f["M"] + 8 * st["O"] + 2 * REL.index(rel) + f["D"]
@@ -198,7 +211,7 @@ class Writer:
             m = body["m"]
             if rel == "to":
                 unit = names.canonical(body["k"], "unit")
-                self.last_unit = unit
+                self.last_unit = self.line_unit = unit
                 if unit not in self.steps:
                     self.steps[unit] = places(m)
                     extras["step"] = self.steps[unit]
@@ -262,6 +275,7 @@ class Writer:
             self.open_batch = f["batch"] == "open"
             return None
         try:
+            self.line_unit = None
             item, pending = self.entry(f)
             trial = self.items + [item]
             tail = [{"control": "close"}] if self.open_batch else []
@@ -273,6 +287,7 @@ class Writer:
         self.items = trial
         self.pos += 1
         self.posmap[v1pos] = self.pos
+        self.unit_at[v1pos] = self.line_unit
         for name, path in pending.items():
             self.paths[name] = path
             self.labels[path] = name
@@ -531,6 +546,8 @@ def native_state_problems(vec, wr, k):
             have = k.balance(b, u, store) if b is not None and u is not None else Decimal(0)
             if have != Decimal(want):
                 out.append(f"{part} {key}: expected {want}, got {have}")
+    if "time" in st and k.time != st["time"]:
+        out.append(f"time: expected {st['time']}, got {k.time}")
     for key, want in st.get("reserved", {}).items():
         book, unit = key.rsplit("/", 1)
         b, u = r(book, "book"), r(unit, "unit")
