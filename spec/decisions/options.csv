@@ -185,3 +185,7 @@ d-090,a,2026-12-08,selected,potential,"Kernel property issuer, seed item 12, set
 d-090,b,2026-12-08,set-aside,potential,Only outside books issue,review pack G2,Not chosen by the owner
 d-091,a,2026-12-08,selected,potential,"GENESIS as a compound entry: each further fact births a principal into the log, and each is a root",review pack G3,
 d-091,b,2026-12-08,set-aside,potential,A list of births in the genesis extra,review pack G3,Not chosen by the owner
+d-092,a,2026-12-08,selected,supported,"The Reader marks them when it builds a view, from the reversed anchors and the entries whose authority depended on the clock",spec 6; KM03,
+d-092,b,2026-12-08,set-aside,possible,The kernel re-checks every later entry at the reversal and keeps a list of unsupported entries,spec 6,Not chosen by the owner: the Reader does it; the kernel stays simpler
+d-093,a,2026-12-08,proposed,potential,"No: a bind or a pin is a seal. Once written it stands; a correction is a later bind or pin, so a counterparty can rely on it",owner's reading 2026-12-08; current kernels (601),
+d-093,b,2026-12-08,proposed,possible,"Yes, by mu, with a rule for the later entries that depended on the pack or the pin",,
