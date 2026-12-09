@@ -1401,3 +1401,17 @@ number,id,kind,first_seen
 1400,native-v0.1c:kernel-v0.1c-coverage.jsonl#KV02,vector,2026-12-08
 1401,kernel-v0.1c-coverage.jsonl#KV02,vector,2026-12-08
 1402,v01c-native-fixtures,rule,2026-12-08
+1403,bookkeeping-continuations,,2026-12-09
+1404,kernel-v0.1c-moves:KM01,vector,2026-12-09
+1405,KM01,vector,2026-12-09
+1406,kernel-v0.1c-moves:KM02,vector,2026-12-09
+1407,KM02,vector,2026-12-09
+1408,kernel-v0.1c-moves:KM03,vector,2026-12-09
+1409,KM03,vector,2026-12-09
+1410,native-v0.1c:kernel-v0.1c-moves.jsonl#KM01,vector,2026-12-09
+1411,kernel-v0.1c-moves.jsonl#KM01,vector,2026-12-09
+1412,native-v0.1c:kernel-v0.1c-moves.jsonl#KM02,vector,2026-12-09
+1413,kernel-v0.1c-moves.jsonl#KM02,vector,2026-12-09
+1414,native-v0.1c:kernel-v0.1c-moves.jsonl#KM03,vector,2026-12-09
+1415,kernel-v0.1c-moves.jsonl#KM03,vector,2026-12-09
+1416,v01c-anchor-reversal,rule,2026-12-09

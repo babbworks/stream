@@ -5,7 +5,7 @@
 //! are whole steps. Guards and effects run in the reference kernel's order with its codes; a refused
 //! single-fact entry keeps whatever the reference kernel would have kept, and compound entries and
 //! all-or-nothing batches run on a copy.
-// implements: v01c-native-kernel v01c-kernel-identities v01c-kernel-derivation v01c-kernel-births v01c-kernel-laws v01c-kernel-links v01c-kernel-guards v01c-kernel-authority v01c-kernel-effects v01c-kernel-pipeline v01c-kernel-genesis v01c-anchor-authority v01c-anchor-limits v01c-grant-amendment v01c-deference v01c-batches v01c-bookkeeping-entries v01c-grant-unit v01c-issuer v01c-several-roots
+// implements: v01c-native-kernel v01c-kernel-identities v01c-kernel-derivation v01c-kernel-births v01c-kernel-laws v01c-kernel-links v01c-kernel-guards v01c-kernel-authority v01c-kernel-effects v01c-kernel-pipeline v01c-kernel-genesis v01c-anchor-authority v01c-anchor-limits v01c-grant-amendment v01c-deference v01c-batches v01c-bookkeeping-entries v01c-grant-unit v01c-issuer v01c-several-roots v01c-anchor-reversal v01c-move-record
 
 use crate::wire::{self, Act, Entry, Fact, Ident, Item as WireItem, LinkKind, Phase, Register, Valid, Value, WireError};
 use std::collections::{BTreeMap, BTreeSet, HashMap};
@@ -146,11 +146,15 @@ pub struct Item {
     pub state: &'static str,
     pub link: Option<LinkState>,
     pub target: Option<u64>,
+    /// A time anchor: the time it set.
+    pub anchor: Option<i64>,
+    /// A time anchor: the grant it was made under, if any.
+    pub grant: Option<u64>,
 }
 
 impl Item {
     fn new(pos: u64, c: u8, phase: Phase, actor: u64, rec: u64, fact: &Fact, slots: BTreeMap<char, u64>, kind: ItemKind) -> Item {
-        Item { pos, c, phase, actor, rec, fact: fact.clone(), slots, kind, state: "live", link: None, target: None }
+        Item { pos, c, phase, actor, rec, fact: fact.clone(), slots, kind, state: "live", link: None, target: None, anchor: None, grant: None }
     }
     fn slot(&self, r: char) -> u64 {
         self.slots.get(&r).copied().unwrap_or(NONE)
@@ -681,11 +685,54 @@ impl Kernel {
         Ok(())
     }
 
+    /// The position a fact continues: the entry a move record cites (its fact 0, section 2.11), else its
+    /// cites link.
+    fn cited(pos: u64, f: &Fact) -> Option<u64> {
+        if let Some((_, back)) = f.moves {
+            return Some(pos - back);
+        }
+        f.links.iter().find(|l| l.kind == LinkKind::Cites).map(|l| l.pos)
+    }
+
+    /// mu on a time anchor (section 6): the clock returns to the previous live anchor. Only a time anchor
+    /// can be continued; any other move or citation of a bookkeeping entry is refused.
+    fn reverse_anchor(&mut self, pos: u64, f: &Fact, rec: u64, actor: u64, prop: u64, cited: Option<u64>) -> Result<(), Refusal> {
+        let cited = match cited {
+            None => return no(600, "an undo cites the entry it undoes"),
+            Some(c) => c,
+        };
+        let t = match self.items.get(&cited) {
+            Some(t) if t.kind != ItemKind::Genesis => t.clone(),
+            _ => return no(600, "cites: no such entry"),
+        };
+        if prop != TIME || t.anchor.is_none() || f.c ^ t.c != 1 {
+            return no(601, "of bookkeeping entries, only a time anchor can be continued, and only by undoing it");
+        }
+        if t.state != "live" {
+            return no(602, "the anchor is already undone");
+        }
+        let granter = t.grant.and_then(|gp| self.grants.iter().find(|g| g.pos == gp)).map(|g| g.granter);
+        if !(self.root(actor) || granter == Some(actor)) {
+            return no(705, "only a root or the granter of the anchor's grant may reverse it");
+        }
+        self.items.get_mut(&cited).expect("present").state = "undone";
+        self.time = self.items.values().filter(|i| i.anchor.is_some() && i.state == "live").max_by_key(|i| i.pos).and_then(|i| i.anchor);
+        let mut it = Item::new(pos, f.c, f.phase, actor, rec, f, BTreeMap::new(), ItemKind::Bookkeeping);
+        it.link = Some(LinkState::Undo);
+        it.target = Some(t.pos);
+        self.items.insert(pos, it);
+        Ok(())
+    }
+
     fn bookkeeping(&mut self, pos: u64, f: &Fact) -> Result<(), Refusal> {
         let (rec, actor) = self.actor(f, &mut Births::new())?;
         let prop = id_of(f.slots.get(&'k'));
         let m = f.slots.get(&'m');
         let none = Births::new();
+        let cited = Self::cited(pos, f);
+        if f.c & 1 == 1 || cited.is_some() {
+            return self.reverse_anchor(pos, f, rec, actor, prop, cited);
+        }
         if prop == ISSUER {
             if !self.root(actor) {
                 return no(705, "only a root may declare an issuer");
@@ -721,6 +768,7 @@ impl Kernel {
             if self.time.map_or(false, |now| t < now) {
                 return no(203, "time anchor goes backwards");
             }
+            let mut used = None;
             if !self.root(actor) {
                 if self.holds(actor, self.log, &[Act::ANCHOR], Some((LimitUnit::Time, 0)), &none, true)?.0 != Hold::Ok {
                     return no(705, "no authority to anchor time in this log");
@@ -731,12 +779,18 @@ impl Kernel {
                     return no(715, "the anchor advances the clock past its grant's limit");
                 }
                 if let Some(gi) = g {
+                    used = Some(self.grants[gi].pos);
                     if let Some(u) = self.grants[gi].uses.as_mut() {
                         *u -= 1;
                     }
                 }
             }
             self.time = Some(t);
+            let mut it = Item::new(pos, f.c, f.phase, actor, rec, f, BTreeMap::new(), ItemKind::Bookkeeping);
+            it.anchor = Some(t);
+            it.grant = used;
+            self.items.insert(pos, it);
+            return Ok(());
         }
         self.items.insert(pos, Item::new(pos, f.c, f.phase, actor, rec, f, BTreeMap::new(), ItemKind::Bookkeeping));
         Ok(())
@@ -831,7 +885,7 @@ impl Kernel {
         let mut births = Births::new();
         let (rec, actor) = self.actor(f, &mut births)?;
         let links = &f.links;
-        let cites = links.iter().find(|l| l.kind == LinkKind::Cites).map(|l| l.pos);
+        let cites = Self::cited(pos, f); // a move record's citation or a cites link (d-070, 13.5)
 
         // identities and births (13.3) ------------------------------------------
         let mut slots: BTreeMap<char, u64> = BTreeMap::new();

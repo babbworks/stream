@@ -116,5 +116,5 @@ fn every_fixture_matches_the_reference_kernel() {
         count += 1;
     }
     assert!(failures.is_empty(), "{} of {count} fixtures differ:\n{}", failures.len(), failures.join("\n"));
-    assert_eq!(count, 49);
+    assert_eq!(count, 52);
 }

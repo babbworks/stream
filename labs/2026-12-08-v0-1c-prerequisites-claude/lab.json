@@ -87,6 +87,11 @@
       "auto": true
     },
     {
+      "ref": "file:design/register/elements.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:design/registers/stream-concordance.ods",
       "how": "changes",
       "auto": true
@@ -108,6 +113,16 @@
     },
     {
       "ref": "file:design/review/2026-12-08-v0.1c-round2.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/stream/persistent-questions.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/tests/test_elements.py",
       "how": "changes",
       "auto": true
     },
@@ -208,6 +223,11 @@
     },
     {
       "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-coverage.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-moves.jsonl",
       "how": "changes",
       "auto": true
     },

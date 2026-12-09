@@ -703,11 +703,14 @@ lab,ref,how
 2026-12-08-v0-1c-prerequisites-claude,file:design/inventory.json,changes
 2026-12-08-v0-1c-prerequisites-claude,file:design/register/concordance-ambiguous.txt,changes
 2026-12-08-v0-1c-prerequisites-claude,file:design/register/concordance-ids.csv,changes
+2026-12-08-v0-1c-prerequisites-claude,file:design/register/elements.csv,changes
 2026-12-08-v0-1c-prerequisites-claude,file:design/registers/stream-concordance.ods,changes
 2026-12-08-v0-1c-prerequisites-claude,file:design/registers/stream-concordance.xlsx,changes
 2026-12-08-v0-1c-prerequisites-claude,file:design/registers/stream-implementations.ods,changes
 2026-12-08-v0-1c-prerequisites-claude,file:design/registers/stream-implementations.xlsx,changes
 2026-12-08-v0-1c-prerequisites-claude,file:design/review/2026-12-08-v0.1c-round2.md,changes
+2026-12-08-v0-1c-prerequisites-claude,file:design/stream/persistent-questions.md,changes
+2026-12-08-v0-1c-prerequisites-claude,file:design/tests/test_elements.py,changes
 2026-12-08-v0-1c-prerequisites-claude,file:design/tools/concordance.py,changes
 2026-12-08-v0-1c-prerequisites-claude,file:docs/creation/HANDOVER-2026-12-08.md,changes
 2026-12-08-v0-1c-prerequisites-claude,file:docs/wire/byte-walkthrough.md,changes
@@ -728,6 +731,7 @@ lab,ref,how
 2026-12-08-v0-1c-prerequisites-claude,file:kernel/v0.1c/vectors/kernel-v0.1b-in-v0.1c.jsonl,changes
 2026-12-08-v0-1c-prerequisites-claude,file:kernel/v0.1c/vectors/kernel-v0.1c-anchors.jsonl,changes
 2026-12-08-v0-1c-prerequisites-claude,file:kernel/v0.1c/vectors/kernel-v0.1c-coverage.jsonl,changes
+2026-12-08-v0-1c-prerequisites-claude,file:kernel/v0.1c/vectors/kernel-v0.1c-moves.jsonl,changes
 2026-12-08-v0-1c-prerequisites-claude,file:kernel/v0.1c/vectors/kernel-v0.1c-step2.jsonl,changes
 2026-12-08-v0-1c-prerequisites-claude,file:kernel/v0.1c/vectors/kernel-v0.1c-step3.jsonl,changes
 2026-12-08-v0-1c-prerequisites-claude,file:kernel/v0.1c/vectors/native-v0.1c.jsonl,changes

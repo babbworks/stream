@@ -80,3 +80,8 @@ Byte savings are shown in trial. Tokens, parse cost, human review and recovery f
 {: #what-does-a-record-establish-about-the-world data-state="open" data-from="people-and-agents-distinctions"}
 
 Acceptance shows that an entry met the rules, not that it is true. Which claims need witnesses, signatures or confirmation by another party, and how disagreement is kept visible, bear on everything built above the log.
+
+#### Which bookkeeping entries can be continued?
+{: #bookkeeping-continuations data-state="open" data-from="v01c-anchor-reversal v01c-bookkeeping-entries v01c-move-record"}
+
+Section 6 of v0.1c lets a root or the anchor grant's granter reverse a wrong time anchor with a move record (μ). It says nothing about the other bookkeeping entries (pack binds, peer pins, issuer declarations), or about ν or a `cites` link on any of them. Proposed default (Claude, 2026-12-09), as the two kernels now behave: only μ alone on a live time anchor is a continuation, and every other move or citation of a bookkeeping entry is refused (601). An issuer is already withdrawn by a declaration with value 0. A pack bind or peer pin would need its own reversal rule, because entries after it may depend on it. A second open point is that the kernel does not yet mark the entries after a reversed anchor as **unsupported**; views must do that, as section 6 describes.
