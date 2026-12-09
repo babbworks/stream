@@ -1415,3 +1415,5 @@ number,id,kind,first_seen
 1414,native-v0.1c:kernel-v0.1c-moves.jsonl#KM03,vector,2026-12-09
 1415,kernel-v0.1c-moves.jsonl#KM03,vector,2026-12-09
 1416,v01c-anchor-reversal,rule,2026-12-09
+1417,d-092,decision,2026-12-09
+1418,d-093,decision,2026-12-09

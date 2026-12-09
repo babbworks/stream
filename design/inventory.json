@@ -284,7 +284,7 @@
     },
     {
       "path": "docs/creation/HANDOVER-2026-12-08.md",
-      "sha256": "b5c073e4aaa71d6cb9b841c5c359b60181a1516062cdba02a384de6b02d66597",
+      "sha256": "5a3422a4022e5af1dc9c3c41896afed89c1656814272fdef9636252bcbbb6239",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -13195,14 +13195,14 @@
     },
     {
       "path": "spec/decisions/decisions.csv",
-      "sha256": "ab071c18a5b1b88f0eff3532aa38bd2fe09374878e805bc474ca0767247f8826",
+      "sha256": "299a835e88d454272cd40dc470f3e5bfdb970081ac129bc4fa4be2c2b8b6eb41",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "spec/decisions/options.csv",
-      "sha256": "8a1a3940df40d76c615f2581d9e63699224e1e876b7150d32dee855d5598ee62",
+      "sha256": "a08da6fb6ad2db0303bbe70c15e81601718d7be9cd5ae8352476b11bee2a9d44",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -13306,7 +13306,7 @@
     },
     {
       "path": "spec/versions/v0.1c.md",
-      "sha256": "c7218ce4b06bc75566f37ef179d3c4133e729be6bfc6da7cacf17157937e1b70",
+      "sha256": "d3a8de3584b4440d8cb1784e9567416e962dc199e2af188dc7261c721e281ce1",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
