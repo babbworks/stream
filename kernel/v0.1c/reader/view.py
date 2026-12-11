@@ -19,7 +19,6 @@ import argparse
 import hashlib
 import json
 import sys
-from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -44,18 +43,23 @@ def make_pack(labels, steps=None):
     return doc, hashlib.sha256(raw).hexdigest()
 
 
+def format_scaled_integer(value, places):
+    """Format whole steps exactly without Decimal context rounding."""
+    sign = "-" if value < 0 else ""
+    digits = str(abs(value))
+    if places == 0:
+        return sign + digits
+    digits = digits.zfill(places + 1)
+    return sign + digits[:-places] + "." + digits[-places:]
+
+
 class View:
     def __init__(self, data, labels=None):
         self.items, self.entries, self.register = w.read_log(data)
         self.labels = labels or {}
         self.verbs = json.loads(SEED_LABELS.read_text(encoding="utf-8"))["verbs"] if SEED_LABELS.exists() else {}
         self.steps = {}
-        for e in self.entries:
-            for f in e["facts"]:
-                x = f.get("extras", {})
-                u = x.get("unit") or f["slots"].get("k")
-                if "step" in x and isinstance(u, dict):
-                    self.steps[u["reg"]] = x["step"]
+        self.step_origins = {}
 
     def name(self, x):
         if not isinstance(x, dict):
@@ -75,15 +79,15 @@ class View:
             return "[" + ", ".join(str(a) for a in v) + "]"
         if isinstance(v, dict) and "steps" in v:
             u = fact["slots"].get("k") if rel == "to" else fact.get("extras", {}).get("unit")
-            places = self.steps.get(u.get("reg") if isinstance(u, dict) else None, 0)
-            return format(Decimal(v["steps"]).scaleb(-places), "f")
+            places = self.steps.get(u.get("reg") if isinstance(u, dict) else None)
+            return format_scaled_integer(v["steps"], places) if places is not None else f"{v['steps']} steps (precision unavailable)"
         if isinstance(v, dict) and ("id" in v or "reg" in v):
             return self.name(v)
         for k in ("str", "int"):
             if isinstance(v, dict) and k in v:
                 return json.dumps(v[k])
         if isinstance(v, dict) and "dec" in v:
-            return format(Decimal(v["dec"]).scaleb(-v["scale"]), "f")
+            return format_scaled_integer(v["dec"], v["scale"])
         if isinstance(v, dict) and "hash" in v:
             return "sha256:" + v["hash"][:12] + "…"
         return json.dumps(v)
@@ -96,6 +100,12 @@ class View:
         for r in "sokm":
             if r in fact["slots"]:
                 rec[r] = self.value(fact, r, fact["slots"][r])
+        measure = fact["slots"].get("m")
+        if isinstance(measure, dict) and "steps" in measure:
+            unit = fact["slots"].get("k") if w.rel_of(c) == "to" else fact.get("extras", {}).get("unit")
+            reg = unit.get("reg") if isinstance(unit, dict) else None
+            rec["quantity"] = {"steps": str(measure["steps"]), "unit_register": reg,
+                               "decimal_places": self.steps.get(reg), "step_source_position": self.step_origins.get(reg)}
         x = fact.get("extras", {})
         for k in ("rec", "for", "src"):
             if k in x:
@@ -115,7 +125,10 @@ class View:
             rec["extras"] = other
         return rec
 
-    def records(self, verdicts=None):
+    def records(self, verdicts=None, assessments=None, step_verdicts=None):
+        self.steps = {}
+        self.step_origins = {}
+        step_verdicts = step_verdicts if step_verdicts is not None else verdicts
         by_pos = {e["pos"]: e for e in self.entries}
         out = []
         for it in self.items:
@@ -130,8 +143,18 @@ class View:
                 out.append(r)
                 continue
             e = by_pos[it["entry"]]
+            accepted = step_verdicts.get(e["pos"]) if step_verdicts else None
             for f in e["facts"]:
+                if accepted and accepted.accepted:
+                    extra = f.get("extras", {})
+                    unit = extra.get("unit") or f["slots"].get("k")
+                    if "step" in extra and isinstance(unit, dict) and "reg" in unit:
+                        self.steps[unit["reg"]] = extra["step"]
+                        self.step_origins[unit["reg"]] = e["pos"]
                 r = self.fact_record(e["pos"], f)
+                if assessments and e["pos"] in assessments and f is e["facts"][0]:
+                    r["support"] = "unsupported"
+                    r["support_details"] = assessments[e["pos"]]
                 if verdicts and e["pos"] in verdicts and f is e["facts"][0]:
                     v = verdicts[e["pos"]]
                     r["verdict"] = "accepted" if v.accepted else f"refused {v.code}"
@@ -140,9 +163,9 @@ class View:
                 out.append(r)
         return out
 
-    def text(self, verdicts=None):
+    def text(self, verdicts=None, assessments=None, step_verdicts=None):
         lines = []
-        for r in self.records(verdicts):
+        for r in self.records(verdicts, assessments, step_verdicts):
             if "control" in r:
                 extra = " ".join(f"{k}={v}" for k, v in r.items() if k != "control")
                 lines.append(f"     · {r['control']}" + (f"  {extra}" if extra else ""))
@@ -157,6 +180,8 @@ class View:
                 tail.append("(" + "; ".join(r["links"]) + ")")
             if "extras" in r:
                 tail.append(json.dumps(r["extras"], ensure_ascii=False))
+            if "support" in r:
+                tail.append("unsupported " + json.dumps(r["support_details"], ensure_ascii=False))
             if "verdict" in r:
                 tail.append("-> " + r["verdict"] + (f" warn {r['warnings']}" if r.get("warnings") else ""))
             lines.append(f"{head} {body}" + ("   " + "  ".join(tail) if tail else ""))

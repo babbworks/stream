@@ -1,0 +1,14 @@
+question_id,question,branch,status
+FVM-Q01,"Can each focus family be represented as an identity with a stable kind/class, or is it sometimes only a value/property?",Cross-cutting,Open
+FVM-Q02,"For each relation, which operand role can the selected focus occupy without selecting a second user-authored focus?",Cross-cutting,Open
+FVM-Q03,"Which verb labels correspond to genuine position-level kernel distinctions, and which are only mnemonic labels?",Position semantics,Open
+FVM-Q04,"Which phase forms are meaningful for this focus and relation: instant, begin, sample, or end; and when does M mark a pending item?",Phase,Open
+FVM-Q05,"When does a focus need a source principal, a separate actor, or an explicit for grant?",Authority / evidence,Open
+FVM-Q06,"How should a focus establish record-class versus resource-class, given that S is derived and class is fixed at birth?",Identity / class,Open
+FVM-Q07,"When is a selected account/book a legitimate to endpoint, and what unit, step, issuer, and authority facts are required?",Effects / quantities,Open
+FVM-Q08,"Can a machine or service be a principal for may, or should it only be the governed target?",Authority / agency,Open
+FVM-Q09,"How do label identity, asserted property/value, and commentary remain distinct for documents and claims?",Representation,Open
+FVM-Q10,"How should time horizons and activity intervals map to phase, anchors, valid windows, horizon metadata, and ordinary facts?",Time,Open
+FVM-Q11,"For D=1 and continuations, how can the interface show that a selected focus must match an existing live subject and cited position?",Continuation,Open
+FVM-Q12,"Which candidate combinations should be rejected, hidden, or shown as unsupported, and which need profile-level rules beyond kernel acceptance?",Reader / profiles,Open
+FVM-Q13,"How does a use-limited grant interact with `under`, target authority, and log-write authority when different grants cover each?",Authority / evidence,Open

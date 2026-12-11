@@ -1,0 +1,120 @@
+{
+  "archetypes": [
+    {
+      "candidate_form": "If this is a measured transfer: `to`, `s=source book`, `o=sink book`, `k=declared unit`, `m=q>0`; source −q, sink +q. Unit may be resource or record class as the profile states. Use `outside` for a true external boundary only when that is the domain meaning.",
+      "code": "0000",
+      "evidence_and_display": "Source observation, sink/receipt or loss evidence, measurement and boundary definition. Show **“Source → sink: q unit”** and the profile label/code.",
+      "name": "Source to Sink",
+      "status_and_fixtures": "Proposed Reader fixture `FL-0000`; no archetype-specific vector. Generic `to` behavior exists. Open if “sink” is a loss, expense, or merely a receiving book; do not decide from the name."
+    },
+    {
+      "candidate_form": "Two distinct cases: containment uses `in` (`s=member/child`, `o=containing boundary`, no quantity balance); allocation uses `to` (`s=allocating book`, `o=child book`, `k=declared unit`, `m=q`, source −q/destination +q). Do not show one as the other.",
+      "code": "0001",
+      "evidence_and_display": "Membership/authority record for containment; allocation instruction and amount/unit for quantity allocation. Show **“Child belongs to parent”** or **“Parent allocated q unit to child”** according to the explicit profile variant.",
+      "name": "Parent to Child",
+      "status_and_fixtures": "`FL-0001-MEMBERSHIP` and `FL-0001-ALLOCATION` proposed Reader fixtures; no archetype-specific vectors. **Open:** source table combines hierarchy and allocation; profile must select a variant or Reader says **“Unmapped: relation unclear.”**"
+    },
+    {
+      "candidate_form": "No direct v0.1c `may` mapping: `may` is authority, not debt. A profile may represent an obligation as an attributed `is` claim with explicit obligation kind, parties, amount/unit, due terms and evidence; actual payment is a separate `to` fact. No balance transfer at obligation creation absent a posting.",
+      "code": "0010",
+      "evidence_and_display": "Executed agreement, accepted obligation, due terms, party identities, currency/step, and later settlement receipt. Show **“Obligation asserted: debtor → creditor, q unit due …”** only if a profile defines that `is` schema; otherwise **“Unmapped: obligation semantics not configured.”**",
+      "name": "Debtor to Creditor",
+      "status_and_fixtures": "`FL-0010-OBLIGATION` proposed fixture; no current vector. **Open:** v0.1c has no built-in obligation type or due-date semantics. Never label an authority grant as a debt."
+    },
+    {
+      "candidate_form": "Candidate compound entry with multiple `to` facts: one per conserved unit/leg, with each leg's own `s`, `o`, `k`, `m`; each source loses q and destination gains q in that unit. Different units do not net under v0.1c's per-unit conservation. A monetary valuation is an additional profile fact, not an implicit exchange rate.",
+      "code": "0011",
+      "evidence_and_display": "Reciprocal transfer evidence, identities for both parties, both units/quantities, valuation/rate evidence if required, and confirmation that legs are one event. Show **“Mutual exchange: [leg 1]; [leg 2]”** with each unit and amount.",
+      "name": "Mutual Exchange",
+      "status_and_fixtures": "`FL-0011-2LEG` proposed fixture; no archetype-specific vector. Generic compound mechanics exist. **Open:** exchange rate, valuation, multiple-unit conversion, and whether the facts are atomic require a profile."
+    },
+    {
+      "candidate_form": "If physical stock is lost: `to`, `s=stock book`, `o=explicit sink/outside endpoint`, `k=resource-class stock unit`, `m=q`; stock −q, sink +q, and stock must be sufficient or guard 703 refuses. If it is an accounting write-off, that is a separate Money Lens posting/claim, not a negative stock movement.",
+      "code": "0100",
+      "evidence_and_display": "Count/measurement, cause, observation time, and evidence of loss/disposition; financial recognition requires separate accounting evidence. Show **“Resource loss: q unit from stock book to sink”**; only show an expense/write-off label with its own Money Profile mapping.",
+      "name": "Loss / Dissipation",
+      "status_and_fixtures": "`FL-0100-FUNDED` and `FL-0100-OVERDRAW` proposed Reader fixtures; no existing flow-labeled vectors. **Open:** environmental loss is not automatically a STREAM `outside` identity; profile must identify the sink."
+    },
+    {
+      "candidate_form": "For an external resource inflow: `to`, `s=outside book`, `o=receiving resource book`, `k=resource-class unit`, `m=q`; outside −q, receiver +q. For internally produced output, the source/process and boundary rule are not established by the archetype alone.",
+      "code": "0101",
+      "evidence_and_display": "Receipt, observation, acquisition/generation evidence, source identity, quantity and unit. Show **“Input from outside: q unit to receiving book.”** Distinguish a gift's resource inflow from its separate financial classification.",
+      "name": "Generation / Input",
+      "status_and_fixtures": "`FL-0101-OUTSIDE-RESOURCE` proposed fixture. Current kernels appear to accept outside issuance by kind, but neither has the required resource-class vector; do not claim conformance until tested. Internal generation remains **open**."
+    },
+    {
+      "candidate_form": "Candidate pending `to`: `s=source book`, `o=escrow/held-for book`, `k=unit`, `m=q`; pending phase reserves q on source. A cited settle posts the held amount; undo releases the hold. Partial settlement follows d-086 only with `adjust` and `reason`, and releases the full hold.",
+      "code": "0110",
+      "evidence_and_display": "Escrow/contract, parties, holder authority, amount/unit, release conditions and settlement evidence. Show **“Reserved q unit”**, then **“Settled q unit”** or **“Reservation undone; hold released.”**",
+      "name": "Reservation / Escrow",
+      "status_and_fixtures": "Existing kernel move vectors `KM01`–`KM02` cover transfer undo/settlement mechanics, not this archetype's escrow contract. Proposed Reader fixture `FL-0110`; escrow identity, control and authority remain **open**."
+    },
+    {
+      "candidate_form": "Actual repayment/return can be a new `to` in the actual direction (`s=payer book`, `o=recipient book`, `k=unit`, `m=q`; source −q/destination +q). The debt/obligation reduction is separate and needs the profile-defined obligation record/continuation. A generic inverse transfer does not itself prove repayment.",
+      "code": "0111",
+      "evidence_and_display": "Payment receipt, return receipt, creditor acknowledgment, original obligation/transaction link and amount/unit. Show **“Payment/return q unit”**; show **“obligation discharged”** only if the explicit obligation profile supports it.",
+      "name": "Repayment / Return",
+      "status_and_fixtures": "`FL-0111-TRANSFER` proposed fixture; no obligation-discharge vector. **Open:** return, repayment, undo, and settlement are distinct events; select only from evidence and profile rules."
+    },
+    {
+      "candidate_form": "Candidate compound process with separate input and output legs, each `to` conserving its own unit. If modeled through a boundary: input stock → outside for unit A, and outside → output stock for unit B; additionally cite a process identity/profile. This records per-unit consumption and production but does not establish yield/conversion.",
+      "code": "1000",
+      "evidence_and_display": "Process identity, input/output measurements, conversion/yield rule, loss/waste, operator and timestamp. Show **“Transformation [process]: consumed qA unitA; produced qB unitB”** only with a named profile; otherwise list the separate flows without asserting transformation.",
+      "name": "Transformation",
+      "status_and_fixtures": "`FL-1000-INPUT-OUTPUT` proposed fixture; no general conversion vector. **Open:** cross-unit conservation, yield, generation, and loss are outside v0.1c's per-fact unit law."
+    },
+    {
+      "candidate_form": "Candidate one compound entry with one `to` fact per recipient: source is the distributing book, each `o` is a recipient book, all share `k` (or explicitly separate legs per unit); each fact `m=q_i`, source decreases by Σq_i, recipients increase by q_i. Compound acceptance is all-or-nothing; there is no separate group-total invariant beyond the legs.",
+      "code": "1001",
+      "evidence_and_display": "Distribution directive, recipient identities, allocation amounts, source balance, authority, and receipt evidence as needed. Show **“Distributed Σq unit to n recipients”** with per-recipient rows.",
+      "name": "Distribution",
+      "status_and_fixtures": "`FL-1001-DISTRIBUTION` proposed fixture; no archetype-specific vector. **Open:** profile may require Σq_i to equal an authorized total/cap; kernel compound atomicity alone does not impose that cap."
+    },
+    {
+      "candidate_form": "Candidate one compound entry with one `to` fact per source book into a destination: each source −q_i, destination +Σq_i in the same unit; for unlike units, show separate groups and do not sum amounts.",
+      "code": "1010",
+      "evidence_and_display": "Source list, destination identity, unit compatibility, quantities and evidence that the inputs form one aggregation event. Show **“Aggregated Σq unit from n sources”** and list every source leg.",
+      "name": "Aggregation",
+      "status_and_fixtures": "`FL-1010-AGGREGATION` proposed fixture; no archetype-specific vector. **Open:** the profile must distinguish physical aggregation from merely grouping unrelated transfers."
+    },
+    {
+      "candidate_form": "Candidate single `to`: `s=source book`, `o=destination book` within the explicitly declared boundary, `k=unit`, `m=q`; source −q/destination +q. Resource-class transfers require available stock; record-class negative source balance requires issuer rules.",
+      "code": "1011",
+      "evidence_and_display": "Both book identities, shared boundary/membership evidence, unit/step, quantity, and transfer authorization. Show **“Internal transfer: source → destination, q unit.”**",
+      "name": "Internal Transfer",
+      "status_and_fixtures": "`FL-1011-INTERNAL-TRANSFER` proposed Reader fixture; generic `to` tests cover mechanics but no archetype-profile fixture. Boundary membership must be explicit; same owner alone does not establish same boundary."
+    },
+    {
+      "candidate_form": "No direct `to`: moving quantity between books does not transfer debtor/creditor identity. Candidate profile may record cited old/new obligation claims or amendments with explicit party identity and authority, then keep any payment as separate `to`. v0.1c's `may` remains authorization, not the obligation itself.",
+      "code": "1100",
+      "evidence_and_display": "Creditor/debtor consent, novation/assignment instrument, exact old and new responsible parties, obligation identity, amount/unit and effective date. Show **“Obligation assigned from X to Y”** only under a declared obligation profile; otherwise **“Unmapped: no obligation-transfer profile.”**",
+      "name": "Obligation Transfer",
+      "status_and_fixtures": "`FL-1100-NOVATION` proposed fixture; no core or archetype-specific vector. **Open/unmapped** until a profile defines the record and its continuation rules. d-093 concerns pack binds/peer pins and does not settle this."
+    },
+    {
+      "candidate_form": "Candidate `is` sample/reading: `s=measured entity/book`, `k=declared property`, `m=observed value` with unit and source evidence; no `to` posting and no balance change. Do not turn a snapshot into another movement.",
+      "code": "1101",
+      "evidence_and_display": "Measurement/source, observation time, instrument or source, unit/step, and whether the value is actual or reported. Show **“Observed state: property = value unit at time”** with evidence and sample phase.",
+      "name": "State Commit",
+      "status_and_fixtures": "`FL-1101-SNAPSHOT` proposed Reader fixture; generic `is` readings exist, but no archetype-specific vector. **Open:** identify the property schema and whether this is a measurement or a committed application state."
+    },
+    {
+      "candidate_form": "Keep three cases distinct: (a) eligible μ move on a live entry reverses it exactly; (b) a later correcting `to` posts a new amount/direction with reason/evidence and may be partial; (c) BitLedger's 1110 “netting” is not a correction. v0.1c `to` reversal is not the same as a correcting reclassification.",
+      "code": "1110",
+      "evidence_and_display": "Original fact link, correction/void reason, authority, source evidence, and whether exact inverse or new correction. Show **“Undid entry …”**, **“Correcting entry …”**, or a separate netting label according to actual record; never a generic “1110” label alone.",
+      "name": "Correction / Void",
+      "status_and_fixtures": "Kernel vectors `KM01`–`KM03` exercise move/undo/settlement/anchor behavior, not every domain correction. Proposed Reader fixtures `FL-1110-UNDO` and `FL-1110-CORRECT`. **Open:** netting, correction, and void require distinct profile operations."
+    },
+    {
+      "candidate_form": "No direct equivalent. A v0.1c compound entry is multiple facts at one position, checked in order and committed atomically; a batch is a separate framing/control structure; a `cites` link connects records. None is automatically the Universal Domain's cross-record continuation marker.",
+      "code": "1111",
+      "evidence_and_display": "Show the actual structure, not a guessed archetype: **“Compound entry (n facts)”**, **“Batch (mode …)”**, or **“Continues/cites entry …”**. Include target/fact position.",
+      "name": "Compound Continuation",
+      "status_and_fixtures": "`FL-1111-COMPOUND`, `FL-1111-BATCH`, `FL-1111-CITES` proposed Reader distinctions; generic mechanics have kernel coverage. **Unmapped** as a source archetype until its exact continuation semantics are specified."
+    }
+  ],
+  "schema": "stream/reader-flow-reference/1",
+  "source": "labs/2026-12-09-reader-crosswalk-completion-codex/files/notes/crosswalk-v0.2-2026-12-09.md",
+  "source_sha256": "b2aa97afd45cdbee20856cfff0ed2d7db0931881f647a417efefd1af73266d5a",
+  "status": "proposed source vocabulary; not an adopted profile"
+}

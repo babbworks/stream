@@ -1,0 +1,41 @@
+probe_id,setup,family,operation,position,cell,phase,verdict,refusal_code,reason,expected,trace_contract,log_item_count_before
+DP-SO-IS-01,sole-owner,IS,reported resource assertion with explicit principal source,2,98,instant,accepted,0,,accepted,"F=1, S=1: src is present; resource class supplies S; owner is the actor",4
+DP-SO-IS-02,sole-owner,IS,same reported assertion with src omitted,3,98,instant,refused,701,a reported entry must name its source (src),refused 701,single change: reported F=1 without required src,7
+DP-SO-IN-01,sole-owner,IN,root creates boundary and joins it,2,0,instant,accepted,0,,accepted,in relation; root owns the member and creates the boundary,4
+DP-SO-IN-02,sole-owner,IN,root gives delegate log-write permission,3,12,instant,accepted,0,,accepted,separate grant permits delegate to write but not join boundary,7
+DP-SO-IN-03,sole-owner,IN,delegate joins without authority over boundary,4,0,instant,refused,705,no authority over the boundary,refused 705,record permission covers the log only; authority on target boundary is required,10
+DP-SO-IN-04,sole-owner,IN,root grants the exact membership position over boundary,5,12,instant,accepted,0,,accepted,grant action list names the in-cell c=0,13
+DP-SO-IN-05,sole-owner,IN,delegate joins after targeted membership grant,6,0,instant,accepted,0,,accepted,same join succeeds after granting authority over this boundary,16
+DP-SO-MAY-01,sole-owner,MAY,"root grants record, reported-is and grant with three uses",2,12,instant,accepted,0,,accepted,bounded parent grant over log; holder can write and delegate,4
+DP-SO-MAY-02,sole-owner,MAY,delegate A grants B one record use,3,12,instant,accepted,0,,accepted,child use is carved from A's remaining parent uses,7
+DP-SO-MAY-03,sole-owner,MAY,delegate B records a reported is under its one-use grant,4,98,instant,accepted,0,,accepted,the cited child grant includes record and reported-is; under selects it and spends one use,10
+DP-SO-MAY-04,sole-owner,MAY,delegate B attempts a second reported is under the exhausted grant,5,98,instant,refused,610,"under: the grant is not held by the actor, or is not live",refused 610,the under link itself requires a live grant; the exhausted child grant is refused before log-write authority is checked,13
+DP-SO-MAY-05,sole-owner,MAY,delegate A attempts to allocate three child uses,6,12,instant,refused,707,uses may not exceed the granter's remaining uses,refused 707,requested child uses exceed A's two remaining parent uses,16
+DP-SO-TO-01,sole-owner,TO,root funds Ops with 500.00 from outside,2,6,instant,accepted,0,,accepted,outside book is issuer; unit step is 0.01,4
+DP-SO-TO-02,sole-owner,TO,open 200.00 pending transfer,3,22,instant,accepted,0,,accepted,M=1 reserves the amount and does not post it,5
+DP-SO-TO-03,sole-owner,TO,settle pending transfer in full,4,inherited from citation,inherited from citation,accepted,0,,accepted,sigma clears pending; partnership settlement also flips O for the other root,6
+DP-SO-TO-04,sole-owner,TO,open 100.00 second pending transfer,5,22,instant,accepted,0,,accepted,second reservation leaves source funds available for settlement,7
+DP-SO-TO-05,sole-owner,TO,partial settlement without adjust and reason,6,inherited from citation,inherited from citation,refused,601,"settling posts the pending amount, unless it adjusts with a reason (d-086)",refused 601,amount differs from pending amount without both adjust and reason,8
+DP-SO-TO-06,sole-owner,TO,partial settlement with adjust and reason,7,inherited from citation,inherited from citation,accepted,0,,accepted,posts 80.00 and releases whole 100.00 reservation,9
+DP-SO-TO-07,sole-owner,TO,reverse the partial settlement,8,inherited from citation,inherited from citation,accepted,0,,accepted,mu reverses the committed 80.00 posting,10
+DP-SO-TO-08,sole-owner,TO,attempt to reverse the same settlement again,9,inherited from citation,inherited from citation,refused,602,"the cited entry is not live, or is already undone",refused 602,cited settlement is already undone,11
+DP-P2-IS-01,partnership-two-roots,IS,reported resource assertion with explicit principal source,2,98,instant,accepted,0,,accepted,"F=1, S=1: src is present; resource class supplies S; owner is the actor",4
+DP-P2-IS-02,partnership-two-roots,IS,same reported assertion with src omitted,3,98,instant,refused,701,a reported entry must name its source (src),refused 701,single change: reported F=1 without required src,7
+DP-P2-IN-01,partnership-two-roots,IN,root creates boundary and joins it,2,0,instant,accepted,0,,accepted,in relation; root owns the member and creates the boundary,4
+DP-P2-IN-02,partnership-two-roots,IN,root gives delegate log-write permission,3,12,instant,accepted,0,,accepted,separate grant permits delegate to write but not join boundary,7
+DP-P2-IN-03,partnership-two-roots,IN,delegate joins without authority over boundary,4,0,instant,refused,705,no authority over the boundary,refused 705,record permission covers the log only; authority on target boundary is required,10
+DP-P2-IN-04,partnership-two-roots,IN,root grants the exact membership position over boundary,5,12,instant,accepted,0,,accepted,grant action list names the in-cell c=0,13
+DP-P2-IN-05,partnership-two-roots,IN,delegate joins after targeted membership grant,6,0,instant,accepted,0,,accepted,same join succeeds after granting authority over this boundary,16
+DP-P2-MAY-01,partnership-two-roots,MAY,"root grants record, reported-is and grant with three uses",2,12,instant,accepted,0,,accepted,bounded parent grant over log; holder can write and delegate,4
+DP-P2-MAY-02,partnership-two-roots,MAY,delegate A grants B one record use,3,12,instant,accepted,0,,accepted,child use is carved from A's remaining parent uses,7
+DP-P2-MAY-03,partnership-two-roots,MAY,delegate B records a reported is under its one-use grant,4,98,instant,accepted,0,,accepted,the cited child grant includes record and reported-is; under selects it and spends one use,10
+DP-P2-MAY-04,partnership-two-roots,MAY,delegate B attempts a second reported is under the exhausted grant,5,98,instant,refused,610,"under: the grant is not held by the actor, or is not live",refused 610,the under link itself requires a live grant; the exhausted child grant is refused before log-write authority is checked,13
+DP-P2-MAY-05,partnership-two-roots,MAY,delegate A attempts to allocate three child uses,6,12,instant,refused,707,uses may not exceed the granter's remaining uses,refused 707,requested child uses exceed A's two remaining parent uses,16
+DP-P2-TO-01,partnership-two-roots,TO,root funds Ops with 500.00 from outside,2,6,instant,accepted,0,,accepted,outside book is issuer; unit step is 0.01,4
+DP-P2-TO-02,partnership-two-roots,TO,open 200.00 pending transfer,3,22,instant,accepted,0,,accepted,M=1 reserves the amount and does not post it,5
+DP-P2-TO-03,partnership-two-roots,TO,settle pending transfer in full,4,inherited from citation,inherited from citation,accepted,0,,accepted,sigma clears pending; partnership settlement also flips O for the other root,6
+DP-P2-TO-04,partnership-two-roots,TO,open 100.00 second pending transfer,5,22,instant,accepted,0,,accepted,second reservation leaves source funds available for settlement,7
+DP-P2-TO-05,partnership-two-roots,TO,partial settlement without adjust and reason,6,inherited from citation,inherited from citation,refused,601,"settling posts the pending amount, unless it adjusts with a reason (d-086)",refused 601,amount differs from pending amount without both adjust and reason,8
+DP-P2-TO-06,partnership-two-roots,TO,partial settlement with adjust and reason,7,inherited from citation,inherited from citation,accepted,0,,accepted,posts 80.00 and releases whole 100.00 reservation,9
+DP-P2-TO-07,partnership-two-roots,TO,reverse the partial settlement,8,inherited from citation,inherited from citation,accepted,0,,accepted,mu reverses the committed 80.00 posting,10
+DP-P2-TO-08,partnership-two-roots,TO,attempt to reverse the same settlement again,9,inherited from citation,inherited from citation,refused,602,"the cited entry is not live, or is already undone",refused 602,cited settlement is already undone,11

@@ -1,0 +1,301 @@
+"""Local v0.1c Reader app. Run: python3 -I kernel/v0.1c/app/server.py WORKSPACE"""
+import argparse
+import hmac
+import hashlib
+import json
+import secrets
+import subprocess
+import sys
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from urllib.parse import urlsplit
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "cli"))
+sys.path.insert(0, str(HERE))
+import stream  # noqa: E402
+import seed  # noqa: E402
+import labels as seed_labels  # noqa: E402
+import table_view  # noqa: E402
+import catalog  # noqa: E402
+
+
+class App:
+    def __init__(self, workspace):
+        self.workspace = Path(workspace).expanduser().resolve(strict=True)
+        if not self.workspace.is_dir():
+            raise ValueError("workspace must be a directory")
+        self.token = secrets.token_urlsafe(32)
+        self.lock = threading.Lock()
+        self.port = None
+
+    def child(self, name):
+        if not isinstance(name, str) or not name or name in (".", "..") or Path(name).name != name:
+            raise ValueError("use a single log directory name")
+        path = self.workspace / name
+        if path.is_symlink():
+            raise ValueError("symlink log directories are not supported")
+        return path
+
+    def logs(self):
+        return sorted(p.name for p in self.workspace.iterdir()
+                      if p.is_dir() and not p.is_symlink() and (p / "log.stream").is_file())
+
+
+def prepare_request(app, body):
+    target = app.child(body.get("name"))
+    if target.exists():
+        raise ValueError("log directory already exists")
+    log = body.get("log", "")
+    root = body.get("root", "")
+    if not isinstance(log, str) or not isinstance(root, str):
+        raise ValueError("log and root labels must be text")
+    log, root = log.strip(), root.strip()
+    if not log or not any(part.strip() for part in root.split(",")):
+        raise ValueError("log label and at least one root are required")
+    args = argparse.Namespace(log=log, root=root, clock="ntp", time_unit="1s", tz="UTC", time=None,
+                              policy_document=body.get("policy"))
+    proposed = stream.prepare_genesis(args)
+    digest = hashlib.sha256(stream.canonical({"directory": target.name, "log_sha256": hashlib.sha256(proposed["data"]).hexdigest()})).hexdigest()
+    return target, args, proposed, digest
+
+
+def anchor_request(body):
+    timestamp = body.get("time")
+    if not isinstance(timestamp, str) or not timestamp or not timestamp.lstrip("-").isdigit():
+        raise ValueError("time must be an integer written as text")
+    recorder = body.get("recorder", "")
+    if not isinstance(recorder, str):
+        raise ValueError("recorder must be a Register index")
+    if recorder:
+        if not recorder.startswith("r") or not recorder[1:].isdigit():
+            raise ValueError("recorder must be a Register index such as r14")
+        recorder = int(recorder[1:])
+    else:
+        recorder = None
+    return int(timestamp), recorder
+
+
+def run_reader_command(app, body):
+    """Run a small, read-only set of real CLI commands without a shell."""
+    name = body.get("name")
+    command = body.get("command")
+    position = body.get("position")
+    if command not in ("genesis", "entries", "entry", "verify"):
+        raise ValueError("unsupported Reader command")
+    directory = app.child(name)
+    if name not in app.logs():
+        raise ValueError("open an available local log first")
+    args = [sys.executable, "-I", str(HERE.parent / "cli" / "stream.py"), command, str(directory)]
+    if command == "entry":
+        if type(position) is not int or position < 1:
+            raise ValueError("entry position must be a positive integer")
+        args.append(str(position))
+    elif position is not None:
+        raise ValueError("this command does not take an entry position")
+    if command != "verify":
+        args.append("--json")
+    try:
+        result = subprocess.run(args, capture_output=True, text=True, timeout=30, check=False)
+    except subprocess.TimeoutExpired as exc:
+        raise ValueError("Reader command timed out") from exc
+    output = result.stdout or result.stderr
+    limit = 65536
+    return {"command": command, "exit_code": result.returncode,
+            "output": output[:limit], "truncated": len(output) > limit}
+
+
+def handler(app):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):
+            pass
+
+        def send_data(self, status, obj, content_type="application/json; charset=utf-8"):
+            raw = obj if isinstance(obj, bytes) else json.dumps(obj, ensure_ascii=False).encode()
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def allowed(self, api):
+            hosts = {f"127.0.0.1:{app.port}", f"localhost:{app.port}"}
+            if self.headers.get("Host") not in hosts:
+                return False
+            origin = self.headers.get("Origin")
+            if origin and origin not in {f"http://{host}" for host in hosts}:
+                return False
+            if api and not hmac.compare_digest(self.headers.get("X-Stream-Token", ""), app.token):
+                return False
+            return True
+
+        def do_GET(self):
+            path = urlsplit(self.path).path
+            if not self.allowed(path.startswith("/api/")):
+                return self.send_data(403, {"error": "forbidden"})
+            if path == "/":
+                page = (HERE / "index.html").read_text(encoding="utf-8").replace("__STREAM_TOKEN__", app.token)
+                return self.send_data(200, page.encode(), "text/html; charset=utf-8")
+            if path == "/api/start":
+                with app.lock:
+                    return self.send_data(200, {"logs": app.logs(), "workspace": str(app.workspace),
+                        "pending": [name for name in app.logs() if (app.child(name) / ".stream-anchor-pending.json").exists()],
+                        "trace": seed.TRACE, "stipulations": seed.STIPULATIONS,
+                        "seed_axes": seed.AXES, "seed_positions": seed.POSITIONS,
+                        "seed_hash": seed.SEED, "policy": stream.STARTER,
+                        "seed_words": {"name": "stream-labels-en", "sha256": seed_labels.HASH, "status": "available for local preview"},
+                        "catalog": catalog.catalog(),
+                        "packs": [p.name for p in sorted((stream.ROOT / "packs").glob("*.pack"))]})
+            return self.send_data(404, {"error": "not found"})
+
+        def do_POST(self):
+            if not self.allowed(True) or not self.headers.get("Content-Type", "").startswith("application/json"):
+                return self.send_data(403, {"error": "forbidden"})
+            try:
+                size = int(self.headers.get("Content-Length", "0"))
+                if size < 0 or size > 65536:
+                    raise ValueError("request too large")
+                body = json.loads(self.rfile.read(size))
+                if not isinstance(body, dict):
+                    raise ValueError("request must be an object")
+                path = urlsplit(self.path).path
+                with app.lock:
+                    if path == "/api/command":
+                        return self.send_data(200, run_reader_command(app, body))
+                    if path == "/api/inspect":
+                        log = app.child(body.get("name"))
+                        details = stream.genesis_details(log)
+                        log_items, entries, _, verdicts, _ = stream.decoded_log(log)
+                        labels = {}
+                        label_source = {"mode": "plain"}
+                        if "label_pack" in body:
+                            if not isinstance(body["label_pack"], str):
+                                raise ValueError("label pack must be UTF-8 text")
+                            doc, digest = stream.parse_label_pack(body["label_pack"].encode("utf-8"))
+                            labels = doc["labels"]
+                            label_source = {"mode": "local preview", "sha256": digest, "binding": "not checked"}
+                        import view as reader_view
+                        data = (log / "log.stream").read_bytes()
+                        use_words = body.get("seed_words", False)
+                        if not isinstance(use_words, bool):
+                            raise ValueError("seed_words must be true or false")
+                        if use_words and log_items[0].get("kernel") != seed.SEED:
+                            raise ValueError("seed vocabulary does not match the log kernel")
+                        assessments = {}
+                        if details["replay"]["status"] == "complete":
+                            import support
+                            _, _, policy = stream.load(log)
+                            assessments = support.assess(data, policy)
+                        rendered = reader_view.View(data, labels).records(verdicts, assessments)
+                        if not use_words:
+                            for record in rendered:
+                                record.pop("verb", None)
+                        word_source = {"mode": "local preview", "sha256": seed_labels.HASH,
+                                       "binding": "not checked"} if use_words else {"mode": "plain"}
+                        return self.send_data(200, {"genesis": details, "label_source": label_source,
+                            "word_source": word_source, "view": rendered, "entries": [
+                            {"position": e["pos"], "facts": e["facts"],
+                             "support": assessments.get(e["pos"], []), "verdict": stream.verdict_data(verdicts.get(e["pos"]))} for e in entries]})
+                    if path == "/api/table":
+                        log = app.child(body.get("name"))
+                        items, entries, _, _, _ = stream.decoded_log(log)
+                        if items[0].get("kernel") != seed.SEED:
+                            raise ValueError("table selection does not match the log kernel")
+                        return self.send_data(200, table_view.select(entries, body.get("filters", {})))
+                    if path == "/api/state":
+                        return self.send_data(200, stream.state_details(app.child(body.get("name"))))
+                    if path in ("/api/recovery/prepare", "/api/recovery/commit"):
+                        import actions
+                        log = app.child(body.get("name"))
+                        if path.endswith("/prepare"):
+                            return self.send_data(200, actions.recovery_preview(log))
+                        return self.send_data(200, actions.recover(log, body.get("review_id")))
+                    if path in ("/api/anchor/prepare", "/api/anchor/commit"):
+                        import actions
+                        log = app.child(body.get("name"))
+                        timestamp, recorder = anchor_request(body)
+                        if path.endswith("/prepare"):
+                            return self.send_data(200, actions.preview(log, timestamp, recorder))
+                        result = actions.commit(log, timestamp, recorder, body.get("review_id"))
+                        return self.send_data(200, result)
+                    if path in ("/api/entry/prepare", "/api/entry/commit"):
+                        import entry_actions
+                        log = app.child(body.get("name"))
+                        if body.get("name") not in app.logs():
+                            raise ValueError("open an available local log first")
+                        args = (log, body.get("focus"), body.get("category"), body.get("commentary"),
+                                None, body.get("mode", "note"), body.get("source"),
+                                body.get("member"), body.get("boundary"))
+                        if path.endswith("/prepare"):
+                            return self.send_data(200, entry_actions.preview(*args))
+                        result = entry_actions.commit(log, body.get("focus"), body.get("category"),
+                            body.get("commentary"), body.get("review_id"), None,
+                            body.get("mode", "note"), body.get("source"),
+                            body.get("member"), body.get("boundary"))
+                        return self.send_data(200, result)
+                    if path == "/api/entry/options":
+                        import entry_actions
+                        log = app.child(body.get("name"))
+                        if body.get("name") not in app.logs():
+                            raise ValueError("open an available local log first")
+                        return self.send_data(200, entry_actions.identity_options(log))
+                    if path == "/api/identity":
+                        return self.send_data(200, stream.identity_details(app.child(body.get("name")), body.get("identity")))
+                    if path == "/api/prepare":
+                        target, args, proposed, digest = prepare_request(app, body)
+                        return self.send_data(200, {"directory": target.name,
+                            "review_id": digest, "policy_hash": proposed["policy_hash"],
+                            "seed_hash": proposed["kernel"], "roots": proposed["roots"],
+                            "log_register": proposed["log_reg"], "root_register": proposed["root_reg"],
+                            "entries": proposed["entries"], "verdict": "accepted"})
+                    if path == "/api/create":
+                        target, args, proposed, digest = prepare_request(app, body)
+                        if not isinstance(body.get("review_id"), str) or not hmac.compare_digest(body["review_id"], digest):
+                            raise ValueError("review the current GENESIS before creating the log")
+                        stream.commit_genesis(target, proposed)
+                        return self.send_data(200, {"created": target.name, "genesis": stream.genesis_details(target)})
+                    if path == "/api/catalog":
+                        return self.send_data(200, catalog.inspect(body.get("id")))
+                    if path == "/api/pack":
+                        name = body.get("name", "")
+                        packs = stream.ROOT / "packs"
+                        if not isinstance(name, str) or Path(name).name != name or not name.endswith(".pack"):
+                            raise ValueError("unknown pack")
+                        raw = (packs / name).read_bytes()
+                        return self.send_data(200, {"name": name, "sha256": hashlib.sha256(raw).hexdigest(),
+                            "format": "PACK/1", "status": "available; not adopted by this action",
+                            "content": raw.decode("utf-8")})
+                return self.send_data(404, {"error": "not found"})
+            except (OSError, ValueError, KeyError, TypeError, UnicodeError, stream.w.WireError) as exc:
+                return self.send_data(400, {"error": str(exc)})
+
+    return Handler
+
+
+def serve(workspace, port=8765):
+    app = App(workspace)
+    server = ThreadingHTTPServer(("127.0.0.1", port), handler(app))
+    app.port = server.server_address[1]
+    print(f"STREAM Reader: http://127.0.0.1:{app.port}/  workspace: {app.workspace}", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Local STREAM v0.1c Reader")
+    parser.add_argument("workspace", help="directory whose immediate children hold logs")
+    parser.add_argument("--port", type=int, default=8765)
+    args = parser.parse_args()
+    serve(args.workspace, args.port)
+
+
+if __name__ == "__main__":
+    main()
