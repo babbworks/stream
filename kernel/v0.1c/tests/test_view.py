@@ -5,6 +5,8 @@
 import json
 import sys
 import unittest
+from unittest.mock import patch
+from types import SimpleNamespace
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
@@ -26,6 +28,26 @@ class Views(unittest.TestCase):
                 for label in vec["labels"].values():
                     if ":" in label:
                         self.assertNotIn(label + " ", bare)
+
+    def test_precision_is_exact_and_requires_accepted_step(self):
+        amount = 10**50 + 1
+        unit = {"id": "1.0.k", "reg": 20, "kind": 6}
+        first = {"c": 6, "phase": "instant", "path": "1.0", "slots": {"k": unit, "m": {"steps": amount}}, "extras": {"step": 2}}
+        second = {"c": 6, "phase": "instant", "path": "2.0", "slots": {"k": unit, "m": {"steps": amount}}, "extras": {}}
+        decoded = ([{"entry": 1}, {"entry": 2}], [{"pos": 1, "facts": [first]}, {"pos": 2, "facts": [second]}], [])
+        with patch.object(view.w, "read_log", return_value=decoded):
+            reader = view.View(b"")
+        records = reader.records({1: SimpleNamespace(accepted=False, code=412, warnings=[]),
+                                  2: SimpleNamespace(accepted=True, warnings=[])})
+        self.assertIn("precision unavailable", records[0]["m"])
+        self.assertIn("precision unavailable", records[1]["m"])
+        self.assertIsNone(records[1]["quantity"]["decimal_places"])
+        records = reader.records({1: SimpleNamespace(accepted=True, warnings=[]),
+                                  2: SimpleNamespace(accepted=True, warnings=[])})
+        self.assertEqual(records[1]["m"], "1" + "0" * 48 + ".01")
+        self.assertEqual(records[1]["quantity"]["steps"], str(amount))
+        self.assertEqual(records[1]["quantity"]["step_source_position"], 1)
+        self.assertIn("precision unavailable", reader.records()[1]["m"])
 
     def test_pack_hash_is_canonical(self):
         a = view.make_pack({"2.0.o": "book:ops", "1.0.s": "log:test"})[1]
