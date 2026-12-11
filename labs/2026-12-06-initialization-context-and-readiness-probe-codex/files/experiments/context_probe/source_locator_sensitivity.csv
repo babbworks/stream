@@ -1,0 +1,76 @@
+corpus_row,source_group,emitted_facts,unique_locators,object_reorder_same_locator_set,object_reorder_same_fact_by_locator,attached_order_changed,facts_whose_legacy_ordinal_changed,locator_semantics
+1,demo,7,1,1,1,1,6,source path only; does not assert occurrence identity
+2,demo,4,1,1,1,1,2,source path only; does not assert occurrence identity
+3,demo,4,1,1,1,1,2,source path only; does not assert occurrence identity
+4,demo,5,1,1,1,1,4,source path only; does not assert occurrence identity
+5,demo,5,1,1,1,1,4,source path only; does not assert occurrence identity
+6,demo,5,1,1,1,1,4,source path only; does not assert occurrence identity
+7,demo,5,1,1,1,1,4,source path only; does not assert occurrence identity
+8,demo,5,1,1,1,1,4,source path only; does not assert occurrence identity
+9,demo,6,1,1,1,1,4,source path only; does not assert occurrence identity
+10,demo,2,1,1,1,0,0,source path only; does not assert occurrence identity
+11,demo,4,1,1,1,1,2,source path only; does not assert occurrence identity
+12,demo,4,1,1,1,1,2,source path only; does not assert occurrence identity
+13,demo,5,1,1,1,1,4,source path only; does not assert occurrence identity
+14,demo,6,1,1,1,1,4,source path only; does not assert occurrence identity
+15,demo,7,1,1,1,1,6,source path only; does not assert occurrence identity
+16,demo,5,1,1,1,1,4,source path only; does not assert occurrence identity
+17,demo,6,1,1,1,1,4,source path only; does not assert occurrence identity
+18,demo,7,1,1,1,1,6,source path only; does not assert occurrence identity
+19,demo,4,1,1,1,1,2,source path only; does not assert occurrence identity
+20,demo,9,1,1,1,1,8,source path only; does not assert occurrence identity
+21,demo,4,1,1,1,1,2,source path only; does not assert occurrence identity
+22,demo,5,1,1,1,1,4,source path only; does not assert occurrence identity
+23,demo,6,1,1,1,1,4,source path only; does not assert occurrence identity
+24,demo,6,1,1,1,1,4,source path only; does not assert occurrence identity
+25,demo,6,1,1,1,1,4,source path only; does not assert occurrence identity
+26,demo,6,1,1,1,1,4,source path only; does not assert occurrence identity
+27,demo,4,1,1,1,1,2,source path only; does not assert occurrence identity
+28,demo,4,1,1,1,1,2,source path only; does not assert occurrence identity
+29,conformance,7,1,1,1,1,6,source path only; does not assert occurrence identity
+30,conformance,7,1,1,1,1,6,source path only; does not assert occurrence identity
+31,conformance,3,1,1,1,1,2,source path only; does not assert occurrence identity
+32,conformance,6,1,1,1,1,4,source path only; does not assert occurrence identity
+33,conformance,4,1,1,1,1,2,source path only; does not assert occurrence identity
+34,conformance,3,1,1,1,1,2,source path only; does not assert occurrence identity
+35,conformance,7,1,1,1,1,6,source path only; does not assert occurrence identity
+36,conformance,3,1,1,1,1,2,source path only; does not assert occurrence identity
+37,conformance,6,1,1,1,1,4,source path only; does not assert occurrence identity
+38,conformance,4,1,1,1,1,2,source path only; does not assert occurrence identity
+39,conformance,3,1,1,1,1,2,source path only; does not assert occurrence identity
+40,conformance,7,1,1,1,1,6,source path only; does not assert occurrence identity
+41,conformance,3,1,1,1,1,2,source path only; does not assert occurrence identity
+42,conformance,7,1,1,1,1,6,source path only; does not assert occurrence identity
+43,conformance,7,1,1,1,1,6,source path only; does not assert occurrence identity
+44,conformance,3,1,1,1,1,2,source path only; does not assert occurrence identity
+45,conformance,6,1,1,1,1,4,source path only; does not assert occurrence identity
+46,conformance,4,1,1,1,1,2,source path only; does not assert occurrence identity
+47,conformance,3,1,1,1,1,2,source path only; does not assert occurrence identity
+48,pack,7,1,1,1,1,6,source path only; does not assert occurrence identity
+49,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+50,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+51,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+52,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+53,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+54,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+55,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+56,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+57,pack,7,1,1,1,1,6,source path only; does not assert occurrence identity
+58,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+59,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+60,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+61,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+62,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+63,pack,7,1,1,1,1,6,source path only; does not assert occurrence identity
+64,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+65,pack,6,1,1,1,1,4,source path only; does not assert occurrence identity
+66,your log,6,1,1,1,1,4,source path only; does not assert occurrence identity
+67,your log,4,1,1,1,1,2,source path only; does not assert occurrence identity
+68,your log,6,1,1,1,1,4,source path only; does not assert occurrence identity
+69,your log,7,1,1,1,1,6,source path only; does not assert occurrence identity
+70,your log,6,1,1,1,1,4,source path only; does not assert occurrence identity
+71,your log,5,1,1,1,1,4,source path only; does not assert occurrence identity
+72,your log,4,1,1,1,1,2,source path only; does not assert occurrence identity
+73,your log,2,1,1,1,0,0,source path only; does not assert occurrence identity
+74,your log,6,1,1,1,1,4,source path only; does not assert occurrence identity
+75,your log,5,1,1,1,1,4,source path only; does not assert occurrence identity

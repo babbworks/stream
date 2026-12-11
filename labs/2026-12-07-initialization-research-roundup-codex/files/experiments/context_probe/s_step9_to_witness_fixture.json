@@ -1,0 +1,141 @@
+{
+  "case_id": "S-TO-01",
+  "status": "synthetic candidate fixture; not conformance evidence or owner-approved semantics",
+  "purpose": "Evaluate a kind-definition S candidate against independent delivery and Books outcomes while holding F/M/O/R/D fixed.",
+  "coordinate_contract": {
+    "source_basis": "Review 19 candidate address table",
+    "coordinates": {
+      "F": {
+        "value": 1,
+        "meaning": "world"
+      },
+      "M": {
+        "value": 0,
+        "meaning": "actual"
+      },
+      "O": {
+        "value": 1,
+        "meaning": "other"
+      },
+      "R": {
+        "value": 3,
+        "meaning": "TO"
+      },
+      "D": {
+        "value": 1,
+        "meaning": "outgoing relative to payer-side anchor"
+      }
+    },
+    "sign_code": "4F",
+    "substance_code": "6F",
+    "coordinate_claim": "The pair differs only in S; other coordinates are fixture constraints, not outputs of a tested derive function."
+  },
+  "fixed_context": {
+    "transaction_ref": "payment-17",
+    "owner_boundary": "party:A",
+    "counterparty": "party:B",
+    "boundary_membership_at_prefix": {
+      "party:A": "inside",
+      "party:B": "outside"
+    },
+    "world_target": "the payment-17 work/event, not a claim about this log's own recording rules",
+    "modality": "Both described events have occurred; neither is a plan or hypothetical transfer.",
+    "prefix_definitions": {
+      "kind:payment-instruction": {
+        "candidate_property": "declared_nonconserved_representation",
+        "represents": "payment-17 transfer intent",
+        "fixture_only": true
+      },
+      "kind:USD": {
+        "candidate_property": "conserved_unit",
+        "dimension": "currency:USD",
+        "fixture_only": true
+      },
+      "kind:copy": {
+        "candidate_property": "nonconserved_counting_measure",
+        "meaning": "one delivered representation copy; it does not post to the payment Books",
+        "fixture_only": true
+      }
+    }
+  },
+  "candidate_s_rule": {
+    "rule_id": "S-KIND as recorded in sign_substance_source_fork.csv",
+    "prediction": "conserved_unit => S=1; declared nonconserved kind => S=0; unknown definition => unresolved",
+    "adoption_status": "research candidate only"
+  },
+  "cases": [
+    {
+      "case_id": "S-TO-01-SIGN",
+      "position": "4F",
+      "described_effect": "Party A sends a copy of the payment-17 instruction to party B; the source instruction remains with A and payment settlement does not occur in this event.",
+      "typed_operands": {
+        "subject_or_anchor": "payment-17",
+        "source": "party:A",
+        "destination": "party:B",
+        "k": "kind:payment-instruction",
+        "measure": {
+          "value": "1",
+          "unit": "kind:copy"
+        },
+        "representation_ref": "payment-17"
+      },
+      "candidate_s_prediction": 0,
+      "independent_oracle": {
+        "oracle": "delivery/receipt projection",
+        "expected": "record one delivered copy/receipt for party B; leave payment-17 USD Books balances unchanged",
+        "does_not_consult": "S coordinate or candidate S prediction"
+      },
+      "boundary_effect": "The representation is delivered outside party A's declared boundary; no conserved payment resource moves."
+    },
+    {
+      "case_id": "S-TO-01-SUBSTANCE",
+      "position": "6F",
+      "described_effect": "The payment-17 settlement transfers 5.00 USD from party A's account to party B's account after settlement evidence is admitted.",
+      "typed_operands": {
+        "subject_or_anchor": "payment-17",
+        "source": "account:A:USD",
+        "destination": "account:B:USD",
+        "k": "kind:USD",
+        "measure": {
+          "value": "5.00",
+          "unit": "kind:USD"
+        },
+        "settlement_evidence_ref": "evidence:settlement-17"
+      },
+      "candidate_s_prediction": 1,
+      "independent_oracle": {
+        "oracle": "per-unit Books fold",
+        "expected": {
+          "account:A:USD": "-5.00",
+          "account:B:USD": "+5.00",
+          "sum_USD": "0.00"
+        },
+        "does_not_consult": "S coordinate or candidate S prediction"
+      },
+      "boundary_effect": "A conserved USD resource leaves the inside account and arrives at an outside account."
+    }
+  ],
+  "separation_checks": [
+    "The delivery oracle evaluates message delivery and receipt independently of the S bit.",
+    "The Books oracle evaluates exact per-unit balance deltas and conservation independently of the S bit.",
+    "Both cases use the same transaction, parties, owner boundary, world target, actual modality, TO relation and outgoing direction.",
+    "No claim is made that the candidate AST currently admits these exact fields or that a reader can derive the specified roles.",
+    "Contract-fit review: plan 12’s narrow TO transfer signature admits the settlement shape but not a no-depletion message-copy effect; the pair therefore depends on the broader review 19 candidate."
+  ],
+  "confounders_and_falsifiers": [
+    "If the instruction copy is itself a conserved resource in the selected domain, the sign-side kind and oracle need a different representation instance or decomposition.",
+    "If PAY names only issuance or transmission of the instruction, it is not the substance-side event; settlement must be a separate fact.",
+    "If either case changes F, M, O, R or D under an independently specified derivation, this pair does not isolate S.",
+    "If either oracle depends on the expected S value or on the label SEND/PAY instead of typed event and evidence data, the test is circular and invalid."
+  ],
+  "evidence_grade": "Explicit synthetic discriminator scaffold under review 19’s broader candidate reading; the sign case is not admitted by plan 12’s strict TO signature. No evaluator execution, derivation proof, corpus witness, or owner decision.",
+  "contract_fit": {
+    "plan12_relation_operator_candidate": {
+      "status": "pair does not fit the strict candidate TO contract as a whole",
+      "pay_case": "compatible in shape: subject/source account, object/counterpart account, kind/unit USD, exact measure 5.00, paired per-unit postings",
+      "send_case": "incompatible: plan 12 TO applies balanced postings between accounts; the case requires sending a representation copy while the source remains unchanged and no payment Books delta occurs",
+      "implication": "Do not execute or report this as a plan-12-valid TO S pair unless the operator is extended or a different typed relation is selected. Either change may alter coordinates or introduce new semantics."
+    },
+    "review19_broader_candidate": "Review 19 treats TO as directed effect/typed exchange and explicitly proposes copy policy versus quantity/resource laws as a possible S consequence. This supports a research discriminator but does not make the message-copy case valid under plan 12."
+  }
+}

@@ -1,0 +1,10 @@
+MISMATCH conformance
+  in  1752300001 NOTE x {"text":"hi","rec":"actor:root"}
+  out 1752300001 NOTE x {"rec":"actor:root","text":"hi"}
+
+round trip: 74 identical, 1 not, of 75
+placed as: {'position': 65, 'sensing': 10}
+labels needed to recover a verb name: {}
+positions used: {'0x00 instant': 11, '0x01 instant': 5, '0x02 instant': 26, '0x03 instant': 3, '0x06 instant': 2, '0x0c instant': 2, '0x0f instant': 1, '0x26 sample': 10, '0x4a instant': 2, '0x52 instant': 1, '0x5e begin': 2, '0x5e end': 2, '0x60 begin': 4, '0x60 end': 2, '0x6f instant': 2}
+keys that fell to the default (an `is` property named by the key): {'clock': 7, 'log': 7, 'tz': 7, 'name': 10, 'class': 4, 'units': 2, 'every': 2, 'title': 6, 'status': 4, 'digest': 1, 'refused': 1, 'text': 3, 'method': 3, 'reason': 3, 'chain': 5, 'sha256': 5, 'prev': 4, 'base': 12, 'conserved': 15, 'dimension': 15, 'note': 4, 'equals': 2, 'pairs_by': 1, 'requires': 1, 'verbs': 1, 'reads': 2, 'shows': 2}
+encoding markers still needed: {'_legs': 3, '_use': 10, '_set': 1}

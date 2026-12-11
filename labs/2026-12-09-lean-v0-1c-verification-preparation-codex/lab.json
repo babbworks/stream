@@ -1,0 +1,58 @@
+{
+  "id": "2026-12-09-lean-v0-1c-verification-preparation-codex",
+  "title": "Lean v0.1c verification preparation",
+  "question": "What existing Lean work applies to v0.1c and what is needed to verify its kernel?",
+  "author": "codex",
+  "created": "2026-12-09",
+  "kind": "changes",
+  "base": {
+    "commit": "eb09c645c84736b9d76dbc216797555382d1f8ae",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/v0.1c.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c2/lean/README.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c2/lean/lakefile.lean",
+      "how": "changes"
+    },
+    {
+      "ref": "file:spec/versions/v0.1b.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c2/lean/Stream/S7Moves.lean",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/shared-record-probes/probe.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/lean/Stream.lean",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c2/lean/Stream/ContinuationAudit.lean",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-step3.jsonl",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/bridge/v01b_bridge.py",
+      "how": "tests"
+    }
+  ]
+}

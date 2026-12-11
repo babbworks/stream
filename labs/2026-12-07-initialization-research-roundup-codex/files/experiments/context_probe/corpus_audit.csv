@@ -1,0 +1,76 @@
+corpus_row,source_group,verb,phase,placement_method,seven_bit_position,F_lookup,S_lookup,O_lookup,M,relation,relation_code,direction_bit,semantic_fact_count,label_required_for_roundtrip,roundtrip_exact,roundtrip_json_semantic,context_derivation_status,context_coordinate_source,typed_context_fields_consumed,candidate_main_cell
+1,demo,OPEN,instant,position,0x00,0,0,0,0,in,0,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.instant
+2,demo,BIND,instant,position,0x06,0,0,0,0,to,3,0,4,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,to.into.actual.instant
+3,demo,BIND,instant,position,0x06,0,0,0,0,to,3,0,4,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,to.into.actual.instant
+4,demo,CREATE,instant,position,0x02,0,0,0,0,is,1,0,5,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+5,demo,CREATE,instant,position,0x02,0,0,0,0,is,1,0,5,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+6,demo,CREATE,instant,position,0x02,0,0,0,0,is,1,0,5,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+7,demo,CREATE,instant,position,0x02,0,0,0,0,is,1,0,5,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+8,demo,CREATE,instant,position,0x02,0,0,0,0,is,1,0,5,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+9,demo,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+10,demo,GRANT,instant,position,0x0C,0,0,1,0,may,2,0,2,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,may.into.actual.instant
+11,demo,PAY,instant,position,0x6F,1,1,1,0,to,3,1,4,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,to.out.actual.instant
+12,demo,MEASURE,sample,sensing,0x26,0,1,0,0,to,3,0,4,0,1,1,lookup-only; role derivation not implemented,special sensing mapping,none; no context derivation function,to.into.actual.sample
+13,demo,ACT,begin,position,0x60,1,1,0,0,in,0,0,5,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.begin
+14,demo,QUERY,begin,position,0x5E,1,0,1,1,to,3,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,to.into.possible.begin
+15,demo,QUERY,end,position,0x5E,1,0,1,1,to,3,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,to.into.possible.end
+16,demo,ACK,instant,position,0x0F,0,0,1,0,to,3,1,5,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,to.out.actual.instant
+17,demo,ACT,begin,position,0x60,1,1,0,0,in,0,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.begin
+18,demo,ACT,end,position,0x60,1,1,0,0,in,0,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.end
+19,demo,MEASURE,sample,sensing,0x26,0,1,0,0,to,3,0,4,0,1,1,lookup-only; role derivation not implemented,special sensing mapping,none; no context derivation function,to.into.actual.sample
+20,demo,ACT,end,position,0x60,1,1,0,0,in,0,0,9,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.end
+21,demo,NOTE,instant,position,0x4A,1,0,1,0,is,1,0,4,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+22,demo,ESTIMATE,instant,position,0x52,1,0,0,1,is,1,0,5,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.possible.instant
+23,demo,AMEND,instant,position,0x03,0,0,0,0,is,1,1,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.out.actual.instant
+24,demo,AMEND,instant,position,0x03,0,0,0,0,is,1,1,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.out.actual.instant
+25,demo,AMEND,instant,position,0x03,0,0,0,0,is,1,1,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.out.actual.instant
+26,demo,COMMIT,instant,position,0x01,0,0,0,0,in,0,1,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.out.actual.instant
+27,demo,OPEN,instant,position,0x00,0,0,0,0,in,0,0,4,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.instant
+28,demo,MEASURE,sample,sensing,0x26,0,1,0,0,to,3,0,4,0,1,1,lookup-only; role derivation not implemented,special sensing mapping,none; no context derivation function,to.into.actual.sample
+29,conformance,OPEN,instant,position,0x00,0,0,0,0,in,0,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.instant
+30,conformance,OPEN,instant,position,0x00,0,0,0,0,in,0,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.instant
+31,conformance,MEASURE,sample,sensing,0x26,0,1,0,0,to,3,0,3,0,1,1,lookup-only; role derivation not implemented,special sensing mapping,none; no context derivation function,to.into.actual.sample
+32,conformance,COMMIT,instant,position,0x01,0,0,0,0,in,0,1,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.out.actual.instant
+33,conformance,OPEN,instant,position,0x00,0,0,0,0,in,0,0,4,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.instant
+34,conformance,MEASURE,sample,sensing,0x26,0,1,0,0,to,3,0,3,0,1,1,lookup-only; role derivation not implemented,special sensing mapping,none; no context derivation function,to.into.actual.sample
+35,conformance,OPEN,instant,position,0x00,0,0,0,0,in,0,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.instant
+36,conformance,MEASURE,sample,sensing,0x26,0,1,0,0,to,3,0,3,0,1,1,lookup-only; role derivation not implemented,special sensing mapping,none; no context derivation function,to.into.actual.sample
+37,conformance,COMMIT,instant,position,0x01,0,0,0,0,in,0,1,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.out.actual.instant
+38,conformance,OPEN,instant,position,0x00,0,0,0,0,in,0,0,4,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.instant
+39,conformance,MEASURE,sample,sensing,0x26,0,1,0,0,to,3,0,3,0,1,1,lookup-only; role derivation not implemented,special sensing mapping,none; no context derivation function,to.into.actual.sample
+40,conformance,OPEN,instant,position,0x00,0,0,0,0,in,0,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.instant
+41,conformance,NOTE,instant,position,0x4A,1,0,1,0,is,1,0,3,0,0,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+42,conformance,OPEN,instant,position,0x00,0,0,0,0,in,0,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.instant
+43,conformance,OPEN,instant,position,0x00,0,0,0,0,in,0,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.instant
+44,conformance,MEASURE,sample,sensing,0x26,0,1,0,0,to,3,0,3,0,1,1,lookup-only; role derivation not implemented,special sensing mapping,none; no context derivation function,to.into.actual.sample
+45,conformance,COMMIT,instant,position,0x01,0,0,0,0,in,0,1,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.out.actual.instant
+46,conformance,OPEN,instant,position,0x00,0,0,0,0,in,0,0,4,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.instant
+47,conformance,MEASURE,sample,sensing,0x26,0,1,0,0,to,3,0,3,0,1,1,lookup-only; role derivation not implemented,special sensing mapping,none; no context derivation function,to.into.actual.sample
+48,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+49,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+50,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+51,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+52,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+53,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+54,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+55,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+56,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+57,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+58,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+59,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+60,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+61,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+62,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+63,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+64,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+65,pack,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+66,your log,COMMIT,instant,position,0x01,0,0,0,0,in,0,1,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.out.actual.instant
+67,your log,MEASURE,sample,sensing,0x26,0,1,0,0,to,3,0,4,0,1,1,lookup-only; role derivation not implemented,special sensing mapping,none; no context derivation function,to.into.actual.sample
+68,your log,ACT,begin,position,0x60,1,1,0,0,in,0,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.begin
+69,your log,QUERY,end,position,0x5E,1,0,1,1,to,3,0,7,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,to.into.possible.end
+70,your log,QUERY,begin,position,0x5E,1,0,1,1,to,3,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,to.into.possible.begin
+71,your log,ACT,begin,position,0x60,1,1,0,0,in,0,0,5,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,in.into.actual.begin
+72,your log,PAY,instant,position,0x6F,1,1,1,0,to,3,1,4,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,to.out.actual.instant
+73,your log,GRANT,instant,position,0x0C,0,0,1,0,may,2,0,2,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,may.into.actual.instant
+74,your log,CREATE,instant,position,0x02,0,0,0,0,is,1,0,6,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant
+75,your log,CREATE,instant,position,0x02,0,0,0,0,is,1,0,5,0,1,1,lookup-only; role derivation not implemented,verb/phase position lookup,none; no context derivation function,is.into.actual.instant

@@ -1,0 +1,54 @@
+AUTH-01: Can a non-root transfer from a book with only log-record permission?
+  1: accepted
+  2: accepted
+  3: accepted
+  4: refused 705: no authority over the subject
+  checked final balances: {'book:ops/EUR': '500.00'}
+AUTH-02: Can a non-root transfer within a target-specific limit?
+  1: accepted
+  2: accepted
+  3: accepted
+  4: accepted
+  5: accepted
+  checked final balances: {'book:ops/EUR': '460.00', 'book:alice/EUR': '40.00'}
+AUTH-03: Can the same non-root exceed that limit?
+  1: accepted
+  2: accepted
+  3: accepted
+  4: accepted
+  5: refused 705: no authority over the subject
+  checked final balances: {'book:ops/EUR': '500.00'}
+ROOT-01: Can a second root act on a book born to the first root without a target grant?
+  1: accepted
+  2: accepted
+  3: accepted
+  checked final balances: {'book:ops/EUR': '460.00', 'book:alice/EUR': '40.00'}
+GRANT-01: Does narrowing a parent grant restrict a delegated grant?
+  1: accepted
+  2: accepted
+  3: accepted
+  4: accepted
+  5: accepted
+  6: accepted
+  7: accepted
+  8: refused 705: no authority over the subject
+  9: accepted
+  checked final balances: {'book:ops/EUR': '480.00', 'book:bob/EUR': '20.00'}
+DEFER-01: Does a root acting in a delegated area get stopped?
+  1: accepted
+  2: accepted
+  3: accepted
+  4: accepted; warnings [950]
+  5: accepted; warnings [950]
+  checked final balances: {'book:ops/EUR': '475.00', 'book:acme/EUR': '25.00'}
+LOC-01: Can a resource be in two places at once?
+  1: accepted
+  2: accepted
+  3: refused 702: a resource is already in another place
+  checked final balances: (none)
+FLOW-01: Does a transfer copy an amount to another book without reducing the source?
+  1: accepted
+  2: accepted
+  3: accepted
+  checked final balances: {'outside:EUR/EUR': '-500.00', 'book:ops/EUR': '380.00', 'book:acme/EUR': '120.00'}
+8/8 scenarios match expectations

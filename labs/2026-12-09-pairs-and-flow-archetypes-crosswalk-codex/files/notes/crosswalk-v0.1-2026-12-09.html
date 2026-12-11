@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Proposed by Codex, 2026-12-09" />
+  <title>STREAM account-pair and flow-archetype crosswalk</title>
+  <style>
+    html {
+      line-height: 1.5;
+      font-family: Georgia, serif;
+      font-size: 20px;
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 1em;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, 'Lucida Console', Consolas, monospace;
+      font-size: 85%;
+      margin: 0;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">STREAM account-pair and flow-archetype crosswalk</h1>
+<p class="author">Proposed by Codex, 2026-12-09</p>
+</header>
+<h1 id="stream-account-pair-and-flow-archetype-crosswalk">STREAM
+account-pair and flow-archetype crosswalk</h1>
+<p><strong>Crosswalk edition:</strong> 0.1 (research draft)<br />
+<strong>Status:</strong> Proposed by Codex, 2026-12-09. This is a
+versioned research artifact, not a STREAM version, decision, or adopted
+mapping.<br />
+<strong>Purpose:</strong> Map the checked-in account-pair proposal and
+the archived BitLedger relationship tables to the current v0.1c model,
+and identify what a STREAM adapter and kernel conformance work would
+still require.</p>
+<h2 id="source-snapshots-and-scope">1. Source snapshots and scope</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Source</th>
+<th>Exact version or snapshot</th>
+<th>Status and use here</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>STREAM</td>
+<td><code>spec/versions/v0.1c.md</code>, main commit
+<code>eb09c645c84736b9d76dbc216797555382d1f8ae</code> (PR #38)</td>
+<td>Current draft. Its choices are decided; this note proposes no
+changes to them.</td>
+</tr>
+<tr class="even">
+<td>Account-category pairs</td>
+<td><code>design/registers/stream-accounting-pairs.ods</code>, master
+workbook; <code>Read first</code> says created 2026-12-08</td>
+<td>Proposal, not adopted. The <code>Pairs</code> sheet contains 28
+rows; <code>Phrases (56)</code> gives two directional readings per row.
+Frequencies are judgments.</td>
+</tr>
+<tr class="odd">
+<td>Pairs application</td>
+<td><code>modules/pairs.py</code>, <code>modules/dot.py</code>,
+<code>modules/link.py</code>, <code>lib/entry.py</code>,
+<code>docs/account-chart.md</code>, <code>docs/journal-rules.md</code>;
+local checkout commit
+<code>f35a069004766baeb83817b9047194a484bec11a</code> (2026-08-05)</td>
+<td>Separate implementation snapshot. It has fourteen pair codes, three
+descriptions per pair (normal, reversal, edge), symbolic CLI
+expressions, and an inference helper. The checkout was on
+<code>fix/journal-naming-resolution</code> with unrelated working-tree
+changes in other files; no Pairs files were edited.</td>
+</tr>
+<tr class="even">
+<td>Financial BitLedger table</td>
+<td><code>BitLedger_Protocol_v3.md</code>, §6.1, in the archived
+<code>bitpads-standard</code> checkout at commit
+<code>b67042390de2cb60d70f7cc6d41786ad1d50e92a</code> (2026-06-10)</td>
+<td>Local source snapshot, not a claim about current upstream. It lists
+fourteen financial codes plus 1110 correction/netting and 1111 compound
+continuation.</td>
+</tr>
+<tr class="odd">
+<td>Universal relationship table</td>
+<td><code>BitLedger_Universal_Domain.md</code>, §§3.1–3.2, same archived
+checkout and commit</td>
+<td>Companion proposal with sixteen four-bit archetypes. It is a
+different classification from the financial pair table.</td>
+</tr>
+<tr class="even">
+<td>Earlier STREAM reviews</td>
+<td><code>docs/creation/review/14-human-agent-foundation-and-predictive-work.md</code>;
+<code>16-foundational-design-synthesis.md</code>;
+<code>17-conversation-coverage-and-open-obligations.md</code></td>
+<td>The reviews already warn that the source tables are distinct and
+need exact mapping. Review 17 names the mapping as unresolved.</td>
+</tr>
+</tbody>
+</table>
+<p>The relation-and-matrix question is explicitly marked at
+<code>design/stream/relations-and-matrix.md#how-do-pairs-account-relations-map</code>.
+No versioned mapping from either external BitLedger table into STREAM
+was found in the checked-in design. The two archived BitLedger documents
+were inspected as local source snapshots because the STREAM reviews
+refer to them; they are not silently promoted to STREAM authorities.</p>
+<p>The relevant exact STREAM targets are
+<code>spec/versions/v0.1c.md#v01c-birth-kinds</code> (d-082 outside
+kind), <code>#v01c-issuer</code> (d-090 issuer rule),
+<code>#v01c-units-steps</code> (d-057), <code>#v01c-kernel-laws</code>,
+<code>#v01c-kernel-guards</code>, <code>#v01c-kernel-effects</code>, and
+<code>#v01c-native-kernel</code>. In the pair table below, each
+<code>Workbook row</code> value is the row ID in the <code>Pairs</code>
+sheet, qualified by the workbook as
+<code>stream-accounting-pairs:pairs:&lt;ID&gt;</code>; each phrase row
+is <code>stream-accounting-pairs:phrases (56):&lt;ID&gt;-U</code> or
+<code>-D</code>.</p>
+<h2 id="keep-the-classification-axes-separate">2. Keep the
+classification axes separate</h2>
+<p>These tables classify different things:</p>
+<ol type="1">
+<li>BitLedger v3 §6.1 classifies financial <strong>account-category
+pairs</strong> in a 4-bit field. Codes 0000–1101 name fourteen pairs;
+1110 is correction/netting and 1111 is a compound continuation
+marker.</li>
+<li>The Pairs application implements fourteen codes 0000–1101. It adds
+normal, reversal and edge descriptions for each, and
+<code>lib/entry.py::infer_pair</code> returns <code>compound</code> when
+the entry does not honestly fit its two-account model.</li>
+<li>The STREAM accounting workbook classifies seven financial account
+categories into 28 unordered pairs and writes 56 directional phrases.
+Its four groups are 14 exchanges, 4 closing cases, 4 barter/netting
+cases, and 6 reclassifications. These 28 are not a replacement for the
+Pairs application’s fourteen codes.</li>
+<li>The BitLedger Universal Domain §3.1 classifies sixteen
+<strong>relationship archetypes</strong>. They include transfers,
+obligations, reservations, transformations, state snapshots,
+corrections, and a compound continuation marker. Several describe flow
+shapes; others describe lifecycle or record structure.</li>
+<li>STREAM v0.1c classifies each fact by relation (<code>in</code>,
+<code>is</code>, <code>may</code>, <code>to</code>), cell, phase,
+modality, roles, typed identities, and a unit. Its
+<code>resource</code>/<code>record</code> class is a kind property fixed
+at birth. Neither an accounting category nor an archetype determines
+that class by itself.</li>
+</ol>
+<p>Equal four-bit widths do not imply equivalent meanings. The 128-cell
+table does not provide a direct numeric translation from either
+BitLedger four-bit field.</p>
+<p>This accounts for the expansion seen in the source work without
+treating the counts as competing answers: the Pairs application has 14
+codes and 42 named normal/reversal/edge descriptions; the STREAM
+workbook has 28 account-category pair rows and 56 directional phrases;
+the Universal Domain has 16 archetype codes. The “52 strong
+consequences” in the 2026-12-07 O-rule probe are 52 of 64 self/other
+rule cases, and the v0.1c native kernel’s “52” is its vector count.
+Neither is an account-pair count. Exact source note:
+<code>labs/2026-12-07-initialization-research-roundup-codex/files/notes/o_rule_and_coordinate_coverage_reconciliation.md</code>.</p>
+<h2 id="candidate-translation-rule-for-the-28-accounting-pairs">3.
+Candidate translation rule for the 28 accounting pairs</h2>
+<p>The workbook’s phrase rows state debit/credit postings. A candidate
+STREAM representation is to treat each account as a book and each pair
+as one <code>to</code> fact for a shared declared currency unit. Under
+the usual signed-posting view, a <code>to</code> fact from the
+credit-posted book to the debit-posted book gives the two
+equal-and-opposite postings. The workbook’s <code>U</code> phrase uses
+the debit/credit sides shown below; its <code>D</code> phrase reverses
+them. This is a domain adapter proposal, not a kernel inference.</p>
+<p>For the candidate wire-level form, the credit account is subject
+<code>s</code>, the debit account is object <code>o</code>, the currency
+is kind <code>k</code>, the positive amount is measure <code>m</code>,
+and <code>D=0</code> posts subject → object; <code>D=1</code> reverses
+it. The workbook’s <code>U</code> phrase uses the sides listed below;
+its <code>D</code> phrase reverses the endpoints. This depends on all of
+the following being declared outside the generic kernel: which identity
+represents each account; the currency unit and scale; the account-side
+polarity and normal-balance interpretation; whether the entry is a
+closing, barter/netting, or correction operation; and whether a
+multi-leg business event is one compound entry. A raw STREAM
+<code>to</code> fact does not carry those account semantics by itself.
+The exact workbook phrase and effect columns remain authoritative for
+the workbook’s proposed reading.</p>
+<p>There is a material kernel constraint behind this candidate. If
+account balances store signed debit/credit postings (debit positive,
+credit negative), a new credit posting moves the source account further
+below zero. The current 703 guard permits that only when the source is
+an issuer; d-090 lets a root-declared internal book issue record-class
+units, while resource-class units remain protected from an internal
+overdraft. A financial adapter could therefore need root declarations on
+selected credit-normal account books and a record-class currency unit.
+This is a possible use of d-090, not yet an owner-approved accounting
+policy. If account balances instead store every category’s normal
+balance as nonnegative, many double-entry pairs change two account
+balances in the same direction and cannot be represented by one
+conserving <code>to</code> fact without an additional domain model. The
+crosswalk does not decide between these balance conventions.</p>
+<p>For example, workbook X02-U (expense incurred on credit) has a debit
+posting to expense and a credit posting to liability. Under the
+signed-posting candidate, it is <code>to</code> from the liability book
+to the expense book: liability −q, expense +q. If the liability starts
+at zero, this needs that liability book to be a root-declared issuer of
+a record-class currency unit; otherwise 703 applies. X01-U (expense paid
+from an asset) is <code>to</code> from the funded asset book to the
+expense book and should pass only when the asset has q available.
+Neither case makes a physical inventory unit negative. A donated
+three-widget stock inflow is a separate resource-class event:
+<code>outside:widgets → book:inventory</code>, which leaves inventory +3
+and the outside boundary −3. Whether the donation is also income, owner
+contribution, or another financial classification is a separate
+accounting question.</p>
+<h3 id="account-pair-row-crosswalk">Account-pair row crosswalk</h3>
+<p><code>U</code> means the workbook’s “first increases” phrase;
+<code>D</code> means “first decreases.” The candidate <code>U</code>
+source/destination below follows the workbook’s debit/credit fields
+(credit account → debit account); <code>D</code> reverses the endpoints.
+It does not assert that STREAM has adopted these pair meanings.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Workbook row</th>
+<th>Categories</th>
+<th>Workbook group / source code</th>
+<th>Candidate <code>U</code> <code>to</code> endpoints</th>
+<th>Mapping status / remaining question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>X01</td>
+<td>Operating expense / Asset</td>
+<td>Exchange / 0000</td>
+<td>Asset → Operating expense</td>
+<td>Candidate signed posting. Verify whether operating expense is a
+record-class account unit or a domain label.</td>
+</tr>
+<tr class="even">
+<td>X02</td>
+<td>Operating expense / Liability</td>
+<td>Exchange / 0001</td>
+<td>Liability → Operating expense</td>
+<td>Candidate signed posting. Workbook phrase is expense incurred on
+credit; liability and expense both rise in normal-balance language.</td>
+</tr>
+<tr class="odd">
+<td>X03</td>
+<td>Non-operating expense / Asset</td>
+<td>Exchange / 0010</td>
+<td>Asset → Non-operating expense</td>
+<td>Candidate signed posting. Loss/write-off phrase needs an evidence
+and recognition policy.</td>
+</tr>
+<tr class="even">
+<td>X04</td>
+<td>Non-operating expense / Liability</td>
+<td>Exchange / 0011</td>
+<td>Liability → Non-operating expense</td>
+<td>Candidate signed posting. Accrual and later settlement are distinct
+events.</td>
+</tr>
+<tr class="odd">
+<td>X05</td>
+<td>Operating income / Asset</td>
+<td>Exchange / 0100</td>
+<td>Operating income → Asset</td>
+<td>Candidate signed posting. Revenue recognition and receipt may be
+separate entries.</td>
+</tr>
+<tr class="even">
+<td>X06</td>
+<td>Operating income / Liability</td>
+<td>Exchange / 0101</td>
+<td>Liability → Operating income</td>
+<td>Candidate signed posting. The workbook specifically corrects
+BitLedger v3’s phrase: earning a customer deposit reduces a liability;
+it is not a receivable.</td>
+</tr>
+<tr class="odd">
+<td>X07</td>
+<td>Non-operating income / Asset</td>
+<td>Exchange / 0110</td>
+<td>Non-operating income → Asset</td>
+<td>Candidate signed posting. A grant, gift, and gain need not share a
+domain treatment.</td>
+</tr>
+<tr class="even">
+<td>X08</td>
+<td>Non-operating income / Liability</td>
+<td>Exchange / 0111</td>
+<td>Liability → Non-operating income</td>
+<td>Candidate signed posting. Debt forgiveness is a decrease in
+liability paired with income recognition; whether it is valid depends on
+the domain evidence.</td>
+</tr>
+<tr class="odd">
+<td>X09</td>
+<td>Asset / Liability</td>
+<td>Exchange / 1000</td>
+<td>Liability → Asset</td>
+<td>Candidate signed posting. A loan receipt and a credit purchase
+differ in their real-world evidence though the category pair is
+shared.</td>
+</tr>
+<tr class="even">
+<td>X10</td>
+<td>Asset / Equity</td>
+<td>Exchange / 1001</td>
+<td>Equity → Asset</td>
+<td>Candidate signed posting. Owner contribution and distribution have
+different authority and direction; workbook <code>D</code> reverses
+this.</td>
+</tr>
+<tr class="odd">
+<td>X11</td>
+<td>Liability / Equity</td>
+<td>Exchange / 1010</td>
+<td>Liability → Equity</td>
+<td>Candidate signed posting. Equity-to-liability conversion is not the
+same as a payment or transfer of a resource.</td>
+</tr>
+<tr class="even">
+<td>X12</td>
+<td>Asset / Asset</td>
+<td>Exchange / 1011</td>
+<td>Second asset → first asset</td>
+<td>Candidate signed posting. Internal transfer is the nearest flow
+archetype, but source/destination identities and ownership boundary
+still matter.</td>
+</tr>
+<tr class="odd">
+<td>X13</td>
+<td>Liability / Liability</td>
+<td>Exchange / 1100</td>
+<td>First liability → second liability</td>
+<td>Candidate signed posting. Novation/reassignment requires evidence of
+the counterparty change; not ordinary asset movement.</td>
+</tr>
+<tr class="even">
+<td>X14</td>
+<td>Equity / Equity</td>
+<td>Exchange / 1101</td>
+<td>First equity → second equity</td>
+<td>Candidate signed posting. Reallocation changes account
+classification; no physical resource movement is implied.</td>
+</tr>
+<tr class="odd">
+<td>C01</td>
+<td>Operating income / Equity</td>
+<td>Closing / no BitLedger code</td>
+<td>Equity → Operating income</td>
+<td>Candidate signed posting only. Workbook <code>D</code> is the normal
+close (income decreases, equity increases); <code>U</code> reopens.
+Closing-period policy is outside the kernel.</td>
+</tr>
+<tr class="even">
+<td>C02</td>
+<td>Non-operating income / Equity</td>
+<td>Closing / no BitLedger code</td>
+<td>Equity → Non-operating income</td>
+<td>Same qualification as C01.</td>
+</tr>
+<tr class="odd">
+<td>C03</td>
+<td>Operating expense / Equity</td>
+<td>Closing / no BitLedger code</td>
+<td>Equity → Operating expense</td>
+<td>Candidate signed posting. Direct owner payment and period close are
+different scenarios under one workbook pair.</td>
+</tr>
+<tr class="even">
+<td>C04</td>
+<td>Non-operating expense / Equity</td>
+<td>Closing / no BitLedger code</td>
+<td>Equity → Non-operating expense</td>
+<td>Candidate signed posting. The phrase does not by itself identify who
+paid or whether this is a close.</td>
+</tr>
+<tr class="odd">
+<td>B01</td>
+<td>Operating income / Operating expense</td>
+<td>Barter/netting / 1110 netting</td>
+<td>Operating income → Operating expense</td>
+<td>Candidate signed posting. A service exchange may require two typed
+units or a compound of more than one fact; monetary netting is a
+separate profile.</td>
+</tr>
+<tr class="even">
+<td>B02</td>
+<td>Operating income / Non-operating expense</td>
+<td>Barter/netting / 1110 netting</td>
+<td>Operating income → Non-operating expense</td>
+<td>Candidate signed posting. Confirm tax/accounting treatment and
+whether the pair is a netting or settlement.</td>
+</tr>
+<tr class="odd">
+<td>B03</td>
+<td>Non-operating income / Operating expense</td>
+<td>Barter/netting / 1110 netting</td>
+<td>Non-operating income → Operating expense</td>
+<td>Candidate signed posting. Insurance paid directly to a repair
+provider may involve a third party and more than two postings.</td>
+</tr>
+<tr class="even">
+<td>B04</td>
+<td>Non-operating income / Non-operating expense</td>
+<td>Barter/netting / 1110 netting</td>
+<td>Non-operating income → Non-operating expense</td>
+<td>Candidate signed posting. FX gain and loss can involve valuation and
+conversion rules absent from generic <code>to</code>.</td>
+</tr>
+<tr class="odd">
+<td>R01</td>
+<td>Operating expense / Operating expense</td>
+<td>Reclassification / 1110 correction</td>
+<td>Second operating expense → first operating expense</td>
+<td>Candidate signed posting. Correction/reclassification provenance and
+which account is corrected must be explicit.</td>
+</tr>
+<tr class="even">
+<td>R02</td>
+<td>Non-operating expense / Non-operating expense</td>
+<td>Reclassification / 1110 correction</td>
+<td>Second non-operating expense → first non-operating expense</td>
+<td>Same qualification as R01.</td>
+</tr>
+<tr class="odd">
+<td>R03</td>
+<td>Operating expense / Non-operating expense</td>
+<td>Reclassification / 1110 correction</td>
+<td>Non-operating expense → Operating expense</td>
+<td>Candidate signed posting. Workbook <code>D</code> reverses the
+reclassification.</td>
+</tr>
+<tr class="even">
+<td>R04</td>
+<td>Operating income / Operating income</td>
+<td>Reclassification / 1110 correction</td>
+<td>First operating income → second operating income</td>
+<td>Candidate signed posting. Workbook <code>U</code> moves value into
+first; direction must be checked against account-side signs in the
+consuming pack.</td>
+</tr>
+<tr class="odd">
+<td>R05</td>
+<td>Non-operating income / Non-operating income</td>
+<td>Reclassification / 1110 correction</td>
+<td>First non-operating income → second non-operating income</td>
+<td>Same qualification as R04.</td>
+</tr>
+<tr class="even">
+<td>R06</td>
+<td>Operating income / Non-operating income</td>
+<td>Reclassification / 1110 correction</td>
+<td>Operating income → Non-operating income</td>
+<td>Candidate signed posting. Workbook <code>D</code> reverses the
+reclassification.</td>
+</tr>
+</tbody>
+</table>
+<p>Every workbook row has an exact directional phrase target:
+<code>&lt;Pair-ID&gt;-U</code> and <code>&lt;Pair-ID&gt;-D</code> on
+<code>stream-accounting-pairs:phrases (56)</code>. The table above does
+not collapse their distinct examples or frequency notes. The ODS remains
+the authoritative workbook; this note does not change it.</p>
+<h2 id="the-pairs-applications-14-code-layer">4. The Pairs application’s
+14-code layer</h2>
+<p>The Pairs application uses the same fourteen four-bit values as the
+financial table in BitLedger v3, but its operational meanings come from
+its own source files. In <code>modules/dot.py</code> and
+<code>modules/link.py</code>, expressions select account groups and
+debit/credit direction; in <code>lib/entry.py</code>, account types plus
+the operating/non-operating path choose the code.
+<code>docs/journal-rules.md</code> writes a <code>pair:XXXX</code> tag.
+This is an application convention and a useful adapter precedent, not
+evidence that STREAM has adopted the code field.</p>
+<table>
+<colgroup>
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pair code</th>
+<th>Symbol</th>
+<th>Pairs application’s normal / reversal / edge cases</th>
+<th>Workbook row</th>
+<th>Crosswalk note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0000</td>
+<td><code>&lt;</code></td>
+<td>Pay operating expense from bank / supplier refund / prepaid expense
+reclassification</td>
+<td>X01</td>
+<td>Normal and reversal align with the workbook’s two directions.
+Prepayment recognition is a distinct event within the same
+categories.</td>
+</tr>
+<tr class="even">
+<td>0001</td>
+<td><code>&gt;</code></td>
+<td>Expense incurred on credit / credit-card reversal / accrued-expense
+adjustment</td>
+<td>X02</td>
+<td>Accrual and reversal require evidence/period context beyond the pair
+code.</td>
+</tr>
+<tr class="odd">
+<td>0010</td>
+<td><code>&lt;&lt;</code></td>
+<td>Amortization or non-core expense / non-op reversal /
+asset-impairment write-down</td>
+<td>X03</td>
+<td>Amortization, impairment and disposal loss share categories but are
+distinct events.</td>
+</tr>
+<tr class="even">
+<td>0011</td>
+<td><code>&gt;&gt;</code></td>
+<td>Interest expense on loan / interest adjustment / penalty accrued on
+debt</td>
+<td>X04</td>
+<td>All are expense/liability postings; timing and obligation evidence
+differ.</td>
+</tr>
+<tr class="odd">
+<td>0100</td>
+<td><code>&lt;.</code></td>
+<td>Revenue received as cash/deposit / client refund / barter or trade
+exchange</td>
+<td>X05</td>
+<td>Cash receipt/refund align with the pair; barter may require
+additional legs and may map to B01–B04 instead.</td>
+</tr>
+<tr class="even">
+<td>0101</td>
+<td><code>&gt;.</code></td>
+<td>Revenue earned, not yet received / accrued-revenue reversal /
+deferred-revenue recognition</td>
+<td>X06</td>
+<td><strong>Semantic conflict:</strong> app prose mixes a receivable
+(asset) with deferred revenue (liability). The workbook separates them:
+ordinary receivable maps to income/asset (X05); its X06 phrase is
+liability release on delivery.</td>
+</tr>
+<tr class="odd">
+<td>0110</td>
+<td><code>&lt;&lt;.</code></td>
+<td>One-time income received / reversal / gain on sale of asset</td>
+<td>X07</td>
+<td>A disposal gain commonly needs proceeds, asset carrying value and
+gain legs, not a single pair alone.</td>
+</tr>
+<tr class="even">
+<td>0111</td>
+<td><code>&gt;&gt;.</code></td>
+<td>Non-op income on credit / reversal / debt forgiveness as income</td>
+<td>X08</td>
+<td>Forgiveness needs a creditor’s evidence/authority and an explicit
+liability reduction.</td>
+</tr>
+<tr class="odd">
+<td>1000</td>
+<td><code>&lt;.&gt;</code></td>
+<td>Asset acquired on credit / loan payment / refinancing existing
+debt</td>
+<td>X09</td>
+<td>Refinancing may actually be a liability/liability pair (X13) or
+multiple postings, depending on the event.</td>
+</tr>
+<tr class="even">
+<td>1001</td>
+<td><code>&lt;..</code></td>
+<td>Owner invests / owner draws / dividend or distribution</td>
+<td>X10</td>
+<td>Owner authority and whether a dividend is declared before payment
+are separate facts.</td>
+</tr>
+<tr class="odd">
+<td>1010</td>
+<td><code>&gt;..</code></td>
+<td>Equity converts to liability / liability converts to equity /
+shareholder-loan reclassification</td>
+<td>X11</td>
+<td>Candidate signed posting, with instrument terms and effective date
+supplied by a domain profile.</td>
+</tr>
+<tr class="even">
+<td>1011</td>
+<td><code>..&lt;</code></td>
+<td>Internal asset transfer / reversal / savings or investment
+deposit</td>
+<td>X12</td>
+<td>Closest to Universal Domain 1011 Internal Transfer; unit and
+ownership boundary still must be declared.</td>
+</tr>
+<tr class="odd">
+<td>1100</td>
+<td><code>..&gt;</code></td>
+<td>Liability assumed/transferred in / transferred out / refinance one
+loan with another</td>
+<td>X13</td>
+<td>Creditor/debtor identity and novation evidence matter; not a
+resource transfer by itself.</td>
+</tr>
+<tr class="even">
+<td>1101</td>
+<td><code>..</code></td>
+<td>Equity reallocated in / out / retained-earnings close</td>
+<td>X14</td>
+<td>Retained earnings closing also touches income/expense accounts and
+may require compound postings or a closing profile.</td>
+</tr>
+</tbody>
+</table>
+<p>The Pairs app’s fourteen entries each have three named views (normal,
+reversal, edge), so its content is not merely fourteen undirected pairs.
+It is also not the workbook’s 56-phrase table: the app’s edge cases can
+be multi-leg or cross-category events, while the workbook adds distinct
+pair rows for closing, barter/netting and reclassification. An adapter
+should retain the source ID and the particular operation; it must not
+infer an edge case solely from the two account types.</p>
+<h2 id="universal-domain-archetype-crosswalk">5. Universal Domain
+archetype crosswalk</h2>
+<p>The status labels below mean: <strong>candidate</strong> = a possible
+STREAM construction needs domain validation; <strong>partial</strong> =
+some structure has an analogue but the archetype’s semantics are not
+preserved; <strong>no direct equivalent</strong> = the archetype
+conflates a domain rule with transport/control structure or requires a
+different model. None is an approved translation.</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Code</th>
+<th>Universal Domain archetype (§3.1)</th>
+<th>Candidate STREAM construction</th>
+<th>Status and coding question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0000</td>
+<td>Source to Sink</td>
+<td><code>to</code> between source and destination books;
+<code>outside</code> can be an explicit boundary endpoint</td>
+<td>Candidate. State whether the boundary is inside/outside the
+conservation scope and which class of unit may be issued there.</td>
+</tr>
+<tr class="even">
+<td>0001</td>
+<td>Parent to Child</td>
+<td><code>in</code> for membership/allocation scope, or <code>to</code>
+for a quantity movement between parent and child books</td>
+<td>Partial. The original table mixes hierarchy and quantity allocation;
+choose based on the event, not this code.</td>
+</tr>
+<tr class="odd">
+<td>0010</td>
+<td>Debtor to Creditor</td>
+<td>A <code>may</code>-governed obligation record, or a <code>to</code>
+transfer if quantity actually moved</td>
+<td>Partial. An obligation outstanding is not a completed transfer;
+specify instrument, amount, unit, due window and settlement link.</td>
+</tr>
+<tr class="even">
+<td>0011</td>
+<td>Mutual Exchange</td>
+<td>Compound entry containing one or more <code>to</code> facts</td>
+<td>Candidate. A bilateral exchange of different units cannot be reduced
+to one conserved <code>to</code>; exchange rate and unit conversions
+need a named profile.</td>
+</tr>
+<tr class="odd">
+<td>0100</td>
+<td>Loss / Dissipation</td>
+<td><code>to</code> from a stock book to an explicit outside sink, or an
+evidence-bearing loss/write-off entry</td>
+<td>Partial. The archetype’s environmental loss must not be confused
+with an accounting expense, correction, or negative inventory.</td>
+</tr>
+<tr class="even">
+<td>0101</td>
+<td>Generation / Input</td>
+<td><code>to</code> from an explicit outside source into a receiving
+book</td>
+<td>Candidate. For resource units this uses the outside-book exception;
+add a conformance vector for that rule.</td>
+</tr>
+<tr class="odd">
+<td>0110</td>
+<td>Reservation / Escrow</td>
+<td>Pending <code>to</code> with a hold, then settle or undo by
+continuation</td>
+<td>Partial. A reservation is not a completed transfer; define the
+escrow identity and authority.</td>
+</tr>
+<tr class="even">
+<td>0111</td>
+<td>Repayment / Return</td>
+<td>New reverse-direction <code>to</code>, or cited move/settlement
+under a defined contract</td>
+<td>Partial. Repayment discharges an obligation; an inverse transfer is
+not always the same legal event as repayment.</td>
+</tr>
+<tr class="odd">
+<td>1000</td>
+<td>Transformation</td>
+<td>Compound facts consuming input unit(s) and producing output unit(s),
+with a declared process boundary</td>
+<td>Partial. Each v0.1c <code>to</code> fact conserves its own unit;
+conversion, yield, loss and generation rules are not implicit.</td>
+</tr>
+<tr class="even">
+<td>1001</td>
+<td>Distribution</td>
+<td>Compound entry with multiple <code>to</code> facts from one
+source</td>
+<td>Candidate. Define atomicity, total quantity, destination selection,
+and per-leg evidence.</td>
+</tr>
+<tr class="odd">
+<td>1010</td>
+<td>Aggregation</td>
+<td>Compound entry with multiple <code>to</code> facts into one
+destination</td>
+<td>Candidate. Distinguish physical aggregation from simply grouping
+independent records.</td>
+</tr>
+<tr class="even">
+<td>1011</td>
+<td>Internal Transfer</td>
+<td><code>to</code> between books within a declared containing
+boundary</td>
+<td>Candidate. Owner and boundary do not necessarily identify the same
+scope; unit compatibility still applies.</td>
+</tr>
+<tr class="odd">
+<td>1100</td>
+<td>Obligation Transfer</td>
+<td>Cited change to the obligation’s responsible party/creditor, using a
+typed record and authority</td>
+<td>Partial. A book transfer does not change the creditor identity;
+d-093’s reversal rules concern pack binds and peer pins, not this
+mapping.</td>
+</tr>
+<tr class="even">
+<td>1101</td>
+<td>State Commit</td>
+<td><code>is</code> sample/reading for an observed state, with the unit
+and evidence stated</td>
+<td>Partial. A snapshot is not a flow and must not double-post a
+balance.</td>
+</tr>
+<tr class="odd">
+<td>1110</td>
+<td>Correction / Void</td>
+<td>Move record reversing a cited entry, or a later correcting entry
+with <code>reason</code> and evidence</td>
+<td>Partial. Universal Domain says inference suspended/correction;
+BitLedger v3 also uses 1110 for netting. They need separate named
+operations/profiles.</td>
+</tr>
+<tr class="even">
+<td>1111</td>
+<td>Compound Continuation</td>
+<td>Multi-fact compound entry (one STREAM position), or linked entries
+with explicit <code>cites</code> relations</td>
+<td>No direct equivalent. v0.1c compound entries group facts atomically;
+its batch/move/link constructs are not the BitLedger cross-record
+continuation marker. Preserve the distinction.</td>
+</tr>
+</tbody>
+</table>
+<p>The universal source itself states that all sixteen archetypes share
+a conservation invariant and supplies environment/null endpoints for
+loss and generation. STREAM v0.1c requires explicit endpoints and checks
+paired postings per unit. The phrase “environment” is not automatically
+the STREAM <code>outside</code> kind, and an archetype label alone
+supplies neither identity, unit, authority, evidence nor class.</p>
+<h2 id="crosswalk-consequences-for-v0.1c-kernel-coding">6. Crosswalk
+consequences for v0.1c kernel coding</h2>
+<ol type="1">
+<li><strong>Do not add pair/archetype code meanings to the
+kernel.</strong> They are domain classifications. A pack or adapter can
+map their rows to explicit STREAM entries once the owner approves the
+mapping and its profile.</li>
+<li><strong>Keep resource/record class orthogonal.</strong> Account
+category (<code>asset</code>, <code>expense</code>, etc.) and archetype
+(<code>loss</code>, <code>generation</code>) do not determine STREAM
+kind class. The adapter must declare which unit identity is
+resource-class and which is record-class.</li>
+<li><strong>Boundary cases need bytes and vectors.</strong> Current
+Python and Rust kernels treat <code>outside</code> as an issuer by kind
+for any unit; a root-declared internal issuer is limited to record-class
+units. The v0.1c handover records that no resource-class issuer vector
+exists. <code>kernel/v0.1c/vectors/kernel-v0.1c-step3.jsonl:KI01</code>
+tests a root-declared issuer with record-class EUR and accepts the
+overdraft; <code>:KI02</code> tests a non-root declaration (705)
+followed by an overdraft (703), also with EUR. A new gift/generation
+vector should establish a resource-class unit explicitly and demonstrate
+outside → book accepted; an internal declared issuer attempting the same
+without stock should refuse 703.</li>
+<li><strong>Loss is not an overdraft.</strong> A physical stock loss can
+be an outflow from a sufficiently funded stock book to an explicit sink.
+It should not create a negative stock balance. If the event instead
+recognizes an expense or corrects a prior claim, that needs a separate
+account profile and evidence.</li>
+<li><strong>Multi-leg mappings need conformance fixtures.</strong>
+Distribution, aggregation, and transformations may use compound entries,
+but v0.1c checks each fact under its own relation/unit and has no
+general conservation law across different unit identities. Tests should
+pin balances, verdicts and whole end state in both Python and Rust after
+the owner settles a profile.</li>
+<li><strong>Keep authority and semantics distinct.</strong> A kernel
+acceptance says the log operation passes guards; it does not establish
+that “gift,” “loss,” “debt forgiveness,” or “expense” is factually true
+or correctly classified. The Reader should show the profile’s label
+while retaining the underlying typed facts and provenance.</li>
+</ol>
+<h2 id="separate-glossary-and-reader-observations">7. Separate glossary
+and Reader observations</h2>
+<p>Claude’s accompanying review is confirmed in the current checkout
+with one wording refinement:</p>
+<ul>
+<li><code>spec/glossary.md</code> has no entries for
+<code>outside book</code> or <code>issuer</code>, nor entries for
+several late v0.1c terms including bookkeeping entry, move record,
+grant-limit unit, several roots, and anchor reversal. The spec’s rules
+remain present; the glossary simply does not index these terms yet.</li>
+<li><code>kernel/v0.1c/reader/view.py</code>’s <code>SEED_KIND</code>
+map names indices 0–11 and omits kernel property index 12
+(<code>issuer</code>), despite v0.1c §2.3.1 and §3.2 assigning it.
+<code>View.name</code> therefore cannot show the intended
+<code>kernel:issuer</code> label without a label pack; it will use a
+generic kind/register fallback. The proposed one-line map addition is a
+Reader implementation fix, not a crosswalk rule.</li>
+<li>These are adjacent Reader/glossary observations, not a reason to
+couple Reader design to this account mapping. No code or glossary text
+is changed by this crosswalk.</li>
+</ul>
+<h2 id="open-owner-questions">8. Open owner questions</h2>
+<ol type="1">
+<li>Is the proposed signed-posting adapter (credit book → debit book;
+reverse for <code>&lt;Pair-ID&gt;-D</code>) a useful way to represent
+the workbook’s 56 phrases as STREAM <code>to</code> facts, with category
+polarity supplied by a versioned accounting pack?</li>
+<li>Should the 28-row workbook mapping and 16-archetype mapping remain
+separate crosswalk layers, with only evidenced links between them?</li>
+<li>Should generation/loss boundary examples be the first kernel vectors
+added after confirmation, given d-090 and the missing resource-class
+issuer test?</li>
+<li>Does the owner want this crosswalk promoted into the standing design
+record or backlog only after reviewing the proposed mapping?</li>
+</ol>
+<p>Until reviewed, do not alter v0.1c, its decisions, either kernel, the
+glossary, or the master workbook on the basis of this proposal.</p>
+</body>
+</html>

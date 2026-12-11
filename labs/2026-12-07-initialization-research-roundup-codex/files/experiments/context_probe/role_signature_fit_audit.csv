@@ -1,0 +1,5 @@
+relation,candidate_signature,legacy_fact_count,explicitly_complete_count,candidate_complete_count,candidate_inherited_completions,candidate_incomplete_count,candidate_missing_role_patterns,representative_incomplete_legacy_key,representative_missing_roles,representative_role_origins
+IN,subject+object,75,6,6,0,69,(complete)=6; object+subject=33; subject=36,corpus_row=1; emission=1,subject,subject=absent; object=entry object token (main relation object); kind=absent; measure=absent
+IS,subject+kind+measure,207,1,131,130,76,(complete)=131; kind+measure=29; measure=47,corpus_row=1; emission=3,measure,subject=candidate only: enclosing entry object token; object=payload.kind; kind=model ROLE['kind'] constant; measure=absent
+MAY,subject+object+kind,84,2,2,0,82,(complete)=2; object=82,corpus_row=1; emission=5,object,subject=payload.rec; object=absent; kind=model ROLE['rec'] constant; measure=absent
+TO,subject+object+kind+measure,35,13,13,0,22,(complete)=13; kind+measure=4; kind+measure+subject=5; measure+object=3; subject=10,corpus_row=2; emission=1,kind+measure+subject,subject=absent; object=entry object token (main relation object); kind=absent; measure=absent

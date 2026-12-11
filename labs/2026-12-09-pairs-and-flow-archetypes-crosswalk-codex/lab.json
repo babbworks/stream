@@ -1,0 +1,85 @@
+{
+  "id": "2026-12-09-pairs-and-flow-archetypes-crosswalk-codex",
+  "title": "pairs and flow archetypes crosswalk",
+  "question": "How do the exact versioned BitLedger account pairs, Pairs phrases, and universal flow archetypes map to STREAM v0.1c relations, entries, book effects, units, and kernel rules?",
+  "author": "codex",
+  "created": "2026-12-09",
+  "kind": "changes",
+  "base": {
+    "commit": "eb09c645c84736b9d76dbc216797555382d1f8ae",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:design/stream/relations-and-matrix.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/persistent-questions.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1c.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1b.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/decisions/decisions.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/registers/stream-accounting-pairs.ods",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/registers/stream-spec-register.ods",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/14-human-agent-foundation-and-predictive-work.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/16-foundational-design-synthesis.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/17-conversation-coverage-and-open-obligations.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/kernel/kernel01c.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:crates/stream-v01c/src/kernel.rs",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/reader/view.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/glossary.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-step3.jsonl",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/crosswalk-v0.1-2026-12-09.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/crosswalk-v0.1-2026-12-09.md",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}

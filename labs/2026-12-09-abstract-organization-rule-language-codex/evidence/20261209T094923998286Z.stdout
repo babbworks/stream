@@ -1,0 +1,25 @@
+microgrid:
+  eligible contributors: [('certify', ['mira', 'ren']), ('frame', ['sol']), ('wire', ['kai', 'mira'])]
+  dependency paths: [('certify', 'frame'), ('certify', 'wire'), ('wire', 'frame')]
+  feasible arrangements: 3
+    order=['frame', 'wire', 'certify'] assignment={'certify': 'mira', 'frame': 'sol', 'wire': 'kai'}
+    order=['frame', 'wire', 'certify'] assignment={'certify': 'ren', 'frame': 'sol', 'wire': 'kai'}
+    order=['frame', 'wire', 'certify'] assignment={'certify': 'ren', 'frame': 'sol', 'wire': 'mira'}
+  rejected arrangements: [{'assignment': {'certify': 'mira', 'frame': 'sol', 'wire': 'mira'}, 'reasons': [('incompatible-assignment', 'mira', ['certify', 'wire'])]}]
+  blocked permitted pairs: [(('jo', 'wire'), [('missing-capability', ('jo', 'wire', 'safety'))]), (('tal', 'wire'), [('unavailable', ('tal',))])]
+  derivation for mira -> certify: [('available', 'mira'), ('allowed', 'mira', 'certify'), ('needs', 'certify', 'inspection'), ('has', 'mira', 'inspection')]
+  derivation for sol -> frame: [('available', 'sol'), ('allowed', 'sol', 'frame'), ('needs', 'frame', 'fabrication'), ('needs', 'frame', 'safety'), ('has', 'sol', 'fabrication'), ('has', 'sol', 'safety')]
+  derivation for kai -> wire: [('available', 'kai'), ('allowed', 'kai', 'wire'), ('needs', 'wire', 'electrical'), ('needs', 'wire', 'safety'), ('has', 'kai', 'electrical'), ('has', 'kai', 'safety')]
+archive:
+  eligible contributors: [('digitize', ['node-7']), ('index', ['node-12', 'node-22']), ('release', ['node-19', 'node-22'])]
+  dependency paths: [('index', 'digitize'), ('release', 'digitize'), ('release', 'index')]
+  feasible arrangements: 3
+    order=['digitize', 'index', 'release'] assignment={'digitize': 'node-7', 'index': 'node-12', 'release': 'node-19'}
+    order=['digitize', 'index', 'release'] assignment={'digitize': 'node-7', 'index': 'node-12', 'release': 'node-22'}
+    order=['digitize', 'index', 'release'] assignment={'digitize': 'node-7', 'index': 'node-22', 'release': 'node-19'}
+  rejected arrangements: [{'assignment': {'digitize': 'node-7', 'index': 'node-22', 'release': 'node-22'}, 'reasons': [('capacity-exceeded', 'node-22', 2, 1)]}]
+  blocked permitted pairs: []
+  derivation for node-7 -> digitize: [('available', 'node-7'), ('allowed', 'node-7', 'digitize'), ('needs', 'digitize', 'capture'), ('needs', 'digitize', 'metadata'), ('has', 'node-7', 'capture'), ('has', 'node-7', 'metadata')]
+  derivation for node-12 -> index: [('available', 'node-12'), ('allowed', 'node-12', 'index'), ('needs', 'index', 'catalog'), ('has', 'node-12', 'catalog')]
+  derivation for node-19 -> release: [('available', 'node-19'), ('allowed', 'node-19', 'release'), ('needs', 'release', 'metadata'), ('needs', 'release', 'review'), ('has', 'node-19', 'metadata'), ('has', 'node-19', 'review')]
+PASS: complete requirements, arrangements, explanations, prefix changes, and uncertainty

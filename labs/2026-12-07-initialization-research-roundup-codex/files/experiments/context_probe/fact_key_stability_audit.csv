@@ -1,0 +1,76 @@
+corpus_row,source_group,attached_fact_count,distinct_structural_key_count,duplicate_key_excess,sorted_keys_match_after_object_reversal,raw_emission_order_matches_after_object_reversal
+1,demo,6,6,0,1,0
+2,demo,3,3,0,1,0
+3,demo,3,3,0,1,0
+4,demo,4,4,0,1,0
+5,demo,4,4,0,1,0
+6,demo,4,4,0,1,0
+7,demo,4,4,0,1,0
+8,demo,4,4,0,1,0
+9,demo,5,5,0,1,0
+10,demo,1,1,0,1,1
+11,demo,3,3,0,1,0
+12,demo,3,3,0,1,0
+13,demo,4,4,0,1,0
+14,demo,5,5,0,1,0
+15,demo,6,6,0,1,0
+16,demo,4,4,0,1,0
+17,demo,5,5,0,1,0
+18,demo,6,6,0,1,0
+19,demo,3,3,0,1,0
+20,demo,8,8,0,1,0
+21,demo,3,3,0,1,0
+22,demo,4,4,0,1,0
+23,demo,5,5,0,1,0
+24,demo,5,5,0,1,0
+25,demo,5,5,0,1,0
+26,demo,5,5,0,1,0
+27,demo,3,3,0,1,0
+28,demo,3,3,0,1,0
+29,conformance,6,6,0,1,0
+30,conformance,6,6,0,1,0
+31,conformance,2,2,0,1,0
+32,conformance,5,5,0,1,0
+33,conformance,3,3,0,1,0
+34,conformance,2,2,0,1,0
+35,conformance,6,6,0,1,0
+36,conformance,2,2,0,1,0
+37,conformance,5,5,0,1,0
+38,conformance,3,3,0,1,0
+39,conformance,2,2,0,1,0
+40,conformance,6,6,0,1,0
+41,conformance,2,2,0,1,0
+42,conformance,6,6,0,1,0
+43,conformance,6,6,0,1,0
+44,conformance,2,2,0,1,0
+45,conformance,5,5,0,1,0
+46,conformance,3,3,0,1,0
+47,conformance,2,2,0,1,0
+48,pack,6,6,0,1,0
+49,pack,5,5,0,1,0
+50,pack,5,5,0,1,0
+51,pack,5,5,0,1,0
+52,pack,5,5,0,1,0
+53,pack,5,5,0,1,0
+54,pack,5,5,0,1,0
+55,pack,5,5,0,1,0
+56,pack,5,5,0,1,0
+57,pack,6,6,0,1,0
+58,pack,5,5,0,1,0
+59,pack,5,5,0,1,0
+60,pack,5,5,0,1,0
+61,pack,5,5,0,1,0
+62,pack,5,5,0,1,0
+63,pack,6,6,0,1,0
+64,pack,5,5,0,1,0
+65,pack,5,5,0,1,0
+66,your log,5,5,0,1,0
+67,your log,3,3,0,1,0
+68,your log,5,5,0,1,0
+69,your log,6,6,0,1,0
+70,your log,5,5,0,1,0
+71,your log,4,4,0,1,0
+72,your log,3,3,0,1,0
+73,your log,1,1,0,1,1
+74,your log,5,5,0,1,0
+75,your log,4,4,0,1,0

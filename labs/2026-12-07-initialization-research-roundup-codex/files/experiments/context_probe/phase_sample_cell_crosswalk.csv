@@ -1,0 +1,17 @@
+cell_id,relation,direction,modality,phase,legacy_source_entry_count,legacy_main_signature_complete,legacy_main_signature_incomplete,legacy_example_verbs,operator_matrix_status,evidence_limit
+in.into.actual.sample,in,into,actual,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+in.into.possible.sample,in,into,possible,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+in.out.actual.sample,in,out,actual,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+in.out.possible.sample,in,out,possible,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+is.into.actual.sample,is,into,actual,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+is.into.possible.sample,is,into,possible,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+is.out.actual.sample,is,out,actual,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+is.out.possible.sample,is,out,possible,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+may.into.actual.sample,may,into,actual,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+may.into.possible.sample,may,into,possible,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+may.out.actual.sample,may,out,actual,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+may.out.possible.sample,may,out,possible,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+to.into.actual.sample,to,into,actual,sample,10,0,10,MEASURE,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+to.into.possible.sample,to,into,possible,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+to.out.actual.sample,to,out,actual,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle
+to.out.possible.sample,to,out,possible,sample,0,0,0,,unsupported-open,Legacy position/verb lookup only; no candidate sample AST or per-cell effect oracle

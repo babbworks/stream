@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 101, in <module>
+    main()
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 74, in main
+    data, labels = build_log()
+                   ^^^^^^^^^^^
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 70, in build_log
+    return wire.encode(items + [{"control": "seal"}]), labels
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/kernel/v0.1c/wire/stream_wire.py", line 509, in encode
+    out += enc_fact(f, i < len(facts) - 1, eff, ctx, i == 0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/kernel/v0.1c/wire/stream_wire.py", line 415, in enc_fact
+    body += enc_value(rel, r, carry[r])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/kernel/v0.1c/wire/stream_wire.py", line 210, in enc_value
+    raise ValueError(f"bad value {v}")
+ValueError: bad value {'reg': 15}

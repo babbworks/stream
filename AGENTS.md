@@ -10,6 +10,9 @@
   source material that `design/` points to.
 - `babbworks/babb-home` renders copies of `design/` on the website. Edit here,
   never in those copies.
+- For unfolding, Lean and organizational research, read
+  [`design/RESEARCH-METHOD.md`](design/RESEARCH-METHOD.md): the owner's working
+  method, layered evidence boundaries and shared scenario indexes.
 
 ## Project documents
 
@@ -27,7 +30,7 @@ Read its README first.
 | Kernel construction by language | `design/registers/stream-implementations` |
 | Where any element is defined and referenced, and what depends on it | `design/registers/stream-concordance` (generated: `python3 design/tools/concordance.py build`; `where`, `impact`, `check`, `new`); marking rules in `design/MARKING.md` |
 | Open decisions written as prose, with defaults | `design/stream/persistent-questions.md` |
-| Tasks for contributors to pick up | `design/work-queue/` (CSV is the source; rebuild with `mach sheets build design/work-queue`) |
+| Tasks for contributors to pick up | `stream-spec-register` Backlog; `design/work-queue/` retains recovered-file review details (CSV source; rebuild with `mach sheets build design/work-queue`) |
 
 Working with the workbooks:
 

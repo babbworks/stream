@@ -1,0 +1,5 @@
+corpus_row,source_group,timestamp,legacy_verb,phase,target,actor,run_key,parent_key,status,use_map,legacy_main_cell,legacy_direction_bit,attached_to_fact_count,attached_to_source_paths,main_semantic_limit
+13,demo,1795484703.9,ACT,begin,task-83,agent:claude-07,k83,,,{},in.into.actual.begin,0,0,,candidate cell assigned by legacy verb/phase position lookup
+17,demo,1795484709.1,ACT,begin,task-83,agent:claude-07,k83.t1,k83,,{},in.into.actual.begin,0,0,,candidate cell assigned by legacy verb/phase position lookup
+18,demo,1795484710.4,ACT,end,task-83,agent:claude-07,k83.t1,,ok,"{""J"":""~343"",""xs"":""24.5""}",in.into.actual.end,0,2,/payload/use/J;/payload/use/xs,candidate cell assigned by legacy verb/phase position lookup
+20,demo,1795484713,ACT,end,task-83,agent:claude-07,k83,,ok,"{""J"":""76"",""ti"":""7150"",""to"":""393"",""xs"":""27.1""}",in.into.actual.end,0,4,/payload/use/J;/payload/use/ti;/payload/use/to;/payload/use/xs,candidate cell assigned by legacy verb/phase position lookup

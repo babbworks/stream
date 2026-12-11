@@ -1,0 +1,5 @@
+step,corpus_row,timestamp,phase,run_key,hypothetical_phase_effect,open_interval_ids_after_event,active_interval_ids_at_event_time,membership_actor_in_task,attached_to_fact_count,profile_assumption
+1,13,1795484703.9,begin,k83,open interval keyed by run,k83,k83,true,0,begin/end define interval; run key unique within log; half-open interval
+2,17,1795484709.1,begin,k83.t1,open interval keyed by run,k83;k83.t1,k83;k83.t1,true,0,overlapping nested spans for same topology pair are allowed
+3,18,1795484710.4,end,k83.t1,close exact interval keyed by run,k83,k83,true,2,end closes named span; attached TO facts are separate effects
+4,20,1795484713,end,k83,close exact interval keyed by run,,,false,4,end closes named span; topology identity remains historical
