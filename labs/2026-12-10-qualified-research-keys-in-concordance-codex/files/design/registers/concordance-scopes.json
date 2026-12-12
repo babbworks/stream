@@ -1,0 +1,8 @@
+{
+  "qualified_only_workbooks": [
+    "stream-organization-unfolding.xlsx"
+  ],
+  "qualified_only_sheets": {
+    "stream-test-results.xlsx": ["Criteria tree"]
+  }
+}
