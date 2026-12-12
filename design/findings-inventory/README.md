@@ -18,6 +18,11 @@ Milestone report: `milestone-report.md` + `milestone-report.pdf` +
 `naming-resolutions.csv`, regenerate with `build_report.py` (stdlib only;
 GitHub alert callouts in the MD render as tinted commentary blocks in the
 PDF, with contents page, shaded tables, and page numbers).
+Material recording report: `material-recording-report.md` +
+`material-recording-report.pdf` + `material-issues.csv` — twelve material
+functioning/recording issues left unaddressed by v0.1d-alpha, plain and
+technical terms, reader/utilization excluded appendix; regenerate PDF
+with `build_material_report.py` (stdlib only, same tinted format).
 
 ## Counts
 
