@@ -158,3 +158,50 @@ pricing one; each gives a different table in H7.
 and inherited headers (same-board, measured with the repository's own codec), and a declared
 board-selector field as a parameter (absent, a varint of stated width, or a peer reference),
 so the contract can price each.
+
+## Addendum 4: challenge notes on PR #95 (gen-spec-1 and examinations 1 to 3)
+
+Read in full 2026-12-12 (4 documents, 239 lines); PR open, owner's own. These are
+counterexample-style notes for the author to weigh, each tested against the stage 1 phase
+relation of PR #96 where it could be. None changes a decision.
+
+1. **Examination 1, the settling test.** "Implement Legal() over dataset tiers and the 52
+   vectors; every historical refusal must map to exactly one clause." (a) The dataset tiers
+   hold no refusals (workshop and handoffs are v0.1b, no refusals; layer 3 never replayed), so
+   only the 52 vectors, with 48 refused verdicts, can test refusals. (b) "Exactly one clause"
+   is ill-defined when a move violates several: alpha §4.1 makes the verdict the first failure
+   in pipeline order, so clause order must be stated, or the mapping is to the first violated
+   clause. (c) "Every acceptance to all clauses" fails by design where v0.1c accepts shapes the
+   gen-spec rejects (permissive absent roles, FND-036; cross-frame amend, FND-077); those are
+   migration-report shapes and the test should count them separately.
+2. **Examination 1, the verdict links legality to the two-byte case.** The mechanism that
+   holds is an entropy bound: if a state has few legal next moves, the signifier needs
+   few bits. Stage 1 computes it for the lifecycle: the legal events per chain state are 5 at
+   most (none), 3 in pending, in-progress and pending-in-progress, 2 for an establishment,
+   1 for a retired or undone item: at most 3 bits, and 0 to 2 once a chain has started. v0.1c
+   already realises this for continuation: the move byte is the 3-bit signifier over the 8
+   monoid maps, and the atlas out-degree is 4 (committed) or 8 (pending). The claim "enumerable
+   per state lets both ends agree on next signifiers" is therefore true and priceable, but
+   the two-byte case also needs inherited values (roles, amounts) from the cited entry; the
+   signifier alone does not carry them.
+3. **Examination 2, the manufacturing homomorphism.** As stated it fails against alpha §8.
+   "hold maps to sample with reserve held": a sample takes no reserve (§8.2); the reserve is
+   held by the pending in-progress state, not by a reading. "setup maps to begin reserve" and
+   "running maps to begin use" are two begins on one act chain, which §8.3 rule 4 refuses
+   (stage 1: begin, begin from none is undefined after the first). So h as written maps states
+   to phases, not moves to moves. A repair has to say which act chain each variant move lives
+   on. Not a refutation of the idea, a counterexample to the example.
+4. **Examination 3, suspension modelled as a begin without end.** Stage 1's legal moves from an
+   open interval are end, retire and sample. "Resume" and "close by offer" are not among them,
+   and "end" completes the act and applies its effect, so it is not "resume". Either suspension
+   is a board-level state (as in beta-two's system lifecycle: forming, active, parked,
+   closing, closed) and "resume" is a board move, or it is an item-level interval and "resume"
+   needs a defined meaning in the chain. The note mixes the levels. Also, "holding cost charged
+   to the parent book" is a new quantity rule not in any earlier text, so it is a stipulation
+   to name (owner direction 004).
+5. **gen-spec-1 section 5.** "Klein four, sample identity; composition partial monoid" holds on
+   interval phase within a modality; stage 1 finds it breaks exactly where a pending item is
+   settled or retired, so the section should name modality as a separate law.
+6. **gen-spec-1 open gates.** "Generator stated/executable" lists a gate that seed A1
+   (`kernel/v0.1c2/seed/a1`) already meets for the 128; what remains open is the 9
+   stipulations and phase.
