@@ -1358,3 +1358,7 @@ lab,ref,how
 2026-12-09-reader-crosswalk-completion-codex,file:design/stream/persistent-questions.md,uses
 2026-12-09-reader-crosswalk-completion-codex,file:docs/creation/review/17-conversation-coverage-and-open-obligations.md,uses
 2026-12-09-reader-crosswalk-completion-codex,file:notes/crosswalk-v0.2-2026-12-09.md,changes
+2026-12-10-stream-research-coordination-and-scenario-index-codex,file:spec/versions/v0.1c.md,uses
+2026-12-10-stream-research-coordination-and-scenario-index-codex,file:design/registers/stream-test-results.ods,uses
+2026-12-10-stream-research-coordination-and-scenario-index-codex,file:experiments/research-coordination/check_scenario_links.py,changes
+2026-12-10-stream-research-coordination-and-scenario-index-codex,file:experiments/research-coordination/working-model.md,changes

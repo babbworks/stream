@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-10-stream-research-coordination-and-scenario-index-codex",
+  "title": "Stream research coordination and scenario index",
+  "question": "How can the unfolding, Lean verification, scenarios and version proposals share traceable layered research?",
+  "author": "codex",
+  "created": "2026-12-10",
+  "kind": "changes",
+  "base": {
+    "commit": "eb09c645c84736b9d76dbc216797555382d1f8ae",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/v0.1c.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/registers/stream-test-results.ods",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/research-coordination/check_scenario_links.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/research-coordination/working-model.md",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
