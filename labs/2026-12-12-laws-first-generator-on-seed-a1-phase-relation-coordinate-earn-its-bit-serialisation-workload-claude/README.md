@@ -128,8 +128,10 @@ label with its consequence at settlement and in the Reader. (b) member only: sta
 thing joining. (c) both: boundary governs admission, member governs standing; the O twins then differ
 in consequence, which is what earn-its-bit asks. Muse's lean is (c). Cost of (c): a second check
 on every committed `in`, and a rule for who has standing over a member that is a resource.
-Reversible before freeze. Settling test: Legal() core, clause 4, run with each option over the
-`in` vectors. Not decided.
+Reversible before freeze. Settling test: Legal() core, clause 4, over the `in` vectors.
+**Owner choice, 2026-12-12 (in conversation): (c) both.** Recorded here and in the declared-breaks
+register as a gen-spec departure from v0.1c. It is not yet in gen-spec-1's text or in the Decisions
+log, which only the owner writes; the register keeps it marked "declared by the owner, pending text".
 
 **Open from slice 1.** The other 48 pairs: `may` and `to` (grant and book setup with a non-root
 actor), undo (D=1), and settlement forms; whether a non-root O=1 owner changes the pattern; and
