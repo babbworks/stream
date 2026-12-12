@@ -29,10 +29,12 @@ class ReaderExamples(unittest.TestCase):
         self.assertEqual((movement['s'], movement['o'], movement['k']), ('Operations', 'Reserve', 'Study units'))
         status, verdicts = stream.replay_log(data, policy)
         self.assertEqual(status['status'], 'complete')
-        self.assertEqual([(verdicts[i].accepted, verdicts[i].code) for i in range(1, 12)],
-                         [(True, 0)] * 7 + [(False, 500)] + [(True, 0)] * 3)
+        self.assertEqual([(verdicts[i].accepted, verdicts[i].code) for i in range(1, 34)],
+                         [(True, 0)] * 7 + [(False, 500)] + [(True, 0)] * 25)
         _, entries, _ = stream.w.read_log(data)
-        self.assertEqual([entry['facts'][0]['c'] for entry in entries], [0, 34, 6, 12, 22, 6, 66, 98, 2, 2, 66])
+        self.assertEqual([entry['facts'][0]['c'] for entry in entries],
+                         [0, 34, 6, 12, 22, 6, 66, 98, 2, 2, 66, 0, 2, 2, 2, 2, 2, 66,
+                          22, 6, 2, 2, 6, 34, 2, 2, 0, 0, 2, 35, 0, 0, 0])
         self.assertEqual(entries[6]['facts'][0]['phase'], 'sample')
         self.assertEqual(entries[5]['facts'][0]['move'], ['sigma'])
         self.assertIn('src', entries[6]['facts'][0]['extras'])
