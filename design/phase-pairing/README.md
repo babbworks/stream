@@ -4,14 +4,13 @@ Standing: **analysis and proposal, never normative.** Owner launch
 2026-12-12, following FND-037 from verb signatures batch 1. Nothing
 here amends the spec or kernel. The owner disposition belongs in a
 batched Draft Spec Amendment session; findings are captured in
-`design/registers/findings.csv` FND-085 to FND-090, with FND-037
+`design/registers/findings.csv` FND-091 to FND-096, with FND-037
 updated in the same pass.
 
 Probes ran against `origin/main` `5002cfe`; the branch was rebased
-onto `7e0ad50` before publication. Findings FND-055 to FND-084 are
-taken or reserved by merged state/signatures work and open PRs #76,
-#78, #80, #81 and #82, so this analysis starts at FND-085. Renumber
-if merge order changes those reservations.
+onto `7e0ad50` before publication and merged after PRs #76, #78, #80,
+#81 and #82, so this analysis is findings FND-091 to FND-096 in a
+sequential register.
 
 Regenerate:
 

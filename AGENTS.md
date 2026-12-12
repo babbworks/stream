@@ -36,8 +36,10 @@ Read its README first.
 | Structural kernel questions not yet a lab or decision: options, invariants, settling tests | [`design/kernel-explorations/`](design/kernel-explorations/README.md) |
 | Mathematical spaces baseline: mapped/incomplete spaces, primitive computations | [`design/mathematical-atlas/`](design/mathematical-atlas/README.md) |
 | Draft Verb Table 128 working table toward affirmed Verb Table v1 | [`design/verb-table/`](design/verb-table/README.md) |
+| Frame fence isolation: reported vs authoritative partitions, leaks, options | [`design/frame-fence/`](design/frame-fence/README.md) |
 | State and authority map: state objects, transitions, invariants, authority, refusals, gaps | [`design/state-authority-map/`](design/state-authority-map/README.md) |
 | Phase pairing: begin/end/sample/instant, pending, direction, frame | [`design/phase-pairing/`](design/phase-pairing/README.md) |
+| Wire and time analysis: header check proposal, encoding census, seal limits, anchor/validity/cadence probes | [`design/wire-time-analysis/`](design/wire-time-analysis/README.md) |
 | Session state at a pause or pivot: decisions, queued and parked work | [`design/sessions/`](design/sessions/README.md) |
 | Minute findings, unprobed areas, corrections, design questions from any investigation | [`design/registers/findings.csv`](design/registers/findings.md) |
 | Account-category pairs and their phrases | `design/registers/stream-accounting-pairs` |
