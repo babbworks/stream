@@ -1,21 +1,21 @@
 gap_id,area,state_objects,unknown_or_unprobed,evidence,next_check,findings
-GAP-01,canonical end-state schema,state objects,conformance lists balances holds memberships registry items grants evidence steps issuers kind/owner but map has no affirmed serialization/hash schema,spec 10; native fixtures,owner/spec disposition,FND-050
-GAP-02,context authority/state,contexts,spec write-right and refused-context dependents versus native kernel context branch without guard rights or Kernel context table,spec 2.7.1; kernel _fact,vectors for unauthorized/refused context,FND-054
-GAP-03,grant reach,authority,"reach holder/direct/transitive in spec, absent grant dict and holds check",spec d-055; kernel grants/_holds,probe direct/transitive reach or remove/defer,FND-051
-GAP-04,compound item state,items,links target pos.fact but Kernel.items keyed pos overwritten each fact,spec 4 13.5; kernel submit/_entry,compound continuation vectors and item key decision,FND-053
-GAP-05,deference acknowledgement lifecycle,authority process,"spec acknowledge pending, kernel warnings only and no pending acknowledgement state",spec 6.2; kernel _deference,state model and vectors,FND-055
-GAP-06,700/800 guard sites,refusals,"workbook validity and policy guards in spec order, no native kernel raise sites",spec 13.6 13.9; kernel grep,define workbook/policy refusal conditions or remove codes,FND-055
+GAP-01,canonical end-state schema,state objects,conformance lists balances holds memberships registry items grants evidence steps issuers kind/owner but map has no affirmed serialization/hash schema,spec 10; native fixtures,owner/spec disposition,FND-055
+GAP-02,context authority/state,contexts,spec write-right and refused-context dependents versus native kernel context branch without guard rights or Kernel context table,spec 2.7.1; kernel _fact,vectors for unauthorized/refused context,FND-059
+GAP-03,grant reach,authority,"reach holder/direct/transitive in spec, absent grant dict and holds check",spec d-055; kernel grants/_holds,probe direct/transitive reach or remove/defer,FND-056
+GAP-04,compound item state,items,links target pos.fact but Kernel.items keyed pos overwritten each fact,spec 4 13.5; kernel submit/_entry,compound continuation vectors and item key decision,FND-058
+GAP-05,deference acknowledgement lifecycle,authority process,"spec acknowledge pending, kernel warnings only and no pending acknowledgement state",spec 6.2; kernel _deference,state model and vectors,FND-060
+GAP-06,700/800 guard sites,refusals,"workbook validity and policy guards in spec order, no native kernel raise sites",spec 13.6 13.9; kernel grep,define workbook/policy refusal conditions or remove codes,FND-060
 GAP-07,amend authority/ignored fields,authority,"third-party widen, valid/c/phase/o ignored, exhausted resurrection",atlas batch3 FND-023,owner disposition before freeze,FND-023
 GAP-08,uses consumption lattice,authority,"begin/sample consume, pending none/settle one, record-over-log never, uses0 dead",atlas batch3 FND-024,owner disposition and regression vectors,FND-024
 GAP-09,crash shapes,refusals,pending settle missing k/m and absent o in instant crash instead of refusal,FND-021 FND-047,refusal-versus-crash disposition and vectors,FND-021 FND-047
 GAP-10,dead/shadowed sites,refusals,"403 second, 704 undo-is, effective truncation, 710 wire shadow",FND-019 FND-022,document/remove/defence-in-depth decision,FND-019 FND-022
 GAP-11,pending reverse and sample undo,transitions,M1D1 unreachable; D1 sample marks cited undone; pending begin end 603,signatures FND-037,intended reachable/defect decision,FND-037
 GAP-12,resource membership scope,membership,702 narrow and same-boundary repeat against d-056,signatures FND-046,scope decision and vectors,FND-046
-GAP-13,reported partition authority/reserve,partitions,"obs books/members/reg separated, grants/reserved/items not partitioned; reported may/to interactions unprobed",kernel state fields; FND-001,probe F1 may/to pending/settle authority and reserve,FND-001 FND-052
+GAP-13,reported partition authority/reserve,partitions,"obs books/members/reg separated, grants/reserved/items not partitioned; reported may live global and pending reserve blocks enacted posting measured FND-051",kernel state fields; signatures batch3 FND-051,decide reported grants/reserves intended or partition them,FND-001 FND-051 FND-057
 GAP-14,outside identity,books,catch-all outside identity collapses counterparty provenance,atlas/dataset FND-008,split per counterparty in dataset/spec disposition,FND-008
-GAP-15,evidence repeatability,evidence,anticipates/realises no used marker; peer reference state evidence only,kernel used set,contract probes,FND-050
-GAP-16,ownership/kind/unit amendment,identities,owner kind class unit step fixed at birth; no transfer/reclassify/restep transition mapped,kernel Sym steps,decide absence is invariant or design transition,FND-050
+GAP-15,evidence repeatability,evidence,anticipates/realises no used marker; peer reference state evidence only,kernel used set,contract probes,FND-055
+GAP-16,ownership/kind/unit amendment,identities,owner kind class unit step fixed at birth; no transfer/reclassify/restep transition mapped,kernel Sym steps,decide absence is invariant or design transition,FND-055
 GAP-17,multi-journal peer state,peers,"peer pin and peer reference exist, no multi-journal corpus or cross-log authority state",dataset FND-033,gap scenario encoder/replay,FND-033
 GAP-18,generated replay corpus gaps,replay,actor-disconnected anchor+validity batch coupling pending/reserve obs/auth delegated probes staged,atlas FND-029,run generated family tier-B,FND-029
 GAP-19,view composition/hiding,views,"derived views exist, composition/hiding and computed contact judgement undefined",FND-015 FND-016,Reader design with settling tests,FND-015 FND-016
-GAP-20,signatures reported half,transitions,verb signatures c64-127 undefined at map base; transition rows relation-level not verb-level,verb-table FND-020,stem batches 3-4,FND-020
+GAP-20,signatures reported resource,transitions,verb signatures c96-127 undefined; transition rows relation-level not verb-level,verb-table FND-020 FND-050,stem batch 4,FND-020

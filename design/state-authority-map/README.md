@@ -42,15 +42,15 @@ or dataset row that measured them.
   refusal coverage and crash/dead sites, grant chains, amend,
   validity, uses, entity contact and replay independence.
 - Verb table: `design/verb-table/` draft 128 rows with signatures
-  batches 1-2 (c0-63) defined-proposed at this map's base;
-  c64-127 signatures were still undefined, so transition rows are
+  batches 1-3 (c0-95) defined-proposed;
+  c96-127 reported-resource signatures still undefined, so transition rows are
   relation/phase/M/D level, not verb level (FND-020).
 - Dataset: `design/dataset/` three-layer base — Reader-study
   correctness seed with anchor reversal, workshop/handoffs
   scale/contact shape, gap scenarios expected-not-measured.
 - Findings Register: `design/registers/findings.csv`. Every minute
   finding from assembling this map is a row there in the same pass
-  (FND-050 to FND-055); no finding lives only in this folder.
+  (FND-055 to FND-060); no finding lives only in this folder.
 
 ## Contents and counts
 
@@ -70,8 +70,9 @@ or dataset row that measured them.
   partitions. Grants, reserved holds, items, Register, anchors and
   evidence use are single. The observation partition has no balance
   guard by design, fenced by reported-not-owned labelling in views
-  (FND-001). Reported `may`/`to` interaction with the single grant
-  list and reserve table is unprobed (FND-052).
+  (FND-001). Signatures batch 3 measured the leak: reported `may` grant
+  appended live globally and reported pending `to` reserve blocks
+  enacted posting (FND-051, FND-057).
 - **Items are the continuation spine.** Every accepted entry leaves
   an item with kind (genesis, context, bookkeeping, amend, retire,
   pending, inprogress, reading, establishment) and state (live,
@@ -79,7 +80,7 @@ or dataset row that measured them.
   anchor reversal are transitions on cited items. Compound entries
   are atomic, but native-kernel item state is keyed by entry
   position and overwritten per fact, although links may target
-  `pos.fact` (FND-053).
+  `pos.fact` (FND-058).
 - **Phase and pending decide effect timing.** Instant/end committed
   facts apply relation effects; begin opens in-progress; sample is a
   gauge reading that posts nothing; M=1 opens pending and, for `to`,
@@ -100,17 +101,17 @@ or dataset row that measured them.
   measured (FND-025).
 - **Two spec authority features have no native-kernel state.**
   Grant `reach` (holder/direct/transitive, d-055) is not stored in
-  the grant dict and `_holds` checks holder only (FND-051).
+  the grant dict and `_holds` checks holder only (FND-056).
   Deference `acknowledge` keeps an act pending in spec, but the
   kernel records warnings 950-952 only, with no pending
   acknowledgement lifecycle; spec guards 700 (workbook validity)
-  and 800 (policy) have no native-kernel raise sites (FND-055).
+  and 800 (policy) have no native-kernel raise sites (FND-060).
 - **Contexts are wire state with a kernel shadow.** Segment-local
   context tables resolve header, values, mask, cadence and recorder
   in the wire reader; the kernel records a context item with empty
   slots and its context branch does not call the guard-rights check
   although spec says a context entry needs the write right
-  (FND-054).
+  (FND-059).
 - **Refusals are pipeline-ordered and semantically remapped.**
   Semantic families do not follow hundred-families: only 6 of 11
   7xx kernel codes are authority (FND-011). All 30 kernel codes
@@ -131,7 +132,7 @@ lifecycle, 700/800 guards, amend and uses disposition, crash and
 dead sites, pending-reverse/sample shapes, membership scope,
 reported-partition interactions, outside identity, evidence
 repeatability, fixed owner/kind/unit, multi-journal state,
-generated replay probes, view composition/hiding, and reported-half
+generated replay probes, view composition/hiding, and reported-resource
 verb signatures. Each gap names its next check and finding row.
 Parked and staged are first-class; a gap row is not a queue.
 
@@ -140,5 +141,5 @@ Parked and staged are first-class; a gap row is not a queue.
 This map adopts nothing. Results bearing on the spec enter the
 Backlog or Decisions log only through the owner gate. Minute
 findings, unprobed areas and design questions from this pass are
-FND-050 to FND-055 in the Findings Register; earlier findings are
+FND-055 to FND-060 in the Findings Register; earlier findings are
 cited by bare id where the map places them.

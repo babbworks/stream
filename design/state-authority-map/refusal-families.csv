@@ -41,8 +41,8 @@ code,semantic_family,hundred_family,pipeline_stage,meaning,state_objects,evidenc
 128,state,1xx,context,context number unassigned current segment,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec/wire,
 201,state,2xx,chain,segment does not cite previous chain,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec/wire,
 202,state,2xx,seal/chain,seal or chain mismatch,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec/wire,
-700,policy,7xx,guards,workbook validity guard named in spec pipeline,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec-named-no-native-kernel-raise-site,FND-055
-800,policy,8xx,guards,policy guard named in spec pipeline,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec-named-no-native-kernel-raise-site,FND-055
-950,authority/process,9xx,deference,acted over delegate warning,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec/wire,FND-055
-951,authority/process,9xx,deference,deference reason missing warning,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec/wire,FND-055
-952,authority/process,9xx,deference,deference acknowledgement awaited warning,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec/wire,FND-055
+700,policy,7xx,guards,workbook validity guard named in spec pipeline,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec-named-no-native-kernel-raise-site,FND-060
+800,policy,8xx,guards,policy guard named in spec pipeline,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec-named-no-native-kernel-raise-site,FND-060
+950,authority/process,9xx,deference,acted over delegate warning,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec/wire,FND-060
+951,authority/process,9xx,deference,deference reason missing warning,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec/wire,FND-060
+952,authority/process,9xx,deference,deference acknowledgement awaited warning,wire framing contexts batches seals verdicts warnings,spec 2 6.2 9 13.6 13.9,spec/wire,FND-060
