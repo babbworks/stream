@@ -37,6 +37,7 @@ Read its README first.
 | Mathematical spaces baseline: mapped/incomplete spaces, primitive computations | [`design/mathematical-atlas/`](design/mathematical-atlas/README.md) |
 | Draft Verb Table 128 working table toward affirmed Verb Table v1 | [`design/verb-table/`](design/verb-table/README.md) |
 | Frame fence isolation: reported vs authoritative partitions, leaks, options | [`design/frame-fence/`](design/frame-fence/README.md) |
+| State and authority map: state objects, transitions, invariants, authority, refusals, gaps | [`design/state-authority-map/`](design/state-authority-map/README.md) |
 | Session state at a pause or pivot: decisions, queued and parked work | [`design/sessions/`](design/sessions/README.md) |
 | Minute findings, unprobed areas, corrections, design questions from any investigation | [`design/registers/findings.csv`](design/registers/findings.md) |
 | Account-category pairs and their phrases | `design/registers/stream-accounting-pairs` |
