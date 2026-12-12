@@ -250,7 +250,7 @@ beta-one (mechanism open); beta-two §4.1 settles fold at parse.
 
 Three sources from OpenAI's math history page (github.com/openai/math, December 12, 2026
 entry, with the November 24 and December 4 families) are registered at summary level in the
-Outside Comparisons Register on a separate branch, with the standing carried on that page:
+Outside Comparisons Register (EXT-SRC-024 to EXT-SRC-026, PR #92), with the standing carried on that page:
 claimed, partially formalized, retraction history. No analysis beyond summary and relevance.
 
 | Candidate | Where it would touch the matrix |
