@@ -46,7 +46,7 @@ vote. Three weak analogies do not outweigh one measured finding.
    named; Reader/profile only; vocabulary only; stream-irl only; parked
    horizon; reject-as-divergence (recorded divergences become guardrails
    in spec rationale).
-5. **Cross-synthesis with the findings inventory** (not started). Both
+5. **Cross-synthesis with the findings inventory** (executed 2026-12-12). Files: `phase5-crosswalk.csv`, `grand-synthesis.md`, `grand-synthesis.pdf`. Both
    syntheses emit candidates in the shared schema below; the join is
    mechanical and human attention goes to the four quadrants: finding +
    concept (strongest), finding only (internal repair), concept only
@@ -59,8 +59,8 @@ vote. Three weak analogies do not outweigh one measured finding.
 Phases 3-4 rank and disposition the outside-comparison concepts. Phase 5 is
 the cross-comparison against the findings inventory and spec-side analysis.
 Phases 1-2 run in parallel with foundational/findings work because the
-shared schema is the only dependency; Phase 3 ranking is provisional until
-the findings inventory completes, then re-ranked once from recorded axes.
+shared schema is the only dependency; Phase 3 ranking was provisional until the findings inventory completed;
+Phase 5 re-ranked once from recorded axes (see grand-synthesis.md).
 
 ## Shared candidate schema (Phase 5 join)
 
