@@ -1,0 +1,1417 @@
+{
+  "id": "2026-12-06-initialization-context-and-readiness-probe-codex",
+  "title": "Initialization context and readiness probe",
+  "question": "Can typed context inference and ambiguity handling be specified and tested as a sound first step toward STREAM initialization, and what further contracts remain necessary for the intended operational breadth?",
+  "author": "codex",
+  "created": "2026-12-06",
+  "kind": "changes",
+  "base": {
+    "commit": "b9dce8da7625809a7daff2e1b6f496133f125ae6",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:experiments/context_probe/context.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/test_context.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:README.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:docs/creation/review/12-codeable-unfolding-kernel-plan.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/16-foundational-design-synthesis.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/audit-log.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/self-other-alternatives.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/HANDOFF.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/notes/STREAM-initialization-white-paper.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/03-claims-evidence-questions.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/19-generative-world-model-and-matrix.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/process/seed-workbook.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/activation.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/test_activation.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/context_probe/self_other.py",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/context_probe/test_self_other.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/context_probe/audit_corpus.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/test_audit_corpus.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/context_probe/corpus_audit.csv",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:docs/kernel-model/test/corpus.json",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/kernel-model/test/model.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/kernel-model/test/test_roundtrip.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/kernel-model/README.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/conformance/04-not-canonical/seg-000001.log",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/conformance/EXPECTED",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/role_binding.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/test_role_binding.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:notes/entry-fact-binding.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/replay.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/test_replay.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:notes/activation-prefix-replay.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/build_operator_matrix.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/test_operator_matrix.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/context_probe/is_transition.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/test_is_transition.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:notes/source-evidence-and-stage-a.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/is-into-actual-instant.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/test_to_transition.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/context_probe/to_transition.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/candidate_cell_coverage.csv",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/context_probe/readiness.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/first_entry_readiness.csv",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/context_probe/test_readiness.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/context_probe/first_entry_readiness.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/genesis_readiness_cases.csv",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:notes/genesis-readiness-audit.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/genesis_lifecycle.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/test_genesis_lifecycle.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:crates/stream-log/src/lib.rs",
+      "how": "uses"
+    },
+    {
+      "ref": "file:crates/stream-log/src/lib.rs",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:notes/role-context-join-audit.md",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:docs/creation/review/01-structured-reading.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/type-map-prefix-replay-audit.md",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:experiments/context_probe/fact_ordering.py",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:notes/source-entry-fact-order-audit.md",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "file:docs/creation/review/15-candidate-seed-language-and-activation.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/17-conversation-coverage-and-open-obligations.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/artifacts/stream-init-ledger.ods",
+      "how": "uses"
+    },
+    {
+      "ref": "file:labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/artifacts/stream-init-ledger.xlsx",
+      "how": "uses"
+    },
+    {
+      "ref": "file:crates/stream-kernel/src/entry.rs",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1b.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:crates/stream-wasm/src/lib.rs",
+      "how": "uses"
+    },
+    {
+      "ref": "file:web/README.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:web/setup.js",
+      "how": "uses"
+    },
+    {
+      "ref": "file:web/storage.js",
+      "how": "uses"
+    },
+    {
+      "ref": "file:web/app.js",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/16-seed-dependencies-and-bootstrap-transcript.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/18-seed-reduction-against-the-transcript.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/analysis/05-lineage-concepts-bundy-to-pacioli.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:labs/2026-12-01-bundy-interval-reconstruction-codex/notes/bq-round-2.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:labs/2026-12-01-bundy-interval-reconstruction-codex/notes/question-register.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/verbs-and-phases.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/operator_matrix.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/candidate_cell_coverage.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/corpus_audit.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/authority-and-packs.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/initial-authority-dependency-audit.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/may-effect-discriminator-audit.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/may_effects.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/may_effect_vectors.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/may_effects.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/the-books.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/to_transition.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/to_phase_crossproduct.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/to_effect_vectors.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/is-direction-phase-claims-audit.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/is_phase_crossproduct.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:design/stream/relativity-of-data.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/is-into-actual-instant.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/first_kind_identity_space_audit.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/first_kind_identity_spaces.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/first-kind-frontier-source-audit.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/first-claim-and-protected-action-trace.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/genesis_root_to_steward_mapping_audit.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/genesis_root_mapping.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/bootstrap-root-identity-type-audit.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/genesis-readiness-audit.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/initialization_breadth_gate_audit.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/initialization_breadth_gates.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/bkl_acceptance_crosswalk.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/source-evidence-and-stage-a.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/typed-transition-cross-family-audit.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/typed_canonical_transition_envelope_audit.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/transition_envelope_fields.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/initialization_breadth_gate_audit.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/outcome_sequence_discriminator.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/outcome_sequence_vectors.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/canonical_identity_namespace_audit.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/identity_namespaces.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:design/stream/kernel-identity.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/reference_constructor_crosswalk.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/reference_constructor_crosswalk.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/reference_identity_counterexample_audit.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/reference_identity_vectors.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/reference_constructor_crosswalk.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/index.json",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/decisions/decisions.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/decisions/options.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/one-log.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/unfolding-kernel.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/integrity-and-replay.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/persistent-questions.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/external_referent_import_profiles.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/external_referent_profiles.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/external_account_import_vectors.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/external_account_import_vectors.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/formalization_stage_b_coverage_audit.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/lean/README.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/lean/Stream/Coordinate.lean",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/lean/Stream/Moves.lean",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/lean/Stream/Phase.lean",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/lean/lean-toolchain",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/lean/lakefile.toml",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/lean-probe-001.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/lean-formalization-001.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/initialization_breadth_gates.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/derivation_step_status_ledger.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/derivation_step_ledger.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/derivation-competing-versions-001.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/monoid-steps-laws-128-001.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/relations-and-matrix.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/notes/STREAM-logic-log.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/notes/STREAM-logic.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/build_derivation_graph.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/derivation_graph_nodes.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/derivation_graph_edges.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/derivation_graph_forks.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/derivation_graph_metrics.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/derivation_graph_generation.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:notes/o_rule_and_coordinate_coverage_reconciliation.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/build_o_coordinate_coverage.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/o_step9_coordinate_coverage.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/context_probe/o_step9_coordinate_coverage_metrics.csv",
+      "how": "changes"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/o-rule-accepted-001.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/derive-function-o-64pair-results-001.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/derive-function-o-64pair-001.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/derive_function_o_64pair_probe.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/traces/derive-function-o-64pair-results-001.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/derive-function-b-001.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/derive-function-b-results-001.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/owner-direction-batch1-004.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/owner-direction-batch1-005.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/role-context-join-audit.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/role_audit.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/owner-direction-batch1-006.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/owner-direction-batch1-007.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/unfoldment-workshop-answers-001.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:research-archive/stream-2026-12-05/muse-launch-extract/labs/2026-12-03-stream-launch-paths-muse/notes/unfoldment-workshop-answers-002.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/context_probe/act_nested_interval_scenarios.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/act_phase_resolution_vectors.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/act_span_membership_trace.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/audit_fact_key_stability.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/candidate_cell_coverage.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/conditional_first_claim_trace.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/corpus_audit.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/cross_fact_link_taxonomy.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/evidence_association_alternatives.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/fact_identity_contract_options.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/fact_key_stability_audit.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/fact_ordering.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/finite_model_cases.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/finite_model_enumerator.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/finite_model_summary.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/first_balance_prefix_models.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/first_claim_link_identity_audit.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/first_post_genesis_readiness.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/first_quantity_vector_audit.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/first_quantity_vector_audit.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/generative_matrix_named_cell_audit.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/generative_matrix_named_cells.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/genesis_authority_quantity_join.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/genesis_initial_quantity_contracts.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/genesis_prefixed_authority_trace.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/genesis_readiness_cases.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/genesis_runtime/Cargo.lock",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/genesis_runtime/Cargo.toml",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/genesis_runtime/src/main.rs",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/in_possible_mode_vectors.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/initial_authority_milestone_crosswalk.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/initialization_authority_integration.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/initialization_dependency_edges.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/initialization_dependency_models.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/initialization_dependency_models.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/initialization_transition_join.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/may_historical_evidence_crosswalk.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/may_revocation_policy_vectors.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/narrative_fact_decomposition.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/noninstant_phase_cell_crosswalk.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/o_coordinate_denominator_audit.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/o_coordinate_pair_denominators.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/operator_algebra_obligations.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/operator_matrix.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/operator_product_state_components.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/phase_sample_cell_crosswalk.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/product_lift_cases.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/product_lift_enumerator.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/product_lift_summary.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/product_lift_transition_cases.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/product_lift_transition_summary.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/role_audit.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/role_signature_fit_audit.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/s_step9_to_witness_fixture.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/self_other.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/sign_substance_relation_crosswalk.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/sign_substance_source_fork.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/sign_substance_witness_candidates.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/source_fact_lineage.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/source_fact_lineage.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/source_locator_identity_vectors.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/source_locator_sensitivity.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/source_locator_sensitivity.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/stage_d_conformance_evidence_plan.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/stage_d_reader_evidence_scope.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/temporal_membership_candidate_probe.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/temporal_membership_candidate_results.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/temporal_membership_model.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/test_activation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/test_audit_corpus.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/test_context.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/test_genesis_lifecycle.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/test_is_transition.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/test_operator_matrix.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/test_readiness.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/test_replay.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/test_role_binding.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/test_self_other.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/test_to_transition.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/to_phase_crossproduct.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/to_scope_alternatives.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/typed_seed_signature_options.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/context_probe/unit_identity_quantity_prefix_matrix.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/act_nested_interval_profile_analysis.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/act_phase_resolution_vectors.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/act_span_and_attached_flow_reconciliation.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/bootstrap-record-interface-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/bootstrap-root-identity-type-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/conditional_genesis_first_claim_trace.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/context-granularity-source-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/cross_fact_link_contracts.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/crossed_act_transition_discriminator.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/evidence_association_contract_options.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/fact-order-contract-source-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/fact_identity_and_address_contract.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/finite_model_sensitivity.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/first-claim-and-protected-action-trace.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/first-kind-frontier-source-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/first_balance_prefix_model_comparison.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/first_claim_link_identity_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/first_input_readiness_predicate.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/first_post_genesis_readiness_contract.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/first_quantity_vector_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/generative_matrix_named_cell_analysis.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/genesis_authority_quantity_join.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/genesis_initial_quantity_dependency_analysis.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/genesis_prefixed_authority_trace.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/in-direction-phase-crossproduct-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/in-membership-vs-parent-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/in_possible_mode_vectors.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/initial-authority-dependency-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/initial_authority_milestone_crosswalk.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/initialization_authority_integration.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/initialization_dependency_graph.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/initialization_transition_join.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/master-ledger-readiness-crosswalk.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/may-direction-phase-and-validity-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/may_transition_model_readiness_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/narrative_fact_decomposition.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/noninstant_phase_occupancy_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/o_coordinate_denominator_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/operator_algebra_contract_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/operator_product_state_candidate.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/product_cross_lift_capacity.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/remote_branch_evidence_review.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/role-context-join-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/role_signature_fit_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/s_step9_to_witness_contract_fit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/sample_phase_cell_evidence_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/sign_substance_source_fork.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/source-entry-fact-order-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/source_fact_lineage_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/source_locator_sensitivity_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/stage_c_corpus_role_acceptance_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/stage_d_conformance_evidence_plan.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/stage_d_reader_evidence_scope.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/strong_spec_resolution_paths.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/temporal-membership-identity-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/temporal-membership-vector-scaffolds.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/temporal_membership_candidate_model.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/to-direction-phase-settlement-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/to_scope_reconciliation.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/type-map-prefix-replay-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/typed-transition-cross-family-audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/typed_seed_signature_audit.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/unit_identity_quantity_prefix_compatibility.md",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}

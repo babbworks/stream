@@ -1,0 +1,21 @@
+node_id,node_kind,label,grade_or_status,evidence_scope
+M0,macro,mark,owner-confirmed order,order only
+M1,macro,four primitive operations,owner-confirmed order,operation semantics remain partly open
+M2,macro,link monoid,owner-confirmed order,selected legacy move model; candidate transfer remains unproved
+M3,macro,steps 1–13,owner-confirmed order,expanded below; semantic grades are not upgraded
+M4,macro,co-derived laws and 128,owner-confirmed order,co-derivation claim is not independently proved
+M5,macro,cached table,owner-confirmed order,cache is downstream of generation
+M6,macro,encoding and naming,owner-confirmed order,coordinate arithmetic does not prove unique meanings
+S01,semantic_step,mark,forced,quoted standing grade; no independent proof
+S02,semantic_step,cross and direction,forced,quoted standing grade; no independent proof
+S03,semantic_step,call and assertion,forced,quoted standing grade; no independent proof
+S04,semantic_step,combine,forced,quoted standing grade; no independent proof
+S05,semantic_step,four relations and eight acts,forced; naming interpretive,quoted standing grade; acts/law mapping not proven by grade alone
+S06,semantic_step,fact or possible,strong,quoted standing grade
+S07,semantic_step,frame or world,strong,quoted standing grade; candidate meanings contested
+S08,semantic_step,sign or substance,strong,quoted standing grade; candidate meanings contested
+S09,semantic_step,self or other,promising and newest; only 16/64 coordinate pairs covered by later probe,quoted standing grade plus later archived test scope
+S10,semantic_step,phase ×4,shape forced; temporal semantics strong,quoted reconciliation in recovered note; phase numbering open
+S11,semantic_step,crossings between rows,strong,quoted standing grade; contract list/count unresolved
+S12,semantic_step,four roles,strong,quoted standing grade; role filling unresolved
+S13,semantic_step,kind trees,ungraded; least discussed,absence of grade in recovered note; owner alternative preserved

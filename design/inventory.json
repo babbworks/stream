@@ -10,7 +10,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "82c0bc56c3d473d7a87fcf332abb452432cc3218cfaade03e5d8b4d9dd324e0a",
+      "sha256": "eaea17e5982fb71fc2d60a74a027612122f4aeb861f284d93b5993bb22844273",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -46,6 +46,13 @@
           "url": "https://telegra.ph/What-mach-is-12-05"
         }
       ],
+      "disposition": null
+    },
+    {
+      "path": "Starred/structure-inventory.md",
+      "sha256": "1f93b70ab88eb50756512e7de6e3134cd655692925576a2ea6d0a843b0bd8fe2",
+      "status": "unreviewed",
+      "posts": [],
       "disposition": null
     },
     {
@@ -578,8 +585,50 @@
       "disposition": null
     },
     {
+      "path": "docs/creation/process/2026-12-11-deep-relation-probes.md",
+      "sha256": "1beaf068628d06548d2199ea73c004376beba22ce6ee54e198fec9cee2ff49d5",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/creation/process/2026-12-11-focus-composer-update.md",
+      "sha256": "252dc054d9485da65794fef51922c85ea75dfbe42b3413b058b4900aa025ec31",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/creation/process/2026-12-11-focus-position-map.md",
+      "sha256": "9568a2b933dd0667435323a45d1ae0ef294cc1b38b90af1b21ff6f2ae7d5f1e9",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/creation/process/2026-12-11-path-schema-proposal.md",
+      "sha256": "ed8cb249b38709270734968a19e027797a9f7bf66d90c080c598fa0c4ffe6c5a",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/creation/process/2026-12-11-primary-checkout-outstanding-work-brief.md",
+      "sha256": "f2af2197cb6d56623bb478bcc610f16adfcc2ba37eb19c7f8feffea9ae4aa7db",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/creation/process/2026-12-11-relation-signature-probes.md",
+      "sha256": "d39ea5cfb5575bea9f0f9bc69a6720f7b8c9457a4fdfa5531b9455e63413099a",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "docs/creation/process/README.md",
-      "sha256": "a73d47572dadeed5d208c6d6799b035ec5ef04b33c36dcaa282bae97a5f84a1f",
+      "sha256": "70677caeecddddc6939e38fdda7b45bd696bcc360df83550b89a09667543db69",
       "status": "classified-not-published",
       "posts": [],
       "disposition": {
@@ -890,8 +939,22 @@
       "disposition": null
     },
     {
+      "path": "docs/creation/review/20-geometry-of-reasoning-and-stream.md",
+      "sha256": "ae9bf6a40e40fb80b608fe907956e0256ee3bbcc0a02d6d291e73332450fff96",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/creation/review/21-stream-as-harness-and-inference-layer.md",
+      "sha256": "f5986b823c4c670f3b54f1f386f13ed5c76658aaffd15432d3a94463ccd2856e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "docs/creation/review/README.md",
-      "sha256": "421f04a01df8d80934785f9605b0b90c07d935240b0a55f57df86f8a4d05091c",
+      "sha256": "bad0d7c211047ec45ebe20fa52bbe8dc5001dca00ce47ff050e7d57deaf53dba",
       "status": "classified-not-published",
       "posts": [],
       "disposition": {
@@ -1640,6 +1703,104 @@
       "disposition": null
     },
     {
+      "path": "kernel/v0.1c/app/README.md",
+      "sha256": "a5e91c94332a0fd8ed7893b223ca3895298116eb3572c42f083cfa4fdf55a584",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/catalog.py",
+      "sha256": "5b8d88996975a3cf0cd270df04b02f995fedbb8ee7c4176970397ccad856184e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/data/accounting-pairs.json",
+      "sha256": "254791e21c3b0a458bb952fbd6a797d35b44eb0ed4a88bfc28a7ab3bfc88622d",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/data/flow-archetypes.json",
+      "sha256": "4c740e007b1c04143167764b6634749e8a592657f662e513521b9ad5ab562c48",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/earlier-canvas-study.html",
+      "sha256": "f82e3475185a5ff0c480b1215fe01f6974aa4803adf7a71ea18182c9a8787255",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/entry-anatomy-study.md",
+      "sha256": "335f101a2f5086ba162bbd7e760755b9aea3dc671ab801153604cae5603c3745",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/essence-study.md",
+      "sha256": "2ebfbb4a41ac0fdede37837c562511f8c86045a9ffa5d760f51f70ee5b83c0bd",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/extract_flow.py",
+      "sha256": "54e15efbc6fc485146e1b978c23773afa1bd5c15b4d678edf691b8d4d1518ccf",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/extract_pairs.py",
+      "sha256": "fa8df91503956973c01ae11b1a2f1d6deadcc245519e117060e7f5d32624ceeb",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/index.html",
+      "sha256": "fc964e84850e5ecf6f3eb8bc5f99f5b32d49b2d0b4cba1c946ed75a09dda5841",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/marks-and-materials-study.md",
+      "sha256": "4bbcf198e7afee2d6d86a5899ee58a915028f84635024156265f6065e6a820a2",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/reader-charter-draft.md",
+      "sha256": "baedf54fb57247b53eb7a6a6ec989c4df013adef142b36a8bb3ca324009f877f",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/server.py",
+      "sha256": "cfef5e43d73b7db31ea1cb78088cfaa99e4b10d086fdc9ac3856e4722a5d379d",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/app/table_view.py",
+      "sha256": "be75cedf04190566bd9787b5bc2fa3aa68aa0b208e866879583dc7d4073bb619",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "kernel/v0.1c/bridge/export_native.py",
       "sha256": "06861df2c17ea9e7552038741ea99d354f04879b4eaa83869968897b450f7bc7",
       "status": "unreviewed",
@@ -1654,6 +1815,20 @@
       "disposition": null
     },
     {
+      "path": "kernel/v0.1c/cli/actions.py",
+      "sha256": "71b396de5f54ed6158d5ac729042ddf933d277737495bb7c8fc9248ea1ae4008",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/cli/entry_actions.py",
+      "sha256": "47ce7c0409159ac51a36eeea3c90dde8a1007e171cea4fab06ff928102583d84",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "kernel/v0.1c/cli/stream",
       "sha256": "9d99225f6c6c63f8f3fc018305c672a7fa7596754187036c637365697ef900b0",
       "status": "unreviewed",
@@ -1662,7 +1837,42 @@
     },
     {
       "path": "kernel/v0.1c/cli/stream.py",
-      "sha256": "1c75da1cdf0d113c413f6db70fcb2a209daa7e8c939f9735fc0e456aebeffe78",
+      "sha256": "57984bb593b4fd009cceccfd3a0e1f2f7bb9c46831434ea349c54a4a3d94b1e9",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/examples/README.md",
+      "sha256": "6f2290154971fbe81a2ce9bca0970d1b98be0f964ca54a1a86f33160f0aee63b",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/examples/make_reader_study.py",
+      "sha256": "6b735882fe0acba2e147576510ffa8b93d1098c2f05de5bbdb9b6ba1cb584087",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/examples/reader-study/labels.json",
+      "sha256": "32a64f1cc52ce984e88682a888618bd6eb84699d27156669f416165bbc934dd4",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/examples/reader-study/log.stream",
+      "sha256": "b13820b3135a957b49d3cde4fce71f4f0e5c6ad4c5ea5ee3dba67454e26d0b01",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/examples/reader-study/policy.json",
+      "sha256": "90d60d2c68053642004aba9b442422abfba7ed13ce4e9d5d8ceac2c9a8a317e2",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1682,8 +1892,64 @@
       "disposition": null
     },
     {
+      "path": "kernel/v0.1c/lab-desk/README.md",
+      "sha256": "dcf58b5feba798bfd19f901a58c52846b974b92bdc56410a96cfe2e172a2bcd4",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/lab-desk/index.html",
+      "sha256": "dcbff11cc59d947cdfc41a2169c4318252008c7975decfa81ebb939ec1d263f2",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/lab-desk/serve.py",
+      "sha256": "ed065174fd4886d67283e241e1d5990cf12c9bdb9ef0603c025e001353d3520c",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/lab-desk/test_desk.py",
+      "sha256": "33e4786547e36277156f934b9eedef1948369d0a05a7e620a136306fcfd1891a",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/reader/organization-source-study-handoff.md",
+      "sha256": "f01c006990675d9d3ea85a93f4bb0c3e31ad9e0340c58d62bc7401e4b61cfbe7",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/reader/reference-inventory.md",
+      "sha256": "23eff3be107860dbb2b9d572dc79c34fd99b702a6d39e5d9b084259018349a1b",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/reader/support.py",
+      "sha256": "6cd5e44539df0fae41c1ece30635ba441b158938b2c1ea84c5b20186bee2e90f",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "kernel/v0.1c/reader/view.py",
-      "sha256": "542b537fff92773dcf37ef7d7a5972a17eee20f50815de6b76c6d4bde45d5535",
+      "sha256": "a1aaea872149ca7a039b0c92747f987e521ebfc03d1cfb379b72992b7da0a424",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/tests/test_app.py",
+      "sha256": "430a7b9a6b07e80f58d397ec4bea06cb5810fd899955d56317ff27c021e53560",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1696,8 +1962,22 @@
       "disposition": null
     },
     {
+      "path": "kernel/v0.1c/tests/test_canvas.js",
+      "sha256": "4a915a869442ce3c0a035539268de8c1cb8c623dc1531808c275943b4e5c801e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "kernel/v0.1c/tests/test_cli.py",
-      "sha256": "54a41341c9e65253dcfccb820cceabfe554e95aee153ba623e17c603d34c7f5b",
+      "sha256": "126afd1df2e326d55a8d519b6696a4f2f9699ed8928ce6ae5b86b6a3bcecc09b",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/tests/test_context.js",
+      "sha256": "c7a0214109d36a1b96d09bdf638ddf86fab4c2a480e3d2ccdac05f4afb0fb4c5",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1717,8 +1997,22 @@
       "disposition": null
     },
     {
+      "path": "kernel/v0.1c/tests/test_reader_examples.py",
+      "sha256": "8ed9b51e156c1eca2d595fec7ed1262d07dbac92e0118c07765ef32d85992460",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/tests/test_support.py",
+      "sha256": "73cac75014204af07229d0ca7dbecd5309fe28bfa44d831e0689daf89380af47",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "kernel/v0.1c/tests/test_view.py",
-      "sha256": "89d508520c50f388b4f90ae64a9ce204ad4417e3b5dce1a0802908482cc850dc",
+      "sha256": "29e3c2f25089a4dfce965bcdac7cc96affc04cef6cc5601498110d6a44d3ce0f",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1733,6 +2027,13 @@
     {
       "path": "kernel/v0.1c/tests/test_wire_fuzz.py",
       "sha256": "4c59071bfc70092591e67673f31de0ca548f8fdae07dae82382cec950a3cfed0",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c/tests/ui_smoke.py",
+      "sha256": "a0b8737a28881ce40d5f3878abcd4f18ee1cc18559e15aba83f2688dcbd24349",
       "status": "unreviewed",
       "posts": [],
       "disposition": null

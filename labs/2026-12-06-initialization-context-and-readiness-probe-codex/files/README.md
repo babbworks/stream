@@ -1,0 +1,651 @@
+# Initialization context and readiness probe
+
+## Question
+
+Can typed context inference and ambiguity handling be specified and tested as
+a sound first step toward STREAM initialization, and what further contracts
+remain necessary for the intended operational breadth?
+
+## Scope and standing
+
+This is an open research lab based on the 6 December `origin/main` snapshot.
+It follows the next test in the initialization handoff and cross-checks it
+against the broader unfolding-kernel plan and foundational synthesis. It is
+not an approved specification, canonical implementation, or claim that the
+candidate mapping is uniquely derived.
+
+The probe tests one bounded part of initialization: the candidate `F`
+(frame/world) and `S` (sign/substance) context coordinates. It also tests the
+candidate 128-cell address arithmetic. Those checks do not establish that all
+128 cells have distinct useful behavior, that the coordinate axes are forced,
+or that an entry is admissible.
+
+## Candidate contract exercised
+
+`experiments/context_probe/context.py` models a context as two independent
+values:
+
+- `target`: what the claim is about (`FRAME` or `WORLD`),
+- `role`: whether the operand under consideration is a `SIGN` or `SUBSTANCE`.
+
+Each `TypedEvidence` item is scoped to the candidate Fact's context inference
+and names the active type-map version that supplied it. The proposed AST calls
+for a result per Fact, while its `log_frame` input can be shared from the
+enclosing Entry. This probe does not choose which role/type definition
+supplies each axis, nor define how one legacy source line maps to candidate
+Facts; those gaps are tracked in
+[`notes/context-granularity-source-audit.md`](notes/context-granularity-source-audit.md).
+
+The probe returns:
+
+- **derived** when each axis has exactly one value, from explicit coordinates
+  or type evidence under the active type-map version;
+- **ambiguous** when an axis is absent, typed sources disagree, or the active
+  map version is unavailable;
+- **invalid** when evidence is malformed, from a stale map, or contradicts an
+  explicitly supplied coordinate.
+
+Raw payload values are not inputs to the derivation. This captures the
+handoff's point that identical raw values can refer to different targets and
+roles. The type-map version check is an added readiness constraint: a type
+must be interpreted under the definitions active at that log address.
+
+## Results
+
+The initialization-to-transition join and its open prefix/delta/replay dependencies are documented in [`notes/initialization_transition_join.md`](notes/initialization_transition_join.md), with row-level evidence status in [`experiments/context_probe/initialization_transition_join.csv`](experiments/context_probe/initialization_transition_join.csv).
+
+The context/coordinate and candidate-O checks passed in run
+`20261206T092557714493Z`. The final expanded probe and corpus-audit tests
+passed 25 methods in run `20261206T093351978094Z`; the row-level audit was
+generated in `20261206T093357944488Z`. The checks cover:
+
+1. the four explicit `(F,S)` pairs map to four distinct local positions;
+2. type-inferred positions equal their explicit counterparts in all four
+   cases;
+3. raw values alone do not supply a context;
+4. missing one or both axes stays ambiguous;
+5. conflicting typed target evidence stays ambiguous;
+6. an explicit coordinate contradicted by typed evidence is invalid;
+7. missing or stale type-map authority cannot silently supply coordinates;
+8. malformed metadata produces an invalid result instead of an exception;
+9. the candidate full-coordinate equation round-trips all 128 combinations
+   across `F,S,M,O,R,D` and covers each integer from 0 through 127 once;
+10. the three candidate self/other functions disagree on delegated and
+    externally recorded cases, so the choice of classified role changes `O`;
+11. missing historical membership remains ambiguous;
+12. the 74/75 byte-exact and 75/75 parsed-JSON results match the checked-in
+    noncanonical conformance fixture.
+
+This is finite arithmetic and behavior of this probe only. It is not a proof
+that the axis meanings are correct, that metadata can always be established,
+or that the current Stream corpus can be mapped without ambiguity.
+
+### Current corpus audit
+
+The Plan 12 Stage C evidence and remaining per-fact obligations are reconciled
+in [`notes/stage_c_corpus_role_acceptance_audit.md`](notes/stage_c_corpus_role_acceptance_audit.md).
+The 74/75 byte-exact result is the expected rejection of the noncanonical row
+41 fixture; the 75/75 parsed-JSON result is not a canonical-byte claim. Stage C
+remains partial because no canonical per-fact AST, derived-context trace, or
+candidate-format round trip is yet recorded.
+
+The checked-in corpus has 75 entry rows: 28 demo, 19 conformance, 18 pack,
+and 10 first-log rows. The row-level, privacy-minimized table is
+[`experiments/context_probe/corpus_audit.csv`](experiments/context_probe/corpus_audit.csv),
+generated by `audit_corpus.py` from the repo's `docs/kernel-model/test/model.py`.
+It keeps the six candidate stored bits (relation uses two; direction and
+modality one each; phase two) separate from the three bits read from the
+model's full position.
+
+The flattened, privacy-minimized role-presence table is
+[`experiments/context_probe/role_audit.csv`](experiments/context_probe/role_audit.csv).
+It applies the *proposed* signatures in the kernel plan to the 401 main and
+attached facts emitted by the model, but does not infer omitted fields:
+
+| Relation | Facts | All candidate required roles explicit | Missing one or more |
+|---|---:|---:|---:|
+| `in` | 75 | 6 | 69 |
+| `is` | 207 | 1 | 206 |
+| `may` | 84 | 2 | 82 |
+| `to` | 35 | 13 | 22 |
+| **Total** | **401** | **22** | **379** |
+
+The separate [`role_signature_fit_audit.csv`](experiments/context_probe/role_signature_fit_audit.csv)
+also reports the conditional IS subject-inheritance scenario: 152/401 total
+candidate-complete records, comprising 22 explicitly complete and 130
+conditionally completed attached IS facts. Forty-five of the 175 inherited
+IS facts still lack `measure`; the inheritance rule is unselected.
+Interpretation and signature counterexamples are in
+[`notes/role_signature_fit_audit.md`](notes/role_signature_fit_audit.md).
+
+The source-path lineage crosswalk records the legacy expansion rule and source
+locator for every emitted fact, plus per-role source paths or explicit
+constructor origins. All 401 rows reconcile to the role audit and all 393
+direct payload pointers resolve. The 75/75 corpus is still not a canonical
+`Fact[]` mapping: legacy ordinals are comparison keys, and canonical ordering,
+child identity, and address rules remain open. See
+[`notes/source_fact_lineage_audit.md`](notes/source_fact_lineage_audit.md),
+the [generator](experiments/context_probe/source_fact_lineage.py), and the
+[row-level table](experiments/context_probe/source_fact_lineage.csv).
+
+These counts do **not** show that 379 facts are semantically incomplete. Many
+attached facts may inherit an entry target or bundle scope, and some existing
+v1 fields may not correspond one-to-one with the candidate relation
+signatures. They show that role inheritance and bundle expansion must be
+specified before a role-coverage claim can be made. The audit records source
+paths and model expansion rules for each role, plus candidate-only subject
+inheritance; it does not store operand values.
+
+The role audit's row key is `legacy_emission_ordinal`, not a stable fact
+address. [The order audit](notes/source-entry-fact-order-audit.md) found that
+reversing semantically neutral JSON object-member order changes the emitted
+attached-fact list for 73/75 entries while preserving every attached-fact
+multiset. The lab-only `fact_ordering.py` candidate produces an
+order-invariant sequence on this corpus, preserves duplicates and nested array
+order, but only solves addressing if fact-list order is semantically
+irrelevant. Candidate child addresses still need an adopted canonical ordering
+rule or explicitly ordered facts/IDs before a source-to-AST crosswalk can be
+treated as stable; identical duplicate facts still have no content-based
+occurrence identity.
+
+The A-094 [source-locator sensitivity audit](notes/source_locator_sensitivity_audit.md)
+shows that the A-093 paths are unique within each corpus entry and map to the
+same emitted facts after object-member reversal in all 75 entries, even though
+73 entries change attached-fact order. Synthetic value-edit and array-permutation
+vectors show why these paths are still provenance locations rather than
+immutable occurrence identities. See the [per-entry metrics](experiments/context_probe/source_locator_sensitivity.csv),
+[review vectors](experiments/context_probe/source_locator_identity_vectors.csv),
+and [generator](experiments/context_probe/source_locator_sensitivity.py).
+
+The [`candidate_cell_coverage.csv`](experiments/context_probe/candidate_cell_coverage.csv)
+table enumerates all 64 relation/direction/modality/phase coordinates.
+Thirteen coordinates have one or more legacy position lookups. Each row says
+`legacy position lookup only; not derived cell semantics`; signature counts
+cover only the model's main fact, not attached facts. The PAY example is an
+attached paired-leg fact, so its complete candidate `TO` roles appear in
+`role_audit.csv`, not as a complete main signature. This distinction avoids
+treating an entry's verb position as proof of its attached facts' semantics.
+
+`to_transition.py` exercises the narrow PAY paired-leg shape under candidate
+`TO/out/actual/instant`: the model requires two same-unit legs whose exact
+quantities cancel, then emits the negative-leg account as subject, positive-leg
+account as object, and positive quantity. The probe appends two opposite exact
+decimal postings, carries source and recorder attribution, and separates
+possible postings. Its account and unit catalogs are caller-supplied fixtures.
+It does not establish settlement, external-boundary flow, conversion, book
+identity, authorization, or canonical treatment of every `TO` fact.
+
+- The model round-trips 74 rows byte-for-byte and all 75 after parsing the
+  JSON payload and comparing its value. Row 41 is the deliberately
+  noncanonical `NOTE` fixture: `spec/conformance/04-not-canonical` expects
+  rejection because the JSON keys are not in canonical order. This reconciles
+  the 74/75 figure in `docs/kernel-model/README.md`; it is not a context
+  derivation failure.
+- The model places 65 rows by direct verb position and 10 by its special
+  `MEASURE` sensing mapping; none needs an extra verb label to round-trip.
+  It uses 13 distinct full positions. The full position comes from the verb
+  table/special mapping, not a total function from typed roles.
+- The looked-up `(F,S,O)` values occupy 7 of the 8 possible triples; the
+  missing triple is `(0,1,1)`. Every row is explicitly marked
+  `lookup-only; role derivation not implemented`. The model chooses those bits
+  from the verb/phase position mapping and does not consume typed-context
+  metadata. This is position coverage, not evidence that the bits can be
+  derived from types and roles.
+
+The canonical round-trip script initially failed when invoked from the repo
+root because it opens `corpus.json` relative to its working directory. The
+failure and corrected invocation are recorded. The corrected run printed
+`74 identical, 1 not` as expected. A follow-up audit independently confirms
+that the exceptional row is the intentional canonical-form rejection and is
+equal after JSON parsing. The older review note saying the corpus was absent
+describes its earlier inspected snapshot; the corpus is present on this base.
+
+The candidate binding model and its unresolved role crosswalk are documented
+in [`notes/entry-fact-binding.md`](notes/entry-fact-binding.md). The audit trail
+is in [`notes/audit-log.md`](notes/audit-log.md). The current self/other
+alternatives and their discriminating examples are in
+[`notes/self-other-alternatives.md`](notes/self-other-alternatives.md).
+The connected proposal/check/affirm/activation transcript and its limits are
+in [`notes/activation-prefix-replay.md`](notes/activation-prefix-replay.md).
+The corpus source-path audit and complete provisional Stage A matrix are
+explained in [`notes/source-evidence-and-stage-a.md`](notes/source-evidence-and-stage-a.md).
+
+## First-entry readiness obligations exposed
+
+The handoff says readiness is unresolved. Combining it with the proposed seed
+machine and foundational-synthesis documents yields this minimum evidence
+chain before an arbitrary first entry can be called ready:
+
+| Obligation | Evidence still needed |
+|---|---|
+| Identify the seed and reader contract | version/hash, canonicalization, grammar and positive/negative vectors |
+| Establish initial knowledge and state | non-circular bootstrap sequence; distinguish active interpretation `K` from modeled state `S` |
+| Resolve input | exact framing, parse result, canonical AST, address and typed role assignments |
+| Resolve context | active type-map version, trace for `F/S/O`, or a specified ambiguous/invalid outcome |
+| Check the operation | relation signature, modality/phase legality, pre-state guards and deterministic refusal codes |
+| Check authority and evidence | authenticated recorder, effective grants/policy, external evidence status and trust assumptions |
+| Apply and retain result | atomic accepted/refused transition; append-only attempt/outcome; retry identity and durable boundary |
+| Reproduce meaning | prefix-correct replay under historical definitions, integrity/seal checks, and projection equivalence |
+
+The earlier context probe addressed only part of “resolve context.” A
+candidate first-entry readiness assessment is now recorded below, but neither
+that checklist nor a coordinate establishes permission, proof, operation
+semantics, or external-world truth.
+
+## Breadth roadmap grounded in existing documents
+
+The cited plans call for more than completing three context bits. Their work
+sequence remains a proposal, so this table tracks obligations without
+promoting them to accepted design:
+
+| Stage | Capability to establish | Current evidence / next concrete work |
+|---|---|---|
+| A | Complete operator semantics | `operator_matrix.csv` enumerates all 64 cells: 16 instant defaults are provisional, 48 begin/end/sample cells remain open, and only `IS/into/instant` plus the narrow `TO/out/actual/instant` paired-legs shape have source-shaped transition probes. Stage A is not complete. |
+| B | Derivable and enumerable coordinate algebra | State constructors, signatures, rewrite/equality rules, depth bounds, duplicate/inaccessible leaves, and proof-status per edge. |
+| C | Corpus and role coverage | Audit all 75 source entries and each candidate `Fact` after a specified source-to-`facts[]` mapping; record six stored bits, three per-Fact context bits, derivation traces, positions and round trips. Retain explicit context or unresolved results where derivation is unavailable. |
+| D | A usable seed and first log | The lab now connects one candidate definition, context type map, and attachment-binding rule through addressed check/affirm/activation replay. Canonical bootstrap grammar, Genesis, general `step`, durable refusals, integrity, real segment replay, and independent readers remain open. |
+| E | Operational breadth | One canonical fold with rebuildable structure, Register, authority, Books, planning and evidence projections; test typed deltas against full replay. |
+| F | Portable representations | Canonical full-line AST encoding first, then headers/rows/binary; conformance vectors and zero semantic round-trip mismatches. |
+| G | Real workloads | Farm, workshop, agent/operator and invoice/accounting packs; boundaries, units, estimates, corrections, revocations and duplicate offline uploads. |
+| H | Evolution path | Only after prior gates decide replace/import/parallel-kernel, with explicit conversion and preservation of original bytes/evidence. |
+
+The generated Stage A table is
+[`experiments/context_probe/operator_matrix.csv`](experiments/context_probe/operator_matrix.csv);
+its source assumptions and the corpus provenance audit are explained in
+[`notes/source-evidence-and-stage-a.md`](notes/source-evidence-and-stage-a.md).
+One source-shaped `IS/into/instant` transition is exercised in
+[`notes/is-into-actual-instant.md`](notes/is-into-actual-instant.md).
+One source-shaped candidate `TO/out/actual/instant` paired posting is
+documented in [`notes/source-evidence-and-stage-a.md`](notes/source-evidence-and-stage-a.md).
+The per-Fact candidate context granularity and unresolved legacy-to-candidate
+AST mapping are sourced in [`notes/context-granularity-source-audit.md`](notes/context-granularity-source-audit.md).
+
+Relevant unresolved breadth includes occurrence identity versus structural
+equality, membership intervals versus containment topology, Register conflict
+resolution, capability subsumption/revocation, per-unit conservation and
+boundary flows, refusal as a durable transition, cross-call/re-entry, and
+prediction with model/version/horizon/uncertainty. The foundational synthesis
+also states that root trust is supplied rather than derived, four phases and
+four roles are not uniquely forced, and the proposed seed's minimality and
+Book invariants remain unproved.
+
+## Next research steps
+
+1. Follow the [context-granularity](notes/context-granularity-source-audit.md)
+   and [source-order](notes/source-entry-fact-order-audit.md) audits:
+   per-Fact context is specified by the candidate AST, but each source line's
+   mapping to candidate `facts[]` needs canonical expansion and stable child
+   addresses. The existing order changes in 73/75 lines under neutral JSON
+   object-key reordering. A row-level audit confirms content-sorted keys are
+   unique and order-invariant for the current 75 entries, but does not prove
+   semantic child identity or a general canonicalization rule; see
+   [`notes/source-entry-fact-order-audit.md`](notes/source-entry-fact-order-audit.md).
+   A candidate prefix-effective type-map selector and
+   replay test already exist; bridge them to the canonical parser, stable
+   definition identity, and each parsed fact's full role inputs as described
+   in [`notes/type-map-prefix-replay-audit.md`](notes/type-map-prefix-replay-audit.md).
+   The 75-entry context audit has no typed inputs; Stage C remains open.
+2. Resolve which relation role `O` classifies and how its agency anchor is
+   selected. The alternative functions already tested disagree, so owner/source
+   direction or stronger corpus evidence is needed before implementing one.
+3. Resolve the 48 open non-instant matrix cells and exercise the remaining
+   instant cells. A-097 adds possible-mode IN review vectors for planning versus
+   actual membership and future-effective facts. A-098 adds a bounded
+   actual/instant IN candidate for open/close and topology/interval separation;
+   general IN/MAY semantics, remaining cells and realization remain open.
+4. Develop the candidate first-entry readiness contract and seed/Genesis
+   vectors below; do not call initialization complete until the relevant
+   Stage A–D gates are evidenced and later operational gates have a justified
+   scope.
+
+### First-entry readiness assessment
+
+The handoff says readiness must cover seed/rule versions, representable input,
+delimitation, interpretation, check state/references, accepted or refused
+results, retention, and the relation between construction, initial records,
+replay and first arbitrary input. The candidate conjunction is recorded in
+[`experiments/context_probe/first_entry_readiness.csv`](experiments/context_probe/first_entry_readiness.csv).
+`readiness.py` checks only that all eleven required gates are present and
+assessed; it reports whether the current table demonstrates every gate. It
+does not verify evidence references or establish a canonical STREAM readiness
+rule. Current result: **not demonstrated**. “Ready to process” means a
+deterministic accepted or refused outcome can be produced and retained; it
+does not mean every first entry is accepted or externally true. These
+candidate gates remain subject to source review and owner direction.
+
+The authority milestones are separated in
+[`notes/initial_authority_milestone_crosswalk.md`](notes/initial_authority_milestone_crosswalk.md):
+an example first claim has no stated ordinary-grant guard, while the Note 16
+protected move requires a named live scoped grant. The claim omission remains
+conditional evidence, not an adopted grant-free policy; neither path is yet
+joined to a Genesis-prefixed canonical replay.
+
+A conditional composition now inserts Genesis at L:1, an explicitly extended
+claim-kind bundle, the first attributed claim before a domain grant, then a
+shifted first grant/protected move/refusal sequence. See
+[`notes/genesis_prefixed_authority_trace.md`](notes/genesis_prefixed_authority_trace.md)
+and its row-level trace. It remains semantic-only and leaves the quantity/TO
+path, canonical identity, authentication proof, and independent replay open.
+
+The first-quantity audit now calculates exact balance vectors for the Genesis
+root-book, Genesis-boundary-source, post-IS issuance, seed-handoff, and zero
+start internal-TO paths. It keeps Kind/Unit or missing-TO cases unevaluable
+where identity/shape is not defined. See
+[`notes/first_quantity_vector_audit.md`](notes/first_quantity_vector_audit.md)
+with its [generator](experiments/context_probe/first_quantity_vector_audit.py)
+and [row-level vectors](experiments/context_probe/first_quantity_vector_audit.csv).
+The companion [UnitRef/prefix matrix](notes/unit_identity_quantity_prefix_compatibility.md)
+distinguishes identity already present in seed K from a domain definition
+activated later in S, a future-created reference, and an untyped amount.
+
+The [Genesis implementation audit](notes/genesis-readiness-audit.md) compares
+the candidate gate with the v0.1b draft and Rust v1 replay path. Normal Rust
+initialization writes Genesis first, but replay does not enforce that invariant
+and applies a later Genesis as a root replacement. Its conformance set has no
+missing/late/repeated-Genesis cases. The [Genesis case matrix](experiments/context_probe/genesis_readiness_cases.csv)
+separates these implementation gaps from open root-policy decisions. A
+single-root candidate lifecycle guard is in `genesis_lifecycle.py`; it checks
+first position, Segment 0 exclusion, no prior entry, seed match and policy-pack
+availability. Multi-root policy, authenticated root trust, projection lowering
+and durable replay remain out of scope for that helper.
+
+These are research steps, not owner decisions. Later work should be added as
+dated notes or a new lab after this lab is published.
+
+## Validation state
+
+- The latest unit run passed 101 tests, including corpus assertions for the
+  separation between role provenance and context derivation, and exact runtime
+  evidence links for Genesis cases G02/G04/G06 plus the order-invariance
+  audit and the lab-only sorted-fact normalization candidate. The row audit
+  reports 75/75 parsed JSON
+  round trips and 74/75 byte-identical round trips, with the single difference
+  confirmed as the intentionally noncanonical conformance case.
+- `python3 design/tools/record.py lab check 2026-12-06-initialization-context-and-readiness-probe-codex`
+  returned zero failures. It warned that earlier test runs used earlier
+  lab-file snapshots; those records, including an intermediate test failure
+  caught and corrected during replay work, are retained as chronology. The
+  latest complete unit run is recorded after the current files are saved.
+- No canonical design, kernel source, version, or owner status was changed.
+
+### Rust runtime probe
+
+- The first attempt could not run because rustup had no installed toolchain.
+  The exact-SHA GitHub lookup also returned no push runs or status checks;
+  neither absence was treated as a passing test.
+- Workspace `Cargo.toml` requires Rust 1.80. The Debian candidate (1.63) was
+  therefore unsuitable. Rust 1.80.0 minimal was installed under the dedicated
+  user cache `~/.cache/stream-genesis-runtime-probe/`; no global default or
+  project source was changed. The initial `rustup run` attempt failed because
+  the custom `CARGO_HOME` had no rustup proxy links; adding those links inside
+  that cache fixed tool discovery.
+- Recorded run `20261206T110043871225Z` compiled against current v1 source and
+  exited 0. Captured stdout: an ordinary NOTE as the first record opens with
+  empty id/roots and `verify()` reports no problems; a second Genesis replaces
+  the id/root and `verify()` reports no problems; empty-root `Log::init`
+  panics before creating the segment file.
+- The panic diagnostic in stderr is expected: the harness catches the panic
+  and asserts that it occurs. The result is direct runtime evidence for these
+  three exact cases, not a future contract or complete initialization proof.
+- No Rust source, canonical spec, or root `Cargo.lock` was changed. The probe
+  is a disposable lab executable. Readiness remains not demonstrated, and
+  broader Stage A–H work remains open.
+
+## Source continuation and corrected scope (2026-12-06)
+
+Audits A-037–A-044 are in [`notes/audit-log.md`](notes/audit-log.md). They
+cover sibling-fact order, the seed-operation/canonical-entry interface,
+master-ledger/readiness scope, bootstrap authority, the first claim and
+protected move, root identity types, and the first-kind frontier. A later search found notes 16 and 18:
+note 16 **does** provide a hand-worked addressed semantic trace from a supplied
+trusted steward credential through a protected move and refusal, and explicitly
+separates that credential from later domain `principal(Ref)`. This corrects the
+earlier suggestion that no candidate semantic root/principal distinction or
+protected-move path existed.
+
+The remaining gaps are narrower but still material: note 16 assumes C0 and log
+identity as profile inputs; it contains no Genesis entry, does not invoke its
+`assert_claim` action, leaves “admissible references” unexplained, and is not a
+canonical byte encoding or executed conformance test. Plan 12's Genesis-root
+to-C0 mapping and the candidate `Entry`/`Fact` encoding remain open. The
+current v1 Rust/WASM implementation uses string actor labels; the browser demo
+lets the user select an actor locally and is not evidence of authenticated
+human identity. No candidate design or implementation decision is promoted.
+
+The master workbook’s `First kind frontier` sheet records three unselected
+first-kind proposals. It does not define the “admissible references” guard on
+`assert_claim`; the candidate transcript includes that action but never invokes
+it. The detailed source audit is `notes/first-kind-frontier-source-audit.md`
+(A-044).
+
+A couple of research-tool lookups failed and were corrected/preserved:
+
+- `lab engage` rejected a canonical document path without the required `file:`
+  reference prefix; qualifying canonical source paths then succeeded.
+- `lab engage` did not resolve the lab-produced `first_entry_readiness.csv` as
+  an independent `file:` reference. The artifact remains part of this lab and
+  its contents are described in the saved crosswalk; this is a recorder
+  reference limitation, not a missing file or failed research result.
+
+A programmatic README insertion attempt failed because its expected paragraph did not match the file; it made no README edit. The section was updated with a narrower exact match, and this failed attempt is retained here for chronology.
+
+A-045 follows the seed-reduction review's next deliverable by decomposing the
+four relation families as typed guarded transitions in
+[`notes/typed-transition-cross-family-audit.md`](notes/typed-transition-cross-family-audit.md).
+It separates a candidate shared prefix-fold/atomic occurrence shell from
+family-specific IN topology, IS cardinality/supersession, MAY authority and
+TO paired arithmetic/conservation. The matrix still has only provisional
+instant defaults, and only IS and TO have narrow lab prototypes; no common
+`step` or Stage A freeze is demonstrated.
+
+## Temporal membership audit
+
+A-047 records that BKL-04 names temporal-membership acceptance topics but leaves key test oracles open: topology-edge versus interval identity, repeated-open close targeting, cycle-check scope, and time-filtered historical rollups. It preserves competing readings without selecting a policy. See `notes/temporal-membership-identity-audit.md` and `notes/audit-log.md`.
+
+A-048 turns the temporal membership gap into six conditional vector scaffolds, including exact close, overlapping opens, reopen, nested rollup, parent move, and cycle policy. They are not tests or normative semantics; each candidate oracle is marked with its scope and unresolved assumptions. See `notes/temporal-membership-vector-scaffolds.md`.
+
+Audit-trail correction: source analysis note 05 is recorded as `uses` only; a mistaken `changes` engagement was removed from the lab record because the source was read, not edited. The correction is noted in `notes/audit-log.md`.
+
+A-049 separates IN's `into/out` direction from its independent `instant/begin/end/sample` phase axis and enumerates the eight-cell cross-product. The plan requires a full legality table, but the reviewed sources do not define these IN mappings; the note keeps them candidate/open and identifies the next ledger cross-check.
+
+A-049 was cross-checked against the complete 64-cell candidate matrix, the legacy corpus coverage rows, and the saved master ledger. The IN/into begin/end corpus hits are ACT rows assigned through the legacy coordinate lookup, not general-IN semantics; the ledger's IN/into verb candidates are unadopted and phase-unspecified. Details and limits are in the audit note.
+
+A-050 audits MAY's direction × phase semantics separately from grant validity. It records the plan-12 grant/revoke signature versus note 19's broader issue/restrict/consume/revoke vocabulary, and keeps non-instant cells open. No grant lifecycle policy is selected. See `notes/may-direction-phase-and-validity-audit.md`.
+
+A-051 separates MAY issue, consume, revoke, restrict, and expiry semantics. It records three representation candidates and distinguishing conformance scenarios, with no effect algebra selected. The protected-move consume set is treated as action-internal evidence only. See `notes/may-effect-discriminator-audit.md`.
+
+A-051 engagement lookup initially used the saved canonical path with a `labs/.../files/` prefix; the lab recorder requires a path relative to its held files. The source audit is now engaged as `file:notes/initial-authority-dependency-audit.md`; no file was missing or changed.
+
+The A-051 machine-readable crosswalk is `experiments/context_probe/may_effects.csv`. Its rows distinguish candidate MAY coordinate cells from action-internal consumption and time-derived expiry, while preserving open restrictions and validity policy.
+
+Recorder note: the new MAY CSV was auto-engaged as a changed file during save. An explicit engagement attempt before that save was rejected as unknown; after capture, the explicit engagement succeeded. The ordering correction is logged in `notes/audit-log.md`.
+
+A read-only GitHub tracker snapshot on 2026-12-06 returned no open issues or pull requests for `babbworks/stream`. This is not a complete search of local research/worktrees and does not close any design obligation; details are in `notes/audit-log.md`.
+
+A-051 now has eight machine-readable MAY review vectors in `experiments/context_probe/may_effect_vectors.csv`. Each states its candidate sequence, expected result or explicit uncertainty, evidence, remaining policy decisions, matrix link, and scope limit. They are not executable conformance tests.
+
+A-052 audits TO direction, phase, quantity and settlement. `to_phase_crossproduct.csv` enumerates the eight direction × phase cells and links each to actual/possible matrix rows. Instant paired postings remain candidate; begin/end/sample remain open. The note also records the plan's `q >= 0` versus note 18/prototype `q > 0` difference and why v1 end-phase Books consumption does not define candidate TO/end semantics.
+
+A source-search command initially used backticks inside a double-quoted shell pattern, causing shell command substitution (`TO: command not found`). That invocation produced no trustworthy TO-specific search result; a corrected single-quoted search was run and its evidence is summarized in A-052.
+
+A-052 now includes eight machine-readable TO review vectors in `experiments/context_probe/to_effect_vectors.csv`. They cover amount boundaries, projection separation, future obligations, phase lifecycle, external flows, partial settlement and samples, while distinguishing candidate results from unresolved oracles.
+
+The first TO vector CSV creation attempt failed with `SyntaxError: unterminated string literal`; no file resulted. The corrected creation succeeded and was captured by `record.py lab save`. See the A-052 correction in `notes/audit-log.md`.
+
+## IS direction and phase audit
+
+A-053 records why the candidate `IS/into/instant` transition does not settle `IS/out` or the begin/end/sample cells. The sources distinguish named-claim withdrawal and supersession, distinguish both from v1 Books posting amendments and generic base-fact retirement, and leave sample series semantics open. The eight-cell cross-product is in `experiments/context_probe/is_phase_crossproduct.csv`; it is a review scaffold, not normative policy or conformance coverage.
+
+A source-search invocation accidentally included a backtick-delimited `IS` token inside a double-quoted shell pattern. The shell treated it as command substitution (`IS: command not found`); the resulting output is not considered evidence. The corrected review used safe quoting and separately checked plan 12, notes 15/19, the v1 Register amendment passage, the current matrix and the narrow transition note. This failed invocation is retained in `notes/audit-log.md`.
+
+The first README/audit-log patch attempt failed because it expected the A-052 creation paragraph in `notes/audit-log.md`; that paragraph is in this README. The patch applied no changes. A corrected append is recorded in `notes/audit-log.md`.
+
+## First-kind identity-space audit
+
+A-054 isolates the unresolved meaning of the claim action's `kind:Ref`: active predicate/signature identity in interpretation knowledge K, a domain kind object in state S, or a recognition rule over a declared domain. These can be layered, but their identities and join are not specified. The comparison is in `experiments/context_probe/first_kind_identity_spaces.csv`. No candidate is selected and the IS prototype's string-kind fixture is not treated as canonical evidence.
+
+One source-inspection command used a nonexistent worktree path and failed before execution (`CreateProcess ... No such file or directory`). It read or changed nothing. The same inspection was rerun successfully from the correct lab worktree. This failure is recorded in `notes/audit-log.md`.
+
+## Genesis-root identity mapping audit
+
+A-055 compares four candidate mappings between plan 12's Genesis roots and note 16's C0 steward: roots as credentials, key IDs, domain Refs, or a distinct seed-defined RootId. Each is assessed against envelope authentication, first-recorder enforcement, initial administration/MAY projection, and the later `principal(Ref)` lifecycle. No mapping is selected. The machine-readable comparison is `experiments/context_probe/genesis_root_mapping.csv`; full tradeoffs and discriminating cases are in `notes/genesis_root_to_steward_mapping_audit.md`.
+
+## Whole-plan gate and capability-breadth audit
+
+A-056 maps current lab evidence against plan 12's complete Stage A–H gates and BKL-01–06 acceptance conditions. The stage status is deliberately gate-level: Stage A–D have scoped partial research/prototypes; E–G lack their full implementation/measurement acceptance evidence; H depends on the earlier gates. The current Stage D evidence row now also records A-096's join of the nine quantity/prefix routes to A-090 and preserves the no-route-selected result. See `notes/initialization_breadth_gate_audit.md`, `experiments/context_probe/initialization_breadth_gates.csv`, and `experiments/context_probe/bkl_acceptance_crosswalk.csv`. This provides the next-round priority order without implying that artifact presence means a gate passed.
+
+## Typed transition envelope audit
+
+A-057 separates an attempted submission from its accepted or refused journal outcome. It reconciles the proposed Entry/Fact AST, prefix `step`, atomic action effects, mandatory checks/receipts and durable refusal/idempotency requirements. The field-level crosswalk is `experiments/context_probe/transition_envelope_fields.csv`; the full audit distinguishes raw from canonical digests, authenticated recorder from claimed identity, domain state from audit/retry state, and several unresolved choices about refusal addresses and journal representation. This is a candidate interface decomposition, not a frozen grammar or implementation.
+
+Source-backed refinement: plan 12 §§1 and 5 require the *logical* journal to order accepted operations and recorded refusals together. A physically separate refusal store is a possible implementation only if it is atomically bound into that same ordered replay/integrity trace. The exact position type and storage representation remain open; an independent, unordered side channel is not supported by the plan.
+
+A README/audit-log patch attempt used paraphrased expected text and was rejected atomically; no changes were made by that call. The exact paragraph was read and this refinement was appended in the correct locations. See `notes/audit-log.md`.
+
+## Outcome sequence discriminator
+
+A-058 traces a mixed symbolic sequence of accepted input, atomic multi-effect invocation, malformed and unauthorized refusals, idempotent redelivery, and key/digest conflict. It distinguishes logical outcome positions from domain-event count and compares tagged records with physically separate but integrity-integrated storage. See `notes/outcome_sequence_discriminator.md` and `experiments/context_probe/outcome_sequence_vectors.csv`. The trace is conditional review work, not conformance; exact addresses, bytes and retry-audit placement remain open.
+
+## Identity namespace audit
+
+A-059 separates kernel/seed identity, log identity, logical outcome position, entry/fact occurrence addresses, definition address, domain Ref, submission key, content digest, authenticated Credential, display name, and receipt. It records where note 18 permits a tagged birth occurrence to serve as a referent identity while keeping occurrence, request, digest and credential namespaces distinct. The comparison is in `experiments/context_probe/identity_namespaces.csv`; requirements and counterexamples are in `notes/canonical_identity_namespace_audit.md`.
+
+A first identity-CSV validation assertion expected 12 total rows, accidentally counting the header among the 12 identity classes. The recorded check exited 1 on that incorrect expectation; the CSV itself parsed. The corrected validation expects 13 total rows and checks uniform column counts. This validation-command error is preserved in `notes/audit-log.md`.
+
+## Reference constructor crosswalk
+
+A-060 maps Genesis, definition proposals, checks/affirmations, activation, invocation, fresh binders, emitted facts, retirements and refusals to their consumed/produced identity namespaces and visibility/liveness rules. It distinguishes stable historical identity from active status and includes note 18's candidate birth-occurrence reduction with its limits. See `notes/reference_constructor_crosswalk.md` and `experiments/context_probe/reference_constructor_crosswalk.csv`.
+
+## Reference identity counterexamples
+
+A-061 tests the A-059/A-060 namespace distinctions against 12 cases: duplicate equal claims, retries and conflicts, multi-output birth binders, retirement, duplicate definition content, prefix activation, renamed labels, credential bindings and imported referents. The cases show why content, occurrence, request, referent and actor identities cannot be collapsed without explicit tags and mapping rules. See `notes/reference_identity_counterexample_audit.md` and `experiments/context_probe/reference_identity_vectors.csv`.
+
+## Imported and externally identified referents
+
+A-062 compares log-local identity, external IDs as canonical refs, local refs with versioned alias claims, witnessed remote occurrences and authorized imports. The candidate research direction preserves local `Ref` identity and treats external identifiers as scoped, provenance-bearing claims, with offline prefix replay. It leaves authority, cardinality, correction/revocation, privacy and federation policy open. A failed source lookup using nonexistent paths and its correction are recorded in `notes/audit-log.md`. See `notes/external_referent_import_profiles.md` and `experiments/context_probe/external_referent_profiles.csv`.
+
+## External account import vectors
+
+A-063 specializes the unresolved import boundary to symbolic provider account identifiers. Nine vectors distinguish import admission from alias lookup and cover retries, collision under an explicitly conditional exclusive-key policy, identifier reuse/rotation, label change, revocation, partial replicas, and offline replay. These are review vectors, not normative tests; provider evidence and policy are still required. See `notes/external_account_import_vectors.md` and `experiments/context_probe/external_account_import_vectors.csv`.
+
+## Stage B formalization coverage
+
+A-064 checks the preserved Lean probe against plan 12's distinction-tree gate. It credits its stated coordinate round-trip, phase-separation and move-algebra proofs, while retaining Stage B as partial because the generated derivation tree, duplicate/inaccessible leaves, bounded depth, order comparisons and edge grades are absent. It also preserves the archived report's `native_decide` trust boundary and model-to-reader correspondence limit. See `notes/formalization_stage_b_coverage_audit.md`.
+
+## Derivation step status ledger
+
+A-065 reconciles the archived 1–13 step grades with the owner-confirmed construction order. The order is recorded separately from proof that each semantic distinction is necessary. The ledger flags the missing primary DIGEST, ungraded step 13, and the unexplained relationship between the step 11 “+5” heading and six listed evidence links. Each row names a bit-earning discriminator. See `notes/derivation_step_status_ledger.md` and `experiments/context_probe/derivation_step_ledger.csv`.
+
+## Generated candidate derivation graph
+
+A-066 generates an attributed graph from the A-065 ledger. It encodes owner-confirmed macro order, reported numbered order, and ten fork options with evidence-status labels. Structural checks find 20 nodes, 20 edges, all nodes reachable from the root, and two routes from the macro start to end because the summary and expanded routes are both retained. These are graph-structure metrics only; semantic duplicate/inaccessible leaves and alternate-order behavior remain unassessed. Stage B remains partial. See `notes/derivation_graph_generation.md` and `experiments/context_probe/build_derivation_graph.py`.
+
+## O working rule and step-9 coverage
+
+A-067 reconciles later archived owner decisions and probes: the per-act O rule is accepted as a working function, while its correctness and spec adoption remain open. The archived 64-pair test passed its `(R,D,M,phase)` grid but covered only 16/64 `(F,S,M,R,D)` coordinate pairs. A generator enumerates the full 64×4-phase target and identifies 48 missing coordinate pairs (192 unrepresented phase pairs), without assigning them semantic pass/fail. The old-corpus B probe results and their limits are included. See `notes/o_rule_and_coordinate_coverage_reconciliation.md` and `experiments/context_probe/o_step9_coordinate_coverage.csv`.
+
+## Sign/substance derivation source fork
+
+A-068 reconciles the earlier act-effect-class B probe with the later owner-directed kind-definition candidate. The historical H-prime entity-kind table is a separate control and fails the preserved C2 case; that does not settle a precise conserved-unit predicate. Three S-source options are now explicit as graph fork F05. The kind-definition candidate remains unselected, and the 48 missing step-9 coordinate pairs remain semantic unknowns until typed `k` inputs and an independent consequence oracle are defined. See `notes/sign_substance_source_fork.md` and `experiments/context_probe/sign_substance_source_fork.csv`.
+
+## Relation-specific S-source limits
+
+A-069 traced `kind` through each candidate relation signature. The slot is absent for candidate IN, an observation predicate for IS, and relation-dependent for MAY/TO. The owner-directed conserved-unit proposal is not yet a total S function; the sources most directly support its relevance for conserved TO effects. See `notes/audit-log.md` and `experiments/context_probe/sign_substance_relation_crosswalk.csv`.
+
+## Candidate S witness pair
+
+A-070 found no later S-rule clarification in the preserved owner-direction/workshop archive. Review 19 supplies one possible isolated pair: SEND `4F` and PAY `6F` share F/M/O/R/D and differ only in S. This is not yet an earned bit: the activity may combine a representation, dispatch and settlement, so the witness needs typed operands and independent delivery and Books oracles. See `experiments/context_probe/sign_substance_witness_candidates.csv` and `notes/audit-log.md`.
+
+## Synthetic SEND/PAY discriminator
+
+A-071 instantiates the candidate `4F`/`6F` pair as a JSON fixture with shared world/actual/other/TO/outgoing constraints, candidate Register properties and independent delivery versus per-unit Books expectations. Fixture assumptions are explicit; the oracle fields do not consult S. The pair has not been evaluated by a reader, and no S rule or 48-cell coverage claim is established. See `experiments/context_probe/s_step9_to_witness_fixture.json` and `notes/audit-log.md`.
+
+
+## TO witness contract mismatch
+
+The S-TO-01 fixture is supported only by review 19’s broader candidate TO reading. Its message-copy case does not fit plan 12’s strict account-to-account balanced-posting signature, while its PAY settlement case does. The fixture is therefore a contract discriminator, not an executable valid TO vector. See `notes/s_step9_to_witness_contract_fit.md`.
+
+## First post-Genesis readiness
+
+A-073 separates seed activation, working-log Genesis, first kind definition, first conserved transition and first application claim. Preserved sources disagree on whether Genesis or the first `to` creates/holds/places the initial quantity, and the first-kind/ref-admissibility contracts remain open. See `notes/first_post_genesis_readiness_contract.md` and `experiments/context_probe/first_post_genesis_readiness.csv`.
+
+## Initial quantity and first-TO dependencies
+
+A-074 distinguishes the competing `cross` identity assignments (Kind versus Unit) and whether the first balance exists at Genesis or is placed/moved by the first TO. Under plan 12's strict TO, the first transfer cannot mint net quantity from empty state. A seed/Genesis initial balance, explicit source constructor, or prior source balance must be specified; the conditional type/bootstrap cycle is not proven. See `notes/genesis_initial_quantity_dependency_analysis.md` and `experiments/context_probe/genesis_initial_quantity_contracts.csv`.
+
+## First-balance prefix comparison
+
+A-075 applies A-074's conservation result to each Genesis/first-TO account. Under strict plan 12, TO cannot mint the first unit from zero; the workshop placement account therefore needs a preexisting typed source balance or explicit boundary source. The Genesis-held account also needs a typed initial balance not named by plan 12's listed fields. See `notes/first_balance_prefix_model_comparison.md` and `experiments/context_probe/first_balance_prefix_models.csv`.
+
+The Stage B finite model sensitivity analysis is documented in [`notes/finite_model_sensitivity.md`](notes/finite_model_sensitivity.md), with the exhaustive 192-model generator and outputs under `experiments/context_probe/finite_model_*`.
+
+The seed operation typing gap and product-cross alternatives are mapped in [`notes/typed_seed_signature_audit.md`](notes/typed_seed_signature_audit.md) and [`experiments/context_probe/typed_seed_signature_options.csv`](experiments/context_probe/typed_seed_signature_options.csv).
+
+The conditional capacity bound for crossed results in a two-by-two ordered product is in [`notes/product_cross_lift_capacity.md`](notes/product_cross_lift_capacity.md), backed by the complete 30-case enumeration under `experiments/context_probe/product_lift_*`.
+
+A candidate transition-level direction discriminator for the product lift is in [`notes/crossed_act_transition_discriminator.md`](notes/crossed_act_transition_discriminator.md), with all 30 cases in `experiments/context_probe/product_lift_transition_cases.csv`.
+
+Stage D bootstrap prerequisites and conditional cycle/acyclic-path results are documented in [`notes/initialization_dependency_graph.md`](notes/initialization_dependency_graph.md), with generated edge and model tables under `experiments/context_probe/initialization_dependency_*`.
+
+Authority bindings across Genesis, first definitions, initial-balance routes and first claims are integrated in [`notes/initialization_authority_integration.md`](notes/initialization_authority_integration.md) and its root-model crosswalk CSV.
+
+A conditional Genesis-to-first-claim witness, with explicit K-PROP1/G1 assumptions and refusal/retry variants, is documented in [`notes/conditional_genesis_first_claim_trace.md`](notes/conditional_genesis_first_claim_trace.md) and its trace CSV.
+
+A-096 joins the A-090 Genesis-prefixed authority trace to all nine UnitRef/quantity prefix cases. It confirms that the protected membership move does not supply an accounting TO or initial quantity, and records the identity, balance-source and authority contracts still needed before a first TO. See notes/genesis_authority_quantity_join.md and experiments/context_probe/genesis_authority_quantity_join.csv.
+
+A-097 adds five possible-mode IN review vectors for planning membership, actual-state isolation, exact closure targets and future-effective actual claims. It does not implement IN or select missing-target/realization rules. See notes/in_possible_mode_vectors.md and experiments/context_probe/in_possible_mode_vectors.csv.
+
+
+A-098 executes seven BKL-04 scenarios in a bounded candidate model that retains structural edges after interval closure and uses separate interval identities. The outputs are profile-conditional and do not establish general IN semantics or pass BKL-04. See [the model audit](notes/temporal_membership_candidate_model.md), [candidate implementation](experiments/context_probe/temporal_membership_model.py), [probe](experiments/context_probe/temporal_membership_candidate_probe.py), and [results](experiments/context_probe/temporal_membership_candidate_results.csv).
+
+A-099 audits whether a stateful MAY transition model has a source-backed authorization oracle. It defers implementation because issuer authority, grant addressing, validity, delegation, descendant revocation, replay ordering, and refusal rules remain open; the note specifies the decision rows needed to proceed without inventing policy. BKL-03 and Stage A remain partial. See [MAY model readiness](notes/may_transition_model_readiness_audit.md) and [the audit log](notes/audit-log.md).
+
+A-100 corrected A-099 after locating archived Reader A/B MAY evidence in the 29 November lab. That prototype already exercises grant issue, exact direct revoke, one-use consumption, and delegation, while separating relational from single-parent delegation semantics. Nine new review vectors expose three possible descendant-revocation policies and the prefix/history differences they create. These are not owner-selected semantics or executed conformance cases. See [the historical evidence crosswalk](experiments/context_probe/may_historical_evidence_crosswalk.csv), [revocation policy vectors](experiments/context_probe/may_revocation_policy_vectors.csv), and the updated [MAY readiness audit](notes/may_transition_model_readiness_audit.md).
+
+A-101 reconciles that historical MAY evidence into R07 and the Stage A breadth ledger. Their statuses remain open and partial, respectively; the archived profile is evidence of a candidate, not closure of the operator matrix. The audit log records the schema correction made during validation.
+
+A-102 joins all 16 sample-phase operator cells to legacy corpus occupancy. Only `TO/into/actual/sample` has hits (10 `MEASURE` rows), and all 10 lack a complete candidate main signature; every cell remains unsupported/open. This narrows the next evidence question without assigning old verb positions new semantics. See [the sample-phase audit](notes/sample_phase_cell_evidence_audit.md) and [cell crosswalk](experiments/context_probe/phase_sample_cell_crosswalk.csv).
+
+A-103 extends the occupancy check across all 48 non-instant cells: five have legacy hits, and only the four `IN/into/actual/begin|end` ACT entries have complete candidate main signatures. All cells remain unsupported/open because legacy position assignment is not a candidate phase oracle. See [the full crosswalk](experiments/context_probe/noninstant_phase_cell_crosswalk.csv) and [occupancy audit](notes/noninstant_phase_occupancy_audit.md).
+
+A-104 reconstructs two ACT begin/end pairs from exact corpus rows. Their repeated `run` values are candidate pairing keys, while end-phase `use` separately emits 2 or 4 attached TO facts. The earlier owner disagreement was resolved by D-023 for the v0.1b draft: ACT end is D=0, phase=end. Mapping that choice into Plan 12's separate IN direction contract remains unresolved. See [the paired trace](experiments/context_probe/act_span_membership_trace.csv) and [reconciliation](notes/act_span_and_attached_flow_reconciliation.md).
+
+A-105 calculates a hypothetical nested task/tool membership-interval projection. A-107 corrects its scope: the archived v0.1b reader defers begin effects and applies the ordinary relation effect at matching end, so IN/D=0 creates persistent membership at end rather than an interval closed by activity end. The interval table remains a counterfactual, not historical reader behavior. See [the scenarios](experiments/context_probe/act_nested_interval_scenarios.csv) and [profile analysis](notes/act_nested_interval_profile_analysis.md).
+
+A-106 corrects the decision status against the owner decision register: D-023a selected ACT-end D=0/phase=end for the v0.1b draft, with the QToB4 D=1 option set aside. This resolves the prior raw-header disagreement but not how that version's phase/direction semantics map onto Plan 12's candidate IN operators. R07 remains open and Stage A partial.
+
+A-107 inspects the archived v0.1b reader's phase lifecycle: begin creates an in-progress item without applying its relation effect; end must cite that exact live item with the same position, completes it, and applies the relation effect. This makes the A-105 nested membership-close table explicitly counterfactual. The historical `run` keys are not mapped to canonical `cites`; cross-version semantics remain open, so R07 stays open and Stage A partial. No tests were run.
+
+A-108 consolidates evidence-backed paths toward a strong spec (extended in A-117): explicit operator-cell contracts; separate topology and temporal occurrence models; an explicit v0.1b-to-Plan-12 bridge; a typed Genesis-to-first-claim bootstrap profile; and independent conformance readers. It recommends a dependency-aware work order without selecting policy. See [resolution paths](notes/strong_spec_resolution_paths.md).
+
+A-109 turns the ACT/IN fork into review vectors: source-inspected v0.1b begin/end/refusal/retire cases, a hypothetical temporal-occurrence case, the literal Plan 12 IN direction case, and an explicit bridge discriminator. This is not an executable conformance suite. See [the vectors](experiments/context_probe/act_phase_resolution_vectors.csv) and [review note](notes/act_phase_resolution_vectors.md).
+
+A-110 reconciles the readiness ledgers: O has a selected working per-act rule, while correctness, full coordinate coverage and spec adoption remain open; the ACT/IN cross-version gap remains open after A-107. A-111 separates parse readiness, evaluation readiness, deterministic outcome readiness, and operation-specific acceptance readiness, including the distinct treatment of malformed input and semantic refusal. See [the candidate predicate](notes/first_input_readiness_predicate.md).
+
+A-112 resolves a coverage-denominator ambiguity: the archived O test covers 64 `(R,D,M,phase)` construction cases, but only 16 of the distinct 64 `(F,S,M,R,D)` base coordinate pairs needed to support the full 128-position claim; 48 have no archived witness. Missing pairs remain unconstructed, not declared invalid. See [the audit](notes/o_coordinate_denominator_audit.md) and [generated crosswalk](experiments/context_probe/o_coordinate_pair_denominators.csv).
+
+A-113 confirms `main` equals fetched `origin/main`; the remote Claude handover/design heads are ancestors of main. The unmerged Bundy and evidence-contract branches remain scoped research, with additional open reader-time and evidence-clock/other-side questions. No remote branch content was merged or treated as adopted policy. See [the ref review](notes/remote_branch_evidence_review.md).
+
+A-114 maps all nine named cells in generative matrix review 19 §8 against the 64 base-pair O table and Plan 12 signatures. DRAW (`2E`), SEND (`4F`) and QUERY (`5E`) are textual candidate interpretations in three pairs without archived O witnesses; SEND/QUERY also expose broad-transition versus strict conserved-TO scope tension. None counts as a typed witness or O pass. See [the analysis](notes/generative_matrix_named_cell_analysis.md) and [decoded cells](experiments/context_probe/generative_matrix_named_cells.csv).
+
+A-115 compares three TO scope paths. Its current research recommendation keeps a generic `step`/transition evaluator separate from Plan 12's conserved-transfer TO, with additional application operations explicitly mapped to typed effects. This preserves the difference between broad transition machinery and a specific conservation law but leaves review 19's SEND/QUERY coordinates provisional. No owner decision or code change was made. See [TO scope reconciliation](notes/to_scope_reconciliation.md) and [alternatives table](experiments/context_probe/to_scope_alternatives.csv).
+
+A-116 separates dispatch, forecast, outcome and evidence across SEND, QUERY, INVOICE, QUOTE, PAY and DRAW. It finds that these narratives cannot count as single typed witnesses without extra rules; in particular, Plan 12 currently has Fact-level coordinates and Entry-level evidence refs without a stated fact-to-evidence association. v0.1b's links are version-specific and do not fill that gap. See the [fact decomposition](notes/narrative_fact_decomposition.md) and [14-row crosswalk](experiments/context_probe/narrative_fact_decomposition.csv).
+
+A-117 compares four evidence-association contracts for multi-fact entries. It research-favors per-fact refs, optionally with mechanically expanded bundle evidence, while keeping typed evidence occurrences as a higher-cost extension. It records minimum invariants for identity, causality and reference resolution, without changing the source plan or choosing owner policy. See [contract options](notes/evidence_association_contract_options.md) and [alternatives table](experiments/context_probe/evidence_association_alternatives.csv).
+
+A-118 distinguishes fact-list order, positional address and logical occurrence identity. It research-favors an explicit ordered canonical `facts[]` sequence for the core AST, with deterministic versioned expansion from unordered legacy maps, and reserves child IDs for links that must survive rewrites. Sorting preserves duplicates but does not identify identical occurrences. This remains provisional because Plan 12 does not say whether list order changes evaluation. See [identity/address contract](notes/fact_identity_and_address_contract.md) and [option matrix](experiments/context_probe/fact_identity_contract_options.csv).
+
+A-119 separates evidence support, operational continuation/reporting, authority basis, observation, derivation and fulfillment links. Review 19's link names are conceptual proposals; v0.1b's checked-in reader has narrower, distinct guards and side effects that must remain version-scoped. It records contract requirements and six discriminator examples without adopting a schema. See [cross-fact link contracts](notes/cross_fact_link_contracts.md) and [12-family taxonomy](experiments/context_probe/cross_fact_link_taxonomy.csv).
+
+A-120 checks the conditional G4/K-PROP1 Genesis-to-first-claim trace against the newer identity, evidence and typed-link contracts. It distinguishes caller authentication from claim truth evidence and profile authorization, and finds that its “stable IDs,” authority path and refusal/retry outcomes remain symbolic. R05–R08/R11 stay partial/open as before. See [the step audit](notes/first_claim_link_identity_audit.md) and [crosswalk](experiments/context_probe/first_claim_link_identity_audit.csv).
+
+A-121 separates the term/derivation algebra, typed state operators and encoded coordinate table. Review 08's Boolean form algebra does not itself yield the additional structures needed by IS, MAY and TO; Plan 12 also requires explicit carrier/equality and per-family laws. A typed product state is recorded as a provisional architecture hypothesis, not a selected semantics. See [the operator algebra audit](notes/operator_algebra_contract_audit.md) and [nine-row obligation matrix](experiments/context_probe/operator_algebra_obligations.csv).
+
+A-122 caught a regression in the Stage B derivation ledger: commas inside step 9's `(F,S,M,R,D)` tuples had again split fields despite A-067's earlier correction. The ledger was rebuilt with nine intended columns and the source graph regenerated; it reports 20 nodes, 20 attributed edges, 13 fork options and two structural routes. Semantic leaf equivalence/reachability remains unassessed. See [derivation ledger](experiments/context_probe/derivation_step_ledger.csv) and [audit log](notes/audit-log.md).
+
+A-123 makes the product-state boundary concrete: accepted facts drive semantic projections, while accepted/refused outcomes also advance a durable journal. A conditional grant/transfer order pair shows why a unified fold may be order-sensitive when authorization is prefix-effective; its guard is an explicit assumption, not a selected rule. See [typed product-state candidate](notes/operator_product_state_candidate.md) and [component ledger](experiments/context_probe/operator_product_state_components.csv).
+
+A-124 grades the archived Reader A/B work as a bounded architecture comparison, not independent conformance to one frozen Plan 12 contract. The readers agree on a small transcript/forest scope but diverge on branching delegation: B's single-parent forest refuses a case A accepts. For intended breadth, the research-favored path is a general semantic reference with specialized readers only where equivalence is demonstrated. See [Stage D evidence scope](notes/stage_d_reader_evidence_scope.md) and [scope matrix](experiments/context_probe/stage_d_reader_evidence_scope.csv).
+
+A-125 turns the Stage D gap into an eleven-family per-prefix evidence plan. Each vector must specify canonical input, exact addresses, expected projection deltas, durable outcome/retry state, and full-vs-incremental replay; separately implemented readers must run the same frozen profile. It preserves unsupported-cell boundaries and keeps Stage E/F as separate gates. No tests or readers were run. See [Stage D conformance plan](notes/stage_d_conformance_evidence_plan.md) and [matrix](experiments/context_probe/stage_d_conformance_evidence_plan.csv).

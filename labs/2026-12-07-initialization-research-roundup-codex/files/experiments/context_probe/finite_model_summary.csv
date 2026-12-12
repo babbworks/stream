@@ -1,0 +1,34 @@
+metric,left_form_or_operation,right_form_or_operation,models_equal,models_different,total_models,interpretation
+distinct_output_count,1,,,80,192,number of distinct semantic outputs among eight candidate syntax forms
+distinct_output_count,2,,,112,192,number of distinct semantic outputs among eight candidate syntax forms
+form_pair_separation,r0_into,r0_crossed,96,96,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_into,r1_out,144,48,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_into,r1_crossed,144,48,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_into,r2_into,160,32,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_into,r2_crossed,96,96,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_into,r3_out,128,64,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_into,r3_crossed,128,64,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_crossed,r1_out,144,48,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_crossed,r1_crossed,144,48,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_crossed,r2_into,96,96,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_crossed,r2_crossed,160,32,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_crossed,r3_out,128,64,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r0_crossed,r3_crossed,128,64,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r1_out,r1_crossed,96,96,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r1_out,r2_into,128,64,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r1_out,r2_crossed,128,64,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r1_out,r3_out,160,32,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r1_out,r3_crossed,96,96,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r1_crossed,r2_into,128,64,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r1_crossed,r2_crossed,128,64,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r1_crossed,r3_out,96,96,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r1_crossed,r3_crossed,160,32,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r2_into,r2_crossed,96,96,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r2_into,r3_out,144,48,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r2_into,r3_crossed,144,48,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r2_crossed,r3_out,144,48,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r2_crossed,r3_crossed,144,48,192,whether all allowed two-element models distinguish this pair
+form_pair_separation,r3_out,r3_crossed,96,96,192,whether all allowed two-element models distinguish this pair
+operation_order,call_after_cross,cross_after_call,128,64,192,equality/difference varies over allowed models unless one count is zero
+operation_order,cross_whole_product,cross_left_operand,144,48,192,equality/difference varies over allowed models unless one count is zero
+operation_order,combine_M_XM,combine_XM_M,144,48,192,equality/difference varies over allowed models unless one count is zero

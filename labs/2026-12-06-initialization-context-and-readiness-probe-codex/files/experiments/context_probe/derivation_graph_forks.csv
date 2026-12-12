@@ -1,0 +1,14 @@
+fork_id,option_id,option_label,status,consequence_or_limit,source_basis
+F01,A,full F/S/O coordinate stored,proposed,Matches the corpus-as-verb-class reading; does not settle meanings.,derivation-competing-versions-001.md §§Steps 6–9
+F01,B,F/S/O derived as role views,owner-leaning; not decided,Strict old-corpus probe 0/75; H-prime 6/75; verb-keyed ceiling 15/75. Results identify missing inputs; redesign remains untested.,owner-direction-batch1-004.md; derive-function-b-results-001.md
+F01,C,construction-order mapping,proposed,Requires deterministic replay history and versioned verb mapping; foreign/handwritten/migrated inputs lack that history.,derivation-competing-versions-001.md §§Steps 6–9
+F02,O1,per-act O-relevant principal against owner boundary,owner-accepted working function; not spec adoption,Correctness unproved; archived earn-its-bit probe covers only 16/64 coordinate pairs.,o-rule-accepted-001.md; derive-function-o-64pair-results-001.md
+F02,O2,self/other as verb-class label,historical alternative; not current working O rule,Corpus correlation alone does not establish an intended operator distinction.,derivation-competing-versions-001.md §Step 9; owner-direction-batch1-004.md
+F02,O3,self/other is read from construction history,proposed; not selected,Compatibility with owner-accepted per-act O rule and F01-C is unassessed.,derivation-competing-versions-001.md §Step 9
+F03,K1,separate kind hierarchy/tree,candidate; necessity ungraded,Requires a non-circular bootstrap identity and authority rule.,derivation-competing-versions-001.md §Step 13; first_kind_identity_space_audit.md
+F03,K2,first cross establishes generative kind form,owner alternative; not adopted,"Requires identity, performance and fit criteria; no canonical form is specified.",owner-direction-batch1-003.md; derivation-competing-versions-001.md §Step 13
+F04,L5,step 11 says +5 kinds,heading only; unresolved,May count additions to an unstated baseline; source does not explain the relationship to the body list.,derivation-competing-versions-001.md §Step 11
+F04,L6,step 11 enumerates six evidence-link names,body enumeration; count scope unresolved,"Names records, actuates, anticipates, realises, senses, under; taxonomy and relation to +5 need reconciliation.",derivation-competing-versions-001.md §Step 11
+F05,S-KIND,S follows k kind definition and conserved-unit property,later owner-directed candidate; unselected,"Needs relation-specific k semantics, predicate, and unknown-definition behavior.",owner-direction-batch1-005.md; derive-function-b-001.md C2
+F05,S-ACT,S follows fact-kind/act effect class,earlier draft probe spec; undecided,Requires explicit act-class declaration without verb-name lookup.,derive-function-b-001.md; derive-function-b-results-001.md
+F05,S-HPRIME,S follows prior entity-kind effect_class table,historical control,H-prime scored 6/75; C2 contradicts the conserved-unit expectation.,derive-function-b-results-001.md

@@ -1,0 +1,9 @@
+relation,direction,phase,actual_matrix_cell,possible_matrix_cell,status,evidence_or_question,unresolved_contract
+is,into,instant,is.into.actual.instant,is.into.possible.instant,candidate-instant-default,"Append attributed assertion under kind policy","Candidate is narrow; conflict policy, timing and evidence remain scoped by prototype assumptions"
+is,out,instant,is.out.actual.instant,is.out.possible.instant,unsupported-open,"Plan 12 says supersede/withdraw named prior assertion","Choose typed effect or policy mapping; target identity; actual/possible resolution; conflicts; replay behavior"
+is,into,begin,is.into.actual.begin,is.into.possible.begin,unsupported-open,"No reviewed source defines claim-begin mapping","Specify interval identity, effective-time and modality behavior, evidence and closure linkage"
+is,out,begin,is.out.actual.begin,is.out.possible.begin,unsupported-open,"No reviewed source defines out/begin composition","Specify what begins, whether a target is required, and relation to prior claim state"
+is,into,end,is.into.actual.end,is.into.possible.end,unsupported-open,"No reviewed source defines claim-end mapping","Specify ending occurrence or interval, effective-time and modality behavior; distinguish from withdrawal"
+is,out,end,is.out.actual.end,is.out.possible.end,unsupported-open,"No reviewed source defines out/end composition","Specify target, cessation/supersession behavior, and resulting active/conflict state"
+is,into,sample,is.into.actual.sample,is.into.possible.sample,unsupported-open,"Plan 12 defines sample as an observation at a point in an ongoing series, not knowledge generally","Specify series identity, observation time, measure type, evidence, and planning projection"
+is,out,sample,is.out.actual.sample,is.out.possible.sample,unsupported-open,"No reviewed source defines sampled claim withdrawal","Specify whether a sample occurrence can be withdrawn/superseded and how series history/current views resolve"

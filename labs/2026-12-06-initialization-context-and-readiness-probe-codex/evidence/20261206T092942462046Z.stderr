@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/docs/kernel-model/test/test_roundtrip.py", line 5, in <module>
+    corpus = json.load(open('corpus.json'))
+                       ^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'corpus.json'

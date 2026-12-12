@@ -1,0 +1,65 @@
+cell_id,relation,direction,modality,phase,source_entry_count,explicit_main_signature_complete,explicit_main_signature_incomplete,source_groups,example_verbs,evidence_class
+in.into.actual.instant,in,into,actual,instant,11,0,11,conformance+demo,OPEN,legacy position lookup only; not derived cell semantics
+in.into.actual.begin,in,into,actual,begin,4,4,0,demo+your log,ACT,legacy position lookup only; not derived cell semantics
+in.into.actual.end,in,into,actual,end,2,2,0,demo,ACT,legacy position lookup only; not derived cell semantics
+in.into.actual.sample,in,into,actual,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+in.into.possible.instant,in,into,possible,instant,0,0,0,,,legacy position lookup only; not derived cell semantics
+in.into.possible.begin,in,into,possible,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+in.into.possible.end,in,into,possible,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+in.into.possible.sample,in,into,possible,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+in.out.actual.instant,in,out,actual,instant,5,0,5,conformance+demo+your log,COMMIT,legacy position lookup only; not derived cell semantics
+in.out.actual.begin,in,out,actual,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+in.out.actual.end,in,out,actual,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+in.out.actual.sample,in,out,actual,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+in.out.possible.instant,in,out,possible,instant,0,0,0,,,legacy position lookup only; not derived cell semantics
+in.out.possible.begin,in,out,possible,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+in.out.possible.end,in,out,possible,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+in.out.possible.sample,in,out,possible,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.into.actual.instant,is,into,actual,instant,28,0,28,conformance+demo+pack+your log,CREATE+NOTE,legacy position lookup only; not derived cell semantics
+is.into.actual.begin,is,into,actual,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.into.actual.end,is,into,actual,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.into.actual.sample,is,into,actual,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.into.possible.instant,is,into,possible,instant,1,1,0,demo,ESTIMATE,legacy position lookup only; not derived cell semantics
+is.into.possible.begin,is,into,possible,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.into.possible.end,is,into,possible,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.into.possible.sample,is,into,possible,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.out.actual.instant,is,out,actual,instant,3,0,3,demo,AMEND,legacy position lookup only; not derived cell semantics
+is.out.actual.begin,is,out,actual,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.out.actual.end,is,out,actual,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.out.actual.sample,is,out,actual,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.out.possible.instant,is,out,possible,instant,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.out.possible.begin,is,out,possible,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.out.possible.end,is,out,possible,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+is.out.possible.sample,is,out,possible,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.into.actual.instant,may,into,actual,instant,2,2,0,demo+your log,GRANT,legacy position lookup only; not derived cell semantics
+may.into.actual.begin,may,into,actual,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.into.actual.end,may,into,actual,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.into.actual.sample,may,into,actual,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.into.possible.instant,may,into,possible,instant,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.into.possible.begin,may,into,possible,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.into.possible.end,may,into,possible,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.into.possible.sample,may,into,possible,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.out.actual.instant,may,out,actual,instant,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.out.actual.begin,may,out,actual,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.out.actual.end,may,out,actual,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.out.actual.sample,may,out,actual,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.out.possible.instant,may,out,possible,instant,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.out.possible.begin,may,out,possible,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.out.possible.end,may,out,possible,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+may.out.possible.sample,may,out,possible,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+to.into.actual.instant,to,into,actual,instant,2,0,2,demo,BIND,legacy position lookup only; not derived cell semantics
+to.into.actual.begin,to,into,actual,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+to.into.actual.end,to,into,actual,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+to.into.actual.sample,to,into,actual,sample,10,0,10,conformance+demo+your log,MEASURE,legacy position lookup only; not derived cell semantics
+to.into.possible.instant,to,into,possible,instant,0,0,0,,,legacy position lookup only; not derived cell semantics
+to.into.possible.begin,to,into,possible,begin,2,0,2,demo+your log,QUERY,legacy position lookup only; not derived cell semantics
+to.into.possible.end,to,into,possible,end,2,0,2,demo+your log,QUERY,legacy position lookup only; not derived cell semantics
+to.into.possible.sample,to,into,possible,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+to.out.actual.instant,to,out,actual,instant,3,0,3,demo+your log,ACK+PAY,legacy position lookup only; not derived cell semantics
+to.out.actual.begin,to,out,actual,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+to.out.actual.end,to,out,actual,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+to.out.actual.sample,to,out,actual,sample,0,0,0,,,legacy position lookup only; not derived cell semantics
+to.out.possible.instant,to,out,possible,instant,0,0,0,,,legacy position lookup only; not derived cell semantics
+to.out.possible.begin,to,out,possible,begin,0,0,0,,,legacy position lookup only; not derived cell semantics
+to.out.possible.end,to,out,possible,end,0,0,0,,,legacy position lookup only; not derived cell semantics
+to.out.possible.sample,to,out,possible,sample,0,0,0,,,legacy position lookup only; not derived cell semantics

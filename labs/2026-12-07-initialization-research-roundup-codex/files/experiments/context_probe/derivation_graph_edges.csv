@@ -1,0 +1,21 @@
+from_node,to_node,edge_kind,evidence_grade,claim,source_basis
+M0,M1,macro_order,owner-confirmed order; not semantic proof,Reported construction order: mark precedes four primitive operations.,monoid-steps-laws-128-001.md (owner-confirmed restatement)
+M1,M2,macro_order,owner-confirmed order; not semantic proof,Reported construction order: four primitive operations precedes link monoid.,monoid-steps-laws-128-001.md (owner-confirmed restatement)
+M2,M3,macro_order,owner-confirmed order; not semantic proof,Reported construction order: link monoid precedes steps 1–13.,monoid-steps-laws-128-001.md (owner-confirmed restatement)
+M3,M4,macro_order,owner-confirmed order; not semantic proof,Reported construction order: steps 1–13 precedes co-derived laws and 128.,monoid-steps-laws-128-001.md (owner-confirmed restatement)
+M4,M5,macro_order,owner-confirmed order; not semantic proof,Reported construction order: co-derived laws and 128 precedes cached table.,monoid-steps-laws-128-001.md (owner-confirmed restatement)
+M5,M6,macro_order,owner-confirmed order; not semantic proof,Reported construction order: cached table precedes encoding and naming.,monoid-steps-laws-128-001.md (owner-confirmed restatement)
+M3,S01,decomposition,source organization,Macro step node expands into the reported numbered sequence.,derivation-competing-versions-001.md
+S01,S02,reported_numbered_order,quoted sequence; necessity unproved,Step 1 is listed before step 2; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S02,S03,reported_numbered_order,quoted sequence; necessity unproved,Step 2 is listed before step 3; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S03,S04,reported_numbered_order,quoted sequence; necessity unproved,Step 3 is listed before step 4; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S04,S05,reported_numbered_order,quoted sequence; necessity unproved,Step 4 is listed before step 5; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S05,S06,reported_numbered_order,quoted sequence; necessity unproved,Step 5 is listed before step 6; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S06,S07,reported_numbered_order,quoted sequence; necessity unproved,Step 6 is listed before step 7; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S07,S08,reported_numbered_order,quoted sequence; necessity unproved,Step 7 is listed before step 8; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S08,S09,reported_numbered_order,quoted sequence; necessity unproved,Step 8 is listed before step 9; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S09,S10,reported_numbered_order,quoted sequence; necessity unproved,Step 9 is listed before step 10; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S10,S11,reported_numbered_order,quoted sequence; necessity unproved,Step 10 is listed before step 11; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S11,S12,reported_numbered_order,quoted sequence; necessity unproved,Step 11 is listed before step 12; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S12,S13,reported_numbered_order,quoted sequence; necessity unproved,Step 12 is listed before step 13; this is not by itself a dependency proof.,derivation-competing-versions-001.md; relations-and-matrix.md
+S13,M4,reported_macro_boundary,owner-confirmed order; derivation not proved,The numbered-step block precedes the co-derived laws and 128 in the restated chain.,monoid-steps-laws-128-001.md (owner-confirmed restatement)
