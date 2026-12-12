@@ -5,9 +5,12 @@ submit() reads one entry line; open() reads a whole log, framing lines
 included. Submission and replay run the same code. Nothing here reads a
 clock, a random source or the network.
 """
+from __future__ import annotations
+
 import copy
 import hashlib
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
@@ -34,7 +37,6 @@ POLICY_ORDER = {
 }
 BODY_KEYS = {"rec", "for", "s", "o", "k", "m", "src", "cites", "ev", "valid", "uses", "adjust",
              "reason", "outcome", "model", "horizon", "batch", "retire", "genesis"}
-EV_KINDS = {"records", "actuates", "anticipates", "realises", "under"}
 QTY_RE = re.compile(r"(0|[1-9][0-9]*)(\.[0-9]+)?")
 MAX_LINE = 65536
 CONTINUATION_BITS = 0b0011001   # D, O, M
@@ -87,6 +89,61 @@ class Item:
     effects: list = field(default_factory=list)
     absence: tuple = (0, 0, 0, 0)
     estimate: int = 0
+
+
+def _check_recorded_amount(h, body, target):
+    if h.R == 3 and "m" in body and target.body.get("m") != body["m"] and not body.get("adjust"):
+        raise Refusal(610, "records: the amount differs, so set adjust and give a reason")
+    if body.get("adjust") and not body.get("reason"):
+        raise Refusal(610, "records: an adjustment needs a reason")
+
+
+@dataclass(frozen=True)
+class EvidenceContract:
+    matches: Callable[[hdr.Header, hdr.Header, str | None], bool]
+    shape_error: str
+    required: tuple[str, ...] = ()
+    missing_error: str = ""
+    check: Callable[[hdr.Header, dict, Item], None] | None = None
+    use_key: Callable[[int, dict], tuple] | None = None
+    used_error: str = ""
+    selects_grant: bool = False
+
+
+# Shape predicates take the citing header, the cited header and the continuation kind.
+# Grant ownership and validity are checked later, in the authority guard.
+EVIDENCE_CONTRACTS = {
+    "records": EvidenceContract(
+        matches=lambda h, t, link: t.F == 1 and h.F == 0 and t.R == h.R and t.S == h.S,
+        shape_error="records: turns a reported entry into an enacted one of the same relation and class",
+        check=_check_recorded_amount,
+        use_key=lambda pos, slots: ("records", pos, slots.get("o") or slots["s"]),
+        used_error="#{pos} is already recorded into this book",
+    ),
+    "actuates": EvidenceContract(
+        matches=lambda h, t, link: t.F == 0 and (t.M == 1 or t.phase == "begin") and h.F == 1 and t.R == h.R,
+        shape_error="actuates: links an intent (pending or begun) to its reported outcome",
+        required=("outcome",),
+        missing_error="actuates: give the outcome",
+        use_key=lambda pos, slots: ("actuates", pos),
+        used_error="#{pos} already has a reported outcome",
+    ),
+    "anticipates": EvidenceContract(
+        matches=lambda h, t, link: t.M == 0 and h.M == 1,
+        shape_error="anticipates: a forecast (pending) built from committed entries",
+        required=("model", "horizon"),
+        missing_error="anticipates: give the model and the horizon",
+    ),
+    "realises": EvidenceContract(
+        matches=lambda h, t, link: t.F == 1 and link == "settle",
+        shape_error="realises: an observation, cited by an entry that settles a pending item",
+    ),
+    "under": EvidenceContract(
+        matches=lambda h, t, link: t.R == 2,
+        shape_error="under: cites a live grant",
+        selects_grant=True,
+    ),
+}
 
 
 @dataclass
@@ -713,45 +770,33 @@ class Reader:
 
         # evidence links --------------------------------------------------
         ev = b.get("ev") or {}
-        if not isinstance(ev, dict) or set(ev) - EV_KINDS:
+        if not isinstance(ev, dict) or set(ev) - EVIDENCE_CONTRACTS.keys():
             raise Refusal(610, "ev holds records, actuates, anticipates, realises or under")
         under = None
+        evidence_uses = set()
         self._under_pos = None
         for kind, positions in ev.items():
+            contract = EVIDENCE_CONTRACTS[kind]
             if not isinstance(positions, list) or positions != sorted(positions):
                 raise Refusal(610, f"{kind}: a sorted list of positions")
             for p in positions:
                 t = self.items.get(p)
                 if not t or t.kind == "genesis":
                     raise Refusal(610, f"{kind}: #{p} is not an entry")
-                tF, tS, tM, tR = t.c >> 6 & 1, t.c >> 5 & 1, t.c >> 4 & 1, t.c >> 1 & 3
-                if kind == "records":
-                    if not (tF == 1 and F == 0 and tR == R and tS == S):
-                        raise Refusal(610, "records: turns a reported entry into an enacted one of the same relation and class")
-                    if rel == "to" and "m" in b and t.body.get("m") != b["m"] and not b.get("adjust"):
-                        raise Refusal(610, "records: the amount differs, so set adjust and give a reason")
-                    if b.get("adjust") and not b.get("reason"):
-                        raise Refusal(610, "records: an adjustment needs a reason")
-                    if ("records", p, slots.get("o") or slots["s"]) in self.used:
-                        raise Refusal(611, f"#{p} is already recorded into this book")
-                elif kind == "actuates":
-                    if not (tF == 0 and (tM == 1 or t.phase == "begin") and F == 1 and tR == R):
-                        raise Refusal(610, "actuates: links an intent (pending or begun) to its reported outcome")
-                    if "outcome" not in b:
-                        raise Refusal(610, "actuates: give the outcome")
-                    if ("actuates", p) in self.used:
-                        raise Refusal(611, f"#{p} already has a reported outcome")
-                elif kind == "anticipates":
-                    if not (tM == 0 and M == 1):
-                        raise Refusal(610, "anticipates: a forecast (pending) built from committed entries")
-                    if "model" not in b or "horizon" not in b:
-                        raise Refusal(610, "anticipates: give the model and the horizon")
-                elif kind == "realises":
-                    if not (tF == 1 and link == "settle"):
-                        raise Refusal(610, "realises: an observation, cited by an entry that settles a pending item")
-                elif kind == "under":
-                    if tR != 2 or t.state != "live":
-                        raise Refusal(610, "under: cites a live grant")
+                if not contract.matches(h, hdr.Header(t.c, t.phase), link):
+                    raise Refusal(610, contract.shape_error)
+                if any(key not in b for key in contract.required):
+                    raise Refusal(610, contract.missing_error)
+                if contract.check is not None:
+                    contract.check(h, b, t)
+                if contract.use_key is not None:
+                    key = contract.use_key(p, slots)
+                    if key in self.used:
+                        raise Refusal(611, contract.used_error.format(pos=p))
+                    evidence_uses.add(key)
+                if contract.selects_grant:
+                    if t.state != "live":
+                        raise Refusal(610, contract.shape_error)
                     under = t.pos
         self._under_pos = under
         self._ev("link.evidence", kinds=sorted(ev))
@@ -880,12 +925,7 @@ class Reader:
             target.state = "settled"
         elif link == "undo":
             target.state = "undone"
-        for kind_, positions in ev.items():
-            for p in positions:
-                if kind_ == "records":
-                    self.used.add(("records", p, slots.get("o") or slots["s"]))
-                if kind_ == "actuates":
-                    self.used.add(("actuates", p))
+        self.used.update(evidence_uses)
         if used_grant is not None and used_grant.get("uses") is not None:
             if rel == "may" and D == 0 and M == 0 and h.phase in ("instant", "end"):
                 # re-granting carves the child's uses out of the parent: uses are never multiplied
