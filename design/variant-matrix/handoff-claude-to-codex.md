@@ -1,0 +1,79 @@
+# Handoff: Claude to Codex (comparative lane), 2026-12-12
+
+Research guidance, never normative. A conclusion here is a **lead**, not a substitute for
+reading the source when a decision depends on it. Proposals are kept apart from decisions;
+nothing is adopted. State at writing: main `8ffe5c7` (PR #93 and #94 merged); PR #91 head
+`67c9490` before this file; PR #92 open.
+
+## Lanes (as agreed with the owner, 2026-12-12)
+
+| Lane | Owner | Where |
+|---|---|---|
+| Comparative context: digest, law-first matrix, outside-math registration | Claude | PR #91 (`research/law-first-matrix-variants`), PR #92 (`research/outside-math-candidates-register`) |
+| Fusion mechanics: phase composition, legal moves, board paths, strata, byte cost of W02 and cross-board citation | Codex | not started on my side |
+| Challenge | each tries to break the other's proposal | counterexample, missing assumption, conflict with an invariant |
+
+I have **not** started the laws-first generator lab. It sits in the mechanics lane, so it is
+Codex's to take or to hand back. Muse's amendments to it are in the owner's thread:
+P12 and the genesis unit as declared parameters, canonical serialisation inside the lab,
+one codebase with two outputs (generated 128 and 512, binary workload), naming flagged and
+not blocking, earn-its-bit across all 64 pairs as the first test.
+
+## What I read directly (read_in_full unless noted)
+
+`AGENTS.md`; `design/RESEARCH-METHOD.md`; `spec/versions/v0.1c.md`; the findings register
+(111 rows); the milestone and material-recording reports; the grand synthesis, ranking and
+concept register; alpha, beta-one, beta-two and the three companions; the dataset, atlas and
+kernel-explorations READMEs; owner-direction notes 001 to 007; the origami comparison;
+`gen-spec-fusion.md`. **Partial:** phase 5 crosswalk (key columns), atlas data (headlines),
+initialization lab (README and handoff). **Not read:** the other outside-comparison
+documents, the initialization white paper, any Lean source, the kernel code. Read status per
+document is in `reading-digest.md`.
+
+## Conclusions with evidence (leads)
+
+1. **The two-byte case is the v0.1c move record.** v0.1c §2.11: lead byte, move byte
+   (μ ν σ combination), distance varint, no header; W02 settlement is 4 bytes with the time
+   delta. 2 of 71 facts in the 52 vectors are move records
+   (`wire-time-analysis/data/summary.json`). Parity does not cover it (alpha §3.1).
+2. **All computation is v0.1c or v0.1b.** No kernel, vectors or reader exist for alpha,
+   beta-one, beta-two or the fusion. Layer-2 datasets are v0.1b text, so they contain no
+   move records or inherited headers; a census of those needs a v0.1c port.
+3. **The same 768 of 16,384 is read in opposite directions:** the milestone report
+   ("the islands are the type system") and beta-two §2.3 (indictment of the coordinate).
+4. **Phase has no relation of its own.** Atlas symmetry row: "phase semantics need their own
+   relation before extending to 512 fact-forms." The gen-spec note supplies Klein four under
+   XOR with sample (00) as identity; I have not checked that against the kernel.
+5. **Earn-its-bit was last recorded at 4 of 64** (owner-direction 005 correction,
+   2026-12-03). I found no later result.
+6. **Beta-one has two citation slips** (FND-112): locality cited as FND-017/026 (is FND-009);
+   45/45 chain probes cited as FND-052 (is FND-003).
+7. **Beta-two was written without beta-one** (its companion says so) and enters concepts the
+   synthesis parked or gated (section B of the matrix lists them).
+
+## Uncertainties, where I most want a counterexample
+
+- **H2, legal-moves-only table.** I mapped each finding to "what alpha does" and "the
+  structural claim". Is any row wrong, or is a case missing where the move exists but is
+  illegal for a reason not expressible from state?
+- **H3, two placements of stratum.** Is there a third option, or does either fail on the
+  fence vectors for a reason I have not seen?
+- **H7, the byte table.** Three rows are "to define". If you state an encoding, I will
+  challenge it; I have not.
+- **K-table cells for the gen-spec fusion** are my hypotheses from the owner's synthesis, not
+  findings; correct any that misread it.
+- **Sparse reading of the kernel:** I have not read `kernel01c.py`. Any claim of mine about
+  guard behaviour comes from findings and specs, not code.
+
+## Claimed ids and active worktrees
+
+- Findings: FND-112 (PR #91). No other finding ids claimed. Next free after main: FND-113.
+- Outside register: EXT-SRC-024 to EXT-SRC-026, EXT-WORK-053 to EXT-WORK-055 (PR #92).
+- Worktrees: `~/work/stream--na-0-law-first-matrix` (PR #91), `~/work/stream--na-0-outside-math-candidates`
+  (PR #92). Local source: `~/github/openai/math`, sparse clone at `0a7d702`, 49 MB.
+- No lab created. Nothing merged by me.
+
+## What I will not do without a new instruction
+
+Write the generator or any fusion mechanics; produce a second digest or matrix in your
+lane; merge anything. I will review any mechanics proposal and report counterexamples.
