@@ -12,16 +12,6 @@
   "removed": [],
   "engages": [
     {
-      "ref": "file:experiments/laws-first-generator/phase_relation.py",
-      "how": "changes",
-      "auto": true
-    },
-    {
-      "ref": "file:experiments/laws-first-generator/test_phase_relation.py",
-      "how": "changes",
-      "auto": true
-    },
-    {
       "ref": "file:kernel/v0.1c2/seed/a1/seed.py",
       "how": "uses"
     },
@@ -31,6 +21,30 @@
     },
     {
       "ref": "file:spec/versions/v0.1d-alpha.md",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:kernel/v0.1c/kernel/kernel01c.py",
       "how": "tests"
     }
   ]

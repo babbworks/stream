@@ -28,8 +28,16 @@ A1's own carrier; names are attached afterwards. The relation is alpha section 8
 as written, as the lifecycle of one act chain (8 states, 10 events), with each transition tied
 to its rule.
 
-**Stages 2 to 4 (not started):** earn-its-bit across the coordinate pairs; a canonical end-state
-serialisation; a binary workload of v0.1c move records priced same-board and cross-board.
+**Stage 2, slice 1 (done): earn-its-bit on the real kernel, non-root actor**
+(`experiments/laws-first-generator/earn_its_bit_kernel.py`, tests `test_earn_its_bit_kernel.py`).
+The 2026-12-03 test used a root actor and consequences from a separate model. Root bypasses
+authority, so it cannot show a kernel consequence. This builds logs with a non-root actor (born
+with a `record` grant) and replays them through the v0.1c native kernel. Slice 1: relations in
+and is, D=0, every F, S and M: 16 of the 64 coordinate pairs. Not run: may, to, undo (D=1), and
+settlement.
+
+**Stages 3 and 4 (not started):** a canonical end-state serialisation; a binary workload of v0.1c
+move records priced same-board and cross-board.
 
 ## What was learned
 
@@ -62,11 +70,34 @@ serialisation; a binary workload of v0.1c move records priced same-board and cro
 - That the chain model is faithful to the kernel is not shown; it is alpha, not the v0.1c
   kernel (whose behaviour differs where FND-092 to FND-096 record).
 
-**Where the 128 does or does not follow the 64.** Not yet run (stage 2). The last recorded
-result is the 2026-12-03 64-pair test: 64 of 64 act cells, 16 of 64 coordinate pairs; 48
-coordinate pairs remain open. Stage 2 is the follow-on that varies F and S independently of R.
-The earlier "4 of 64" figure in conversation was superseded by that note.
+**Where the 128 does or does not follow the 64 (partial: 16 pairs, kernel behaviour only).**
+The 2026-12-03 test passed 64 of 64 act cells and covered 16 of 64 coordinate pairs (the earlier
+"4 of 64" figure was superseded). Slice 1 measures another 16 pairs on the real kernel. Per
+position, weakest first (the O twin has no consequence at creation for a non-root actor):
+- **14 of 16 have none.** Relation `in` (8 of 8): kernel authority is over the boundary, never
+  the member, so the O twins always agree (accepted when the actor owns the boundary, refused
+  705 when a root owns it without a grant, accepted with a grant). Relation `is` pending
+  creation (M=1) and reported (F=1): no authority check runs (a pending creation is
+  uncommitted; reported facts bypass it), so the twins agree.
+- **2 of 16 are earned at creation:** enacted, committed `is` facts (c2/c10 and c34/c42): the
+  actor's own subject is accepted, a root's subject is refused 705 without a grant and accepted
+  with one.
+Read this narrowly. It does not say O is unearned: for pending creation the consequence is
+deferred to settlement (the flip rule), `in` carries it in the boundary, and the O check (500) is a
+real derivation consequence. It says the v0.1c kernel's *authority guards* do not distinguish the
+O twins at most of these positions, which is the divergence the 2026-12-03 note flagged for `in`
+("the reader's guard checks authority over the boundary instead"). A grant that authorises an
+`is` act is never consumed (kernel line 745 discards it), the shape of FND-024, so use counts
+cannot show the authority path; the verdict is the measure.
 
-**Open from this stage.** Whether the three XOR conflicts are the full set at longer word
+Assumptions for slice 1: the actor is non-root with a `record` grant; the O=1 subject is owned by
+a root, not by another non-root; settlement is not measured. The kernel is v0.1c, which alpha
+changes in places (reported authority, pending lifecycle).
+
+**Open from slice 1.** The other 48 pairs: `may` and `to` (grant and book setup with a non-root
+actor), undo (D=1), and settlement forms; whether a non-root O=1 owner changes the pattern; and
+the same measurement under alpha's rules once a reference implementation exists.
+
+**Open from stage 1.** Whether the three XOR conflicts are the full set at longer word
 lengths; whether the same relation holds when legality depends on c; and how a board path
 composes with this relation.
