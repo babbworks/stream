@@ -1,0 +1,25 @@
+id,scenario,result,interpretation
+TIME-VALIDITY,"grant valid 100..200; anchor before clock, at bounds, after expiry",1:accept 2:accept 3:705 4:accept 5:accept 6:accept 7:accept 8:705; clock 201,windowed grant is dead with no clock; bounds inclusive; expiry refuses 705
+TIME-BOOTSTRAP,anchor grant limit 10 sets first clock to 1000000000,1:accept 2:accept 3:accept 4:715 5:accept; clock 1000000010,"first advance is computed as zero, so limit does not bound bootstrap"
+TIME-NEGATIVE,"root anchors -100, -100, -101",1:accept 2:accept 3:accept 4:203; clock -100,negative epoch seconds accepted; equal accepted; backwards refused 203
+TIME-SAMPLE-ANCHOR,time sample anchor,1:accept 2:accept; clock 100,bookkeeping route keys on is plus kernel time property and does not enforce spec c34 phase/subject shape
+TIME-BEGIN-ANCHOR,time begin anchor,1:accept 2:accept; clock 100,bookkeeping route keys on is plus kernel time property and does not enforce spec c34 phase/subject shape
+TIME-PENDING-ANCHOR,time pending anchor,1:accept 2:accept; clock 100,bookkeeping route keys on is plus kernel time property and does not enforce spec c34 phase/subject shape
+TIME-REPORTED-ANCHOR,time reported anchor,1:accept 2:accept; clock 100,bookkeeping route keys on is plus kernel time property and does not enforce spec c34 phase/subject shape
+TIME-OTHER-SUBJECT,time other subject,1:accept 2:accept; clock 100,bookkeeping route keys on is plus kernel time property and does not enforce spec c34 phase/subject shape
+TIME-MISSING-M,anchor roles sk without m,1:accept 2:102; clock None,missing or non-integer m refuses 102
+TIME-VALID-EMPTY,grant valid {}; alice anchors 150,1:accept 2:accept 3:accept; clock 150,empty valid is live with no clock; inverted never live; from 0 still needs a clock
+TIME-VALID-INVERTED,"grant valid {'from': 200, 'until': 100}; alice anchors 150",1:accept 2:accept 3:705; clock None,empty valid is live with no clock; inverted never live; from 0 still needs a clock
+TIME-VALID-FROM-ZERO,grant valid {'from': 0}; alice anchors 150,1:accept 2:accept 3:705; clock None,empty valid is live with no clock; inverted never live; from 0 still needs a clock
+TIME-DELTA,"valid until 200, clock 100, entry delta 10^12, alice anchors 150",1:accept 2:accept 3:accept 4:accept 5:accept; clock 150,entry delta does not move authority clock or expire grants
+TIME-USES,anchor grant uses 1; alice anchors twice,1:accept 2:accept 3:accept 4:705; clock 100,accepted anchor consumes one use; second refuses 705
+TIME-UNIT-EXTRA,anchor grant limit 10 with unit extra; clock 100; alice anchors 101,1:accept 2:accept 3:accept 4:705; clock 100,unit extra makes limit unit mismatch the synthetic time unit; first holds check refuses 705 before 715
+TIME-UNIT-LABEL,GENESIS time-unit ms; anchor grant limit 10; advance 11,1:accept 2:accept 3:accept 4:715; clock 100,kernel does not parse or convert GENESIS time-unit; anchor/valid remain seconds
+TIME-CADENCE,"context cadence 900; readings default, t0, t5, compound pair","1:accept 2:accept 3:accept 4:accept 5:accept 6:accept 7:accept; sizes [13, 8, 9, 9, 15]; deltas [[0], [900], [0], [5], [900, 900]]",cadence fills every fact in context-named entry; explicit t overrides; no cumulative or absolute reading time is derived
+TIME-CONTEXT-SRC,context reading without src extra,1:accept 2:accept 3:accept 4:701; clock None,"context inherits header values mask cadence recorder, not src; reported reading refuses 701"
+TIME-CONTEXT-COMPOUND,context definition compound with anchor fact,1:accept 2:accept 3:accept 4:accept; clock 100,context entry posts nothing only for fact0; later compound facts still effect
+TIME-SEGMENT,"anchor, seal, segment, anchor",1:accept 2:accept 3:accept; clock 101,authority clock persists across segments while contexts reset
+TIME-CONTEXT-SEAL,use context after seal and new segment,WireError 128,contexts are segment-local and reset at segment open
+TIME-REVERSE-EARLIER,reverse anchor 200 while later alice anchor 201 remains live,"1:accept 2:accept 3:accept 4:accept 5:accept 6:accept 7:203 8:accept; clock 202; support {5: [{'anchor': 4, 'reversal': 6, 'clock': 100, 'code': 705, 'reason': 'no authority to anchor time in this log'}]}",at reversal kernel clock stays at latest live anchor 201; Reader marks dependent alice anchor unsupported; later root 150 refuses 203 and alice 202 accepts
+TIME-REVERSE-LATEST,"reverse latest alice anchor 201, then alice anchors 202",1:accept 2:accept 3:accept 4:accept 5:accept 6:accept 7:accept; clock 202; support {},clock rewinds to previous live anchor 200 and validity remains live
+TIME-BATCH-ROLLBACK,all-or-nothing batch anchor 200 plus backwards anchor 199,1:accept 2:accept 3:203 4:203; clock 100,batch refusal rolls back clock effect with the batch

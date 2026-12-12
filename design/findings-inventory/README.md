@@ -4,27 +4,26 @@ Basis for a batched Draft Spec Amendment session. Standing: inventory and
 analysis only. Nothing here adopts, amends, or dispositions a finding; only
 the owner records decisions, through the Decisions log or Backlog gate.
 
-Base: `origin/main` `0d6a061` (PR #76 adaptive, #78 domain, #80 crash,
-#81 frame fence merged; findings FND-001 to FND-081 on main). Pending at
-inventory finalization, not merged by this work: PR #82 wire/time (9
-claimed rows), PR #83 phase pairing (6). Their claimed
-FND ids collide with merged rows, so `inventory.csv` source-qualifies them
-(`PR82:FND-076` style) and `pending-findings.csv` snapshots their register
-rows verbatim. On merge they must be renumbered sequentially; re-run
-`build_inventory.py` after updating the snapshot or folding rows into the
-register. Total inventoried: **97 rows** (82 main + 15 pending).
+Base: `origin/main` `f598ff1` (PR #76 adaptive, #78 domain, #80 crash,
+#81 fence, #82 wire, #83 phase merged; findings FND-001 to FND-096 on main,
+inventory row FND-097 added here). Pending: none.
+ Pending snapshot
+`pending-findings.csv` is now empty (header only), retained for future
+parallel lanes. Total inventoried: **97 rows**, all on main after this PR.
 
 Regenerate: `python3 design/findings-inventory/build_inventory.py`
 (stdlib only; reads `design/registers/findings.csv` and
 `pending-findings.csv`, writes `inventory.csv`).
+Milestone report: `milestone-report.md` + `milestone-report.pdf` +
+`naming-resolutions.csv`, regenerate with `build_report.py`.
 
 ## Counts
 
 By amendment batch: A kernel safety 15, B authority 10, C frame fence 10,
 D phase/derivation 11, E naming/signatures 11, F measured baselines 16,
-G parked/outside/dataset 24. By register status: open 41, staged 22,
+G parked/outside/dataset 24. By register status: open 40, staged 23,
 done 21, parked 13. Owner decisions queued: 50 now, 10 at verb-table
-affirmation end, 13 later (parked), 23 none (done/baseline). 49
+affirmation end, 13 later (parked), 24 none (done/baseline). 49
  deduplication clusters; rows in one cluster are one decision with several
 evidence rows, not several decisions.
 

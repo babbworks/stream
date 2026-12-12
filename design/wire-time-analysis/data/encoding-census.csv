@@ -1,0 +1,23 @@
+id,surface,form,allocated,reserved,canonical_rule,integrity,evidence,notes
+ENC-01,control lead,0x00-0x7f,6 codes: preamble segment seal refusal batch close,122 codes refused 121,first item preamble; segment cites previous chain,seal hash covers segment bytes,spec 2.2-2.3 codec read_log,state machine gaps probed separately
+ENC-02,fact lead,top bit 1 plus H V T L X M C,7 flags all allocated,0 flag bits,field order fixed by codec,none until seal,spec 2.4,H flip escapes any explicit-header check
+ENC-03,explicit header byte 1,reserved top bit plus c 7 bits,128 cells,1 bit,c as written; F S O later derived,none until seal,spec 2.4,reserved bit is a check-bit candidate
+ENC-04,explicit header byte 2,phase 2 estimate 1 roles 4 reserved 1,4 phases 2 estimate 16 role sets,1 bit refused 122,roles s o k m bit order,none until seal,spec 2.4,reserved bit is the recommended parity position
+ENC-05,header source,explicit context move inherited,4 forms,none,context fact0; move cites; compound inherits previous fact,seal only,W02 W03 W10,only explicit form has header bytes to check
+ENC-06,carried-value mask,V byte low 4 role bits,16 masks,high 4 bits refused 122,default mask may omit V,seal only,spec 2.5,explicit and default spellings can name same carried set
+ENC-07,move byte,mu nu sigma bits,7 nonempty combinations,5 bits plus empty refused 122,distance varint nonzero,seal only,spec 2.11 W02 W07,inherits header phase roles values from cited fact
+ENC-08,link byte,kind high nibble fact low nibble escape 15,kinds 0-8,kinds 9-15 refused 122,count then links in written order,seal only,spec 2.9,order and duplicates are spelling not canonicalised
+ENC-09,extras mask,varint bits 0-15,16 extras,higher bits refused 122,fixed extra order,seal only,spec 2.10,context src is not inherited by context users
+ENC-10,valid extra,flags byte plus from/until varints,from until,flag bits above 1 refused 122; flags 0 accepted,bounds inclusive in kernel,seal only,spec 2.10 6,empty and inverted windows probed
+ENC-11,outcome reach step extras,small varints,outcome 0-1 reach 0-2 step 0-18,outcome/reach above range 122; step above 18 raises 710,single values,seal only,codec dec_extras,step refusal family differs from reserved-value family
+ENC-12,context extra,mask byte cadence varint,mask low 4 bits,mask high 4 bits refused 122,segment-local numbering,seal only,spec 2.7.1 W03,cadence applies to every fact in a context-named entry
+ENC-13,refs,varint low 2 tag bits,registered born pack back,0 tag values,back byte fact high 5 role low 3; role 7 reserved,seal only,spec 3.2,multiple ref spellings can name one identity
+ENC-14,typed values,tag varint plus payload,tags 0-5 text int decimal ref hash hash2,tags 6+ refused 122,decimal scale byte 0-255,seal only,spec 2.6,decimal scale and int/decimal spellings are not canonical
+ENC-15,action list,count plus action-name varints,kernel action vocabulary,unknown action refused 122,written order retained,seal only,codec ACTIONS,duplicate actions are not canonicalised by codec
+ENC-16,varint,unsigned LEB128 minimal,spec values to 2^63-1,nonminimal refused 120,minimal spelling required,seal only,spec 2.1,codec accepts to 2^70-1
+ENC-17,text,length varint plus UTF-8 NFC,NFC text,non-NFC or bad UTF-8 refused 120,NFC canonical,seal only,spec 2.1,entry size limit is separate
+ENC-18,entry,one or more facts C flag continuation,compound entries,spec size bound 65536,position counts refused entries,digest SHA256 entry bytes,spec 2.4 4,codec/kernel accept a 70014-byte entry
+ENC-19,segment and seal,segment prev 32 seal hash32 chain32,SHA256 segment and chain,none,first segment covers preamble,detects sealed-byte changes,spec 2.8,no completeness rollback or witness protection
+ENC-20,refusal journal,pos varint digest32 code varint,any pos/code pair decodes,none in codec,written by reader after refusal,only later seal authenticates it,spec 2.3,arbitrary refusal record probed
+ENC-21,batch,open mode byte close,modes 0 and 1,mode above 1 refused 122; nesting/open-at-seal 127,close is commit point,seal only,spec 2.7,batch does not frame time or context
+ENC-22,compact text header,short 30 bits extended 60 bits,delta 12 bits in draft,short has no check; extended 6-bit XOR fold,64-symbol alphabet,extended detects single character only reliably,docs compact-header,separate profile from binary wire

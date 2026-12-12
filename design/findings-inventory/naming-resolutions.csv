@@ -1,0 +1,80 @@
+c,stem,agreement,attempt1_name,attempt2_name,proposed_resolution,rationale,status
+1,ENCLOSURE,disagree,COMMIT,SEAL,SEAL,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+3,CLAIM,disagree,AMEND,SUPERSEDE,SUPERSEDE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+4,PERMISSION,disagree,ROOT,AUTHORISE,AUTHORISE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+5,PERMISSION,disagree,RENOUNCE,SURRENDER,SURRENDER,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+6,POSTING,disagree,BIND,ACCEPT,ACCEPT,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+7,POSTING,disagree,PUBLISH,SPEND,SPEND,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+8,ENCLOSURE,disagree,ENROL,ADMIT,ADMIT,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+9,ENCLOSURE,disagree,REMOVE,RELEASE,RELEASE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+14,POSTING,disagree,SUBMIT,CREDIT,CREDIT,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+15,POSTING,disagree,ACK,DISBURSE,DISBURSE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+16,ENCLOSURE,disagree,PREPARE,NEST,PREPARE,attempt1 clearer than NEST for pending enclosure,proposed-at-affirmation-end
+17,ENCLOSURE,disagree,DUE,UNNEST,DUE,"attempt1 clearer; M1D1 unreachable, carry marked",proposed-at-affirmation-end
+18,CLAIM,disagree,PROPOSE,DECLARE,DECLARE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+20,PERMISSION,attempt1_open_attempt2_labelled,,REQUEST,REQUEST,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+22,POSTING,disagree,EXPECT,RESERVE,RESERVE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+23,POSTING,attempt1_open_attempt2_labelled,,BUDGET,BUDGET,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+25,ENCLOSURE,attempt1_open_attempt2_labelled,,SPLIT,SPLIT,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+26,CLAIM,attempt1_open_attempt2_labelled,,ALLEGE,ALLEGE,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+27,CLAIM,attempt1_open_attempt2_labelled,,DISAVOW,DISAVOW,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+29,PERMISSION,attempt1_open_attempt2_labelled,,RECALL,RECALL,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+30,POSTING,disagree,REQUEST,PLEDGE,PLEDGE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+31,POSTING,disagree,PROMISE,ALLOT,ALLOT,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+34,SETTING,disagree,MODE_CHANGE,CONFIGURE,CONFIGURE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+35,SETTING,disagree,CALIBRATE,UNSET,UNSET,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+36,CLEARANCE,disagree,RESTORE,REINSTATE,REINSTATE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+37,CLEARANCE,disagree,GATE,LOCK,LOCK,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+38,SUPPLY,disagree,POWER_CHANGE,CHARGE,CHARGE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+39,SUPPLY,disagree,ASSIGN,DISCHARGE,DISCHARGE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+40,OPERATION,disagree,CONNECT,INTAKE,INTAKE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+41,OPERATION,disagree,DISCONNECT,RETURN,RETURN,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+42,SETTING,disagree,PAIR,GRADE,GRADE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+43,SETTING,disagree,UNPAIR,DEGRADE,DEGRADE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+44,CLEARANCE,attempt1_open_attempt2_labelled,,LICENCE,LICENCE,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+45,CLEARANCE,disagree,THROTTLE,FORBID,FORBID,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+47,SUPPLY,disagree,SUPPLY,TAP,TAP,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+48,OPERATION,disagree,WAKE,REHEARSE,WAKE,attempt1 clearer than REHEARSE for operation begin-shape,proposed-at-affirmation-end
+49,OPERATION,disagree,SLEEP,MOTHBALL,MOTHBALL,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+51,SETTING,attempt1_open_attempt2_labelled,,DEPRECATE,DEPRECATE,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+52,CLEARANCE,disagree,RESERVE,APPLY,APPLY,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+53,CLEARANCE,disagree,THRESHOLD,LAPSE,LAPSE,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+54,SUPPLY,attempt1_open_attempt2_labelled,,ORDER,ORDER,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+55,SUPPLY,disagree,BUDGET,PROJECT,PROJECT,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+56,OPERATION,attempt1_open_attempt2_labelled,,TRIAL,TRIAL,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+57,OPERATION,attempt1_open_attempt2_labelled,,RECLAIM,RECLAIM,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+58,SETTING,attempt1_open_attempt2_labelled,,SPECIFY,SPECIFY,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+59,SETTING,attempt1_open_attempt2_labelled,,WAIVE,WAIVE,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+60,CLEARANCE,attempt1_open_attempt2_labelled,,OFFER,OFFER,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+61,CLEARANCE,attempt1_open_attempt2_labelled,,WARN,WARN,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+62,SUPPLY,attempt1_open_attempt2_labelled,,TENDER,TENDER,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+63,SUPPLY,attempt1_open_attempt2_labelled,,BILL,BILL,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+67,NOTATION,attempt1_open_attempt2_labelled,,STRIKE,STRIKE,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+71,MESSAGE,attempt1_open_attempt2_labelled,,GIVE,GIVE,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+75,NOTATION,attempt1_open_attempt2_labelled,,WITHDRAW,WITHDRAW,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+76,SHARING,attempt1_open_attempt2_labelled,,ALLOW,ALLOW,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+77,SHARING,attempt1_open_attempt2_labelled,,BAR,BAR,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+80,ENROLMENT,attempt1_open_attempt2_labelled,,STAGE,STAGE,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+81,ENROLMENT,attempt1_open_attempt2_labelled,,PACK,PACK,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+83,NOTATION,attempt1_open_attempt2_labelled,,QUESTION,QUESTION,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+84,SHARING,attempt1_open_attempt2_labelled,,ASK,ASK,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+85,SHARING,attempt1_open_attempt2_labelled,,VOID,VOID,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+86,MESSAGE,attempt1_open_attempt2_labelled,,EARMARK,EARMARK,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+87,MESSAGE,attempt1_open_attempt2_labelled,,SAVE,SAVE,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+92,SHARING,attempt1_open_attempt2_labelled,,DEPUTISE,DEPUTISE,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+97,PRESENCE,attempt1_open_attempt2_labelled,,PAUSE,PAUSE,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+100,ACCESS,attempt1_open_attempt2_labelled,,UNLOCK,UNLOCK,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+101,ACCESS,attempt1_open_attempt2_labelled,,TRIP,TRIP,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+102,MOVEMENT,attempt1_open_attempt2_labelled,,LOAD,LOAD,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+105,PRESENCE,attempt1_open_attempt2_labelled,,DEPART,DEPART,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+108,ACCESS,disagree,ADMIT,CLEAR,CLEAR,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+110,MOVEMENT,disagree,ACCEPT,DELIVER,DELIVER,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+112,PRESENCE,attempt1_open_attempt2_labelled,,TRY,TRY,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+113,PRESENCE,attempt1_open_attempt2_labelled,,PARK,PARK,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+115,PROGRESS,attempt1_open_attempt2_labelled,,CONDEMN,CONDEMN,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+116,ACCESS,attempt1_open_attempt2_labelled,,PETITION,PETITION,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+117,ACCESS,both_unlabelled,,,SELF_REVOKE,"proposed; ACCESS pending reported own-access reversal, M1D1 unreachable, carry explicitly open",open-carried
+118,MOVEMENT,attempt1_open_attempt2_labelled,,FETCH,FETCH,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+119,MOVEMENT,attempt1_open_attempt2_labelled,,FORECAST,FORECAST,"accept attempt2; attempt1 open, no contest",proposed-at-affirmation-end
+121,PRESENCE,disagree,RELEASE,RELINQUISH,RELINQUISH,attempt2 stronger proposal; stem-consistent,proposed-at-affirmation-end
+125,ACCESS,disagree,DELEGATE,DELEGATE_EVENT,DELEGATE,attempt1 without _EVENT suffix; verb not event noun,proposed-at-affirmation-end

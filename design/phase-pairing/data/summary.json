@@ -1,0 +1,121 @@
+{
+  "anomalies": {
+    "begin_undo_accepted_no_effect": 16,
+    "crashes": 0,
+    "cross_frame_accepted": 0,
+    "cross_frame_total": 384,
+    "end_mismatch_accepted": 60,
+    "end_mismatch_total": 72,
+    "instant_cites_begin_then_end_both_accepted": 16,
+    "m1d1_accepted": 0,
+    "m1d1_total": 320,
+    "pending_begin_end_603": 16,
+    "pending_begin_end_total": 16,
+    "sample_undo_accepted_no_effect": 16,
+    "settle_begin_sample_accepted_no_effect": 96
+  },
+  "by_family_verdict": {
+    "across_seals": {
+      "accepted": 8
+    },
+    "after_done": {
+      "accepted": 48,
+      "refused 603": 16
+    },
+    "begin_candidate": {
+      "accepted": 64
+    },
+    "compound_pairing": {
+      "refused 125 (wire)": 144
+    },
+    "compound_target_fact": {
+      "accepted": 96,
+      "refused 603": 32
+    },
+    "cross_frame": {
+      "refused 601": 288,
+      "refused 603": 96
+    },
+    "establishment_candidate": {
+      "accepted": 96,
+      "refused 603": 32
+    },
+    "lone": {
+      "accepted": 96,
+      "refused 600": 96,
+      "refused 603": 64
+    },
+    "mismatch_end": {
+      "accepted": 60,
+      "refused 412": 4,
+      "refused 500": 4,
+      "refused 703": 4
+    },
+    "mismatch_sample_begin": {
+      "accepted": 32,
+      "refused 412": 4,
+      "refused 500": 4,
+      "refused 601": 32
+    },
+    "mismatch_sample_undo": {
+      "accepted": 32,
+      "refused 412": 4,
+      "refused 500": 4,
+      "refused 601": 32
+    },
+    "mismatch_settle": {
+      "accepted": 28,
+      "refused 412": 4,
+      "refused 500": 4,
+      "refused 601": 36
+    },
+    "mismatch_undo": {
+      "accepted": 32,
+      "refused 412": 4,
+      "refused 500": 4,
+      "refused 601": 32
+    },
+    "move_record": {
+      "accepted": 106,
+      "refused 500": 16,
+      "refused 602": 64,
+      "refused 703": 6
+    },
+    "other_side_candidate": {
+      "accepted": 32,
+      "refused 500": 32
+    },
+    "pending_reverse": {
+      "refused 601": 96,
+      "refused 602": 144,
+      "refused 603": 80
+    },
+    "pending_same_candidate": {
+      "accepted": 144,
+      "refused 603": 48
+    },
+    "pending_settle": {
+      "accepted": 144,
+      "refused 603": 48
+    },
+    "retire": {
+      "accepted": 256,
+      "refused 602": 128
+    },
+    "settle_reverse": {
+      "accepted": 42,
+      "refused 603": 16,
+      "refused 703": 6
+    },
+    "settlement_actor": {
+      "accepted": 32,
+      "refused 500": 32
+    },
+    "terminal_candidate": {
+      "accepted": 96,
+      "refused 602": 224,
+      "refused 603": 64
+    }
+  },
+  "probes": 3392
+}
