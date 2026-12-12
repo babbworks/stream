@@ -1,0 +1,281 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 3581 >>
+stream
+BT /F2 20 Tf 50 770 Td (STREAM grand synthesis -- Phase 5 cross-synthesis for) Tj ET
+BT /F2 20 Tf 50 745 Td (v0.1d) Tj ET
+BT /F1 10 Tf 50 716 Td (Date: 2026-12-12. Standing: research synthesis and proposal basis only.) Tj ET
+BT /F1 10 Tf 50 697 Td (Nothing here is adopted; no spec text changes without owner decisions in a) Tj ET
+BT /F1 10 Tf 50 678 Td (Draft Spec Amendment session. Freeze-deferred items and d-093 untouched.) Tj ET
+BT /F1 10 Tf 50 659 Td (Naming and Verb Table affirmation remain last \(batch E\).) Tj ET
+BT /F1 10 Tf 50 640 Td (Inputs joined: outside synthesis Phases 1-4 \(`design/synthesis/`, 52) Tj ET
+BT /F1 10 Tf 50 621 Td (concepts SYN-C001 to SYN-C052, 23 sources, 254 observations, 51 work rows\)) Tj ET
+BT /F1 10 Tf 50 602 Td (and findings inventory \(`design/findings-inventory/`, FND-001 to FND-102,) Tj ET
+BT /F1 10 Tf 50 583 Td (batches A15 B10 C10 D11 E11 F16 G29, milestone report\). Join schema is the) Tj ET
+BT /F1 10 Tf 50 564 Td (shared candidate schema in `design/synthesis/README.md`. Full row-level) Tj ET
+BT /F1 10 Tf 50 545 Td (join: `phase5-crosswalk.csv` \(71 candidate rows: 52 concept rows plus 19) Tj ET
+BT /F1 10 Tf 50 526 Td (finding-cluster rows with no concept\). Every concept is mapped; every one) Tj ET
+BT /F1 10 Tf 50 507 Td (of the 102 findings is mapped, 73 through a concept row \(cited finding) Tj ET
+BT /F1 10 Tf 50 488 Td (expanded to its dedup-cluster mates\) and 29 through a Q2 cluster row.) Tj ET
+BT /F2 14 Tf 50 469 Td (Headline judgement) Tj ET
+BT /F1 10 Tf 50 446 Td (The two syntheses agree on the shape of v0.1d and disagree only where they) Tj ET
+BT /F1 10 Tf 50 427 Td (should. Findings say v0.1d is a seam-closing release: refusal totality,) Tj ET
+BT /F1 10 Tf 50 408 Td (authority lifecycle, frame fence, phase coherence, canonical completeness.) Tj ET
+BT /F1 10 Tf 50 389 Td (Outside concepts, re-ranked against measured findings, mostly buy probes,) Tj ET
+BT /F1 10 Tf 50 370 Td (guardrails, vocabulary, and Reader sketches -- not new kernel features. Only) Tj ET
+BT /F1 10 Tf 50 351 Td (four concepts survive as amendment-clause candidates, and all four are) Tj ET
+BT /F1 10 Tf 50 332 Td (rationale/labelling clauses attached to finding-driven batches, not imports:) Tj ET
+BT /F1 10 Tf 50 313 Td (typed absence SYN-C005 \(batch A/C\), approximant labelling SYN-C036 \(batch) Tj ET
+BT /F1 10 Tf 50 294 Td (C\), refusal-not-absorption SYN-C022 \(batch A rationale\), replay-as-fold) Tj ET
+BT /F1 10 Tf 50 275 Td (conformance SYN-C051 \(batch A/F rationale\). That is the discernment result:) Tj ET
+BT /F1 10 Tf 50 256 Td (outside literature strengthens how v0.1d is argued, labelled, and probed;) Tj ET
+BT /F1 10 Tf 50 237 Td (findings decide what v0.1d must fix.) Tj ET
+BT /F2 14 Tf 50 218 Td (Quadrants) Tj ET
+BT /F1 10 Tf 50 195 Td (Candidate rows: Q1 finding+concept 37, Q2 finding alone 19 clusters) Tj ET
+BT /F1 10 Tf 50 176 Td (\(29 findings\), Q3 concept alone 9, Q4 concept contradicting finding/scope 6.) Tj ET
+BT /F1 10 Tf 50 157 Td (### Q1 -- finding + concept \(37, strongest\)) Tj ET
+BT /F1 10 Tf 50 138 Td (Tier S probes remain SYN-C001 replay-order independence and SYN-C004) Tj ET
+BT /F1 10 Tf 50 119 Td (monotonicity catalogue. SYN-C003 invariance audit leaves tier S: FND-026) Tj ET
+BT /F1 10 Tf 50 100 Td (already measured symmetry identity-only, so the remaining work is an) Tj ET
+BT /F1 10 Tf 50 81 Td (observational-equivalence catalogue relative to named views, tier A.) Tj ET
+BT /F1 10 Tf 50 62 Td (Strongest Q1 amendment candidates: SYN-C036 with the nine fence findings) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 15 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 3805 >>
+stream
+BT /F1 10 Tf 50 770 Td (FND-001/051/054/057/077-081; SYN-C005 with absent-role crashes) Tj ET
+BT /F1 10 Tf 50 751 Td (FND-036/047/075 and typed absence FND-071; SYN-C051 with replay) Tj ET
+BT /F1 10 Tf 50 732 Td (independence FND-028 and canonical end-state gap FND-055; SYN-C022 with) Tj ET
+BT /F1 10 Tf 50 713 Td (refusal taxonomy/crash findings FND-011/021/047/074/075. Reader Q1) Tj ET
+BT /F1 10 Tf 50 694 Td (sketches \(contact-history SYN-C011, partial-order SYN-C007 gated on) Tj ET
+BT /F1 10 Tf 50 675 Td (SYN-C001, path-dependence SYN-C012 promoted on measured anchor reversal) Tj ET
+BT /F1 10 Tf 50 656 Td (FND-089\) are sketch-only until batches A-D settle, per milestone scope.) Tj ET
+BT /F1 10 Tf 50 637 Td (### Q2 -- finding alone \(19 clusters, 29 findings, internal repair\)) Tj ET
+BT /F1 10 Tf 50 618 Td (No outside concept supplies the shape; these are decided on STREAM evidence) Tj ET
+BT /F1 10 Tf 50 599 Td (alone. Batch A: compound item identity FND-058, dead/shadowed sites) Tj ET
+BT /F1 10 Tf 50 580 Td (FND-019/022/076, encoding canonicality FND-085, header check FND-083,) Tj ET
+BT /F1 10 Tf 50 561 Td (one-place guard FND-046. Batch B: context authority FND-059. Batch C:) Tj ET
+BT /F1 10 Tf 50 542 Td (one-place partition FND-062, outside identity FND-008. Batch D: cadence/) Tj ET
+BT /F1 10 Tf 50 523 Td (context FND-088, compound identity FND-095, O derivation FND-006, phase) Tj ET
+BT /F1 10 Tf 50 504 Td (identity/terminal FND-094, phase options FND-096, phase pairing FND-037,) Tj ET
+BT /F1 10 Tf 50 485 Td (pending FND-093, state/effect FND-092, phase vocabulary FND-013. Batch E:) Tj ET
+BT /F1 10 Tf 50 466 Td (verb naming \(6 findings\) and verb signatures \(4 findings\), affirmation end.) Tj ET
+BT /F1 10 Tf 50 447 Td (Q2 is not a deficiency of the outside register: phase pairing, canonical) Tj ET
+BT /F1 10 Tf 50 428 Td (encoding, and naming are STREAM-native questions. B-backfill candidates) Tj ET
+BT /F1 10 Tf 50 409 Td (below name where literature might still help, owner-gated.) Tj ET
+BT /F1 10 Tf 50 390 Td (### Q3 -- concept alone \(9, opportunity/speculation\)) Tj ET
+BT /F1 10 Tf 50 371 Td (SYN-C009 receptivity, SYN-C017 differentiation view, SYN-C023) Tj ET
+BT /F1 10 Tf 50 352 Td (no-utility guardrail, SYN-C027 fold distance, SYN-C029 hardness,) Tj ET
+BT /F1 10 Tf 50 333 Td (SYN-C030 unfolding pair, SYN-C034 view continuity, SYN-C040/C041 rejects.) Tj ET
+BT /F1 10 Tf 50 314 Td (Disposition: park or reject; none blocks v0.1d. SYN-C023 is the exception) Tj ET
+BT /F1 10 Tf 50 295 Td (that earns its keep as a guardrail precisely because no finding needs it yet.) Tj ET
+BT /F1 10 Tf 50 276 Td (### Q4 -- concept contradicting finding or scope \(6, explicit decisions\)) Tj ET
+BT /F1 10 Tf 50 257 Td (- SYN-C002 shorter trace vs append-only recorded relation: end-state) Tj ET
+BT /F1 10 Tf 50 238 Td (  equivalence is not record equivalence. Probe as analysis only; never) Tj ET
+BT /F1 10 Tf 50 219 Td (  license history deletion. Demoted A to B.) Tj ET
+BT /F1 10 Tf 50 200 Td (- SYN-C008 views-compose vs milestone scope \(no view algebra in v0.1d\) and) Tj ET
+BT /F1 10 Tf 50 181 Td (  FND-016 parked: scope conflict, parked. Demoted A to B.) Tj ET
+BT /F1 10 Tf 50 162 Td (- SYN-C024 probability-as-view vs frame fence FND-001/051/054: estimates) Tj ET
+BT /F1 10 Tf 50 143 Td (  must never leak into enacted state. Relevance promoted C to B,) Tj ET
+BT /F1 10 Tf 50 124 Td (  disposition stays parked until tag-and-filter lands.) Tj ET
+BT /F1 10 Tf 50 105 Td (- SYN-C031 conflict/synchronisation theory vs fragmentation/refusal model:) Tj ET
+BT /F1 10 Tf 50 86 Td (  synchronisation telos rejected; scope batch atomicity concretely instead.) Tj ET
+BT /F1 10 Tf 50 67 Td (- SYN-C038 alpha/attention budget vs SYN-C023 no-utility guardrail: owner) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 15 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3576 >>
+stream
+BT /F1 10 Tf 50 770 Td (  attention is scarce but is not alpha; parked.) Tj ET
+BT /F1 10 Tf 50 751 Td (- SYN-C045 link-as-state/two-log vs v0.1d one-log seam-closing scope:) Tj ET
+BT /F1 10 Tf 50 732 Td (  parked under KEX-Q002; sector juridical+process two-log vision is) Tj ET
+BT /F1 10 Tf 50 713 Td (  post-v0.1d and linked by citation, not a kernel architecture change now.) Tj ET
+BT /F2 14 Tf 50 694 Td (Re-ranking \(provisional ranking settled against findings\)) Tj ET
+BT /F1 10 Tf 50 671 Td (Tiers after join: S2 A16 B16 C15 park1 reject2 \(was S3 A18 B14 C13 park2) Tj ET
+BT /F1 10 Tf 50 652 Td (reject2\). Eleven changes, each with reason in the crosswalk:) Tj ET
+BT /F1 10 Tf 50 633 Td (- Demoted: SYN-C002 A-B \(Q4 history conflict\), SYN-C003 S-A \(FND-026) Tj ET
+BT /F1 10 Tf 50 614 Td (  settled core\), SYN-C006 A-B \(no-supremum pairs unexhibited FND-073\),) Tj ET
+BT /F1 10 Tf 50 595 Td (  SYN-C008 A-B \(view algebra out of v0.1d scope\), SYN-C009 B-C,) Tj ET
+BT /F1 10 Tf 50 576 Td (  SYN-C017 B-C and SYN-C018 B-C \(view duplication, usefulness unproven\),) Tj ET
+BT /F1 10 Tf 50 557 Td (  SYN-C019 A-B \(process marking is sector sketch, not v0.1d urgency\).) Tj ET
+BT /F1 10 Tf 50 538 Td (- Promoted: SYN-C012 B-A \(FND-089 measured path dependence\), SYN-C024 C-B) Tj ET
+BT /F1 10 Tf 50 519 Td (  relevance \(fence-adjacent, still parked\), SYN-C046 park-B \(benchmark) Tj ET
+BT /F1 10 Tf 50 500 Td (  programme: milestone performance is unmeasured, harness and budgets gate) Tj ET
+BT /F1 10 Tf 50 481 Td (  any performance claim; parked programme contents remain unread, so scope) Tj ET
+BT /F1 10 Tf 50 462 Td (  the harness fresh rather than reviving unread material\).) Tj ET
+BT /F1 10 Tf 50 443 Td (No other tier changed. In particular tier S did not grow: findings) Tj ET
+BT /F1 10 Tf 50 424 Td (evidence demoted more concepts than it promoted, which is the expected) Tj ET
+BT /F1 10 Tf 50 405 Td (signature of a real join rather than a rubber stamp.) Tj ET
+BT /F2 14 Tf 50 386 Td (Amendment batches A-G alignment) Tj ET
+BT /F1 10 Tf 50 363 Td (- A kernel safety: Q2 repairs lead \(crashes via SYN-C005/C022 clauses,) Tj ET
+BT /F1 10 Tf 50 344 Td (  dead sites, bounds/canonicality, header, seal via SYN-C049 parked) Tj ET
+BT /F1 10 Tf 50 325 Td (  boundary\), SYN-C051 conformance rationale. Sequence A1 crashes/bounds,) Tj ET
+BT /F1 10 Tf 50 306 Td (  A2 wire/seal/canonicality per milestone.) Tj ET
+BT /F1 10 Tf 50 287 Td (- B authority: SYN-C004 catalogue and SYN-C032 cascade probe feed amend/) Tj ET
+BT /F1 10 Tf 50 268 Td (  uses/validity/reach/deference decisions; SYN-C015/C014 guardrail and) Tj ET
+BT /F1 10 Tf 50 249 Td (  typology as rationale. Context authority FND-059 is Q2.) Tj ET
+BT /F1 10 Tf 50 230 Td (- C frame fence: SYN-C036 labelling clause plus tag-and-filter is the) Tj ET
+BT /F1 10 Tf 50 211 Td (  strongest Q1 join in the synthesis; SYN-C013 fragmentation norm and) Tj ET
+BT /F1 10 Tf 50 192 Td (  SYN-C024 parked estimate discipline attach here. Outside identity) Tj ET
+BT /F1 10 Tf 50 173 Td (  FND-008 and one-place partition FND-062 are Q2.) Tj ET
+BT /F1 10 Tf 50 154 Td (- D phase/derivation: almost entirely Q2 internal repair \(two-axis state,) Tj ET
+BT /F1 10 Tf 50 135 Td (  pending, identity, O, cadence\); SYN-C012/C025 Reader annotations and) Tj ET
+BT /F1 10 Tf 50 116 Td (  SYN-C016 genesis wording attach. Outside literature has least to say) Tj ET
+BT /F1 10 Tf 50 97 Td (  where STREAM is most itself.) Tj ET
+BT /F1 10 Tf 50 78 Td (- E naming/signatures last: Q2, SYN-C028 move-table sketch only at) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 15 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3364 >>
+stream
+BT /F1 10 Tf 50 770 Td (  affirmation. 37 contested, 41 attempt1-open, c117 carried open.) Tj ET
+BT /F1 10 Tf 50 751 Td (- F measured baselines: SYN-C001/C003 probes, SYN-C042/C047/C051 rationale,) Tj ET
+BT /F1 10 Tf 50 732 Td (  SYN-C046 benchmark harness, SYN-C048 formalisation bridges. No amendment;) Tj ET
+BT /F1 10 Tf 50 713 Td (  cite and pin regression vectors.) Tj ET
+BT /F1 10 Tf 50 694 Td (- G parked/outside/dataset: Reader views, sector pilot SYN-C019/C020/C050,) Tj ET
+BT /F1 10 Tf 50 675 Td (  dataset layer-3 gaps FND-032/033/034, B-backfill queue, register id) Tj ET
+BT /F1 10 Tf 50 656 Td (  normalization FND-098/101. Parked is first-class.) Tj ET
+BT /F2 14 Tf 50 637 Td (Decision cards in recommended order \(owner, one at a time\)) Tj ET
+BT /F1 10 Tf 50 614 Td (Not decided here. Each card in the crosswalk carries options,) Tj ET
+BT /F1 10 Tf 50 595 Td (recommendation, settling vector/probe, reversibility, consequences.) Tj ET
+BT /F1 10 Tf 50 576 Td (1. Batch A refusal totality: crash refusal code family + SYN-C022/C051) Tj ET
+BT /F1 10 Tf 50 557 Td (   rationale clauses.) Tj ET
+BT /F1 10 Tf 50 538 Td (2. Typed absence SYN-C005 + approximant labelling SYN-C036 clauses with) Tj ET
+BT /F1 10 Tf 50 519 Td (   fence tag-and-filter \(batch C presentation\).) Tj ET
+BT /F1 10 Tf 50 500 Td (3. Authority lifecycle: amend guards, uses lattice, validity, reach,) Tj ET
+BT /F1 10 Tf 50 481 Td (   deference deferral; SYN-C015 guardrail recorded.) Tj ET
+BT /F1 10 Tf 50 462 Td (4. Phase two-axis state and tightening refusals \(batch D Q2 core\).) Tj ET
+BT /F1 10 Tf 50 443 Td (5. Monotonicity catalogue SYN-C004 probe run.) Tj ET
+BT /F1 10 Tf 50 424 Td (6. Replay-order probe family SYN-C001 \(+ SYN-C010 framing, SYN-C002) Tj ET
+BT /F1 10 Tf 50 405 Td (   analysis-only boundary\).) Tj ET
+BT /F1 10 Tf 50 386 Td (7. Invariance observational catalogue SYN-C003 scope; header parity vs) Tj ET
+BT /F1 10 Tf 50 367 Td (   CRC, seal cadence/witness, canonical digest \(batch A2\).) Tj ET
+BT /F1 10 Tf 50 348 Td (8. Cascade termination SYN-C032 vectors; benchmark harness SYN-C046) Tj ET
+BT /F1 10 Tf 50 329 Td (   budgets; formalisation bridges SYN-C048.) Tj ET
+BT /F1 10 Tf 50 310 Td (9. Fragmentation norm SYN-C013; outside identity split FND-008.) Tj ET
+BT /F1 10 Tf 50 291 Td (10. Anchor shape/clocks and unsupported grading SYN-C025 \(batch D Reader\).) Tj ET
+BT /F1 10 Tf 50 272 Td (11. Contact-history edge definition SYN-C011; path-dependence annotation) Tj ET
+BT /F1 10 Tf 50 253 Td (    SYN-C012.) Tj ET
+BT /F1 10 Tf 50 234 Td (12. Reader view set: partial-order SYN-C007, no-supremum SYN-C006 probe,) Tj ET
+BT /F1 10 Tf 50 215 Td (    views-compose parked SYN-C008 -- sketch which, merge which.) Tj ET
+BT /F1 10 Tf 50 196 Td (13. Parallel-cause contract SYN-C010.) Tj ET
+BT /F1 10 Tf 50 177 Td (14. Sector pilot SYN-C020/C019/C050 after dataset layer-3 replay.) Tj ET
+BT /F1 10 Tf 50 158 Td (15. Method vocabulary: horizon SYN-C021, standing stages SYN-C037, source) Tj ET
+BT /F1 10 Tf 50 139 Td (    standing SYN-C043, register id normalization FND-098/101.) Tj ET
+BT /F1 10 Tf 50 120 Td (16. Naming affirmation batch E last, including c117 and SYN-C028 sketch.) Tj ET
+BT /F2 14 Tf 50 101 Td (Probes that settle multiple findings) Tj ET
+BT /F1 10 Tf 50 78 Td (- SYN-C004 monotonicity catalogue: amend, revoke, attenuation, fence,) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 15 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 3554 >>
+stream
+BT /F1 10 Tf 50 770 Td (  validity \(FND-023/043/051/070/077/078\).) Tj ET
+BT /F1 10 Tf 50 751 Td (- SYN-C001 replay family: partial-order view, contact view, view stability,) Tj ET
+BT /F1 10 Tf 50 732 Td (  trace analysis, parallel replay claim \(FND-015/028/029\).) Tj ET
+BT /F1 10 Tf 50 713 Td (- SYN-C032 cascade vectors: amend/uses/deference lifecycle \(FND-023/024/060\).) Tj ET
+BT /F1 10 Tf 50 694 Td (- SYN-C046 benchmark harness: performance claims, seal cadence cost,) Tj ET
+BT /F1 10 Tf 50 675 Td (  Reader render, dataset scale \(milestone unmeasured list, FND-090\).) Tj ET
+BT /F1 10 Tf 50 656 Td (- Dataset layer-3 replay \(FND-033\): delegation, batches, contention,) Tj ET
+BT /F1 10 Tf 50 637 Td (  corrections, late entries, multi-journal, outside split -- gates sector) Tj ET
+BT /F1 10 Tf 50 618 Td (  and several Reader claims.) Tj ET
+BT /F2 14 Tf 50 599 Td (Gaps and B-backfill candidates \(owner-gated, source rule applies\)) Tj ET
+BT /F1 10 Tf 50 576 Td (Q2 clusters where outside literature might supply shape, none started:) Tj ET
+BT /F1 10 Tf 50 557 Td (canonical encoding/digest identity \(FND-085\), seal completeness/witness) Tj ET
+BT /F1 10 Tf 50 538 Td (\(FND-084\), authority lifecycle/delegation theory beyond current register) Tj ET
+BT /F1 10 Tf 50 519 Td (\(FND-023/056/059/060\), phase/state-machine pairing \(batch D\), naming) Tj ET
+BT /F1 10 Tf 50 500 Td (method \(batch E\). Existing B gaps stand: origami per-source B \(13 cluster) Tj ET
+BT /F1 10 Tf 50 481 Td (sources\), EXT-SRC-003/004 thin B, EXT-SRC-019 abstract-only parked.) Tj ET
+BT /F1 10 Tf 50 462 Td (Recommendation: no B backfill before batches A-D decisions; backfill only) Tj ET
+BT /F1 10 Tf 50 443 Td (where a decision card above shows leverage and owner asks.) Tj ET
+BT /F1 10 Tf 50 424 Td (Duplicate/overlap merges made in the join: differentiation/predominance/) Tj ET
+BT /F1 10 Tf 50 405 Td (unfolding views merged into contact-history/partial-order sketch queue;) Tj ET
+BT /F1 10 Tf 50 386 Td (view-stability SYN-C033 derivative of SYN-C001, not independent;) Tj ET
+BT /F1 10 Tf 50 367 Td (benchmark programme SYN-C046 merged with milestone performance gate;) Tj ET
+BT /F1 10 Tf 50 348 Td (approximant labelling and typed absence kept distinct \(fence presentation) Tj ET
+BT /F1 10 Tf 50 329 Td (vs absent-role typing\) after adversarial check.) Tj ET
+BT /F2 14 Tf 50 310 Td (Adversarial second pass -- what was challenged) Tj ET
+BT /F1 10 Tf 50 287 Td (- Every Q1 claim checked that the cited finding actually needs the concept,) Tj ET
+BT /F1 10 Tf 50 268 Td (  not merely shares vocabulary. SYN-C044 thresholds and SYN-C026 policy) Tj ET
+BT /F1 10 Tf 50 249 Td (  semantics kept C/parked on that test.) Tj ET
+BT /F1 10 Tf 50 230 Td (- Tier S challenged: SYN-C003 demoted because findings already answered) Tj ET
+BT /F1 10 Tf 50 211 Td (  its core; SYN-C001/C004 retained because probes are runnable now and) Tj ET
+BT /F1 10 Tf 50 192 Td (  gate multiple decisions.) Tj ET
+BT /F1 10 Tf 50 173 Td (- Amendment candidates challenged: only clauses survive; no outside) Tj ET
+BT /F1 10 Tf 50 154 Td (  mechanism \(dynamics, probability, lattice merge, utility, synchronisation\)) Tj ET
+BT /F1 10 Tf 50 135 Td (  enters kernel proposals.) Tj ET
+BT /F1 10 Tf 50 116 Td (- Inventory honesty: findings-inventory options/recommendations are) Tj ET
+BT /F1 10 Tf 50 97 Td (  batch-level text repeated per row, not cluster-specific; crosswalk Q2) Tj ET
+BT /F1 10 Tf 50 78 Td (  rows inherit that limit and say so. Milestone report says 51 clusters;) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 15 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 961 >>
+stream
+BT /F1 10 Tf 50 770 Td (  inventory CSV contains 52 batch+cluster pairs. Concept register ids in) Tj ET
+BT /F1 10 Tf 50 751 Td (  ranking-disposition.md drift from concept-register.csv for several) Tj ET
+BT /F1 10 Tf 50 732 Td (  concepts \(e.g. cascade, finite-exact, alpha\); CSV is canonical here.) Tj ET
+BT /F1 10 Tf 50 713 Td (  These are recorded as findings FND-103 to FND-107, not silently fixed.) Tj ET
+BT /F2 14 Tf 50 694 Td (Limits) Tj ET
+BT /F1 10 Tf 50 671 Td (Extraction inherits uneven comparison depth \(origami mapped cluster,) Tj ET
+BT /F1 10 Tf 50 652 Td (EXT-SRC-019 contributes nothing\). Convergence is not evidence. Ranking is) Tj ET
+BT /F1 10 Tf 50 633 Td (judgement over register and inventory text, not re-reading every source or) Tj ET
+BT /F1 10 Tf 50 614 Td (re-running probes. Performance remains unmeasured until SYN-C046 harness.) Tj ET
+BT /F1 10 Tf 50 595 Td (Nothing adopted; owner disposes, decision cards one at a time.) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 15 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 6 >>
+endobj
+16 0 obj
+<< /Type /Catalog /Pages 15 0 R >>
+endobj
+xref
+0 17
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000003787 00000 n 
+0000003920 00000 n 
+0000007777 00000 n 
+0000007910 00000 n 
+0000011538 00000 n 
+0000011671 00000 n 
+0000015087 00000 n 
+0000015221 00000 n 
+0000018828 00000 n 
+0000018963 00000 n 
+0000019976 00000 n 
+0000020111 00000 n 
+0000020202 00000 n 
+trailer
+<< /Size 17 /Root 16 0 R >>
+startxref
+20253
+%%EOF
