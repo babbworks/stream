@@ -8,9 +8,12 @@ affirmed by the owner and included with spec v0.1c or v0.1d after the
 multi-stage analysis and improvement of the spec completes. This
 folder is where that table is worked on until affirmation.
 
-Regenerate: `python3 design/verb-table/build_verb_table.py`
-(stdlib only; reads atlas occupancy/continuation/refusal data and
-focus-verb-map positions; writes `verb-table-draft.csv`).
+Regenerate: `python3 design/verb-table/signatures_batch1.py` then
+`python3 design/verb-table/build_verb_table.py` (stdlib only; batch 1
+replays constructed logs through the native kernel and writes
+`signatures-batch1.csv`; build reads atlas occupancy/continuation/
+refusal data, focus-verb-map positions and batch 1, writes
+`verb-table-draft.csv`).
 
 ## Address
 
@@ -37,21 +40,55 @@ status`
   `attempt1_open_attempt2_labelled` 41, `both_unlabelled` 1 (c=117).
 - `proposed_v1_name`: attempt 2 as draft base (stronger proposal);
   empty at c=117. A draft base is not a decision per row.
-- `signature_*`: **undefined for all 128.** Per-verb argument
-  signatures (which of s/o/k/m are required, optional, forbidden)
-  do not exist yet and are not invented here.
-- `phase_behaviour`: general phase rule per d-054; per-verb phase
-  restrictions are undefined.
+- `signature_*`: defined-proposed for batch 1 c 0–31 (below),
+  **undefined for c 32–127.** No role is forbidden by any evidence:
+  all four roles encode for every relation.
+- `phase_behaviour`: probed per position for batch 1; general phase
+  rule per d-054 elsewhere, per-verb restrictions undefined.
 - `continuation_neighbours`: lawful continuations from the atlas
   continuation graph (768 edges; degree 4 or 8 by M bit).
 - `refusal_codes`: first refusal code per phase under the atlas
   naive template sweep, deduplicated. This charts pipeline masking,
   **not** reachability; targeted probes are staged (FND-002).
-- `example`: **undefined for all 128.** No per-verb replayed
-  example exists yet.
+- `example`: replayed example for batch 1 c 0–31; **undefined for
+  c 32–127.**
 - `status`: `named` 39 (attempt 1 named and attempts agree),
   `proposed` 51, `contested` 37 (attempts disagree), `open` 1
   (c=117).
+
+## Stem batch 1 (2026-12-12, c 0–31)
+
+First four stems — ENCLOSURE (`in`), CLAIM (`is`), PERMISSION
+(`may`), POSTING (`to`) — at F=0 enacted, S=0 record class: every
+relation × M × O × D, the complete enacted record-class cube.
+Evidence: v0.1b §4.2 slot table carried into v0.1c §2.6, v0.1c
+§7/§8/§13, native kernel probes replayed in
+`signatures_batch1.py`; per-row evidence and name judgement in
+`signatures-batch1.csv`.
+
+- Signatures defined-proposed 32/32, undefined 96. By relation:
+  `in` s member + o boundary required, k member-kind and m location
+  optional; `is` s bearer + o property required, k value-kind
+  optional, m required D=0 / optional-ignored D=1; `may` s holder +
+  o scope + k action list required, m limit optional (+unit extra);
+  `to` s from-book + o to-book + k unit + m quantity ≥1 required.
+- Kernel is more permissive than relation semantics: only s absent
+  (501) and posting `to` absent o/k/m (704) refuse; other absent
+  required roles are accepted with degenerate effect (FND-036).
+  Signature required therefore means required for the named act,
+  not yet kernel-enforced.
+- Examples replayed 32/32: instant accepted 24, refused 8. The 8
+  are M=1 D=1 positions (c 17, 19, 21, 23, 25, 27, 29, 31):
+  unreachable in kernel probes — no cites 600, cites pending 602,
+  cites committed 601 settlement O-flip rule (FND-037).
+- Phase probed all 32: M=0 begin in-progress / end applies /
+  sample reading; M=1 D=0 instant and begin open pending item and
+  end citing that begin is refused 603 (kind pending, not
+  in-progress); D=1 sample citing an establishment is accepted as
+  reading yet marks the cited item undone (FND-037).
+- Names: agree 10, disagree 16, attempt1-open 6. Attempt 2 retained
+  as draft base on every row; contested rows stay contested,
+  owner judgement at affirmation (FND-038).
 
 ## Way forward
 
