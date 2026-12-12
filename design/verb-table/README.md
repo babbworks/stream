@@ -8,11 +8,12 @@ affirmed by the owner and included with spec v0.1c or v0.1d after the
 multi-stage analysis and improvement of the spec completes. This
 folder is where that table is worked on until affirmation.
 
-Regenerate: `python3 design/verb-table/signatures_batch1.py` then
-`python3 design/verb-table/build_verb_table.py` (stdlib only; batch 1
-replays constructed logs through the native kernel and writes
-`signatures-batch1.csv`; build reads atlas occupancy/continuation/
-refusal data, focus-verb-map positions and batch 1, writes
+Regenerate: `python3 design/verb-table/signatures_batch1.py`,
+`python3 design/verb-table/signatures_batch2.py`, then
+`python3 design/verb-table/build_verb_table.py` (stdlib only; batches
+replay constructed logs through the native kernel and write
+`signatures-batch{1,2}.csv`; build reads atlas occupancy/continuation/
+refusal data, focus-verb-map positions and batches 1-2, writes
 `verb-table-draft.csv`).
 
 ## Address
@@ -40,18 +41,18 @@ status`
   `attempt1_open_attempt2_labelled` 41, `both_unlabelled` 1 (c=117).
 - `proposed_v1_name`: attempt 2 as draft base (stronger proposal);
   empty at c=117. A draft base is not a decision per row.
-- `signature_*`: defined-proposed for batch 1 c 0–31 (below),
-  **undefined for c 32–127.** No role is forbidden by any evidence:
+- `signature_*`: defined-proposed for batches 1-2 c 0–63 (below),
+  **undefined for c 64–127.** No role is forbidden by any evidence:
   all four roles encode for every relation.
-- `phase_behaviour`: probed per position for batch 1; general phase
+- `phase_behaviour`: probed per position for batches 1-2; general phase
   rule per d-054 elsewhere, per-verb restrictions undefined.
 - `continuation_neighbours`: lawful continuations from the atlas
   continuation graph (768 edges; degree 4 or 8 by M bit).
 - `refusal_codes`: first refusal code per phase under the atlas
   naive template sweep, deduplicated. This charts pipeline masking,
   **not** reachability; targeted probes are staged (FND-002).
-- `example`: replayed example for batch 1 c 0–31; **undefined for
-  c 32–127.**
+- `example`: replayed example for batches 1-2 c 0–63; **undefined
+  for c 64–127.**
 - `status`: `named` 39 (attempt 1 named and attempts agree),
   `proposed` 51, `contested` 37 (attempts disagree), `open` 1
   (c=117).
@@ -89,6 +90,42 @@ Evidence: v0.1b §4.2 slot table carried into v0.1c §2.6, v0.1c
 - Names: agree 10, disagree 16, attempt1-open 6. Attempt 2 retained
   as draft base on every row; contested rows stay contested,
   owner judgement at affirmation (FND-038).
+
+## Stem batch 2 (2026-12-12, c 32–63)
+
+Stems OPERATION (`in`), SETTING (`is`), CLEARANCE (`may`), SUPPLY
+(`to`) at F=0 enacted, S=1 resource class: every relation × M × O ×
+D, the complete enacted resource-class cube. S is derived
+(v0.1c §13.2): S=1 iff class(kind(s)) = resource; among seed kinds
+only ITEM (kind 7) is resource class, and a new kind born in a
+located `in` fact is resource class. Examples pre-birth a resource
+subject owned by owner (O=0) or alice (O=1); `to` from-books are
+funded as resource-kind books. Per-row evidence and name judgement
+in `signatures-batch2.csv`, replayed by `signatures_batch2.py`.
+
+- Signatures defined-proposed 32/32 (64/128 cumulative), undefined
+  64. Subject is resource-class in every relation: member, bearer,
+  holder, from-book. Other roles as batch 1 by relation.
+- Examples replayed 32/32: instant accepted 24, refused 8 — the
+  M=1 D=1 positions c 49, 51, 53, 55, 57, 59, 61, 63, same
+  unreachable shape as batch 1 (FND-037). Phase pattern identical:
+  M=1 begin pending, end citing it refused 603; D=1 sample marks
+  cited item undone.
+- Resource one-place (702, d-056) guards establishing instant/end
+  M=0 D=0 into a different boundary only: second place by begin,
+  sample or pending c48 accepted with no membership effect, and
+  same boundary again accepted despite d-056 nothing-in-same-
+  boundary-twice wording (FND-046).
+- Class traps: record-class subject at c32 refused 500; `may`
+  holder born here is a principal owning itself, so born holder
+  derives O=1 — c36 refused 500, c44 accepted; O=0 holder must
+  pre-exist owned by actor. Record-class book at c38 refused 500
+  (FND-048).
+- Correction to batch 1 evidence: absent o in `in` instant crashes
+  KeyError at both c0 and c32, not accepted degenerate; begin and
+  sample absent o accepted (FND-047).
+- Names: agree 4, disagree 17, attempt1-open 11. Attempt 2 retained
+  draft base, contested stays contested (FND-049).
 
 ## Way forward
 
