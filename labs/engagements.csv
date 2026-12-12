@@ -1710,3 +1710,8 @@ lab,ref,how
 2026-12-12-trace-diagram-origami-muse,file:kernel/v0.1c/vectors/kernel-v0.1c-moves.jsonl,uses
 2026-12-12-trace-diagram-origami-muse,file:design/outside-comparisons/comparisons/origami-folding-inspiration.md,uses
 2026-12-12-trace-diagram-origami-muse,file:design/outside-comparisons/suggested-work.csv,changes
+2026-12-12-wire-cost-shared-fold-codex,file:spec/versions/v0.1c.md,uses
+2026-12-12-wire-cost-shared-fold-codex,file:docs/wire/byte-walkthrough.md,uses
+2026-12-12-wire-cost-shared-fold-codex,file:spec/versions/v0.1d-beta-two.md,uses
+2026-12-12-wire-cost-shared-fold-codex,file:experiments/wire-cost/README.md,changes
+2026-12-12-wire-cost-shared-fold-codex,file:experiments/wire-cost/price.py,changes

@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-12-wire-cost-shared-fold-codex",
+  "title": "wire cost shared fold",
+  "question": "What bytes and shared state are required for W02 settlement and parameterized same-board and cross-board citations?",
+  "author": "codex",
+  "created": "2026-12-12",
+  "kind": "changes",
+  "base": {
+    "commit": "8ffe5c75d83efa8c4e65fe8562a79ea3604ff3d2",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/v0.1c.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/wire/byte-walkthrough.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1d-beta-two.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/wire-cost/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/wire-cost/price.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
