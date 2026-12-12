@@ -1,0 +1,392 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Length 3511 >>
+stream
+BT /F2 20 Tf 50 770 Td (STREAM milestone report -- findings, integrity,) Tj ET
+BT /F2 20 Tf 50 745 Td (performance, and the road to v0.1d) Tj ET
+BT /F1 10 Tf 50 716 Td (**Date:** 2026-12-12. **Standing:** opinionated analysis and proposal.) Tj ET
+BT /F1 10 Tf 50 697 Td (Recommendations are labelled **Recommendation** and are not adopted spec.) Tj ET
+BT /F1 10 Tf 50 678 Td (Only the owner records decisions. Evidence is cited by bare finding id) Tj ET
+BT /F1 10 Tf 50 659 Td (\(FND-001 to FND-102\), atlas, signatures, state map, fence, phase, crash,) Tj ET
+BT /F1 10 Tf 50 640 Td (wire/time, dataset, and outside-comparison registers.) Tj ET
+BT /F1 10 Tf 50 621 Td (**Purpose:** create v0.1d setting up flawless integrity and performance --) Tj ET
+BT /F1 10 Tf 50 602 Td (integrity across seals, refusals, authority, frame fence, phase,) Tj ET
+BT /F1 10 Tf 50 583 Td (derivation and canonicality; performance across encoding, replay, views) Tj ET
+BT /F1 10 Tf 50 564 Td (and dataset scale, with measured limits and honest unmeasured areas.) Tj ET
+BT /F2 14 Tf 50 545 Td (Executive opinion) Tj ET
+BT /F1 10 Tf 50 522 Td (STREAM's mathematical core is sound and unusually well measured for a) Tj ET
+BT /F1 10 Tf 50 503 Td (draft: 128 positions, 768 continuations in 32 islands of 4, regular) Tj ET
+BT /F1 10 Tf 50 484 Td (8-map monoid, derivation checked, quantities conserve, citations form a) Tj ET
+BT /F1 10 Tf 50 465 Td (matching in workshop data, signatures defined-proposed 128/128. The draft) Tj ET
+BT /F1 10 Tf 50 446 Td (is **not yet integrity-flawless**. Its defects are not in the coordinate) Tj ET
+BT /F1 10 Tf 50 427 Td (system; they are at the seams where spec, kernel, wire and Reader) Tj ET
+BT /F1 10 Tf 50 408 Td (disagree: crashes instead of refusals, reported authority leaking into) Tj ET
+BT /F1 10 Tf 50 389 Td (enacted state, phase state/effect split, amend bypassing creation guards,) Tj ET
+BT /F1 10 Tf 50 370 Td (spec-only authority features, seal completeness unstated, canonicality) Tj ET
+BT /F1 10 Tf 50 351 Td (gaps. Every one is now measured, clustered, and dispositionable. That is) Tj ET
+BT /F1 10 Tf 50 332 Td (the milestone: unknowns have become a finite decision queue -- 102 finding) Tj ET
+BT /F1 10 Tf 50 313 Td (rows, 51 clusters, 55 decisions now, 10 at verb-table affirmation end,) Tj ET
+BT /F1 10 Tf 50 294 Td (13 parked, 24 baseline/no-decision.) Tj ET
+BT /F1 10 Tf 50 275 Td (**Recommendation.** v0.1d should be a *seam-closing* release, not a) Tj ET
+BT /F1 10 Tf 50 256 Td (feature release: refuse-never-crash invariant, authority lifecycle) Tj ET
+BT /F1 10 Tf 50 237 Td (completed or spec pruned, frame tag-and-filter, two-axis phase state,) Tj ET
+BT /F1 10 Tf 50 218 Td (wire version 2 header check with bounds and canonicality, seal) Tj ET
+BT /F1 10 Tf 50 199 Td (completeness stated with witness option, Verb Table v1 affirmed at the) Tj ET
+BT /F1 10 Tf 50 180 Td (end. No new relations, no view algebra, no sector claims in v0.1d.) Tj ET
+BT /F1 10 Tf 50 161 Td (Compromise: some spec-only features \(reach, deference\) may be deferred) Tj ET
+BT /F1 10 Tf 50 142 Td (explicitly rather than implemented; that is honest scope reduction, not) Tj ET
+BT /F1 10 Tf 50 123 Td (failure. Consequence of accepting: v0.1d logs are stricter -- some) Tj ET
+BT /F1 10 Tf 50 104 Td (currently-accepted shapes refuse -- so migration and vector updates are) Tj ET
+BT /F1 10 Tf 50 85 Td (part of the release, not an afterthought.) Tj ET
+BT /F2 14 Tf 50 66 Td (Evidence base) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 19 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 3566 >>
+stream
+BT /F1 10 Tf 50 770 Td (Atlas batches 1-3 \(continuation, twins, monoid, F/S/O census, quantity,) Tj ET
+BT /F1 10 Tf 50 751 Td (refusal coverage 30/30 codes probed, authority chains 45/45, contact) Tj ET
+BT /F1 10 Tf 50 732 Td (matching, symmetry identity-only, replay independence 20/20 narrow\);) Tj ET
+BT /F1 10 Tf 50 713 Td (signatures batches 1-4 \(128/128, examples 96 accepted 32 refused,) Tj ET
+BT /F1 10 Tf 50 694 Td (M1D1 unreachable in every cube\); state/authority map \(19 objects, 87) Tj ET
+BT /F1 10 Tf 50 675 Td (transitions, 24 invariants, 23 authority operations, 20 gaps\); frame) Tj ET
+BT /F1 10 Tf 50 656 Td (fence 20 probes; phase pairing 3,392 probes; crash/dead-site 23 probes;) Tj ET
+BT /F1 10 Tf 50 637 Td (wire/time 17 corruption + 24 time probes; dataset three layers) Tj ET
+BT /F1 10 Tf 50 618 Td (\(Reader 33, 52 vectors, workshop 9,108, handoffs 2,327, gap scenarios\);) Tj ET
+BT /F1 10 Tf 50 599 Td (outside comparisons register \(adaptive, domain, Ball, Petri, Winskel,) Tj ET
+BT /F1 10 Tf 50 580 Td (origami, Anaxagoras, Aaronson, Macauley\). Inventory:) Tj ET
+BT /F1 10 Tf 50 561 Td (`inventory.csv`, batches A15 B10 C10 D11 E11 F16 G29.) Tj ET
+BT /F2 14 Tf 50 542 Td (Integrity -- what flawless means here) Tj ET
+BT /F1 10 Tf 50 519 Td (Flawless integrity is five invariants, each testable:) Tj ET
+BT /F1 10 Tf 50 500 Td (1. **Refusal totality:** every encodable entry either accepts with stated) Tj ET
+BT /F1 10 Tf 50 481 Td (   effect or refuses with a code; never crashes, never half-applies.) Tj ET
+BT /F1 10 Tf 50 462 Td (2. **Authority soundness:** no act without live authority in its frame;) Tj ET
+BT /F1 10 Tf 50 443 Td (   amend/revoke/validity/uses cannot widen beyond creation.) Tj ET
+BT /F1 10 Tf 50 424 Td (3. **Frame separation:** reported claims cannot create enacted authority,) Tj ET
+BT /F1 10 Tf 50 405 Td (   reserves, clock, or births except through records promotion.) Tj ET
+BT /F1 10 Tf 50 386 Td (4. **Phase coherence:** state transition and relation effect agree;) Tj ET
+BT /F1 10 Tf 50 367 Td (   sample observes, settlement posts, undo reverses effect.) Tj ET
+BT /F1 10 Tf 50 348 Td (5. **Canonical completeness:** one logical log, one byte identity;) Tj ET
+BT /F1 10 Tf 50 329 Td (   seals state exactly what completeness they prove.) Tj ET
+BT /F1 10 Tf 50 310 Td (Current draft violates all five in measured places. v0.1d closes them.) Tj ET
+BT /F2 14 Tf 50 291 Td (Performance -- measured and unmeasured) Tj ET
+BT /F1 10 Tf 50 268 Td (Measured: wire census W01-W13 3,721 bytes, 52 entries, 71 facts) Tj ET
+BT /F1 10 Tf 50 249 Td (\(50 explicit, 3 context, 2 move, 16 inherited -- inheritance is the) Tj ET
+BT /F1 10 Tf 50 230 Td (compression story\); sealed flips 2,288 decoder-accepted 0; continuation) Tj ET
+BT /F1 10 Tf 50 211 Td (locality bounds neighbourhood work; contact matching bounds citation) Tj ET
+BT /F1 10 Tf 50 192 Td (fan-in at 1 in workshop shape; replay independence permits parallel) Tj ET
+BT /F1 10 Tf 50 173 Td (replay of contact-disconnected entries in principle.) Tj ET
+BT /F1 10 Tf 50 154 Td (Unmeasured, honestly: throughput entries/sec, memory at 100k/1M entries,) Tj ET
+BT /F1 10 Tf 50 135 Td (Reader render latency, seal cadence cost, Rust implementation parity,) Tj ET
+BT /F1 10 Tf 50 116 Td (view computation cost, dataset layer-3 scale. **Recommendation:** v0.1d) Tj ET
+BT /F1 10 Tf 50 97 Td (ships benchmark harness and budgets \(replay 9,108-entry workshop and) Tj ET
+BT /F1 10 Tf 50 78 Td (100k generated tier, memory ceiling, Reader first-render\) before any) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 19 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 3588 >>
+stream
+BT /F1 10 Tf 50 770 Td (performance claim; header parity is O\(1\), tag-and-filter O\(1\) per guard,) Tj ET
+BT /F1 10 Tf 50 751 Td (two-axis state O\(1\) per item -- none of the integrity fixes is a) Tj ET
+BT /F1 10 Tf 50 732 Td (performance risk. Seal cadence is the real trade: frequent seals bound) Tj ET
+BT /F1 10 Tf 50 713 Td (unsealed exposure \(1,768 unsealed flips, 530 kernel all-accepted\) at) Tj ET
+BT /F1 10 Tf 50 694 Td (hash cost; recommend segment seal at most 256 entries or time bound,) Tj ET
+BT /F1 10 Tf 50 675 Td (witness/signed head external for completeness.) Tj ET
+BT /F2 14 Tf 50 656 Td (Block A -- kernel safety \(15 rows\)) Tj ET
+BT /F1 10 Tf 50 633 Td (Issues: absent-role KeyError crashes all cubes \(FND-021, FND-047,) Tj ET
+BT /F1 10 Tf 50 614 Td (FND-075\); dead/shadowed sites and 710 wire-shadowed \(FND-019, FND-022,) Tj ET
+BT /F1 10 Tf 50 595 Td (FND-076\); refusal taxonomy mismatch \(FND-011\); permissive absent roles) Tj ET
+BT /F1 10 Tf 50 576 Td (\(FND-036\); one-place guard narrow \(FND-046\); compound item identity) Tj ET
+BT /F1 10 Tf 50 557 Td (\(FND-058, FND-095\); header check, seal limits, encoding bounds) Tj ET
+BT /F1 10 Tf 50 538 Td (\(FND-083, FND-084, FND-085, FND-090\).) Tj ET
+BT /F1 10 Tf 50 519 Td (**Recommendation:** refuse-never-crash invariant, 704-family refusal) Tj ET
+BT /F1 10 Tf 50 500 Td (before guards/effects, vectors per crash shape; dead sites documented) Tj ET
+BT /F1 10 Tf 50 481 Td (defence-in-depth except undo-is registry fixed or idempotence affirmed;) Tj ET
+BT /F1 10 Tf 50 462 Td (bounds at decode \(varint 2^63?1, entry 65,536\); wire v2 even parity) Tj ET
+BT /F1 10 Tf 50 443 Td (header byte2 bit0 refusal 129 as minimum, CRC-8 entry profile if owner) Tj ET
+BT /F1 10 Tf 50 424 Td (wants payload cover -- parity is cheaper, CRC is stronger; my opinion:) Tj ET
+BT /F1 10 Tf 50 405 Td (parity now, CRC profile reserved, because seals already cover payload) Tj ET
+BT /F1 10 Tf 50 386 Td (when present and unsealed exposure is a cadence problem.) Tj ET
+BT /F1 10 Tf 50 367 Td (Consequences: stricter decode, version migration, re-encoded vectors,) Tj ET
+BT /F1 10 Tf 50 348 Td (second implementation must match. Compromise: parity misses double-bit) Tj ET
+BT /F1 10 Tf 50 329 Td (and H-flip; stated, not hidden. Other considerations: canonical) Tj ET
+BT /F1 10 Tf 50 310 Td (spelling digest identity decision \(spelling vs logical\) affects every) Tj ET
+BT /F1 10 Tf 50 291 Td (hash; choose logical identity with canonical encoding enforced.) Tj ET
+BT /F2 14 Tf 50 272 Td (Block B -- authority \(10 rows\)) Tj ET
+BT /F1 10 Tf 50 249 Td (Issues: amend widening/ignored fields/resurrection \(FND-023\), uses) Tj ET
+BT /F1 10 Tf 50 230 Td (double-charge and never-consumed record grants \(FND-024\), validity) Tj ET
+BT /F1 10 Tf 50 211 Td (\(FND-004, FND-025, FND-087\), reach spec-only \(FND-056\), context) Tj ET
+BT /F1 10 Tf 50 192 Td (guard-rights \(FND-059\), deference pending spec-only \(FND-060\).) Tj ET
+BT /F1 10 Tf 50 173 Td (**Recommendation:** amend re-runs creation guards including frame;) Tj ET
+BT /F1 10 Tf 50 154 Td (uses consumed once per act \(begin/end pair one, sample zero for) Tj ET
+BT /F1 10 Tf 50 135 Td (authority, pending zero settle one, record grants consumed or removed\);) Tj ET
+BT /F1 10 Tf 50 116 Td (validity empty=infinite, inverted=refuse at creation, no-clock windowed) Tj ET
+BT /F1 10 Tf 50 97 Td (dead stated; reach and deference implemented with lifecycle or deferred) Tj ET
+BT /F1 10 Tf 50 78 Td (in spec text -- opinion: implement reach \(small\), defer deference) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 19 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 3553 >>
+stream
+BT /F1 10 Tf 50 770 Td (lifecycle to v0.2 with warnings retained. Consequences: grant semantics) Tj ET
+BT /F1 10 Tf 50 751 Td (tighten, existing logs with widened amends become non-conforming;) Tj ET
+BT /F1 10 Tf 50 732 Td (migration note required. Compromise: deferring deference leaves) Tj ET
+BT /F1 10 Tf 50 713 Td (acknowledgement advisory.) Tj ET
+BT /F2 14 Tf 50 694 Td (Block C -- frame fence \(10 rows\)) Tj ET
+BT /F1 10 Tf 50 671 Td (Issues: obs guard agreed fenced \(FND-001\), leaks grants/reserves) Tj ET
+BT /F1 10 Tf 50 652 Td (\(FND-051, FND-057, FND-077, FND-078\), promotion under-checked) Tj ET
+BT /F1 10 Tf 50 633 Td (\(FND-079\), bookkeeping bypass \(FND-080\), reported births \(FND-081\),) Tj ET
+BT /F1 10 Tf 50 614 Td (one-place partition-local \(FND-062\), outside:credit catch-all \(FND-008\).) Tj ET
+BT /F1 10 Tf 50 595 Td (**Recommendation:** tag-and-filter frame on grants/reserves/used;) Tj ET
+BT /F1 10 Tf 50 576 Td (records sole crossing same s/o/k, one promotion, amount adjust reason) Tj ET
+BT /F1 10 Tf 50 557 Td (only; bookkeeping/amend F0 no-src; reported births provisional until) Tj ET
+BT /F1 10 Tf 50 538 Td (promotion or enacted use; outside identity split per counterparty,) Tj ET
+BT /F1 10 Tf 50 519 Td (boundary account retained. Consequences: reported entries lose silent) Tj ET
+BT /F1 10 Tf 50 500 Td (power -- intended. Compromise: register numbering stays global;) Tj ET
+BT /F1 10 Tf 50 481 Td (birth authority separable from numbering. Performance O\(1\) filter.) Tj ET
+BT /F2 14 Tf 50 462 Td (Block D -- phase and derivation \(11 rows\)) Tj ET
+BT /F1 10 Tf 50 439 Td (Issues: M1D1 unreachable, pending begin/sample defects, state/effect) Tj ET
+BT /F1 10 Tf 50 420 Td (split, end identity, terminal citations, compound/move \(FND-037,) Tj ET
+BT /F1 10 Tf 50 401 Td (FND-092 to FND-096\), anchor shape/cadence/reversal \(FND-086, FND-088,) Tj ET
+BT /F1 10 Tf 50 382 Td (FND-089\), O variants \(FND-006\), sample vocabulary \(FND-013\).) Tj ET
+BT /F1 10 Tf 50 363 Td (**Recommendation:** two-axis modality x lifecycle, sample never) Tj ET
+BT /F1 10 Tf 50 344 Td (transitions or creates reserve, settlement instant-only, undo instant) Tj ET
+BT /F1 10 Tf 50 325 Td (or reversal interval, end identity check, terminal citations refused) Tj ET
+BT /F1 10 Tf 50 306 Td (except sample readings, item key pos.fact, M1D1 marked unreachable,) Tj ET
+BT /F1 10 Tf 50 287 Td (anchor c34 shape enforced, kernel/support clocks labelled separately.) Tj ET
+BT /F1 10 Tf 50 268 Td (O spec reading kept, effect-location Reader annotation. Consequences:) Tj ET
+BT /F1 10 Tf 50 249 Td (item-state rewrite, PPV vectors become conformance. Compromise:) Tj ET
+BT /F1 10 Tf 50 230 Td (pending-in-progress adds state; simpler than current split defects.) Tj ET
+BT /F2 14 Tf 50 211 Td (Block E -- naming and signatures, at the end \(11 rows\)) Tj ET
+BT /F1 10 Tf 50 188 Td (Signatures 128/128 defined-proposed, examples replayed, attempt 2) Tj ET
+BT /F1 10 Tf 50 169 Td (stronger base, 37 contested, 41 attempt1-open, c117 unlabelled) Tj ET
+BT /F1 10 Tf 50 150 Td (\(FND-007, FND-020, FND-035 to FND-063 passim\). **Recommendation:**) Tj ET
+BT /F1 10 Tf 50 131 Td (accept attempt 2 for all 41 attempt1-open; contested resolutions in) Tj ET
+BT /F1 10 Tf 50 112 Td (appendix \(mostly attempt 2, attempt 1 where clearer: PREPARE, WAKE,) Tj ET
+BT /F1 10 Tf 50 93 Td (DELEGATE\); c117 SELF_REVOKE proposed but carried explicitly open while) Tj ET
+BT /F1 10 Tf 50 74 Td (M1D1 unreachable. Signature enforcement semantic-first in v0.1d,) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 19 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 3459 >>
+stream
+BT /F1 10 Tf 50 770 Td (kernel tightening only absent-role crashes \(Block A\). Consequences:) Tj ET
+BT /F1 10 Tf 50 751 Td (names freeze at affirmation; renaming after is breaking. Compromise:) Tj ET
+BT /F1 10 Tf 50 732 Td (unreachable positions carry names for completeness, marked unreachable.) Tj ET
+BT /F2 14 Tf 50 713 Td (Block F -- measured baselines \(16 rows\)) Tj ET
+BT /F1 10 Tf 50 690 Td (Continuation local, matching cites, conservation, monoid regularity,) Tj ET
+BT /F1 10 Tf 50 671 Td (symmetry identity, entity contact, replay independence, coverage) Tj ET
+BT /F1 10 Tf 50 652 Td (closed, derivation measured, state/wire/phase evidence assemblies.) Tj ET
+BT /F1 10 Tf 50 633 Td (**Recommendation:** no amendment; cite in rationale, pin regression) Tj ET
+BT /F1 10 Tf 50 614 Td (vectors, benchmark against workshop tiers. Other consideration:) Tj ET
+BT /F1 10 Tf 50 595 Td (replay independence narrow \(grant/root-heavy\) -- generated probes) Tj ET
+BT /F1 10 Tf 50 576 Td (FND-029 before parallel-replay claim.) Tj ET
+BT /F2 14 Tf 50 557 Td (Block G -- parked, outside, dataset \(29 rows\)) Tj ET
+BT /F1 10 Tf 50 534 Td (Views/trait, dataset gaps, trace, adaptive/domain questions.) Tj ET
+BT /F1 10 Tf 50 515 Td (**Recommendation:** keep parked; dataset layer-3 replay before sector) Tj ET
+BT /F1 10 Tf 50 496 Td (or view claims; outside Posture B candidates \(contact-history view,) Tj ET
+BT /F1 10 Tf 50 477 Td (no-supremum annotation\) sketch-only until A-D settle. Consequences:) Tj ET
+BT /F1 10 Tf 50 458 Td (v0.1d scope stays seam-closing. Compromise: Reader view work waits.) Tj ET
+BT /F2 14 Tf 50 439 Td (v0.1d scope, sequence, gates) Tj ET
+BT /F1 10 Tf 50 416 Td (Sequence: A1 crashes/bounds, B authority, C fence, D phase, A2 wire) Tj ET
+BT /F1 10 Tf 50 397 Td (version/seal/canonicality, F evidence cited, E naming affirmation,) Tj ET
+BT /F1 10 Tf 50 378 Td (G triage. Gates: refusal totality fuzz, authority/fence/phase vector) Tj ET
+BT /F1 10 Tf 50 359 Td (suites, wire second implementation, benchmark harness budgets,) Tj ET
+BT /F1 10 Tf 50 340 Td (migration note for stricter acceptance, Verb Table v1 affirmation.) Tj ET
+BT /F1 10 Tf 50 321 Td (Non-goals: new relations, view algebra, sector models, path-schema) Tj ET
+BT /F1 10 Tf 50 302 Td (pilot \(held\), trait set, deference lifecycle if deferred.) Tj ET
+BT /F1 10 Tf 50 283 Td (Decision queue for owner buttons, grouped: crash refusal code, undo-is) Tj ET
+BT /F1 10 Tf 50 264 Td (idempotence, header parity vs CRC, seal cadence/witness, canonical) Tj ET
+BT /F1 10 Tf 50 245 Td (digest, amend guards, uses lattice, reach implement/defer, deference) Tj ET
+BT /F1 10 Tf 50 226 Td (defer, context rights, fence tag-and-filter, promotion rules, births) Tj ET
+BT /F1 10 Tf 50 207 Td (provisional, outside identity split, phase two-axis, M1D1 unreachable,) Tj ET
+BT /F1 10 Tf 50 188 Td (anchor shape, clocks labelling, O annotation, signature enforcement,) Tj ET
+BT /F1 10 Tf 50 169 Td (naming appendix, c117, benchmark budgets, v0.1d scope.) Tj ET
+BT /F2 14 Tf 50 150 Td (Appendix -- naming resolutions proposed) Tj ET
+BT /F1 10 Tf 50 127 Td (Full table in `naming-resolutions.csv`: 37 contested with proposed) Tj ET
+BT /F1 10 Tf 50 108 Td (resolution and rationale, 41 attempt1-open accepted attempt 2, c117) Tj ET
+BT /F1 10 Tf 50 89 Td (SELF_REVOKE carried open. Naming judged at affirmation end, after) Tj ET
+BT /F1 10 Tf 50 70 Td (semantics A-D, per owner direction.) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 19 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 3789 >>
+stream
+BT /F2 14 Tf 50 770 Td (Final section -- vision: the spec at its best) Tj ET
+BT /F1 10 Tf 50 747 Td (STREAM at its best is a universal logging system where every act that) Tj ET
+BT /F1 10 Tf 50 728 Td (matters can be recorded once, in a form small enough to carry anywhere) Tj ET
+BT /F1 10 Tf 50 709 Td (and strict enough to replay identically forever. Not a database, not a) Tj ET
+BT /F1 10 Tf 50 690 Td (workflow engine, not a blockchain: a log with a coordinate system. The) Tj ET
+BT /F1 10 Tf 50 671 Td (128 positions are the wager -- that human and machine acts, across) Tj ET
+BT /F1 10 Tf 50 652 Td (domains, decompose into frame, substance, modality, ownership, relation) Tj ET
+BT /F1 10 Tf 50 633 Td (and direction, phased as sample, end, begin, instant. Atlas evidence) Tj ET
+BT /F1 10 Tf 50 614 Td (says the wager is coherent: continuation local in 32 islands, monoid) Tj ET
+BT /F1 10 Tf 50 595 Td (regular, symmetry exhausted by naming. Reachable points versus graph) Tj ET
+BT /F1 10 Tf 50 576 Td (disconnection is the central fitness question. Continuation reaches) Tj ET
+BT /F1 10 Tf 50 557 Td (only 768 of 16,384 ordered pairs; most positions cannot become most) Tj ET
+BT /F1 10 Tf 50 538 Td (others. Opinion: that disconnection is fitness, not defect. A universal) Tj ET
+BT /F1 10 Tf 50 519 Td (log should make unlawful transformations unrepresentable as continuations) Tj ET
+BT /F1 10 Tf 50 500 Td (and force them to be new acts with new authority. Reachability belongs) Tj ET
+BT /F1 10 Tf 50 481 Td (to citation, grant, and records promotion -- explicit links -- not to) Tj ET
+BT /F1 10 Tf 50 462 Td (silent coordinate drift. The graph's islands are the type system.) Tj ET
+BT /F1 10 Tf 50 443 Td (Integrity vision: refusal totality as hospitality. Every refusal code) Tj ET
+BT /F1 10 Tf 50 424 Td (is a sentence the system can say instead of crashing, corrupting, or) Tj ET
+BT /F1 10 Tf 50 405 Td (quietly widening authority. Seals prove prefix integrity; completeness) Tj ET
+BT /F1 10 Tf 50 386 Td (is witnessed externally, never pretended. Authority is a chain that can) Tj ET
+BT /F1 10 Tf 50 367 Td (only narrow. Reported claims are first-class citizens behind a fence,) Tj ET
+BT /F1 10 Tf 50 348 Td (promoted only by records acts that own their consequences. Phase tells) Tj ET
+BT /F1 10 Tf 50 329 Td (the truth about time: sample observes without touching, begin opens,) Tj ET
+BT /F1 10 Tf 50 310 Td (end closes with identity, instant completes. Derivation is checked,) Tj ET
+BT /F1 10 Tf 50 291 Td (never trusted. Canonical bytes make identity portable across machines,) Tj ET
+BT /F1 10 Tf 50 272 Td (decades, and implementations -- Rust, Python, Lean agreeing bit for bit.) Tj ET
+BT /F1 10 Tf 50 253 Td (Performance vision: small entries, inherited context, local) Tj ET
+BT /F1 10 Tf 50 234 Td (continuation, matching citations, contact-disconnected parallel replay,) Tj ET
+BT /F1 10 Tf 50 215 Td (computed views cached against seal heads. The workshop shape -- 9,108) Tj ET
+BT /F1 10 Tf 50 196 Td (entries, books as leaves, one intake hub -- warns that real logs) Tj ET
+BT /F1 10 Tf 50 177 Td (concentrate at boundaries; design for boundary hubs, split outside) Tj ET
+BT /F1 10 Tf 50 158 Td (identity, never let a catch-all become the system. Reader vision:) Tj ET
+BT /F1 10 Tf 50 139 Td (views are lenses with stated hiding rules, reported-not-owned always) Tj ET
+BT /F1 10 Tf 50 120 Td (labelled, kernel and support clocks never conflated, contact and entity) Tj ET
+BT /F1 10 Tf 50 101 Td (concentration shown honestly. Sector vision: manufacturing first,) Tj ET
+BT /F1 10 Tf 50 82 Td (Petri nets as challenge map, two logs juridical and process linked by) Tj ET
+BT /F1 10 Tf 50 63 Td (citation, practitioner process before sector claims. Dataset vision:) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 19 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 4043 >>
+stream
+BT /F1 10 Tf 50 770 Td (curated, generated, real labelled forever; synthetic never masquerades.) Tj ET
+BT /F1 10 Tf 50 751 Td (Compromises accepted: stricter v0.1d refusals break some accepted) Tj ET
+BT /F1 10 Tf 50 732 Td (shapes; deference may defer; parity is minimum not maximum; names) Tj ET
+BT /F1 10 Tf 50 713 Td (freeze with unreachable positions marked; performance budgets precede) Tj ET
+BT /F1 10 Tf 50 694 Td (claims. What STREAM must not become: a general workflow platform, a) Tj ET
+BT /F1 10 Tf 50 675 Td (token ledger, an AI-agent permission bypass, a view framework without) Tj ET
+BT /F1 10 Tf 50 656 Td (hiding rules, or a spec that grows by accretion without refusal) Tj ET
+BT /F1 10 Tf 50 637 Td (totality. Keep the coordinate small, the fence real, the log replayable,) Tj ET
+BT /F1 10 Tf 50 618 Td (and every finding dispositioned in the open. That is the reachable) Tj ET
+BT /F1 10 Tf 50 599 Td (point worth reaching; the disconnected remainder is where new acts,) Tj ET
+BT /F1 10 Tf 50 580 Td (new authority, and owner judgement belong.) Tj ET
+BT /F2 14 Tf 50 561 Td (Appendix table -- contested naming resolutions \(37 + c117\)) Tj ET
+BT /F1 10 Tf 50 538 Td (c1 ENCLOSURE: COMMIT vs SEAL -> SEAL \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 519 Td (c3 CLAIM: AMEND vs SUPERSEDE -> SUPERSEDE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 500 Td (c4 PERMISSION: ROOT vs AUTHORISE -> AUTHORISE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 481 Td (c5 PERMISSION: RENOUNCE vs SURRENDER -> SURRENDER \(attempt2 stronger proposal; stem-) Tj ET
+BT /F1 10 Tf 50 466 Td (consistent\)) Tj ET
+BT /F1 10 Tf 50 447 Td (c6 POSTING: BIND vs ACCEPT -> ACCEPT \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 428 Td (c7 POSTING: PUBLISH vs SPEND -> SPEND \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 409 Td (c8 ENCLOSURE: ENROL vs ADMIT -> ADMIT \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 390 Td (c9 ENCLOSURE: REMOVE vs RELEASE -> RELEASE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 371 Td (c14 POSTING: SUBMIT vs CREDIT -> CREDIT \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 352 Td (c15 POSTING: ACK vs DISBURSE -> DISBURSE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 333 Td (c16 ENCLOSURE: PREPARE vs NEST -> PREPARE \(attempt1 clearer than NEST for pending enclosure\)) Tj ET
+BT /F1 10 Tf 50 314 Td (c17 ENCLOSURE: DUE vs UNNEST -> DUE \(attempt1 clearer; M1D1 unreachable, carry marked\)) Tj ET
+BT /F1 10 Tf 50 295 Td (c18 CLAIM: PROPOSE vs DECLARE -> DECLARE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 276 Td (c22 POSTING: EXPECT vs RESERVE -> RESERVE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 257 Td (c30 POSTING: REQUEST vs PLEDGE -> PLEDGE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 238 Td (c31 POSTING: PROMISE vs ALLOT -> ALLOT \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 219 Td (c34 SETTING: MODE_CHANGE vs CONFIGURE -> CONFIGURE \(attempt2 stronger proposal; stem-) Tj ET
+BT /F1 10 Tf 50 204 Td (consistent\)) Tj ET
+BT /F1 10 Tf 50 185 Td (c35 SETTING: CALIBRATE vs UNSET -> UNSET \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 166 Td (c36 CLEARANCE: RESTORE vs REINSTATE -> REINSTATE \(attempt2 stronger proposal; stem-) Tj ET
+BT /F1 10 Tf 50 151 Td (consistent\)) Tj ET
+BT /F1 10 Tf 50 132 Td (c37 CLEARANCE: GATE vs LOCK -> LOCK \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 113 Td (c38 SUPPLY: POWER_CHANGE vs CHARGE -> CHARGE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 94 Td (c39 SUPPLY: ASSIGN vs DISCHARGE -> DISCHARGE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 75 Td (c40 OPERATION: CONNECT vs INTAKE -> INTAKE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 19 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 2753 >>
+stream
+BT /F1 10 Tf 50 770 Td (c41 OPERATION: DISCONNECT vs RETURN -> RETURN \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 751 Td (c42 SETTING: PAIR vs GRADE -> GRADE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 732 Td (c43 SETTING: UNPAIR vs DEGRADE -> DEGRADE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 713 Td (c45 CLEARANCE: THROTTLE vs FORBID -> FORBID \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 694 Td (c47 SUPPLY: SUPPLY vs TAP -> TAP \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 675 Td (c48 OPERATION: WAKE vs REHEARSE -> WAKE \(attempt1 clearer than REHEARSE for operation begin-) Tj ET
+BT /F1 10 Tf 50 660 Td (shape\)) Tj ET
+BT /F1 10 Tf 50 641 Td (c49 OPERATION: SLEEP vs MOTHBALL -> MOTHBALL \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 622 Td (c52 CLEARANCE: RESERVE vs APPLY -> APPLY \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 603 Td (c53 CLEARANCE: THRESHOLD vs LAPSE -> LAPSE \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 584 Td (c55 SUPPLY: BUDGET vs PROJECT -> PROJECT \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 565 Td (c108 ACCESS: ADMIT vs CLEAR -> CLEAR \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 546 Td (c110 MOVEMENT: ACCEPT vs DELIVER -> DELIVER \(attempt2 stronger proposal; stem-consistent\)) Tj ET
+BT /F1 10 Tf 50 527 Td (c117 ACCESS: - vs - -> SELF_REVOKE \(proposed; ACCESS pending reported own-access reversal,) Tj ET
+BT /F1 10 Tf 50 512 Td (M1D1 unreachable, carry explicitly open\)) Tj ET
+BT /F1 10 Tf 50 493 Td (c121 PRESENCE: RELEASE vs RELINQUISH -> RELINQUISH \(attempt2 stronger proposal; stem-) Tj ET
+BT /F1 10 Tf 50 478 Td (consistent\)) Tj ET
+BT /F1 10 Tf 50 459 Td (c125 ACCESS: DELEGATE vs DELEGATE_EVENT -> DELEGATE \(attempt1 without _EVENT suffix; verb) Tj ET
+BT /F1 10 Tf 50 444 Td (not event noun\)) Tj ET
+BT /F2 14 Tf 50 425 Td (Attempt1-open accepted attempt2 \(41\)) Tj ET
+BT /F1 10 Tf 50 402 Td (c20 REQUEST, c23 BUDGET, c25 SPLIT, c26 ALLEGE, c27 DISAVOW, c29 RECALL, c44 LICENCE, c51) Tj ET
+BT /F1 10 Tf 50 387 Td (DEPRECATE, c54 ORDER, c56 TRIAL, c57 RECLAIM, c58 SPECIFY, c59 WAIVE, c60 OFFER, c61 WARN,) Tj ET
+BT /F1 10 Tf 50 372 Td (c62 TENDER, c63 BILL, c67 STRIKE, c71 GIVE, c75 WITHDRAW, c76 ALLOW, c77 BAR, c80 STAGE, c81) Tj ET
+BT /F1 10 Tf 50 357 Td (PACK, c83 QUESTION, c84 ASK, c85 VOID, c86 EARMARK, c87 SAVE, c92 DEPUTISE, c97 PAUSE, c100) Tj ET
+BT /F1 10 Tf 50 342 Td (UNLOCK, c101 TRIP, c102 LOAD, c105 DEPART, c112 TRY, c113 PARK, c115 CONDEMN, c116 PETITION,) Tj ET
+BT /F1 10 Tf 50 327 Td (c118 FETCH, c119 FORECAST) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 19 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R] /Count 8 >>
+endobj
+20 0 obj
+<< /Type /Catalog /Pages 19 0 R >>
+endobj
+xref
+0 21
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000003717 00000 n 
+0000003850 00000 n 
+0000007468 00000 n 
+0000007601 00000 n 
+0000011241 00000 n 
+0000011374 00000 n 
+0000014979 00000 n 
+0000015113 00000 n 
+0000018625 00000 n 
+0000018760 00000 n 
+0000022602 00000 n 
+0000022737 00000 n 
+0000026833 00000 n 
+0000026968 00000 n 
+0000029774 00000 n 
+0000029909 00000 n 
+0000030014 00000 n 
+trailer
+<< /Size 21 /Root 20 0 R >>
+startxref
+30065
+%%EOF

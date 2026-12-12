@@ -42,6 +42,7 @@ Read its README first.
 | Wire and time analysis: header check proposal, encoding census, seal limits, anchor/validity/cadence probes | [`design/wire-time-analysis/`](design/wire-time-analysis/README.md) |
 | Session state at a pause or pivot: decisions, queued and parked work | [`design/sessions/`](design/sessions/README.md) |
 | Minute findings, unprobed areas, corrections, design questions from any investigation | [`design/registers/findings.csv`](design/registers/findings.md) |
+| Findings inventory and analysis: amendment batches, clusters, decisions queued | [`design/findings-inventory/`](design/findings-inventory/README.md) |
 | Account-category pairs and their phrases | `design/registers/stream-accounting-pairs` |
 | Test runs, vectors, benchmarks | `design/registers/stream-test-results` |
 | Kernel construction by language | `design/registers/stream-implementations` |
