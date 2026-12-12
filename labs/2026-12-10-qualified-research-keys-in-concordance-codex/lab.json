@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-10-qualified-research-keys-in-concordance-codex",
+  "title": "Qualified research keys in concordance",
+  "question": "Can a research crosswalk preserve its local row keys while the concordance keeps globally defined short IDs unique?",
+  "author": "codex",
+  "created": "2026-12-10",
+  "kind": "changes",
+  "base": {
+    "commit": "eb09c645c84736b9d76dbc216797555382d1f8ae",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:design/tools/concordance.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:design/MARKING.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/registers/concordance-scopes.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/tests/test_concordance_scoped.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}

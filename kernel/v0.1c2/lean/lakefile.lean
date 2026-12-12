@@ -6,4 +6,5 @@ open Lake DSL
 package «stream_seed» where
 
 @[default_target]
-lean_lib «Stream» where
+lean_lib «StreamSeed» where
+  roots := #[`Stream]

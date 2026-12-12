@@ -1687,3 +1687,7 @@ lab,ref,how
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/README.md,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/index.html,changes
 2026-12-01-assemble-on-stream-claude,file:experiments/lab-room/serve.py,changes
+2026-12-10-qualified-research-keys-in-concordance-codex,file:design/tools/concordance.py,changes
+2026-12-10-qualified-research-keys-in-concordance-codex,file:design/MARKING.md,changes
+2026-12-10-qualified-research-keys-in-concordance-codex,file:design/registers/concordance-scopes.json,changes
+2026-12-10-qualified-research-keys-in-concordance-codex,file:design/tests/test_concordance_scoped.py,changes

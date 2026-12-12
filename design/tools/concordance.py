@@ -32,6 +32,8 @@ OUT = ROOT / "design/registers/stream-concordance.xlsx"
 LEDGER = ROOT / "design/register/concordance-ids.csv"
 BASELINE = ROOT / "design/register/concordance-ambiguous.txt"     # duplicates that predate d-088
 REGISTERS = ROOT / "design/registers"
+REGISTER_SCOPES = REGISTERS / "concordance-scopes.json"
+LOCAL_KEY = re.compile(r"(?:(?=[A-Z0-9-]*\d)[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*|CR-[A-Z])")
 SCOPE = ("spec/", "design/", "kernel/", "docs/wire/", "labs/", "AGENTS.md", "README.md", "crates/", "reader/")
 TEXT = {".md", ".csv", ".py", ".json", ".jsonl", ".rs", ".c", ".h", ".asm", ".toml", ".txt", ".sh", ".html"}
 AREAS = [("spec/versions/", "Spec"), ("spec/decisions/", "Decisions"), ("spec/", "Spec other"),
@@ -97,11 +99,17 @@ class Index:
         self.qualified = {}                          # short id -> its qualified ids (workbook:sheet:id or file:id)
 
     def define(self, eid, **kw):
+        qualified_only = kw.pop("qualified_only", False)
         short = kw["kind"].startswith("row:") or kw["kind"] == "vector"
         if short:                                    # every short id also has a qualified id, unique by its home
             q = qualify(eid, kw)
+            if qualified_only and q in self.defs:
+                self.dups[q].append(fmt_where(kw))
+            else:
+                self.defs[q] = dict(kw, short=eid)
+            if qualified_only:
+                return                               # local key is never introduced as a short id
             self.qualified.setdefault(eid, []).append(q)
-            self.defs[q] = dict(kw, short=eid)
         if short and (eid in self.ambiguous or (eid in self.defs and (self.defs[eid]["kind"].startswith("row:")
                                                                      or self.defs[eid]["kind"] == "vector"))):
             first = self.defs.pop(eid, None)
@@ -188,24 +196,62 @@ def scan_decisions(ix):
 
 
 def scan_registers(ix):
-    for wb_path in sorted(REGISTERS.glob("*.xlsx")):
+    paths = sorted(REGISTERS.glob("*.xlsx"))
+    scopes = json.loads(REGISTER_SCOPES.read_text(encoding="utf-8")) if REGISTER_SCOPES.exists() else {}
+    local = scopes.get("qualified_only_workbooks", [])
+    local_sheets = scopes.get("qualified_only_sheets", {})
+    if not isinstance(local, list) or any(not isinstance(n, str) or Path(n).name != n or not n.endswith(".xlsx") for n in local):
+        raise ValueError("qualified_only_workbooks must list workbook filenames")
+    if len(local) != len(set(local)):
+        raise ValueError("qualified_only_workbooks contains a duplicate")
+    if not isinstance(local_sheets, dict) or any(not isinstance(n, str) or Path(n).name != n or not n.endswith(".xlsx")
+            or not isinstance(s, list) or not s or any(not isinstance(x, str) or not x for x in s)
+            or len(s) != len(set(s)) for n, s in local_sheets.items()):
+        raise ValueError("qualified_only_sheets must map workbook filenames to distinct sheet names")
+    missing = (set(local) | set(local_sheets)) - {p.name for p in paths}
+    if missing:
+        raise ValueError("qualified-only workbook missing: " + ", ".join(sorted(missing)))
+    for wb_path in paths:
         if wb_path == OUT:
             continue
         rel = str(wb_path.relative_to(ROOT))
         wb = openpyxl.load_workbook(wb_path, read_only=True, data_only=True)
+        missing_sheets = set(local_sheets.get(wb_path.name, [])) - set(wb.sheetnames)
+        if missing_sheets:
+            raise ValueError(f"qualified-only sheets missing in {wb_path.name}: " + ", ".join(sorted(missing_sheets)))
         for ws in wb.worksheets:
             rows = list(ws.iter_rows(values_only=True))
             if not rows:
                 continue
             head = [str(h or "").strip().lower() for h in rows[0]]
+            scoped = wb_path.name in local or ws.title in local_sheets.get(wb_path.name, [])
+            trace_steps = {}
             for r_i, row in enumerate(rows[1:], 2):
                 v = row[0] if row else None
-                if not (isinstance(v, str) and re.fullmatch(r"[A-Z]{1,4}\d{1,3}[a-z]?", v.strip())):
+                pattern = LOCAL_KEY if scoped else re.compile(r"[A-Z]{1,4}\d{1,3}[a-z]?")
+                if not (isinstance(v, str) and pattern.fullmatch(v.strip())):
                     continue
                 v = v.strip()
                 name = next((str(x) for x in row[1:3] if isinstance(x, str)), "")
+                home = f"{rel}#{ws.title}!A{r_i}"
+                is_trace = scoped and ws.title == "Traces" and "step" in head
+                if is_trace:
+                    column = head.index("step")
+                    step = row[column] if column < len(row) else None
+                    if not isinstance(step, int) or isinstance(step, bool) or step < 1:
+                        raise ValueError(f"trace step must be a positive integer: {home}")
+                    if v in trace_steps:
+                        q = qualify(v, {"kind": f"row:{ws.title}", "home": home})
+                        if step in trace_steps[v]:
+                            ix.dups[q].append(home + f" (duplicate step {step})")
+                        else:
+                            trace_steps[v].add(step)
+                            ix.ref(q, home, "trace-step")
+                        continue
+                    trace_steps[v] = {step}
                 ix.define(v, kind=f"row:{ws.title}", name=name[:80], home=f"{rel}#{ws.title}!A{r_i}",
-                          line=r_i, end=r_i, section=f"{wb_path.stem} / {ws.title}", frm="")
+                          line=r_i, end=r_i, section=f"{wb_path.stem} / {ws.title}", frm="",
+                          qualified_only=scoped)
                 for c_i, h in enumerate(head):
                     if h in ("depends on", "refs") and c_i < len(row) and row[c_i]:
                         cellref = f"{rel}#{ws.title}!{openpyxl.utils.get_column_letter(c_i + 1)}{r_i}"
