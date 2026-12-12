@@ -38,8 +38,25 @@ because they do not commute, are many to many, and are directional.
 
 None of F1 to F4 was in the monoid check. They were in the ordered, stateful guards.
 
+## Evidence contracts
+
+The Python reader uses one table for the five evidence kinds, covering header predicates,
+required fields, the amount adjustment check, reuse keys and the selection of a grant.
+The continuation monoid and the ordered authority guards still run independently of the table.
+
+The position test enumerates all 16,384 ordered header pairs. Among the 768 pairs in the
+continuation monoid, the evidence predicates have zero overlaps for `records`, `actuates`
+and `anticipates`. There are 128 candidates for `realises` with a settlement targeting the
+same entry, and 192 for `under`. Counts at this stage depend only on header shape and the
+continuation kind. Entry state, fields and authority narrow those sets during replay.
+
+Reader tests confirm two concrete overlaps. A reported settlement may use its pending
+report as both the continuation and the evidence. A grant may use an earlier grant as both
+a same-act continuation and its `under` reference. The two fields declare the roles
+explicitly, and both checks run. If the spec should require different targets or narrower
+contracts, that needs a rule decision. The lab preserves r2 behavior.
+
 ## Not done yet
 
-- Evidence contracts as one declarative table, and a check that no pair is legal both as a continuation and as an evidence link under a different reading.
 - Associativity tests for the register's override maps, which need segment summaries that the reader does not have yet.
 - Checkpoints at seals, and the `ownership.for-without-grant = offer` policy.
