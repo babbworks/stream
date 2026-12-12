@@ -1,0 +1,765 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 2290 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (1) Tj ET
+0.160 0.230 0.360 rg 54.0 646.0 504.0 82.0 re f
+0.850 0.650 0.200 rg 54.0 646.0 5.0 82.0 re f
+1.000 1.000 1.000 rg BT /F2 21 Tf 72.0 694.0 Td (STREAM v0.1d-alpha \227 material functioning) Tj ET
+1.000 1.000 1.000 rg BT /F2 21 Tf 72.0 668.0 Td (and recording issues left unaddressed) Tj ET
+0.250 0.320 0.420 rg 54.0 621.5 504.0 18.5 re f
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 60.0 630.0 Td (Date) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 205.4 630.0 Td (2026-12-12) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 611.5 Td (Standing) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 205.4 611.5 Td (Opinionated analysis and proposal. Nothing here is adopted spec; only the owner records) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 205.4 600.0 Td (decisions.) Tj ET
+0.950 0.960 0.970 rg 54.0 550.0 504.0 41.5 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 581.5 Td (Subject) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 205.4 581.5 Td (Issues the v0.1d-alpha draft \(spec/versions/v0.1d-alpha.md\) deliberately deferred,) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 205.4 570.0 Td (partially addressed, or cannot yet prove, restricted to those material to the functioning) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 205.4 558.5 Td (of the spec and the recording of entries.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 540.0 Td (Evidence) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 205.4 540.0 Td (Findings inventory and milestone report in this folder, alpha companion choices A1\226V1,) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 205.4 528.5 Td (atlas, signatures, state/authority map, frame fence, phase pairing, crash/dead-site,) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 205.4 517.0 Td (wire/time, dataset three-layer base. Finding ids cited bare \(FND-001 form\).) Tj ET
+0.950 0.960 0.970 rg 54.0 478.5 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 498.5 Td (Companion file) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 205.4 498.5 Td (material-issues.csv \227 one row per issue: severity, recording impact, options,) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 205.4 487.0 Td (recommendation, settling test, owner gate.) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Length 3192 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (2) Tj ET
+0.250 0.320 0.420 rg BT /F2 17 Tf 54.0 728.0 Td (Contents) Tj ET
+0.750 0.790 0.840 rg 54.0 716.0 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 690.0 Td (How to read this report) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 690.0 Td (3) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 671.0 Td (The twelve issues at a glance) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 671.0 Td (3) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 652.0 Td (1. Deference acknowledge lifecycle) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 652.0 Td (4) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 633.0 Td (2. Header parity leaves most of the entry uncovered) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 633.0 Td (5) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 614.0 Td (3. Seals prove prefix integrity, not completeness or finality) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 614.0 Td (5) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 595.0 Td (4. Canonical spelling versus logical identity) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 595.0 Td (6) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 576.0 Td (5. Case folding for names) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 576.0 Td (7) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 557.0 Td (6. Genesis unit and P12, log records acts not calculations) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 557.0 Td (7) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 538.0 Td (7. d-093 bind and peer-pin reversal) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 538.0 Td (8) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 519.0 Td (8. No alpha kernel, no alpha vectors, Rust parity unverified) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 519.0 Td (8) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 500.0 Td (9. Dataset layer 3 gaps) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 500.0 Td (9) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 481.0 Td (10. Outside identity is profile-enforced, not kernel-enforced) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 481.0 Td (10) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 462.0 Td (11. Migration reports stricter shapes, it does not repair them) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 462.0 Td (10) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 443.0 Td (12. Performance at recording scale is unmeasured) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 443.0 Td (11) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 424.0 Td (Appendix \227 reader and utilization issues excluded) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 424.0 Td (12) Tj ET
+0.130 0.150 0.180 rg BT /F1 10.5 Tf 60.0 405.0 Td (Recommended sequence) Tj ET
+0.250 0.320 0.420 rg BT /F2 10.5 Tf 540.0 405.0 Td (12) Tj ET
+0.250 0.320 0.420 rg BT /F1 9.5 Tf 60.0 376.0 Td (Tinted blocks: blue = commentary, green = recommendation, purple = important, amber = compromise/warning,) Tj ET
+0.250 0.320 0.420 rg BT /F1 9.5 Tf 60.0 362.0 Td (red = caution. Recommendations are proposals, not adopted spec.) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 8408 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (3) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 720.0 Td (How to read this report) Tj ET
+0.750 0.790 0.840 rg 54.0 707.0 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 691.0 Td (The alpha closed the recording seams it claimed: refusal totality, authority amend/uses/validity, frame) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 676.5 Td (tag-and-filter, two-axis phase pairing, wire bounds, anchor shape. What remains material is not the) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 662.0 Td (coordinate core. It is completeness, identity, one authority lifecycle, and proof. Each issue below is explained) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 647.5 Td (twice: plain terms first \227 what a person recording entries would notice \227 then technical terms \227 the exact) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 633.0 Td (mechanism, codes, and state involved. Options, a labelled recommendation, the test that would settle it, and) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 618.5 Td (the owner gate follow.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 598.0 Td (Severity scale, recording-centred:) Tj ET
+0.250 0.320 0.420 rg 54.0 569.0 504.0 18.5 re f
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 60.0 577.5 Td (Severity) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 172.3 577.5 Td (Meaning) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 559.0 Td (S1) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 172.3 559.0 Td (Blocks trustworthy recording or any conformance claim until resolved.) Tj ET
+0.950 0.960 0.970 rg 54.0 520.5 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 540.5 Td (S2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 172.3 540.5 Td (Changes acceptance, identity, or authority in identifiable entry shapes; recording works, but) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 172.3 529.0 Td (some logs mean less than they appear to.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 510.5 Td (S3) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 172.3 510.5 Td (Scale or proof risk; recording works at measured sizes, unproven beyond them.) Tj ET
+0.950 0.910 0.990 rg 54.0 407.0 504.0 87.0 re f
+0.450 0.250 0.750 rg 54.0 407.0 4.0 87.0 re f
+0.450 0.250 0.750 rg BT /F2 8 Tf 68.0 482.0 Td (IMPORTANT) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 466.0 Td (Material here means: the issue can change whether an entry is accepted, what state it leaves, what a log) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 452.5 Td (proves, or whether two implementations agree. Issues that only change how a recorded log is viewed,) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 439.0 Td (composed, or applied to a sector are listed in the appendix and excluded from the twelve, however valuable) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 425.5 Td (they are.) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 383.0 Td (The twelve issues at a glance) Tj ET
+0.750 0.790 0.840 rg 54.0 370.0 504.0 1.2 re f
+0.250 0.320 0.420 rg 54.0 345.5 504.0 18.5 re f
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 60.0 354.0 Td (#) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 100.1 354.0 Td (Issue) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 211.1 354.0 Td (Severity) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 259.0 354.0 Td (Recording impact in one line) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 426.1 354.0 Td (Alpha standing) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 335.5 Td (1) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 335.5 Td (Deference acknowledge) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 324.0 Td (lifecycle) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 335.5 Td (S2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 335.5 Td (A delegate cannot actually hold an) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 324.0 Td (over-act pending; it is only marked.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 335.5 Td (Deferred, advisory warnings) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 324.0 Td (950\226952) Tj ET
+0.950 0.960 0.970 rg 54.0 285.5 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 305.5 Td (2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 305.5 Td (Parity uncovered forms) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 305.5 Td (S2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 305.5 Td (Corruption in payload and most fact) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 294.0 Td (forms is seal-only until sealed.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 305.5 Td (Stated limit of wire v2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 275.5 Td (3) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 275.5 Td (Seal finality and witness) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 275.5 Td (S1) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 275.5 Td (A sealed log proves a prefix, never that) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 264.0 Td (nothing followed.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 275.5 Td (Prefix-valid; witness external,) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 264.0 Td (undefined) Tj ET
+0.950 0.960 0.970 rg 54.0 225.5 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 245.5 Td (4) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 245.5 Td (Canonical spelling) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 234.0 Td (identity) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 245.5 Td (S2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 245.5 Td (Same logical fact, many byte spellings,) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 234.0 Td (many digests.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 245.5 Td (Spelling digest; writer profile) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 234.0 Td (only) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 215.5 Td (5) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 215.5 Td (Case folding for names) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 215.5 Td (S2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 215.5 Td (book:Ops and book:ops can strand value) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 204.0 Td (if treated as two names.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 215.5 Td (Decided not case-sensitive;) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 204.0 Td (mechanism freeze) Tj ET
+0.950 0.960 0.970 rg 54.0 165.5 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 185.5 Td (6) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 185.5 Td (Genesis unit and P12) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 185.5 Td (S2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 185.5 Td (First quantity and what the log records) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 174.0 Td (are still open at the root.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 185.5 Td (Freeze items) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 155.5 Td (7) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 155.5 Td (d-093 bind/peer-pin) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 144.0 Td (reversal) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 155.5 Td (S2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 155.5 Td (Trust anchors can be set but not) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 144.0 Td (cleanly unset.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 155.5 Td (Open; kernels refuse 601) Tj ET
+0.950 0.960 0.970 rg 54.0 105.5 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 125.5 Td (8) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 125.5 Td (Kernel, vectors, Rust) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 114.0 Td (parity) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 125.5 Td (S1) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 125.5 Td (Alpha is text; nothing yet proves two) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 114.0 Td (implementations agree.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 125.5 Td (Conformance suites specified,) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 114.0 Td (not run) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 95.5 Td (9) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 95.5 Td (Dataset layer 3 gaps) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 95.5 Td (S2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 95.5 Td (Whole entry shapes have never been) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 84.0 Td (replayed at scale.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 95.5 Td (Expected-not-measured) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 6311 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (4) Tj ET
+0.250 0.320 0.420 rg 54.0 719.5 504.0 18.5 re f
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 60.0 728.0 Td (#) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 100.1 728.0 Td (Issue) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 211.1 728.0 Td (Severity) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 259.0 728.0 Td (Recording impact in one line) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 426.1 728.0 Td (Alpha standing) Tj ET
+0.950 0.960 0.970 rg 54.0 689.5 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 709.5 Td (10) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 709.5 Td (Outside identity) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 698.0 Td (enforcement) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 709.5 Td (S2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 709.5 Td (One catch-all outside book collapses all) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 698.0 Td (counterparties.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 709.5 Td (Profile rule; kernel cannot) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 698.0 Td (enforce) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 679.5 Td (11) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 679.5 Td (Migration stricter) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 668.0 Td (shapes) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 679.5 Td (S2) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 679.5 Td (Some v0.1c logs cannot become v0.1d) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 668.0 Td (logs at all.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 679.5 Td (Report, not repair) Tj ET
+0.950 0.960 0.970 rg 54.0 629.5 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 649.5 Td (12) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 649.5 Td (Performance at) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 100.1 638.0 Td (recording scale) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 211.1 649.5 Td (S3) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 649.5 Td (Replay cost at 100k/1M entries is) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 259.0 638.0 Td (unknown.) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 649.5 Td (Budgets proposed, harness) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 426.1 638.0 Td (absent) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 595.5 Td (1. Deference acknowledge lifecycle) Tj ET
+0.750 0.790 0.840 rg 54.0 582.5 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 566.5 Td (Plain terms. STREAM lets a senior authority delegate an area to someone and say: acts from above the) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 552.0 Td (delegate, inside that area, need the delegate's acknowledgement before they count. In the alpha that promise) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 537.5 Td (is not kept by the machine. The over-act is recorded, accepted, and flagged with a warning; the delegate can) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 523.0 Td (annotate afterwards, but cannot hold the act pending. Anyone recording under an acknowledge policy gets a) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 508.5 Td (weaker guarantee than the policy name suggests.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 488.0 Td (Technical terms. Deference \(d-069\) marks a delegated area. The alpha keeps warnings 950 \(act inside) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 473.5 Td (delegated area from above\), 951 \(reason required by GENESIS policy\), 952 \(acknowledge policy\), and Reader) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 459.0 Td (annotation awaiting-acknowledgement until an acknowledges link arrives. It explicitly defers the) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 444.5 Td (pending-until-acknowledged lifecycle: the kernel holds no pending acknowledgement state \(alpha \2476.6,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 430.0 Td (FND-060, the single partial disposition in Appendix B\). Implementing it means a second pending lifecycle) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 415.5 Td (beside the \2478 item axes, interacting with batches, seals, reversal, and frame filtering.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 395.0 Td (Recording impact. Acceptance semantics: an entry that v0.1c text implied would wait, in fact lands) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 380.5 Td (immediately with full effect. Authority state diverges from policy text unless the alpha's honest deferral is) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 366.0 Td (read.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 345.5 Td (Options. \(a\) Implement pending acknowledgement in v0.1d: kernel state, expiry or refusal path, batch and seal) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 331.0 Td (interaction specified. \(b\) Keep advisory through v0.1d, rename the policy value so it does not promise blocking.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 316.5 Td (\(c\) Remove acknowledge from GENESIS policy until implemented, so no log can claim it.) Tj ET
+0.900 0.970 0.910 rg 54.0 221.0 504.0 87.0 re f
+0.130 0.550 0.280 rg 54.0 221.0 4.0 87.0 re f
+0.130 0.550 0.280 rg BT /F2 8 Tf 68.0 296.0 Td (RECOMMENDATION / TIP) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 280.0 Td (Recommendation: \(b\) for v0.1d, \(a\) as a named v0.1e candidate. The release is seam-closing; adding a second) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 266.5 Td (pending lifecycle now reopens exactly the state/effect class of defect phase pairing just closed. But the) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 253.0 Td (policy value should be renamed or documented at the GENESIS site, not only in \2476.6, so a log author cannot) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 239.5 Td (miss it.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 205.0 Td (Settling test. Warning vectors 950/951/952 plus a negative vector: no test may assert kernel pending state) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 190.5 Td (under advisory standing; if \(a\) is chosen later, acknowledgement lifecycle vectors across batch, seal, and) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 176.0 Td (reversal boundaries.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 155.5 Td (Owner gate. Companion B5: defer versus implement pending.) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 5912 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (5) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 720.0 Td (2. Header parity leaves most of the entry uncovered) Tj ET
+0.750 0.790 0.840 rg 54.0 707.0 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 691.0 Td (Plain terms. The new header check is a spell-checker for the first two bytes of some entries. It catches a) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 676.5 Td (single flipped bit there, immediately, before the entry is interpreted. It does not check the amount, the) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 662.0 Td (names, the links, or most compact entry forms at all. Until a segment is sealed, damage elsewhere in an) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 647.5 Td (entry can be accepted as a different, valid entry.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 627.0 Td (Technical terms. Wire version 2 even parity in header byte 2 bit 0 covers lead byte, header byte 1 bits 6\2260,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 612.5 Td (header byte 2 bits 7\2261; mismatch refuses 129 before mask, values, time, links, or kernel submission \(alpha) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 598.0 Td (\2473.1, FND-083, FND-090\). Uncovered: payload, context, move, and inherited facts \(no header bytes\),) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 583.5 Td (double-bit prefix errors, and an H-bit flip that escapes header parsing. Measured unsealed exposure: 1,768) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 569.0 Td (single-bit flips, decoder accepted 1,080, kernel all-accepted 530; sealed sample 2,288 flips, decoder) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 554.5 Td (accepted 0.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 534.0 Td (Recording impact. Integrity before seal is partial and shape-dependent. Inheritance is the compression story) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 519.5 Td (of the wire census \(16 of 71 facts inherited\), so the most compact logs have the least header cover. Parity) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 505.0 Td (localises corruption; it is not integrity.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 484.5 Td (Options. \(a\) Parity as alpha, seal cadence bounds exposure. \(b\) CRC-2 in both reserved bits: catches 176 of) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 470.0 Td (253 double-bit prefix patterns, consumes the last escape bit, still no payload cover. \(c\) CRC-8 per entry) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 455.5 Td (profile: +1 byte per entry, 1.40% on the census but 25% on a 4-byte settlement. \(d\) More frequent seals only,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 441.0 Td (no header check \227 contrary to the owner's direction for a header check.) Tj ET
+0.900 0.970 0.910 rg 54.0 359.0 504.0 73.5 re f
+0.130 0.550 0.280 rg 54.0 359.0 4.0 73.5 re f
+0.130 0.550 0.280 rg BT /F2 8 Tf 68.0 420.5 Td (RECOMMENDATION / TIP) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 404.5 Td (Recommendation: \(a\), with cadence treated as part of the same decision. Parity plus a stated seal cadence is) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 391.0 Td (cheaper than CRC-8 and honest about its limits; CRC-2 spends the final reserved bit for partial double-bit) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 377.5 Td (cover and still leaves payload to seals.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 343.0 Td (Settling test. Exhaustive explicit-header field-space parity agreement \(128 cells \327 4 phases \327 estimate \327 16) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 328.5 Td (role sets\), prefix-flip suite with documented reinterpretations, double-bit misses counted and disclosed,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 314.0 Td (uncovered forms tested as seal-only.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 293.5 Td (Owner gate. Companion A1 parity versus CRC-2 versus CRC-8 profile, with A5 cadence.) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 265.0 Td (3. Seals prove prefix integrity, not completeness or finality) Tj ET
+0.750 0.790 0.840 rg 54.0 252.0 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 236.0 Td (Plain terms. A seal proves the entries before it have not been altered. It does not prove they are all the) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 221.5 Td (entries there were, that the log is current, or that the sealer was who you think. Cutting a log cleanly at a) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 207.0 Td (segment boundary gives a shorter log that verifies perfectly. Rewriting and resealing gives a self-consistent) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 192.5 Td (log. Anyone accepting a sealed STREAM log as complete is trusting something outside the format.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 172.0 Td (Technical terms. Seal hash and chain as v0.1c \2472.8; mismatch refuses 202. Clean truncation at an item) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 157.5 Td (boundary decodes as a shorter log, resealed rewrite is self-consistent, an earlier sealed segment alone) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 143.0 Td (accepts \(FND-084\). The alpha states prefix-validity, requires GENESIS seal.max-entries \(recommended at) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 128.5 Td (most 256\) or time bound with policy refusal 800 beyond cadence, and puts finality on an external witnessed) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 114.0 Td (or signed chain head \227 peer pin, bind, or application close record \227 without defining that witness format \(alpha) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 99.5 Td (\2473.5\).) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 79.0 Td (Recording impact. This is the largest gap between what recording appears to prove and what it proves. Every) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 5697 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (6) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 728.0 Td (consumer needing completeness must currently invent its own witness convention; two consumers can) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 713.5 Td (accept different prefixes of the same log, both correctly by the spec.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 693.0 Td (Options. \(a\) Define a witness record in-format: signed chain head, key declaration, close semantics. \(b\)) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 678.5 Td (Standardise an external witness profile: what a witness statement contains, without new wire records. \(c\)) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 664.0 Td (Leave finality entirely to applications, stated as non-goal.) Tj ET
+0.990 0.900 0.900 rg 54.0 582.0 504.0 73.5 re f
+0.750 0.200 0.200 rg 54.0 582.0 4.0 73.5 re f
+0.750 0.200 0.200 rg BT /F2 8 Tf 68.0 643.5 Td (CAUTION) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 627.5 Td (Recommendation: \(b\) for v0.1d, \(a\) only if a real consumer needs in-log finality. A witness profile is a page) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 614.0 Td (of specification; signed heads in-format are a key-management design. But \(c\) alone leaves the most common) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 600.5 Td (consumer question \227 is this log complete \227 answered differently by every application.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 566.0 Td (Settling test. Truncation-at-every-boundary suite asserting prefix acceptance is labelled, reseal-tamper and) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 551.5 Td (rollback vectors, cadence refusal vector, and a witness-profile verification vector once the profile is) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 537.0 Td (written.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 516.5 Td (Owner gate. Companion A5 cadence number and witness form.) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 488.0 Td (4. Canonical spelling versus logical identity) Tj ET
+0.750 0.790 0.840 rg 54.0 475.0 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 459.0 Td (Plain terms. The same fact can be written many ways: spelled out in full, inherited from context, moved,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 444.5 Td (abbreviated. Each spelling has a different fingerprint. So fingerprints identify byte strings, not facts.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 430.0 Td (Anyone deduplicating, caching, or witnessing by fingerprint alone will treat the same fact as several facts, or) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 415.5 Td (miss that two logs record the same act.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 395.0 Td (Technical terms. Entry digest is SHA-256 of entry bytes, a spelling digest \(alpha \2473.4, FND-085\). Spelling) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 380.5 Td (axes: explicit/context/move/ inherited headers, default or explicit masks, carried or inherited values, decimal) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 366.0 Td (scales, link order, context redefinition, fact grouping, seal frequency. Semantic identity is position and fact) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 351.5 Td (index pos.fact; identity of an identity is its birth path. The alpha defines a canonical writer profile \(minimal) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 337.0 Td (varints, NFC text, mask only when non-default, links ordered by kind/distance/fact index, no context) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 322.5 Td (redefinition within a segment\) but readers must accept non-canonical spellings; canonicality is not a second) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 308.0 Td (acceptance semantics.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 287.5 Td (Recording impact. Identity semantics for every downstream system: dedup, witness, caching, cross-log) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 273.0 Td (comparison. The alpha names the distinction; it does not give consumers a logical-fact digest.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 252.5 Td (Options. \(a\) Spelling digest plus canonical writer profile, as alpha. \(b\) Logical-fact digest: canonical logical) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 238.0 Td (encoding of every inheritance, mask, scale, and grouping choice \227 a second format to specify, implement) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 223.5 Td (twice, and keep in agreement. \(c\) Require canonical spelling at decode, refusing non-canonical logs.) Tj ET
+0.900 0.970 0.910 rg 54.0 141.5 504.0 73.5 re f
+0.130 0.550 0.280 rg 54.0 141.5 4.0 73.5 re f
+0.130 0.550 0.280 rg BT /F2 8 Tf 68.0 203.0 Td (RECOMMENDATION / TIP) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 187.0 Td (Recommendation: \(a\). Position and birth path already provide semantic identity inside a log; a logical digest) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 173.5 Td (buys cross-log fact equality at the price of a parallel format. Revisit only if a consumer demonstrably needs) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 160.0 Td (cross-log dedup by fact.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 125.5 Td (Settling test. Spelling-variant vectors \(explicit/context/move/ inherited, mask variants, link order\) asserting) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 111.0 Td (same verdict and end state with different digests; canonical writer output pinned by golden bytes.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 90.5 Td (Owner gate. Companion A4 spelling versus logical digest.) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 13 0 R >>
+endobj
+15 0 obj
+<< /Length 5698 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (7) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 720.0 Td (5. Case folding for names) Tj ET
+0.750 0.790 0.840 rg 54.0 707.0 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 691.0 Td (Plain terms. Names must not be case-sensitive \227 that is decided: book:Ops and book:ops being two different) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 676.5 Td (books is a trap that strands value. But how the machine folds case is not decided, and until it is, two writers) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 662.0 Td (can still create the trap, and two implementations can fold differently.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 641.5 Td (Technical terms. Owner decision 2026-12-03: names fold to a canonical case; header alphabet case is) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 627.0 Td (unaffected \(64 symbols, code not names\). Open mechanism \(CS-1\): fold at parse, so only canonical spelling is) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 612.5 Td (ever stored, versus compare-folded, storing original spelling and folding on lookup. The alpha carries this as a) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 598.0 Td (freeze item \(\24715\); name resolution, label packs, and birth-path identity all touch it.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 577.5 Td (Recording impact. Identity: whether a name in a new entry refers to an existing identity or births a second) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 563.0 Td (one. A wrong or divergent fold splits books, holders, and scopes silently.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 542.5 Td (Options. \(a\) Fold at parse: canonical form stored, original spelling lost unless kept as label. \(b\) Compare) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 528.0 Td (folded: original preserved, every lookup folds, digest spelling varies by case. \(c\) Refuse non-canonical case at) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 513.5 Td (decode: strictest, breaks existing writers.) Tj ET
+0.990 0.950 0.850 rg 54.0 431.5 504.0 73.5 re f
+0.800 0.550 0.050 rg 54.0 431.5 4.0 73.5 re f
+0.800 0.550 0.050 rg BT /F2 8 Tf 68.0 493.0 Td (WARNING / COMPROMISE) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 477.0 Td (Recommendation: \(a\) fold at parse, with original spelling retained only in label packs. It makes identity a) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 463.5 Td (stored fact rather than a lookup behaviour every implementation must reproduce identically \227 the same) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 450.0 Td (argument as canonical spelling, applied where identity is at stake.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 415.5 Td (Settling test. Name vectors across case variants for birth, lookup, grant scope, and label display; differential) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 401.0 Td (run between implementations on the same vectors.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 380.5 Td (Owner gate. Freeze item; mechanism choice CS-1.) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 352.0 Td (6. Genesis unit and P12, log records acts not calculations) Tj ET
+0.750 0.790 0.840 rg 54.0 339.0 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 323.0 Td (Plain terms. Two root questions are still open. What is the first unit \227 the thing the first mark counts? And) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 308.5 Td (does the log record acts only, with all calculation re-performed on replay, or may it record calculated) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 294.0 Td (results? Until these settle, the foundation every log stands on has two undecided joints.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 273.5 Td (Technical terms. Genesis: law-based baseline preferred, kind universal likely named "kind", unit at genesis) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 259.0 Td (unclear \227 perhaps a word describing the primitives; first mark is first quantity, unit for example "cross",) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 244.5 Td (amounts derived half/double/+1 in owner direction. P12 candidate, not adopted: the log records acts, not) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 230.0 Td (calculations; calculations are performed by the kernel and re-performed on replay; writing calculations to the) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 215.5 Td (log would imply a precoded format. The alpha carries both as freeze items \(\24715\) and builds on GENESIS) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 201.0 Td (policy with no kernel defaults \(d-050\).) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 180.5 Td (Recording impact. Foundational semantics: what a quantity is at the root, and whether a recorded number is) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 166.0 Td (an act or a claim about a computation. Either decision, taken later and differently, reinterprets every log) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 151.5 Td (written before it.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 131.0 Td (Options. Genesis unit: \(a\) name the unit at genesis by policy, \(b\) unit derived from primitives, \(c\) leave) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 116.5 Td (unit-less until first declared unit. P12: \(a\) adopt acts-only, calculations never recorded as facts, \(b\) allow) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 102.0 Td (recorded calculations as reported claims, promoted like other reports, \(c\) leave candidate, decide at freeze) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 87.5 Td (with dataset evidence.) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 15 0 R >>
+endobj
+17 0 obj
+<< /Length 5519 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (8) Tj ET
+0.950 0.910 0.990 rg 54.0 653.0 504.0 87.0 re f
+0.450 0.250 0.750 rg 54.0 653.0 4.0 87.0 re f
+0.450 0.250 0.750 rg BT /F2 8 Tf 68.0 728.0 Td (IMPORTANT) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 712.0 Td (Recommendation: decide P12 before genesis unit. Acts-only is the stronger invariant and constrains what) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 698.5 Td (genesis must express; the unit question is then naming inside a settled frame. Option \(b\) for P12 is already) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 685.0 Td (expressible through the reported frame, which is an argument the kernel needs no calculation record of its) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 671.5 Td (own.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 637.0 Td (Settling test. A genesis worked example replayed end-to-end under each option, showing first quantity) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 622.5 Td (derivation; a recorded-calculation scenario showing whether reported frame plus records promotion covers it) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 608.0 Td (without new kernel state.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 587.5 Td (Owner gate. Freeze items, owner direction.) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 559.0 Td (7. d-093 bind and peer-pin reversal) Tj ET
+0.750 0.790 0.840 rg 54.0 546.0 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 530.0 Td (Plain terms. A log can declare trust anchors \227 this peer, this bound identity \227 but cannot cleanly undeclare) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 515.5 Td (them. If a peer key is compromised or a binding was wrong, the recording system has no agreed way to take) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 501.0 Td (it back; current kernels simply refuse the reversal shape.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 480.5 Td (Technical terms. d-093 open; bind/peer-pin reversal refused 601 by kernels, while anchor reversal exists \(?) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 466.0 Td (alone citing a live anchor, root or granter, 602 on second reversal, d-092\). Alpha \2476.8 requires bind, peer pin,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 451.5 Td (and issuer declaration in their \2472.3.1 instant enacted shapes and carries d-093 open in \24715. Open) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 437.0 Td (sub-questions: who may reverse, whether reversal is prospective only, and how Reader support marking) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 422.5 Td (treats entries that relied on the reversed pin \227 the same two-clock problem anchor reversal already poses.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 402.0 Td (Recording impact. Authority and trust state: a mistaken or compromised trust declaration is permanent in) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 387.5 Td (effect, or reversed by convention outside the spec.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 367.0 Td (Options. \(a\) Mirror anchor reversal: ? citing the live bind/pin, root or declarer, second reversal 602, verdicts) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 352.5 Td (retained, support marking for dependents. \(b\) Supersession only: new pin replaces old, old remains as history) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 338.0 Td (with no reversal act. \(c\) Keep refusal, document trust declarations as irreversible by design.) Tj ET
+0.900 0.970 0.910 rg 54.0 256.0 504.0 73.5 re f
+0.130 0.550 0.280 rg 54.0 256.0 4.0 73.5 re f
+0.130 0.550 0.280 rg BT /F2 8 Tf 68.0 317.5 Td (RECOMMENDATION / TIP) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 301.5 Td (Recommendation: \(a\). Anchor reversal already established the pattern \227 verdicts retained, support marked,) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 288.0 Td (clock rewound \227 and trust anchors deserve the same honesty. Irreversibility by refusal is the worst of the) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 274.5 Td (three: it looks like a decision but behaves like an omission.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 240.0 Td (Settling test. Bind/pin reversal vectors: authorised and unauthorised reversers, second reversal,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 225.5 Td (dependent-entry support marking, cross-frame attempt refused.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 205.0 Td (Owner gate. d-093, open decision.) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 176.5 Td (8. No alpha kernel, no alpha vectors, Rust parity unverified) Tj ET
+0.750 0.790 0.840 rg 54.0 163.5 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 147.5 Td (Plain terms. The alpha is a document. No program yet records entries by its rules, no test suite yet proves) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 133.0 Td (the rules can be implemented as written, and the second implementation has never been verified against the) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 118.5 Td (first. Until that changes, "v0.1d" is a claim about intent, not about recording behaviour.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 98.0 Td (Technical terms. Alpha \24714 defines conformance: same verdicts \(accepted, code, warnings\) and same whole) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 83.5 Td (end state, across ten required suites \227 totality fuzz, crash shapes, authority, fence, phase PPV-01 to) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 17 0 R >>
+endobj
+19 0 obj
+<< /Length 5793 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (9) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 728.0 Td (PPV-24, wire parity, anchors/time, Reader labelling, benchmarks, second implementation. None has run) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 713.5 Td (against an alpha implementation, because none exists. Rust port parity is unverified in the current record;) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 699.0 Td (Lean lake build succeeded for v0.1c material with native_decide caveats, which is not a complete stateful) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 684.5 Td (guard proof. Concordance check repeatedly times out at 100s and is disclosed, never claimed.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 664.0 Td (Recording impact. Total: every other issue in this report is specification risk; this one is existence risk. Two) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 649.5 Td (implementers reading the alpha today could diverge on amend, fence filtering, or phase pairing and neither) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 635.0 Td (could be shown wrong.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 614.5 Td (Options. \(a\) Reference kernel first \(Python native\), vectors as it lands, Rust differential before freeze. \(b\)) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 600.0 Td (Vectors first from probe suites, kernel to satisfy them. \(c\) Freeze text first, implement after \227 rejected:) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 585.5 Td (freeze without implementation repeats the v0.1c spec-only features defect \(reach, deference\) at whole-spec) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 571.0 Td (scale.) Tj ET
+0.990 0.900 0.900 rg 54.0 489.0 504.0 73.5 re f
+0.750 0.200 0.200 rg 54.0 489.0 4.0 73.5 re f
+0.750 0.200 0.200 rg BT /F2 8 Tf 68.0 550.5 Td (CAUTION) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 534.5 Td (Recommendation: \(a\) with \(b\)'s vectors promoted from existing probes in the same pass. The probe suites) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 521.0 Td (already encode most expected verdicts; the kernel work is making them pass under alpha rules, and every) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 507.5 Td (failure is a spec finding, not just a bug.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 473.0 Td (Settling test. The \24714 suites themselves, plus differential Python/Rust run on every suite; concordance split) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 458.5 Td (incremental versus full so the check completes.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 438.0 Td (Owner gate. Companion tests section; freeze gate is second implementation agreement.) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 409.5 Td (9. Dataset layer 3 gaps) Tj ET
+0.750 0.790 0.840 rg 54.0 396.5 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 380.5 Td (Plain terms. The example data STREAM has been tested against does not contain whole kinds of real) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 366.0 Td (recording: refusals in volume, delegation, batches under load, manufacturing processes, corrections, late) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 351.5 Td (entries, several journals at once. Rules that look sound on the current data may fail on shapes never replayed.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 331.0 Td (Technical terms. Dataset three layers: layer 1 Reader 33 entries and 52 vectors, correctness seed; layer 2) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 316.5 Td (workshop 9,108 entries and handoffs 2,327, synthetic v0.1b scale/contact shape, never conformance; layer) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 302.0 Td (3 gap scenarios expected-not-measured until replayed \(FND-014, FND-030 to FND-034\). Known gaps:) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 287.5 Td (refusals, delegation, batches, manufacturing, corrections, late and multi-journal shapes. Replay and) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 273.0 Td (regeneration verdicts are recorded, not re-measured, by owner decision 2026-12-12.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 252.5 Td (Recording impact. Evidence risk on acceptance semantics: amend, deference, fence promotion, and phase) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 238.0 Td (pairing have probe coverage but not corpus coverage in the shapes real recording produces.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 217.5 Td (Options. \(a\) Generate layer 3 scenarios per gap, replay under alpha kernel when it exists. \(b\) Capture real) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 203.0 Td (recording shapes from a pilot process before generating. \(c\) Accept probe coverage as sufficient for v0.1d,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 188.5 Td (layer 3 before sector claims only.) Tj ET
+0.900 0.970 0.910 rg 54.0 106.5 504.0 73.5 re f
+0.130 0.550 0.280 rg 54.0 106.5 4.0 73.5 re f
+0.130 0.550 0.280 rg BT /F2 8 Tf 68.0 168.0 Td (RECOMMENDATION / TIP) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 152.0 Td (Recommendation: \(a\) now, \(b\) before any stream-irl claim. Generated gaps are cheap and find kernel defects;) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 138.5 Td (real shapes are the only cure for synthetic-shape blindness, but they gate sector claims, not the) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 125.0 Td (seam-closing release.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 90.5 Td (Settling test. Layer 3 generator plus replay manifest: each gap scenario with expected verdicts, labelled) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 76.0 Td (synthetic, curated, or real; no real data is in the base today and that labelling must survive.) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 19 0 R >>
+endobj
+21 0 obj
+<< /Length 5715 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (10) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 728.0 Td (Owner gate. Companion G1 triage order.) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 699.5 Td (10. Outside identity is profile-enforced, not kernel-enforced) Tj ET
+0.750 0.790 0.840 rg 54.0 686.5 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 670.5 Td (Plain terms. Every log needs an "outside" account so quantities balance when value enters or leaves. If one) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 656.0 Td (generic outside account is used for everybody, all counterparties collapse into one: the log can no longer say) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 641.5 Td (who value came from. The alpha forbids this as a writing rule, but the machine cannot detect it.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 621.0 Td (Technical terms. Outside book is a boundary account for conservation, owned by roots, issuer by kind \(d-082\).) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 606.5 Td (The workshop dataset's outside:credit shape \227 560 mentions, about 6.15% of subjects, degree 586 at full) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 592.0 Td (tier \227 is the measured catch-all. Alpha \2477.6 requires a distinct outside book per counterparty or source,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 577.5 Td (enforced by conformance profiles and dataset rules; the kernel has no source notion on books to enforce it) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 563.0 Td (with \(FND-008, FND-010, FND-027\).) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 542.5 Td (Recording impact. Identity and conservation meaning: balances still sum to zero, but provenance is destroyed) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 528.0 Td (at recording time and cannot be recovered later.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 507.5 Td (Options. \(a\) Profile enforcement as alpha, Reader concentration display. \(b\) Kernel rule: outside books carry a) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 493.0 Td (source principal, one per source enforced at birth. \(c\) Accept catch-all, document as schema choice per log.) Tj ET
+0.990 0.950 0.850 rg 54.0 411.0 504.0 73.5 re f
+0.800 0.550 0.050 rg 54.0 411.0 4.0 73.5 re f
+0.800 0.550 0.050 rg BT /F2 8 Tf 68.0 472.5 Td (WARNING / COMPROMISE) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 456.5 Td (Recommendation: \(a\) for v0.1d, \(b\) as a candidate if profiles prove unenforceable in practice. A kernel source) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 443.0 Td (notion is new state touching births and derivation; the profile rule plus honest concentration display catches) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 429.5 Td (the defect where it is created, in writers.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 395.0 Td (Settling test. Profile check on generated logs flagging catch-all outside books; Reader concentration snapshot;) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 380.5 Td (layer 3 outside-split scenario replay.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 360.0 Td (Owner gate. Companion C5 kernel versus profile enforcement.) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 331.5 Td (11. Migration reports stricter shapes, it does not repair them) Tj ET
+0.750 0.790 0.840 rg 54.0 318.5 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 302.5 Td (Plain terms. Some existing logs contain entries the alpha now refuses: missing required roles, reported) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 288.0 Td (authority used as enacted, second promotions, settlements in the wrong phase, inverted validity windows,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 273.5 Td (oversized entries. Migration will list them honestly. It will not fix them, because fixing would rewrite) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 259.0 Td (history. Those logs stay v0.1c logs.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 238.5 Td (Technical terms. Migration is re-encode v1 to v2, preserving positions, Register indices, verdicts on) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 224.0 Td (conforming entries, and logical end state; digests and chains change wherever parity flips header byte 2,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 209.5 Td (about half of explicit headers \(alpha \24713\). Stricter shapes must be reported, not dropped or rewritten:) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 195.0 Td (absent required roles, cross-frame amend/under, reported authority or reserves relied on enacted, altered or) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 180.5 Td (second records promotions, begin/sample settlement or undo, end identity mismatch, terminal citations,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 166.0 Td (inverted validity, non-c34 anchor shapes, compound context entries, entries over 65,536 bytes, varints above) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 151.5 Td (2^63-1, segment state-machine violations.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 131.0 Td (Recording impact. Continuity: the archive splits into migratable and non-migratable logs, and every consumer) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 116.5 Td (must know which it holds. The alternative \227 silent reinterpretation \227 would make migrated logs lie about) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 102.0 Td (their history, grandfathering fence leaks as if they had been fenced.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 81.5 Td (Options. \(a\) Report-only migration as alpha. \(b\) Repair migration with owner-signed correction entries) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 21 0 R >>
+endobj
+23 0 obj
+<< /Length 4783 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (11) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 728.0 Td (appended, original shapes preserved and superseded. \(c\) Grandfather clause: v0.1c shapes accepted under) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 713.5 Td (policy flag in v0.1d readers.) Tj ET
+0.900 0.970 0.910 rg 54.0 631.5 504.0 73.5 re f
+0.130 0.550 0.280 rg 54.0 631.5 4.0 73.5 re f
+0.130 0.550 0.280 rg BT /F2 8 Tf 68.0 693.0 Td (RECOMMENDATION / TIP) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 677.0 Td (Recommendation: \(a\), with \(b\) available per-log by explicit owner action. Correction entries are themselves) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 663.5 Td (recording acts and belong in the log, not in a migration tool's silent rewrite. \(c\) reopens every seam the) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 650.0 Td (alpha closed, permanently.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 615.5 Td (Settling test. Migration round-trip vectors, stricter-shape report golden files per shape class in \24713, digest) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 601.0 Td (and chain change asserted, label packs untouched.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 580.5 Td (Owner gate. Companion M1 migration reader scope.) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 552.0 Td (12. Performance at recording scale is unmeasured) Tj ET
+0.750 0.790 0.840 rg 54.0 539.0 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 523.0 Td (Plain terms. Nobody knows how fast STREAM records or replays at serious scale: a hundred thousand) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 508.5 Td (entries, a million. The design has good locality properties, and the integrity fixes are each cheap, but) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 494.0 Td (cheap-per-entry is not a measurement. A recording system that cannot state its replay cost cannot promise) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 479.5 Td (archival verification.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 459.0 Td (Technical terms. Measured: wire census 3,721 bytes, 52 entries, 71 facts; parity adds 0 bytes; continuation) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 444.5 Td (locality bounds neighbourhood work; workshop cites form a matching, fan-in 1; contact-disconnected swaps) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 430.0 Td (preserved verdicts and end state 20/20 in narrow vectors. Unmeasured: throughput, memory at 100k/1M) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 415.5 Td (entries, Reader render latency, seal cadence cost, Rust parity, view computation, layer 3 scale \(alpha \24712\).) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 401.0 Td (Proposed budgets, not measurements: workshop 9,108 replay under 1s, 100k tier under 10s, peak memory) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 386.5 Td (under 512 MB at 100k, Reader first-render under 2s, seal overhead at 256-entry cadence under 5% of log) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 372.0 Td (bytes. Transitive reach is the one non-O\(1\) guard and needs its own benchmark case.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 351.5 Td (Recording impact. S3: recording works at measured sizes. The risk is operational \227 seal cadence, reach depth,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 337.0 Td (and end-state size at scale \227 and it gates any performance claim, not correctness.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 316.5 Td (Options. \(a\) Benchmark harness with budgets as CI warnings, then failures after owner confirms numbers) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 302.0 Td (from first measurements. \(b\) Budgets as hard gates immediately. \(c\) No budgets, measure when a consumer) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 287.5 Td (complains.) Tj ET
+0.900 0.970 0.910 rg 54.0 219.0 504.0 60.0 re f
+0.130 0.550 0.280 rg 54.0 219.0 4.0 60.0 re f
+0.130 0.550 0.280 rg BT /F2 8 Tf 68.0 267.0 Td (RECOMMENDATION / TIP) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 251.0 Td (Recommendation: \(a\). Budgets set before measurement may be wrong in either direction; their function is) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 237.5 Td (to force the harness and make regressions visible, then be revised from data.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 203.0 Td (Settling test. The harness itself: replay tiers, seal cost at stated cadence, Reader first-render, end-state) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 188.5 Td (size, transitive-reach case, on stated hardware.) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 168.0 Td (Owner gate. Companion P1 budget numbers after first measurements.) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 23 0 R >>
+endobj
+25 0 obj
+<< /Length 6819 >>
+stream
+0.45 0.50 0.58 rg BT /F1 8 Tf 54 752 Td (STREAM material recording report -- 2026-12-12) Tj ET
+0.75 0.79 0.84 rg 54 746 504 0.7 re f
+0.45 0.50 0.58 rg BT /F1 8.5 Tf 302 36 Td (12) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 720.0 Td (Appendix \227 reader and utilization issues excluded) Tj ET
+0.750 0.790 0.840 rg 54.0 707.0 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 691.0 Td (These are real and some are large, but they do not change whether an entry is accepted, what state it leaves,) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 676.5 Td (or what a log proves. They are excluded from the twelve by the materiality test, not dismissed.) Tj ET
+0.250 0.320 0.420 rg 54.0 647.5 504.0 18.5 re f
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 60.0 656.0 Td (Issue) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 258.7 656.0 Td (Why excluded) Tj ET
+1.000 1.000 1.000 rg BT /F2 8.5 Tf 457.3 656.0 Td (Standing) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 637.5 Td (View composition, hiding, algebra) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 637.5 Td (Views are computed, never written back) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 626.0 Td (\(d-085\)) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 637.5 Td (Parked, FND-016) Tj ET
+0.950 0.960 0.970 rg 54.0 587.5 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 607.5 Td (Trait set Q3) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 607.5 Td (Presentation of qualities, not recording) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 596.0 Td (semantics) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 607.5 Td (Freeze) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 577.5 Td (Partial-order, contact-history, differentiation,) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 566.0 Td (predominance views) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 577.5 Td (Reader sketches; contact edges explicit-only if) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 566.0 Td (shown) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 577.5 Td (Sketch-only, alpha \24711) Tj ET
+0.950 0.960 0.970 rg 54.0 527.5 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 547.5 Td (Reader labelling implementation) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 547.5 Td (Duties specified in alpha \24711; unimplemented) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 536.0 Td (duties mislead viewers, not the log) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 547.5 Td (Conformance suite 8) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 517.5 Td (Path-schema pilot) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 517.5 Td (Research method, not spec) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 517.5 Td (Held by owner) Tj ET
+0.950 0.960 0.970 rg 54.0 479.0 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 499.0 Td (Sector process models, stream-irl) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 499.0 Td (Application claims; need practitioner process) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 487.5 Td (first) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 499.0 Td (Parked) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 469.0 Td (Two-log juridical/process architecture) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 469.0 Td (Future architecture, KEX-Q002) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 469.0 Td (Parked) Tj ET
+0.950 0.960 0.970 rg 54.0 442.0 504.0 18.5 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 450.5 Td (Alternative monoids, extensions of the 128) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 450.5 Td (Future kernel shape, KEX-Q001) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 450.5 Td (Parked) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 432.0 Td (Fold distance, parallel causes, receptivity as) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 420.5 Td (kernel rules) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 432.0 Td (Undefined or parked; Reader sketches only) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 432.0 Td (Parked) Tj ET
+0.950 0.960 0.970 rg 54.0 382.0 504.0 30.0 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 402.0 Td (Verb naming affirmation, c117) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 402.0 Td (Names label acts; signatures and phase already) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 390.5 Td (settle behaviour) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 402.0 Td (Affirmation at end) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 372.0 Td (BL53 spreadsheet rows, 470 unreviewed) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 372.0 Td (Register review backlog, not recording) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 360.5 Td (semantics) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 372.0 Td (Open, unreviewed) Tj ET
+0.950 0.960 0.970 rg 54.0 333.5 504.0 18.5 re f
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 60.0 342.0 Td (Register id normalization) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 258.7 342.0 Td (Documentation hygiene, FND-098/FND-101) Tj ET
+0.130 0.150 0.180 rg BT /F1 8.5 Tf 457.3 342.0 Td (Owner approval) Tj ET
+0.900 0.940 0.990 rg 54.0 252.0 504.0 73.5 re f
+0.150 0.400 0.750 rg 54.0 252.0 4.0 73.5 re f
+0.150 0.400 0.750 rg BT /F2 8 Tf 68.0 313.5 Td (NOTE) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 297.5 Td (One boundary case deserves stating: Reader labelling duties sit in the appendix because the log is unaffected,) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 284.0 Td (but a Reader that sums reported quantities into owned balances undoes the frame fence for every human) Tj ET
+0.130 0.150 0.180 rg BT /F1 9.5 Tf 68.0 270.5 Td (consumer. Material to trust, not to recording; suite 8 tests it.) Tj ET
+0.250 0.320 0.420 rg BT /F2 15 Tf 54.0 228.0 Td (Recommended sequence) Tj ET
+0.750 0.790 0.840 rg 54.0 215.0 504.0 1.2 re f
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 199.0 Td (1. Proof first: reference kernel and \24714 vector suites \(issue 8\), promoting existing probes; every failure is a) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 184.5 Td (spec finding. 2. Completeness: witness profile and cadence decision \(issue 3\), with parity scope settled beside) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 170.0 Td (it \(issue 2\). 3. Identity: case folding mechanism \(issue 5\), canonical spelling confirmation \(issue 4\),) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 155.5 Td (outside-identity profile \(issue 10\). 4. Authority completion: d-093 reversal \(issue 7\), deference standing) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 141.0 Td (renamed or implemented \(issue 1\). 5. Continuity: migration report goldens \(issue 11\), layer 3 generation and) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 126.5 Td (replay \(issue 9\). 6. Foundations and scale: P12 then genesis unit \(issue 6\), benchmark harness and budgets) Tj ET
+0.130 0.150 0.180 rg BT /F1 10 Tf 54.0 112.0 Td (\(issue 12\), naming affirmation at the end as already directed.) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 27 /MediaBox [0 0 612 792] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 25 0 R >>
+endobj
+27 0 obj
+<< /Type /Pages /Kids [4 0 R 6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R] /Count 12 >>
+endobj
+28 0 obj
+<< /Type /Catalog /Pages 27 0 R >>
+endobj
+xref
+0 29
+0000000000 65535 f 
+0000000009 00000 n 
+0000000106 00000 n 
+0000000208 00000 n 
+0000002550 00000 n 
+0000002683 00000 n 
+0000005927 00000 n 
+0000006060 00000 n 
+0000014520 00000 n 
+0000014653 00000 n 
+0000021016 00000 n 
+0000021150 00000 n 
+0000027115 00000 n 
+0000027250 00000 n 
+0000033000 00000 n 
+0000033135 00000 n 
+0000038886 00000 n 
+0000039021 00000 n 
+0000044593 00000 n 
+0000044728 00000 n 
+0000050574 00000 n 
+0000050709 00000 n 
+0000056477 00000 n 
+0000056612 00000 n 
+0000061448 00000 n 
+0000061583 00000 n 
+0000068455 00000 n 
+0000068590 00000 n 
+0000068724 00000 n 
+trailer
+<< /Size 29 /Root 28 0 R >>
+startxref
+68775
+%%EOF
