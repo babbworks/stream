@@ -27,4 +27,9 @@ for the other registers. Its **Overlap and refresh** sheet identifies copied or
 derived material, the authoritative source, and refresh limitations. Its phase
 and move projections are not live links: regenerate and verify them when the
 initialization ledger changes. Source document links and IDs are references,
-not automatic synchronization of decisions or status.
+not automatic synchronization of decisions or status. Its question and finding
+IDs were renamed on 2026-12-12 to resolve d-088 short-id collisions with
+`stream-init-ledger`: `Q01`–`Q14` → `OU-Q01`–`OU-Q14`, `F01`–`F21` →
+`OU-F01`–`OU-F21`, and choice IDs likewise (`Q01-O01` → `OU-Q01-O01`).
+References in this workbook and in `stream-test-results` use the new labels;
+`stream-init-ledger` IDs are unchanged.
