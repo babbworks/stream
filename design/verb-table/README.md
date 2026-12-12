@@ -9,11 +9,12 @@ multi-stage analysis and improvement of the spec completes. This
 folder is where that table is worked on until affirmation.
 
 Regenerate: `python3 design/verb-table/signatures_batch1.py`,
-`python3 design/verb-table/signatures_batch2.py`, then
+`python3 design/verb-table/signatures_batch2.py`,
+`python3 design/verb-table/signatures_batch3.py`, then
 `python3 design/verb-table/build_verb_table.py` (stdlib only; batches
 replay constructed logs through the native kernel and write
-`signatures-batch{1,2}.csv`; build reads atlas occupancy/continuation/
-refusal data, focus-verb-map positions and batches 1-2, writes
+`signatures-batch{1,2,3}.csv`; build reads atlas occupancy/continuation/
+refusal data, focus-verb-map positions and batches 1-3, writes
 `verb-table-draft.csv`).
 
 ## Address
@@ -41,18 +42,19 @@ status`
   `attempt1_open_attempt2_labelled` 41, `both_unlabelled` 1 (c=117).
 - `proposed_v1_name`: attempt 2 as draft base (stronger proposal);
   empty at c=117. A draft base is not a decision per row.
-- `signature_*`: defined-proposed for batches 1-2 c 0–63 (below),
-  **undefined for c 64–127.** No role is forbidden by any evidence:
+- `signature_*`: defined-proposed for batches 1-3 c 0–95 (below),
+  **undefined for c 96–127.** Reported positions also require
+  the `src` extra (source principal), recorded in evidence. No role is forbidden by any evidence:
   all four roles encode for every relation.
-- `phase_behaviour`: probed per position for batches 1-2; general phase
+- `phase_behaviour`: probed per position for batches 1-3; general phase
   rule per d-054 elsewhere, per-verb restrictions undefined.
 - `continuation_neighbours`: lawful continuations from the atlas
   continuation graph (768 edges; degree 4 or 8 by M bit).
 - `refusal_codes`: first refusal code per phase under the atlas
   naive template sweep, deduplicated. This charts pipeline masking,
   **not** reachability; targeted probes are staged (FND-002).
-- `example`: replayed example for batches 1-2 c 0–63; **undefined
-  for c 64–127.**
+- `example`: replayed example for batches 1-3 c 0–95; **undefined
+  for c 96–127.**
 - `status`: `named` 39 (attempt 1 named and attempts agree),
   `proposed` 51, `contested` 37 (attempts disagree), `open` 1
   (c=117).
@@ -126,6 +128,48 @@ in `signatures-batch2.csv`, replayed by `signatures_batch2.py`.
   sample absent o accepted (FND-047).
 - Names: agree 4, disagree 17, attempt1-open 11. Attempt 2 retained
   draft base, contested stays contested (FND-049).
+
+## Stem batch 3 (2026-12-12, c 64–95)
+
+Stems ENROLMENT (`in`), NOTATION (`is`), SHARING (`may`), MESSAGE
+(`to`) at F=1 reported, S=0 record class: every relation × M × O ×
+D, the complete reported record-class cube. F is derived
+(v0.1c §13.2, d-040): F=1 iff the `src` extra is present. Examples
+name alice as source and owner as recorder, so source and recorder
+differ. Per-row evidence and name judgement in
+`signatures-batch3.csv`, replayed by `signatures_batch3.py`.
+
+- Signatures defined-proposed 32/32 (96/128 cumulative), undefined
+  32. Roles as batch 1 by relation, subject reported, plus `src`
+  extra required on every position: absent src refused 701 in all
+  four relations, src on an enacted position refused 500, src
+  equal to recorder accepted, src born as a new principal accepted
+  (FND-052). Signature required is still semantic where the kernel
+  is permissive (FND-036); `src` is the exception, kernel-enforced.
+- Examples replayed 32/32: instant accepted 24, refused 8 — the
+  M=1 D=1 positions c 81, 83, 85, 87, 89, 91, 93, 95, same
+  unreachable shape as batches 1-2 (FND-037). Phase pattern
+  identical: M=1 begin pending, end citing it refused 603; D=1
+  sample marks cited item undone; cross-frame undo refused 601
+  both ways (reported undo of enacted, enacted undo of reported).
+- Observation partition separation measured: reported `is`/`in`
+  write obs register/members only; unfunded reported `to` accepted
+  with obs balances −500/+500 and auth unchanged — no balance
+  guard, as agreed (FND-001, FND-054). A `records` link turns a
+  reported posting into an enacted one posting in auth.
+- Fence leaks measured: a reported `may` grant is appended live to
+  the global grants list with no partition field, and a reported
+  pending `to` reserve is global — reserving 995 against a funded
+  book makes a later enacted posting of 10 refused 703. Reported
+  authority and reported reserves therefore reach authoritative
+  state even though obs books/register/members do not (FND-051).
+  Whether that is intended or a defect is an owner disposition;
+  the observation fence as agreed covers balances and labelling,
+  not yet grants or reserves.
+- Names: agree 19, disagree 0, attempt1-open 13 — the most settled
+  cube so far. Attempt 2 retained draft base, no row contested
+  (FND-053).
+
 
 ## Way forward
 

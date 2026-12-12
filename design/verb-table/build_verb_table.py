@@ -12,9 +12,9 @@ Sources (all already on main, nothing invented here):
   code per c x phase under the naive template sweep. This charts
   pipeline masking, NOT reachability; see README caveat.
 
-Stem batches 1-2 (c 0-63, signatures-batch{1,2}.csv, regenerated
-by signatures_batch{1,2}.py with replayed examples) define proposed
-signatures, phase behaviour and examples for the first eight stems.
+Stem batches 1-3 (c 0-95, signatures-batch{1,2,3}.csv, regenerated
+by signatures_batch{1,2,3}.py with replayed examples) define proposed
+signatures, phase behaviour and examples for the first twelve stems.
 All other positions say "undefined" honestly.
 """
 import csv
@@ -51,7 +51,7 @@ def main():
         if code:
             refusal[int(r["c"])].add(code)
     batch1 = {}
-    for n in (1, 2):
+    for n in (1, 2, 3):
         batch_path = Path(__file__).parent / f"signatures-batch{n}.csv"
         if batch_path.exists():
             batch1.update({int(r["c"]): r for r in read_csv(
