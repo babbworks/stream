@@ -34,7 +34,8 @@ REQUIRED_FIELDS = [
     "state_growth", "reader_cost", "latency_class", "who_pays", "benefit",
     "failure_if_omitted", "settling_test", "falsifier", "reversibility",
     "migration", "owner_gate", "owner_decision", "status", "evidence_type",
-    "evidence_links", "remine_note",
+    "evidence_links", "remine_note", "earlier_principle",
+    "existing_adjustment", "additional_element_necessity", "removal_condition",
 ]
 EXPECTED_VERDICTS = {"fused": 9, "fuse": 14, "fuse-test": 14, "park": 9, "guardrail": 6}
 
@@ -114,8 +115,8 @@ def validate(rows: list[dict[str, str]]) -> list[str]:
         errors.append("SYN-C006 row missing")
     else:
         exact = {
-            "status": "candidate-not-adopted-owner-decision-pending",
-            "owner_decision": "pending",
+            "status": "candidate-not-adopted-owner-looks-good",
+            "owner_decision": "candidate-approved-in-dialogue-2026-12-12",
             "author_steps_per_act": "0 per act",
             "wire_bytes": "0",
         }
