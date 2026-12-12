@@ -152,7 +152,7 @@ and section it came from, so any one-liner can be audited against its source pro
 | `comparison_doc` | Document(s) where the source is compared. |
 | `notes` | Verification state, local copies, caveats. |
 
-### `observations.csv` — one row per specific observation (76 rows at backfill)
+### `observations.csv` — one row per specific observation (76 rows at backfill, 86 with Macauley-Mortveit full read)
 
 | Column | Meaning |
 |---|---|
@@ -176,7 +176,7 @@ limits, nonmonotonic items, T1–T5 dispositions, unreviewed-branch pointer; ori
 M1–M10 (plus the open/amusing sub-items inside M4, M5, M6 as their own rows),
 E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by item.
 
-### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending + 2 PR #41 extraction rows = 25)
+### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending + 2 PR #41 extraction rows + 1 Macauley-Mortveit row = 26)
 
 | Column | Meaning |
 |---|---|
@@ -197,7 +197,7 @@ E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by 
 | `next_step` | The concrete next action when triaged. |
 | `notes` | Deduplication, scope, and standing notes. |
 
-Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison. On 2026-12-12 EXT-WORK-018 was dispositioned done by review/extraction and EXT-WORK-024/025 were added parked from PR #41, giving **22 parked, 0 queued, 0 active, 2 done, 1 set_aside** (25 total).
+Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison. On 2026-12-12 EXT-WORK-018 was dispositioned done by review/extraction and EXT-WORK-024/025 were added parked from PR #41, giving **22 parked, 0 queued, 0 active, 2 done, 1 set_aside** (25 total). On 2026-12-12 Macauley & Mortveit (EXT-SRC-003) was read in full via arXiv:0909.1723, adding EXT-OBS-093–102 and parked EXT-WORK-027, giving **23 parked, 0 queued, 0 active, 2 done, 1 set_aside** (26 total; observation IDs start at 093 to avoid the parallel Aaronson-Watrous ingest).
 Nothing backfilled is queued or active, because the owner has not queued it — parked
 is the honest state for "not yet, but do not lose it." The done row is polycursion
 T4 (changing a link alters later possibilities — already decided spec behaviour,

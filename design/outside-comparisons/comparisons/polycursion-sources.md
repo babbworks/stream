@@ -1,5 +1,7 @@
 # Outside comparison — polycursion sources (five sources + note)
 
+
+> **Update 2026-12-12:** source 2, Macauley & Mortveit, has since been read in full via arXiv:0909.1723 (published PDF unreachable). See `macauley-mortveit-update-sequence-stability.md`; EXT-SRC-003 is now `read_in_full`. The mapped-from-note text below is preserved as the original pass.
 **Date:** 2026-12-11. **Logged by:** the owner, saved verbatim at
 `polycursion-note-2026-12-11.md` in this folder.
 **Baselines:** the master overview set in `../README.md` (master-overview baseline section) (v0.1c spec,
