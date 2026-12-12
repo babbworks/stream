@@ -26,17 +26,18 @@ Insights tagged confirmed resonance / open question / amusing only,
 divergence/break stated where analogy does not carry. Registration is
 not adoption.
 **Postures:** Posture A by default; Posture B candidates marked DC with
-guardrails. Process note: this ingestion developed draft guidance for
+guardrails. Process note: this ingestion developed guidance for
 philosophical/historical material,
-`philosophical-ingestion-guidance-draft.md` beside this file, proposal
-only, owner decision pending.
+`philosophical-ingestion-guidance-draft.md` beside this file, adopted
+by the owner on 2026-12-12 (EXT-WORK-036) and incorporated in concise
+form into `AGENTS.md`.
 
 ---
 
 ## 1. Source criticism — layers before concepts
 
 This book is not Anaxagoras. It is a 1949 reconstruction, and the
-comparison keeps four layers distinct (guidance draft §1):
+comparison keeps four layers distinct (adopted guidance §1):
 
 - **Fragment:** Anaxagoras' surviving words, mostly quoted by
   Simplicius — everything together at first, unlimited in number and
@@ -266,8 +267,9 @@ plants too have nous in Cleve's reading.
    mixture/differentiation language, for initialization material.
    Settles by owner adopt/adapt/set aside. Compare-as-is.
 3. **Philosophical ingestion guidance adoption (process).** Owner
-   decision on guidance draft options §9. Settles by decision recorded;
-   adoption edits register README/template only through owner gate.
+   decision on guidance options §9. **Adopted by the owner 2026-12-12**
+   (EXT-WORK-036 done): concise protocol in `AGENTS.md`, register
+   README/RESEARCH-METHOD pointers, template source-layers section.
    Compare-as-is, process layer organizational.
 4. **Modern Anaxagoras check.** Bibliographic comparison of Cleve
    headline theses against a modern reference edition/encyclopedia,
@@ -280,11 +282,11 @@ plants too have nous in Cleve's reading.
 |---|---|---|---|---|
 | PATH-EXT-002 — kernel formation | Does Anaxagorean genesis illuminate STREAM genesis? | semantic | Contact C1/C3, breaks 1/6 | Framing distinctions; no spec result |
 | PATH-EXT-003 — combination mechanics | Do moirai/mereiai map to quantities/books/continuations? | combinatorial_mathematical; semantic | C5–C7 structural, C4/C6 breaks | Candidate view DC1; no kernel change |
-| PATH-EXT-004 — ingestion process | What process does philosophical material need? | organizational | Guidance draft produced | Proposal only; adoption owner decision |
+| PATH-EXT-004 — ingestion process | What process does philosophical material need? | organizational | Guidance produced and adopted 2026-12-12 (EXT-WORK-036) | Adopted process guidance; no spec result |
 
 Starting conditions: source given by owner; STREAM baseline spec-
 required at `000d885`; Cleve reconstruction unknown standing until
-layered; analogy discipline construction choice in guidance draft.
+layered; analogy discipline construction choice in adopted guidance.
 Evidence tags: source inspection (Cleve, layered), normative spec rule
 (v0.1c), organizational interpretation, hypothesis/open question.
 No replay/test observation claimed.
@@ -304,4 +306,5 @@ No replay/test observation claimed.
 
 *Standing restated: research comparison / inspiration only. Nothing
 here changes spec, kernel, or Reader. DC1 is a proposal for owner
-disposition; guidance draft is proposal only.*
+disposition; the ingestion guidance was adopted by the owner on
+2026-12-12 (EXT-WORK-036) as process guidance only.*

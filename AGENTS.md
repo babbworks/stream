@@ -107,6 +107,61 @@ spec change flows directly from a comparison.
   forms as explicit references to marked elements, and register rows are not
   marked elements (see `design/MARKING.md`).
 
+### Philosophical, historical and conceptual material
+
+Adopted by the owner on 2026-12-12 (EXT-WORK-036), supplementing — not
+replacing — the protocol above and the two postures. Full guidance:
+[`design/outside-comparisons/comparisons/philosophical-ingestion-guidance-draft.md`](design/outside-comparisons/comparisons/philosophical-ingestion-guidance-draft.md)
+(filename retained from its draft stage). For philosophical, historical
+or other layered conceptual material:
+
+- **Type every load-bearing claim by source layer** before any Stream
+  mapping: `fragment`, `doxography`, `reconstruction`, `interpretation`,
+  or `editorial` (edition, translation, OCR). An observation must not
+  state a stronger claim than its layer supports; where layers conflict,
+  record the conflict rather than silently picking a winner, and note
+  the transmitter chain for fragments where the source gives it.
+- **Keep a term glossary with translation variance:** original term,
+  chosen and rejected translations, the work the term does in its
+  system, the nearest Stream term if any, and the explicit non-identity.
+  Never map an imported term onto a Stream term by name alone.
+- **Classify analogy before tagging it:** structural contact (same
+  relation pattern, statable without either vocabulary) may be
+  `confirmed_resonance` or `open_question`; verbal resemblance is
+  `amusing_only` unless structurally restated; inversion on a named
+  axis is `divergence_break`. Test: delete both vocabularies and state
+  the relation in plain words — if nothing survives, it was verbal.
+- **Philosophy cannot settle a mathematical or spec question.** It may
+  supply candidate distinctions, name a design axis, suggest a view or
+  derived quantity, or expose an unstated assumption. Every Posture B
+  candidate from such material carries a settling test in Stream terms
+  (vector, probe, lab or scenario) that does not depend on the
+  philosophy being true; without one it stays inspiration. Name Stream
+  stipulations as stipulations where the source leaves a point
+  qualitative.
+- **Kernel-formation and combination sources** are asked, in order:
+  principle elements (finite/infinite, divisible/atomic, qualitative/
+  quantitative); initial condition (state, act or stipulation); what
+  orders or differentiates, inside or outside the system; combination
+  and its inverse; how identity/appearance arises; what is conserved,
+  created, or refused. Each answer gets a layer tag on the source side
+  and a spec citation on the Stream side; unanswered is recorded.
+- **Copyright, editions and OCR:** record edition, publisher, year,
+  digitisation source/identifier, file hash and licence state on the
+  source row. Copyrighted texts are not committed and not reproduced
+  beyond short attributed quotation. OCR texts carry the caveat;
+  original-script, formulas, footnotes and indexes are unreliable until
+  verified, and OCR output is never quoted as the author's words
+  unchecked.
+- **Check modern standing** where feasible: where the source is
+  mainstream, idiosyncratic, or superseded. Bibliographic only; it does
+  not silently override the supplied source.
+- **Register practice:** observations carry layer tags where the claim
+  depends on them; suggested work defaults parked, names its settling
+  test or is an owner framing note, and is deduplicated against
+  existing rows. The owner gate and Posture A/B guardrails above apply
+  unchanged.
+
 ## Rules
 
 - Only the owner changes a version or a state.
