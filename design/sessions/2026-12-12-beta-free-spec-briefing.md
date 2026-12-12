@@ -70,11 +70,18 @@ scaffolding, bit efficiency, and computational integrity — especially
 two-byte transmissions (opener/header + signifier altering a record's
 state). Compute speed open.
 
-## Free-spec / revised alpha direction (dialogue, not adopted)
+## Spec categories (owner definition, 2026-12-12)
+
+- **free-spec**: any proposed spec departing in part or whole from the
+  generative unfolding 128. Beta-two is the exemplar.
+- **gen-spec**: variants faithful to v0.1c intentions and geometry,
+  generative unfolding retained. Alpha, beta-one, and the fusion below.
+
+## Gen-spec fusion / revised alpha direction (dialogue, not adopted)
 
 High-priority elements flagged by owner for the coming unified spec;
 tracked as KEX-Q003–KEX-Q006 with note
-`design/kernel-explorations/notes/free-spec-fusion.md`:
+`design/kernel-explorations/notes/gen-spec-fusion.md`:
 
 - Alpha substrate retained: computed address
   `c = 64F+32S+16M+8O+2R+D`, phase outside c (sample 00 gauge reading,
