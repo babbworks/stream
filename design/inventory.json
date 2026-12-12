@@ -10,7 +10,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "4b10945c4fd370f73687663f81516825c1aee897585e34e4eea9b5fa5191a6e0",
+      "sha256": "5529466d82aacc93637c4da8a1c57bc8171524d6cd472305500f771fe50030d2",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -13636,6 +13636,34 @@
     {
       "path": "spec/versions/v0.1d-alpha.md",
       "sha256": "862c0e434b8caf76e14bac7ed3536fb881eb30c78543ee88260b226212412f06",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "spec/versions/v0.1d-beta-one-companion.md",
+      "sha256": "bace512cf54e4c88e860399744c7ebc6b070628c756e187d2a4a1ccf798cd45e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "spec/versions/v0.1d-beta-one.md",
+      "sha256": "9c83f053b7720a526770f1d8d5048e53e0afc6d5e739170c47416fc8d7d05c08",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "spec/versions/v0.1d-beta-two-companion.md",
+      "sha256": "8d101148f633b006d7fd7f431430912ea72b65b4f7ef8d3e716abd3b3fcb3dac",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "spec/versions/v0.1d-beta-two.md",
+      "sha256": "e80f9fa81771fccde9dc69b4818159d0af12d746f0642d4ca57891393a4956eb",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
