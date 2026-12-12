@@ -49,6 +49,7 @@ standing it actually has:
 | `questions.csv` | One row per question (`KEX-QNNN`): title, who posed it and when, layer, standing, invariants at stake, settling test, related register/decision/lab references |
 | `options.csv` | One row per candidate answer or treatment (`KEX-ONNN`): the option, its posture, change scale, reversibility, and what would settle it |
 | `question-template.md` | Template for writing a question up in prose when a CSV row is not enough |
+| `notes/` | Dated prose design notes writing questions up in readable form; the CSV rows remain the register record |
 
 Cite rows by bare id (`KEX-Q001`). Do not prefix them with `@` or write them
 as Markdown anchor links: concordance treats those forms as explicit
@@ -129,4 +130,6 @@ inspiration, and is recorded as such.
   assistance first).
 
 Both posed by the owner 2026-12-12, both `parked` on creation: recorded with
-options and settling tests, not queued, not decided.
+options and settling tests, not queued, not decided. Prose write-up:
+[Beyond the Verb Table: Extensions of the 128 and the Two-Log
+Question](notes/2026-12-12-beyond-the-verb-table.md) (2026-12-12).
