@@ -1,0 +1,24 @@
+operation_id,operation,actor_standing,checks,effect,refusals_warnings,evidence,gap,findings
+AUTH-01,root standing,GENESIS roots,root in roots tuple,bypass most holds checks; members of log,705 where root-only or non-root path fails,spec 13.7 13.10,,
+AUTH-02,record to log,recorder,root or live record grant over log; under pin cleared for guard rights,entry may be written,709,kernel _guard_rights,context branch skips guard rights,FND-054
+AUTH-03,record for actor,recorder for actor,rec equals actor or live record grant over actor,"actor is authority subject, recorder is writer",706,kernel _guard_rights,reach members not checked,FND-051
+AUTH-04,own subject/boundary/book,actor owner,owner equals actor or actor in root tuple owner,holds returns ok without grant,705 if neither owner nor grant,kernel _holds _owns,ownership transfer absent,FND-050
+AUTH-05,join boundary,actor over boundary o,committed in D0 root/owner or grant action c over boundary,membership add if other guards pass,702 705,kernel in guard; signatures,702 scope divergence,FND-046
+AUTH-06,grant by root/owner,granter over o,root or owns over; parent None,append grant holder/actions/limit/uses/valid/delegated,705 707 412,spec 13.7; kernel may apply,reach not stored,FND-051
+AUTH-07,re-grant,granter holding grant over o,live grant covers actions/limit; grant action required; uses and validity within parent,append child grant parent=used grant; parent uses carved at creation for may,705 707,atlas authority chains,multiple grant selection order creation order,FND-024
+AUTH-08,revoke grant,granter owner root,may D1 undo cites live grant establishment,grant live=False; descendants fail parent-live check,601 602 705,kernel may undo,revoked amend 601; resurrection only exhausted not revoked,FND-023
+AUTH-09,amend narrow,granter holder owner root,actions subset limit within uses not greater,mutate grant terms; children clipped effectively,601 705,spec 6.1; atlas amend,valid window cannot narrow by amend,FND-023
+AUTH-10,amend widen,amender holds wider rights over o; not holder unless root,holds clip=False actions/limit; third party big grant can widen,mutate grant terms; exhausted grant can resurrect,601 707,atlas amend 24 probes,intended amend authority disposition,FND-023
+AUTH-11,validity window,grant holder acts,non-empty valid needs anchor clock; from <= time <= until inclusive; parent live,"grant live or dead derived, no state mutation",705 surface; 610 pinned under root shape,atlas validity 10 probes,anchor reversal reactivates,FND-025
+AUTH-12,uses exhaustion,grant holder acts,uses nonzero to be live; consumption by act shape,decrement used grant; re-grant subtracts child uses at grant,705 707,atlas uses 10 probes,begin/sample double charge; record-over-log never consumed; uses0 dead,FND-024
+AUTH-13,reach,holder direct members transitive in spec,reach extra default holder,spec covers named reach class,705 if not covered,spec 7 13.7 d-055,native kernel does not store/check reach,FND-051
+AUTH-14,deference,actor above delegate in delegated area,authority by another route; policy warn/reason/acknowledge,accepted with warnings 950/951/952 in kernel,warnings only,spec 6.2; kernel _deference,acknowledge pending lifecycle absent kernel,FND-055
+AUTH-15,anchor time,root or anchor grant holder,live anchor grant; advance within limit; monotonic,clock set; grant uses decrement,203 705 715,spec 6; kernel bookkeeping,no-anchor validity interaction,FND-025
+AUTH-16,reverse anchor,root or granter of anchor grant,live anchor; mu only; maker under grant excluded,anchor undone; clock rewind; Reader unsupported,600 601 602 705,spec 6 d-092,bind/pin reversal open,
+AUTH-17,bind pack,root or bind grant holder,holds bind over log,append pack,705,spec 2.3.1,pack content state Reader side,FND-050
+AUTH-18,peer pin,root or record grant holder,holds record over log,append peer,705,spec 2.3.1,multi-journal evidence unbuilt,FND-033
+AUTH-19,declare issuer,root,known book,add/discard issuer set,400 705,spec d-090,counter-declaration only,
+AUTH-20,retire item,target actor root subject owner,live pending/inprogress same c subject,target retired; reserve released pending to,600 601 602 705,kernel retire,retire phase/M shapes beyond probes,
+AUTH-21,pull reverse transfer,owner of debited book or pull grant,root/owner or holds pull amount/unit over destination book,inverse posting; target undone,703 705,kernel to undo,crash missing k/m settle shapes,FND-021
+AUTH-22,under pin,actor holder of named grant,under cites live may grant held by actor,authority selection pinned; uses consumed,610,kernel evidence under,expired pinned root reads 610 not 705 shape,FND-024
+AUTH-23,acknowledge,party to cited entry,actor equals target actor or holds over s/o; not already acknowledged,used marker; fact effect,610 611,kernel acknowledges,deference acknowledgement pending separate,FND-055

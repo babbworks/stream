@@ -1,0 +1,25 @@
+invariant_id,invariant,scope,basis,evidence,status,gap,findings
+INV-01,identity equality is birth path; labels never decide identity,identities,spec law,spec 3.1 13.1 14,held-by-construction,,
+INV-02,Register numbering deterministic; refused births consume indices; late birth keeps index/kind,register,spec rule,spec 3.2 13.3 P9 P14,held-by-construction,pack/back-reference edge cases in wire vectors,
+INV-03,stored F/S/O equal derived F/S/O or 500; subject absent 501,derivation,spec/kernel,spec 5 13.2; atlas census 64/64,measured,unknown-bit policy accept-unresolved marking Reader side,FND-006 FND-048
+INV-04,continuation changes only D/O/M and M only pending to committed; 768 pairs local islands,continuation,law,spec 13.5; atlas batch1,measured,phase extension of symmetry/continuation not mapped,FND-009 FND-026
+INV-05,end cites live begin same c; sample gauge posts nothing; instant pairs with nothing,phase,spec rule,spec 7 d-054; FND-013,partly-measured,pending begin end 603 and D1 sample undo anomaly,FND-037
+INV-06,compound entry atomic; facts see prior facts; each to balances itself,compound,spec rule,spec 4; kernel submit deepcopy,held-by-construction,kernel item state last fact only,FND-053
+INV-07,batch mode0 atomic at close; mode1 independent; no nesting or seal crossing,batch,spec rule,spec 2.7; kernel _batch,held-by-construction,batch refusal coupling probes staged,FND-029
+INV-08,resource in one place; nothing same boundary twice,membership,spec law d-056,spec 7 13.4; signatures batch2,divergent-measured,702 narrow; same-boundary repeat accepted,FND-046
+INV-09,one value per property; withdraw leaves None key,property,spec law/kernel,spec 13.4; kernel reg,measured-shape,withdrawn versus absent teaching,FND-022
+INV-10,quantity legs sum zero per partition/unit including outside; reserved >=0 in sweep,quantity,law,spec 13.4; atlas 21 steps,measured,reported pending reserve partition interaction,FND-017 FND-052
+INV-11,auth balance not below zero except outside/issuer; available subtracts reserved,quantity guard,spec/kernel,spec 13.6; kernel 703,measured,obs partition deliberately unguarded,FND-001
+INV-12,obs reported partition never summed into owned balances in views,quantity view,owner-agreed fence,FND-001 dataset README,staged,Reader design confirmation,FND-001
+INV-13,grant never exceeds outlasts or out-uses granter at creation/re-grant,authority,spec law,spec 13.4 13.7; atlas chains 45/45,measured-creation,amend path bypass shapes,FND-023
+INV-14,effective grant actions intersection and limit min along parent chain; mixed units cover nothing,authority,kernel model,kernel _effective _min; spec 6.0,measured,effective truncation dead site shadowed by 708,FND-022
+INV-15,grant live only if live flag uses nonzero validity window contains anchor clock and parent live,authority,kernel model,kernel _grant_live; atlas validity/uses,measured,uses consumption lattice disposition,FND-024 FND-025
+INV-16,children clipped to parent current rights; parent widening restores stated room,authority amend,spec rule,spec 6.1; atlas amend probes,partly-measured,third-party widen and ignored fields,FND-023
+INV-17,anchor clock monotonic; grant advance limit; reversal rewinds and Reader marks unsupported,time,spec rule,spec 6 d-092; dataset Reader study,measured,bind/pin reversal d-093 open,FND-025
+INV-18,context only current segment; refused context takes number and dependents refuse 123,context,spec rule,spec 2.7.1,spec-only-in-map,native kernel context authority/state vectors,FND-054
+INV-19,seal and chain hashes bind segment bytes and previous chain,framing,wire rule,spec 2.8; wire fuzz,measured-wire,state hash/end-state canonical schema not affirmed,FND-050
+INV-20,evidence records/actuates/acknowledges once-only markers,evidence,kernel,kernel used set; spec 13.5,held-by-construction,anticipates/realises repeatability,FND-050
+INV-21,views computed never written back; labels change reading only,views,spec rule,spec 14 d-085,held-by-design,composition/hiding undefined,FND-016
+INV-22,refusal decided once at position; anchor reversal marks unsupported not retroactive refusal,verdicts,spec rule,spec 6 13.9,held-by-design,diagnostics persistence,FND-055
+INV-23,deference warnings 950-952 never refuse; acknowledge level keeps act pending in spec,authority process,spec rule,spec 6.2 d-075; kernel _deference,divergent-implementation,"native kernel warns only, no pending acknowledgement state",FND-055
+INV-24,replay tier-B contact-disconnected adjacent swaps preserve verdicts/end state on 52-vector corpus,replay,measured,atlas batch3 20/20,measured-narrow,generated corpus gaps before computed view claim,FND-028 FND-029
