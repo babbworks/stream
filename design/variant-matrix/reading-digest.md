@@ -65,8 +65,9 @@ Each entry: **status**, **settles**, **leaves open**, **bears on** (a matrix row
 ## c. Findings (evidence layer)
 
 ### `design/registers/findings.csv`
-- **Status:** read_in_full: 117 rows on this branch; 111 on main. FND-112 to FND-117 are
-  mine and are matrix-related.
+- **Status:** read_in_full: 111 rows on main. This branch adds one row, FND-112 (two citation
+  slips in beta-one). Framing, dialogue state and parked candidates are kept in the matrix,
+  not in the register.
 - **Settles (evidence, all measured against the v0.1c kernel unless the row says otherwise):**
   - Core: 768 edges, 128 self-loops, 32 components of 4, 15,616 unreachable ordered pairs
     (FND-009); regular 8-map monoid with 16 orbits (FND-018); symmetry identity-only
@@ -278,8 +279,9 @@ Each entry: **status**, **settles**, **leaves open**, **bears on** (a matrix row
     tag-and-filter, records promotion, conservation per unit per stratum, seals as prefix
     integrity, genesis with no defaults, sample-distinct phase, two-axis lifecycle,
     append-only, parked-is-first-class, no-utility guardrail, fragmentation as structure.
-  - **New in the kernel:** fourteen operations (§6.1); initiation, purpose, horizon (five
-    kinds), pace (§5, §9); three strata with `PROMOTE` the only crossing (§10); ten typed
+  - **What beta-two is built on:** purpose, horizon and pace (horizon kinds instant, bounded,
+    standing, generational, parked; §3, §9.3). Relative to alpha it adds: fourteen operations
+    (§6.1); initiation and spawning (§5); three strata with `PROMOTE` the only crossing (§10); ten typed
     absence kinds as first-class gap objects (§10.5); explicit causal parents and contacts
     (§11); content-addressed birth ids (§4.1); canonical-or-refused encoding (§15.1); semantic
     refusal families (§8.2).
@@ -387,11 +389,9 @@ Each entry: **status**, **settles**, **leaves open**, **bears on** (a matrix row
   lists branches whose deletion was paused: `lab/launch-vectors-muse`,
   `research/stream-organization-unfolding`, `research/stream-logic-verification`,
   `lab/evidence-contracts`.
-- **Disagrees with the handover:** the handover says remote branches are "main + those three
-  only". On 2026-12-12 `git branch -r` shows about 14, including those four paused deletions,
-  `lab/assemble-study`, `docs/bundy-round14-reader-time`, `docs/compact-header-labs`,
-  `codex/reader-entry-creation-and-research-map`, and two `claude/*` branches; `origin/HEAD`
-  points at `claude/stream-logging-handover-5juejo`, not main. Recorded, not resolved.
+- **Branch state:** at the time of reading, `git branch -r` listed about 14 remote branches.
+  After `git fetch --all --prune` later the same day, the remote is `main`, the three Dec 11
+  branches and this branch, which matches the handover. A parallel session deleted the rest.
 
 ## g. Your own words (read after the specs, as directed)
 
