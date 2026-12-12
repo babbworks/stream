@@ -10,11 +10,12 @@ folder is where that table is worked on until affirmation.
 
 Regenerate: `python3 design/verb-table/signatures_batch1.py`,
 `python3 design/verb-table/signatures_batch2.py`,
-`python3 design/verb-table/signatures_batch3.py`, then
+`python3 design/verb-table/signatures_batch3.py`,
+`python3 design/verb-table/signatures_batch4.py`, then
 `python3 design/verb-table/build_verb_table.py` (stdlib only; batches
 replay constructed logs through the native kernel and write
-`signatures-batch{1,2,3}.csv`; build reads atlas occupancy/continuation/
-refusal data, focus-verb-map positions and batches 1-3, writes
+`signatures-batch{1,2,3,4}.csv`; build reads atlas occupancy/continuation/
+refusal data, focus-verb-map positions and batches 1-4, writes
 `verb-table-draft.csv`).
 
 ## Address
@@ -42,19 +43,18 @@ status`
   `attempt1_open_attempt2_labelled` 41, `both_unlabelled` 1 (c=117).
 - `proposed_v1_name`: attempt 2 as draft base (stronger proposal);
   empty at c=117. A draft base is not a decision per row.
-- `signature_*`: defined-proposed for batches 1-3 c 0–95 (below),
-  **undefined for c 96–127.** Reported positions also require
+- `signature_*`: defined-proposed for batches 1-4 c 0–127 (below),
+  **128/128, none undefined.** Reported positions also require
   the `src` extra (source principal), recorded in evidence. No role is forbidden by any evidence:
   all four roles encode for every relation.
-- `phase_behaviour`: probed per position for batches 1-3; general phase
-  rule per d-054 elsewhere, per-verb restrictions undefined.
+- `phase_behaviour`: probed per position for batches 1-4;
+  per-verb restrictions beyond probed pattern undefined.
 - `continuation_neighbours`: lawful continuations from the atlas
   continuation graph (768 edges; degree 4 or 8 by M bit).
 - `refusal_codes`: first refusal code per phase under the atlas
   naive template sweep, deduplicated. This charts pipeline masking,
   **not** reachability; targeted probes are staged (FND-002).
-- `example`: replayed example for batches 1-3 c 0–95; **undefined
-  for c 96–127.**
+- `example`: replayed example for batches 1-4 c 0–127, all rows.
 - `status`: `named` 39 (attempt 1 named and attempts agree),
   `proposed` 51, `contested` 37 (attempts disagree), `open` 1
   (c=117).
@@ -171,12 +171,52 @@ differ. Per-row evidence and name judgement in
   (FND-053).
 
 
+## Stem batch 4 (2026-12-12, c 96–127, final cube)
+
+Stems PRESENCE (`in`), PROGRESS (`is`), ACCESS (`may`), MOVEMENT
+(`to`) at F=1 reported, S=1 resource class: every relation × M ×
+O × D, the complete reported resource-class cube. Examples
+pre-birth a resource subject owned by owner (O=0) or alice
+(O=1), name alice as source and owner as recorder; `to`
+from-books funded as resource-kind books. Per-row evidence and
+name judgement in `signatures-batch4.csv`, replayed by
+`signatures_batch4.py`.
+
+- Signatures defined-proposed 32/32, **cumulative 128/128, none
+  undefined.** Roles as batch 2 by relation, subject reported
+  resource, plus `src` extra required every position: absent
+  src refused 701 all relations, record-class subject c96
+  refused 500, absent o instant crashes KeyError c96 extending
+  FND-047. Signature required still semantic where kernel
+  permissive (FND-036); `src` kernel-enforced (FND-052).
+- Examples replayed 32/32: instant accepted 24, refused 8 —
+  M=1 D=1 c 113, 115, 117, 119, 121, 123, 125, 127, same
+  unreachable shape batches 1-3 (FND-037). Phase pattern
+  identical; cross-frame undo refused 601 both ways c99/c35.
+- Fence leaks confirmed in resource cube (FND-051): reported
+  `may` c108 grant appended live global grants, reported
+  pending `to` c118 reserve 995 makes enacted c38 posting 10
+  refused 703. Unfunded reported `to` c102 accepted obs
+  −500/+500, auth unchanged.
+- Resource one-place is partition-local (FND-066): reported
+  second place instant refused 702 inside obs, same boundary
+  accepted, begin/sample/pending second place accepted; but
+  enacted place then reported different place accepted, and
+  reported place then enacted different place accepted. One
+  resource can therefore sit in two places across partitions.
+- Names: agree 16, disagree 4 (c108, c110, c121, c125),
+  attempt1-open 11, both-unlabelled 1. c117 ACCESS pending
+  reported own-access reversal, M=1 D=1 unreachable shape; no
+  name invented, owner names it or carries it explicitly open
+  at affirmation (FND-067). Attempt 2 retained draft base.
+
 ## Way forward
 
-Work stem by stem: 16 stems of 8 positions, each a coherent family.
-Per stem, resolve contested names, name c=117 in its stem, define
-argument signatures and phase restrictions, and add one replayed
-example per position. Findings go to
+Signatures, phase probes and replayed examples are complete for
+all 16 stems. Remaining work is naming judgement: resolve 37
+contested names, confirm 41 attempt1-open names, name c=117 or
+carry it explicitly open, and state per-verb phase restrictions
+beyond the probed pattern. Findings go to
 `design/registers/findings.csv` in the same pass; no finding lives
 only here.
 
@@ -188,10 +228,13 @@ affirms:
 1. Every row has a v1 name; the 37 disagreements and c=117 are
    resolved or explicitly carried open by owner decision.
 2. Every row has a defined argument signature (s/o/k/m required,
-   optional, forbidden).
+   optional, forbidden). Draft-proposed 128/128 batches 1-4;
+   owner affirmation still required.
 3. Every row has an example entry that replays with the expected
-   verdict.
-4. Phase behaviour per verb is stated, sample included.
+   verdict. Done batches 1-4, instant accepted 96, refused 32
+   M=1 D=1 unreachable shape.
+4. Phase behaviour per verb is stated, sample included. Probed
+   all rows; restrictions beyond pattern still to state.
 5. Inclusion target chosen: spec v0.1c or v0.1d.
 
 Until then this table is a working draft and cites as such.
