@@ -355,7 +355,7 @@ Each entry: **status**, **settles**, **leaves open**, **bears on** (a matrix row
   own relation before extending to 512 fact-forms"; refusal inventory 30 codes; replay
   independence: tier B 20/20 swaps preserve verdicts and end state, tier A 35 of 51 pass and
   16 fail, strict actor-disconnected 0 pairs, 61 wire-unreachable; "evidence is narrow".
-- **Matters for the free-spec:** the atlas says phase has no relation of its own yet, so
+- **Matters for the gen-spec fusion:** the atlas says phase has no relation of its own yet, so
   "phase composition as a partial monoid or category over the 512" is a new structure, not a
   measured one.
 - **Bears on:** L2, L4, L5, L10, L12.
@@ -367,7 +367,7 @@ Each entry: **status**, **settles**, **leaves open**, **bears on** (a matrix row
   encoding `c` is the naming of generated positions, not their definition. Any treatment
   proposed must say whether it preserves that direction." KEX-Q001 and KEX-Q002 are
   `parked`, 11 options (KEX-O001 to KEX-O011).
-- **The free-spec ideas already have homes here:**
+- **The gen-spec fusion ideas already have homes here:**
   - "Variant boards only with a homomorphism down to base 128" and "scale lives in the path"
     correspond to KEX-O003 (product or wreath construction: positions paired with sector or
     context state, "projected back to base positions", projection "must be total and
@@ -381,7 +381,7 @@ Each entry: **status**, **settles**, **leaves open**, **bears on** (a matrix row
     cannot be traced is a new stipulation and must be named as one."
 - **Leaves open:** which treatment is small enough to probe first; whether 768 is "the
   invariant, or only the reference count" (note, open question 2).
-- **Bears on:** L4, L5, and the free-spec direction.
+- **Bears on:** L4, L5, and the gen-spec fusion direction.
 
 ### `design/sessions/` (README + `2026-12-12-atlas-pause.md`)
 - **Status:** read_in_full. The latest note is the atlas pause.

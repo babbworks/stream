@@ -1,4 +1,4 @@
-# Law-first matrix: v0.1c, alpha, beta-one, beta-two, free-spec
+# Law-first matrix: v0.1c, alpha, beta-one, beta-two, gen-spec fusion
 
 **Standing: research guidance and exploration. Nothing here is spec, adopted, affirmed or
 registered.** Registration is not adoption. Comparisons are guidance; only the owner decides.
@@ -12,12 +12,17 @@ could matter for history and industries. Measurements serve discovery and never 
 The matrix recommends no variant. Its columns are the corpus names, because the names carry
 the history being compared:
 
-- **alpha** and **beta-one**: the fundamental approach, genesis and unfoldment to the 128.
-  Beta-one is a conservative evolution of alpha.
-- **beta-two**: the free-reign redesign, built on initiation, purpose, horizon and pace.
-- **free-spec / revised alpha**: the fusion direction, alpha's substrate with beta-two's
-  opening-move law. It has no text yet. Its column states hypotheses, each with a settling
-  test in section H.
+Two categories, by owner definition (2026-12-12; `design/kernel-explorations/notes/gen-spec-fusion.md`):
+**gen-spec** is faithful to v0.1c intentions and geometry, with generative unfolding retained
+(laws primary, 128 derived, table as cache, encoding as naming); **free-spec** departs in
+part or whole from it, and beta-two is the exemplar.
+
+- **alpha** and **beta-one**: gen-spec. Beta-one is a conservative evolution of alpha.
+- **beta-two**: free-spec; the free-reign redesign built on initiation, purpose, horizon and
+  pace.
+- **gen-spec fusion** (revised alpha): gen-spec that absorbs beta-two's initiation as an
+  opening move (KEX-Q003 to KEX-Q006). It has no text yet. Its column states hypotheses,
+  each with a settling test in section H.
 
 ## Read this first
 
@@ -28,24 +33,25 @@ the history being compared:
    depends on the monoid and on both ends holding the same state. Beta-two §2.3 names move
    records among the compression devices it abandons.
 2. **All computation is v0.1c or v0.1b.** No kernel, vectors or reader exist for alpha,
-   beta-one, beta-two or the free-spec, and both betas say so. Section C marks every number
+   beta-one, beta-two or the gen-spec fusion, and both betas say so. Section C marks every number
    with its version.
 3. **"Folding" means both derivation from laws and replay as a fold** (owner, 2026-12-12),
    and the shared state that makes two bytes work is also important. The matrix keeps three
    laws for this: K0, K8 and K11. Beta-two's text keeps replay as a fold (§2.1, §15.4); what
    the critique names as lost may be the fold doing work on the wire, since every beta-two
    entry is explicit. That is a reading to confirm, not a result.
-4. **"Scaffold" has two senses.** In the owner's 2026-12-03 notes it is something to avoid
-   ("the numbers are scaffolding", 002; "do not import external scaffolding", 006). The
-   free-spec's structure created by an initiation is now called a board. Which word the
-   free-spec keeps is open.
+4. **"Scaffold" is settled for the fusion.** The gen-spec note defines initiation as creating
+   "a scaffold with its own 128 positions, books, grants" and lists scaffolding among what
+   the fusion retains. It is the child board. The 2026-12-03 sense is different and still
+   holds: imported scaffolding and arbitrary constants are what the log should derive instead
+   ("the numbers are scaffolding", 002; "do not import external scaffolding", 006).
 
 ## A. Kernel laws each line institutes
 
 Each row is a law a probe could try to break. "Probe" is the nearest falsifier or suite
-(F1-F10 are beta-two companion §7). The free-spec column is hypothesis throughout.
+(F1-F10 are beta-two companion §7). The gen-spec fusion column is hypothesis throughout.
 
-| # | Law | v0.1c | alpha | beta-one | beta-two | free-spec (hypothesis) | Probe |
+| # | Law | v0.1c | alpha | beta-one | beta-two | gen-spec fusion (hypothesis) | Probe |
 |---|---|---|---|---|---|---|---|
 | K0 | **Derivation: laws primary** | The 128 is co-derived from the monoid through the derivation steps; `c` names generated positions (007; KEX baseline). Stipulation boundary: four operations, trust in roots, measure, time (004). | Preserved. | Preserved; extensions must "state generators and relations and trace mechanically to base positions, or be named a new stipulation" (§2.1). | The 128 is abandoned as kernel; fourteen operations and concepts instead. No stipulation list in the text read. | Kept. Every board's geometry must project to the base 128 by a total, mechanical map. | List stipulations against the owner boundary; KEX legitimacy test |
 | K1 | **Record acts, not calculations (P12)** | Candidate, not stated. | Freeze item. | Freeze item. | Model sentence 2 (§1.2). | Not addressed. | Confirm intended |
@@ -67,7 +73,7 @@ Each row is a law a probe could try to break. "Probe" is the nearest falsifier o
 
 ## B. The lines across the dimensions you named
 
-| Dimension | alpha | beta-one | beta-two | free-spec (hypothesis) |
+| Dimension | alpha | beta-one | beta-two | gen-spec fusion (hypothesis) |
 |---|---|---|---|---|
 | **Findings (102)** | Row by row in Appendix B: adopted-in-alpha 45 (A15 B9 C10 D11), partial 1 (FND-060), naming 11, evidence 16, deferred or parked 29. Arithmetic checked. | Inherits those dispositions by reference; companion §1 lists changes. Authors skimmed v0.1c and the findings. Two citation slips (FND-112). | No row-by-row disposition; its appendix groups sources and atlas findings (14 rows). Most seams closed by construction or retained from alpha text. | Tests crash, fence, phase, uses and balance findings structurally (H2). |
 | **Synthesis concepts (52)** | Drafted against phases 1-4; Phase 5 dispositioned only in companion Block G. | Writes the four clauses (SYN-C005, C036, C022, C051) as governing text. | Uses those four and more: C007, C010, C011, C013, C017, C018, C019, C021, C027, C028, C030, which the synthesis dispositioned as parked, gated, sketch-only, method-lane or vocabulary. | Draws on beta-two's genealogy; concept use not yet stated. |
@@ -85,7 +91,7 @@ Each row is a law a probe could try to break. "Probe" is the nearest falsifier o
 ## C. What has been computed, and on which version
 
 All v0.1c unless stated. **No computation exists for alpha, beta-one, beta-two or the
-free-spec.**
+gen-spec fusion.**
 
 | Law | Computation | Result | Version | Bears on |
 |---|---|---|---|---|
@@ -135,9 +141,15 @@ Scale and reversibility are my reading; the owner checks them.
 | alpha | coordinate, monoid, genesis, replay, append-only | none claimed | wire, kernel | minor | yes (proposal) |
 | beta-one | same six | none claimed | wire, kernel | minor | yes |
 | beta-two | refusal totality, authority narrowing, fence, conservation, seals | coordinate, monoid, verb table, header-bit encoding, inheritance, move records; laws-first derivation not shown | kernel, wire, reader | major | not by edit; legacy profile (§17.2) |
-| free-spec | alpha's substrate (hypothesis) | unknown until H3 and H7 are tested | kernel, wire | unknown | unknown |
+| gen-spec fusion | alpha's substrate (hypothesis) | unknown until H3 and H7 are tested | kernel, wire | unknown | unknown |
 
-## H. Free-spec / revised alpha: a direction to explore, with settling tests
+## H. Gen-spec fusion (revised alpha): a direction to explore, with settling tests
+
+Tracked as KEX-Q003 (initiation, boards, computed addresses), KEX-Q004 (phase composition),
+KEX-Q005 (strata as boards, the F bit, variant boards) and KEX-Q006 (suspension and no
+resurrection); all parked. H1 and H8 to Q003, H4 to Q004, H3 and H5 to Q005, H6 to Q006,
+H7 to Q003 element 7. The owner's note adds one concrete fact for H4: phase is a Klein four
+under XOR with sample (00) the identity.
 
 The direction (owner, 2026-12-12): alpha's geometry, beta-two's genealogy. Keep alpha's
 substrate entire (computed 128-position address, phase to 512, derivation check, header plus
@@ -210,7 +222,7 @@ beta-two's third stratum. Two placements; neither is settled.
   carried under grant)", with a mandatory revaluing annotation; `CLOSE` closes, dissolves,
   parks or unparks. Alpha §6.3: a grant with uses zero is dead.
 - **Not stated in the text read:** whether a bounded horizon keeps running while an item is
-  parked. The free-spec's declared options, suspend-while-consuming-the-horizon and
+  parked. The fusion's declared options, suspend-while-consuming-the-horizon and
   suspend-while-holding, would answer exactly that.
 - **Settling test:** state-machine vectors for exhausted, closed and suspended; resume legal
   only while horizon remains; the two declared options as separate vectors.
@@ -296,7 +308,7 @@ unreachable quarter (alpha §8.3 rule 7). "Alpha buildable 45/102" matches Appen
 | No derivation row | K0, with the owner's stipulation test | Owner directions 003, 004, 007 |
 | "Address" mixes folding and two-byte locality | K9 continuation, K10 address, K11 smallest fact | The two-byte case is the move record |
 | No measured evidence | Section C, marked by version | Separates computed fact from spec claim |
-| No free-spec column | Column and section H | The fusion direction is the point |
+| No fusion column | Column and section H | The gen-spec fusion direction is the point |
 | "Seamlessness" | Dropped | Not defined in any variant text |
 | "Cost/risk: safest, purpose-true" | Section B, marked unmeasured | Those are judgements |
 | Single "Failure" row | K2, the shared spine | Strongest row |
