@@ -1,0 +1,71 @@
+{
+ "all_accepted": true,
+ "board_selector": null,
+ "by_form": {
+  "context": {
+   "bytes": 288,
+   "entries": 24,
+   "max": 12,
+   "min": 12
+  },
+  "explicit": {
+   "bytes": 1037,
+   "entries": 95,
+   "max": 11,
+   "min": 10
+  },
+  "inherited": {
+   "bytes": 428,
+   "entries": 107,
+   "max": 4,
+   "min": 4
+  },
+  "move": {
+   "bytes": 490,
+   "entries": 98,
+   "max": 5,
+   "min": 5
+  },
+  "setup": {
+   "bytes": 58,
+   "entries": 4,
+   "max": 16,
+   "min": 14
+  }
+ },
+ "conformance_digest": "5fadd3976a83c9a5aa9227399fc2615635354684f6691c3e12bc5f1c6b4fc0b1",
+ "entries": 328,
+ "log_bytes": 2538,
+ "log_sha256": "0aa9e46c755c124836d3fb348fd3f76f93701bb62b9a493920092792740956d2",
+ "move_distance": {
+  "count": 98,
+  "max": 20,
+  "min": 1,
+  "over_127": 0
+ },
+ "move_record_bytes": {
+  "count": 98,
+  "histogram": {
+   "5": 98
+  },
+  "note": "kernel-valid: carries the recorder extra"
+ },
+ "move_record_bytes_bare_wire_form": {
+  "count": 98,
+  "histogram": {
+   "3": 98
+  },
+  "note": "the W02 form; valid on the wire, refused 403 by the native kernel"
+ },
+ "params": {
+  "books": 4,
+  "ctx": 0.5,
+  "lag_max": 12,
+  "n": 300,
+  "pending": 0.5,
+  "seed": 1,
+  "with_time": false
+ },
+ "refused": [],
+ "state_digest": "0bdba477114d935d11ec55f46144a086590372edae3d514e9fa4b842392cb447"
+}

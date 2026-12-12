@@ -1,0 +1,65 @@
+{
+ "all_accepted": true,
+ "board_selector": null,
+ "by_form": {
+  "context": {
+   "bytes": 288,
+   "entries": 24,
+   "max": 12,
+   "min": 12
+  },
+  "inherited": {
+   "bytes": 1008,
+   "entries": 203,
+   "max": 5,
+   "min": 4
+  },
+  "move": {
+   "bytes": 582,
+   "entries": 97,
+   "max": 6,
+   "min": 6
+  },
+  "setup": {
+   "bytes": 58,
+   "entries": 4,
+   "max": 16,
+   "min": 14
+  }
+ },
+ "conformance_digest": "3cc4f0e333ba9f6d09dd7174b4eb908a5f6d7d7989234bfbf695eb8652d99667",
+ "entries": 328,
+ "log_bytes": 2173,
+ "log_sha256": "611d4003c1c678104bdcfcfb432ba95b56c3bc61ce4573b51484f8fae4f6882e",
+ "move_distance": {
+  "count": 97,
+  "max": 20,
+  "min": 1,
+  "over_127": 0
+ },
+ "move_record_bytes": {
+  "count": 97,
+  "histogram": {
+   "6": 97
+  },
+  "note": "kernel-valid: carries the recorder extra"
+ },
+ "move_record_bytes_bare_wire_form": {
+  "count": 97,
+  "histogram": {
+   "4": 97
+  },
+  "note": "the W02 form; valid on the wire, refused 403 by the native kernel"
+ },
+ "params": {
+  "books": 4,
+  "ctx": 1.0,
+  "lag_max": 12,
+  "n": 300,
+  "pending": 0.5,
+  "seed": 1,
+  "with_time": true
+ },
+ "refused": [],
+ "state_digest": "5765f4bc0218200ee12dcd5b6e2c375c105c02e20106c592b86abdb051492037"
+}

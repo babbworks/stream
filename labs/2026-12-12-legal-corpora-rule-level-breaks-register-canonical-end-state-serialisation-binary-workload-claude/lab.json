@@ -1,0 +1,140 @@
+{
+  "id": "2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude",
+  "title": "Legal corpora, rule-level breaks register, canonical end-state serialisation, binary workload",
+  "question": "Over the remaining probe corpora (authority, fence, amend, conservation), where does gen-spec legality diverge from v0.1c and is each divergence declared at alpha 8.3 rule level; what is a canonical end-state serialisation of the v0.1c kernel state; and what does a generated binary workload in the v0.1c wire format look like for transport pricing?",
+  "author": "claude",
+  "created": "2026-12-12",
+  "kind": "changes",
+  "base": {
+    "commit": "7ceeca495db6b05aef5707219876db2a2abc04ab",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:experiments/laws-first-generator/classify_probes.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/declared-breaks.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/declared_breaks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/end-state-digests.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/end_state.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/legal_core.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_declared_breaks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_end_state.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_legal_core.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_workload.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/workload.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/workloads/context.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/workloads/context.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/workloads/explicit.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/workloads/explicit.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/workloads/long-lag.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/workloads/long-lag.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/workloads/mixed.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/workloads/mixed.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/workloads/no-time.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/workloads/no-time.stream",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
