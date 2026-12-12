@@ -1,0 +1,9 @@
+corpus,tier,units,entries,cites,seed,version,label,measured,basis
+workshop,100 jobs,100,760,192,20261201,v0.1b,synthetic,yes,atlas batch 2 contact tiers
+workshop,300 jobs,300,2277,576,20261201,v0.1b,synthetic,yes,atlas batch 2 contact tiers
+workshop,1200 jobs,1200,9108,2307,20261201,v0.1b,synthetic,yes,source manifest plus atlas batch 1-3
+handoffs,15 episodes,15,,,none,v0.1b,synthetic,no,defined prefix; count unmeasured FND-032
+handoffs,50 episodes,50,,,none,v0.1b,synthetic,no,defined prefix; count unmeasured FND-032
+handoffs,150 episodes,150,2327,,none,v0.1b,synthetic,yes,source manifest
+reader-study,full,33 entries,33,,,v0.1c,curated,yes,examples README
+native-vectors,full,52 vectors,213,,,v0.1c,curated,yes,atlas batch 2
