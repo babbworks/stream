@@ -208,7 +208,7 @@ E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by 
 | `notes` | Deduplication, scope, and standing notes. |
 
 Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison. On 2026-12-12 EXT-WORK-018 was dispositioned done by review/extraction and EXT-WORK-024/025 were added parked from PR #41, giving **22 parked, 0 queued, 0 active, 2 done, 1 set_aside** (25 total).
-On 2026-12-12 the Petri nets source was read in full and EXT-WORK-027/028/029
+On 2026-12-12 the Petri nets source was read in full and EXT-WORK-028/028/029
 were added parked, giving **25 parked, 0 queued, 0 active, 2 done,
 1 set_aside** (28 total); observations rose to 90.
 Nothing backfilled is queued or active, because the owner has not queued it — parked

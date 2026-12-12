@@ -302,7 +302,7 @@ this paper or this comparison.
   is the core initial focus, which single factory process (cell, line,
   handoff, maintenance loop) is the pilot modelling target, and who is the
   practitioner counterpart? Without a named process and counterpart, sector
-  mapping stays a table. Layer: organizational. See EXT-WORK-029.
+  mapping stays a table. Layer: organizational. See EXT-WORK-030.
 
 ### Amusing comparison only
 
@@ -335,7 +335,7 @@ this paper or this comparison.
     settles against the mapping as defined.
   - Owner decision needed: whether a process-state view is wanted at all,
     and for which first process; disposition through Decisions log /
-    spec-register Backlog only. Suggested work parked as EXT-WORK-028.
+    spec-register Backlog only. Suggested work parked as EXT-WORK-029.
 
 ## 5. Suggested work — tests, probes, sketches, questions
 
@@ -350,16 +350,16 @@ this paper or this comparison.
    an explicit decision that entry-level refusal is the whole story. What
    settles it: owner adopts, adapts, or sets aside the framing. Prerequisite:
    owner framing session; EXT-WORK-019 output would ground it. Parked as
-   EXT-WORK-027. Posture: compare_as_is (framing only; any mechanism arising
+   EXT-WORK-028. Posture: compare_as_is (framing only; any mechanism arising
    is reclassified revisionary with guardrails).
 3. **Process-state view sketch (DC1).** As specified in DC1. Parked as
-   EXT-WORK-028. Posture: revisionary_candidate, minor, invariants named in
+   EXT-WORK-029. Posture: revisionary_candidate, minor, invariants named in
    DC1.
 4. **STREAM-IRL sector pilot modelling (Q4, §2.1).** Model one named
    industrial/manufacturing process end to end as STREAM entries, books,
    grants and views, with Petri questions (deadlock, reachability,
    boundedness, permissiveness) asked of the model and practitioner
-   counterpart review. Parked as EXT-WORK-029. Posture: compare_as_is
+   counterpart review. Parked as EXT-WORK-030. Posture: compare_as_is
    (modelling exercise; any mechanism arising reclassified revisionary).
 
 Scope/triage question for the owner, not a work item: with EXT-SRC-004 now
@@ -413,17 +413,17 @@ claim about STREAM. DC1 is a proposal for owner disposition.*
       `mapped_from_note` → `read_in_full` in the same pass; baseline pinned
       to `9d3cfab`; licence and PDF provenance recorded.
 - [x] Numbered items C1–C9, divergences 1–7, R1–R4, Q1–Q3, A1, DC1 and §5
-      items extracted as EXT-OBS-093–EXT-OBS-106 or cross-referenced to
+      items extracted as EXT-OBS-103–EXT-OBS-116 or cross-referenced to
       EXT-WORK-019/027/028/029. IDs start at 093/027 to avoid collision with the
       parallel Aaronson–Watrous register work (EXT-OBS-077–092,
       EXT-WORK-024–026 in its worktree at time of writing); parallel
       Macauley work may still conflict in the CSVs — disclosed in the PR.
-- [x] Tags, layers, posture fields filled; DC1/EXT-WORK-028
+- [x] Tags, layers, posture fields filled; DC1/EXT-WORK-029
       `revisionary_candidate`, minor, invariants named; all else
       `compare_as_is`.
 - [x] Suggested work deduplicated: EXT-WORK-019 extended, not duplicated;
       EXT-WORK-020 updated (Petri read done, three sources remain); new rows
-      EXT-WORK-027/028 parked.
+      EXT-WORK-028/028 parked.
 - [x] Triage prompt: Q1/Q2 are genuinely new owner-framing signal, surfaced
       in the PR summary; parked rows otherwise need no prompt.
 - [x] Baseline unchanged by this comparison.
