@@ -1,12 +1,18 @@
-# Draft guidance — ingesting philosophical, historical and conceptual material
+# Guidance — ingesting philosophical, historical and conceptual material
 
-**Date:** 2026-12-12. **Status:** proposal, not adopted protocol. This draft
-was developed from the Anaxagoras/Cleve ingestion
-(`comparisons/cleve-anaxagoras-1949.md`, EXT-SRC-021) at the owner's
-request that the process itself yield custom guidance for future material
-of this kind. It does not change `AGENTS.md`, the register README, or the
-comparison template until the owner adopts it (see §9, decision point).
-Research guidance only; nothing here is normative over the spec.
+**Date:** 2026-12-12. **Status:** adopted guidance, owner decision
+2026-12-12 (EXT-WORK-036). This guidance was developed from the
+Anaxagoras/Cleve ingestion (`comparisons/cleve-anaxagoras-1949.md`,
+EXT-SRC-021) at the owner's request that the process itself yield custom
+guidance for future material of this kind. On adoption it was incorporated
+in concise protocol form into the Outside comparisons section of
+`AGENTS.md`, linked from the register README and RESEARCH-METHOD, and the
+comparison template gained a source-layers section. This file is the full
+guidance text; its filename is retained from its draft stage so existing
+references remain stable. It supplements — does not replace — the paper
+protocol and the two postures. Research guidance only; nothing here is
+normative over the spec, and adoption of this process guidance adopts no
+imported idea.
 
 ## 0. Why this material needs a different process
 
@@ -164,20 +170,17 @@ is against the book the owner supplied, with its standing noted.
   re-suggest probes already parked (replay order, partial-order view,
   fold distance). Extend origin items; do not duplicate.
 
-## 9. Owner decision point
+## 9. Adoption record
 
-This guidance is a proposal. Adoption options for the owner:
+Adopted by the owner on 2026-12-12 (EXT-WORK-036, dispositioned done):
+adopted as guidance for philosophical, historical and conceptual
+ingestion, incorporated in concise form into `AGENTS.md`, linked from
+the register README and `design/RESEARCH-METHOD.md`, with a source-layers
+section added to `comparison-template.md`. The options considered were
+adopt, adopt in part, keep as dated draft, or set aside; the owner chose
+adoption. Future amendment follows the same owner gate as the rest of
+the ingestion protocol.
 
-1. Adopt as register guidance (link from register README; template
-   gains a source-layers section for philosophical material).
-2. Adopt in part (name sections).
-3. Keep as a dated draft beside the Anaxagoras comparison, unadopted,
-   and revisit after the next philosophical ingestion.
-4. Set aside.
-
-Until adopted, agents follow `AGENTS.md` and the register README as
-they stand, and may cite this draft as proposal only.
-
-*Standing restated: draft guidance, research process only. Nothing here
-changes the spec, the kernel, the Reader, or the ingestion protocol by
-itself.*
+*Standing restated: adopted research-process guidance. Nothing here
+changes the spec, the kernel, or the Reader by itself, and no imported
+idea is adopted by being processed under this guidance.*

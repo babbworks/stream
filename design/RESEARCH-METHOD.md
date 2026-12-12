@@ -88,6 +88,16 @@ promotion queue. Suggested work arising from either posture defaults to
 parked in the register — recorded, not scheduled, not lost — and is queued
 only when the owner queues it.
 
+Philosophical, historical and other layered conceptual material follows
+the guidance adopted by the owner on 2026-12-12 (EXT-WORK-036):
+source-layer claim typing, term glossary with translation variance,
+structural-vs-verbal analogy discipline, settling tests stated in Stream
+terms, and copyright/OCR handling. Concise protocol form is in the
+Outside comparisons section of `AGENTS.md`; full text is
+`design/outside-comparisons/comparisons/philosophical-ingestion-guidance-draft.md`
+(filename retained from its draft stage). It supplements the two
+postures; it does not replace them, and it adopts no imported idea.
+
 ## Records and ownership
 
 - Organization workbook: research questions, choices, seeds, scenario IDs, interpretation and organizational findings. Its ODS is the master; XLSX is its counterpart. Its question and finding labels were renamed on 2026-12-12 to resolve d-088 short-id collisions with `stream-init-ledger`: `Q01`–`Q14` → `OU-Q01`–`OU-Q14`, `F01`–`F21` → `OU-F01`–`OU-F21`, choice IDs likewise (`Q01-O01` → `OU-Q01-O01`); SEED, SRC and TR- labels are unchanged, as are `stream-init-ledger` IDs. The crosswalk uses `org:<ID>` as a human shorthand (for example `org:OU-Q01`); the concordance identity is the full workbook-and-sheet-qualified ID, such as `stream-organization-unfolding:questions:OU-Q01`. The shorthand is not an alternative global identifier.

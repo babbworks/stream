@@ -28,6 +28,21 @@ settle it. A candidate is a proposal, never a disposition.
 
 ## 1. What [source] actually says
 
+**Philosophical, historical or layered conceptual material** follows the
+guidance adopted 2026-12-12 (EXT-WORK-036; concise form in `AGENTS.md`,
+full text `comparisons/philosophical-ingestion-guidance-draft.md`).
+Before mapping onto Stream, type every load-bearing claim by source
+layer — `fragment` / `doxography` / `reconstruction` / `interpretation`
+/ `editorial` — record layer conflicts rather than resolving them
+silently, and keep a term glossary: original term, chosen and rejected
+translations, work the term does, nearest Stream term, explicit
+non-identity. Classify each contact as structural, verbal resemblance
+(`amusing_only` unless structurally restated), or inversion
+(`divergence_break`). Posture B candidates from such material require a
+settling test in Stream terms; philosophy alone settles no spec
+question. Record edition/licence/OCR state; copyrighted texts are not
+committed or reproduced beyond short attributed quotation.
+
 Write the source in its own terms first, before any STREAM mapping. Definitions,
 main results, mechanisms, limits stated by the source itself. Cite sections/pages.
 If the source was not read in full, say what this section is based on (abstract,
@@ -157,3 +172,9 @@ STREAM. Design-change candidates, if any, are proposals for owner disposition.*
       surfaced, or work ready to queue). Parked rows need no prompt.
 - [ ] Note whether this comparison changed what the baseline says. It should not,
       unless the owner decides otherwise through the Decisions log.
+- [ ] Philosophical/historical/conceptual material only (guidance adopted
+      2026-12-12, EXT-WORK-036): claims typed by source layer, layer
+      conflicts recorded, term glossary with non-identities, contacts
+      classified structural / verbal / inversion, modern standing
+      checked, edition/licence/OCR state recorded, Posture B candidates
+      carry Stream-side settling tests.
