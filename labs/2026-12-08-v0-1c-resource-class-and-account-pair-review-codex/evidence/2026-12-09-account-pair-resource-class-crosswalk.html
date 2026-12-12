@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Account-pair mapping and resource-class balances</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Account-pair mapping and resource-class balances</h1>
+</header>
+<h1 id="account-pair-mapping-and-resource-class-balances">Account-pair
+mapping and resource-class balances</h1>
+<p><strong>Status:</strong> Research synthesis and coding candidates;
+proposed by Codex, 2026-12-09. No specification, decision, or adoption
+is changed by this note.</p>
+<h2 id="question">Question</h2>
+<p>How do the account-pair and flow-archetype studies constrain v0.1c’s
+rules for resource-class units, outside books, and issuer balances? What
+should be tested before changing the Python or Rust kernel?</p>
+<h2 id="source-findings">Source findings</h2>
+<h3 id="the-counts-refer-to-different-tables">The counts refer to
+different tables</h3>
+<p>The open question
+<code>design/stream/relations-and-matrix.md#how-do-pairs-account-relations-map</code>
+names fourteen financial pairs, two controls, and sixteen later flow
+archetypes. It explicitly says these are related models whose exact
+mappings, units, and versions remain to be supplied.</p>
+<p>The master workbook
+<code>design/registers/stream-accounting-pairs.ods</code> says its seven
+account categories give 28 unordered category pairs and 56 directional
+phrases. Its <code>Pairs</code> sheet groups those 28 rows as 14
+exchanges, 4 closing cases, 4 barter/netting cases, and 6
+reclassifications. The 14 exchange rows carry BitLedger codes 0000–1101;
+the extra rows include closing and rows annotated as netting or
+correction. The workbook’s <code>Read first</code> sheet labels it a
+proposal, not adopted. These 28 account-category relationships are not
+the same set as the sixteen later flow archetypes.</p>
+<p>The 52 figure is a third denominator. The O probe constructed 64
+<code>(R,D,M,phase)</code> self/other cases; its audit counted 52 strong
+state or authority consequences and 12 weaker record-level consequences.
+That probe covered 16 of the 64 <code>(F,S,M,R,D)</code> base-coordinate
+pairs; 48 have no archived witness. It is not a 52-case mapping of
+account pairs, nor evidence for how resource-class balances should
+behave. See
+<code>labs/2026-12-07-initialization-research-roundup-codex/files/notes/o_rule_and_coordinate_coverage_reconciliation.md</code>
+and <code>design/registers/stream-spec-register.ods</code>, Backlog
+<code>BL02</code>.</p>
+<p>The creation reviews keep these distinctions visible. Review 14 says
+the owner’s original <code>&gt;</code>/<code>&lt;</code> and
+<code>+</code>/<code>-</code> readings are distinct from the later
+operational Pairs language, and warns not to collapse the original
+BitLedger 14 financial pairs, ZAKO’s financial pairs, and the sixteen
+flow archetypes. Review 16 says typed endpoints determine posting
+direction and that the Pairs table needs an explicit mapping to STREAM.
+Review 17 retains pair-classification mapping as an open obligation. The
+sibling Pairs source and the original BitLedger source are not fully
+archived in this repository, so the current workbook and reviews are
+evidence about the study, not a full source-level verification of those
+external systems.</p>
+<h3 id="these-are-separate-type-axes">These are separate type axes</h3>
+<p>The v0.1c model has at least four different classifications relevant
+here:</p>
+<ol type="1">
+<li>The cell coordinates describe frame, sign/substance, modality, side,
+relation, and direction.</li>
+<li>A STREAM identity has a <code>record</code> or <code>resource</code>
+class; the class is fixed at birth and drives rules such as one-place
+membership.</li>
+<li>The accounting-pairs workbook classifies accounts as assets,
+liabilities, equity, income, or expense.</li>
+<li>The later archetype table classifies flows such as source/sink,
+exchange, loss/generation, transformation, and distribution.</li>
+</ol>
+<p>No source found establishes a one-to-one mapping between these axes.
+In particular, an accounting <code>asset</code> account is not
+automatically a <code>resource</code>-class unit, and a flow named
+<code>loss</code> does not by itself say whether the amount is a
+negative balance, an outflow, a write-off, or a correction.</p>
+<h2 id="v0.1c-behavior-and-its-limits">v0.1c behavior and its
+limits</h2>
+<p>The v0.1c spec defines a <code>to</code> fact with a positive
+whole-step amount, a unit, and two book endpoints. The log stores
+movements; balances are derived by replay. For each <code>to</code>
+fact, the postings balance by construction. Compound groups are atomic,
+but they add no extra group-level balance rule. The kernel’s 703 guard
+prevents an ordinary book from spending more of a unit than it has,
+unless the source book is an issuer for that unit.</p>
+<p>The current implementations distinguish two issuer cases:</p>
+<ul>
+<li>An <code>outside</code> book is an issuer by kind. Both kernels’
+<code>_is_issuer</code> functions return true for it before checking the
+unit class. This lets an outside account go negative for any unit.</li>
+<li>A root-declared issuer can go negative only for a non-resource-class
+unit. A resource-class unit still hits refusal 703.</li>
+</ul>
+<p>This makes an external resource inflow representable without creating
+a negative inventory balance: a movement of three units from
+<code>outside:widgets</code> to an inventory book leaves inventory at +3
+and outside at −3. The negative is the boundary account’s net flow, not
+a claim that the inventory contains negative widgets. An outflow or loss
+can be recorded from inventory to outside, provided inventory has the
+units to post. A root-declared internal issuer cannot use a negative
+resource balance to manufacture stock.</p>
+<p>This reading is consistent with v0.1b’s outside-book special case and
+with d-082/d-090’s statement that outside books remain issuers by kind.
+The v0.1c text does not spell out the resource-class outside case as
+directly as the code does. The missing test therefore matters as a
+conformance check of the intended boundary exception, not as license to
+alter the already-decided issuer design. The v0.1b wording that
+“resource units can never have an issuer” should be read alongside its
+outside-book bypass and clarified in a future exact crosswalk; otherwise
+it sounds broader than the behavior the v0.1c code preserves.</p>
+<p>The accounting-pairs work also indicates why “loss/debt/withoutness”
+should not be reduced to one negative number. A stock outflow, an
+expense or write-off, a liability created on credit, and an explicit
+absence/withdrawal have different account relationships and evidence. In
+the accounting register, the rows for expense against asset/liability
+and the rows for assets against liabilities encode different changes to
+accounts. v0.1c’s generic <code>to</code> kernel does not yet encode
+those category semantics or prove that every row maps to a distinct
+cell.</p>
+<h2 id="candidate-kernel-vectors-and-coding-notes">Candidate kernel
+vectors and coding notes</h2>
+<p>These are <strong>proposed</strong> discriminators for the next owner
+review, not accepted rules:</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Case</th>
+<th>Candidate expected result</th>
+<th>What it distinguishes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gift/acquisition: <code>outside:widgets</code> →
+<code>book:inventory</code>, 3 resource units</td>
+<td>Accept; inventory +3, outside −3</td>
+<td>Boundary issuance of a resource-class unit</td>
+</tr>
+<tr class="even">
+<td>Loss/consumption: inventory → outside, 2 resource units, with
+inventory holding at least 2</td>
+<td>Accept; inventory falls by 2, outside rises by 2</td>
+<td>Resource outflow; the log records a sink movement, not an
+overdraft</td>
+</tr>
+<tr class="odd">
+<td>Same outflow when inventory holds less than 2</td>
+<td>Refuse 703</td>
+<td>Prevent a physical stock book from going negative</td>
+</tr>
+<tr class="even">
+<td>Root-declared internal issuer, resource-class unit, no available
+balance</td>
+<td>Refuse 703</td>
+<td>A root declaration does not mint resource-class stock</td>
+</tr>
+<tr class="odd">
+<td>Root-declared internal issuer, record-class unit, no available
+balance</td>
+<td>Accept</td>
+<td>Existing d-090 behavior for record-class units</td>
+</tr>
+</tbody>
+</table>
+<p>The first case is currently accepted by both implementations because
+the <code>outside</code> branch precedes the class check. The fourth
+case appears to be what the handover calls the missing
+issuer/resource-class test; current vector KI01 covers a root-declared
+issuer with a record-class EUR unit, while KI02 covers non-root
+declaration and the consequent 703 refusal, also with EUR. There is no
+test for resource-class units in either kernel.</p>
+<p>If vectors are added, the resource class must be explicit in the
+fixture’s kind/register setup; a label such as “widget” or an accounting
+category such as <code>asset</code> is not enough to prove the unit’s
+class. The Python reference kernel remains the first implementation to
+change; after vector generation, regenerate
+<code>native-v0.1c.jsonl</code> and compare the Rust implementation as
+the handover prescribes. No kernel code or fixture was changed in this
+review.</p>
+<h2 id="crosswalk-still-needed">Crosswalk still needed</h2>
+<p>A useful next artifact would align each exact versioned row in the
+account-pair workbook and flow-archetype table with:</p>
+<ul>
+<li>the STREAM relation and direction;</li>
+<li>the identities and units in the fact or compound entry;</li>
+<li>the account-category effects and per-unit posting rule;</li>
+<li>whether resource/record class matters;</li>
+<li>the evidence for source, sink, loss, credit, reversal, or
+correction;</li>
+<li>the expected guard, balance change, and Reader view;</li>
+<li>an executable vector, or an explicit “unmapped/open” result.</li>
+</ul>
+<p>The crosswalk must allow many-to-many mappings where a single
+financial pair requires multiple facts, and distinguish a domain mapping
+from a kernel rule. The 28-pair register, 16 archetypes, and 128-cell
+coordinate model should remain separate sources until each link is
+evidenced. Existing backlog BL02 covers incomplete coordinate/self-other
+probe coverage; it does not complete this account-pair mapping.</p>
+<h2 id="open-owner-questions">Open owner questions</h2>
+<ol type="1">
+<li>Confirm that outside books intentionally may go negative in
+resource-class units to account for boundary inflows such as gifts,
+while ordinary and root-declared books may not go below zero in those
+units.</li>
+<li>For a physical stock loss, is the intended fact an outflow from the
+stock book to an outside sink, an expense/write-off paired against
+inventory, or a domain-specific compound? The amount, unit conversion,
+and evidence rules may differ.</li>
+<li>Should the next deliverable be the versioned account-pair-to-STREAM
+crosswalk, or a narrow kernel/vector conformance addition first?</li>
+</ol>
+<p>Until these are reviewed, do not change d-090, the v0.1c spec, the
+decisions log, or either kernel.</p>
+</body>
+</html>
