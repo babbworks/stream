@@ -128,3 +128,33 @@ and `design/frame-fence/`; do not treat it as new. Use those sources, not my dig
 kernel behaviour. The only addition is a framing for H2: sort each finding's refusal by
 whether it is unformable at decode (124, 122, 125) or refused in the kernel (601, 602, 703).
 Not read: amendment, deference and bookkeeping code; the Rust port; Lean.
+
+## Addendum 3: division on the transport question, and selectors v0.1c already has
+
+**Division (agreed with the owner's direction and Codex's note).** The generator lab (PR #96,
+stage 4 not started) will *emit* workloads; Codex's study defines the transport accounting
+contract and examples for them. Where the contract and the lab differ on the stated encoding,
+report the divergence; do not pick one silently.
+
+**The unresolved item Codex named: how a receiver selects a cited board.** v0.1c has three
+selectors, each read in the spec text, none of them a board selector:
+
+| Selector | What it picks | Source | Limit for a board |
+|---|---|---|---|
+| Distance varint (move record, link) | an earlier entry in the current log | v0.1c §2.9, §2.11 | cannot leave the log |
+| Context number (varint after the lead byte of fact 0) | shared header, values, mask, cadence | v0.1c §2.7.1 | segment-local (d-063); a context is state to inherit, not a place to cite |
+| Peer reference (link kind 8: peer number plus absolute position in that peer) | an entry in another log | v0.1c §2.9, §2.3.1 (peer pin) | "evidence only, never a continuation" |
+
+Leads, not conclusions: (a) if a child board were a separate log, the peer reference is the
+existing cross-log citation, and the rule that it is never a continuation would make a
+cross-board continuation impossible by construction, with crossing done by promotion
+(`records`), which matches "PROMOTE the only crossing"; (b) if boards share one log, a board
+selector is a new field and its cost is the cross-board price the contract has to state;
+(c) a context could carry the current board so that same-board citations stay one byte, and
+only a change of board would pay. Which of these is the model is an owner question, not a
+pricing one; each gives a different table in H7.
+
+**What the lab will provide for the contract:** logs in the v0.1c wire format with move records
+and inherited headers (same-board, measured with the repository's own codec), and a declared
+board-selector field as a parameter (absent, a varint of stated width, or a peer reference),
+so the contract can price each.
