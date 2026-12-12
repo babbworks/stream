@@ -6,7 +6,9 @@ Prepared 2026-12-12 for Babb, on branch `research/law-first-matrix-variants` fro
 f5861f6, rebuilt after reading the master set (see `reading-digest.md`, which holds read
 status per document). Re-verify main and open PRs before relying on it.
 
-The alpha and beta specs are playful investigations with no current consequence, held with
+Two lines are compared, not reconciled (see section H): **a** keeps genesis and unfoldment to
+the 128 (alpha, beta-one); **b** is the free-spec (beta-two and its dialogue). The aim is a
+unified v0.1d. The alpha and beta specs are playful investigations with no current consequence, held with
 the gravity of something that could matter for history and industries. The spirit is
 discovery. Measurements here serve discovery and never replace it. This page recommends no
 variant; it states what each is committed to, what has been computed and on which version,
@@ -187,6 +189,48 @@ Scale and reversibility are my reading; the owner checks them.
 | alpha | coordinate, monoid, genesis, replay, append-only | none claimed | wire, kernel | minor | yes (proposal) |
 | beta-one | same six | none claimed | wire, kernel | minor | yes |
 | beta-two | refusal totality, authority narrowing, fence, conservation, seals | coordinate, monoid, verb table, header-bit encoding, inheritance, move records; laws-first derivation not shown | kernel, wire, reader | major | not by edit; legacy profile (§17.2) |
+
+## H. Fusion hypotheses: line a with line b's opening-move law
+
+**Frame (owner, 2026-12-12).** The work is exploratory and comparative, toward a unified
+v0.1d. **Line a** keeps the fundamental approach: genesis and unfoldment to the 128 (alpha,
+beta-one). **Line b** is the free-spec: other ways to construct the whole while achieving the
+goals and principles already affirmed (beta-two, and the free-spec dialogue). Neither is
+being chosen here. This section tests the owner's synthesis, "alpha's geometry, beta-two's
+genealogy", against the corpus. All of it is hypothesis; none is adopted.
+
+| Fusion move | What it needs to be true | Nearest record | Settling test | Note from the corpus |
+|---|---|---|---|---|
+| Initiation opens a child board; address = path of boards + position + phase; scale lives in the path | A board is a unit with its own 128-geometry, and the path composes | beta-two §5.1; KEX-O003 (product or wreath, total projection to base); v0.1c §3.1 paths | KEX legitimacy test: generators, relations, mechanical trace to base positions | "Board" has no text in any variant. Path-schema pilot is held (alpha §15) |
+| Legal-moves-only: absent role, exhausted grant, wrong stratum, short balance are illegal moves, named by typed-absence class | Refusals can be restated as move legality with no change of verdict | alpha §4.2 (704), §6.3, §7.2; Clause A | Vector parity: each current refusal maps to one illegal-move class | Alpha already refuses these; this is a new framing of existing behaviour, which is a real gain if it names the classes, and a vocabulary change if it does not |
+| Strata as boards of identical geometry; `PROMOTE` the only crossing; the fence becomes topology | Stratum is carried by board identity, not by a bit | alpha §7; beta-two §10 | FND-126 | **Design question:** F is bit 6 of c, derived as [src present] and checked. If the board carries stratum, F is redundant, and a third stratum (projected) cannot fit a 1-bit F |
+| Phase as a partial monoid or category over the 512; certified sub-folds collapse to one signifier; intervals computed, not stored | A composition law exists for phase, defined only when legal | KEX-O005; atlas ("phase needs its own relation before extending to 512") | Formalise the smallest category over a grant-chain scenario; check against kernel verdicts | Atlas excluded phase from the symmetry audit; no phase relation exists yet |
+| Variant boards need a proven homomorphism to the base 128; no homomorphism, no board | The projection is total and mechanical | KEX-O003; beta-one §2.1 (extensions must trace to base or be named stipulations) | As above, per variant geometry | Matches your own stipulation rule (004): a stipulation is allowed if recorded |
+| Suspension distinct from exhaustion and closure; suspend-while-consuming or suspend-while-holding declared at initiation | Three terminal-ish states with different resume rules | beta-two §5.4 parking (no uses, no reserves unless carried); `CLOSE`; alpha §6.3 (uses=0 is dead) | State-machine vectors per option | The two declared suspend options are not in any text |
+| Transmission: sender and receiver hold the fold; opener plus signifier alters state; richer context makes the signifier more predictable | The move record still works when context includes purpose, parent and pace; cross-board citation costs nothing extra | v0.1c §2.11 (four-byte settlement); §2.6-2.7 | FND-127: price W02 and a cross-board citation | **Untested.** In v0.1c the move record addresses its target by a distance back; with boards the address needs the board path, so the two-byte case may hold only within one board |
+| Initiation declares purpose, horizon, pace once in the opening move | These can be stated at one point without per-act cost | beta-two §5.1, §9.3, companion F2 | F2 pilot | K0: purpose, horizon and pace are stipulations; your rule asks that they be recorded as such (FND-123) |
+
+What the fusion would keep from line a: the computed address, derivation checks, phase to
+512, header plus signifier, fold and replay, refusal totality, authority narrowing,
+conservation, seals. What it would take from line b: initiation as opening-move law,
+strata as structure, typed absence with fill rules, explicit causal genealogy. The questions
+that decide whether the two lines meet are FND-126 (where stratum lives) and FND-127 (what
+the two-byte case costs across boards).
+
+## I. Outside candidates named for comparison (not read, not registered)
+
+Supplied by the owner on 2026-12-12, ranked, with the standing carried: claimed, partially
+formalized, retraction history. Titles only; no authors, years or links were supplied, and
+none are invented here. Logged as FND-128. Nothing here is a comparison.
+
+| Candidate | Where it would touch | Posture and depth |
+|---|---|---|
+| Euclidean geometry in the asymptotic spectrum of tensors (Nov 24 family) | K9, K10, K11: geometry that makes computation cheap and addresses computable; fold or path geometry | A; highest priority |
+| Connected-sum monoid of smooth homotopy four-spheres (Dec 4) | K9; KEX-Q001; whether the partial monoid or category over the 512 wants the same treatment | A; abstract and structure |
+| Arithmetic tensor geometry | KEX-O003: one scaffold, two domains, as the variant-board homomorphism question | A; read after the first |
+| Integer multiplication and FFT exponent papers | K11: transmission and computation efficiency | second rank |
+| Paths, trees and grids separate Valiant's hierarchy | scale in the path | second rank |
+| Schanuel, abc, Vojta, Zilber-Pink, extended RH | none | skip for comparison |
 
 ## Appendix A: Muse's matrix (as pasted, dialogue input, not checked)
 
