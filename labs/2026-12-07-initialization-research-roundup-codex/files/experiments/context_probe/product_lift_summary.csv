@@ -1,0 +1,5 @@
+metric,call_value_at_M,distinct_base_products,distinct_outputs_across_8_labeled_forms,models
+call_at_M_and_output_cardinality,0,2,2,8
+call_at_M_and_output_cardinality,0,2,3,8
+call_at_M_and_output_cardinality,0,2,4,4
+call_at_M_and_output_cardinality,1,4,4,10

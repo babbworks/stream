@@ -10,7 +10,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "82c0bc56c3d473d7a87fcf332abb452432cc3218cfaade03e5d8b4d9dd324e0a",
+      "sha256": "eaea17e5982fb71fc2d60a74a027612122f4aeb861f284d93b5993bb22844273",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -46,6 +46,13 @@
           "url": "https://telegra.ph/What-mach-is-12-05"
         }
       ],
+      "disposition": null
+    },
+    {
+      "path": "Starred/structure-inventory.md",
+      "sha256": "1f93b70ab88eb50756512e7de6e3134cd655692925576a2ea6d0a843b0bd8fe2",
+      "status": "unreviewed",
+      "posts": [],
       "disposition": null
     },
     {
@@ -932,8 +939,22 @@
       "disposition": null
     },
     {
+      "path": "docs/creation/review/20-geometry-of-reasoning-and-stream.md",
+      "sha256": "ae9bf6a40e40fb80b608fe907956e0256ee3bbcc0a02d6d291e73332450fff96",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "docs/creation/review/21-stream-as-harness-and-inference-layer.md",
+      "sha256": "f5986b823c4c670f3b54f1f386f13ed5c76658aaffd15432d3a94463ccd2856e",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "docs/creation/review/README.md",
-      "sha256": "421f04a01df8d80934785f9605b0b90c07d935240b0a55f57df86f8a4d05091c",
+      "sha256": "bad0d7c211047ec45ebe20fa52bbe8dc5001dca00ce47ff050e7d57deaf53dba",
       "status": "classified-not-published",
       "posts": [],
       "disposition": {

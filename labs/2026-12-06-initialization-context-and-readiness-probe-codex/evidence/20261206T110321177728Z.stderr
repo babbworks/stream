@@ -1,0 +1,5 @@
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running `<cache>/debug/stream-genesis-runtime-probe`
+thread 'main' panicked at <work>/crates/stream-log/src/lib.rs:155:43:
+index out of bounds: the len is 0 but the index is 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

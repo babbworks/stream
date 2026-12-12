@@ -1,0 +1,10 @@
+metric,value,evidence_scope
+target_coordinate_pairs,64,Arithmetic enumeration of F/S/M/R/D only.
+prior_coordinate_pairs_represented,16,Distinct coordinate tuples present in archived probe results.
+coordinate_pairs_missing,48,No archived constructed witness; not a semantic failure.
+phase_expanded_target_pairs,256,All target coordinates × four phases; phase is outside c.
+prior_phase_pairs_passed,64,Both O sides fully correct in archived per-entry result.
+phase_pairs_unrepresented,192,Unrepresented coordinate/phase pairs.
+prior_strong_consequence_pairs,52,Reclassified from the archived result note's per-relation consequence descriptions.
+prior_record_level_consequence_pairs,12,TO nonposting consequences; weaker than a balance or authority change.
+semantic_duplicate_or_unreachable,unassessed,"Requires term equality, domain-valid witnesses, and a semantic oracle."

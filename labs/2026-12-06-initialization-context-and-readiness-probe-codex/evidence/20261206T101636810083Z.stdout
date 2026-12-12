@@ -1,0 +1,2 @@
+rows=75 exact_roundtrips=74 semantic_roundtrips=75 byte_mismatches=1 semantic_facts=401 explicit_signature_complete=22 candidate_complete=152 inherited_subject=175
+context_derivation=not tested by label-to-position model

@@ -1,0 +1,8 @@
+metric,value,interpretation
+nodes,20,7 macro nodes plus 13 numbered-step nodes.
+attributed_edges,20,"Reported macro ordering, step sequence, and expansion/boundary links."
+reachable_core_nodes,20,Structural reachability from M0; does not establish semantic accessibility.
+routes_M0_to_M6,2,Two structural routes: macro summary and expanded numbered sequence; not semantic duplicates.
+unreachable_core_nodes,0,Zero means all nodes are reachable in this graph encoding only.
+fork_options,13,Options are grouped by question; no Cartesian product or compatibility assumption is made.
+semantic_duplicate_or_inaccessible_leaves,unassessed,Requires semantic equivalence and admissibility rules absent from sources.

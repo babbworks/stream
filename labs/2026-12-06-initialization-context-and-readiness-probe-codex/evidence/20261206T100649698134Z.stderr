@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<work>/experiments/context_probe/audit_corpus.py", line 337, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "<work>/experiments/context_probe/audit_corpus.py", line 310, in main
+    role_rows = build_role_audit()
+                ^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/context_probe/audit_corpus.py", line 192, in build_role_audit
+    origins = role_origins(
+              ^^^^^^^^^^^^^
+  File "<work>/experiments/context_probe/audit_corpus.py", line 282, in role_origins
+    if key in ROLE:
+              ^^^^
+NameError: name 'ROLE' is not defined

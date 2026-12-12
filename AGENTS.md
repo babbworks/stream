@@ -10,6 +10,10 @@
   source material that `design/` points to.
 - `babbworks/babb-home` renders copies of `design/` on the website. Edit here,
   never in those copies.
+- For unfolding, Lean and organizational research, read
+  [`design/RESEARCH-METHOD.md`](design/RESEARCH-METHOD.md): the owner's working
+  method, layered evidence boundaries and shared scenario indexes. It is
+  research guidance, not a normative specification.
 
 ## Project documents
 

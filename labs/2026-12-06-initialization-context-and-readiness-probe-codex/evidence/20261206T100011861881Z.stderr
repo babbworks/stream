@@ -1,0 +1,13 @@
+...............................F............
+======================================================================
+FAIL: test_unscoped_definition_fails_static_check (test_replay.PrefixReplayTests.test_unscoped_definition_fails_static_check)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/context_probe/test_replay.py", line 199, in test_unscoped_definition_fails_static_check
+    self.assertIn("not previously checked", result.errors[1])
+AssertionError: 'not previously checked' not found in 'address 3: static check failed: probe rule must be scoped to attached IS facts'
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.016s
+
+FAILED (failures=1)

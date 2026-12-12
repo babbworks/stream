@@ -1,0 +1,43 @@
+model_id,predecessor,dependent,edge_rationale,evidence_status
+KIND_REGISTER_SELF_BOOTSTRAP,is_kind_kind,active_kind_sort,The first IS is stipulated as the only event that establishes the active kind-sort,candidate assumption
+KIND_REGISTER_SELF_BOOTSTRAP,active_kind_sort,is_kind_kind,The first IS kind operand is stipulated to require an already-active Register kind-sort,candidate assumption
+GENESIS_REQUIRES_FUTURE_UNIT,genesis,is_kind_kind,Genesis must be the first working-log entry; first IS follows Genesis,Plan 12 proposed sequence
+GENESIS_REQUIRES_FUTURE_UNIT,is_kind_kind,is_kind_cross,Owner direction 006 candidate sequence puts kind-kind before kind-cross,archived owner direction; not adoption
+GENESIS_REQUIRES_FUTURE_UNIT,is_kind_cross,unit_ref,Candidate interpretation requires the later cross definition to establish the Unit used by Genesis,candidate assumption
+GENESIS_REQUIRES_FUTURE_UNIT,unit_ref,genesis,Genesis balance is stipulated to require an already-active typed Unit,candidate assumption
+SEED_UNIT_GENESIS_BALANCE,seed_activation,unit_ref,Seed/profile stipulates a primitive Unit identity and sort,analytic alternative
+SEED_UNIT_GENESIS_BALANCE,seed_activation,root_book,Seed/profile supplies or defines the root-book constructor/type,analytic alternative
+SEED_UNIT_GENESIS_BALANCE,seed_activation,genesis,Segment 0 activates the reader/profile before working-log Genesis,Plan 12 proposed sequence
+SEED_UNIT_GENESIS_BALANCE,unit_ref,genesis,Genesis balance uses the seed-defined typed Unit,candidate assumption
+SEED_UNIT_GENESIS_BALANCE,root_book,genesis,Genesis installs its initial balance in the pretyped root book,candidate assumption
+SEED_UNIT_GENESIS_BALANCE,bootstrap_authority,genesis,Genesis acceptance requires authenticated first-recorder/root policy,Plan 12 proposed; policy open
+SEED_UNIT_GENESIS_BALANCE,genesis,is_kind_kind,First IS occurs after the first Genesis entry,Plan 12 + owner direction candidate
+SEED_UNIT_GENESIS_BALANCE,is_kind_kind,is_kind_cross,Candidate owner-direction sequence,archived owner direction; not adoption
+SEED_UNIT_GENESIS_BALANCE,genesis,initial_balance,Genesis creates the typed opening balance under this candidate constructor,analytic alternative
+SEED_UNIT_GENESIS_BALANCE,initial_balance,ordinary_to,A conserved transfer requires a prior balance at its source,Plan 12 proposed TO semantics
+SEED_UNIT_GENESIS_BALANCE,unit_ref,ordinary_to,TO names an active Unit,Plan 12 proposed signature
+SEED_UNIT_GENESIS_BALANCE,is_kind_cross,ordinary_to,Candidate first-TO order follows the kind definitions,owner/workshop candidate; not adopted
+SEED_NATIVE_BALANCE_HANDOFF,seed_activation,unit_ref,Seed/profile stipulates a primitive Unit identity and sort,analytic alternative
+SEED_NATIVE_BALANCE_HANDOFF,seed_activation,root_book,Seed/profile stipulates typed book/account identity,analytic alternative
+SEED_NATIVE_BALANCE_HANDOFF,unit_ref,seed_balance,Seed-native balance is typed by the primitive Unit,analytic alternative
+SEED_NATIVE_BALANCE_HANDOFF,root_book,seed_balance,Seed-native balance is assigned to a typed book/account,analytic alternative
+SEED_NATIVE_BALANCE_HANDOFF,seed_activation,genesis,Genesis follows Segment 0 activation,Plan 12 proposed sequence
+SEED_NATIVE_BALANCE_HANDOFF,seed_balance,genesis,Genesis commits/references the preexisting seed balance under this candidate handoff,analytic alternative
+SEED_NATIVE_BALANCE_HANDOFF,bootstrap_authority,genesis,Genesis acceptance requires authenticated first-recorder/root policy,Plan 12 proposed; policy open
+SEED_NATIVE_BALANCE_HANDOFF,genesis,is_kind_kind,First IS occurs after Genesis,owner direction candidate
+SEED_NATIVE_BALANCE_HANDOFF,is_kind_kind,is_kind_cross,Candidate owner-direction sequence,archived owner direction; not adoption
+SEED_NATIVE_BALANCE_HANDOFF,seed_balance,ordinary_to,Seed balance is available to the log projection before first ordinary TO,analytic alternative
+SEED_NATIVE_BALANCE_HANDOFF,unit_ref,ordinary_to,TO names an active Unit,Plan 12 proposed signature
+POST_IS_BOUNDARY_ISSUANCE,seed_activation,genesis,Segment 0 precedes first working-log Genesis,Plan 12 proposed sequence
+POST_IS_BOUNDARY_ISSUANCE,bootstrap_authority,genesis,Genesis/root profile establishes the bootstrap authority context,Plan 12 proposed; mapping open
+POST_IS_BOUNDARY_ISSUANCE,genesis,is_kind_kind,First IS follows Genesis,candidate source sequence
+POST_IS_BOUNDARY_ISSUANCE,is_kind_kind,is_kind_cross,Candidate owner-direction sequence,archived owner direction; not adoption
+POST_IS_BOUNDARY_ISSUANCE,is_kind_cross,unit_ref,Selected later definition makes the Unit available,analytic alternative
+POST_IS_BOUNDARY_ISSUANCE,unit_ref,boundary_issue,Issuance/source event names an active Unit,analytic alternative
+POST_IS_BOUNDARY_ISSUANCE,root_book,boundary_issue,Issuance event names an initialized destination account/book,analytic alternative
+POST_IS_BOUNDARY_ISSUANCE,bootstrap_authority,boundary_issue,Issuance/source creation requires explicit authority,analytic alternative
+POST_IS_BOUNDARY_ISSUANCE,genesis,root_book,Root book identity is established by or referenced from Genesis,owner direction candidate; mapping open
+POST_IS_BOUNDARY_ISSUANCE,boundary_issue,initial_balance,Authorized boundary issue creates the first nonzero typed balance,analytic alternative
+POST_IS_BOUNDARY_ISSUANCE,initial_balance,ordinary_to,A conserved transfer requires a prior balance,Plan 12 proposed TO semantics
+POST_IS_BOUNDARY_ISSUANCE,unit_ref,ordinary_to,TO names an active Unit,Plan 12 proposed signature
+POST_IS_BOUNDARY_ISSUANCE,is_kind_cross,ordinary_to,First ordinary TO follows candidate definitions,owner/workshop candidate; not adopted

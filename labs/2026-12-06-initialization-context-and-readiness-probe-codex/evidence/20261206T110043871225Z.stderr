@@ -1,0 +1,35 @@
+    Updating crates.io index
+     Locking 13 packages to latest compatible versions
+      Adding block-buffer v0.10.4 (latest: v0.12.1)
+      Adding cpufeatures v0.2.17 (latest: v0.3.1)
+      Adding crypto-common v0.1.7 (latest: v0.2.2)
+      Adding digest v0.10.7 (latest: v0.11.3)
+      Adding generic-array v0.14.7 (latest: v1.4.5)
+      Adding sha2 v0.10.9 (latest: v0.11.3)
+ Downloading crates ...
+  Downloaded crypto-common v0.1.7
+  Downloaded generic-array v0.14.7
+  Downloaded version_check v0.9.5
+  Downloaded cfg-if v1.0.5
+  Downloaded block-buffer v0.10.4
+  Downloaded cpufeatures v0.2.17
+  Downloaded typenum v1.20.1
+  Downloaded sha2 v0.10.9
+  Downloaded digest v0.10.7
+   Compiling version_check v0.9.5
+   Compiling typenum v1.20.1
+   Compiling cfg-if v1.0.5
+   Compiling cpufeatures v0.2.17
+   Compiling generic-array v0.14.7
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling stream-kernel v0.1.0 (<work>/crates/stream-kernel)
+   Compiling stream-log v0.1.0 (<work>/crates/stream-log)
+   Compiling stream-genesis-runtime-probe v0.1.0 (<work>/experiments/context_probe/genesis_runtime)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.23s
+     Running `<cache>/debug/stream-genesis-runtime-probe`
+thread 'main' panicked at <work>/crates/stream-log/src/lib.rs:155:43:
+index out of bounds: the len is 0 but the index is 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
