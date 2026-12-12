@@ -23,6 +23,16 @@ was found in the copy. Citation and the live link remain primary; the
 extracted text is not included. Sha256:
 `4c0f88e2904f64d2a3daec807c17c9de325c9ee0ab4225b4d91424563fd3a077`.
 
+**Petri nets paper copy:** `comparisons/grobelna-karatkevich-petri-nets-2021.pdf`
+— Grobelna & Karatkevich, "Challenges in Application of Petri Nets in
+Manufacturing Systems", *Electronics* 2021, *10*(18), 2305,
+DOI 10.3390/electronics10182305 — supplied by the owner 2026-12-12 and
+included byte-identical (sha256
+`ac2f42135825c634da6c84d0913888c8c45e5478928b77cf0a9c1cf191fcf37c`).
+Licence as stated in the PDF itself: Creative Commons Attribution
+(CC BY) 4.0, copyright the authors, licensee MDPI. Citation and DOI
+remain primary.
+
 ## Standing — read this first
 
 - This register is **research guidance / inspiration tracking, never normative**.
@@ -152,7 +162,7 @@ and section it came from, so any one-liner can be audited against its source pro
 | `comparison_doc` | Document(s) where the source is compared. |
 | `notes` | Verification state, local copies, caveats. |
 
-### `observations.csv` — one row per specific observation (76 rows at backfill, 92 with Aaronson-Watrous)
+### `observations.csv` — one row per specific observation (76 rows at backfill; 116 after 2026-12-12 Macauley-Mortveit, Petri and Aaronson-Watrous full reads)
 
 | Column | Meaning |
 |---|---|
@@ -176,7 +186,7 @@ limits, nonmonotonic items, T1–T5 dispositions, unreviewed-branch pointer; ori
 M1–M10 (plus the open/amusing sub-items inside M4, M5, M6 as their own rows),
 E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by item.
 
-### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending + 3 Aaronson-Watrous = 26)
+### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending + 2 PR #41 extraction rows + 1 Macauley-Mortveit row + 3 Petri rows + 3 Aaronson-Watrous rows = 32)
 
 | Column | Meaning |
 |---|---|
@@ -197,7 +207,8 @@ E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by 
 | `next_step` | The concrete next action when triaged. |
 | `notes` | Deduplication, scope, and standing notes. |
 
-Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison and three parked Aaronson-Watrous rows (24 parked total).
+Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison. On 2026-12-12 EXT-WORK-018 was dispositioned done by review/extraction and EXT-WORK-024/025 were added parked from PR #41, giving **22 parked, 0 queued, 0 active, 2 done, 1 set_aside** (25 total).
+On 2026-12-12 Macauley & Mortveit (EXT-SRC-003) was read in full via arXiv:0909.1723, adding EXT-OBS-093–102 and parked EXT-WORK-027. The Petri nets source (EXT-SRC-004) was also read in full, adding EXT-OBS-103–116 and parked EXT-WORK-028/029/030, giving **26 parked, 0 queued, 0 active, 2 done, 1 set_aside** (29 total); observations rose to 100. Aaronson & Watrous (EXT-SRC-020) was then read in full, adding EXT-OBS-117–132 and parked EXT-WORK-031–033 (renumbered during merge conflict resolution before landing to avoid collisions with parallel register rows), giving **29 parked, 0 queued, 0 active, 2 done, 1 set_aside** (32 total); observations rose to 116.
 Nothing backfilled is queued or active, because the owner has not queued it — parked
 is the honest state for "not yet, but do not lose it." The done row is polycursion
 T4 (changing a link alters later possibilities — already decided spec behaviour,
@@ -307,14 +318,17 @@ were updated to repo paths, with no findings, baselines or read-status
 claims changed. The Winskel PDF was included by owner decision
 2026-12-12 (see Provenance above). The backfill accounting is in
 `backfill-checklist.md`. Future comparisons append rows here; ids are
-never reused or renumbered.
+never reused or renumbered. PR #41 extraction, 2026-12-12: novel parts
+parked as EXT-WORK-024/025 with the program-design note above;
+EXT-WORK-018 dispositioned done; observations unchanged at 76 rows (novel
+parts are proposals, captured as work rows, no new observation warranted).
 
 ## Files in this folder
 
 - `README.md` — this file.
 - `sources.csv` — 20 source rows (18 backfill + 1 pending q-stability, abstract only + Aaronson-Watrous read in full).
-- `observations.csv` — 92 observation rows.
-- `suggested-work.csv` — 26 suggested-work rows (24 parked incl. pending q-stability comparison, 1 done, 1 set aside).
+- `observations.csv` — 116 observation rows (76 backfill + 10 Macauley-Mortveit full-read + 14 Petri full-read + 16 Aaronson-Watrous).
+- `suggested-work.csv` — 32 suggested-work rows (29 parked incl. pending q-stability comparison, PR #41 extraction, Macauley-Mortveit, Petri and Aaronson-Watrous rows, 2 done, 1 set aside).
 - `comparison-template.md` — template for future comparison documents.
 - `backfill-checklist.md` — item-by-item accounting for the three backfilled
   comparisons, counts, deduplication decisions, and verification results.
@@ -323,7 +337,19 @@ never reused or renumbered.
 - `comparisons/polycursion-sources.md` — polycursion five-source comparison.
 - `comparisons/polycursion-note-2026-12-11.md` — polycursion note as sent
   2026-12-11, provenance preserved.
+- `comparisons/polycursion-program-design-parked.md` — parked proposal
+  extracted 2026-12-12 from PR #41 (interaction-link schema, benchmark
+  criteria, work packages A–I, gates, first campaign); not adopted, pilot
+  held, PR #41 closed as superseded by this register.
 - `comparisons/origami-folding-inspiration.md` — origami/folding inspiration
   exploration.
+- `comparisons/macauley-mortveit-update-sequence-stability.md` — Macauley &
+  Mortveit full-read comparison, 2026-12-12 (EXT-SRC-003 upgraded from
+  mapped_from_note).
+- `comparisons/grobelna-karatkevich-petri-nets-2021.md` — Petri nets in
+  manufacturing full-read comparison, 2026-12-12 (EXT-SRC-004 upgraded
+  from mapped_from_note; DC1 process-state view candidate parked).
+- `comparisons/grobelna-karatkevich-petri-nets-2021.pdf` — the paper,
+  owner-supplied 2026-12-12, CC BY 4.0 as stated in the PDF.
 - `comparisons/aaronson-watrous-ctc-2008.md` — Aaronson & Watrous closed
   timelike curves comparison, first pass 2026-12-12, baseline `9e5649a`.
