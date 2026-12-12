@@ -34,6 +34,8 @@ Read its README first.
 | Outside sources and adoption status | `design/registers/stream-research-register` |
 | Imported material compared with Stream: tagged observations, suggested tests, two postures | [`design/outside-comparisons/`](design/outside-comparisons/README.md) |
 | Structural kernel questions not yet a lab or decision: options, invariants, settling tests | [`design/kernel-explorations/`](design/kernel-explorations/README.md) |
+| Mathematical spaces baseline: mapped/incomplete spaces, primitive computations | [`design/mathematical-atlas/`](design/mathematical-atlas/README.md) |
+| Session state at a pause or pivot: decisions, queued and parked work | [`design/sessions/`](design/sessions/README.md) |
 | Account-category pairs and their phrases | `design/registers/stream-accounting-pairs` |
 | Test runs, vectors, benchmarks | `design/registers/stream-test-results` |
 | Kernel construction by language | `design/registers/stream-implementations` |
