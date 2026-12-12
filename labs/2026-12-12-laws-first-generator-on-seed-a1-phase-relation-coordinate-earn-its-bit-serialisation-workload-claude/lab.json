@@ -24,12 +24,31 @@
       "how": "tests"
     },
     {
+      "ref": "file:kernel/v0.1c/kernel/kernel01c.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/declared-breaks.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/declared_breaks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/laws-first-generator/earn_its_bit_kernel.py",
       "how": "changes",
       "auto": true
     },
     {
       "ref": "file:experiments/laws-first-generator/phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_declared_breaks.py",
       "how": "changes",
       "auto": true
     },
@@ -42,10 +61,6 @@
       "ref": "file:experiments/laws-first-generator/test_phase_relation.py",
       "how": "changes",
       "auto": true
-    },
-    {
-      "ref": "file:kernel/v0.1c/kernel/kernel01c.py",
-      "how": "tests"
     }
   ]
 }

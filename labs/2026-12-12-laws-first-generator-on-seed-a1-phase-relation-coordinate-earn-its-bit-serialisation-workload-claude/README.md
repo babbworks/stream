@@ -36,6 +36,15 @@ with a `record` grant) and replays them through the v0.1c native kernel. Slice 1
 and is, D=0, every F, S and M: 16 of the 64 coordinate pairs. Not run: may, to, undo (D=1), and
 settlement.
 
+**Stage 2, re-scoped (owner direction 2026-12-12): the declared-breaks register for gen-spec**
+(`experiments/laws-first-generator/declared_breaks.py`, `declared-breaks.csv`, tests
+`test_declared_breaks.py`). The test of a successor is whether it diverges from v0.1c exactly where
+it declared, so this builds the list of declared breaks. Part A is mechanical: the 17 rows of alpha
+section 1 ("What changes from v0.1c"). Part B is the author's reading of gen-spec-1 as of PR #95
+head `c50455bf8714192cbe86f57b7cd43d0f3ce5e828` (not yet on main; rebuild against main once #95 merges): for each alpha break,
+whether gen-spec-1 states it, partly states it, or is silent. Part C: gen-spec-1's own 11
+departures from v0.1c, with settling tests.
+
 **Stages 3 and 4 (not started):** a canonical end-state serialisation; a binary workload of v0.1c
 move records priced same-board and cross-board.
 
@@ -82,17 +91,45 @@ position, weakest first (the O twin has no consequence at creation for a non-roo
 - **2 of 16 are earned at creation:** enacted, committed `is` facts (c2/c10 and c34/c42): the
   actor's own subject is accepted, a root's subject is refused 705 without a grant and accepted
   with one.
+**Framing (owner direction 2026-12-12): v0.1c is evidence, not oracle.** v0.1c is an unfrozen draft
+with 111 findings, among them the shapes gen-spec exists to reject. This slice shows what the
+current kernel does; it cannot say whether O earns its bit in the design, because the guards it
+measures are themselves among the findings. The lab therefore moves to testing the successor on
+its own terms (declared breaks, then an executable legality core) and does not extend this
+slice to may, to and undo.
+
 Read this narrowly. It does not say O is unearned: for pending creation the consequence is
 deferred to settlement (the flip rule), `in` carries it in the boundary, and the O check (500) is a
 real derivation consequence. It says the v0.1c kernel's *authority guards* do not distinguish the
 O twins at most of these positions, which is the divergence the 2026-12-03 note flagged for `in`
-("the reader's guard checks authority over the boundary instead"). A grant that authorises an
+("the reader's guard checks authority over the boundary instead"). Whether gen-spec should keep
+the boundary rule or authorise over the member is a design question for the owner, not a result. A grant that authorises an
 `is` act is never consumed (kernel line 745 discards it), the shape of FND-024, so use counts
 cannot show the authority path; the verdict is the measure.
 
 Assumptions for slice 1: the actor is non-root with a `record` grant; the O=1 subject is owned by
 a root, not by another non-root; settlement is not measured. The kernel is v0.1c, which alpha
 changes in places (reported authority, pending lifecycle).
+
+**Result of the register.** Alpha declares 17 breaks from v0.1c. gen-spec-1 states 4 (seals,
+absent roles, amend, frame fence), states 4 partly (uses, phase and items, Reader, performance), and is
+silent on 9 (wire version, bounds, digest meaning, signatures and names, validity, reach, deference,
+context authority, anchors). Silence is not an error: gen-spec-1 does not say whether it inherits
+alpha's declared breaks, so under the owner's test those 9 would show up as undeclared divergences
+the moment a legality suite runs. The register therefore asks gen-spec-1 one question: inherit
+alpha's declared breaks by reference, or restate them? Several of the silent rows are wire-level and
+may be left to the transport work deliberately; that should be said.
+
+**Decision card for the owner (a question, not a finding): authority for `in` acts under gen-spec.**
+The v0.1c kernel checks authority over the boundary and never over the member, so the O twins
+(who owns the member) have no consequence at creation. Options:
+(a) boundary only (inherited from v0.1c and alpha): boundary governs admission; O is a derived
+label with its consequence at settlement and in the Reader. (b) member only: standing over the
+thing joining. (c) both: boundary governs admission, member governs standing; the O twins then differ
+in consequence, which is what earn-its-bit asks. Muse's lean is (c). Cost of (c): a second check
+on every committed `in`, and a rule for who has standing over a member that is a resource.
+Reversible before freeze. Settling test: Legal() core, clause 4, run with each option over the
+`in` vectors. Not decided.
 
 **Open from slice 1.** The other 48 pairs: `may` and `to` (grant and book setup with a non-root
 actor), undo (D=1), and settlement forms; whether a non-root O=1 owner changes the pattern; and

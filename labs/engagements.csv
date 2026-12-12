@@ -1696,11 +1696,14 @@ lab,ref,how
 2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:kernel/v0.1c2/seed/a1/seed.py,uses
 2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:spec/versions/v0.1c2.md,uses
 2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:spec/versions/v0.1d-alpha.md,tests
+2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:kernel/v0.1c/kernel/kernel01c.py,tests
+2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:experiments/laws-first-generator/declared-breaks.csv,changes
+2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:experiments/laws-first-generator/declared_breaks.py,changes
 2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:experiments/laws-first-generator/earn_its_bit_kernel.py,changes
 2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:experiments/laws-first-generator/phase_relation.py,changes
+2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:experiments/laws-first-generator/test_declared_breaks.py,changes
 2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:experiments/laws-first-generator/test_earn_its_bit_kernel.py,changes
 2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:experiments/laws-first-generator/test_phase_relation.py,changes
-2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude,file:kernel/v0.1c/kernel/kernel01c.py,tests
 2026-12-12-trace-diagram-origami-muse,file:kernel/v0.1c/vectors/kernel-v0.1c-moves.jsonl,uses
 2026-12-12-trace-diagram-origami-muse,file:design/outside-comparisons/comparisons/origami-folding-inspiration.md,uses
 2026-12-12-trace-diagram-origami-muse,file:design/outside-comparisons/suggested-work.csv,changes
