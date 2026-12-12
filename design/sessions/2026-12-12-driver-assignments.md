@@ -45,3 +45,23 @@ beta-two layout as evidence.
 Merge both, reconcile divergences, update gen-spec-1 declared
 breaks and examinations with counterexamples, prepare decision
 cards 1-16 one at a time. F-bit test design after Legal corpora.
+
+## Context pack — read before starting (both lanes)
+
+- `design/sessions/2026-12-12-beta-free-spec-briefing.md` — framing,
+  categories gen-spec/free-spec, ingestion order, rules.
+- `spec/versions/gen-spec-1.md` — draft under test; open gates §10.
+- `design/kernel-explorations/notes/gen-spec-1-legal-moves.md`,
+  `gen-spec-2-variant-boards.md`, `gen-spec-3-suspension-horizon.md`
+  — examinations, with Claude counterexamples in PR #96 handoff.
+- `design/synthesis/gen-spec-remine-52.md` — concept verdicts.
+- Standing: v0.1c evidence not oracle; declared-break test;
+  branch + PR, propose merge, driver merges; bare ids; no FND
+  rows for dialogue; honest read status; tests recorded.
+
+Claude additionally: alpha §8/Appendix B, beta-one P0 list,
+findings register, own lab in PR #96 (Legal core, declared-breaks
+register), Codex wire lab parameters.
+Codex additionally: own wire-cost lab (PR #99), gen-spec-1 §2/§9
+board path/transmission, Legal() classification summary above,
+examination 1 legal-events pricing.
