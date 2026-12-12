@@ -137,7 +137,7 @@ Semicolon-separated lists are used inside `comparison`, `source_ids`, and
 `observation_ids` fields. Every row points back to the exact comparison document
 and section it came from, so any one-liner can be audited against its source prose.
 
-### `sources.csv` — one row per outside source (18 backfill rows + 1 pending = 19)
+### `sources.csv` — one row per outside source (18 backfill rows + 1 pending + 1 Aaronson-Watrous = 20)
 
 | Column | Meaning |
 |---|---|
@@ -152,7 +152,7 @@ and section it came from, so any one-liner can be audited against its source pro
 | `comparison_doc` | Document(s) where the source is compared. |
 | `notes` | Verification state, local copies, caveats. |
 
-### `observations.csv` — one row per specific observation (76 rows at backfill)
+### `observations.csv` — one row per specific observation (76 rows at backfill, 92 with Aaronson-Watrous)
 
 | Column | Meaning |
 |---|---|
@@ -176,7 +176,7 @@ limits, nonmonotonic items, T1–T5 dispositions, unreviewed-branch pointer; ori
 M1–M10 (plus the open/amusing sub-items inside M4, M5, M6 as their own rows),
 E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by item.
 
-### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending = 23)
+### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending + 3 Aaronson-Watrous = 26)
 
 | Column | Meaning |
 |---|---|
@@ -197,7 +197,7 @@ E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by 
 | `next_step` | The concrete next action when triaged. |
 | `notes` | Deduplication, scope, and standing notes. |
 
-Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison (21 parked total).
+Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison and three parked Aaronson-Watrous rows (24 parked total).
 Nothing backfilled is queued or active, because the owner has not queued it — parked
 is the honest state for "not yet, but do not lose it." The done row is polycursion
 T4 (changing a link alters later possibilities — already decided spec behaviour,
@@ -312,9 +312,9 @@ never reused or renumbered.
 ## Files in this folder
 
 - `README.md` — this file.
-- `sources.csv` — 19 source rows (18 backfill + 1 pending q-stability, abstract only).
-- `observations.csv` — 76 observation rows.
-- `suggested-work.csv` — 23 suggested-work rows (21 parked incl. pending q-stability comparison, 1 done, 1 set aside).
+- `sources.csv` — 20 source rows (18 backfill + 1 pending q-stability, abstract only + Aaronson-Watrous read in full).
+- `observations.csv` — 92 observation rows.
+- `suggested-work.csv` — 26 suggested-work rows (24 parked incl. pending q-stability comparison, 1 done, 1 set aside).
 - `comparison-template.md` — template for future comparison documents.
 - `backfill-checklist.md` — item-by-item accounting for the three backfilled
   comparisons, counts, deduplication decisions, and verification results.
@@ -325,3 +325,5 @@ never reused or renumbered.
   2026-12-11, provenance preserved.
 - `comparisons/origami-folding-inspiration.md` — origami/folding inspiration
   exploration.
+- `comparisons/aaronson-watrous-ctc-2008.md` — Aaronson & Watrous closed
+  timelike curves comparison, first pass 2026-12-12, baseline `9e5649a`.
