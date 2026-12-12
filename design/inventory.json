@@ -10,7 +10,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "5529466d82aacc93637c4da8a1c57bc8171524d6cd472305500f771fe50030d2",
+      "sha256": "fd41424bd6d5a6c3183ccf0a9120849f858502df5eea6f3d11e1a6eab2bbe7b2",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -13587,6 +13587,13 @@
     {
       "path": "spec/versions/README.md",
       "sha256": "64b68f0a6f790af91a0717b81bfacabce770892604f4ec10bbc11927bf3f97c3",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "spec/versions/gen-spec-1.md",
+      "sha256": "f9d2d44754b4141bf773355025ac630d43166b7620a8a54889779473a1101f25",
       "status": "unreviewed",
       "posts": [],
       "disposition": null

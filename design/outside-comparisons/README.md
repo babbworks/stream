@@ -56,6 +56,11 @@ remain primary.
   only with an explicit bridge.
 
 Entry point for agents: the Outside comparisons section of `AGENTS.md`.
+Uniform protocol: [`METHOD.md`](METHOD.md) — canonical files vs generated
+views, intake/source standing, analogy discipline, two postures, concept
+extraction, principle-vs-patch classification, recurring-cost accounting,
+fuse decision records in `design/synthesis/fuse-tracking.csv`, file updates
+by stage, uniform findings, and falsification.
 `design/RESEARCH-METHOD.md` ties the two postures below to the L0–L6 layers
 and the layer transition gate.
 
