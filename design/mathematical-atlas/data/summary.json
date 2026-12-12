@@ -1,0 +1,241 @@
+{
+  "anchor_abstract_states_depth6": 84,
+  "anchor_note": "Authority abstracted away; clock-state shape only.",
+  "asymmetric_pairs": 256,
+  "continuation_edges": 768,
+  "diameter_reachable": 1,
+  "distance_histogram": {
+    "1": 640
+  },
+  "in_degree_distribution": {
+    "4": 64,
+    "8": 64
+  },
+  "monoid_maps": 8,
+  "monoid_orbit_sizes": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "monoid_orbits": 16,
+  "out_degree_distribution": {
+    "4": 64,
+    "8": 64
+  },
+  "position_semantic_status": {
+    "seed label only; per-verb argument signature not defined": 128
+  },
+  "refusal_codes_in_kernel": [
+    102,
+    200,
+    203,
+    210,
+    211,
+    212,
+    213,
+    400,
+    401,
+    403,
+    412,
+    500,
+    501,
+    600,
+    601,
+    602,
+    603,
+    610,
+    611,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709,
+    710,
+    715
+  ],
+  "refusal_families": {
+    "authority/guard (7xx)": 11,
+    "continuation/link (6xx)": 6,
+    "derivation (5xx)": 2,
+    "form/wire-adjacent (1xx)": 1,
+    "quantity/step (4xx)": 4,
+    "state/time (2xx)": 6
+  },
+  "refusal_note": "Raise-site inventory only; reachability by position/phase requires generated-entry sweeps (staged).",
+  "scc_count": 32,
+  "scc_sizes": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "self_loops": 128,
+  "staged": [
+    "F/S/O derivation census: needs generated entries with role context; position alone does not determine derivation.",
+    "Quantity conservation sweep: needs generated settlement traces against native kernel.",
+    "Refusal reachability by position/phase: needs generated-entry sweep per code.",
+    "Authority reachability: grant attenuation/revocation enumeration needs scenario generator.",
+    "View composition/hiding: parked, undefined.",
+    "Trait space Q3: undefined until freeze."
+  ],
+  "stems": 16,
+  "symmetric_pairs": 192,
+  "twins": [
+    {
+      "both_labelled": 64,
+      "neither_labelled": 0,
+      "one_labelled": 0,
+      "pairs": 64,
+      "twin_axis": "direction_D"
+    },
+    {
+      "both_labelled": 64,
+      "neither_labelled": 0,
+      "one_labelled": 0,
+      "pairs": 64,
+      "twin_axis": "other_O"
+    },
+    {
+      "both_labelled": 64,
+      "neither_labelled": 0,
+      "one_labelled": 0,
+      "pairs": 64,
+      "twin_axis": "possible_M"
+    },
+    {
+      "both_labelled": 64,
+      "neither_labelled": 0,
+      "one_labelled": 0,
+      "pairs": 64,
+      "twin_axis": "sign_S"
+    },
+    {
+      "both_labelled": 64,
+      "neither_labelled": 0,
+      "one_labelled": 0,
+      "pairs": 64,
+      "twin_axis": "frame_F"
+    }
+  ],
+  "unreachable_ordered_pairs": 15616,
+  "verb_labels_present": 128,
+  "workshop": {
+    "cites_entries": 2307,
+    "distinct_books_touched": 800,
+    "distinct_recorders": 26,
+    "distinct_subjects": 1441,
+    "entries_parsed": 9108,
+    "note": "Explicit fields only; v0.1b synthetic log; no refusals in source.",
+    "top_cite_targets": [
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        9,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        11,
+        1
+      ]
+    ],
+    "top_recorders": [
+      [
+        "actor:machine-01",
+        461
+      ],
+      [
+        "actor:human-03",
+        459
+      ],
+      [
+        "actor:agent-10",
+        431
+      ],
+      [
+        "actor:human-04",
+        413
+      ],
+      [
+        "actor:human-05",
+        405
+      ]
+    ],
+    "top_subjects": [
+      [
+        "outside:credit",
+        560
+      ],
+      [
+        "thing:job-01099",
+        7
+      ],
+      [
+        "thing:job-01029",
+        7
+      ],
+      [
+        "thing:job-00154",
+        7
+      ],
+      [
+        "thing:job-00301",
+        7
+      ]
+    ]
+  }
+}
