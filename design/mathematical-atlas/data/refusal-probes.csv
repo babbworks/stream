@@ -1,0 +1,64 @@
+code,probe,outcome,verdict_code,reason,note
+102,anchor m=str,refused,102,time anchor not readable,
+102,anchor roles=sk (no m),refused,102,time anchor not readable,
+102,anchor m=int control,accepted,0,,control
+403,"ordinary fact, rec extra deleted",refused,403,every entry names its recorder (rec),site _fact; second site _actor is dead (birth precedes lookup)
+501,roles=o only,refused,501,"the subject is absent, so O cannot be derived",
+501,roles=km is,refused,501,"the subject is absent, so O cannot be derived",
+501,F=1 no src masks (701 first),refused,701,a reported entry must name its source (src),masking
+200,"genesis seed wrong, preamble right",refused,200,GENESIS seed is not this kernel,"mismatch code, not wrong-seed code; replay_kernel=complete"
+200,preamble=genesis=wrong (equal),accepted,0,,direct Kernel accepts; replay seed gate refuses; replay_kernel=unavailable
+212,roots empty,refused,212,GENESIS must name at least one root, replay_kernel=complete
+212,roots empty masks 200,refused,212,GENESIS must name at least one root,roots check first; replay_kernel=complete
+212,second genesis fact o != log,refused,212,a further GENESIS fact births a root into the log, replay_kernel=complete
+400,s=pack ref,refused,400,Register None is not known,pack ref resolves without reg
+400,s=reg 9999,exception:WireError,400,400: unknown Register index,"wire exception, no verdict"
+400,issuer s=pack ref,refused,400,the book is not known,book-not-known site
+600,undo no cites c=1,refused,600,an undo cites the entry it undoes,
+600,cites genesis,refused,600,cites: no such entry,
+600,cites refused entry,refused,600,cites: no such entry,refused entries are not in items
+600,retire cites refused,refused,600,retire: no such entry,
+603,"end cites begin, M flipped c=16",refused,603,an end cites an open begin with the same position,
+603,second end cites done begin,refused,603,an end cites an open begin with the same position,
+603,end cites instant establishment,refused,603,an end cites an open begin with the same position,
+610,"records amount differs, no adjust",refused,610,"records: the amount differs, so set adjust and give a reason",
+610,"records adjust, no reason",refused,610,records: an adjustment needs a reason,
+610,records adjust+reason control,accepted,0,,control
+610,records target F=0,refused,610,records: turns a reported entry into an enacted one of the same relation and class,
+610,actuates no outcome,refused,610,actuates: give the outcome,
+610,actuates outcome control,accepted,0,,control
+610,anticipates no model/horizon,refused,610,anticipates: give the model and the horizon,
+610,anticipates target pending,refused,610,anticipates: a forecast built from committed entries,
+610,realises without settle link,refused,610,"realises: an observation, cited by an entry that settles a pending item",
+610,under cites non-may entry,refused,610,under: cites a live grant,
+610,acknowledges not a party,refused,610,acknowledges: not a party to the entry,
+610,records cites genesis,refused,610,records: #1 is not an entry,
+704,posting transfer roles=s only,refused,704,"a transfer that posts needs from, to, unit and quantity",
+704,"posting roles=so, no k/m",refused,704,"a transfer that posts needs from, to, unit and quantity",
+704,sample phase bypass roles=s,accepted,0,,bypass
+704,undo establishment not in boundary,refused,704,not in that boundary,
+704,undo is after withdraw (dead site),accepted,0,,"accepted: registry key set to None, never deleted"
+704,"auth settle, pending target no k/m (crash shape)",exception:KeyError,,'m',balance guard reads target m before 704 site
+704,"sample settle, pending target no k",refused,704,unit differs from the cited entry,
+706,"rec=holder for=owner, no record-over-actor",refused,706,the recorder holds no grant to record for the actor,
+706,no record-over-log masks (709),refused,709,the recorder holds no right to write to this log,masking
+706,record-over-actor grant control,accepted,0,,control
+706,anchor rec=stranger for=owner bypass,accepted,0,,bookkeeping path skips guard_rights
+708,step.limit=1 pull at chain depth 1,accepted,0,,
+708,step.limit=1 pull at chain depth 2,accepted,0,,
+708,step.limit=1 pull at chain depth 3,accepted,0,,
+708,step.limit=1 pull at chain depth 4,refused,708,step limit reached while tracing authority,
+708,step.limit=1 threshold,measured,,"first 708 at ('pull', 4)",expected pull depth limit+3
+708,step.limit=2 pull at chain depth 1,accepted,0,,
+708,step.limit=2 pull at chain depth 2,accepted,0,,
+708,step.limit=2 pull at chain depth 3,accepted,0,,
+708,step.limit=2 pull at chain depth 4,accepted,0,,
+708,step.limit=2 pull at chain depth 5,refused,708,step limit reached while tracing authority,
+708,step.limit=2 threshold,measured,,"first 708 at ('pull', 5)",expected pull depth limit+3
+708,step.limit=3 pull at chain depth 1,accepted,0,,
+708,step.limit=3 pull at chain depth 2,accepted,0,,
+708,step.limit=3 pull at chain depth 3,accepted,0,,
+708,step.limit=3 pull at chain depth 4,accepted,0,,
+708,step.limit=3 pull at chain depth 5,accepted,0,,
+708,step.limit=3 pull at chain depth 6,refused,708,step limit reached while tracing authority,
+708,step.limit=3 threshold,measured,,"first 708 at ('pull', 6)",expected pull depth limit+3

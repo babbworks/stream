@@ -1,0 +1,4 @@
+jobs,entries,subjects,recorders,books,objects,s_rec_pairs,s_book_pairs,rec_book_pairs,proj_nodes,proj_edges,proj_components,outside_credit_degree,outside_credit_mentions,job_subjects,max_job_subject_degree,max_recorder_degree,book_object_once
+100,760,121,26,67,75,141,67,67,194,255,6,68,47,100,1,15,1
+300,2277,361,26,200,208,386,200,200,527,726,1,166,140,300,1,38,1
+1200,9108,1441,26,800,808,1466,800,800,2027,2826,1,586,560,1200,1,101,1
