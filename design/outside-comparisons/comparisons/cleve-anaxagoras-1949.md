@@ -87,7 +87,9 @@ aggregation of ultimate units. Against Aristotle's flesh-and-bone
 examples, the fragments exemplify seeds by opposed qualities — moist/
 dry, warm/cold, bright/dark, rare/dense. Cleve reconstructs elements
 as the qualities themselves, each with infinitely many particles
-(*moirai*, portions), infinitely divisible geometrically, no smallest,
+(*moirai*, portions; Cleve rejects infinitely many element *kinds* —
+their number is undetermined, "many and manifold" — while particles
+of each are equally infinite), infinitely divisible, no smallest,
 space filled without void. Composite bodies (*mereiai*, "grown-
 together" aggregates/molecules in Cleve's terminology) have a
 combining-ratio of moiras; what a thing appears as is what predominates
@@ -153,7 +155,7 @@ plants too have nous in Cleve's reading.
 | # | Contact | STREAM side | Source side |
 |---|---|---|---|
 | C1 | **Genesis as differentiation from undifferentiated condition.** Structural: order arises by distinguishing within a prior whole, not by importing parts. | GENESIS entry 1 births log boundary, roots, policy; seed kinds pre-exist as stipulated table; births differentiate identities in log order (§13.10, §3.2). | Pantahomou: everything together, then differentiation from one point (fragment + Cleve III–IV). |
-| C2 | **Principle elements finite table vs infinite qualities.** Inversion contact, named axis: cardinality of primitives. | 128 positions, seven bits, eight seed kinds, monoid moves, 768 continuations — finite, enumerable, hash-named kernel. | Infinite elements/moiras, no smallest, infinite divisibility (fragment/Cleve I). |
+| C2 | **Principle elements finite table vs infinite qualities.** Inversion contact, named axis: cardinality of primitives. | 128 positions, seven bits, eight seed kinds, monoid moves, 768 continuations — finite, enumerable, hash-named kernel. | Infinite moiras of undetermined-many element kinds, no smallest, infinite divisibility (fragment/Cleve I). |
 | C3 | **Ordering principle unmixed with what it orders.** Structural: orderer must not be one more item in the mixture it governs. | Kernel rules are not entries; policy stated in GENESIS, kernel has no defaults (d-050); verdicts derived, F/S/O checked. Owner/root authority distinct from books governed. | Nous unmixed, alone by itself, else mixture would hinder its rule (fragment B12 tradition; Cleve II). |
 | C4 | **Identity by predominance vs identity by birth.** Inversion: appearance/identity criterion. | Identity is birth path/Register index; labels never identity (d-047); kind fixed at birth (d-049). | A thing is/appears what predominates in its mixture, containing all else in minority (fragment/Cleve I–II). |
 | C5 | **No creation from nothing; change as rearrangement.** Structural conservation shape. | Quantities whole steps, exact integer arithmetic, no negative balance except issuers/outside books (703), transfers settle holds; births/refusals accounted, indices not reused. | Generation/decay are combination/separation of pre-existing moiras; hair not from non-hair (fragment). |
@@ -167,7 +169,7 @@ plants too have nous in Cleve's reading.
 
 ## 3. Sharp divergence — do not force matches
 
-1. **Finite stipulation vs infinite mixture.** STREAM's power is
+1. **Finite stipulation vs infinite mixture.** Element kinds undetermined-many, particles equally infinite per Cleve; STREAM's power is
    enumerability: 128 cells checked at start-up, seed hash, vectors.
    Anaxagoras' power is inexhaustibility: no smallest, everything in
    everything. Importing infinity would destroy conformance testing;
