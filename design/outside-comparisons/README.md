@@ -176,7 +176,7 @@ limits, nonmonotonic items, T1–T5 dispositions, unreviewed-branch pointer; ori
 M1–M10 (plus the open/amusing sub-items inside M4, M5, M6 as their own rows),
 E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by item.
 
-### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending = 23)
+### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending + 2 PR #41 extraction rows = 25)
 
 | Column | Meaning |
 |---|---|
@@ -197,7 +197,7 @@ E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by 
 | `next_step` | The concrete next action when triaged. |
 | `notes` | Deduplication, scope, and standing notes. |
 
-Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison (21 parked total).
+Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison. On 2026-12-12 EXT-WORK-018 was dispositioned done by review/extraction and EXT-WORK-024/025 were added parked from PR #41, giving **22 parked, 0 queued, 0 active, 2 done, 1 set_aside** (25 total).
 Nothing backfilled is queued or active, because the owner has not queued it — parked
 is the honest state for "not yet, but do not lose it." The done row is polycursion
 T4 (changing a link alters later possibilities — already decided spec behaviour,
@@ -307,14 +307,17 @@ were updated to repo paths, with no findings, baselines or read-status
 claims changed. The Winskel PDF was included by owner decision
 2026-12-12 (see Provenance above). The backfill accounting is in
 `backfill-checklist.md`. Future comparisons append rows here; ids are
-never reused or renumbered.
+never reused or renumbered. PR #41 extraction, 2026-12-12: novel parts
+parked as EXT-WORK-024/025 with the program-design note above;
+EXT-WORK-018 dispositioned done; observations unchanged at 76 rows (novel
+parts are proposals, captured as work rows, no new observation warranted).
 
 ## Files in this folder
 
 - `README.md` — this file.
 - `sources.csv` — 19 source rows (18 backfill + 1 pending q-stability, abstract only).
 - `observations.csv` — 76 observation rows.
-- `suggested-work.csv` — 23 suggested-work rows (21 parked incl. pending q-stability comparison, 1 done, 1 set aside).
+- `suggested-work.csv` — 25 suggested-work rows (22 parked incl. pending q-stability comparison and PR #41 extraction rows, 2 done, 1 set aside).
 - `comparison-template.md` — template for future comparison documents.
 - `backfill-checklist.md` — item-by-item accounting for the three backfilled
   comparisons, counts, deduplication decisions, and verification results.
@@ -323,5 +326,9 @@ never reused or renumbered.
 - `comparisons/polycursion-sources.md` — polycursion five-source comparison.
 - `comparisons/polycursion-note-2026-12-11.md` — polycursion note as sent
   2026-12-11, provenance preserved.
+- `comparisons/polycursion-program-design-parked.md` — parked proposal
+  extracted 2026-12-12 from PR #41 (interaction-link schema, benchmark
+  criteria, work packages A–I, gates, first campaign); not adopted, pilot
+  held, PR #41 closed as superseded by this register.
 - `comparisons/origami-folding-inspiration.md` — origami/folding inspiration
   exploration.
