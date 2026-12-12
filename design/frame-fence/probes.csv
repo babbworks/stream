@@ -1,0 +1,21 @@
+probe,area,result,leak,note
+reported-grant-usable,grants,grant accepted; alice enacted accepted,yes,reported may creates live authority usable enacted
+enacted-grant-control,grants,grant accepted; alice enacted accepted,control,enacted grant same
+no-grant-control,grants,refused 709,control,alice alone refused recorder right
+under-reported-grant,grants,accepted,yes,"under checks live/holder only, no frame"
+enacted-amend-reported-grant,grants,accepted; actions=[],yes,amend path ignores F/src
+reported-amend-enacted-grant,grants,accepted; actions=[],yes,reported amend modifies enacted grant
+revoke-cross-76-13,grants,refused 601,no,continuation F bit blocks cross-frame revoke
+revoke-cross-12-77,grants,refused 601,no,continuation F bit blocks cross-frame revoke
+reported-reserve-blocks-enacted,reserves,pending accepted; enacted refused 703; reserved=[995],yes,global reserved key book/unit no partition
+enacted-settle-reported-pending,reserves,refused 601,no,"continuation blocks, reserve stranded for auth"
+reported-retire-releases,reserves,retire accepted; enacted after accepted; reserved=[0],partial,only reported continuation releases auth-blocking reserve
+records-duplicate-same-book,promotion,refused 611,no,used key records/pos/destination
+records-duplicate-other-book,promotion,accepted,yes,same reported posting promoted again to another destination
+records-altered-may,promotion,accepted; grants=2,yes,"records checks relation/class only for may, holder/scope/actions can differ"
+records-pending-reported,promotion,refused 703; reserved=[995],yes,promotion posts auth but reported reserve remains global
+obs-books-partitioned,partitions,"accepted; obs=[-500, 500] authbooks=2",no,"books split, no obs balance guard agreed"
+reported-births-steps-global,identities,"reported accepted; enacted accepted; step=2 owner_s=(14,)",partial,register identity necessarily global; ownership/step born reported govern enacted
+enacted-anchor,bookkeeping,accepted; time=1000,control,bookkeeping path ignores F/src/phase
+reported-anchor-shape,bookkeeping,accepted; time=1000,yes,bookkeeping path ignores F/src/phase
+acknowledges-used-global,used,enacted accepted; reported second refused 611,partial,evidence used set global across frames
