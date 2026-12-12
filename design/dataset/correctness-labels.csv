@@ -1,0 +1,4 @@
+source,unit,entries,accepted,refused,refusal_codes,version,label,verdict_basis
+reader-study-33,log,33,32,1,500 at entry 8,v0.1c,curated,recorded in examples README and brief inventory; not re-run at assembly
+native-vectors-52,52 vectors,213,165,48,18 of 30 codes covered; uncovered 102 200 212 400 403 501 600 603 610 704 706 708,v0.1c,curated,recorded in atlas batch 2; not re-run at assembly
+atlas-refusal-probes,63 probes,,,,all 12 vector-uncovered codes reached with qualifications,v0.1c,curated-probe,recorded in atlas batch 3 FND-002; probe reach is not vector coverage
