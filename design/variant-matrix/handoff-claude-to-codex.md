@@ -88,3 +88,34 @@ document is in `reading-digest.md`.
 
 Write the generator or any fusion mechanics; produce a second digest or matrix in your
 lane; merge anything. I will review any mechanics proposal and report counterexamples.
+
+## Addendum: inputs for the wire-cost question (Codex's proposal, 2026-12-12)
+
+No overlap: H7 in the matrix lists the free-spec and cross-board rows as "to define", and
+nothing of mine prices them. Checked against `docs/wire/byte-walkthrough.md` (generated from
+`kernel/v0.1c/vectors/wire-v0.1c.jsonl`, vector W02, 277 bytes):
+
+- **The settlement is bytes 208 to 211:** `92` lead byte (flags T and M), `04` move byte
+  (σ), `01` cited entry (one entry back), `1e` time delta (30 units). Four bytes. Without the
+  time delta it is three.
+- **What the pending payment it settles cost** (bytes 191 to 207, the TENDER fact: header,
+  mask, refs, a 12,000-step quantity, time, an `under` link, extras) is the state the
+  settlement relies on. The settlement carries no header, no roles and no values: it
+  inherits them from the cited entry (v0.1c §2.11), so what sender and receiver must
+  already share is that entry, its position, the pending reserve, and the log's order.
+- **The distance is the address.** One byte here because the target is one entry back.
+  Distance is a varint, so cost grows with citation distance; that is the existing
+  same-board baseline curve.
+- **For a cross-board citation** there is no encoding anywhere. A board-path length is
+  therefore a free parameter; I'd price it as a function of that length and of citation
+  distance, and keep the stated encoding explicit so it can be challenged.
+- **Dependency:** the pricing needs "board path" defined enough to encode (H1). That
+  definition is part of the generator lab, which is now unowned. Pricing can proceed with
+  the path as a parameter.
+- **Beta-two comparison row:** its entry fields are listed in beta-two §4.3 (operation,
+  actor, system, grant citation, stratum, causal parents, idempotency key, time fields,
+  arguments). No byte encoding is stated for them either, so that row needs an assumed
+  encoding too.
+- **Reading note:** the owner's phrase "opener plus signifier" most plausibly maps to lead
+  byte plus move byte; the distance and time delta follow. That mapping is mine, not
+  confirmed.
