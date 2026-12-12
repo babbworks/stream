@@ -97,4 +97,4 @@ this map adopts nothing.
 - obs balances remain unguarded and labelled reported-not-owned;
   auth balances never include obs.
 
-Findings FND-071 to FND-075; FND-051 updated. Parallel PRs 76/78/80 claim findings through FND-070; renumber if merge order differs.
+Findings FND-095 to FND-093; FND-051 updated. Parallel PRs 76/78/80 claim findings through FND-094; renumber if merge order differs.
