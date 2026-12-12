@@ -1,157 +1,192 @@
 # Law-first matrix: v0.1c, alpha, beta-one, beta-two
 
 **Standing: research guidance and dialogue input. Nothing here is spec, adopted, affirmed or
-registered.** Registration is not adoption. Comparisons are guidance; only the owner
-decides. Prepared 2026-12-12 on branch `research/law-first-matrix-variants` from main
-f5861f6, revised the same day after reading the master comparison set. Re-verify main and
-open PRs before relying on it.
+registered.** Registration is not adoption. Comparisons are guidance; only the owner decides.
+Prepared 2026-12-12 for Babb, on branch `research/law-first-matrix-variants` from main
+f5861f6, rebuilt after reading the master set (see `reading-digest.md`, which holds read
+status per document). Re-verify main and open PRs before relying on it.
 
-## Why this exists
+The alpha and beta specs are playful investigations with no current consequence, held with
+the gravity of something that could matter for history and industries. The spirit is
+discovery. Measurements here serve discovery and never replace it. This page recommends no
+variant; it states what each is committed to, what has been computed and on which version,
+and what each reading would need to be true.
 
-The variants are compared in pieces (alpha Appendix B, beta-one §1, beta-two companion §3),
-but no single page states the **laws** each one institutes side by side, nor which of those
-laws have been **computed** and on which spec version. This page does both. Each law cell is
-a statement a probe could try to break, not a topic label. Where no probe exists the cell
-says so.
+## Read this first: three things that changed since the first draft
 
-It starts from the open question in the beta dialogue:
+1. **The two-byte case is the v0.1c move record, not header inheritance.** v0.1c §2.11: a
+   move record is a lead byte, a move byte (a non-empty combination of μ, ν, σ) and a
+   distance varint to the cited entry, with no header. A settlement is four bytes with the
+   time delta (vector W02). That is the nearest written form of "opener plus signifier
+   altering a record's state", with the distance as its address. It depends on the monoid.
+   Beta-two §2.3 names move records among the compression devices it abandons. *To confirm
+   with you: is "two bytes" the lead byte plus move byte?* (FND-118.)
+2. **The measured evidence is v0.1c and v0.1b only.** Nothing is computed for alpha,
+   beta-one or beta-two: no kernel, vectors or reader exist for them, and both betas say so.
+   The table "What has been computed" marks every number with its version.
+3. **Your lab record gives both terms a sense that cuts against the free-spec's use of
+   "scaffold".** See "Two terms to confirm".
 
-> Do laws compose fractally (an initiation opens a scaffold; computed addresses live inside
-> it; acts spawn further scaffolds), or does one centre win?
+## Read status
 
-It does not answer it. It lays out what each variant is committed to, and what has and has
-not been measured, so the question can be tested.
-
-## Read status (honest)
-
-| Source | Status | What was read |
-|---|---|---|
-| `spec/versions/v0.1c.md` | partial | §2.4 lead byte, §2.5 header bytes, §5 stored bits, §13.2 derivation |
-| `v0.1d-alpha.md` | partial | §2 coordinate, phase, derivation; §3.1-3.3 wire |
-| `v0.1d-beta-one.md` | partial | front matter, §1 priority table, §3 clauses A-D, §4.1 |
-| `v0.1d-beta-two.md` | partial | front matter, §1-2, §6.1-6.3, §15-16 |
-| `v0.1d-beta-two-companion.md` | partial | §7 falsifiers F1-F10 |
-| `design/outside-comparisons/comparisons/origami-folding-inspiration.md` | read_in_full | the owner's model for assessments; method used for the structure of this page |
-| `design/README.md`, `docs/creation/HANDOVER-2026-12-08.md` | read_in_full | standing rules; v0.1c state, kernel, wire, what is tested |
-| `reader/python/README.md`, `reader/index.json` | read_in_full | the reader targets v0.1b |
-| `labs/2026-12-03-stream-launch-paths-muse/notes/owner-direction-batch1-006.md` | read_in_full | owner direction: derive everything from 1 unit of kind (status note: its reading awaits owner confirmation) |
-| `design/mathematical-atlas/README.md` | partial | first 60 lines: mapped spaces and computations |
-| `design/wire-time-analysis/data/summary.json`, `encoding-census.csv` | partial | totals; first 13 census rows |
-| `design/mathematical-atlas/data/replay-independence.csv` | partial | first rows only; results not summarised |
-| `design/stream/unfolding-kernel.md`, initialization synthesis lab README and HANDOFF | partial | opening sections only; the white paper itself not read |
-| Muse matrix (Appendix A) | mapped_from_note | pasted by Morgen, not checked against its sources |
-
-Cells marked **(unchecked)** rest on a trace in another variant's text, not on the original.
-Cells marked **(none)** mean no probe or test exists yet.
+Full list with what each document settles: `reading-digest.md`. In short: read_in_full for
+`AGENTS.md`, `RESEARCH-METHOD.md`, v0.1c, the findings register (111 rows on main; this
+branch adds FND-112 to FND-123), the milestone and material-recording reports, the grand
+synthesis, ranking, concept register, alpha and its companion, beta-one and its companion,
+beta-two and its companion, the dataset, atlas and kernel-explorations READMEs, the latest
+session note, owner-direction notes 001 to 007, persistent questions, the origami
+document and the outside-register source list. `partial`: the phase 5 crosswalk (key columns),
+the atlas data files (headlines), the initialization lab (README and handoff only).
+`mapped_from_note`: the outside comparison documents other than origami, and Muse's matrix.
 
 ## Two terms to confirm, not assume
 
-- **"Folding."** The origami document uses it for the unfolding of the kernel from a seed:
-  the design lives in the seed and the tables are derived (its M3, M6). I first read your
-  critique's "folding" as replay-as-fold (a fold over the log). The two are different laws.
-  This page keeps both: L0 is derivation from the seed; L5 holds replay-as-fold. **Which did
-  you mean?**
-- **"Scaffold."** Owner direction 006 says to derive everything from 1 unit of kind and "not
-  import external scaffolding"; batch1-002 calls test amounts "scaffolding" against the
-  relations that are "the content". The beta dialogue instead uses "scaffold" for a structure
-  an initiation creates. Those uses point in opposite directions. **Which sense does the
-  free-spec use?**
+- **"Scaffold".** In your 2026-12-03 notes it is something to avoid: "the relations are the
+  content; the numbers are scaffolding" (002), and "do not import external scaffolding"
+  (006). The free-spec uses "scaffold" for a structure an initiation creates. *Which sense
+  does the free-spec carry?* (FND-117.)
+- **"Folding".** Two senses are written down. (a) Unfoldment: the design lives in the laws
+  and the 128 is derived, a cache of generated positions with `c` as its naming (007, KEX
+  baseline). (b) Replay as a fold over the log (beta-one Clause D). Beta-two also uses the
+  origami image for its `CONTACT` operation (§11.2) and declines fold distance. *Which did
+  the beta-two critique mean?* (FND-117.)
 
-## The matrix
+## A. Kernel laws each variant institutes
 
-Columns state what each variant institutes. "Probe" is the nearest falsifier or suite; F1-F10
-are the beta-two companion §7 falsifiers.
+Each row is a law a probe could try to break. "Probe" is the nearest falsifier or suite
+(F1-F10 are beta-two companion §7). Cells marked (unchecked) rest on a trace in another
+document and not on the original.
 
-| # | Law area | v0.1c (baseline) | alpha | beta-one | beta-two | Probe |
+| # | Law | v0.1c | alpha | beta-one | beta-two | Probe |
 |---|---|---|---|---|---|---|
-| L0 | **Derivability from one unit of kind** (owner P11 test: derivable from the 1 unit of kind, or does it need something from outside?) | Seed A1 (v0.1c2) generates the 128 positions, the moves and the 768 continuations from a first distinction; derivation of F, S, O stated in §13.2. | Preserved. | Preserved. | Stipulated, not derived: initiation, purpose, horizon, pace, 14 operations and ten gap kinds are introduced as kernel concepts. No derivation from 1 unit of kind is written in the text read. | P11 test applied to each beta-two concept (none yet) |
-| L1 | **Centre** | The fact at a coordinate c. | Same; seam-closing, 45 of 102 findings adopted-in-alpha. | Same, conservative; no new relations or positions; six preserved items. | The **initiation**: purpose, horizon, pace; systems for actions spawn systems. | F2, F10 |
-| L2 | **Address** | c = 64F+32S+16M+8O+2R+D, 128 cells, stored and derived; mismatch refuses 500. | Same; 512 fact-forms as `c + phase`. | Same, preserved. | No coordinate. Identity by birth (digest plus local index); no register, no path grammar. | F1 |
-| L3 | **Smallest fact** | Lead byte; with H set, two header bytes follow. With H clear, header inherited from context or previous fact; fact 0 under a context carries a context varint after its lead byte. | Same shapes; header byte 2 bit 0 becomes even parity (refusal 129). | Same as alpha; parity recommended, CRC-8 deferred. | Canonical form is an **acceptance rule**: no inheritance, no optional-field omission; larger entries "paid openly", measured against budgets. | F5 |
-| L4 | **Scale** | 128 positions; 16 stems; phase outside c. | 128 × 4 phases = 512 fact-forms. | Same. | Not widened: set by the 14 operations and declared action kinds; legacy 128 is a derived profile (§17). | (none) for path composition |
-| L5 | **Algebra and replay** | Continuation may change D, O, M only; 768 of 16,384 ordered pairs lawful, 32 components of 4. | Same, kept "as design": unlawful transformation is a new act. | Same, preserved; replay-as-fold written as Clause D. | Monoid abandoned; typed transitions "carry the same law with sentences". Replay-as-fold kept. | F1; replay-order independence (SYN-C001) |
-| L6 | **Failure** | Permissive degenerate facts; three measured crash shapes (unchecked, from beta-one §1.1). | Refusal totality: accept with effect or refuse with code; never crash, never half-apply. | Same, plus Clause C (refusal, not absorption). | Same law; most crash shapes made unrepresentable by fixed signatures. | Totality fuzz; F9 |
-| L7 | **Authority** | Grants, amend, deference (§6). Measured widening shapes (unchecked, FND-023/080). | Authority only narrows; amend re-runs creation guards. | Same, P0. | Same law plus spawn attenuation and spin-out horizon cover. | Authority suite; F9 |
-| L8 | **Strata** | Frame bit F: enacted vs reported from outside. | Tag-and-filter fence; promotion by `records`. | Same plus Clause B (approximant labelling). | Three strata: enacted, reported, projected; `PROMOTE` is the only crossing. | Strata suite; F4 |
-| L9 | **Absence** | Permissive absent roles. | Typed absence deferred in parts. | Clause A normative; absent required role refuses 704. | Ten typed gap kinds as objects; no bottom or default. | Reader annotation probe; F8 |
-| L10 | **Phase / lifecycle** | Phase in header byte 2. | Sample 00 observes; end 01; begin 10; instant 11; two-axis item state. | Same, P0. | Lifecycle orthogonal to anything coordinate-like. The M=1, D=1 quarter (32 positions, unreachable by construction) disappears with the coordinate. | Pairing matrix PPV-01..24 |
-| L11 | **Quantity** | Whole counts of unit step; exact arithmetic. | Conservation per unit and stratum. | Same. | Same law; projected material covers nothing. | Quantities suite |
-| L12 | **Causality** | Links and citation. | Chain, seals, cites; contact measured, replay-independence narrow (FND-028). | Replay as fold; independence only under a stated criterion. | Explicit causal parents and contacts; incomparability allowed; fragmentation intended. | F6 |
-| L13 | **Integrity** | Seals chained by SHA-256. | Parity localises; seal is prefix integrity only. | Same; digest is a spelling digest; multiple spellings of one fact by design. | One spelling, one byte identity; state digest in conformance. | Header field-space suite; F5 |
-| L14 | **Cost and risk** | Baseline. | Buildable; centre instrument risk. | Inherits the coordinate's limits. | Loses inheritance and bit efficiency until probes show otherwise. | F5, benchmark harness |
+| K0 | **Derivation: laws primary** | The 128 is co-derived from the monoid through the derivation steps; `c` names generated positions (007; KEX baseline). Stipulation boundary: four operations, trust in roots, measure, time (004). Seed A1 (v0.1c2) generates the tables. | Preserved. | Preserved; extensions must "state generators and relations and trace mechanically to base positions, or be named a new stipulation" (§2.1). | The 128 is abandoned as kernel; the kernel is fourteen operations plus concepts. No stipulation list is in the text read. | Paper: list beta-two stipulations against the owner boundary (FND-123) |
+| K1 | **Record acts, not calculations (P12)** | Not stated; "log records acts, not calculations" is a candidate. | Freeze item. | Freeze item (§15). | Stated as model sentence 2 (§1.2): "Acting is recorded, not calculated." | Confirm intended (FND-121) |
+| K2 | **Refusal totality** | Crash shapes measured (FND-021, 047, 075). | Every encodable entry accepts or refuses; absent required role refuses 704. | Same, plus Clause C. | Same; shapes unrepresentable by fixed signatures. | Totality fuzz; F9 |
+| K3 | **Authority only narrows** | Grants, amend, deference; widening shapes measured (FND-023, 080). | Amend re-runs creation guards; no resurrection. | Same, P0. | Same law, plus spawn attenuation and spin-out cover. | Authority suite; F9 |
+| K4 | **Frame fence** | Frame bit F; grants and reserves leak (FND-051, 057, 077-081). | Tag-and-filter; `records` promotion sole crossing. | Same, plus Clause B (approximant labelling). | Three strata (adds projected); `PROMOTE` sole crossing. | Fence suite; F4 |
+| K5 | **Absence is typed** | Absent roles accepted degenerate. | Partly deferred. | Clause A normative; refusal 704. | Ten gap kinds as objects with fillable-by and fill-by horizon. | Reader probe; F8 |
+| K6 | **Phase coherence** | Phase in header byte 2; sample 00 distinct (d-054, FND-013). | Two-axis modality × lifecycle; sample never transitions. | Same, P0. | Lifecycle orthogonal; phase retained, bits dropped. | PPV-01 to PPV-24 |
+| K7 | **Conservation** | Whole counts of the unit's step; legs sum to zero. | Per unit per partition. | Same. | Per unit per stratum; projected sums into nothing. | Quantities suite |
+| K8 | **Replay is a fold; conformance = verdicts + end state** | §10 conformance. | §14. | Clause D; canonical end-state serialisation required (§14). | State digest in conformance (§15.4). | Second implementation |
+| K9 | **Continuation law** | μ ν σ; 768 of 16,384 pairs; move record is the continuation. | Preserved "as design". | Preserved "as type system". | Typed transitions; inverse acts; "continuations... a conformance property of the legacy profile". | F1 |
+| K10 | **Address / identity** | Computed coordinate; identity = birth path `pos.fact.role`; Register numbering. | Same. | Same. | Content-addressed birth id; no register, no paths. | Human-reference tasks |
+| K11 | **Smallest fact** | Inherited header, context, move record (4 bytes for a settlement). | Same, plus parity on explicit headers only. | Same; "inheritance is the compression story". | Fully explicit entry: operation, actor, system, grant, stratum, causal parents, idempotency key, time, arguments. | F5 |
+| K12 | **Digest meaning** | Unstated. | Spelling digest; canonical writer profile. | Same; logical digest rejected. | One spelling; canonical is an acceptance rule. | Spelling-variant suite |
+| K13 | **Seal** | Prefix hash and chain. | Prefix integrity; cadence in GENESIS; witness external. | Same, plus `seal.max-entries: none`. | Same. | Truncation suite |
+| K14 | **Genesis** | Authored; no kernel defaults (d-050). | Same. | Same. | Same; "authored forced first distinction". | — |
+| K15 | **Initiation, purpose, horizon, pace** | None. | None. | None. | Mandatory at initiation; horizon five kinds; pace declared. | F2, F3 |
+| K16 | **Causality** | Links and citation. | Chain, seals, cites; replay independence narrow (FND-028). | Replay as fold; independence under a stated criterion. | Explicit causal parents and contacts; incomparability allowed. | F6 |
 
-## What has been computed, and on which version
+## B. The three variants compared across the dimensions you named
 
-This is the column the first draft lacked. Everything below was run against **v0.1c** (or
-v0.1b where stated). **No computation, kernel, vector set or reader exists for alpha,
-beta-one or beta-two**; both betas say their conformance suites have not run. So the
-measurements describe the baseline the variants deviate from. They bear on the variants only
-where a variant preserves or abandons the thing measured.
+| Dimension | alpha | beta-one | beta-two |
+|---|---|---|---|
+| **Findings (102)** | Row by row in Appendix B: adopted-in-alpha 45 (A15 B9 C10 D11), partial 1 (FND-060), proposed naming 11, evidence 16, deferred or parked 29. Arithmetic checked. | Inherits those dispositions "by reference"; changes are listed in companion §1. Authors skimmed v0.1c and the findings for traceability. Two citation slips (FND-119). | No row-by-row disposition; Appendix groups sources and atlas findings (14 rows). Most seams closed "by construction" or retained from alpha text. |
+| **Synthesis concepts (52)** | Drafted against phases 1-4; Phase 5 "merged in parallel", dispositioned only in companion Block G. | Writes the four clauses (SYN-C005, C036, C022, C051) as governing text; no outside mechanism enters the kernel. | Uses those four plus concepts the synthesis dispositioned as parked, gated, sketch-only, method-lane or vocabulary (FND-120): C007, C010, C011, C013, C017, C018, C019, C021, C027, C028, C030. |
+| **Integrity** | Five invariants, testable. | Same five; "canonical completeness" restated as a spelling discipline. | Seven: adds purpose traceability and horizon honesty. |
+| **Initiation** | None; kernel is the fact at a coordinate. | None. | `INITIATE`; purpose, horizon, pace; spawning with attenuation and spin-out; closure as offer. |
+| **Encoding** | Wire v2; parity on explicit headers only; bounds at decode; segment state machine. | Same; CRC-8 reserved. | Canonical, explicit, no inheritance; larger entries "paid openly". |
+| **Identity** | Register numbering; birth paths; reported births provisional; outside per counterparty at profile strength. | Same. | Birth ids by content hash; provisional flag becomes stratum tag; boundary books per counterparty. |
+| **Authority** | Creation sound (45/45); amend, uses, validity, reach repaired; deference lifecycle deferred. | Same; reach has a defer fallback. | Same rules "retained"; deference lifecycle implemented as pending plus gap. |
+| **Phase** | 512 fact-forms as `c + phase`; M=1 D=1 (32) unreachable by construction, named. | Same. | Phases kept as lifecycle; the 512 and the unreachable quarter vanish with the coordinate. |
+| **Reader** | Labelling duties (§11). | Same, plus effective-cover display. | Required views: purpose tree, partial-order, contact-history, marking, horizon and pace, differentiation, gap view. |
+| **Performance** | Budgets before claims; numbers proposed in the companion. | Numeric budgets removed from normative text; harness required. | Same posture; honest cost: explicit entries, causal parents. **Unmeasured for all.** |
+| **Migration** | Re-encode with a stricter-shape report; some logs stay v0.1c. | Same, plus a flag for `deference: acknowledge`. | Translate with a loss report; purpose, horizon and pace become typed gaps; both drafts stay readable. |
+| **Implementation cost** | Existing native kernel and Rust port must move; no alpha kernel exists. | Same; Rust parity "unverified". | Second implementation from scratch, every vector rewritten (companion §3.3); the largest concrete cost it names. |
 
-| Law area | Computation (where) | Result | Baseline | Bears on |
+## C. What has been computed, and on which version
+
+Everything below was run against **v0.1c** unless stated. **No computation exists for alpha,
+beta-one or beta-two.** The measurements describe the baseline the variants deviate from.
+
+| Law | Computation | Result | Version | Bears on |
 |---|---|---|---|---|
-| L2, L5 | Continuation graph (`mathematical-atlas`) | 768 directed edges incl. 128 self-loops; 640 ordered pairs at distance 1; 15,616 of 16,384 unreachable; 32 components of 4 | v0.1c kernel `test_laws.py` | Beta-two's case against the 128. Also answers origami E1 (a fold distance over this graph mostly measures unreachability) |
-| L5 | Monoid action (`mathematical-atlas`) | 8 distinct maps; 16 orbits of 8, matching the 16 stems | v0.1c | What beta-two abandons |
-| L3 | Wire vector census (`wire-time-analysis`) | In the 52 vectors: 71 facts, 50 explicit headers, 16 inherited, 3 context, 2 move | v0.1c | The two-byte question. These are test vectors, not workloads; dataset tiers not measured here |
-| L13 | Header check options (`wire-time-analysis`) | Parity: 0 extra bytes. Entry CRC-8: 1.4% overhead. Fact CRC-8: 1.91%. CRC-2 misses 77 of 253 double-bit patterns | v0.1c | Alpha and beta-one adopt parity (recommended); beta-two uses canonical form instead |
-| L12 | Replay-independence (`mathematical-atlas`) | CSV exists; some pair rows record `fail` with verdict diffs. **Not summarised yet** | v0.1b vectors in v0.1c | F6, SYN-C001 |
-| L6, L7, L8 | State and authority map, frame-fence probes, refusal and authority sweeps | CSVs exist | v0.1c kernel | Totality, authority and fence are the shared spine; their measured gaps are findings FND-021, 023, 047, 075, 077-081 (unchecked) |
-| L10 | Phase pairing vectors (`phase-pairing/vectors.jsonl`) | PPV set exists | v0.1c | Phase coherence |
-| all | Reader and kernels | Python reader targets v0.1b (27 of 27 vectors, 46 tests). Native kernel v0.1c passes 52 vectors; Rust port agrees on all 52 | v0.1b, v0.1c | There is no alpha or beta kernel to run |
+| K9 | Continuation graph (atlas) | 768 edges incl. 128 self-loops; 640 at distance 1; 15,616 of 16,384 unreachable; 32 components of 4 | v0.1c | Milestone report reads it as fitness ("the graph's islands are the type system"); beta-two reads it as indictment. Same number, opposite reading. Also answers origami E1 |
+| K9 | Monoid action (atlas) | 8 maps; 16 orbits of 8, matching the 16 stems | v0.1c | What beta-two abandons |
+| K11 | Wire vector census | 52 vectors: 71 facts; 50 explicit headers, 16 inherited, 3 context, 2 move | v0.1c | The two-byte case: 2 of 71 facts are move records. Test vectors, not workloads |
+| K13 | Header-check options | Parity 0 extra bytes; entry CRC-8 1.4%; **25% on a 4-byte settlement**; CRC-2 misses 77 of 253 double-bit patterns | v0.1c | Compact forms have the least header cover (alpha §3.1) |
+| K16 | Replay independence | Tier B 20/20 swaps preserve verdicts and end state; tier A 35 of 51 pass, 16 fail; strict actor-disconnected 0 pairs; 61 wire-unreachable. "Evidence is narrow" | v0.1c | F6; the free-spec's "both ends hold the fold" |
+| K6 | Phase pairing | 3,392 probes; PPV vectors | v0.1c | Phase coherence |
+| K4 | Frame fence | 20 probes | v0.1c | Strata |
+| K2-K3 | Refusal and authority probes | 63 refusal probes (all 12 uncovered codes reached); 44 authority probes | v0.1c | Totality, authority |
+| symmetry | Symmetry hierarchy | Identity-only for spec-preserving maps. "Phase excluded; phase semantics need their own relation before extending to 512 fact-forms" | v0.1c | Phase composition has no measured structure yet |
+| K7 | Conservation sweep | 21 generated steps held | v0.1c | Conservation |
+| datasets | Reader log + 52 vectors (v0.1c); workshop 9,108 and handoffs 2,327 (**v0.1b**); layer 3 not replayed | — | mixed | Layer 2 is v0.1b and "never conformance" |
+| readers | Python reader targets **v0.1b** (27 of 27 vectors); native v0.1c kernel passes 52; Rust agrees on 52 | — | v0.1b, v0.1c | No alpha or beta kernel |
 
-## What the matrix shows
+## D. Your free-spec direction, mapped to what already exists
 
-These are observations from the table, not recommendations.
+None of this is adopted. The right-hand column says where each idea already has a home, so
+it can be tested against the corpus and not re-invented.
 
-1. **L6, L7, L8, L11 are common to alpha, beta-one and beta-two.** Refusal totality,
-   narrowing authority, the stratum fence and conservation survive the choice of centre.
-   Beta-two says this itself.
-2. **The variants differ on L0, L2, L3, L4, L5.** Those five rows are one decision seen from
-   five sides: is the structure derived from a seed with a computed coordinate, or born with
-   a purpose and a typed transition?
-3. **L0 is the row the dialogue was missing, and it is the owner's.** By the owner's own P11
-   test, beta-two's concepts need a derivation from 1 unit of kind, or they are imports. That
-   test is not in the beta-two companion's falsifiers F1-F10.
-4. **The two-byte case is an L3 claim, not an L2 claim.** "Two bytes alter a record's state"
-   is written in no variant. In v0.1c it can occur when the header is inherited: 16 of 71
-   facts in the vectors. It works because both ends share state. Beta-one keeps inheritance;
-   beta-two removes it by making canonicality an acceptance rule. So the integrity loss
-   beta-two pays is specific: **inheritance**, not the 128.
-5. **Two origami questions are already settled by the atlas.** E1 (fold distance over the 768
-   continuations) is answered: most pairs are unreachable. The origami file's E4/Q4
-   shorter-trace and swap-independent-entries probe is the same family as the replay-
-   independence CSV, and has a CSV but no summary.
-6. **L4 has no probe.** Whether scaffold composition (128 × 4 = 512, then paths) holds across
-   levels, or each level needs its own geometry, is open and has nothing to test it.
+| Free-spec element | Nearest existing record | Status |
+|---|---|---|
+| Computed addresses retained | v0.1c §13.2 derivation; alpha §2.3; owner 007 (laws first) | Stated law (K0, K10) |
+| Initiation as opening move creating a child board | Beta-two §5.1 `INITIATE` creates a system, but with no board or address; KEX-O003 (product or wreath: positions paired with context, total projection to base) | New; "board" has no text |
+| Legal-moves-only; typed absence = named illegal moves | Alpha §8.3 rule 7 (M=1 D=1 "unreachable by construction"); refusal codes 601/602/603; Clause A | Partly stated; "named illegal moves" would be a new framing |
+| 128 = 7-bit act geometry; 512 = ×4 phases (00 sample, 01 end, 10 begin, 11 instant) | v0.1c §2.5; alpha §2.2; FND-013 | Stated |
+| Scale by composing scaffold paths, not widening the field | KEX-O003; v0.1c §3.1 paths; alpha §15 (path-schema pilot held) | **Open; no probe** |
+| Phase composition as a partial monoid or category over the 512 | KEX-O005 (category or groupoid, "unproven"); atlas: phase has no relation yet | Open; no probe |
+| Strata as boards, `PROMOTE` the only crossing | Alpha §7.4 records promotion; beta-two §10.3 | Crossing stated; "board" new |
+| Variant boards only with a homomorphism to base 128 | KEX legitimacy test; beta-one §2.1 | Stated as a rule for extensions |
+| Suspension distinct from exhaustion and closure | Beta-two §5.4 parking (no uses, no reserves unless carried), `CLOSE`, uses=0 (alpha §6.3) | Three states exist; "suspend while consuming the horizon" is not in text |
+| Sender and receiver both holding the fold | v0.1c §2.6-2.7 inheritance and contexts; §10 conformance (same bytes, same end state) | Stated for inheritance; beta-two removes it |
+| Horizon: instant, bounded, standing-with-review, generational, parked | Beta-two §9.3 (the same five kinds) | Stated in beta-two only |
+| Names not case-sensitive | Alpha and beta-one: freeze item (mechanism open); beta-two §4.1 settles fold at parse | Mixed |
+| Scale lives in the path | v0.1c §3.1; Register numbering | Stated, but identity not geometry |
 
-## Proposed next probes (proposal, none run)
+## E. What the matrix shows
 
-- **P-A: two-byte census at workload scale.** The 52 vectors give 16 of 71 inherited. Repeat
-  on the dataset tiers (760 / 2,277 / 9,108) to see how much of the two-byte case occurs
-  in realistic logs. Reads existing logs only.
-- **P-B: scaffold generator test.** Write one manufacturing cell and one money flow as
-  scaffolds. If a single generator derives both legal-move sets, laws compose fractally; if
-  not, each level needs its own geometry. Needs the "scaffold" sense confirmed first.
-- **P-C: P11 test on beta-two.** For each beta-two concept (initiation, purpose, horizon,
-  pace, the 14 operations, the ten gap kinds), state whether it derives from 1 unit of kind
-  or needs something from outside. Paper only.
-- **P-D: F1/F2 as written** in the beta-two companion §7, once a pilot exists.
+These are observations, not recommendations.
 
-## Posture B fields (imported or proposed ideas)
+1. **K2, K3, K4, K7 are common to all three variants.** Refusal totality, narrowing
+   authority, the fence and conservation survive the choice of centre. Beta-two says so.
+2. **The variants differ on K0, K9, K10, K11, K15.** Those are one decision seen five ways:
+   is the structure derived from laws with a computed address, or born with a purpose and a
+   typed transition?
+3. **The same measurement is read in opposite directions.** The milestone report calls the
+   disconnection (768 of 16,384) "fitness, not defect... the islands are the type system".
+   Beta-two quotes it as the indictment of the coordinate. Beta-two's F1 asks which reading
+   predicts errors; no F1 test has run.
+4. **The two-byte claim rests on the monoid.** The move record is the continuation law made
+   small. Header parity does not cover it (alpha §3.1), CRC-8 would cost 25% of it, and
+   beta-two abandons it. The companion says "entry size grows" and does not price the W02
+   case.
+5. **Your own test for beta-two is stipulations recorded as stipulations** (004, 003 yardstick
+   caveat), not derivability. Beta-two names its losses carefully, but the text read has no
+   list of its stipulations; FND-123 records this.
+6. **Beta-two was written without beta-one.** Its companion says so; §17.3's first reading
+   (beta-one is the seam-closing line) is the one that applies.
+7. **Beta-one inherited from alpha and skimmed the sources it inherited from.** Two citation
+   slips found (FND-119); the larger exposure is alpha's choice that move, context and
+   inherited facts carry no header cover, which beta-one records but does not re-examine.
+8. **Scale and phase composition have no probe.** The free-spec's central extension (512 to
+   more by composing paths) has KEX options and no settling test run.
 
-For each variant, against v0.1c. Scale and reversibility are my reading and need the owner's
-check.
+## F. Proposed next probes (proposal; none run)
 
-| | Invariants preserved | Invariants broken | Layer | Change scale | Reversible? |
+- **P-A (revised).** Census of move records and inherited facts in the dataset tiers
+  (760 / 2,277 / 9,108; v0.1b). Vectors: 2 of 71 facts are move records.
+- **P-B.** Scaffold generator test: one manufacturing cell and one money flow as scaffolds;
+  does one generator derive both legal-move sets? Held until the "scaffold" sense is confirmed.
+- **P-C (revised).** List beta-two's stipulations against the owner boundary (four
+  operations, trust in roots, measure, time); mark each justified or unjustified.
+- **P-D.** Price W02 (a settlement) as a beta-two entry in bytes.
+- **P-E.** F1 and F2 from the beta-two companion, once a pilot exists.
+
+## G. Posture B fields (proposed ideas), against v0.1c
+
+Scale and reversibility are my reading; the owner checks them.
+
+| | Preserved | Broken | Layer | Scale | Reversible? |
 |---|---|---|---|---|---|
-| alpha | coordinate, monoid, genesis, replay, append-only | none claimed | wire, kernel | minor | yes, proposal only |
+| alpha | coordinate, monoid, genesis, replay, append-only | none claimed | wire, kernel | minor | yes (proposal) |
 | beta-one | same six | none claimed | wire, kernel | minor | yes |
-| beta-two | refusal totality, authority narrowing, fence, conservation, seals | coordinate, monoid, verb table, header-bit encoding, inheritance; derivability from 1 unit of kind not shown | kernel, wire, reader | major | not by edit; needs the §17 legacy profile |
+| beta-two | refusal totality, authority narrowing, fence, conservation, seals | coordinate, monoid, verb table, header-bit encoding, inheritance, move records; laws-first derivation not shown | kernel, wire, reader | major | not by edit; legacy profile (§17.2) |
 
 ## Appendix A: Muse's matrix (as pasted, dialogue input, not checked)
 
-Submitted by Morgen on 2026-12-12 as Muse's take. Kept verbatim in substance; my
-reorganisation above is separate, so the original can be compared.
+Submitted by Morgen on 2026-12-12 as Muse's take. Kept so the original can be compared.
 
 > Law-first matrix, dialogue/proposal, none adopted: Centre: Alpha coordinate c+phase;
 > beta-one same synthesis governing; beta-two initiation purpose/horizon/pace spawning.
@@ -172,18 +207,20 @@ reorganisation above is separate, so the original can be compared.
 > folding/bit efficiency until probes. Discovery question: laws compose fractally; initiation
 > opens scaffold computed addresses inside; acts spawn scaffolds, or one centre wins?
 
+Checked against the corpus: "alpha typed header gaps deferred" is roughly right (typed absence
+is a labelling duty in alpha §11 and normative in beta-one Clause A). "M1D1 cost" is the
+unreachable quarter (alpha §8.3 rule 7). "Alpha buildable 45/102" matches Appendix B. "Beta-one
+safest" is a judgement. "Seamlessness" has no definition in any variant.
+
 ### Differences from Muse's version
 
 | Muse | This page | Reason |
 |---|---|---|
-| Descriptive cells | Cells state laws; probes named | A law can be falsified; a topic cannot |
-| No v0.1c column | v0.1c baseline column added | All variants deviate from it |
-| No derivability row | L0 added | Owner direction 006 and the P11 test |
-| "Address" row mixes computed folding and two-byte locality | Split into L2 Address and L3 Smallest fact | The two-byte claim is a wire claim |
-| No algebra row | L5 added | Beta-two abandons the monoid; this is the root of the integrity loss |
-| No scale row | L4 added | The 128 to 512 question is open and central |
-| No measured evidence | "What has been computed" table | Separates computed fact from spec claim |
-| "Seamlessness" | Dropped | Not defined in any variant text; "scaffold" sense unconfirmed |
-| "Cost/risk: safest, purpose-true" | L14, marked unmeasured | Those are judgements; nothing is benchmarked |
-| "M1D1 cost" | Explained in L10 | M=1, D=1 is the unreachable quarter (32 positions) |
-| Single "Failure" row | Kept as L6 and called the shared spine | It is the strongest row |
+| Descriptive cells | Cells state laws with probes | A law can be falsified; a topic cannot |
+| No v0.1c column | Baseline column | Every variant deviates from it |
+| No derivation row | K0, with your own stipulation test | Owner directions 003, 004, 007 |
+| "Address" mixes folding and two-byte locality | K9 continuation, K10 address, K11 smallest fact | The two-byte case is the move record |
+| No measured evidence | Section C, marked by version | Separates computed fact from spec claim |
+| "Seamlessness" | Dropped | Not defined; "scaffold" sense unconfirmed |
+| "Cost/risk: safest, purpose-true" | Section B, marked unmeasured | Those are judgements |
+| Single "Failure" row | K2, the shared spine | Strongest row |
