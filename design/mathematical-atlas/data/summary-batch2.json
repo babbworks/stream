@@ -1,0 +1,529 @@
+{
+  "authority_sweep": {
+    "grant_stage_refusals": [
+      {
+        "accepted": 0,
+        "amount": 10,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": null,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 25,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": null,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 50,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": null,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 100,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": null,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 101,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": null,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 10,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": 0,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 25,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": 0,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 50,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": 0,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 100,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": 0,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 101,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": 0,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 10,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": 1,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 25,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": 1,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 50,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": 1,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 100,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": 1,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 101,
+        "code": 707,
+        "depth": 2,
+        "limits": "[50, 100]",
+        "model_accept": "",
+        "revoke_at": 1,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 10,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": null,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 25,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": null,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 50,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": null,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 100,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": null,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 101,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": null,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 10,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 0,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 25,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 0,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 50,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 0,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 100,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 0,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 101,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 0,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 10,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 1,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 25,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 1,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 50,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 1,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 100,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 1,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 101,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 1,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 10,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 2,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 25,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 2,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 50,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 2,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 100,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 2,
+        "stage": "grant2"
+      },
+      {
+        "accepted": 0,
+        "amount": 101,
+        "code": 707,
+        "depth": 3,
+        "limits": "[25, 100, 100]",
+        "model_accept": "",
+        "revoke_at": 2,
+        "stage": "grant2"
+      }
+    ],
+    "model": "live iff no revoked ancestor; effective limit = min along chain; over-limit pull reads 705 (exceeds rewritten).",
+    "model_agreement": 45,
+    "note": "Owner/root-granted child is a new tree root (parent only when granter neither root nor owner); amend path separate.",
+    "pull_probes": 45,
+    "scenarios": 80
+  },
+  "contact_graph": {
+    "finding": "Cites graph is a matching: every target indegree 1 at every tier (end cites own begin, queue-out cites own queue-in). Hub concentration lives in entity layer: outside:credit subject share ~6.15%, recorders near-uniform. Tier is regenerated, not filtered.",
+    "tiers": {
+      "100": {
+        "cite_gap_max": 40,
+        "cite_gap_median": 3,
+        "cite_targets": 192,
+        "cites_edges": 192,
+        "distinct_recorders": 26,
+        "distinct_subjects": 121,
+        "entries": 760,
+        "max_cite_indegree": 1,
+        "recorder_hhi": 0.048262,
+        "subject_hhi": 0.012194,
+        "top_recorder_share": 0.0724,
+        "top_subject": [
+          [
+            "outside:credit",
+            47
+          ]
+        ]
+      },
+      "1200": {
+        "cite_gap_max": 374,
+        "cite_gap_median": 6,
+        "cite_targets": 2307,
+        "cites_edges": 2307,
+        "distinct_recorders": 26,
+        "distinct_subjects": 1441,
+        "entries": 9108,
+        "max_cite_indegree": 1,
+        "recorder_hhi": 0.039388,
+        "subject_hhi": 0.004478,
+        "top_recorder_share": 0.0506,
+        "top_subject": [
+          [
+            "outside:credit",
+            560
+          ]
+        ]
+      },
+      "300": {
+        "cite_gap_max": 96,
+        "cite_gap_median": 3,
+        "cite_targets": 576,
+        "cites_edges": 576,
+        "distinct_recorders": 26,
+        "distinct_subjects": 361,
+        "entries": 2277,
+        "max_cite_indegree": 1,
+        "recorder_hhi": 0.043088,
+        "subject_hhi": 0.006573,
+        "top_recorder_share": 0.0681,
+        "top_subject": [
+          [
+            "outside:credit",
+            140
+          ]
+        ]
+      }
+    }
+  },
+  "fso_census": {
+    "accepted": 64,
+    "alt_definition": "in: owner(s); is: owner(o); may: holder identity != actor; to: destination owner(o). To-legs variants in CSV columns.",
+    "alt_divergence_of_16_per_relation": {
+      "in": 0,
+      "is": 8,
+      "may": 4,
+      "to": 8
+    },
+    "contexts": 64,
+    "note": "Derivation census only; M/D/phase do not enter derivation. Root actor bypasses most guards; acceptance is not authority evidence. may S=1 holder is an item (derivation-reachable, authority-dead).",
+    "o_flip_refused_500": 64
+  },
+  "quantity_sweep": {
+    "accepted": 20,
+    "invariant_violations": 0,
+    "invariants": "per partition/unit sum incl. outside books = 0; reserved >= 0. Obs partition has no balance guard.",
+    "refused": [
+      "overdraw ops by huge"
+    ],
+    "steps": 21
+  },
+  "refusal_sweep": {
+    "cells": 512,
+    "kernel_codes_not_in_vectors": [
+      102,
+      200,
+      212,
+      400,
+      403,
+      501,
+      600,
+      603,
+      610,
+      704,
+      706,
+      708
+    ],
+    "naive_template_first_code_distribution": {
+      "0": 14,
+      "412": 6,
+      "500": 192,
+      "600": 24,
+      "603": 16,
+      "701": 256,
+      "703": 4
+    },
+    "native_vector_codes_covered": [
+      203,
+      210,
+      211,
+      213,
+      401,
+      412,
+      500,
+      601,
+      602,
+      611,
+      701,
+      702,
+      703,
+      705,
+      707,
+      709,
+      710,
+      715
+    ],
+    "native_vector_refused_verdicts": 48,
+    "note": "One fixed template per cell charts pipeline masking, not reachability: F=1 without src refuses 701 before derivation.",
+    "semantic_families": {
+      "authority": 6,
+      "derivation": 1,
+      "form": 9,
+      "form/state": 1,
+      "policy": 2,
+      "state": 6,
+      "state/link": 5
+    },
+    "wire_shadowed": "710 zero-quantity is a wire refusal before kernel; kernel site unreachable through Kernel.run(bytes)."
+  },
+  "staged_remaining": [
+    "Refusal targeted stateful probes per code (611/702/706/707/708/715 forms) beyond naive sweep + vector coverage.",
+    "Authority amend path, validity windows with anchors, uses exhaustion lattice beyond chain-limit-revoke model.",
+    "View composition/hiding: parked, undefined.",
+    "Trait space Q3: undefined until freeze."
+  ],
+  "verb_occupancy": {
+    "correction_to_batch1": "positions.csv position 117 label is the placeholder '(unlabeled position)'; batch1 verb_labels_present 128 should be 127, twin axes 63 both / 1 one labelled.",
+    "cross_tab": {
+      "named|seed=True": 51,
+      "open|seed=False": 1,
+      "open|seed=True": 41,
+      "proposed|seed=True": 35
+    },
+    "digest_counts": {
+      "named": 51,
+      "open": 42,
+      "proposed": 35
+    },
+    "name_agreement_of_named_proposed": 49,
+    "note": "DIGEST class is name provenance (ZAKO/proposed/open); seed label presence is not semantic occupancy; per-verb argument signatures undefined for all 128.",
+    "seed_labels_present": 127,
+    "seed_unlabeled_positions": [
+      117
+    ]
+  }
+}
