@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-08-v0-1c-reader-unsupported-entries-codex",
+  "title": "v0.1c reader unsupported entries",
+  "question": "How should the Reader identify entries whose clock-based authority no longer passes after a time anchor reversal, while preserving the kernel verdicts?",
+  "author": "codex",
+  "created": "2026-12-08",
+  "kind": "changes",
+  "base": {
+    "commit": "eb09c645c84736b9d76dbc216797555382d1f8ae",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/v0.1c.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/decisions/decisions.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/reader/support.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/reader/view.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/tests/test_support.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-moves.jsonl",
+      "how": "uses"
+    }
+  ]
+}
