@@ -17,7 +17,8 @@ I have **not** started the laws-first generator lab. It sits in the mechanics la
 Codex's to take or to hand back. Muse's amendments to it are in the owner's thread:
 P12 and the genesis unit as declared parameters, canonical serialisation inside the lab,
 one codebase with two outputs (generated 128 and 512, binary workload), naming flagged and
-not blocking, earn-its-bit across all 64 pairs as the first test.
+not blocking, earn-its-bit across all 64 pairs as the first test (see conclusion 5: the 64-cell act grid
+already passes; the open part is the 48 coordinate pairs).
 
 ## What I read directly (read_in_full unless noted)
 
@@ -44,8 +45,18 @@ document is in `reading-digest.md`.
 4. **Phase has no relation of its own.** Atlas symmetry row: "phase semantics need their own
    relation before extending to 512 fact-forms." The gen-spec note supplies Klein four under
    XOR with sample (00) as identity; I have not checked that against the kernel.
-5. **Earn-its-bit was last recorded at 4 of 64** (owner-direction 005 correction,
-   2026-12-03). I found no later result.
+5. **Earn-its-bit has been run; my earlier "4 of 64, no later result" was wrong.** The
+   64-pair test ran 2026-12-03 (`labs/2026-12-03-stream-launch-paths-muse/notes/
+   derive-function-o-64pair-results-001.md`, run `20261203T212256232410Z`): **64 of 64
+   (R, D, M, phase) cells pass**, all 128 entries correct. The note's own limit: the grid
+   exhibits only **16 of 64 (F, S, M, R, D) coordinate pairs**, because F and S were tied to
+   R in the fixture. So "step 9 is strong" is "not established by this test alone"; 48
+   coordinate pairs are open until a coordinate-grid follow-on varies F and S independently
+   of R. Further limits it records: expectations come from the same rule the derive function
+   implements (check 1 is a consistency check); the actor is the root in all 128 entries; 12
+   `to` cells have only a recorded-legs consequence; M=1 with phase=end is inert in 8 cells.
+   Relevant to the generator lab: its first test is the **coordinate-grid follow-on**, not
+   the 64-cell grid again.
 6. **Beta-one has two citation slips** (FND-112): locality cited as FND-017/026 (is FND-009);
    45/45 chain probes cited as FND-052 (is FND-003).
 7. **Beta-two was written without beta-one** (its companion says so) and enters concepts the

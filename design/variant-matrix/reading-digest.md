@@ -425,6 +425,18 @@ Each entry: **status**, **settles**, **leaves open**, **bears on** (a matrix row
 - **Bears on:** L0 (rewrite: the test is stipulations recorded as stipulations), and the
   two terms to confirm.
 
+### `labs/2026-12-03-stream-launch-paths-muse/notes/derive-function-o-64pair-results-001.md`
+- **Status:** results note read_in_full; the spec note, probe script and entry fixture not read.
+  Found late, after I had stated the wrong figure; corrected here and in the handoff.
+- **Settles:** the 64-pair earn-its-bit test ran on 2026-12-03: 64 of 64 (R, D, M, phase)
+  cells pass over 128 constructed entries; 52 cells have a strong consequence (authorization,
+  effect holder, inside-total delta), 12 a recorded-legs consequence.
+- **Leaves open (its own words):** the grid covers 16 of 64 (F, S, M, R, D) coordinate pairs,
+  because F and S were tied to R; 48 pairs need a grid varying F and S independently of R.
+  Check 1 is a consistency check (expectations written from the same rule); the actor is root
+  throughout; M=1 with phase=end is inert in 8 cells; a non-root actor's version is not run.
+- **Bears on:** K0 (whether the 128 follows the 64) and the generator lab's first test.
+
 ### `design/stream/persistent-questions.md`
 - **Status:** read_in_full.
 - **Settles:** a default is not a decision; "What stays fixed?" is open ("a small fixed
