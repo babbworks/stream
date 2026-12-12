@@ -45,9 +45,11 @@ nu (flip O), sigma (clear M).
   fold-distance-style quantities over this graph would mostly
   measure unreachability. Definitions before quantities, confirmed
   by enumeration.
-- **Position twins** (`position-twins.csv`): all 128 positions carry
-  seed verb labels in `positions.csv`, every twin pair on every axis
-  both-labelled. Caveat: status for all 128 is "seed label only;
+- **Position twins** (`position-twins.csv`): 127 positions carry
+  seed verb labels in `positions.csv`; position 117 is the
+  placeholder "(unlabeled position)" (batch-1 count of 128 corrected
+  in batch 2; twin axes 63 both-labelled, 1 one-labelled). Caveat:
+  status for all 128 is "seed label only;
   per-verb argument signature not defined" — label presence is not
   semantic occupancy. Earlier occupancy counts (named/proposed/open)
   are not reproduced by this file and need their own source before
@@ -68,28 +70,82 @@ nu (flip O), sigma (clear M).
   Explicit fields only; v0.1b synthetic log, no refusals. Top
   subject is `outside:credit` (560), then jobs at 7 each — contact
   concentration in this corpus sits in credit intake, not jobs.
-  Recorder counts are near-uniform (top 461). Cite targets are
-  diffuse (max 1 in parsed count as recorded; cites name positions
-  in a numbering the parser does not resolve to entries — treat
-  cite-target concentration as unmeasured, staged below).
+  Recorder counts are near-uniform (top 461). Cite targets:
+  resolved in batch 2 (below) — every target indegree exactly 1.
+
+## Batch 2 computations (2026-12-12, `data/summary-batch2.json`)
+
+Regenerate: `python3 design/mathematical-atlas/scripts/batch2_computations.py`
+(stdlib; native kernel via `kernel/v0.1c/cli/stream.py`; workshop
+tiers regenerated with the lab generator, seed 20261201).
+
+- **F/S/O census** (`fso-census.csv`): 64 kernel-verified contexts
+  (R x F x S x owner(s) x owner(o), actor root). All 64 accepted
+  with stored O = spec reading owner(s) != actor; all 64 O-flipped
+  twins refused 500. Alternative effect-location reading (in:
+  owner(s); is: owner(o); may: holder identity != actor; to:
+  destination owner(o)) diverges in in 0/16, is 8/16, may 4/16,
+  to 8/16 contexts. The `to` legs rule is not destination-only:
+  spanning-XOR and not-wholly-actor's variants are in the CSV and
+  diverge on different cells. Picking one silently would smuggle
+  the definition; freeze still decides. Root actor bypasses most
+  guards, so acceptance is derivation evidence, not authority.
+- **Quantity conservation** (`quantity-sweep.csv`): 21 generated
+  steps (funding, split transfers, pending/reserve, partial settle
+  with adjust, retire, reversal, overdraw refused, sample, begin/
+  end, reported obs transfer, second unit). Invariants stated
+  before running held at every step: per partition and unit, book
+  balances including outside sum to 0; reserved >= 0. The obs
+  (F=1 reported) partition has no balance guard by design.
+- **Refusal reachability** (`refusal-sweep.csv`): naive one-template
+  sweep over all 512 c x phase cells charts pipeline masking, not
+  reachability: first codes 701 x256 (F=1, no src, before
+  derivation), 500 x192, 600 x24, 603 x16, 412 x6, 703 x4,
+  accepted x14. Vector files cover 18 of 30 kernel codes (48
+  refused verdicts); not covered: 102, 200, 212, 400, 403, 501,
+  600, 603, 610, 704, 706, 708. Semantic families do not follow
+  hundred-families: form 9, policy 2, derivation 1, state 6,
+  state/link 5, authority 6, form/state 1 — only 6 of 11 7xx
+  codes are authority. 710 zero-quantity is wire-shadowed: the
+  decoder refuses before the kernel site can run. Non-reach here
+  is "not reached under this template set", never "unreachable",
+  except the 710 code-path argument. Targeted stateful probes per
+  code remain staged.
+- **Authority reachability** (`authority-sweep.csv`): grant chains
+  depth 1-3 against an independent model (live iff no revoked
+  ancestor; effective limit = min along chain). 45/45 pull probes
+  agreed, including revocation at every chain position killing
+  descendants. Widening a child limit above the parent (50 -> 100)
+  refused 707 at grant time in every such scenario. Over-limit
+  pull reads 705, not 707. Amend path, validity windows and uses
+  exhaustion remain staged.
+- **Contact graph proper** (`contact-tiers.csv`): cites resolve to
+  entry positions; at every tier (100/300/1,200 jobs; 760/2,277/
+  9,108 entries; 192/576/2,307 cites) the cites graph is a
+  matching — every target indegree exactly 1, because end cites
+  its own begin and queue-out its own queue-in. Hub concentration
+  lives in the entity layer: top subject `outside:credit` at
+  6.15-6.19% of subject mentions, subject HHI 0.0122/0.0066/
+  0.0045 by tier (dilution as jobs accumulate), recorders
+  near-uniform (HHI 0.048/0.043/0.039, 26 recorders). A computed
+  contact view over this corpus would show schema, not hubs;
+  richer corpora (handoffs, refusals, cross-actor cites) are the
+  dataset question, still owner-gated.
+- **Verb occupancy reconciliation** (`verb-occupancy.csv`): DIGEST
+  grid 51 named / 35 proposed / 42 open against 127 seed labels
+  (position 117 unlabeled in both). Seed labels fill 41 of 42
+  open positions and agree with the DIGEST name on only 49 of 86
+  named/proposed positions — the seed relabelled 37. The two
+  sources measure different things (name provenance vs label
+  presence); neither is semantic occupancy, and per-verb argument
+  signatures remain undefined for all 128.
 
 ## Incomplete spaces and staged computations
 
-- F/S/O derivation census: needs generated entries with role
-  context; position alone does not determine derivation. Both O
-  readings to be counted when run.
-- Quantity conservation sweep: generated settlement traces against
-  the native kernel; invariants stated before running.
-- Refusal reachability matrix: code by position and phase, via
-  generated-entry sweeps. Family classification authority/state/form
-  to be tested against neighbourhoods, per trace commentary.
-- Authority reachability: grant attenuation, delegation depth,
-  revocation and reversal as reachability; needs scenario generator.
-- Contact graph proper: resolve cites to entries, reduced workshop
-  tiers (100/300/1,200 jobs by regeneration), hub concentration
-  with stated metrics; feeds replay probe independence criterion.
-- Verb semantics occupancy: reconcile seed labels with named/
-  proposed/open counts from their original source.
+- Refusal targeted stateful probes per code (611/702/706/707/708/
+  715 forms) beyond naive sweep + vector coverage.
+- Authority amend path, validity windows with anchors, uses
+  exhaustion lattice beyond the chain-limit-revoke model.
 - View space: composition and hiding parked, undefined.
 - Trait space Q3: undefined until freeze.
 - Dataset space: three-layer base awaiting owner decision

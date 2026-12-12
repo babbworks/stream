@@ -1,0 +1,22 @@
+step,pos,accepted,code,invariant_ok,reserved_total,sum_auth,sum_obs
+fund ops 1000,2,1,0,1,0,"{""18"": 0}",{}
+fund partner book 500,3,1,0,1,0,"{""18"": 0}",{}
+transfer ops->partner 1,4,1,0,1,0,"{""18"": 0}",{}
+transfer ops->partner 7,5,1,0,1,0,"{""18"": 0}",{}
+transfer ops->partner 100,6,1,0,1,0,"{""18"": 0}",{}
+transfer ops->partner 333,7,1,0,1,0,"{""18"": 0}",{}
+transfer ops->partner 59,8,1,0,1,0,"{""18"": 0}",{}
+"transfer partner->ops 50 (O=1, partner rec)",9,1,0,1,0,"{""18"": 0}",{}
+"transfer partner->ops 50 (O=1, partner rec)",10,1,0,1,0,"{""18"": 0}",{}
+pending 300,11,1,0,1,300,"{""18"": 0}",{}
+pending 200,12,1,0,1,500,"{""18"": 0}",{}
+partial settle 120 adjust,13,1,0,1,200,"{""18"": 0}",{}
+retire pending 200,14,1,0,1,0,"{""18"": 0}",{}
+transfer 40 to reverse,15,1,0,1,0,"{""18"": 0}",{}
+reverse 40,16,1,0,1,0,"{""18"": 0}",{}
+overdraw ops by huge,17,0,703,1,0,"{""18"": 0}",{}
+sample reading no posting,17,1,0,1,0,"{""18"": 0}",{}
+begin transfer,18,1,0,1,0,"{""18"": 0}",{}
+end transfer posts,19,1,0,1,0,"{""18"": 0}",{}
+reported obs transfer 99999,20,1,0,1,0,"{""18"": 0}","{""18"": 0}"
+fund second unit 77,21,1,0,1,0,"{""18"": 0, ""22"": 0}","{""18"": 0}"
