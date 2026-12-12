@@ -1,0 +1,81 @@
+{
+  "id": "2026-12-12-laws-first-generator-on-seed-a1-phase-relation-coordinate-earn-its-bit-serialisation-workload-claude",
+  "title": "Laws-first generator on seed A1: phase relation, coordinate earn-its-bit, serialisation, workload",
+  "question": "Starting from seed A1 (9 stipulations), can the phase relation be stated as its own relation and does it compose as a partial monoid (KEX-Q004); does the 128 follow the 64 across all coordinate pairs; what is a canonical end-state serialisation; and what do v0.1c move records cost in a generated binary workload, same-board and cross-board?",
+  "author": "claude",
+  "created": "2026-12-12",
+  "kind": "changes",
+  "base": {
+    "commit": "8ffe5c75d83efa8c4e65fe8562a79ea3604ff3d2",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/seed.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1c2.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1d-alpha.md",
+      "how": "tests"
+    },
+    {
+      "ref": "file:kernel/v0.1c/kernel/kernel01c.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/classify_probes.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/declared-breaks.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/declared_breaks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/legal_core.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_declared_breaks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_legal_core.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_phase_relation.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
