@@ -4,12 +4,12 @@ Basis for a batched Draft Spec Amendment session. Standing: inventory and
 analysis only. Nothing here adopts, amends, or dispositions a finding; only
 the owner records decisions, through the Decisions log or Backlog gate.
 
-Base: `origin/main` `f598ff1` (PR #76 adaptive, #78 domain, #80 crash,
-#81 fence, #82 wire, #83 phase merged; findings FND-001 to FND-096 on main,
-inventory row FND-097 added here). Pending: none.
+Base: `origin/main` `85c27fa` (PR #76 adaptive, #78 domain, #80 crash,
+#81 fence, #82 wire, #83 phase, #84 synthesis phases 1-4 merged; findings
+FND-001 to FND-101 on main, inventory row FND-102 added here). Pending: none.
  Pending snapshot
 `pending-findings.csv` is now empty (header only), retained for future
-parallel lanes. Total inventoried: **97 rows**, all on main after this PR.
+parallel lanes. Total inventoried: **102 rows**, all on main after this PR.
 
 Regenerate: `python3 design/findings-inventory/build_inventory.py`
 (stdlib only; reads `design/registers/findings.csv` and
@@ -21,9 +21,9 @@ Milestone report: `milestone-report.md` + `milestone-report.pdf` +
 
 By amendment batch: A kernel safety 15, B authority 10, C frame fence 10,
 D phase/derivation 11, E naming/signatures 11, F measured baselines 16,
-G parked/outside/dataset 24. By register status: open 40, staged 23,
-done 21, parked 13. Owner decisions queued: 50 now, 10 at verb-table
-affirmation end, 13 later (parked), 24 none (done/baseline). 49
+G parked/outside/dataset 29. By register status: open 45, staged 23,
+done 21, parked 13. Owner decisions queued: 55 now, 10 at verb-table
+affirmation end, 13 later (parked), 24 none (done/baseline). 51
  deduplication clusters; rows in one cluster are one decision with several
 evidence rows, not several decisions.
 
@@ -67,16 +67,17 @@ evidence rows, not several decisions.
   Recommendation: judge contested names row-by-row only after A–D settle
   semantics; affirmation gate then names, signatures, replayed examples,
   phase behaviour, inclusion in v0.1c or v0.1d.
-- **F — measured baselines (15).** Continuation local (32 components of
+- **F — measured baselines (16).** Continuation local (32 components of
   4), cites matching, quantity conservation, monoid regularity, symmetry
   identity-only, entity contact, replay independence 20/20, refusal
   coverage closed, S/src derivation, obs separation, state map, wire/time
   and phase-pairing evidence assemblies. No amendment; cite as rationale
   and regression evidence.
-- **G — parked, outside, dataset (24).** View composition/hiding, trait
+- **G — parked, outside, dataset (29).** View composition/hiding, trait
   Q3, dataset gaps (handoffs tiers, gap scenarios, no real data), trace
   next-order, generated replay probes, adaptive/domain comparison
-  questions. Parked is first-class; outside ideas propose, owner disposes;
+  questions, synthesis phases 1-4 inventory/concepts/ranking and register
+  id-normalization rows FND-097 to FND-101. Parked is first-class; outside ideas propose, owner disposes;
   dataset layer-3 gaps gate sector/view claims.
 
 ## Conflicts and dependencies

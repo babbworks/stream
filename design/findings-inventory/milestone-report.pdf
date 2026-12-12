@@ -6,14 +6,14 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 3 0 obj
-<< /Length 3510 >>
+<< /Length 3511 >>
 stream
 BT /F2 20 Tf 50 770 Td (STREAM milestone report -- findings, integrity,) Tj ET
 BT /F2 20 Tf 50 745 Td (performance, and the road to v0.1d) Tj ET
 BT /F1 10 Tf 50 716 Td (**Date:** 2026-12-12. **Standing:** opinionated analysis and proposal.) Tj ET
 BT /F1 10 Tf 50 697 Td (Recommendations are labelled **Recommendation** and are not adopted spec.) Tj ET
 BT /F1 10 Tf 50 678 Td (Only the owner records decisions. Evidence is cited by bare finding id) Tj ET
-BT /F1 10 Tf 50 659 Td (\(FND-001 to FND-097\), atlas, signatures, state map, fence, phase, crash,) Tj ET
+BT /F1 10 Tf 50 659 Td (\(FND-001 to FND-102\), atlas, signatures, state map, fence, phase, crash,) Tj ET
 BT /F1 10 Tf 50 640 Td (wire/time, dataset, and outside-comparison registers.) Tj ET
 BT /F1 10 Tf 50 621 Td (**Purpose:** create v0.1d setting up flawless integrity and performance --) Tj ET
 BT /F1 10 Tf 50 602 Td (integrity across seals, refusals, authority, frame fence, phase,) Tj ET
@@ -30,8 +30,8 @@ BT /F1 10 Tf 50 408 Td (disagree: crashes instead of refusals, reported authorit
 BT /F1 10 Tf 50 389 Td (enacted state, phase state/effect split, amend bypassing creation guards,) Tj ET
 BT /F1 10 Tf 50 370 Td (spec-only authority features, seal completeness unstated, canonicality) Tj ET
 BT /F1 10 Tf 50 351 Td (gaps. Every one is now measured, clustered, and dispositionable. That is) Tj ET
-BT /F1 10 Tf 50 332 Td (the milestone: unknowns have become a finite decision queue -- 97 finding) Tj ET
-BT /F1 10 Tf 50 313 Td (rows, 49 clusters, 50 decisions now, 10 at verb-table affirmation end,) Tj ET
+BT /F1 10 Tf 50 332 Td (the milestone: unknowns have become a finite decision queue -- 102 finding) Tj ET
+BT /F1 10 Tf 50 313 Td (rows, 51 clusters, 55 decisions now, 10 at verb-table affirmation end,) Tj ET
 BT /F1 10 Tf 50 294 Td (13 parked, 24 baseline/no-decision.) Tj ET
 BT /F1 10 Tf 50 275 Td (**Recommendation.** v0.1d should be a *seam-closing* release, not a) Tj ET
 BT /F1 10 Tf 50 256 Td (feature release: refuse-never-crash invariant, authority lifecycle) Tj ET
@@ -64,7 +64,7 @@ BT /F1 10 Tf 50 637 Td (wire/time 17 corruption + 24 time probes; dataset three 
 BT /F1 10 Tf 50 618 Td (\(Reader 33, 52 vectors, workshop 9,108, handoffs 2,327, gap scenarios\);) Tj ET
 BT /F1 10 Tf 50 599 Td (outside comparisons register \(adaptive, domain, Ball, Petri, Winskel,) Tj ET
 BT /F1 10 Tf 50 580 Td (origami, Anaxagoras, Aaronson, Macauley\). Inventory:) Tj ET
-BT /F1 10 Tf 50 561 Td (`inventory.csv`, batches A15 B10 C10 D11 E11 F16 G24.) Tj ET
+BT /F1 10 Tf 50 561 Td (`inventory.csv`, batches A15 B10 C10 D11 E11 F16 G29.) Tj ET
 BT /F2 14 Tf 50 542 Td (Integrity -- what flawless means here) Tj ET
 BT /F1 10 Tf 50 519 Td (Flawless integrity is five invariants, each testable:) Tj ET
 BT /F1 10 Tf 50 500 Td (1. **Refusal totality:** every encodable entry either accepts with stated) Tj ET
@@ -199,7 +199,7 @@ BT /F1 10 Tf 50 633 Td (**Recommendation:** no amendment; cite in rationale, pin
 BT /F1 10 Tf 50 614 Td (vectors, benchmark against workshop tiers. Other consideration:) Tj ET
 BT /F1 10 Tf 50 595 Td (replay independence narrow \(grant/root-heavy\) -- generated probes) Tj ET
 BT /F1 10 Tf 50 576 Td (FND-029 before parallel-replay claim.) Tj ET
-BT /F2 14 Tf 50 557 Td (Block G -- parked, outside, dataset \(24 rows\)) Tj ET
+BT /F2 14 Tf 50 557 Td (Block G -- parked, outside, dataset \(29 rows\)) Tj ET
 BT /F1 10 Tf 50 534 Td (Views/trait, dataset gaps, trace, adaptive/domain questions.) Tj ET
 BT /F1 10 Tf 50 515 Td (**Recommendation:** keep parked; dataset layer-3 replay before sector) Tj ET
 BT /F1 10 Tf 50 496 Td (or view claims; outside Posture B candidates \(contact-history view,) Tj ET
@@ -368,25 +368,25 @@ xref
 0000000009 00000 n 
 0000000079 00000 n 
 0000000154 00000 n 
-0000003716 00000 n 
-0000003849 00000 n 
-0000007467 00000 n 
-0000007600 00000 n 
-0000011240 00000 n 
-0000011373 00000 n 
-0000014978 00000 n 
-0000015112 00000 n 
-0000018624 00000 n 
-0000018759 00000 n 
-0000022601 00000 n 
-0000022736 00000 n 
-0000026832 00000 n 
-0000026967 00000 n 
-0000029773 00000 n 
-0000029908 00000 n 
-0000030013 00000 n 
+0000003717 00000 n 
+0000003850 00000 n 
+0000007468 00000 n 
+0000007601 00000 n 
+0000011241 00000 n 
+0000011374 00000 n 
+0000014979 00000 n 
+0000015113 00000 n 
+0000018625 00000 n 
+0000018760 00000 n 
+0000022602 00000 n 
+0000022737 00000 n 
+0000026833 00000 n 
+0000026968 00000 n 
+0000029774 00000 n 
+0000029909 00000 n 
+0000030014 00000 n 
 trailer
 << /Size 21 /Root 20 0 R >>
 startxref
-30064
+30065
 %%EOF

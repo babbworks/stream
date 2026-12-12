@@ -3,7 +3,7 @@
 **Date:** 2026-12-12. **Standing:** opinionated analysis and proposal.
 Recommendations are labelled **Recommendation** and are not adopted spec.
 Only the owner records decisions. Evidence is cited by bare finding id
-(FND-001 to FND-097), atlas, signatures, state map, fence, phase, crash,
+(FND-001 to FND-102), atlas, signatures, state map, fence, phase, crash,
 wire/time, dataset, and outside-comparison registers.
 **Purpose:** create v0.1d setting up flawless integrity and performance —
 integrity across seals, refusals, authority, frame fence, phase,
@@ -22,8 +22,8 @@ disagree: crashes instead of refusals, reported authority leaking into
 enacted state, phase state/effect split, amend bypassing creation guards,
 spec-only authority features, seal completeness unstated, canonicality
 gaps. Every one is now measured, clustered, and dispositionable. That is
-the milestone: unknowns have become a finite decision queue — 97 finding
-rows, 49 clusters, 50 decisions now, 10 at verb-table affirmation end,
+the milestone: unknowns have become a finite decision queue — 102 finding
+rows, 51 clusters, 55 decisions now, 10 at verb-table affirmation end,
 13 parked, 24 baseline/no-decision.
 
 **Recommendation.** v0.1d should be a *seam-closing* release, not a
@@ -51,7 +51,7 @@ wire/time 17 corruption + 24 time probes; dataset three layers
 (Reader 33, 52 vectors, workshop 9,108, handoffs 2,327, gap scenarios);
 outside comparisons register (adaptive, domain, Ball, Petri, Winskel,
 origami, Anaxagoras, Aaronson, Macauley). Inventory:
-`inventory.csv`, batches A15 B10 C10 D11 E11 F16 G24.
+`inventory.csv`, batches A15 B10 C10 D11 E11 F16 G29.
 
 ## Integrity — what flawless means here
 
@@ -179,7 +179,7 @@ vectors, benchmark against workshop tiers. Other consideration:
 replay independence narrow (grant/root-heavy) — generated probes
 FND-029 before parallel-replay claim.
 
-## Block G — parked, outside, dataset (24 rows)
+## Block G — parked, outside, dataset (29 rows)
 
 Views/trait, dataset gaps, trace, adaptive/domain questions.
 **Recommendation:** keep parked; dataset layer-3 replay before sector
