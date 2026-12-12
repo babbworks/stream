@@ -1,0 +1,20 @@
+{
+  "beta_two_illustrative": 301,
+  "w02_same_with_time": 4,
+  "same_no_time": 3,
+  "cross_example": 9,
+  "distance_curve": {
+    "1": 4,
+    "127": 4,
+    "128": 5,
+    "16383": 5,
+    "16384": 6
+  },
+  "path_curve_no_time": {
+    "0": 5,
+    "1": 6,
+    "3": 8,
+    "127": 132,
+    "128": 134
+  }
+}
