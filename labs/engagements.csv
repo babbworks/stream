@@ -1690,3 +1690,7 @@ lab,ref,how
 2026-12-12-trace-diagram-origami-muse,file:kernel/v0.1c/vectors/kernel-v0.1c-moves.jsonl,uses
 2026-12-12-trace-diagram-origami-muse,file:design/outside-comparisons/comparisons/origami-folding-inspiration.md,uses
 2026-12-12-trace-diagram-origami-muse,file:design/outside-comparisons/suggested-work.csv,changes
+2026-12-10-qualified-research-keys-in-concordance-codex,file:design/tools/concordance.py,changes
+2026-12-10-qualified-research-keys-in-concordance-codex,file:design/MARKING.md,changes
+2026-12-10-qualified-research-keys-in-concordance-codex,file:design/registers/concordance-scopes.json,changes
+2026-12-10-qualified-research-keys-in-concordance-codex,file:design/tests/test_concordance_scoped.py,changes

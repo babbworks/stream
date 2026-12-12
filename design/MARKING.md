@@ -63,3 +63,18 @@ python3 design/tools/concordance.py build         # rewrites design/registers/st
 ```
 
 `check` runs with the repository checks in `AGENTS.md`. Every register row and vector also has a **qualified id**, unique by its home: `<workbook>:<sheet>:<id>` for a row (sheet in lower case with dashes, as `stream-init-ledger:operation-ledger:B01`) and `<vector file>:<id>` for a vector (as `wire-v0.1c:W01`). Short ids shared before d-088 (listed in `design/register/concordance-ambiguous.txt`: B01, W01 …) stay as they are, since ids are public link targets; `where B01` lists their qualified ids, and citing a shared id bare is a warning. Give new rows ids no other sheet uses: a new shared short id is an error (d-088).
+
+Research workbooks or individual sheets listed in
+`design/registers/concordance-scopes.json` use their row labels as **local
+keys**, not new global short ids. Other sheets retain their ordinary IDs. The concordance
+indexes each as its full workbook-and-sheet-qualified id; a bare key still
+identifies any existing global element with that short id. This preserves the
+research workbook's existing local labels and does not add them to the d-088
+duplicate baseline. Duplicates within one qualified sheet and duplicate global
+short ids remain errors. Fully qualified identities are required when citing
+these research rows. A workbook listed in the scope file must exist: an absent
+workbook or sheet is an error, not a silently omitted research source.
+In a scoped `Traces` sheet with a `Step` column, repeated trace IDs name one
+trace with distinct positive-integer steps. The first row defines the qualified
+trace and later rows are recorded as `trace-step` locations. Repeating the same
+step for a trace is an error.

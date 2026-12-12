@@ -3,7 +3,7 @@
   "files": [
     {
       "path": ".gitignore",
-      "sha256": "496356604f66811f4a0d31511c92b3bd2c928410ce9b32110d0ce18a7cc1aa41",
+      "sha256": "31bbd0fb17b12dd23337a9303045fc3bc9bba8ac62e43c467fd86a49cd1b909d",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1977,7 +1977,7 @@
     },
     {
       "path": "kernel/v0.1c/tests/test_context.js",
-      "sha256": "c7a0214109d36a1b96d09bdf638ddf86fab4c2a480e3d2ccdac05f4afb0fb4c5",
+      "sha256": "5855e4ccc40b5bef8fa1baab270f82754444d947452ff19ba0c5500b4896d70a",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1998,7 +1998,7 @@
     },
     {
       "path": "kernel/v0.1c/tests/test_reader_examples.py",
-      "sha256": "8ed9b51e156c1eca2d595fec7ed1262d07dbac92e0118c07765ef32d85992460",
+      "sha256": "f6c836aa8c70c1f5b84c24f9e20fc97a15c7046f73b59b9dd9cce7306d6f9bac",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -2131,7 +2131,14 @@
     },
     {
       "path": "kernel/v0.1c2/lean/Stream.lean",
-      "sha256": "4892807c2c5338740a266c8831904050928b466ce425d14622f5187650e2d224",
+      "sha256": "75319fa1967e8cde1698044caa424bac7143bb5cc2f63b0252490cf9d4121dd6",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "kernel/v0.1c2/lean/Stream/ContinuationAudit.lean",
+      "sha256": "243cc1b34ad8552fd8f1a7f8e3dd7feb9d3cb8f1c58ae6bc2e99ffe20662c39e",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -2222,7 +2229,7 @@
     },
     {
       "path": "kernel/v0.1c2/lean/lakefile.lean",
-      "sha256": "d353a5af4a9d99c9f1e3c39044af132e6db576da45c7f46904ba621e9619e70c",
+      "sha256": "513ce26fd70d18b0214bdc7897a64187e5282f9930bd8ba5bf3b6686615da07d",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
