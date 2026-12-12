@@ -162,7 +162,7 @@ and section it came from, so any one-liner can be audited against its source pro
 | `comparison_doc` | Document(s) where the source is compared. |
 | `notes` | Verification state, local copies, caveats. |
 
-### `observations.csv` — one row per specific observation (76 rows at backfill; 135 after 2026-12-12 Macauley-Mortveit, Petri, Aaronson-Watrous and Cleve Anaxagoras full reads)
+### `observations.csv` — one row per specific observation (76 rows at backfill; 136 after 2026-12-12 Macauley-Mortveit, Petri, Aaronson-Watrous and Cleve Anaxagoras full reads and trace-diagram commentary)
 
 | Column | Meaning |
 |---|---|
@@ -208,7 +208,7 @@ E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by 
 | `notes` | Deduplication, scope, and standing notes. |
 
 Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison. On 2026-12-12 EXT-WORK-018 was dispositioned done by review/extraction and EXT-WORK-024/025 were added parked from PR #41, giving **22 parked, 0 queued, 0 active, 2 done, 1 set_aside** (25 total).
-On 2026-12-12 Macauley & Mortveit (EXT-SRC-003) was read in full via arXiv:0909.1723, adding EXT-OBS-093–102 and parked EXT-WORK-027. The Petri nets source (EXT-SRC-004) was also read in full, adding EXT-OBS-103–116 and parked EXT-WORK-028/029/030, giving **26 parked, 0 queued, 0 active, 2 done, 1 set_aside** (29 total); observations rose to 100. Aaronson & Watrous (EXT-SRC-020) was then read in full, adding EXT-OBS-117–132 and parked EXT-WORK-031–033 (renumbered during merge conflict resolution before landing to avoid collisions with parallel register rows), giving **29 parked, 0 queued, 0 active, 2 done, 1 set_aside** (32 total); observations rose to 116. Cleve Anaxagoras (EXT-SRC-021) was then read in full as OCR allows, adding EXT-OBS-133-151 and parked EXT-WORK-034-037, giving **33 parked, 0 queued, 0 active, 2 done, 1 set_aside** (36 total); observations rose to 135. Copyrighted 1949 text not committed. On 2026-12-12 the owner adopted the philosophical ingestion guidance (EXT-WORK-036 dispositioned done; concise protocol in `AGENTS.md`, full text `comparisons/philosophical-ingestion-guidance-draft.md`, template source-layers section added), giving **32 parked, 0 queued, 0 active, 3 done, 1 set_aside** (36 total); sources and observations unchanged.
+On 2026-12-12 Macauley & Mortveit (EXT-SRC-003) was read in full via arXiv:0909.1723, adding EXT-OBS-093–102 and parked EXT-WORK-027. The Petri nets source (EXT-SRC-004) was also read in full, adding EXT-OBS-103–116 and parked EXT-WORK-028/029/030, giving **26 parked, 0 queued, 0 active, 2 done, 1 set_aside** (29 total); observations rose to 100. Aaronson & Watrous (EXT-SRC-020) was then read in full, adding EXT-OBS-117–132 and parked EXT-WORK-031–033 (renumbered during merge conflict resolution before landing to avoid collisions with parallel register rows), giving **29 parked, 0 queued, 0 active, 2 done, 1 set_aside** (32 total); observations rose to 116. Cleve Anaxagoras (EXT-SRC-021) was then read in full as OCR allows, adding EXT-OBS-133-151 and parked EXT-WORK-034-037, giving **33 parked, 0 queued, 0 active, 2 done, 1 set_aside** (36 total); observations rose to 135. Copyrighted 1949 text not committed. On 2026-12-12 the owner adopted the philosophical ingestion guidance (EXT-WORK-036 dispositioned done; concise protocol in `AGENTS.md`, full text `comparisons/philosophical-ingestion-guidance-draft.md`, template source-layers section added), giving **32 parked, 0 queued, 0 active, 3 done, 1 set_aside** (36 total); sources and observations unchanged. On 2026-12-12 agent commentary on the KM03 trace-diagram sketch was logged in the trace lab and as EXT-OBS-152, observations rising to 136; EXT-WORK-002 remains parked pending owner judgement and the replay-probe independence criterion.
 Nothing backfilled is queued or active, because the owner has not queued it — parked
 is the honest state for "not yet, but do not lose it." The done row is polycursion
 T4 (changing a link alters later possibilities — already decided spec behaviour,
@@ -332,7 +332,7 @@ parts are proposals, captured as work rows, no new observation warranted).
 
 - `README.md` — this file.
 - `sources.csv` — 21 source rows (18 backfill + 1 pending q-stability, abstract only + Aaronson-Watrous and Cleve Anaxagoras read in full).
-- `observations.csv` — 135 observation rows (76 backfill + 10 Macauley-Mortveit + 14 Petri + 16 Aaronson-Watrous + 19 Cleve Anaxagoras).
+- `observations.csv` — 136 observation rows (76 backfill + 10 Macauley-Mortveit + 14 Petri + 16 Aaronson-Watrous + 19 Cleve Anaxagoras + 1 trace-diagram commentary).
 - `suggested-work.csv` — 36 suggested-work rows (32 parked incl. pending q-stability, PR #41 extraction, Macauley-Mortveit, Petri, Aaronson-Watrous and Cleve Anaxagoras rows, 3 done incl. EXT-WORK-036 guidance adoption, 1 set aside).
 - `comparison-template.md` — template for future comparison documents.
 - `backfill-checklist.md` — item-by-item accounting for the three backfilled
