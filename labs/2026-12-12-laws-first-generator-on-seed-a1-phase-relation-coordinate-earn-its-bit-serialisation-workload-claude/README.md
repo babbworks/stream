@@ -45,6 +45,16 @@ head `c50455bf8714192cbe86f57b7cd43d0f3ce5e828` (not yet on main; rebuild agains
 whether gen-spec-1 states it, partly states it, or is silent. Part C: gen-spec-1's own 11
 departures from v0.1c, with settling tests.
 
+**Stage 2, the Legal() core and its classification** (`legal_core.py`, `classify_probes.py`, tests
+`test_legal_core.py`). An executable core of gen-spec legality on a single board, implementing the
+clauses that can be judged independently (1 address, 2 roles present, 3 phase sequence from the
+stage 1 automaton and alpha 8.3 rules 1 to 8, 4 authority for `in` acts as BOTH boundary and member,
+5 stratum on continuations, 6 conservation and one place). Authority outside `in`, amend,
+deference, bookkeeping, context, compound entries and wire refusals are not modelled and are
+reported as such, never counted as agreement. Each entry is classified as same, declared break,
+undeclared divergence, or not modelled, using v0.1c's own pre-state (so only the first divergence
+in a log is exact).
+
 **Stages 3 and 4 (not started):** a canonical end-state serialisation; a binary workload of v0.1c
 move records priced same-board and cross-board.
 
@@ -132,6 +142,29 @@ Reversible before freeze. Settling test: Legal() core, clause 4, over the `in` v
 **Owner choice, 2026-12-12 (in conversation): (c) both.** Recorded here and in the declared-breaks
 register as a gen-spec departure from v0.1c. It is not yet in gen-spec-1's text or in the Decisions
 log, which only the owner writes; the register keeps it marked "declared by the owner, pending text".
+
+**Result of the classification.**
+- **52 vectors (213 entries):** 134 same, 79 not modelled, 0 divergent. The vectors were written to
+  pass v0.1c, so they hardly contain the shapes gen-spec rejects; they can confirm agreement, not
+  test the declared breaks. Legal() independently reproduces 15 of v0.1c's refusals (not vacuous).
+- **Phase-pairing probes (3,192 candidates, built to hit those shapes):** 1,988 same; **822
+  declared breaks**, all clause 3 (phase and items), where v0.1c accepts and alpha 8.3 refuses;
+  60 declared relaxations at area level (v0.1c refuses 603 where alpha 8.3 rule 1 lets an end close a
+  pending begin, FND-093); 114 where both refuse for different clauses (check order, not verdict);
+  208 not modelled (compound entries and shapes outside the clauses); **0 undeclared divergences**.
+
+How to read it. (1) This reproduces what FND-092 to FND-096 already found, now from an executable
+legality function; the new fact is that, on this corpus, gen-spec's phase legality diverges from
+v0.1c only where alpha 8.3 declares, and in no other clause. (2) The first runs showed 24 and then
+278 undeclared divergences; every one was a missing rule in the core that alpha 8.3 states
+explicitly (a sample with D=1, retire in a non-instant phase, settle and undo in one move, identity
+for samples, overdrawing a reversal, a book born in the same entry holding nothing), which I
+added, citing the rule. The core was therefore completed from alpha's text with v0.1c's refusals
+as the prompt for what was missing; the 822 declared breaks (v0.1c accepts, Legal refuses) were not
+tuned against anything. (3) The declaration is **area level** ("Phase/items"), which is weak: a
+rule-level register (alpha 8.3 rules 1 to 8) would make the check sharper. (4) Clauses 2, 4, 5 and 6
+are exercised little by this corpus; their breaks (absent roles, fence leaks, authority) live in
+other probe corpora not yet run through Legal().
 
 **Open from slice 1.** The other 48 pairs: `may` and `to` (grant and book setup with a non-root
 actor), undo (D=1), and settlement forms; whether a non-root O=1 owner changes the pattern; and

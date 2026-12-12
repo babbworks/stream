@@ -56,7 +56,7 @@ OWN = [
     ("Variant boards", "none", "variant only with a homomorphism to base 128 preserving composition, conservation, refusal, phase, strata", "section 6", "new; no pilot", "KEX-Q005; examination 2 example fails against alpha section 8"),
     ("Suspension and closure", "retire, undo, grant exhaustion", "exhausted and closed dead; suspended held open; suspend mode declared at initiation; closed continues by re-initiation", "section 7", "new; levels mixed", "KEX-Q006; define resume as a board move or an item move"),
     ("Books and outside identity", "Register books; outside kind", "books per board per unit; per-counterparty outside identity as law", "section 8", "stated without a strength; alpha makes it profile-enforced because the kernel cannot enforce labels", "layer 3 outside-split scenario"),
-    ("Authority for in acts", "authority over the boundary only; the member's owner has no consequence at creation (measured, lab stage 2 slice 1)", "both: the boundary governs admission, the member governs standing, so the O twins differ in consequence", "owner choice 2026-12-12 (conversation)", "declared by the owner; not yet in gen-spec-1 or the Decisions log", "Legal() clause 4 over the in vectors; check that the O twins differ and that no committed in act is admitted without both"),
+    ("Authority for in acts", "authority over the boundary only; the member's owner has no consequence at creation (measured, lab stage 2 slice 1)", "both: the boundary governs admission, the member governs standing, so the O twins differ in consequence", "owner choice 2026-12-12 (conversation)", "OPEN: declared by the owner, pending gen-spec-1 text and the Decisions log", "Legal() clause 4 over the in vectors; check that the O twins differ and that no committed in act is admitted without both"),
     ("Genesis unit and P12", "freeze items", "declared parameters pending owner decision", "section 8", "declared; undecided", "owner"),
     ("Transmission", "inheritance, contexts, move records", "sender and receiver hold the fold; receiver recomputes address and legality", "section 9", "restates v0.1c in new terms; cross-board open", "transport accounting contract (Codex)"),
     ("Canonical end-state", "none (FND-055)", "required before conformance claims; assigned to the generator lab", "section 10", "required; not built", "this lab stage 3"),
@@ -82,10 +82,12 @@ def build():
     for i, (area, old, new, ev) in enumerate(parse_alpha_rows(), 1):
         st = STANCE.get(area)
         out.append({"id": f"DB-A{i:02d}", "part": "alpha-declared", "area": area, "v0.1c": old, "rule": new,
-                    "declared_in": "alpha section 1 (" + ev + ")", "gen_spec_1_stance": st[0] if st else "UNMAPPED",
+                    "status": "proposed (alpha)", "declared_in": "alpha section 1 (" + ev + ")", "gen_spec_1_stance": st[0] if st else "UNMAPPED",
                     "gen_spec_1_where": st[1] if st else "", "note": st[2] if st else ""})
     for j, (area, old, new, where, status, test) in enumerate(OWN, 1):
         out.append({"id": f"DB-G{j:02d}", "part": "gen-spec-1 own", "area": area, "v0.1c": old, "rule": new,
+                    "status": ("OPEN: owner choice, pending gen-spec-1 text and the Decisions log" if area == "Authority for in acts"
+                               else "proposed (gen-spec-1)"),
                     "declared_in": "gen-spec-1 " + where, "gen_spec_1_stance": "stated", "gen_spec_1_where": where,
                     "note": f"{status}; settling test: {test}"})
     return out

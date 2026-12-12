@@ -28,6 +28,11 @@
       "how": "tests"
     },
     {
+      "ref": "file:experiments/laws-first-generator/classify_probes.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/laws-first-generator/declared-breaks.csv",
       "how": "changes",
       "auto": true
@@ -43,6 +48,11 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/laws-first-generator/legal_core.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/laws-first-generator/phase_relation.py",
       "how": "changes",
       "auto": true
@@ -54,6 +64,11 @@
     },
     {
       "ref": "file:experiments/laws-first-generator/test_earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_legal_core.py",
       "how": "changes",
       "auto": true
     },
