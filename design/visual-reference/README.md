@@ -25,15 +25,18 @@ category, bytes, SHA-256, landed path, identification, reason.
 
 | Decision | Files | Bytes | Meaning |
 |---|---:|---:|---|
-| `land` | 41 | 28,888,460 | In this folder, byte-identical to branch, filenames normalised |
-| `hold-large-media` | 6 | 45,488,138 | Motion media held branch-only, see below |
-| `hold-print-master` | 9 | 6,432,816 | Hi-res masters held branch-only; standard versions landed |
+| `land` | 56 | 80,809,414 | In this folder, byte-identical to branch, filenames normalised |
 | `hold-unidentified-provenance` | 5 | 904,609 | Third-party loose JPEGs, source/licence unknown |
 | `duplicate-drop` | 3 | 9,854,521 | Exact duplicates and a redundant container |
 
-Held files remain retrievable from the archive branch by the hashes in
-the classification until the owner decides their final home; the branch
-is kept until remainders land, per owner decision 2026-12-12.
+The first landing (41 files, 28,888,460 bytes) held the six large
+motion files and nine print masters branch-only. By owner decision
+2026-12-12 those 15 files (51,920,954 bytes, about 52 MB of repo
+growth) also land into main; the classification rows were updated
+accordingly. The five unidentified-provenance files remain held
+branch-only, retrievable by the hashes in the classification, until
+their source and licence clear; the branch is kept until remainders
+land, per owner decision 2026-12-12.
 
 ## Large media decision
 
@@ -42,11 +45,13 @@ The six motion files total 45,488,138 bytes — `stream-from-nothing.mp4`
 `stream-seven-cube.gif` (11,030,641),
 `the-token-case-ii-the-receipt.mp4` (5,539,887),
 `the-token-case.mp4` (3,165,135), `stream-ribbon-domino.gif`
-(2,439,130). **Recommendation, applied in this landing: hold
-branch-only.** Landing them would more than double this archive's repo
-growth (28.9 MB landed) for material better served by a media host or
-release asset with the hash recorded here. Owner may override and land
-any or all; the classification rows carry the hashes either way.
+(2,439,130). The first landing recommended and applied holding them
+branch-only, as material better served by a media host or release
+asset. **Owner decision 2026-12-12 overrides that recommendation:**
+the six motion files and the nine print masters land into main
+(`motion/`, `seed-math/*-hires.png`,
+`diagrams/genesis-architecture-tabloid-variant.pdf`), byte-identical
+and hash-verified, accepting about 52 MB of additional repo growth.
 
 ## Loose files, identified by viewing
 
@@ -65,11 +70,15 @@ any or all; the classification rows carry the hashes either way.
 
 - `seed-math/` — diagrams 01–08 (ladder, first distinction, positions,
   moves on a stem, monoid, named grid, bytes and seal, stipulations)
-  at standard resolution, plus the A1 seed-math PDF. Hi-res masters held.
-- `diagrams/` — Genesis architecture, kernel nucleus, architecture
-  overview, string art of the 768, acts/phases chart, log as cloth and
-  ribbon, monoid of moves, periodic table, seven-cube, transit map,
-  hexagram/cell/act, trigram, KM02 tactile print.
+  at standard resolution and as hi-res print masters
+  (`*-hires.png`), plus the A1 seed-math PDF.
+- `diagrams/` — Genesis architecture (including the tabloid variant
+  print master), kernel nucleus, architecture overview, string art of
+  the 768, acts/phases chart, log as cloth and ribbon, monoid of
+  moves, periodic table, seven-cube, transit map, hexagram/cell/act,
+  trigram, KM02 tactile print.
+- `motion/` — stream-from-nothing, nucleus, seven-cube and
+  ribbon-domino motion files, and the two token-case films.
 - `symbol-layer/` — verb logic, in-clay grammar, Braille impressions,
   line types with assets, symbol specimen and layer, verb table 0–63.
 - `documents/` — 2026-11-29 work plan and Claude amendments appendix
