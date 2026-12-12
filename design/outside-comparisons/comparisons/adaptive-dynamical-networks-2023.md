@@ -176,6 +176,10 @@ Contact is not identity. Each row states checkable form.
 | C11 | **Transport/power vocabulary for stream-irl.** Conductance, dissipation, cascading failure, solitary node. | Manufacturing/industrial pilot EXT-WORK-030: cell conductance analogue is throughput under grant/resource holds; cascade analogue refusal/revocation cascade; power equivalence is reformulation, not physical rewiring — vocabulary only, thresholds stated entries. Petri deadlock/reachability remains nearer formal tool. | Transport §11, power §8 pseudo-coupling caveats. |
 | C12 | **Second-log question, weak genuine contact.** Link variables promoted to state variables with own law. | KEX-Q002 two-or-more logs: process log beside verb log would promote interaction/process state to recorded layer. Source shows promotion changes dynamics and theory difficulty; does not show STREAM needs it. Checkable only in kernel explorations, settling test there. | Link variables as state §§2.3, 3.4; delay history §13. |
 
+| C13 | **Feedback loop deliberately broken.** Sensing cannot rewire. | Sample 00 gauge reading and reported F=1 state do not move authoritative state; actor must enact grant/amend/revoke under authority. Honest coevolution analogue is two-entry authority-visible loop, gap shown not smoothed. DC1 view must separate explicit cite/under/acknowledge links from mere succession inferred. | Closed state-to-link feedback definition section 2.3. |
+| C14 | **Delay as recorded pending, weight as grant terms.** | Anchors-only authority clock, valid windows, deference-pending, begin/end open intervals, anchor reversal unsupported marking: delay attributable entry, not propagation lag. Scalar weight collapse loses grant actions limit uses valid reach clipping widening-as-new-grant. | Adaptive delays section 13, weighted links sections 2-3. |
+| C15 | **No hidden variables, disagreement recorded.** | Verdict-relevant state entry pack or genesis policy, unresolved bits marked; conflicting reported entries coexist observed, deference warns without refusing, link not dissolved to resolve disagreement. Node set monotonic births consume indices, nothing deleted. | Slow hidden link variables recurrent sync section 14.4, voter rewiring section 9.3. |
+
 ## 3. Points of sharp divergence — do not force matches
 
 1. **No authority, validity, or refusal.** Links change because
@@ -377,8 +381,8 @@ disposition. Registration is not adoption.*
 
 - [x] Source row EXT-SRC-002 updated: full comparison replaces summary,
   baseline main 00cb02e, read limits preserved, no duplicate source.
-- [x] Every numbered item C1–C12, divergences 1–9, R1–R4, Q1–Q4,
-  A1–A2, DC1–DC2 has observation row EXT-OBS-221–EXT-OBS-253;
+- [x] Every numbered item C1–C15, divergences 1–9, R1–R4, Q1–Q4,
+  A1–A2, DC1–DC2 has observation row EXT-OBS-221–EXT-OBS-256;
   summary rows EXT-OBS-209–214 retained as history, not renumbered.
 - [x] Suggested work: new parked EXT-WORK-048/049 for DC1/DC2;
   EXT-WORK-001/030/038/043/044 origins extended, EXT-WORK-045 unchanged.
