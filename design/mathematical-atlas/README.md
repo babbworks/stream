@@ -143,12 +143,95 @@ tiers regenerated with the lab generator, seed 20261201).
   included with spec v0.1c or v0.1d after multi-stage analysis and
   improvement of the spec (FND-007).
 
+## Batch 3 computations (2026-12-12, `data/summary-batch3.json`)
+
+Regenerate: `python3 design/mathematical-atlas/scripts/batch3_computations.py`
+(stdlib; native kernel, workshop tiers seed 20261201, 52 native vectors).
+Owner direction: run the added tests proposed after batches 1-2.
+
+- **Targeted refusal probes** (`refusal-probes.csv`, 63 probes): all 12
+  previously uncovered codes reached as kernel verdicts — 102, 200, 212,
+  400, 403, 501, 600, 603, 610, 704, 706, 708. Qualifications matter:
+  200/212 need handcrafted genesis bytes (`prepare_genesis` cannot
+  produce them) and 200 is a preamble/genesis seed *mismatch* code —
+  equal wrong seeds pass direct Kernel and fail the replay seed gate.
+  400 kernel verdict needs a pack ref; unknown register is a WireError
+  exception, no verdict. 708 needs a non-starter `step.limit`; first
+  refusal at chain depth limit+3 (limits 1/2/3 measured); starter
+  100000 would need depth 100003. Dead/shadowed sub-sites: 403 second
+  site (birth precedes lookup), 704 undo-is nothing-to-withdraw
+  (registry key set to None, never deleted), `_effective` truncation
+  (708 raises first), 710 wire-shadowed (FND-019). Crash shape: auth
+  settle of a pending target with no k/m raises KeyError in the balance
+  guard before the 704 unit-differs site; sample settle reaches 704.
+- **Authority remainder** (`authority-probes.csv`, 44 probes: amend 24,
+  validity 10, uses 10). Amend narrowing needs standing else 705;
+  widening needs authority over the same `over` and actor != holder
+  unless root else 707; a third party with a big grant over the same
+  book can widen someone else's grant. Amend ignores the `valid` extra,
+  c bits/phase and the o slot — validity cannot be amended — and
+  resurrects uses-exhausted grants (live flag only); revoked amend
+  refused 601. Ancestor narrowing clips effective limit
+  min-along-chain, stated values untouched. Validity: non-empty
+  `valid` with no anchor is dead, bounds inclusive, `valid={}` live,
+  anchor reversal reactivates, re-grant child window must sit within
+  the granter window. Uses: sample and begin each consume (begin/end
+  double-charges), pending consumes nothing and settle one, re-grant
+  subtracts child uses from parent at grant time, record-over-log uses
+  are never consumed by recording, multiple grants fall through in
+  creation order, uses=0 creation allowed and immediately dead.
+  Exhausted/expired surfaces as 705, except pinned `under` with root
+  actor reads late 610.
+- **Symmetry / invariance audit** (`symmetry-hierarchy.csv`): the answer
+  depends entirely on structure preserved. Continuation alone is
+  schema-degenerate — full digraph automorphism 16!*(4!*4!)^16,
+  affine GF(2)^7 maps 7,927,234,560 (parametrized family, 300 random
+  members verified against all 768 edges), axis-respecting signed
+  perms x relation perms 1,536 (generator closure verified; 768
+  centralize the monoid, all normalize it), XOR flips 64 (M-bit 0),
+  binary axis perms 4, relation perms 24. Affine normalizer criterion
+  A_Um=0, centralizer A_Um=0 and A_UU=I; all-7-twin-partitions leaves
+  the 64 flips; each-orbit-fixed axis maps 8. DIGEST occupancy class
+  exact or seed label exact leaves identity only. No non-identity map
+  here is a spec symmetry: derivation, authority, quantity and refusal
+  behaviour break under almost all. Phase excluded; phase semantics
+  need their own relation before extending to 512 fact-forms.
+- **Entity-layer contact** (`entity-contact-tiers.csv`): books are
+  leaves not hubs — each book object once, one subject, one recorder,
+  every tier. Subjects are single-recorder except `outside:credit`,
+  degree 586 at full tier (560 books + 26 recorders); job subjects
+  degree 1. Tier-100 s/rec/book projection has 6 components,
+  tiers 300/1200 connected — connectivity arrives via
+  `outside:credit` reaching all recorders, a generator artifact.
+  Entity layer is schema-shaped star/leaf structure, confirming the
+  cites-matching result from the entity side. Projection degrees are
+  schema constants, not contact intensity.
+- **Replay independence** (`replay-independence.csv`): 52 native
+  vectors, 213 entries, 112 adjacent pairs at p>=2 all tested as
+  control. Swap = re-encode/re-seal with pair exchanged, remapping
+  Register identities, link/move back-offsets, context inheritance;
+  reconstruction identity-order byte-identical 50/52, verdict+state
+  identical 52/52. Tier B contact-disconnected (no birth/link/context
+  dependency, no shared slot identity, neither anchor/bookkeeping, no
+  batch boundary; rec/actor sharing allowed): **20/20 swaps preserve
+  every verdict including warnings and the full canonical end state**
+  — reached state is reachable by swapped order on this corpus.
+  Tier A (no birth/link/context): 51 pairs, 35 pass, 16 fail.
+  Strict actor-disconnected tier: 0 pairs. All 112: 35 pass, 16 fail,
+  61 wire-unreachable (45 WireError 400, 16 forward link/move).
+  Evidence is narrow: all 20 tier-B pairs share root rec/actor, all
+  involve a `may` grant, all original verdicts accepted, 14 vectors.
+  Criterion clauses are load-bearing: rec/actor birth dependency,
+  unit as slot identity, anchor/bookkeeping, batch boundary.
+  Re-sealed reachability, not log equivalence; adjacent swaps only.
+
 ## Incomplete spaces and staged computations
 
-- Refusal targeted stateful probes per code (611/702/706/707/708/
-  715 forms) beyond naive sweep + vector coverage.
-- Authority amend path, validity windows with anchors, uses
-  exhaustion lattice beyond the chain-limit-revoke model.
+- Generated replay probes for corpus gaps: actor-disconnected,
+  anchor+validity, batch refusal coupling, pending/reserve disjoint
+  books, obs/auth partition pair (batch 3 staged remainder).
+- Refusal crash shapes and dead sites disposition (FND-021, FND-022);
+  amend/uses/validity findings disposition (FND-023 to FND-025).
 - View space: composition and hiding parked, undefined.
 - Trait space Q3: undefined until freeze.
 - Dataset space: three-layer base awaiting owner decision
@@ -161,5 +244,5 @@ nothing. Results bearing on the spec enter Backlog or Decisions
 only through the owner gate. Minute findings, unprobed areas and
 design questions from both batches are captured uniformly in the
 Findings Register (`design/registers/findings.csv`, FND-001 to
-FND-019 at backfill); this README remains the evidence behind
+FND-019 at backfill, extended batch 3); this README remains the evidence behind
 those rows.

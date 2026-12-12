@@ -1,0 +1,113 @@
+vector,pair,rel,tier_a,tier_b,strict,birth_ref,link_between,shared_slot,bookkeeping,batch_boundary,outcome,code,verdicts_same,state_same,detail
+core-v0.1b#N01,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+core-v0.1b#T01,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+core-v0.1b#T02,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+core-v0.1b#T03,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+core-v0.1b#T03,3-4,to/to,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 link to future entry 3
+core-v0.1b#T04,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+core-v0.1b#T04,3-4,to/to,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 link to future entry 3
+core-v0.1b#T04,4-5,to/to,1,0,0,0,0,1,0,0,fail,,0,0,"verdict_diffs={""4"": [[true, 0, []], [false, 602, []]], ""5"": [[false, 602, []], [true, 0, []]]} state_diff_keys=items"
+core-v0.1b#T05,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+core-v0.1b#T05,3-4,to/to,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 link to future entry 3
+core-v0.1b#T05,4-5,to/to,1,0,0,0,0,1,0,0,fail,,0,0,"verdict_diffs={""4"": [[true, 0, []], [false, 602, []]], ""5"": [[false, 602, []], [true, 0, []]]} state_diff_keys=items"
+core-v0.1b#T06,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+core-v0.1b#T06,3-4,may/to,0,0,0,1,0,0,0,0,wire_refused,400,,,400: unknown Register index
+core-v0.1b#D01,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+core-v0.1b#P01,2-3,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+core-v0.1b#P01,3-4,may/may,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 link to future entry 3
+core-v0.1b#P02,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+core-v0.1b#P02,3-4,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+core-v0.1b#P02,4-5,may/to,0,0,0,0,1,1,0,0,wire_unreachable_build,,,,125 link to future entry 4
+core-v0.1b#P03,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+core-v0.1b#P03,3-4,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+core-v0.1b#P03,4-5,may/may,1,0,0,0,0,1,0,0,fail,,0,1,"verdict_diffs={""5"": [[false, 707, []], [false, 705, []]]} state_diff_keys="
+core-v0.1b#H01,2-3,in/in,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 link to future entry 2
+core-v0.1b#E01,2-3,to/to,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 link to future entry 2
+core-v0.1b#E01,3-4,to/to,1,0,0,0,0,1,0,0,fail,,0,0,"verdict_diffs={""3"": [[true, 0, []], [false, 611, []]], ""4"": [[false, 611, []], [true, 0, []]]} state_diff_keys=items"
+core-v0.1b#R01,2-3,in/in,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+hardening-v0.1c#H01,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+hardening-v0.1c#H01,3-4,may/to,1,1,0,0,0,0,0,0,pass,,1,1,
+hardening-v0.1c#H01,4-5,to/to,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 link to future entry 4
+hardening-v0.1c#H02,2-3,may/is,1,1,0,0,0,0,0,0,pass,,1,1,
+hardening-v0.1c#H02,3-4,is/is,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 link to future entry 3
+hardening-v0.1c#H03,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+hardening-v0.1c#H03,3-4,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+hardening-v0.1c#H03,4-5,may/may,1,0,0,0,0,1,0,0,pass,,1,1,
+hardening-v0.1c#H03,5-6,may/to,0,0,0,0,1,0,0,0,wire_unreachable_build,,,,125 link to future entry 5
+hardening-v0.1c#H03,6-7,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+hardening-v0.1c#H03,7-8,to/to,1,0,0,0,0,1,0,0,fail,,0,0,"verdict_diffs={""7"": [[true, 0, []], [false, 705, []]], ""8"": [[false, 705, []], [true, 0, []]]} state_diff_keys=items"
+kernel-v0.1c-anchors.jsonl#KA01,2-3,is/is,1,0,0,0,0,1,1,0,fail,,0,0,"verdict_diffs={""3"": [[false, 203, []], [true, 0, []]]} state_diff_keys=items"
+kernel-v0.1c-anchors.jsonl#KA02,2-3,may/is,0,0,0,1,0,1,1,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-anchors.jsonl#KA03,2-3,may/is,1,0,0,0,0,1,1,0,pass,,1,1,
+kernel-v0.1c-anchors.jsonl#KA03,3-4,is/is,1,0,0,0,0,1,1,0,fail,,0,0,"verdict_diffs={""3"": [[true, 0, []], [false, 203, []]]} state_diff_keys=items"
+kernel-v0.1c-anchors.jsonl#KA03,4-5,is/is,1,0,0,0,0,1,1,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG01,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG01,3-4,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KG01,4-5,may/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG01,5-6,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KG01,6-7,may/may,1,0,0,0,0,1,0,0,fail,,0,0,"verdict_diffs={""6"": [[true, 0, []], [false, 707, []]], ""9"": [[true, 0, []], [false, 705, []]]} state_diff_keys=books,items,grants,sym"
+kernel-v0.1c-step2.jsonl#KG01,7-8,may/to,1,0,0,0,0,1,0,0,fail,,0,0,"verdict_diffs={""8"": [[false, 705, []], [true, 0, []]]} state_diff_keys=books,items"
+kernel-v0.1c-step2.jsonl#KG01,8-9,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KG02,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG02,3-4,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KG02,4-5,may/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG02,5-6,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KG02,6-7,may/may,1,0,0,0,0,1,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG03,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG03,3-4,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KG03,4-5,may/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG03,5-6,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KG03,6-7,may/may,1,0,0,0,0,1,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG04,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG04,3-4,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KG04,4-5,may/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG04,5-6,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KG04,6-7,may/may,1,0,0,0,0,1,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG04,7-8,may/to,1,0,0,0,0,1,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG05,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG05,3-4,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KG05,4-5,may/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KG05,5-6,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KG05,6-7,may/may,1,0,0,0,0,1,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KD01,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KD01,3-4,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KD01,4-5,may/to,1,0,0,0,0,1,0,0,fail,,0,1,"verdict_diffs={""5"": [[true, 0, [950]], [true, 0, []]]} state_diff_keys="
+kernel-v0.1c-step2.jsonl#KC01,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KC01,3-4,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KC01,4-5,to/to,1,0,0,0,0,1,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KC01,5-6,to/to,1,0,0,0,0,1,0,0,pass,,1,1,
+kernel-v0.1c-step2.jsonl#KB01,2-3,to/to,0,0,0,1,0,1,0,1,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KB01,3-4,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KB02,2-3,to/to,0,0,0,1,0,1,0,1,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step2.jsonl#KB02,3-4,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step3.jsonl#KP01,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step3.jsonl#KP01,3-4,to/to,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 link to future entry 3
+kernel-v0.1c-step3.jsonl#KP02,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step3.jsonl#KP02,3-4,to/to,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 link to future entry 3
+kernel-v0.1c-step3.jsonl#KU01,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step3.jsonl#KU01,3-4,may/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step3.jsonl#KU01,4-5,may/to,1,0,0,0,0,1,0,0,fail,,0,0,"verdict_diffs={""5"": [[true, 0, []], [false, 705, []]]} state_diff_keys=books,items,sym"
+kernel-v0.1c-step3.jsonl#KU01,5-6,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step3.jsonl#KU02,2-3,to/may,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step3.jsonl#KI01,2-3,to/is,0,0,0,1,0,1,1,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step3.jsonl#KI01,3-4,is/to,1,0,0,0,0,1,1,0,fail,,0,0,"verdict_diffs={""4"": [[true, 0, []], [false, 703, []]]} state_diff_keys=books,items,sym"
+kernel-v0.1c-step3.jsonl#KI02,2-3,to/may,1,1,0,0,0,0,0,0,pass,,1,1,
+kernel-v0.1c-step3.jsonl#KI02,3-4,may/is,0,0,0,1,0,0,1,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-step3.jsonl#KI02,4-5,is/to,1,0,0,0,0,1,1,0,pass,,1,1,
+kernel-v0.1c-coverage.jsonl#KV01,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-coverage.jsonl#KV01,3-4,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-moves.jsonl#KM01,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-moves.jsonl#KM01,3-4,to/to,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 move cites future entry 3
+kernel-v0.1c-moves.jsonl#KM01,4-5,to/to,1,0,0,0,0,1,0,0,fail,,0,0,"verdict_diffs={""4"": [[true, 0, []], [false, 602, []]], ""5"": [[false, 602, []], [true, 0, []]]} state_diff_keys=items"
+kernel-v0.1c-moves.jsonl#KM02,2-3,to/to,0,0,0,1,0,1,0,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-moves.jsonl#KM02,3-4,to/to,0,0,0,1,1,1,0,0,wire_unreachable_build,,,,125 move cites future entry 3
+kernel-v0.1c-moves.jsonl#KM02,4-5,to/to,1,0,0,0,0,1,0,0,pass,,1,1,
+kernel-v0.1c-moves.jsonl#KM02,5-6,to/to,0,0,0,0,1,1,0,0,wire_unreachable_build,,,,125 move cites future entry 5
+kernel-v0.1c-moves.jsonl#KM02,6-7,to/to,1,0,0,0,0,1,0,0,fail,,0,1,"verdict_diffs={""6"": [[false, 601, []], [false, 602, []]]} state_diff_keys="
+kernel-v0.1c-moves.jsonl#KM03,2-3,is/may,1,0,0,0,0,1,1,0,pass,,1,1,
+kernel-v0.1c-moves.jsonl#KM03,3-4,may/is,0,0,0,1,0,1,1,0,wire_refused,400,,,400: unknown Register index
+kernel-v0.1c-moves.jsonl#KM03,4-5,is/is,0,0,0,0,1,1,1,0,wire_unreachable_build,,,,125 move cites future entry 4
+kernel-v0.1c-moves.jsonl#KM03,5-6,is/is,1,0,0,0,0,1,1,0,fail,,0,1,"verdict_diffs={""5"": [[false, 705, []], [false, 602, []]]} state_diff_keys="
+kernel-v0.1c-moves.jsonl#KM03,6-7,is/is,1,0,0,0,0,1,1,0,fail,,0,0,"verdict_diffs={""7"": [[true, 0, []], [false, 203, []]]} state_diff_keys=time,items"
+kernel-v0.1c-moves.jsonl#KM03,7-8,is/is,1,0,0,0,0,1,1,0,pass,,1,1,
+kernel-v0.1c-moves.jsonl#KM03,8-9,is/is,1,0,0,0,0,1,1,0,pass,,1,1,

@@ -1,0 +1,45 @@
+area,probe,outcome,verdict_code,reason,note
+amend,narrow limit 100->50 by owner,accepted,0,,
+amend,pull 60 after narrow,refused,705,no authority over the subject,
+amend,widen 50->80 by owner/root,accepted,0,,
+amend,widen by holder self,refused,707,a widened grant exceeds what the amender holds,holder self-widen refused
+amend,narrow actions by holder self,accepted,0,,
+amend,"narrow by stranger, no standing",refused,705,no standing to amend this grant,
+amend,widen holder 80->500 by stranger with big grant,accepted,0,,third party holding grant over same over can widen
+amend,holder mismatch,refused,601,an amendment names the same holder as its grant,
+amend,uses narrow 5->2 owner,accepted,0,,
+amend,uses widen 2->9 owner/root,accepted,0,,
+amend,valid extra on amend (ignored),accepted,0,,validity cannot be amended
+amend,pull after valid-amend still live,accepted,0,,
+amend,c=13 D=1 amend is not revoke,accepted,0,,c bits/phase ignored on amend dispatch
+amend,over slot ignored,accepted,0,,
+amend,amend revoked grant,refused,601,adjust must cite a live grant,
+amend,pull exhausted before amend,refused,705,no authority over the subject,
+amend,uses 0->3 resurrect exhausted grant,accepted,0,,"amend checks live flag only, not grant-live"
+amend,pull after resurrect,accepted,0,,
+amend,"add limit, no unit, grant limit None",refused,412,a grant's limit names no unit,
+amend,uses None->2 narrowing,accepted,0,,
+amend,h1 widens h2 50->90 (stated 100),accepted,0,,
+amend,narrow ancestor g1 100->30,accepted,0,,
+amend,"h2 pull 40, effective min(90,30)",refused,705,no authority over the subject,
+amend,h2 pull 30 control,accepted,0,,control
+validity,"pull before any anchor, valid non-empty",refused,705,no authority over the subject,no anchor time = dead
+validity,pull at t=from (inclusive),accepted,0,,
+validity,pull at t=until (inclusive),accepted,0,,
+validity,pull after until,refused,705,no authority over the subject,
+validity,pull after anchor reversal to 200,accepted,0,,anchor reversal reactivates
+validity,amend valid on expired-shape grant ignored,accepted,0,,
+validity,"valid={} falsy, live",accepted,0,,
+validity,re-grant child until beyond granter,refused,707,validity may not outlast the granter's,
+validity,re-grant child from before granter,refused,707,validity may not start before the granter's,
+validity,re-grant child window within granter control,accepted,0,,control
+uses,sample pull consumes,measured,,uses after sample=[1],sample consumes a use
+uses,begin pull consumes,measured,,uses after begin=[0],begin consumes; end would double-charge
+uses,end after exhaustion,refused,603,an end cites an open begin with the same position,
+uses,pending pull consumes nothing,measured,,uses after pending=[1],
+uses,settle consumes one,measured,,uses after settle=[1],
+uses,re-grant child uses=3 subtracts parent,measured,,parent uses=[7] child uses=[3],
+uses,child pull does not decrement parent,measured,,parent uses=[7] child uses=[2],
+uses,record-over-log uses=1 survives 3 recordings,measured,,record grant uses=[1],guard discards the record grant
+uses,second grant fallback after first exhausted,accepted,0,,
+uses,"grant created uses=0, pull",refused,705,no authority over the subject,"creation allowed, immediately dead"

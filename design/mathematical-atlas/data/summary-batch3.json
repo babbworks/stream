@@ -1,0 +1,243 @@
+{
+  "authority_probes": {
+    "by_area": {
+      "amend": 24,
+      "uses": 10,
+      "validity": 10
+    },
+    "findings": [
+      "amend: narrowing needs standing (granter/holder/root/owner-of-over) else 705; widening needs holder-of-over authority and actor!=holder unless root, else 707; third party with big grant over same over can widen",
+      "amend ignores valid extra and c bits/phase and o slot; validity cannot be amended",
+      "amend resurrects uses-exhausted grant (live flag only); revoked grant amend refused 601",
+      "ancestor narrowing clips effective limit min-along-chain; stated values untouched",
+      "validity: non-empty valid with no anchor is dead; bounds inclusive; valid={} live; anchor reversal reactivates; re-grant child window must sit within granter window",
+      "uses: sample and begin each consume (begin/end double-charges); pending consumes nothing, settle one; re-grant subtracts child uses from parent at grant time; record-over-log uses never consumed by recording; multiple grants fall through in creation order; uses=0 creation allowed and immediately dead",
+      "exhausted/expired surfaces as 705, except pinned under with root actor reads late 610"
+    ],
+    "probes": 44
+  },
+  "entity_contact": {
+    "caveat": "Projection degrees are schema constants; synthetic v0.1b log, no refusals; tiers regenerated seed 20261201, genesis excluded.",
+    "finding": "Books are leaves not hubs (each book object once, one subject, one recorder); subjects single-recorder except outside:credit, whose degree 586 at full tier = 560 books + 26 recorders; tier-100 projection has 6 components, connectivity arrives via outside:credit reaching all recorders (generator artifact). Entity layer is schema-shaped star/leaf structure, confirming cites-matching from the entity side.",
+    "tiers": [
+      {
+        "book_object_once": 1,
+        "books": 67,
+        "entries": 760,
+        "job_subjects": 100,
+        "jobs": 100,
+        "max_job_subject_degree": 1,
+        "max_recorder_degree": 15,
+        "objects": 75,
+        "outside_credit_degree": 68,
+        "outside_credit_mentions": 47,
+        "proj_components": 6,
+        "proj_edges": 255,
+        "proj_nodes": 194,
+        "rec_book_pairs": 67,
+        "recorders": 26,
+        "s_book_pairs": 67,
+        "s_rec_pairs": 141,
+        "subjects": 121
+      },
+      {
+        "book_object_once": 1,
+        "books": 200,
+        "entries": 2277,
+        "job_subjects": 300,
+        "jobs": 300,
+        "max_job_subject_degree": 1,
+        "max_recorder_degree": 38,
+        "objects": 208,
+        "outside_credit_degree": 166,
+        "outside_credit_mentions": 140,
+        "proj_components": 1,
+        "proj_edges": 726,
+        "proj_nodes": 527,
+        "rec_book_pairs": 200,
+        "recorders": 26,
+        "s_book_pairs": 200,
+        "s_rec_pairs": 386,
+        "subjects": 361
+      },
+      {
+        "book_object_once": 1,
+        "books": 800,
+        "entries": 9108,
+        "job_subjects": 1200,
+        "jobs": 1200,
+        "max_job_subject_degree": 1,
+        "max_recorder_degree": 101,
+        "objects": 808,
+        "outside_credit_degree": 586,
+        "outside_credit_mentions": 560,
+        "proj_components": 1,
+        "proj_edges": 2826,
+        "proj_nodes": 2027,
+        "rec_book_pairs": 800,
+        "recorders": 26,
+        "s_book_pairs": 800,
+        "s_rec_pairs": 1466,
+        "subjects": 1441
+      }
+    ]
+  },
+  "refusal_probes": {
+    "codes_reached_as_kernel_verdict": [
+      102,
+      200,
+      212,
+      400,
+      403,
+      501,
+      600,
+      603,
+      610,
+      704,
+      706,
+      708
+    ],
+    "codes_targeted": [
+      102,
+      200,
+      212,
+      400,
+      403,
+      501,
+      600,
+      603,
+      610,
+      704,
+      706,
+      708
+    ],
+    "crash_shapes": [
+      "auth settle of pending target with no k/m: KeyError in balance guard before 704 unit-differs site",
+      "pending with m but no k: KeyError at reserved-key effect (exploratory; sample/obs settle reaches 704)"
+    ],
+    "dead_or_shadowed_sites": [
+      "403 second site (_actor unknown rec/actor): birth precedes lookup, lookup cannot return None",
+      "704 undo-is nothing-to-withdraw: registry key set to None, never deleted; guard cannot fire for live establishment",
+      "_effective depth truncation: _grant_live raises 708 first",
+      "710 wire-shadowed (batch 2, FND-019)"
+    ],
+    "note": "200 is preamble/genesis seed mismatch; equal wrong seeds pass direct Kernel and fail replay seed gate. 400 kernel verdict needs pack ref; unknown reg is WireError exception. 708 needs non-starter step.limit; starter 100000 needs depth 100003, beyond reference recursion in practice.",
+    "probes": 63
+  },
+  "replay_independence": {
+    "adjacent_pairs_p_ge_2": 112,
+    "all_outcomes": {
+      "fail": 16,
+      "pass": 35,
+      "wire_refused": 45,
+      "wire_unreachable_build": 16
+    },
+    "criterion_clauses_load_bearing": [
+      "rec/actor birth dependency (T06: rec born in other entry is wire 400, slot-only criterion misses it)",
+      "unit is slot identity; birth-reference or link-between accounts for all 61 wire failures",
+      "anchor/bookkeeping: anchor monotonicity and issuer declaration order flip verdicts in connected pairs; synthetic anchor+validity pull is contact invisible to slot sharing (exploratory, staged as generated probe)",
+      "batch boundary conditional contact (refusal coupling)"
+    ],
+    "entries": 213,
+    "finding": "20/20 tier-B contact-disconnected adjacent swaps preserve every verdict (incl. warnings) and full canonical end state; reached state is reachable by swapped order on this corpus. Evidence narrow: all 20 share root rec/actor, all involve a may grant, all original verdicts accepted, 14 vectors; strict tier empty (every pair shares some reg).",
+    "limits": "Re-sealed reachability, not log equivalence; adjacent swaps only, no commutation-closure claim; context inheritance expanded in reconstruction; corpus grant/root-heavy, median 4 entries.",
+    "reconstruction_bad": [],
+    "reconstruction_byte_identical": 50,
+    "strict_actor_disconnected": {
+      "n": 0,
+      "outcomes": {}
+    },
+    "tier_a_no_birth_link_context": {
+      "n": 51,
+      "outcomes": {
+        "fail": 16,
+        "pass": 35
+      }
+    },
+    "tier_b_contact_disconnected": {
+      "n": 20,
+      "outcomes": {
+        "pass": 20
+      }
+    },
+    "vectors": 52
+  },
+  "staged_remaining": [
+    "Generated replay probes for corpus gaps: actor-disconnected, anchor+validity, batch refusal coupling, pending/reserve disjoint books, obs/auth partition pair.",
+    "View composition/hiding: parked, undefined (FND-016).",
+    "Trait space Q3: undefined until freeze (FND-016).",
+    "Verb Table v1 naming/argument signatures (FND-007)."
+  ],
+  "symmetry_audit": {
+    "caveat": "Phase excluded; phase semantics need their own relation before extending to 512 fact-forms.",
+    "edges": 768,
+    "finding": "Continuation alone is schema-degenerate: full automorphism 16!*(4!^2)^16, affine 7,927,234,560, axis-respecting 1,536. Each added structure cuts the group; DIGEST occupancy or seed labels leave identity only. No non-identity map here is a spec symmetry: F/S/O derivation, authority, quantity and refusal behaviour break under almost all.",
+    "hierarchy": [
+      {
+        "criterion": "exactly masks with M-bit 0; M-flip is anti-automorphism",
+        "group_size": 64,
+        "structure_preserved": "XOR flips preserving continuation"
+      },
+      {
+        "criterion": "identity, F<->S, D<->O, both; M unique monotone axis",
+        "group_size": 4,
+        "structure_preserved": "binary axis permutations preserving continuation"
+      },
+      {
+        "criterion": "all 24; only identity fixes relation value / occupancy",
+        "group_size": 24,
+        "structure_preserved": "relation permutations S4 preserving continuation"
+      },
+      {
+        "criterion": "D8(F,S) x D8(O,D) x S4(R); generator closure verified; 768 centralize monoid, all normalize it",
+        "group_size": 1536,
+        "structure_preserved": "axis-respecting signed perms x relation perms"
+      },
+      {
+        "criterion": "O/D flips and swap only",
+        "group_size": 8,
+        "structure_preserved": "axis-respecting + each orbit/stem fixed"
+      },
+      {
+        "criterion": "parametrized family; 300 random members verified against all 768 edges",
+        "group_size": 7927234560,
+        "structure_preserved": "affine maps GF(2)^7 preserving continuation"
+      },
+      {
+        "criterion": "criterion A_Um = 0",
+        "group_size": 1981808640,
+        "structure_preserved": "affine + normalizes monoid (= M-twin partition)"
+      },
+      {
+        "criterion": "criterion A_Um = 0 and A_UU = I",
+        "group_size": 330301440,
+        "structure_preserved": "affine + centralizes mu,nu,sigma"
+      },
+      {
+        "criterion": "A_II = I, t_I = 0; shears still allowed",
+        "group_size": 24576,
+        "structure_preserved": "affine + each stem/orbit fixed setwise"
+      },
+      {
+        "criterion": "A = I: exactly the XOR flips",
+        "group_size": 64,
+        "structure_preserved": "affine + all 7 bit-twin partitions"
+      },
+      {
+        "criterion": "16! * (4!*4!)^16; continuation sees only stem + pending/committed",
+        "group_size": 3071703754503069248740092662445557029495979219236159488000,
+        "structure_preserved": "full continuation digraph automorphism"
+      },
+      {
+        "criterion": "identity only; naming pattern fully asymmetric",
+        "group_size": 1,
+        "structure_preserved": "axis-respecting + DIGEST occupancy class exact"
+      },
+      {
+        "criterion": "128 distinct labels incl. placeholder; identity only",
+        "group_size": 1,
+        "structure_preserved": "any class + seed verb label exact"
+      }
+    ]
+  }
+}

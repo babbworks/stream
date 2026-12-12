@@ -1,0 +1,14 @@
+structure_preserved,group_size,criterion
+XOR flips preserving continuation,64,exactly masks with M-bit 0; M-flip is anti-automorphism
+binary axis permutations preserving continuation,4,"identity, F<->S, D<->O, both; M unique monotone axis"
+relation permutations S4 preserving continuation,24,all 24; only identity fixes relation value / occupancy
+axis-respecting signed perms x relation perms,1536,"D8(F,S) x D8(O,D) x S4(R); generator closure verified; 768 centralize monoid, all normalize it"
+axis-respecting + each orbit/stem fixed,8,O/D flips and swap only
+affine maps GF(2)^7 preserving continuation,7927234560,parametrized family; 300 random members verified against all 768 edges
+affine + normalizes monoid (= M-twin partition),1981808640,criterion A_Um = 0
+"affine + centralizes mu,nu,sigma",330301440,criterion A_Um = 0 and A_UU = I
+affine + each stem/orbit fixed setwise,24576,"A_II = I, t_I = 0; shears still allowed"
+affine + all 7 bit-twin partitions,64,A = I: exactly the XOR flips
+full continuation digraph automorphism,3071703754503069248740092662445557029495979219236159488000,16! * (4!*4!)^16; continuation sees only stem + pending/committed
+axis-respecting + DIGEST occupancy class exact,1,identity only; naming pattern fully asymmetric
+any class + seed verb label exact,1,128 distinct labels incl. placeholder; identity only
