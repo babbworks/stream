@@ -473,23 +473,12 @@ Each entry: **status**, **settles**, **leaves open**, **bears on** (a matrix row
   concepts reach this digest only through the findings register, the concept register and the
   crosswalk. Marked `mapped_from_note`.
 
-## i. Code read after the specs, to check the matrix's claims
+## i. Code read after the specs
 
-### `kernel/v0.1c/kernel/kernel01c.py` (lines 274-364, 480-829), `tests/test_laws.py`, `wire/stream_wire.py` (move-record decode)
-- **Status:** `test_laws.py` read_in_full; kernel pipeline (`_fact`, `_actor`, `_genesis`,
-  `_cited`, `_entry`, `_apply`) read_in_full; amendment, bookkeeping, deference and the wire
-  codec read by search only (move decode and header resolution). Not run.
-- **Confirms:** F, S and O derive as the spec says (src presence, class of subject, owner of
-  subject versus actor; 500 on mismatch, 701 reported without src, 501 absent subject). The
-  moves are c^1, c^8 and c&~16; the continuation rule equals the monoid image (768, tested);
-  CONTINUATION_BITS covers exactly D, O and M. The crash and gap findings are visible in code:
-  settling a target without an amount indexes a missing key (FND-021); the context branch
-  records an item with no write-right guard (FND-059); `reach` is not stored (FND-056);
-  grants and reserves carry no partition (FND-051, FND-078).
-- **Adds three facts:** (1) a move record is a wire-layer encoding; the kernel never sees the
-  move byte. (2) Some illegality is already structural at decode (124, 122, 125) and the rest
-  is kernel refusal. (3) F has five decision sites (701, partition, three link checks, one
-  authority bypass), and the repo's own test shows F cannot be a continuation bit.
-- **Not checked:** anything in the amendment, deference and bookkeeping paths; behaviour at
-  runtime; the Rust port. No claim in the matrix was contradicted.
-- **Bears on:** K2, K4, K9, K11; H2, H3, H7.
+Checked `kernel01c.py` (entry pipeline), `test_laws.py` and the wire move-record decode
+against the matrix's claims. Result: **no claim contradicted, and nothing new beyond the
+existing analysis.** What I confirmed (derivation of F, S and O; the moves and the 768
+continuation rule; the crash, context-guard, reach and partition findings) is already in the
+findings register, the atlas and `design/frame-fence/`. The one framing I kept is the split
+between wire-unformable and kernel-refused illegality, used to scope H2. Not read: amendment,
+deference and bookkeeping code, the Rust port, Lean.

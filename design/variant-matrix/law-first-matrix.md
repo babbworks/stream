@@ -191,17 +191,11 @@ none is a finding.
   out-of-set move still reaches the receiver, so refusal totality does not disappear, it
   becomes rare by construction. How rare is testable.
 
-**Code check (v0.1c kernel, `kernel01c.py`; read 2026-12-12).** Illegality already lives in
-two places, and the split matters for the structural claim. At the **wire layer** some moves
-cannot be formed: a move record carrying a header is refused 124, a move byte with reserved
-bits 122, a move citing an unknown or forward position 125; the decoder resolves a move
-record's header from the cited entry, so decoding already depends on prior log state. At the
-**kernel layer** the rest are refused after the fact: wrong cell change 601, not an open
-pending item 602, not enough available 703. A structural version would move entries of the
-second group into the first. The kernel itself never sees the move byte: the wire layer
-resolves it into the continued cell `c` and the inherited roles, so a move record is an
-encoding of a `cites` continuation, and the legality it carries is the kernel's
-continuation check (lines 581-604).
+**Framing for H2 (from existing codes, not a new finding).** Some illegality is already
+unformable at decode (124 header on a move record, 122 reserved bits, 125 citation not
+pointing back; atlas, wire-time analysis), and the rest is refused in the kernel (601, 602,
+703). A structural version would move entries of the second group into the first. The test
+above should record, per finding, which side it is on today.
 
 ### H3. Strata as boards: where does stratum live?
 
@@ -213,15 +207,10 @@ beta-two's third stratum. Two placements; neither is settled.
 | **1** | Stratum moves to the board path, outside `c`, like phase | Frees F for re-derivation (dropped, or reassigned); `c` has 64 positions per board; projected fits naturally | Generate positions per board; show S and O derivations are unchanged; re-express "reported requires src" as a board rule; replay the 52 vectors under the map for identical verdicts and end state; count positions against 128 |
 | **2** | F stays in `c` for enacted and reported; projected is board-level only | F derivation and the 128 are untouched; projected needs a board flag with its own rules | Show projected acts cover nothing enacted; `PROMOTE` projected to enacted maps to a legal move; F derivation still checked on enacted and reported boards; replay the 52 vectors unchanged |
 
-**Code check: where F is used in the v0.1c kernel.** Five decision sites a stratum-in-board
-placement would touch: the source rule (701, line 538) and F derivation (line 542); partition
-selection `part = "obs" if F else "auth"` (547); the cross-frame link checks, `records`
-(622), `actuates` (631) and `realises` (643); and the authority bypass for reported facts at
-O=1 (745). Grants (`self.grants`) and reserves (`self.reserved`) carry no partition, which is
-FND-051 and FND-078 as code. The repository's own test says why F is not a continuation bit:
-widening the monoid by an F flip doubles the accepted pairs "and a fact now 'continues' its
-report" (`tests/test_laws.py`). So under either placement the crossing from reported to
-enacted has to stay a promotion (`records`), not a continuation.
+**Existing analysis:** the partition inventory and fence options are in
+`design/frame-fence/README.md`; the repository's own test (`kernel/v0.1c/tests/test_laws.py`)
+states why F is not a continuation bit, so under either placement reported to enacted stays
+a promotion (`records`), not a continuation.
 
 ### H4. Phase as a partial monoid or category over the 512
 
@@ -266,11 +255,8 @@ Priced in bytes, with the same-board baseline so the comparison is honest.
   survives richer context ("context makes the signifier more predictable"); the first
   question is how a cross-board distance is addressed.
 
-**Code check:** the settlement works as four bytes because the wire decoder rebuilds the
-fact from the cited entry (`stream_wire.py`, header "by move from the cited entry": cell with
-the moves applied, phase, estimate and roles inherited), and the kernel's settle check then
-requires the same s/o/k and the pending amount (lines 588-596). Both ends must therefore
-hold the cited entry; the shared fold is a decode-time dependency, not only a replay one.
+**Existing source:** v0.1c §2.11 states that a move record inherits the cited entry's phase,
+estimate, role presence and values, so both ends must hold the cited entry.
 
 ### H8. Initiation declares purpose, horizon and pace once
 
