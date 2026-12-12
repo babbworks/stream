@@ -34,6 +34,60 @@ Layer transition gate: identify the source layer and destination, exact prior cl
 6. Capture results with stable qualified identifiers, evidence and limitations. Connect findings to more than one branch when applicable; never infer an automatic semantic or ownership relationship from a shared label.
 7. Only move results upward after the transition gate; compare variants and world families. Route proposed changes to the spec promotion queue, and keep owner decisions separate.
 
+## Outside comparisons: two postures
+
+Imported mathematical, scientific or philosophical material is assessed
+through the Outside Comparisons Register in `design/outside-comparisons/`
+(source, observation and suggested-work tables, comparison documents and
+template). The owner affirmed two postures for this work on 2026-12-12.
+The register is research guidance, never normative; this section records
+the working method, not adoption of any imported idea, hypothesis or
+proposed change.
+
+**Posture A — compare as-is** is the default. The imported idea is assessed
+against the spec and fundamentals as they stand, at a named layer, against
+a master-overview baseline pinned to a commit. Observations are tagged
+confirmed resonance, open question, amusing only, or divergence/break.
+Resonance is resonance as language or structure, not a Stream result,
+unless the evidence on the row says otherwise. Most comparisons, and most
+probes they suggest, stay in this posture: they settle something about the
+current system without proposing to change it. In layer terms, Posture A
+works within a layer and uses the transition gate only when carrying a
+result upward.
+
+**Posture B — revisionary** records that the spec and its fundamentals are
+open to minor or major adjustment in order to gradually give shape to a
+more powerful universal system of logging activities. An imported idea may
+therefore propose a design-change candidate — a new view, a new derived
+quantity, a changed identity or duplicate rule, a new primitive — rather
+than only being measured against what exists. In layer terms, a revisionary
+candidate is a proposed transition toward L6 synthesis, and it passes the
+same layer transition gate as any other upward move, stated explicitly:
+
+- the fundamental touched, and the intended added meaning or operation;
+- invariants preserved and invariants broken, named (for example replay
+  determinism, append-only log, view discipline, kernel acceptance rules).
+  Breaking an invariant is allowed only as a stated, decided break, never
+  as a side effect of an analogy;
+- the layer the change lives at. A Reader-view addition is not a kernel
+  change and must not be smuggled in as one, or vice versa;
+- minor-vs-major classification, or unknown until assessed. Unknown blocks
+  disposition, not registration;
+- reversibility: how the change could be undone or set aside, with
+  alternatives preserved as in the Decisions log;
+- the settling test: the probe, vector, lab or scenario that would show
+  whether the candidate helps, stated before adoption;
+- failure cases and independent unresolved questions, as at any gate.
+
+A revisionary candidate is a proposal, never a disposition. It is recorded
+in the register with `posture = revisionary_candidate` and the fields
+above, and it changes nothing by being recorded. Disposition is the
+owner's, through the spec-register Backlog or the Decisions log, exactly as
+step 7 of the investigation cycle routes proposed changes to the spec
+promotion queue. Suggested work arising from either posture defaults to
+parked in the register — recorded, not scheduled, not lost — and is queued
+only when the owner queues it.
+
 ## Records and ownership
 
 - Organization workbook: research questions, choices, seeds, scenario IDs, interpretation and organizational findings. Its ODS is the master; XLSX is its counterpart. Its question and finding labels were renamed on 2026-12-12 to resolve d-088 short-id collisions with `stream-init-ledger`: `Q01`–`Q14` → `OU-Q01`–`OU-Q14`, `F01`–`F21` → `OU-F01`–`OU-F21`, choice IDs likewise (`Q01-O01` → `OU-Q01-O01`); SEED, SRC and TR- labels are unchanged, as are `stream-init-ledger` IDs. The crosswalk uses `org:<ID>` as a human shorthand (for example `org:OU-Q01`); the concordance identity is the full workbook-and-sheet-qualified ID, such as `stream-organization-unfolding:questions:OU-Q01`. The shorthand is not an alternative global identifier.
@@ -41,6 +95,17 @@ Layer transition gate: identify the source layer and destination, exact prior cl
 - Scenario IDs `SC-*` name a scenario across workbooks, not a verdict, legal type, or chosen default. The Scenarios sheet is the primary index. `Scenario links` is a manually maintained many-to-many crosswalk; use exact source references and evidence types.
 - Qualified-only concordance support for organization rows and the criteria tree is being integrated on the organization lane. Until that code lands in a checkout, use the crosswalk checker and the workbook/sheet/row locations; do not assume its older concordance can resolve these identities.
 - Init ledger and current spec/decision register retain their own meanings. Generated concordance is rebuilt by its tooling rather than hand-edited. The Backlog in the spec register is the one action backlog; do not create competing task systems.
+- Outside Comparisons Register (`design/outside-comparisons/`): imported
+  sources, tagged observations and deduplicated suggested work, with the
+  comparison documents behind them. CSV tables are the source of truth;
+  ids (`EXT-SRC-NNN`, `EXT-OBS-NNN`, `EXT-WORK-NNN`) are stable and never
+  reused, cited bare, not as marked elements. It is distinct from
+  `stream-research-register`, which holds outside sources, lineage and
+  adoption status: the comparisons register cross-references sources and
+  holds what comparisons observed and suggested. Neither register adopts
+  anything; adoption remains an owner decision recorded in the Decisions
+  log. The Backlog remains the one action backlog; parked register rows are
+  not tasks.
 - A research worktree writes proposals, code, trace logs and evidence to its lab. A single integration owner serializes ODS/XLSX edits to shared workbooks against the newest accepted state; other contributors submit ID-addressed row proposals, never merge binary workbooks line by line. Before replacing a workbook, compare hashes and preserve the existing working state. Verify both formats, formulas and links. Unmerged local lab links are explicitly identified until integrated.
 
 ## Parallel team and branch practice

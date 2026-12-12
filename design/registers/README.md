@@ -14,6 +14,20 @@ Living workbooks for the Stream standard. Each is kept as `.ods` (master) and
 | `stream-implementations` | Kernel construction across languages |
 | `stream-concordance` | Generated, not edited: every marked element (glossary terms, spec marks, design prose elements, decisions, register rows, vectors), where it is defined by file and line, every explicit reference to it, declared dependencies, and problems. Built from marks, never from word matching (`design/MARKING.md`). Rebuild with `python3 design/tools/concordance.py build`, then write the `.ods` with LibreOffice |
 
+Imported material compared with Stream is tracked in
+[`design/outside-comparisons/`](../outside-comparisons/README.md), the
+Outside Comparisons Register: CSV tables of sources, tagged observations
+and deduplicated suggested work, with the comparison documents behind
+them. It is distinct from `stream-research-register` above, which holds
+outside sources, lineage and adoption status. The comparisons register
+cross-references sources and records what comparisons observed and
+suggested; the research register records where outside material came from
+and whether any of it was adopted. Neither adopts anything: adoption is an
+owner decision in the Decisions log, and the spec-register Backlog remains
+the one action backlog. Parked suggested-work rows in the comparisons
+register are not tasks and do not enter the Backlog until the owner queues
+or promotes them.
+
 `stream-init-ledger` and `stream-research-register` were first produced by the
 lab `labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/`;
 that lab keeps its original copies in `artifacts/` as its record. Edit the
