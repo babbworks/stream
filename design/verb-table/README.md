@@ -198,7 +198,7 @@ name judgement in `signatures-batch4.csv`, replayed by
   pending `to` c118 reserve 995 makes enacted c38 posting 10
   refused 703. Unfunded reported `to` c102 accepted obs
   −500/+500, auth unchanged.
-- Resource one-place is partition-local (FND-066): reported
+- Resource one-place is partition-local (FND-062): reported
   second place instant refused 702 inside obs, same boundary
   accepted, begin/sample/pending second place accepted; but
   enacted place then reported different place accepted, and
@@ -208,7 +208,7 @@ name judgement in `signatures-batch4.csv`, replayed by
   attempt1-open 11, both-unlabelled 1. c117 ACCESS pending
   reported own-access reversal, M=1 D=1 unreachable shape; no
   name invented, owner names it or carries it explicitly open
-  at affirmation (FND-067). Attempt 2 retained draft base.
+  at affirmation (FND-063). Attempt 2 retained draft base.
 
 ## Way forward
 
