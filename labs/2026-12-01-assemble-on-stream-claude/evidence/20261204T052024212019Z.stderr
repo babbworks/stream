@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py", line 168, in <module>
+    a_report = report_join(log, "JN-0401", initial_c12, initial_hash,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py", line 129, in report_join
+    assert prior == old_hash, (prior, old_hash)
+           ^^^^^^^^^^^^^^^^^
+AssertionError: (None, 'sha256:6bf0a291ffaf91b2a8bd03e5cf2542222f1db7049346e98f7c8a81003e7b8316')

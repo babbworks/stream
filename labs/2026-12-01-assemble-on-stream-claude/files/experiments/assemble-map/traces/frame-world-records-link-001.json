@@ -1,0 +1,78 @@
+{
+  "experiment": "frame-world-records-link-001",
+  "reader": "Stream v0.1b Python reference Reader",
+  "cases": {
+    "matching": {
+      "reviewed_hash_matches_journal": true,
+      "continuation_to_world_c66": {
+        "accepted": false,
+        "code": 601,
+        "reason": "66 and 10 differ in bits a continuation can't change (1000000)",
+        "position": 9,
+        "c": null
+      },
+      "records_link_to_world_c66": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 10,
+        "c": 10
+      },
+      "records_link_to_world_c64_wrong_relation": {
+        "accepted": false,
+        "code": 610,
+        "reason": "records: turns a reported entry into an enacted one of the same relation and class",
+        "position": 11,
+        "c": null
+      },
+      "positions": {
+        "c2": 2,
+        "c66": 66,
+        "c10": 10,
+        "c64": 64
+      }
+    },
+    "mismatched": {
+      "reviewed_hash_matches_journal": false,
+      "continuation_to_world_c66": {
+        "accepted": false,
+        "code": 601,
+        "reason": "66 and 10 differ in bits a continuation can't change (1000000)",
+        "position": 9,
+        "c": null
+      },
+      "records_link_to_world_c66": {
+        "accepted": true,
+        "code": 0,
+        "reason": "",
+        "position": 10,
+        "c": 10
+      },
+      "records_link_to_world_c64_wrong_relation": {
+        "accepted": false,
+        "code": 610,
+        "reason": "records: turns a reported entry into an enacted one of the same relation and class",
+        "position": 11,
+        "c": null
+      },
+      "positions": {
+        "c2": 2,
+        "c66": 66,
+        "c10": 10,
+        "c64": 64
+      }
+    }
+  },
+  "findings": [
+    "c2 and c66 have identical S/M/O/R/D and differ only on F.",
+    "A later c10 may continue frame-side c2 while carrying ev.records to world-side c66 of the same S and R.",
+    "The same c10 continuation to c66 via cites is refused because continuation bits do not permit that F change.",
+    "A records target with R=in (c64) is refused from the c10 R=is row.",
+    "The Reader accepts the structurally valid records link even when c10's hash differs from c66; exact hash equality is a Pack/service guard."
+  ],
+  "limits": [
+    "Synthetic identities and hashes; no live MAKE Digest or Pack executes.",
+    "Reader acceptance checks link shape, not whether the application chose the right artifact and manifest identity.",
+    "The candidate labels and earning prose remain unadopted; this only tests the current v0.1b Reader and the fixed coordinates."
+  ]
+}

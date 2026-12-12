@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/promotion_binding_recovery_test.py", line 141, in <module>
+    results = [exercise("stable Store actor"), exercise("hash-named actor")]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/promotion_binding_recovery_test.py", line 95, in exercise
+    apply(binding, state, join_a, auth_initial, initial_plan, first_actor)
+  File "<work>/experiments/assemble-map/traces/promotion_binding_recovery_test.py", line 76, in apply
+    authorize(binding, authorization, fingerprint, item, state, actor)
+  File "<work>/experiments/assemble-map/traces/promotion_binding_recovery_test.py", line 62, in authorize
+    if authorization["plan_sha256"] != fingerprint:
+       ~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+KeyError: 'plan_sha256'

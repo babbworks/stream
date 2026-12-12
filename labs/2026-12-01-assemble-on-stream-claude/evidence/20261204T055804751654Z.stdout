@@ -1,0 +1,35 @@
+{
+  "experiment": "composition-axis-calculus-001",
+  "contrasts": [
+    {
+      "pair": "c10/c12",
+      "changed_axes": [
+        "R"
+      ]
+    },
+    {
+      "pair": "c2/c3",
+      "changed_axes": [
+        "D"
+      ]
+    },
+    {
+      "pair": "c8/c12",
+      "changed_axes": [
+        "R"
+      ]
+    },
+    {
+      "pair": "c64/c72",
+      "changed_axes": [
+        "O"
+      ]
+    },
+    {
+      "pair": "c64/c66",
+      "changed_axes": [
+        "R"
+      ]
+    }
+  ]
+}

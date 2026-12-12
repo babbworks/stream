@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "~/work/stream-lab--2026-12-01-assemble-on-stream-claude/experiments/assemble-map/traces/proposed_128_seam_records.py", line 41, in <module>
+    record('assign-dispatch',124,'actor:owner',dispatch,evidence={'assignee':'worker:researcher','scope':'collect-source-material'})
+  File "~/work/stream-lab--2026-12-01-assemble-on-stream-claude/experiments/assemble-map/traces/proposed_128_seam_records.py", line 18, in record
+    assert int(coordinate) == sum(v*w for v,w in zip(facets,(64,32,16,8,2,1)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

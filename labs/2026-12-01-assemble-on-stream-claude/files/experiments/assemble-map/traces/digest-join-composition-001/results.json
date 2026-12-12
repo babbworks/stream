@@ -1,0 +1,170 @@
+{
+  "status": "candidate composition passed",
+  "scope": "source-grounded synthetic contract; no MAKE, Join, Store, Reader, or Pack execution",
+  "digest_join_request": {
+    "schema": 1,
+    "digest": "digest:attempt-1",
+    "dispatch": "dispatch:attempt-1",
+    "digest_sha256": "sha256:d24a2edc55b57073a78d882d1e9c11ba9444d67cfe66e12c8a2f80d1950b5074",
+    "result_sha256": "sha256:return-1",
+    "digest_review": {
+      "decision": "accept",
+      "reviewer": "unix:test-host:4242:reviewer",
+      "reviewed_sha256": "sha256:d24a2edc55b57073a78d882d1e9c11ba9444d67cfe66e12c8a2f80d1950b5074"
+    },
+    "mode": "propose-only",
+    "record_approval": "Existing record review decisions remain required."
+  },
+  "join_proposal": {
+    "id": "join-proposal:1",
+    "dispatch": "dispatch:attempt-1",
+    "digest": "digest:attempt-1",
+    "digest_sha256": "sha256:d24a2edc55b57073a78d882d1e9c11ba9444d67cfe66e12c8a2f80d1950b5074",
+    "request_sha256": "sha256:6ee0e6f126c663b33a2d962ae97b1ae6442c99f0d24457e14fc1dfb4298d85b6",
+    "proposal_sha256": "sha256:join-proposal-1",
+    "baseline_sha256": "sha256:store-baseline-1",
+    "state": "in-review",
+    "planned_writes": 3
+  },
+  "positioned_composition": [
+    {
+      "coordinate": 12,
+      "candidate_name": "GRANT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "may",
+        "into"
+      ],
+      "subject": "service:make-writer",
+      "operands": {
+        "scope": "log:genero",
+        "action": "record"
+      },
+      "evidence": {
+        "granted_by": "principal:stream-root",
+        "for_actor": "log:genero"
+      }
+    },
+    {
+      "coordinate": 12,
+      "candidate_name": "GRANT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "may",
+        "into"
+      ],
+      "subject": "service:make-writer",
+      "operands": {
+        "scope": "unix:test-host:4242:reviewer",
+        "action": "record"
+      },
+      "evidence": {
+        "granted_by": "principal:stream-root",
+        "for_actor": "unix:test-host:4242:reviewer"
+      }
+    },
+    {
+      "coordinate": 10,
+      "candidate_name": "ATTEST",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "is",
+        "into"
+      ],
+      "subject": "join-proposal:1",
+      "operands": {
+        "decision": "accept"
+      },
+      "evidence": {
+        "proposal_sha256": "sha256:join-proposal-1",
+        "baseline_sha256": "sha256:store-baseline-1"
+      }
+    },
+    {
+      "coordinate": 12,
+      "candidate_name": "GRANT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "may",
+        "into"
+      ],
+      "subject": "service:join",
+      "operands": {
+        "scope": "proposal:sha256:join-proposal-1",
+        "baseline_sha256": "sha256:store-baseline-1",
+        "action": "stage"
+      },
+      "evidence": {
+        "proposal_sha256": "sha256:join-proposal-1",
+        "baseline_sha256": "sha256:store-baseline-1"
+      }
+    }
+  ],
+  "stage_result": {
+    "destination": "isolated-bay",
+    "proposal_sha256": "sha256:join-proposal-1",
+    "baseline_sha256": "sha256:store-baseline-1",
+    "store_write": false
+  },
+  "production_store_write": "not authorized or performed",
+  "direct_s1_grant_shape_passes_without_stage_receipt": true,
+  "separate_s1_grant_required": true,
+  "refusal_count": 7,
+  "refusals": [
+    {
+      "case": "unaccepted Digest",
+      "result": "refused",
+      "reason": "digest must be accepted before Join"
+    },
+    {
+      "case": "stale reviewed Digest",
+      "result": "refused",
+      "reason": "accepted review must bind the exact Digest manifest"
+    },
+    {
+      "case": "missing J1 stage grant",
+      "result": "refused",
+      "reason": "a separate c12 stage grant is required"
+    },
+    {
+      "case": "wrong baseline in stage grant",
+      "result": "refused",
+      "reason": "stage grant does not match exact proposal and baseline"
+    },
+    {
+      "case": "reuse stage grant for production",
+      "result": "refused",
+      "reason": "production Store write requires a separate S1 grant"
+    },
+    {
+      "case": "missing recorder log grant",
+      "result": "refused",
+      "reason": "709: recorder has no record right on this log"
+    },
+    {
+      "case": "missing record-for grant",
+      "result": "refused",
+      "reason": "706: recorder has no record grant for this actor"
+    }
+  ],
+  "findings": [
+    "Digest acceptance produces a hash-bound proposal-only Join request; it is not the later J1 proposal review.",
+    "A non-root service recorder acting for the authenticated reviewer first needs separate c12 log-write (709) and record-for (706) authority.",
+    "J1 c10 ATTEST and its c12 GRANT are distinct positions with their full bit-defined natures; the stage grant binds proposal and baseline hashes and is separate from the two recorder grants.",
+    "J1 c12 permits only isolated-bay staging in this contract; production Store promotion is S1 and requires a separate c12 scope/grant bound to its plan, without requiring a stage receipt in MAKE's current path.",
+    "The proposal's planned writes remain proposals; no writes are executed by this fixture.",
+    "Phase is kept separate from F/S/M/O/R/D; discrete c10 claims and c12 grants carry proposed instant phase, not an assigned Stream implementation value."
+  ]
+}

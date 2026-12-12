@@ -1,0 +1,53 @@
+{
+  "experiment": "genero-work-cycle-001",
+  "status": "synthetic domain calculus; not Stream reader conformance",
+  "candidate_table_source": "2026-11-30-primitives-verbs-lineage-muse/artifacts/verb-table-0-127.html",
+  "candidate_table_status": "published proposal; open and not owner-adopted",
+  "trace_records": 26,
+  "stages_without_confirmed_coordinate": [
+    "Run attempt lifecycle",
+    "Run active lifecycle",
+    "Digest package receipt",
+    "Digest package review",
+    "Publish request/effect/recovery",
+    "Store effect and export recovery"
+  ],
+  "checks": {
+    "128_coordinate_round_trip": true,
+    "positioned_rows_keep_exact_candidate_name_and_verdict": true,
+    "single_axis_contrasts_preserve_other_digits": true,
+    "question_claim_and_grant_bind_same_revision_hash": true,
+    "changed_question_revision_stales_approval": true,
+    "c8_membership_vs_c12_permission_same_other_axes": true,
+    "assignment_alone_does_not_authorize_execution": true,
+    "run_permission_binds_exact_dispatch_run_and_recipient": true,
+    "run_can_activate_after_exact_grant": true,
+    "mismatched_run_or_dispatch_refused": true,
+    "execution_permission_does_not_grant_join": true,
+    "arrival_binds_frozen_dispatch_and_exact_bytes": true,
+    "tampered_arrival_refused": true,
+    "digest_receipt_binds_run_dispatch_bytes_and_typed_return": true,
+    "wrong_run_digest_refused": true,
+    "changed_return_payload_stales_digest_receipt": true,
+    "unsupported_return_schema_refused": true,
+    "review_binds_exact_digest_revision": true,
+    "digest_review_is_not_a_factual_truth_claim": true,
+    "stage_binds_proposal_and_baseline": true,
+    "stale_join_baseline_refused": true,
+    "delivery_binds_artifact_destination_and_request": true,
+    "wrong_destination_refused": true,
+    "wrong_request_refused": true,
+    "publish_receipt_recovered_without_reapplying_effect": true,
+    "recovered_receipt_bound_to_arrival_and_ack_reference": true,
+    "promotion_commit_recovers_c72_then_c3_from_store_history": true,
+    "promotion_replay_adds_no_duplicate_reports": true,
+    "changed_promotion_plan_conflicts": true,
+    "phase_kept_separate": true
+  },
+  "limitations": [
+    "synthetic identifiers and hashes",
+    "does not execute Assemble services, Stream kernel/Reader, a Pack runtime, or external effects",
+    "does not choose authority, topology, or coordinate mappings for uncovered stages",
+    "does not establish semantics for all 128 positions"
+  ]
+}

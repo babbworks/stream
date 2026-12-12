@@ -1,0 +1,152 @@
+{
+  "experiment": "join-promotion-genesis-001",
+  "rows": [
+    {
+      "label": "delegate-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 2,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "delegate-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 3,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "store-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 4,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "adapter-records-for-store",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 5,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "scoped-promotion-grant",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 6,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "prior-standing",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 7,
+      "c": 2,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 0
+      }
+    },
+    {
+      "label": "join-membership",
+      "accepted": false,
+      "code": 610,
+      "reason": "under: #8 is not an entry",
+      "position": 8,
+      "c": null
+    },
+    {
+      "label": "supersede-standing",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 9,
+      "c": 3,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "self",
+        "R": 1,
+        "D": 1
+      }
+    }
+  ],
+  "all_records_accepted": false,
+  "header_natures": {
+    "12": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "other",
+      "R": 2,
+      "D": 0
+    },
+    "2": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "self",
+      "R": 1,
+      "D": 0
+    },
+    "3": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "self",
+      "R": 1,
+      "D": 1
+    }
+  }
+}

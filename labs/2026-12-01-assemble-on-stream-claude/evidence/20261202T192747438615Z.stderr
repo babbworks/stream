@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/publish_receipt_test.py", line 209, in <module>
+    assert capture.c == 64, f'expected CAPTURE c64, got c{capture.c}'
+           ^^^^^^^^^^^^^^^
+AssertionError: expected CAPTURE c64, got c72

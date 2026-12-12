@@ -1,0 +1,46 @@
+id,from,to,kind,strength,source,_batch
+DEP-C1-001,C-MAKE,C-ABC,informational dependency,,reference/make-specs/specs/assemble/component.json,C1
+DEP-C1-002,C-MAKE,C-AUTOS,installation dependency,,reference/make-specs/specs/assemble/reconstruction.json,C1
+DEP-C1-003,C-MAKE-DISPATCH,C-MAKE-PREPARATION,informational dependency,,reference/make-specs/specs/assemble/services/dispatch/component.json,C1
+DEP-C1-004,C-MAKE-REVIEW,C-MAKE-NEWS-RESEARCHER,informational dependency,,reference/make-specs/specs/assemble/services/review/component.json,C1
+DEP-D2-001,C-OPERATIONS,C-TASKTIVITY,writes,soft,reference/work/docs/tasktivity-operations-contract.md#Ownership and exchange,D2
+DEP-D2-002,C-TASKTIVITY-OPS-SYNC,C-OPERATIONS,reads,hard,reference/work/docs/tasktivity-operations-contract.md#First local Tasktivity command,D2
+DEP-D2-003,C-TASKTIVITY-OPS-SYNC,C-TASKTIVITY,writes,hard,reference/work/docs/tasktivity-operations-contract.md#First local Tasktivity command,D2
+DEP-D2-004,C-TASKTIVITY,C-OPERATIONS,uses,soft,reference/work/docs/tasktivity-operations-contract.md#Service roles,D2
+DEP-D2-005,C-TASKTIVITY,C-WORKWARRIOR,uses,soft,reference/work/docs/tasktivity-operations-contract.md#Service roles | reference/work/tasks/2026-11-19-initial-make-and-work-items.md#work-task-module,D2
+DEP-D2-006,C-TASKTIVITY,C-ISSUES,uses,soft,reference/work/docs/sync-policy.md | reference/work/tasks/2026-11-19-initial-make-and-work-items.md#work-task-module,D2
+DEP-D2-007,C-OPERATIONS,C-WORK,derives-from,hard,reference/work/docs/service-boundaries.md#Recommended boundaries | reference/work/tasks/cards/TASK-OPS-002.md,D2
+DEP-D2-008,C-OPERATIONS,C-WORKWARRIOR,derives-from,soft,reference/work/docs/service-boundaries.md#Recommended boundaries | reference/work/docs/tasktivity-operations-gap-map.md#Current evidence and gaps,D2
+DEP-D2-009,C-WORKWARRIOR,C-OPERATIONS,uses,soft,reference/work/tasks/cards/TASK-OPS-002.md,D2
+DEP-D2-010,C-MAKE,C-OPERATIONS,writes,soft,reference/work/docs/tasktivity-operations-contract.md#Ownership and exchange | reference/work/docs/tasktivity-operations-gap-map.md#Current evidence and gaps,D2
+DEP-D2-011,C-MAKE,C-TASKTIVITY,reads,soft,reference/work/docs/tasktivity-operations-gap-map.md#Continuation checkpoint — 2026-11-20 (BASICS Tasktivity handoff),D2
+DEP-D2-012,C-MAKE,C-BASICS,uses,soft,reference/work/docs/tasktivity-operations-gap-map.md#Continuation checkpoint — 2026-11-20 (BASICS Tasktivity handoff),D2
+DEP-D2-013,C-TASKTIVITY,C-BASICS,uses,soft,reference/work/docs/tasktivity-operations-contract.md#Optional BASICS work selection,D2
+DEP-D2-014,C-MAKE,C-WORKWARRIOR,uses,soft,reference/work/docs/service-boundaries.md#Recommended boundaries,D2
+DEP-D2-015,C-MAKE,C-MACH,uses,hard,reference/work/docs/tasktivity-operations-gap-map.md#MAKE Dispatch review: current native rooms | reference/work/docs/service-boundaries.md#Recommended boundaries,D2
+DEP-D2-016,C-MAKE-JOIN,C-MAKE,derives-from,hard,reference/work/docs/service-hierarchy.json | reference/work/docs/service-boundaries.md#Recommended boundaries,D2
+DEP-D2-017,C-MAKE-NEWS-RESEARCHER,C-MAKE,derives-from,hard,reference/work/docs/service-hierarchy.json,D2
+DEP-D2-018,C-MAKE-NEWS-RESEARCHER,C-MAKE-REGIONAL-NEWS,uses,soft,reference/work/docs/service-boundaries.md#Recommended boundaries,D2
+DEP-D2-019,C-BAY-LOG,C-MAKE-JOIN,reads,hard,reference/work/docs/tasktivity-operations-gap-map.md#Current evidence and gaps,D2
+DEP-D2-020,C-BAY-LOG,C-OPERATIONS,uses,soft,reference/work/docs/tasktivity-operations-gap-map.md#Continuation checkpoint — 2026-11-21 (Bay timing authority and docs reconciliation),D2
+DEP-D2-021,C-MAKE-NARRATIVES,C-MAKE,derives-from,hard,reference/work/docs/tasktivity-operations-gap-map.md#Current evidence and gaps,D2
+DEP-D2-022,C-PUBLISH,C-MAKE-REVIEW,reads,hard,reference/work/docs/service-boundaries.md#Recommended boundaries,D2
+DEP-D2-023,C-AUTOS,C-WORK,installs,hard,reference/work/docs/tasktivity-operations-contract.md | reference/work/docs/tasktivity-operations-gap-map.md#Continuation checkpoint — 2026-11-20 (Autos package boundary previews),D2
+DEP-D2-024,C-AUTOS,C-OPERATIONS,installs,hard,reference/work/tasks/cards/TASK-OPS-002.md | reference/work/docs/tasktivity-operations-gap-map.md#Continuation checkpoint — 2026-11-20 (Autos package boundary previews),D2
+DEP-D2-025,C-AUTOS,C-MACH,installs,hard,reference/work/docs/tasktivity-operations-gap-map.md#Continuation checkpoint — 2026-11-20 (Autos/Mach package closure defect),D2
+DEP-D2-026,C-AUTOS,C-MAKE,pins,hard,reference/work/docs/tasktivity-operations-gap-map.md#Continuation checkpoint — 2026-11-20 (Autos source-pin divergence audit),D2
+DEP-D2-027,C-AUTOS,C-SERVICE-DATA,pins,soft,reference/work/docs/sync-policy.md | reference/work/docs/tasktivity-operations-gap-map.md#Autos first-install readiness,D2
+DEP-D2-028,C-WORK,C-AUTOS,pins,soft,reference/work/docs/sync-policy.md | reference/work/docs/tasktivity-operations-gap-map.md#Continuation checkpoint — 2026-11-21 (local source-pin refresh),D2
+DEP-D2-029,C-OPERATIONS,C-REPOS,blocks,soft,reference/work/docs/tasktivity-operations-gap-map.md#Continuation checkpoint — 2026-11-20 (Autos source-pin divergence audit),D2
+DEP-D2-030,C-OPERATOR,C-MAKE,reads,hard,reference/work/docs/service-boundaries.md#First implemented increment,D2
+DEP-D2-031,C-ASSEMBLE,C-ABC,uses,hard,reference/work/docs/service-hierarchy.json,D2
+DEP-D2-032,C-MAKE-DISPATCH,C-ABC,derives-from,soft,reference/work/registers/company-layer-gaps/company-layer-gaps.csv#abc-to-make-routine,D2
+DEP-D2-033,C-MAKE,C-OWNERSHIP,reads,soft,reference/work/registers/company-layer-gaps/company-layer-gaps.csv#company-product-question-banks,D2
+DEP-D2-034,C-MAKE-JOIN,C-OWNERSHIP,reads,soft,reference/work/registers/company-layer-gaps/company-layer-gaps.csv#join-admin-register-adapter,D2
+DEP-D2-035,C-MACH-ACTIVITY,C-MACH,derives-from,hard,reference/work/docs/tasktivity-operations-gap-map.md#Current evidence and gaps,D2
+DEP-D2-036,C-WORK-PUBLIC-EXPORT,C-REPOS,reads,hard,reference/work/docs/tasktivity-operations-gap-map.md#Continuation checkpoint — 2026-11-20 (reusable source archive builder),D2
+DEP-D2-037,C-WORK,C-REPOS,uses,hard,reference/work/docs/sync-policy.md,D2
+DEP-D2-038,C-GEOSPATIAL,C-MAKE,derives-from,soft,reference/work/docs/service-boundaries.md#Recommended boundaries,D2
+DEP-D2-039,C-MAKE-OPERATIONS-ADAPTER,C-MAKE,derives-from,hard,reference/work/docs/tasktivity-operations-gap-map.md#Continuation checkpoint — 2026-11-22 (Operations ownership transfer),D2
+DEP-D2-040,C-WW-STREAM,C-WORKWARRIOR,derives-from,hard,reference/work/tasks/2026-11-19-initial-make-and-work-items.md#workwarrior-stream-reliability,D2
+DEP-D2-041,C-OPERATIONS,C-WW-STREAM,blocks,soft,reference/work/docs/tasktivity-operations-contract.md#Service roles,D2

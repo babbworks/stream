@@ -1,0 +1,23 @@
+{
+  "experiment": "digest-join-reader-001",
+  "reader_positions": [
+    98,
+    99,
+    64,
+    2,
+    66,
+    10,
+    12,
+    80,
+    72,
+    3
+  ],
+  "c10_c66_refused": true,
+  "c99_undoes_c98": true,
+  "c99_missing_c98_refused": true,
+  "current_make_grade": "G1-dispatch-bound",
+  "future_exact_process_grade": "G3-process-attributed",
+  "j1_staging_only": true,
+  "s1_final_hash_matches": true,
+  "exact_natures_checked": 11
+}

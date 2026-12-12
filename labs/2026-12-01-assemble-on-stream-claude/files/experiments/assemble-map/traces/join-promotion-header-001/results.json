@@ -1,0 +1,135 @@
+{
+  "experiment": "join-promotion-header-001",
+  "status": "v0.1b reference-reader role derivation passed",
+  "source": "this Stream checkout's reader/python/stream01b",
+  "checked_positions": [
+    12,
+    72,
+    3
+  ],
+  "checks": {
+    "F_S_O_derived_from_roles_and_owner_state": true,
+    "M_R_D_and_phase_match_header": true,
+    "world_position_has_src_and_frame_positions_omit_it": true,
+    "role_presence_matches_relation": true,
+    "changing_only_O_is_refused_500": true
+  },
+  "records": [
+    {
+      "c": 12,
+      "body": {
+        "rec": "service:genero-stream-adapter",
+        "for": "principal:enrolled-local-reviewer",
+        "s": "service:store",
+        "o": "store:production",
+        "k": [
+          3,
+          72
+        ]
+      },
+      "derived": {
+        "F": 0,
+        "S": 0,
+        "O": 1
+      },
+      "header_bits": {
+        "F": 0,
+        "S": 0,
+        "M": 0,
+        "O": 1,
+        "R": 2,
+        "D": 0
+      },
+      "phase": "instant",
+      "resolved_slots": {
+        "s": "service:store",
+        "o": "store:production"
+      },
+      "proposed_contract_metadata": {
+        "subject_owner": "service:store",
+        "subject_class": "record",
+        "pack_plan_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "births_from_probe": []
+    },
+    {
+      "c": 72,
+      "body": {
+        "rec": "service:genero-stream-adapter",
+        "for": "service:store",
+        "s": "join:JN-0401",
+        "o": "store:production",
+        "k": "kind:join",
+        "src": "service:store"
+      },
+      "derived": {
+        "F": 1,
+        "S": 0,
+        "O": 1
+      },
+      "header_bits": {
+        "F": 1,
+        "S": 0,
+        "M": 0,
+        "O": 1,
+        "R": 0,
+        "D": 0
+      },
+      "phase": "instant",
+      "resolved_slots": {
+        "s": "join:JN-0401",
+        "o": "store:production",
+        "src": "service:store"
+      },
+      "proposed_contract_metadata": {
+        "subject_owner": "service:join",
+        "subject_class": "record",
+        "store_result_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "births_from_probe": []
+    },
+    {
+      "c": 3,
+      "body": {
+        "rec": "service:genero-stream-adapter",
+        "for": "service:store",
+        "s": "standing:store",
+        "o": "property:current-promotion",
+        "k": "kind:sha256",
+        "m": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "derived": {
+        "F": 0,
+        "S": 0,
+        "O": 0
+      },
+      "header_bits": {
+        "F": 0,
+        "S": 0,
+        "M": 0,
+        "O": 0,
+        "R": 1,
+        "D": 1
+      },
+      "phase": "instant",
+      "resolved_slots": {
+        "s": "standing:store",
+        "o": "property:current-promotion",
+        "k": "kind:sha256"
+      },
+      "proposed_contract_metadata": {
+        "subject_owner": "service:store",
+        "subject_class": "record",
+        "replacement_result_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "births_from_probe": []
+    }
+  ],
+  "limitations": [
+    "minimal synthetic Reader state; no Genesis, Pack bind, grant path, Store, or Join ran",
+    "the proposed recorder adapter's GRANT to record for actors was not installed",
+    "subject ownership assignments are explicit fixture assumptions",
+    "the plan hash is Pack/service metadata, not a c12 body field or generic reader binding",
+    "no production c12/c72/c3 effect was accepted; one deliberately wrong O header was refused"
+  ]
+}

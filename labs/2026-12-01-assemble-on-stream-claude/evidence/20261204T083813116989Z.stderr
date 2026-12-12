@@ -1,0 +1,4 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running unittests src/lib.rs (<cache>/debug/deps/stream_log-d03c9f99ac53a7ee)
+     Running tests/conformance.rs (<cache>/debug/deps/conformance-2ee87f9540a54e34)
+     Running tests/scenario.rs (<cache>/debug/deps/scenario-a9494678f4cb254a)

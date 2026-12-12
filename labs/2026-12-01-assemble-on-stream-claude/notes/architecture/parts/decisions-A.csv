@@ -1,0 +1,9 @@
+id,native_id,subject,state,affects,source
+DEC-A-001,ADR-001,Unified knowledge repository: Use babbworks/assemble for consolidated Assemble records; preserve original implementations (register status: accepted),decided,,tracking/decisions.csv
+DEC-A-002,ADR-002,Excluded source collections: Exclude Stream and Mach source; Sitesical relevant documents only; exclude operator-site and service-data payloads (register status: accepted),decided,,tracking/decisions.csv
+DEC-A-003,ADR-003,Tracking authority: WORK/Tasktivity and repo-owned registers; Linear optional (register status: accepted),decided,,tracking/decisions.csv
+DEC-A-004,ADR-004,Generative semantic basis: Typed relations plus rules constraints authority and evidence; final primitive basis not affirmed (register status: proposed),open,,tracking/decisions.csv
+DEC-A-005,ADR-005,Log topology and master record: Choose shared grouped service-local or hybrid layout and define master-record authority (register status: open),open,,tracking/decisions.csv
+DEC-A-006,ADR-006,Sitesical View Pack and Reader: Treat as candidate architecture pending model and Reader contracts (register status: proposed),open,,tracking/decisions.csv
+DEC-A-007,ADR-007,Stream readiness: Keep Stream independent and defer inclusion while Alpha is not ready (register status: accepted),decided,,tracking/decisions.csv
+DEC-A-008,ADR-008,Reader versus Autos installation responsibility: Distinguish kernel setup service installation model activation and authority assignment (register status: open),open,,tracking/decisions.csv

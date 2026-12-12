@@ -1,0 +1,13 @@
+{
+  "valid_reader_pair": true,
+  "mismatched_hash_reader_accepts": true,
+  "mismatched_batch_reader_accepts": true,
+  "invalid_c12_actor_refuses_pair": true,
+  "pack_guard_rejects_both": true,
+  "effect_positions": {
+    "review-attestation-c10": 10,
+    "store-authority-c12": 12,
+    "store-reports-join-c72": 72,
+    "store-withdraws-prior-standing-c3": 3
+  }
+}

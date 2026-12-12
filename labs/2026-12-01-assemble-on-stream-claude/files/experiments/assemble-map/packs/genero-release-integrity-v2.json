@@ -1,0 +1,19 @@
+{
+  "format": "GENERO-PACK-RULES/1",
+  "system": "system:genero",
+  "name": "release-integrity",
+  "version": 2,
+  "supersedes": {"name": "release-integrity", "version": 1},
+  "evaluator": "genero-rule-evaluator/1",
+  "rules": [
+    {
+      "id": "release.identity-and-approval",
+      "applies_to": {"coordinate": 8},
+      "on_fail": "refuse",
+      "predicates": [
+        {"id": "prior-release-identity", "kind": "matching-prior-record", "coordinate": 2, "same_fields": ["release", "manifest_sha256"]},
+        {"id": "prior-exact-release-approval", "kind": "matching-prior-record", "coordinate": 10, "same_fields": ["release", "collaboration", "manifest_sha256"], "owner": "collaboration-owner"}
+      ]
+    }
+  ]
+}

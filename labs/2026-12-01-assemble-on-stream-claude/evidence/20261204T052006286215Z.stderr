@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py", line 168, in <module>
+    a_report = report_join(log, "JN-0401", initial_c12, initial_hash,
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py", line 129, in report_join
+    assert prior == old_hash
+           ^^^^^^^^^^^^^^^^^
+AssertionError

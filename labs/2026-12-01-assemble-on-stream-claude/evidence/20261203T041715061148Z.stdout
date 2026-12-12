@@ -1,0 +1,9 @@
+{
+  "accepted_path": true,
+  "refusals": 9,
+  "release_grant_c": 12,
+  "capture_c": 64,
+  "acknowledgement_c": 10,
+  "records_link_refused": 610,
+  "records": 3
+}

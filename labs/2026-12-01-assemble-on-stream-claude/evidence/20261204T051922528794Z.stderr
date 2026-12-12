@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py", line 171, in <module>
+    a_report = report_join(log, "JN-0401", initial_c12, initial_hash, hash_after_a)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py", line 122, in report_join
+    prior_position = next(i for i, line in enumerate(log.lines(), 1)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

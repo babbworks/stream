@@ -1,0 +1,16 @@
+{
+  "experiment": "plan-bound-promotion-recovery-001",
+  "initial_batch_c12_uses": 2,
+  "remainder_batch_c12_uses": 1,
+  "old_plan_grant_revoked": true,
+  "revoked_attempt_refused": true,
+  "final_hash_matches": true,
+  "positions": [
+    2,
+    3,
+    10,
+    12,
+    13,
+    72
+  ]
+}

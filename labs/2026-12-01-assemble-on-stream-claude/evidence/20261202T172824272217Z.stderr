@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/r3_approval_stage_test.py", line 71, in <module>
+    'Q2_matching_scope': probe('q2-match', 'sha256:question-v1', 'sha256:question-v1'),
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/r3_approval_stage_test.py", line 48, in probe
+    grant = append(log, {'R': 'may', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': owner,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/r3_approval_stage_test.py", line 32, in append
+    raise AssertionError(f'{result.code}: {result.reason}')
+AssertionError: 710: quantity must be a decimal string such as 120.50

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/r3_publish_ack_test.py", line 107, in <module>
+    assert ('thing:question-q1', 'kind:content-hash') not in bundle_reader.reg['auth']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

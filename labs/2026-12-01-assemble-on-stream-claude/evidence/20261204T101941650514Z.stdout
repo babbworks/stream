@@ -1,0 +1,380 @@
+{
+  "experiment": "system-admission-guard-contract-001",
+  "status": "candidate Genero Pack/preflight contract; not current Stream Pack enforcement",
+  "coordinate_natures": {
+    "2": {
+      "candidate_name": "CREATE",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "self",
+        "is",
+        "into"
+      ]
+    },
+    "8": {
+      "candidate_name": "ADMIT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "in",
+        "into"
+      ]
+    },
+    "10": {
+      "candidate_name": "ATTEST",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "is",
+        "into"
+      ]
+    },
+    "12": {
+      "candidate_name": "GRANT",
+      "nature": [
+        "frame",
+        "sign",
+        "fact",
+        "other",
+        "may",
+        "into"
+      ]
+    },
+    "24": {
+      "candidate_name": "INVITE",
+      "nature": [
+        "frame",
+        "sign",
+        "possible",
+        "other",
+        "in",
+        "into"
+      ]
+    }
+  },
+  "invite_to_admit_xor": 16,
+  "cases": {
+    "approved_release_with_matching_invitation": {
+      "reader": {
+        "admission": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 9,
+          "coordinate": 8
+        },
+        "invite": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 8,
+          "coordinate": 24
+        },
+        "approval": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 5,
+          "coordinate": 10
+        },
+        "declarations": {
+          "system:genero:sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+            "accepted": true,
+            "code": 0,
+            "reason": "",
+            "position": 4,
+            "coordinate": 2
+          }
+        },
+        "publisher_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 3,
+          "coordinate": 12
+        },
+        "operator_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 6,
+          "coordinate": 12
+        },
+        "action_grant": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 7,
+          "coordinate": 12
+        },
+        "late_rows_after_admission": {}
+      },
+      "genero_guard": {
+        "accepted": true,
+        "reason": "accepted"
+      }
+    },
+    "approved_release_without_invitation": {
+      "reader": {
+        "admission": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 8,
+          "coordinate": 8
+        },
+        "invite": null,
+        "approval": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 5,
+          "coordinate": 10
+        },
+        "declarations": {
+          "system:genero:sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+            "accepted": true,
+            "code": 0,
+            "reason": "",
+            "position": 4,
+            "coordinate": 2
+          }
+        },
+        "publisher_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 3,
+          "coordinate": 12
+        },
+        "operator_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 6,
+          "coordinate": 12
+        },
+        "action_grant": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 7,
+          "coordinate": 12
+        },
+        "late_rows_after_admission": {}
+      },
+      "genero_guard": {
+        "accepted": false,
+        "reason": "required-invitation-missing-or-unsettled"
+      }
+    },
+    "unapproved_release_with_invitation": {
+      "reader": {
+        "admission": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 10,
+          "coordinate": 8
+        },
+        "invite": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 9,
+          "coordinate": 24
+        },
+        "approval": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 6,
+          "coordinate": 10
+        },
+        "declarations": {
+          "system:genero:sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+            "accepted": true,
+            "code": 0,
+            "reason": "",
+            "position": 4,
+            "coordinate": 2
+          },
+          "system:genero:sha256-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": {
+            "accepted": true,
+            "code": 0,
+            "reason": "",
+            "position": 5,
+            "coordinate": 2
+          }
+        },
+        "publisher_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 3,
+          "coordinate": 12
+        },
+        "operator_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 7,
+          "coordinate": 12
+        },
+        "action_grant": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 8,
+          "coordinate": 12
+        },
+        "late_rows_after_admission": {}
+      },
+      "genero_guard": {
+        "accepted": false,
+        "reason": "exact-release-approval-missing"
+      }
+    },
+    "release_identity_manifest_digest_mismatch": {
+      "reader": {
+        "admission": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 9,
+          "coordinate": 8
+        },
+        "invite": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 8,
+          "coordinate": 24
+        },
+        "approval": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 5,
+          "coordinate": 10
+        },
+        "declarations": {
+          "system:genero:sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+            "accepted": true,
+            "code": 0,
+            "reason": "",
+            "position": 4,
+            "coordinate": 2
+          }
+        },
+        "publisher_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 3,
+          "coordinate": 12
+        },
+        "operator_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 6,
+          "coordinate": 12
+        },
+        "action_grant": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 7,
+          "coordinate": 12
+        },
+        "late_rows_after_admission": {}
+      },
+      "genero_guard": {
+        "accepted": false,
+        "reason": "manifest-digest-does-not-match-release-identity"
+      }
+    },
+    "approval_after_admission_does_not_retroactively_authorize": {
+      "reader": {
+        "admission": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 8,
+          "coordinate": 8
+        },
+        "invite": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 7,
+          "coordinate": 24
+        },
+        "approval": null,
+        "declarations": {
+          "system:genero:sha256-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa": {
+            "accepted": true,
+            "code": 0,
+            "reason": "",
+            "position": 4,
+            "coordinate": 2
+          }
+        },
+        "publisher_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 3,
+          "coordinate": 12
+        },
+        "operator_log_write": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 5,
+          "coordinate": 12
+        },
+        "action_grant": {
+          "accepted": true,
+          "code": 0,
+          "reason": "",
+          "position": 6,
+          "coordinate": 12
+        },
+        "late_rows_after_admission": {
+          "approval": {
+            "accepted": true,
+            "code": 0,
+            "reason": "",
+            "position": 9,
+            "coordinate": 10
+          }
+        }
+      },
+      "genero_guard": {
+        "accepted": false,
+        "reason": "exact-release-approval-missing"
+      }
+    }
+  },
+  "guard_contract": [
+    "c8 must cite a settled c24 for the same exact release and collaboration",
+    "the c8 under grant must be the collaboration owner's c12 for action 8, held by the c8 actor",
+    "a collaboration-owner c10 must approve that exact release for that collaboration",
+    "the c2 release identity's manifest digest value must match its content-addressed identity"
+  ],
+  "limits": [
+    "synthetic actors, hashes, and identifiers",
+    "candidate guard is test code and not a deployed Pack runtime",
+    "guard reads only records in the admission's prior log prefix",
+    "Stream Reader accepts the three invalid-under-Genero cases structurally",
+    "no System dependency resolution, code loading, or activation occurred"
+  ]
+}

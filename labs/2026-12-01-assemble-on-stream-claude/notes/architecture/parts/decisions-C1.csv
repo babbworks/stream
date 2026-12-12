@@ -1,0 +1,32 @@
+id,native_id,subject,state,affects,source
+DEC-C1-001,tracker DEC-01,Where does the live intel store live? | Answer: Use the MAKE-owned data root.,decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-002,tracker DEC-02,"Should claim values populate event fields? | Answer: Yes: fill event fields (amount, date, jobs) when a claim is approved.",decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-003,tracker DEC-03,"What did ""when we are able to make their entra"" mean in the geocoding discussion?",open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-004,tracker DEC-04,Merge order: codex/na-389-native-requests before or together with layer1-stage-commands,open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-005,tracker DEC-05,Push layer1-stage-commands / open a PR?,open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-006,tracker DEC-06,Review JN-0002 to JN-0005 before any promotion,open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-007,tracker DEC-07,"Weekly budget totals, reserve and exploration shares",open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-008,tracker DEC-08,Which record classes may be bulk-approved by rule,open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-009,tracker DEC-09,Adopt a two-person rule for promotion and publish?,open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-010,tracker DEC-10,Backpressure caps and warn-or-enforce,open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-011,tracker DEC-11,"Tests: agent proposes keeping only promote tests, one smoke fixture and a golden dataset",open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-012,tracker DEC-12,SQLite for every asset best served by its own SQLite | Answer: Yes: all data assets served best by their own SQLite.,decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-013,tracker DEC-13,First build: the one versioned state API as starting point | Answer: Yes: the state API is the starting point for all.,decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-014,tracker DEC-14,Approve batches A to D as direction | Answer: Accepted as approvals for all this work.,decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-015,tracker DEC-15,Begin Phase 0 | Answer: Go ahead with phase 0; tackle it all.,decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-016,tracker DEC-16,"Proceed without Linear tickets while Linear is down | Answer: Linear is down for me right now, proceed without it.",decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-017,tracker DEC-17,"Cut tests to preserve quota | Answer: Cut out any test, preserve quota.",decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-018,tracker DEC-18,Which recipes and source classes matter most for the evidence cache TTLs,open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-019,tracker DEC-19,"When does the intel store become authoritative (cutover), and na-research stop being the merge target?",open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-020,tracker DEC-20,Auto-merge exact normalised-name company matches (shown in the plan) and block on possible matches? | Answer: Yes.,decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-021,tracker DEC-21,"Block possible duplicate events until resolved, with `skip` dropping the event and its dependent rows? | Answer: Yes.",decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-022,tracker DEC-22,One promotion per digest until a corrective-promotion design exists? | Answer: Yes.,decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-023,tracker DEC-23,"Record evidence artifact path and hash only, and refuse non-zero typed counts, for now? | Answer: Yes.",decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-024,tracker DEC-24,Apply accepts a typed reviewer name now (recorded unverified) and requires an authenticated session after A6? | Answer: Yes.,decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-025,tracker DEC-25,"Cutover bar: AT1 reproduces the approved view, plus na-research intel/ frozen? | Answer: Yes.",decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-026,tracker DEC-26,"Namespace new IDs from the origin Dispatch (no allocation, no remap) instead of allocating next-free IDs? For entities too, or only the other rows? | Answer: Yes: namespaced IDs; carry out as the agent sees fit (decided: every Join-owned row including entities, since no site code parses the format and the published baseline holds IDs only as opaque data fields).",decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-027,tracker DEC-27,"Allow batch promotion: one approval covering an ordered list of Joins? | Answer: Yes, and individual promotion must remain possible too.",decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-028,tracker DEC-28,"Act on the first budget proposals? In particular: trial a higher query cap for broad-discovery, company-watchlist, policy-skills and verification (where the cap was binding in 60 to 80% of runs)?",open,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-029,tracker DEC-29,"To get a usable quality signal, should a sample of each new digest's records be reviewed individually (basis individual) instead of bulk-approved? How large a sample? | Answer: Yes: 10 records or 20% of each digest, whichever is larger.",decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-030,tracker DEC-30,"How should doubt about a company/product/process match be recorded and shown? Levels, and whether published items show doubtful links? | Answer: Three levels; hold back items with high doubt from publication until settled.",decided,,reference/make/docs/backlog/27-tracker/decisions.csv
+DEC-C1-031,tracker DEC-31,"How should best-effort (inferred) analysis be held and confirmed: generalise the doubts table, a separate inferences table, or wait for extraction? | Answer: A: generalise the doubts table.",decided,,reference/make/docs/backlog/27-tracker/decisions.csv
