@@ -4,15 +4,15 @@ Basis for a batched Draft Spec Amendment session. Standing: inventory and
 analysis only. Nothing here adopts, amends, or dispositions a finding; only
 the owner records decisions, through the Decisions log or Backlog gate.
 
-Base: `origin/main` `8ce204f` (PR #76 adaptive and PR #78 domain merged;
-findings FND-001 to FND-073 on main). Pending at inventory time, not merged
-by this work: PR #80 crash/dead-site (3 claimed rows), PR #81 frame fence
-(5), PR #82 wire/time (9), PR #83 phase pairing (6). Their claimed
+Base: `origin/main` `0d6a061` (PR #76 adaptive, #78 domain, #80 crash,
+#81 frame fence merged; findings FND-001 to FND-081 on main). Pending at
+inventory finalization, not merged by this work: PR #82 wire/time (9
+claimed rows), PR #83 phase pairing (6). Their claimed
 FND ids collide with merged rows, so `inventory.csv` source-qualifies them
-(`PR80:FND-074` style) and `pending-findings.csv` snapshots their register
+(`PR82:FND-076` style) and `pending-findings.csv` snapshots their register
 rows verbatim. On merge they must be renumbered sequentially; re-run
 `build_inventory.py` after updating the snapshot or folding rows into the
-register. Total inventoried: **96 rows** (73 main + 23 pending).
+register. Total inventoried: **97 rows** (82 main + 15 pending).
 
 Regenerate: `python3 design/findings-inventory/build_inventory.py`
 (stdlib only; reads `design/registers/findings.csv` and
@@ -21,8 +21,8 @@ Regenerate: `python3 design/findings-inventory/build_inventory.py`
 ## Counts
 
 By amendment batch: A kernel safety 15, B authority 10, C frame fence 10,
-D phase/derivation 11, E naming/signatures 11, F measured baselines 15,
-G parked/outside/dataset 24. By register status: open 41, staged 21,
+D phase/derivation 11, E naming/signatures 11, F measured baselines 16,
+G parked/outside/dataset 24. By register status: open 41, staged 22,
 done 21, parked 13. Owner decisions queued: 50 now, 10 at verb-table
 affirmation end, 13 later (parked), 23 none (done/baseline). 48
 deduplication clusters; rows in one cluster are one decision with several
@@ -87,7 +87,7 @@ evidence rows, not several decisions.
   d-054, bounds. Each needs implement-or-revise, not silent drift.
 - Fence (C) depends on authority model (B): tag-and-filter presumes grant
   and reserve objects carry frame; amend guards (B) must include frame
-  (PR81:FND-074). Sequence B decisions before C implementation, C
+  (FND-080). Sequence B decisions before C implementation, C
   disposition can be decided in the same session.
 - Phase (D) depends on compound item identity (A/D shared cluster):
   two-axis state needs item key pos.fact or entry-level by design.

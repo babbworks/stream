@@ -16,7 +16,8 @@ put('E',[7,12,20,35,38,45,49,50,53,61,63])
 put('G',[14,15,16,29,30,32,33,34]+list(range(39,45))+list(range(64,74)))
 put('A',[11,19,21,22,36,46,47,58])
 put('B',[3,4,5,23,24,25,56,59,60])
-assert set(BATCH)==set(range(1,74)), sorted(set(range(1,74))-set(BATCH))
+put('A',[74,75,76]); put('C',[77,78,79,80,81]); put('F',[82])
+assert set(BATCH)==set(range(1,83)), sorted(set(range(1,83))-set(BATCH))
 # pending source-qualified: (pr, claimed id) -> batch
 PENDING_BATCH={
  (80,74):'A',(80,75):'A',(80,76):'A',
@@ -33,7 +34,7 @@ CLUSTER={
  7:'verb-naming',12:'verb-naming',38:'verb-naming',49:'verb-naming',53:'verb-naming',63:'verb-naming',
  20:'verb-table-gate',35:'verb-signatures',45:'verb-signatures',50:'verb-signatures',61:'verb-signatures',
  14:'dataset',30:'dataset',32:'dataset',33:'dataset',34:'dataset',15:'trace-contact',29:'replay-probes',
- 16:'views-trait-parked'}
+ 16:'views-trait-parked',74:'crash-disposition',75:'crash-absent-role',76:'dead-shadowed-sites',77:'fence-grants',78:'fence-reserves',79:'records-promotion',80:'fence-bookkeeping',81:'reported-births',82:'findings-inventory'}
 PENDING_CLUSTER={(80,74):'crash-disposition',(80,75):'crash-absent-role',(80,76):'dead-shadowed-sites',
  (81,71):'fence-grants',(81,72):'fence-reserves',(81,73):'records-promotion',(81,74):'fence-bookkeeping',(81,75):'reported-births',
  (82,76):'wire-time-evidence',(82,77):'header-check',(82,78):'seal-completeness',(82,79):'encoding-canonicality',
