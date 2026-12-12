@@ -53,7 +53,7 @@ Each row is a law a probe could try to break. "Probe" is the nearest falsifier o
 
 | # | Law | v0.1c | alpha | beta-one | beta-two | gen-spec fusion (hypothesis) | Probe |
 |---|---|---|---|---|---|---|---|
-| K0 | **Derivation: laws primary** | The 128 is co-derived from the monoid through the derivation steps; `c` names generated positions (007; KEX baseline). Stipulation boundary: four operations, trust in roots, measure, time (004). | Preserved. | Preserved; extensions must "state generators and relations and trace mechanically to base positions, or be named a new stipulation" (§2.1). | The 128 is abandoned as kernel; fourteen operations and concepts instead. No stipulation list in the text read. | Kept. Every board's geometry must project to the base 128 by a total, mechanical map. | List stipulations against the owner boundary; KEX legitimacy test |
+| K0 | **Derivation: laws primary** | The 128 is co-derived from the monoid through the derivation steps; `c` names generated positions (007; KEX baseline). Stipulation boundary: four operations, trust in roots, measure, time (004). Seed A1 (v0.1c2) is an executable generator (Python, C, assembly) that derives the tables from a first distinction and lists 9 stipulations, among them the six axes and their order (ST04, ST05) and the generators μ ν σ (ST07); phase is only a 2×2 product there. | Preserved. | Preserved; extensions must "state generators and relations and trace mechanically to base positions, or be named a new stipulation" (§2.1). | The 128 is abandoned as kernel; fourteen operations and concepts instead. No stipulation list in the text read. | Kept. Every board's geometry must project to the base 128 by a total, mechanical map. | List stipulations against the owner boundary; KEX legitimacy test |
 | K1 | **Record acts, not calculations (P12)** | Candidate, not stated. | Freeze item. | Freeze item. | Model sentence 2 (§1.2). | Not addressed. | Confirm intended |
 | K2 | **Refusal totality** | Crash shapes measured (FND-021, 047, 075). | Every encodable entry accepts or refuses; absent required role refuses 704. | Same, plus Clause C. | Same; shapes unrepresentable by fixed signatures. | **Structural legality:** an illegal move does not exist from a position; typed-absence class names why (see H2). | Totality fuzz; F9 |
 | K3 | **Authority only narrows** | Widening shapes measured (FND-023, 080). | Amend re-runs creation guards; no resurrection. | Same, P0. | Same law; spawn attenuation and spin-out cover. | Exhausted and closed never resurrect; suspended is a held-open interval (H6). | Authority suite |
@@ -246,8 +246,8 @@ Priced in bytes, with the same-board baseline so the comparison is honest.
 |---|---|---|
 | v0.1c settlement of a pending payment: lead, move, distance, time (W02) | 4 | **Measured** (vector W02) |
 | v0.1c move record without the time delta | 3 | From §2.11 |
-| Free-spec, same board: opener plus signifier in a shared fold, receiver recomputes address and legality | not yet stated | **Baseline to define** |
-| Free-spec, cross-board citation: adds the board path to the address | not yet stated | **Priced separately** |
+| Gen-spec fusion, same board: opener plus signifier in a shared fold, receiver recomputes address and legality | not yet stated | **Baseline to define** |
+| Gen-spec fusion, cross-board citation: adds the board path to the address | not yet stated | **Priced separately** |
 | Beta-two explicit entry for the same settlement (operation, actor, system, grant, stratum, causal parents, idempotency key, time, arguments) | not yet stated | To price for comparison |
 
 - **Settling test:** state an encoding for each unstated row; encode W02 each way; report
