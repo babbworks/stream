@@ -14,6 +14,12 @@
   [`design/RESEARCH-METHOD.md`](design/RESEARCH-METHOD.md): the owner's working
   method, layered evidence boundaries and shared scenario indexes. It is
   research guidance, not a normative specification.
+- For imported material compared against Stream — outside papers, theorems
+  and ideas, and what they suggest — read
+  [`design/outside-comparisons/README.md`](design/outside-comparisons/README.md):
+  the Outside Comparisons Register, its two postures (compare as-is and
+  revisionary), and the ingestion protocol. Research guidance, not a
+  normative specification.
 
 ## Project documents
 
@@ -26,6 +32,7 @@ Read its README first.
 | Decisions, kernel rules, links, runtime moments, operation adjustments, Reader design, representation profiles, packs, heuristics, documents | `design/registers/stream-spec-register` |
 | The design backlog (Backlog sheet; work status lives there) | `design/registers/stream-spec-register` |
 | Outside sources and adoption status | `design/registers/stream-research-register` |
+| Imported material compared with Stream: tagged observations, suggested tests, two postures | [`design/outside-comparisons/`](design/outside-comparisons/README.md) |
 | Account-category pairs and their phrases | `design/registers/stream-accounting-pairs` |
 | Test runs, vectors, benchmarks | `design/registers/stream-test-results` |
 | Kernel construction by language | `design/registers/stream-implementations` |
@@ -52,6 +59,53 @@ Working with the workbooks:
 Work that tries something out goes in a lab: `python3 design/tools/record.py lab
 new …`, then follow the `AGENTS.md` it writes. See the Labs section of
 `design/README.md`.
+
+## Outside comparisons — imported material
+
+When the owner (or anyone) introduces imported mathematical, scientific or
+philosophical material for conceptual or technical comparison with Stream —
+a paper, a theorem, a design tradition, a philosophical idea — it goes
+through the Outside Comparisons Register in
+[`design/outside-comparisons/`](design/outside-comparisons/README.md).
+Read that README and its `comparison-template.md` before starting. The
+register is research guidance and inspiration tracking, never normative:
+registration is not adoption, an analogy is not a claim about Stream, and no
+spec change flows directly from a comparison.
+
+- Log a source row first (`sources.csv`, `EXT-SRC-NNN`), even if the
+  comparison itself is pending. Record honestly how much was read:
+  `read_in_full`, `mapped_from_note`, `bibliographic_only`, or
+  `abstract_only`. Never claim a full read that did not happen.
+- Read the source in its own terms before mapping it onto Stream. Compare
+  against the master-overview baseline named in the register README, pinned
+  to a commit, and record that baseline on the source row.
+- Tag every observation (`observations.csv`, `EXT-OBS-NNN`):
+  `confirmed_resonance`, `open_question`, `amusing_only`, or
+  `divergence_break`, with its layer and the Stream contact point. No
+  observation states a stronger claim than the comparison document behind it.
+- Declare the posture. **Posture A, compare as-is** (`compare_as_is`, the
+  default): the imported idea is assessed against the spec and fundamentals
+  as they stand. **Posture B, revisionary** (`revisionary_candidate`): the
+  idea proposes adjusting the spec or a fundamental, minor or major, toward a
+  more powerful universal system of logging activities. A revisionary
+  candidate is a proposal, never a disposition: its row must state the
+  fundamental touched, invariants preserved or broken, layer, minor-vs-major
+  classification, reversibility, and the test or vector that would settle it.
+  Disposition is the owner's, through the spec-register Backlog or the
+  Decisions log.
+- Extract register rows in the same pass as the comparison document —
+  source, observations, suggested work (`suggested-work.csv`,
+  `EXT-WORK-NNN`) — deduplicating against existing rows. Suggested work
+  defaults to `parked`: recorded, not scheduled, not lost. Only work the
+  owner has actually queued is `queued`.
+- Promotion follows the standing rules below: a suggested test that runs
+  becomes a lab; a result that bears on the spec enters the Backlog or
+  Decisions log only through the owner gate. Only the owner changes a
+  version or a state, and only the owner records a decision or an adoption.
+- Cite register rows by their bare id (`EXT-WORK-001`). Do not prefix them with
+  `@` or write them as Markdown anchor links: concordance treats those
+  forms as explicit references to marked elements, and register rows are not
+  marked elements (see `design/MARKING.md`).
 
 ## Rules
 
