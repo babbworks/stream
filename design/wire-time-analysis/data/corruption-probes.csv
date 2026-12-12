@@ -1,0 +1,18 @@
+id,scenario,result,interpretation
+COR-SEALED-FLIP,exhaustive single-bit flips in 286-byte sample log,"2288 flips; decoder accepted 0; kernel all-accepted 0; verdict signature changed 0; decoder crashes 0; refusal codes {110: 52, 120: 113, 121: 35, 122: 100, 123: 23, 124: 6, 125: 12, 126: 1, 128: 33, 201: 257, 202: 1594, 400: 61, 710: 1}",seal catches every tested sealed flip; unsealed flips mostly decode and need header/entry checks plus kernel guards
+COR-SEALED-TRUNC,truncate at every byte,"clean decoder boundaries [0, 38, 71, 163, 174, 184, 197, 205, 213, 221, 286]",clean truncation at item boundaries is indistinguishable from a shorter log without completeness evidence
+COR-UNSEALED-FLIP,exhaustive single-bit flips in 221-byte sample log,"1768 flips; decoder accepted 1080; kernel all-accepted 530; verdict signature changed 551; decoder crashes 0; refusal codes {110: 51, 120: 128, 121: 28, 122: 95, 123: 23, 124: 6, 125: 9, 128: 30, 201: 256, 202: 1, 400: 60, 710: 1}",seal catches every tested sealed flip; unsealed flips mostly decode and need header/entry checks plus kernel guards
+COR-UNSEALED-TRUNC,truncate at every byte,"clean decoder boundaries [0, 38, 71, 163, 174, 184, 197, 205, 213, 221]",clean truncation at item boundaries is indistinguishable from a shorter log without completeness evidence
+COR-RESEAL,change anchor 1000 to 1001 and recompute seal,decoder/kernel accept; verdicts 1:accept 2:accept 3:accept 4:accept 5:accept 6:accept 7:accept; time 1001; chain differs True,seal is self-consistency not authenticity; witness/signing/exchange remains open
+COR-ROLLBACK,present only first sealed segment of a two-segment log,full 348 bytes; rolled-back 239 bytes; decoder accepts rolled-back prefix,chain does not prove completeness or freshness
+COR-SEGMENT-NO-SEAL,cor segment no seal,decode/kernel accept; verdicts 1:accept 2:accept 3:accept; time 1001,segment/control state machine needs explicit amendment disposition
+COR-ENTRY-BEFORE-SEGMENT,cor entry before segment,decode/kernel accept; verdicts 1:accept; time None,segment/control state machine needs explicit amendment disposition
+COR-SEAL-NO-SEGMENT,cor seal no segment,decode/kernel accept; verdicts ; time None,segment/control state machine needs explicit amendment disposition
+COR-DOUBLE-SEAL,cor double seal,decode/kernel accept; verdicts 1:accept; time None,segment/control state machine needs explicit amendment disposition
+COR-REFUSAL-ARBITRARY,cor refusal arbitrary,decode/kernel accept; verdicts 1:accept; time None,segment/control state machine needs explicit amendment disposition
+COR-BATCH-SEAL,cor batch seal,WireError 127: 127: a batch is open at a seal,segment/control state machine needs explicit amendment disposition
+COR-VARINT-63,varint value 9223372036854775807,9 bytes decode 9223372036854775807,spec bound is 2^63-1; codec bound is implicit and wider
+COR-VARINT-64,varint value 9223372036854775808,10 bytes decode 9223372036854775808,spec bound is 2^63-1; codec bound is implicit and wider
+COR-VARINT-70,varint value 1180591620717411303423,10 bytes decode 1180591620717411303423,spec bound is 2^63-1; codec bound is implicit and wider
+COR-VARINT-71,varint value 1180591620717411303424,11 bytes WireError 120,spec bound is 2^63-1; codec bound is implicit and wider
+COR-ENTRY-SIZE,anchor with 70000-byte reason extra,entry size 70014; verdicts 1:accept 2:accept; time 1000,spec 65536-byte entry bound is not enforced by codec/kernel
