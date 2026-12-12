@@ -17,6 +17,7 @@
 - Baseline: six-document master overview set; register state stacked
   on the Ball symmetry-breaking branch (EXT-SRC-022, PR #65, main
   `d4d2c65` after atlas PR #64). Merge order: PR #65 first, then this.
+- Owner rule recorded 2026-12-12: analysis of submitted sources does NOT happen by default; logging is a given, summary/overview and quick relevance opinion are okay, full analysis only on explicit owner ask. This source is the stated exception: full analysis stands.
 - Standing: research guidance only. Registration is not adoption.
   Nothing here is normative for STREAM; v0.1c is draft, not frozen;
   freeze-deferred items (O rule, case mechanism, trait set, launch

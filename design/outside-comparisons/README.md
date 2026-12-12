@@ -215,6 +215,14 @@ T4 (changing a link alters later possibilities — already decided spec behaviou
 d-067 and vectors). The set-aside row is probability as kernel work (do not
 pursue); its probability-as-view framing is preserved as its own parked row.
 
+## Submitted-source handling (owner rule, 2026-12-12)
+
+Logging a submitted source is a given. Summary/overview and a quick
+opinion on relevance are okay by default. Full analysis does **not**
+happen by default; it happens only on the owner's explicit ask.
+Recorded here and in the Recursive Value of Learning comparison,
+which the owner excepted: its full analysis stands.
+
 ## ID scheme
 
 `EXT-SRC-NNN` (sources), `EXT-OBS-NNN` (observations), `EXT-WORK-NNN` (suggested
