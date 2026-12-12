@@ -1,0 +1,78 @@
+{
+  "id": "2026-12-08-v0-1c-resource-class-and-account-pair-review-codex",
+  "title": "v0.1c resource class and account pair review",
+  "question": "How do the account-pair and flow-archetype studies constrain v0.1c resource-class balances, issuer behavior, and possible kernel coding changes?",
+  "author": "codex",
+  "created": "2026-12-08",
+  "kind": "changes",
+  "base": {
+    "commit": "eb09c645c84736b9d76dbc216797555382d1f8ae",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:design/registers/stream-accounting-pairs.ods",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/14-human-agent-foundation-and-predictive-work.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/16-foundational-design-synthesis.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/17-conversation-coverage-and-open-obligations.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1b.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/kernel/kernel01c.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:crates/stream-v01c/src/kernel.rs",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/registers/stream-spec-register.ods",
+      "how": "uses"
+    },
+    {
+      "ref": "element:relations-and-matrix-how-do-pairs-account-relations-map",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1c.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-step3.jsonl",
+      "how": "uses"
+    },
+    {
+      "ref": "lab:2026-12-07-initialization-research-roundup-codex",
+      "how": "uses"
+    },
+    {
+      "ref": "file:README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/2026-12-09-account-pair-resource-class-crosswalk.html",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:notes/2026-12-09-account-pair-resource-class-crosswalk.md",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "2026-12-09-reader-crosswalk-completion-codex",
+  "title": "Reader crosswalk completion",
+  "question": "What exact source-by-source Money Lens and Flow/System Lens mapping, evidence, effect, Reader wording and fixture status should guide implementation of the v0.1c Reader?",
+  "author": "codex",
+  "created": "2026-12-09",
+  "kind": "changes",
+  "base": {
+    "commit": "eb09c645c84736b9d76dbc216797555382d1f8ae",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:design/registers/stream-accounting-pairs.ods",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1c.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1b.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/reader/view.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/kernel/kernel01c.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:crates/stream-v01c/src/kernel.rs",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/relations-and-matrix.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/persistent-questions.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:docs/creation/review/17-conversation-coverage-and-open-obligations.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:notes/crosswalk-v0.2-2026-12-09.md",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
