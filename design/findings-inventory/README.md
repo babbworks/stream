@@ -24,8 +24,8 @@ By amendment batch: A kernel safety 15, B authority 10, C frame fence 10,
 D phase/derivation 11, E naming/signatures 11, F measured baselines 16,
 G parked/outside/dataset 24. By register status: open 41, staged 22,
 done 21, parked 13. Owner decisions queued: 50 now, 10 at verb-table
-affirmation end, 13 later (parked), 23 none (done/baseline). 48
-deduplication clusters; rows in one cluster are one decision with several
+affirmation end, 13 later (parked), 23 none (done/baseline). 49
+ deduplication clusters; rows in one cluster are one decision with several
 evidence rows, not several decisions.
 
 ## Batches and recommendations
