@@ -35,6 +35,7 @@ Read its README first.
 | Imported material compared with Stream: tagged observations, suggested tests, two postures | [`design/outside-comparisons/`](design/outside-comparisons/README.md) |
 | Structural kernel questions not yet a lab or decision: options, invariants, settling tests | [`design/kernel-explorations/`](design/kernel-explorations/README.md) |
 | Mathematical spaces baseline: mapped/incomplete spaces, primitive computations | [`design/mathematical-atlas/`](design/mathematical-atlas/README.md) |
+| Draft Verb Table 128 working table toward affirmed Verb Table v1 | [`design/verb-table/`](design/verb-table/README.md) |
 | Session state at a pause or pivot: decisions, queued and parked work | [`design/sessions/`](design/sessions/README.md) |
 | Minute findings, unprobed areas, corrections, design questions from any investigation | [`design/registers/findings.csv`](design/registers/findings.md) |
 | Account-category pairs and their phrases | `design/registers/stream-accounting-pairs` |

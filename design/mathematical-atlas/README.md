@@ -230,8 +230,8 @@ Owner direction: run the added tests proposed after batches 1-2.
 - Generated replay probes for corpus gaps: actor-disconnected,
   anchor+validity, batch refusal coupling, pending/reserve disjoint
   books, obs/auth partition pair (batch 3 staged remainder).
-- Refusal crash shapes and dead sites disposition (FND-020, FND-021);
-  amend/uses/validity findings disposition (FND-022 to FND-024).
+- Refusal crash shapes and dead sites disposition (FND-021, FND-022);
+  amend/uses/validity findings disposition (FND-023 to FND-025).
 - View space: composition and hiding parked, undefined.
 - Trait space Q3: undefined until freeze.
 - Dataset space: three-layer base awaiting owner decision
