@@ -13627,6 +13627,20 @@
       "disposition": null
     },
     {
+      "path": "spec/versions/v0.1d-alpha-companion.md",
+      "sha256": "9991d1364222073e7291092f7b15f95ce71355207594be7fa715a679dcc4ce75",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
+      "path": "spec/versions/v0.1d-alpha.md",
+      "sha256": "862c0e434b8caf76e14bac7ed3536fb881eb30c78543ee88260b226212412f06",
+      "status": "unreviewed",
+      "posts": [],
+      "disposition": null
+    },
+    {
       "path": "tools/README.md",
       "sha256": "d6425b106fe96d6b21100ca5db2bd789d463b64855447ce0e80791473c719d23",
       "status": "unreviewed",
