@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 101, in <module>
+    main()
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 74, in main
+    data, labels = build_log()
+                   ^^^^^^^^^^^
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 44, in build_log
+    assert len(register) >= 16
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError

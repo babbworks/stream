@@ -1,0 +1,17 @@
+microgrid:
+  eligible contributors: [('certify', ['mira', 'ren']), ('frame', ['sol']), ('wire', ['kai', 'mira'])]
+  dependency paths: [('certify', 'frame'), ('certify', 'wire'), ('wire', 'frame')]
+  feasible arrangements: 3
+    order=['frame', 'wire', 'certify'] assignment={'certify': 'mira', 'frame': 'sol', 'wire': 'kai'}
+    order=['frame', 'wire', 'certify'] assignment={'certify': 'ren', 'frame': 'sol', 'wire': 'kai'}
+    order=['frame', 'wire', 'certify'] assignment={'certify': 'ren', 'frame': 'sol', 'wire': 'mira'}
+  rejected arrangements: [{'assignment': {'certify': 'mira', 'frame': 'sol', 'wire': 'mira'}, 'reasons': [('incompatible-assignment', 'mira', ['certify', 'wire'])]}]
+archive:
+  eligible contributors: [('digitize', ['node-7']), ('index', ['node-12', 'node-22']), ('release', ['node-19', 'node-22'])]
+  dependency paths: [('index', 'digitize'), ('release', 'digitize'), ('release', 'index')]
+  feasible arrangements: 3
+    order=['digitize', 'index', 'release'] assignment={'digitize': 'node-7', 'index': 'node-12', 'release': 'node-19'}
+    order=['digitize', 'index', 'release'] assignment={'digitize': 'node-7', 'index': 'node-12', 'release': 'node-22'}
+    order=['digitize', 'index', 'release'] assignment={'digitize': 'node-7', 'index': 'node-22', 'release': 'node-19'}
+  rejected arrangements: [{'assignment': {'digitize': 'node-7', 'index': 'node-22', 'release': 'node-22'}, 'reasons': [('capacity-exceeded', 'node-22', 2, 1)]}]
+PASS: complete requirements, arrangements, explanations, prefix changes, and uncertainty

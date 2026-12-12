@@ -1,0 +1,13 @@
+microgrid:
+  candidates: [('mira', 'wire-array'), ('ren', 'certify-array'), ('sol', 'assemble-frame')]
+  transitive dependencies: [('certify-array', 'assemble-frame'), ('certify-array', 'wire-array'), ('wire-array', 'assemble-frame')]
+  proof ('candidate', 'mira', 'wire-array'): compatible-contributor from (('available', 'mira'), ('allowed', 'mira', 'wire-array'), ('has', 'mira', 'electrical'), ('needs', 'wire-array', 'electrical'))
+  proof ('candidate', 'ren', 'certify-array'): compatible-contributor from (('available', 'ren'), ('allowed', 'ren', 'certify-array'), ('has', 'ren', 'inspection'), ('needs', 'certify-array', 'inspection'))
+  proof ('candidate', 'sol', 'assemble-frame'): compatible-contributor from (('available', 'sol'), ('allowed', 'sol', 'assemble-frame'), ('has', 'sol', 'fabrication'), ('needs', 'assemble-frame', 'fabrication'))
+archive:
+  candidates: [('node-12', 'index-bundle'), ('node-19', 'release-bundle'), ('node-7', 'digitize-bundle')]
+  transitive dependencies: [('index-bundle', 'digitize-bundle'), ('release-bundle', 'digitize-bundle'), ('release-bundle', 'index-bundle')]
+  proof ('candidate', 'node-12', 'index-bundle'): compatible-contributor from (('available', 'node-12'), ('allowed', 'node-12', 'index-bundle'), ('has', 'node-12', 'catalog'), ('needs', 'index-bundle', 'catalog'))
+  proof ('candidate', 'node-19', 'release-bundle'): compatible-contributor from (('available', 'node-19'), ('allowed', 'node-19', 'release-bundle'), ('has', 'node-19', 'review'), ('needs', 'release-bundle', 'review'))
+  proof ('candidate', 'node-7', 'digitize-bundle'): compatible-contributor from (('available', 'node-7'), ('allowed', 'node-7', 'digitize-bundle'), ('has', 'node-7', 'capture'), ('needs', 'digitize-bundle', 'capture'))
+PASS: one rule set derived candidates and dependency closure for both systems

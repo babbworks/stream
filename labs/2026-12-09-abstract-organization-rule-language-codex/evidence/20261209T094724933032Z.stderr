@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<work>/experiments/abstract-organization-language/compare_clingo.py", line 90, in <module>
+    main()
+  File "<work>/experiments/abstract-organization-language/compare_clingo.py", line 78, in main
+    assert actual_plans == expected_plans, (name, actual_plans, expected_plans)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('microgrid', {(('kai', 'wire'), ('ren', 'certify'), ('sol', 'frame')), (('kai', 'wire'), ('mira', 'certify'), ('sol', 'frame')), (('mira', 'wire'), ('ren', 'certify'), ('sol', 'frame'))}, {(('certify', 'mira'), ('frame', 'sol'), ('wire', 'kai')), (('certify', 'ren'), ('frame', 'sol'), ('wire', 'kai')), (('certify', 'ren'), ('frame', 'sol'), ('wire', 'mira'))})

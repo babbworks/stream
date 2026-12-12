@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 86, in <module>
+    main()
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 59, in main
+    data, labels = build_log()
+                   ^^^^^^^^^^^
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 55, in build_log
+    return wire.encode(items), base["labels"]
+           ^^^^^^^^^^^^^^^^^^
+  File "<work>/kernel/v0.1c/wire/stream_wire.py", line 505, in encode
+    ctx = contexts[facts[0]["context"]] if "context" in facts[0] else None
+                                                        ~~~~~^^^
+TypeError: 'int' object is not subscriptable

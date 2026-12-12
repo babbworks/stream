@@ -1,0 +1,1 @@
+diagnostic verdicts: {3: "Verdict(pos=3, accepted=False, code=210, reason='the first entry must be GENESIS', warnings=[])", 4: "Verdict(pos=4, accepted=False, code=210, reason='the first entry must be GENESIS', warnings=[])", 5: "Verdict(pos=5, accepted=False, code=210, reason='the first entry must be GENESIS', warnings=[])"}

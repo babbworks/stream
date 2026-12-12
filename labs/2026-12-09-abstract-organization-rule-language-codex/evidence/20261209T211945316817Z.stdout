@@ -1,0 +1,12 @@
+source: kernel/v0.1c/vectors/kernel-v0.1c-step3.jsonl#KR01
+native log sha256: fdf375d71a0a30f8f57fd92e0b3dbb0be908bbd3845bad5b74ffc8abc3720a21
+action: auditor grants alice record on log:test; cell=12, phase=instant
+GENESIS: {'accept': True, 'at': 'native'} roots: 2
+grant: {'accept': True, 'at': 'native'} ; expected grant present in native state
+{"case": "no approvals", "kernel_accepted": true, "profile": {"missing": ["actor:auditor", "actor:owner"], "supported": false}}
+{"case": "auditor only", "kernel_accepted": true, "profile": {"missing": ["actor:owner"], "supported": false}}
+{"case": "both roots", "kernel_accepted": true, "profile": {"missing": [], "supported": true}}
+{"case": "duplicate auditor", "kernel_accepted": true, "profile": {"missing": ["actor:owner"], "supported": false}}
+{"case": "owner approves other action", "kernel_accepted": true, "profile": {"missing": ["actor:owner"], "supported": false}}
+PASS: the same kernel log receives different results from the external profile
+LIMIT: approvals are synthetic inputs, not STREAM facts or verified signatures

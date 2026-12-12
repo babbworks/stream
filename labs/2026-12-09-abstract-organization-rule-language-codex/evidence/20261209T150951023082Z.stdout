@@ -1,0 +1,8 @@
+profile result: blocked — jo lacks fabrication and safety for frame
+kernel results: {3: True, 4: True, 5: True}
+record states: position 4 is reported/observed; position 5 is authoritative
+Reader rows:
+{"c": 0, "o": "log:test", "path": "3.0", "phase": "instant", "pos": 3, "rec": "actor:owner", "relation": "in", "s": "actor:jo", "verb": "OPEN", "verdict": "accepted"}
+{"c": 66, "extras": {"model": "organization-profile-probe-v1", "reason": "reported candidate; profile says missing fabrication and safety"}, "k": "principal", "m": "{\"ref\": {\"id\": \"3.0.s\", \"reg\": 20, \"kind\": 0}}", "o": "property:assigned-to", "path": "4.0", "phase": "instant", "pos": 4, "rec": "actor:owner", "relation": "is", "s": "task:frame", "src": "actor:owner", "verb": "JOURNAL", "verdict": "accepted"}
+{"c": 2, "extras": {"model": "organization-profile-probe-v1", "reason": "explicit authoritative write used to test the boundary"}, "k": "principal", "m": "{\"ref\": {\"id\": \"3.0.s\", \"reg\": 20, \"kind\": 0}}", "o": "property:assigned-to", "path": "5.0", "phase": "instant", "pos": 5, "rec": "actor:owner", "relation": "is", "s": "task:frame", "verb": "CREATE", "verdict": "accepted"}
+PASS: profile and kernel outcomes differ and remain separately inspectable

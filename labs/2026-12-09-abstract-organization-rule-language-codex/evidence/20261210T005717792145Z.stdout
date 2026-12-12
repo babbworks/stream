@@ -1,0 +1,86 @@
+[
+  {
+    "checked_balances": {
+      "book:acme/EUR": "120.00",
+      "book:ops/EUR": "380.00",
+      "outside:EUR/EUR": "-500.00"
+    },
+    "failures": [],
+    "id": "FLOW-01",
+    "log_sha256": "16c569c255b2ff6fd5910f907ff05975601802bb832eb869eedff4c580aa97f4",
+    "passed": true,
+    "question": "Does a transfer copy an amount to another book without reducing the source?",
+    "source": "reader/python/spec/core-v0.1b.jsonl#T01",
+    "trace": [
+      {
+        "accepted": true,
+        "code": null,
+        "input": {
+          "genesis": {
+            "clock": "ntp",
+            "log": "log:test",
+            "policy": "<starter-profile>",
+            "roots": [
+              "actor:owner"
+            ],
+            "seed": "<K>",
+            "time-unit": "1s",
+            "tz": "UTC"
+          }
+        },
+        "position": 1,
+        "reason": "",
+        "stage": "native",
+        "warnings": []
+      },
+      {
+        "accepted": true,
+        "code": null,
+        "input": {
+          "D": 0,
+          "M": 0,
+          "R": "to",
+          "k": "EUR",
+          "m": "500.00",
+          "o": "book:ops",
+          "phase": "instant",
+          "rec": "actor:owner",
+          "s": "outside:EUR",
+          "stored": {
+            "F": 0,
+            "O": 0,
+            "S": 0
+          }
+        },
+        "position": 2,
+        "reason": "",
+        "stage": "native",
+        "warnings": []
+      },
+      {
+        "accepted": true,
+        "code": null,
+        "input": {
+          "D": 0,
+          "M": 0,
+          "R": "to",
+          "k": "EUR",
+          "m": "120.00",
+          "o": "book:acme",
+          "phase": "instant",
+          "rec": "actor:owner",
+          "s": "book:ops",
+          "stored": {
+            "F": 0,
+            "O": 0,
+            "S": 0
+          }
+        },
+        "position": 3,
+        "reason": "",
+        "stage": "native",
+        "warnings": []
+      }
+    ]
+  }
+]

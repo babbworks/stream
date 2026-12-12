@@ -1,0 +1,17 @@
+<block>:42:1-57: error: unsafe variables in:
+  missing(A,T):-[#inc_base];needs(T,C);configured(T);not has(A,C).
+<block>:42:9-10: note: 'A' is unsafe
+
+Traceback (most recent call last):
+  File "<work>/experiments/abstract-organization-language/compare_clingo.py", line 89, in <module>
+    main()
+  File "<work>/experiments/abstract-organization-language/compare_clingo.py", line 71, in main
+    models = solve(system)
+             ^^^^^^^^^^^^^
+  File "<work>/experiments/abstract-organization-language/compare_clingo.py", line 48, in solve
+    control.ground([("base", [])])
+  File "<work>/.venv-clingo/lib/python3.11/site-packages/clingo/control.py", line 566, in ground
+    _handle_error(
+  File "<work>/.venv-clingo/lib/python3.11/site-packages/clingo/_internal.py", line 81, in _handle_error
+    raise RuntimeError(msg)
+RuntimeError: grounding stopped because of errors

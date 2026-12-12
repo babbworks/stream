@@ -1,0 +1,7 @@
+Source KU01; same book:ops and EUR; independent logs, not real bank control
+{"book_ops_EUR": "500.00", "case": "single-root / no target grant", "position": 4, "roots": ["actor:owner"], "verdict": {"accept": false, "at": "native", "code": 705}}
+{"book_ops_EUR": "460.00", "case": "single-root / bounded target grant", "position": 5, "roots": ["actor:owner"], "verdict": {"accept": true, "at": "native"}}
+{"book_ops_EUR": "500.00", "case": "single-root / amount above grant", "position": 5, "roots": ["actor:owner"], "verdict": {"accept": false, "at": "native", "code": 705}}
+{"book_ops_EUR": "460.00", "case": "two-roots / second root no target grant", "position": 3, "roots": ["actor:owner", "actor:auditor"], "verdict": {"accept": true, "at": "native"}}
+PASS: target grant can constrain a non-root; a second root can act on the same owner-created book
+LIMIT: root authority is kernel authorization, not legal rights, bank control or proven governance policy
