@@ -32,7 +32,7 @@ proposal for owner decision.
 All three are probes, not amendments. That is deliberate: the strongest
 outside concepts currently buy measurements, not spec text.
 
-## Tier A highlights (16)
+## Tier A highlights (18)
 
 Reader-profile: no-supremum annotation SYN-C006, partial-order view
 SYN-C007 (gated on SYN-C001), contact-history view SYN-C011, process

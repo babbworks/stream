@@ -1,9 +1,9 @@
 # Concept register — summary (Phases 2-4, provisional)
 
-47 concepts SYN-C001 to SYN-C047, extracted from 254 observations and 51 work rows across 23 sources, deduplicated across sources. Full axes, ids, settling tests, and uncertainty per concept are in concept-register.csv. Ranking is provisional pending Phase 5 findings join; axes are recorded so re-ranking is cheap. Nothing adopted.
+52 concepts SYN-C001 to SYN-C052, extracted from 254 observations and 51 work rows across 23 sources, deduplicated across sources. Full axes, ids, settling tests, and uncertainty per concept are in concept-register.csv. Ranking is provisional pending Phase 5 findings join; axes are recorded so re-ranking is cheap. Nothing adopted.
 
-Tier counts: A 16, B 12, C 12, S 3, park 2, reject 2.
-Dispositions: probe-before-decision 10, v0.1d amendment candidate (vocabulary/guardrail clause) 1, Reader-profile 8, vocabulary 10, reject-as-divergence-guardrail 6, stream-irl 2, parked horizon 9, v0.1d amendment candidate (labelling clause) 1.
+Tier counts: A 18, B 14, C 13, S 3, park 2, reject 2.
+Dispositions: probe-before-decision 11, v0.1d amendment candidate (vocabulary/guardrail clause) 1, Reader-profile 8, vocabulary 11, reject-as-divergence-guardrail 7, stream-irl 3, parked horizon 10, v0.1d amendment candidate (labelling clause) 1.
 
 | id | concept | layer | evidence | tier | disposition |
 |---|---|---|---|---|---|
@@ -54,3 +54,8 @@ Dispositions: probe-before-decision 10, v0.1d amendment candidate (vocabulary/gu
 | SYN-C045 | Link-as-state / two-log pointer | kernel | structural | park | parked horizon |
 | SYN-C046 | Path-interaction link schema / benchmark programme | method/kernel | structural | park | parked horizon |
 | SYN-C047 | Conservation / compensated opposites | vocabulary | structural | C | vocabulary |
+| SYN-C048 | Formalisation layer bridges / readiness predicate | method/kernel | structural + divergence | B | probe-before-decision |
+| SYN-C049 | Log boundary / many finite logs | kernel/vocabulary | structural | C | parked horizon |
+| SYN-C050 | Err-safe approximation / acknowledgement safety | stream-irl/method | structural | B | stream-irl |
+| SYN-C051 | Replay as fold / conformance definition | kernel/vocabulary | measured spec behaviour + structural | A | vocabulary |
+| SYN-C052 | Recorded relation only / append-only growth | kernel | divergence guardrail | A | reject-as-divergence-guardrail |
