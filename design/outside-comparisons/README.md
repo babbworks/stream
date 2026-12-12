@@ -147,7 +147,7 @@ Semicolon-separated lists are used inside `comparison`, `source_ids`, and
 `observation_ids` fields. Every row points back to the exact comparison document
 and section it came from, so any one-liner can be audited against its source prose.
 
-### `sources.csv` — one row per outside source (18 backfill rows + 1 pending + 1 Aaronson-Watrous + 1 Cleve Anaxagoras + 1 Ball symmetry breaking = 22)
+### `sources.csv` — one row per outside source (18 backfill rows + 1 pending + 1 Aaronson-Watrous + 1 Cleve Anaxagoras + 1 Ball symmetry breaking + 1 Recursive Value of Learning claim sheet = 23)
 
 | Column | Meaning |
 |---|---|
@@ -162,7 +162,7 @@ and section it came from, so any one-liner can be audited against its source pro
 | `comparison_doc` | Document(s) where the source is compared. |
 | `notes` | Verification state, local copies, caveats. |
 
-### `observations.csv` — one row per specific observation (76 rows at backfill; 136 after 2026-12-12 Macauley-Mortveit, Petri, Aaronson-Watrous and Cleve Anaxagoras full reads and trace-diagram commentary; 168 after Ball symmetry breaking)
+### `observations.csv` — one row per specific observation (76 rows at backfill; 136 after 2026-12-12 Macauley-Mortveit, Petri, Aaronson-Watrous and Cleve Anaxagoras full reads and trace-diagram commentary; 168 after Ball symmetry breaking; 192 after Recursive Value of Learning)
 
 | Column | Meaning |
 |---|---|
@@ -186,7 +186,7 @@ limits, nonmonotonic items, T1–T5 dispositions, unreviewed-branch pointer; ori
 M1–M10 (plus the open/amusing sub-items inside M4, M5, M6 as their own rows),
 E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by item.
 
-### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending + 2 PR #41 extraction rows + 1 Macauley-Mortveit row + 3 Petri rows + 3 Aaronson-Watrous rows + 4 Cleve Anaxagoras rows + 3 Ball rows = 39)
+### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending + 2 PR #41 extraction rows + 1 Macauley-Mortveit row + 3 Petri rows + 3 Aaronson-Watrous rows + 4 Cleve Anaxagoras rows + 3 Ball rows + 2 Recursive Value rows = 41)
 
 | Column | Meaning |
 |---|---|
@@ -208,7 +208,7 @@ E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by 
 | `notes` | Deduplication, scope, and standing notes. |
 
 Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison. On 2026-12-12 EXT-WORK-018 was dispositioned done by review/extraction and EXT-WORK-024/025 were added parked from PR #41, giving **22 parked, 0 queued, 0 active, 2 done, 1 set_aside** (25 total).
-On 2026-12-12 Macauley & Mortveit (EXT-SRC-003) was read in full via arXiv:0909.1723, adding EXT-OBS-093–102 and parked EXT-WORK-027. The Petri nets source (EXT-SRC-004) was also read in full, adding EXT-OBS-103–116 and parked EXT-WORK-028/029/030, giving **26 parked, 0 queued, 0 active, 2 done, 1 set_aside** (29 total); observations rose to 100. Aaronson & Watrous (EXT-SRC-020) was then read in full, adding EXT-OBS-117–132 and parked EXT-WORK-031–033 (renumbered during merge conflict resolution before landing to avoid collisions with parallel register rows), giving **29 parked, 0 queued, 0 active, 2 done, 1 set_aside** (32 total); observations rose to 116. Cleve Anaxagoras (EXT-SRC-021) was then read in full as OCR allows, adding EXT-OBS-133-151 and parked EXT-WORK-034-037, giving **33 parked, 0 queued, 0 active, 2 done, 1 set_aside** (36 total); observations rose to 135. Copyrighted 1949 text not committed. On 2026-12-12 the owner adopted the philosophical ingestion guidance (EXT-WORK-036 dispositioned done; concise protocol in `AGENTS.md`, full text `comparisons/philosophical-ingestion-guidance-draft.md`, template source-layers section added), giving **32 parked, 0 queued, 0 active, 3 done, 1 set_aside** (36 total); sources and observations unchanged. On 2026-12-12 agent commentary on the KM03 trace-diagram sketch was logged in the trace lab and as EXT-OBS-152, observations rising to 136; EXT-WORK-002 remains parked pending owner judgement and the replay-probe independence criterion. On 2026-12-12 Ball Chapter 1 symmetry breaking (EXT-SRC-022, read in full; book mapped only, CC BY-NC-ND 4.0, PDF not committed) added EXT-OBS-153-184 and parked EXT-WORK-038-040, and extended EXT-WORK-030/035 origins, giving **35 parked, 0 queued, 0 active, 3 done, 1 set_aside** (39 total); sources rose to 22, observations to 168.
+On 2026-12-12 Macauley & Mortveit (EXT-SRC-003) was read in full via arXiv:0909.1723, adding EXT-OBS-093–102 and parked EXT-WORK-027. The Petri nets source (EXT-SRC-004) was also read in full, adding EXT-OBS-103–116 and parked EXT-WORK-028/029/030, giving **26 parked, 0 queued, 0 active, 2 done, 1 set_aside** (29 total); observations rose to 100. Aaronson & Watrous (EXT-SRC-020) was then read in full, adding EXT-OBS-117–132 and parked EXT-WORK-031–033 (renumbered during merge conflict resolution before landing to avoid collisions with parallel register rows), giving **29 parked, 0 queued, 0 active, 2 done, 1 set_aside** (32 total); observations rose to 116. Cleve Anaxagoras (EXT-SRC-021) was then read in full as OCR allows, adding EXT-OBS-133-151 and parked EXT-WORK-034-037, giving **33 parked, 0 queued, 0 active, 2 done, 1 set_aside** (36 total); observations rose to 135. Copyrighted 1949 text not committed. On 2026-12-12 the owner adopted the philosophical ingestion guidance (EXT-WORK-036 dispositioned done; concise protocol in `AGENTS.md`, full text `comparisons/philosophical-ingestion-guidance-draft.md`, template source-layers section added), giving **32 parked, 0 queued, 0 active, 3 done, 1 set_aside** (36 total); sources and observations unchanged. On 2026-12-12 agent commentary on the KM03 trace-diagram sketch was logged in the trace lab and as EXT-OBS-152, observations rising to 136; EXT-WORK-002 remains parked pending owner judgement and the replay-probe independence criterion. On 2026-12-12 Ball Chapter 1 symmetry breaking (EXT-SRC-022, read in full; book mapped only, CC BY-NC-ND 4.0, PDF not committed) added EXT-OBS-153-184 and parked EXT-WORK-038-040, and extended EXT-WORK-030/035 origins, giving **35 parked, 0 queued, 0 active, 3 done, 1 set_aside** (39 total); sources rose to 22, observations to 168. On 2026-12-12 the owner supplied the whole Recursive Value of Learning message attributed to an X post (EXT-SRC-023, unverified provenance, verbatim text fenced in comparison appendix; math audit found w_lambda formula false as stated for small lambda) adding EXT-OBS-185-208 and parked EXT-WORK-041-042, and extended EXT-WORK-001/007/038 origins, giving **37 parked, 0 queued, 0 active, 3 done, 1 set_aside** (41 total); sources rose to 23, observations to 192.
 Nothing backfilled is queued or active, because the owner has not queued it — parked
 is the honest state for "not yet, but do not lose it." The done row is polycursion
 T4 (changing a link alters later possibilities — already decided spec behaviour,
@@ -331,9 +331,9 @@ parts are proposals, captured as work rows, no new observation warranted).
 ## Files in this folder
 
 - `README.md` — this file.
-- `sources.csv` — 22 source rows (18 backfill + 1 pending q-stability, abstract only + Aaronson-Watrous, Cleve Anaxagoras and Ball Chapter 1 read in full).
-- `observations.csv` — 168 observation rows (76 backfill + 10 Macauley-Mortveit + 14 Petri + 16 Aaronson-Watrous + 19 Cleve Anaxagoras + 1 trace-diagram commentary + 32 Ball symmetry breaking).
-- `suggested-work.csv` — 39 suggested-work rows (35 parked incl. pending q-stability, PR #41 extraction, Macauley-Mortveit, Petri, Aaronson-Watrous, Cleve Anaxagoras and Ball rows, 3 done incl. EXT-WORK-036 guidance adoption, 1 set aside).
+- `sources.csv` — 23 source rows (18 backfill + 1 pending q-stability, abstract only + Aaronson-Watrous, Cleve Anaxagoras, Ball Chapter 1 and Recursive Value of Learning claim sheet read in full as supplied).
+- `observations.csv` — 192 observation rows (76 backfill + 10 Macauley-Mortveit + 14 Petri + 16 Aaronson-Watrous + 19 Cleve Anaxagoras + 1 trace-diagram commentary + 32 Ball symmetry breaking + 24 Recursive Value of Learning).
+- `suggested-work.csv` — 41 suggested-work rows (37 parked incl. pending q-stability, PR #41 extraction, Macauley-Mortveit, Petri, Aaronson-Watrous, Cleve Anaxagoras, Ball and Recursive Value rows, 3 done incl. EXT-WORK-036 guidance adoption, 1 set aside).
 - `comparison-template.md` — template for future comparison documents.
 - `backfill-checklist.md` — item-by-item accounting for the three backfilled
   comparisons, counts, deduplication decisions, and verification results.
@@ -362,6 +362,7 @@ parts are proposals, captured as work rows, no new observation warranted).
   comparison, 2026-12-12, kernel formation and combination mechanics;
   copyrighted text not committed, paraphrase only.
 - `comparisons/ball-symmetry-breaking-2026.md` — Ball Chapter 1 symmetry breaking comparison, 2026-12-12, baseline `2147191`; chapter read in full, book mapped only, CC BY-NC-ND 4.0, PDF not committed.
+- `comparisons/recursive-value-of-learning-x-2026.md` — Recursive Value of Learning claim-sheet comparison and math audit, 2026-12-12; owner-supplied text verbatim in appendix, provenance unverified, w_lambda formula flagged false as stated for small lambda.
 - `comparisons/philosophical-ingestion-guidance-draft.md` — guidance for
   philosophical/historical/conceptual ingestion, **adopted by the owner
   2026-12-12** (EXT-WORK-036 done); concise protocol form in `AGENTS.md`,
