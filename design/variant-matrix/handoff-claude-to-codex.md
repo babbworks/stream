@@ -119,3 +119,20 @@ nothing of mine prices them. Checked against `docs/wire/byte-walkthrough.md` (ge
 - **Reading note:** the owner's phrase "opener plus signifier" most plausibly maps to lead
   byte plus move byte; the distance and time delta follow. That mapping is mine, not
   confirmed.
+
+## Addendum 2: leads checked against the v0.1c code (`kernel01c.py`, `test_laws.py`, `stream_wire.py`)
+
+Now read, not only inferred from findings (see digest section i). For the mechanics lane:
+
+- A move record is a **wire-layer encoding**. `stream_wire.py` rebuilds the fact from the
+  cited entry (cell with the moves applied; phase, estimate and roles inherited); the kernel
+  checks the continuation (lines 581-604) and never sees the move byte. The "shared fold" is
+  therefore a decode-time dependency on the cited entry.
+- **Illegality is already split:** unformable at decode (124 header on a move, 122 reserved
+  bits, 125 citation not pointing back) versus refused in the kernel (601, 602, 703).
+- **F decision sites (H3):** 701 and F derivation; `part = "obs" if F else "auth"`;
+  `records`, `actuates`, `realises` link checks; and an authority bypass at O=1 for reported
+  facts (line 745). Grants and reserves have no partition.
+- **`tests/test_laws.py`** states the reason F is not a continuation bit: an F flip doubles
+  the accepted pairs and lets a fact "continue" its report.
+- Not read: amendment, deference, bookkeeping code; the Rust port; Lean.
