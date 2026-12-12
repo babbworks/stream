@@ -24,8 +24,8 @@ and what each reading would need to be true.
 2. **The measured evidence is v0.1c and v0.1b only.** Nothing is computed for alpha,
    beta-one or beta-two: no kernel, vectors or reader exist for them, and both betas say so.
    The table "What has been computed" marks every number with its version.
-3. **Your lab record gives both terms a sense that cuts against the free-spec's use of
-   "scaffold".** See "Two terms to confirm".
+3. **"Folding" is confirmed; "scaffold" is not.** Your lab record gives "scaffold" a sense
+   that cuts against the free-spec's use. See "Two terms".
 
 ## Read status
 
@@ -39,17 +39,21 @@ document and the outside-register source list. `partial`: the phase 5 crosswalk 
 the atlas data files (headlines), the initialization lab (README and handoff only).
 `mapped_from_note`: the outside comparison documents other than origami, and Muse's matrix.
 
-## Two terms to confirm, not assume
+## Two terms: one confirmed, one still to confirm
 
-- **"Scaffold".** In your 2026-12-03 notes it is something to avoid: "the relations are the
-  content; the numbers are scaffolding" (002), and "do not import external scaffolding"
-  (006). The free-spec uses "scaffold" for a structure an initiation creates. *Which sense
-  does the free-spec carry?* (FND-117.)
-- **"Folding".** Two senses are written down. (a) Unfoldment: the design lives in the laws
-  and the 128 is derived, a cache of generated positions with `c` as its naming (007, KEX
-  baseline). (b) Replay as a fold over the log (beta-one Clause D). Beta-two also uses the
-  origami image for its `CONTACT` operation (§11.2) and declines fold distance. *Which did
-  the beta-two critique mean?* (FND-117.)
+- **"Folding" (confirmed by you, 2026-12-12).** It means both (a) derivation from laws, the
+  design living in the laws with the 128 a cache of generated positions and `c` its naming
+  (007, KEX baseline), and (b) replay as a fold over the log (beta-one Clause D). You also
+  named the shared state that makes two bytes work as important. The matrix keeps these as
+  three laws: K0 (derivation), K8 (replay fold) and K11 (smallest fact, shared state). One
+  tension is recorded and not resolved (FND-124): beta-two's text keeps replay as a fold
+  (§2.1, §15.4), so what the critique names as lost may be the fold doing work **on the
+  wire**, since every beta-two entry is explicit and needs no shared state to be read. That
+  is my reading; it is not confirmed.
+- **"Scaffold" (still to confirm).** In your 2026-12-03 notes it is something to avoid: "the
+  relations are the content; the numbers are scaffolding" (002), and "do not import external
+  scaffolding" (006). The free-spec uses "scaffold" for a structure an initiation creates.
+  *Which sense does the free-spec carry?* (FND-117.)
 
 ## A. Kernel laws each variant institutes
 
