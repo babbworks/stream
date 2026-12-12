@@ -1,0 +1,18 @@
+{
+  "id": "2026-12-12-trace-diagram-origami-muse",
+  "title": "Trace diagram, origami style",
+  "question": "Does drawing one real v0.1c trace as a crease pattern - entries as folds, relations as contact lines - show contacts that the log listing hides, without inventing apparent contacts through layout?",
+  "author": "muse",
+  "created": "2026-12-12",
+  "kind": "changes",
+  "base": {
+    "commit": "82011015e37ad161469a1947f7a4cfe209cb893e",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {"ref": "file:kernel/v0.1c/vectors/kernel-v0.1c-moves.jsonl", "how": "uses"},
+    {"ref": "file:design/outside-comparisons/comparisons/origami-folding-inspiration.md", "how": "uses"},
+    {"ref": "file:design/outside-comparisons/suggested-work.csv", "how": "changes"}
+  ]
+}
