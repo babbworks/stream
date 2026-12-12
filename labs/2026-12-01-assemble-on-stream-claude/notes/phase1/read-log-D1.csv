@@ -1,0 +1,51 @@
+path,words,read,why,state_changes,one_line
+reference/work/README.md,460,full,,10,"Index of the WORK reference: ownership of Tasktivity, Operations, BASICS, export tools and pointers to handoffs."
+reference/work/docs/abc-contracts-and-cmr-proposal.md,537,full,,8,"Owner-directed design for ABC contracts, contract modification requests and question-bank ownership."
+reference/work/docs/agent-pickup.md,697,full,,9,"Pickup guide for agents: reading order, Autos replica restore, approval rules and BASICS pointers."
+reference/work/docs/agent-references/basics-make-handoff.md,768,full,,5,Agent guidance for carrying a Tasktivity BASICS selection hash into MAKE preparation and Dispatch.
+reference/work/docs/agent-references/basics-work-selection.md,1541,full,,6,Agent guidance on selecting and applying BASICS modes with assessment records and task.revise commands.
+reference/work/docs/assemble-architecture-freeflow-v2.md,1535,full,,21,Vertical architecture map with Mermaid diagram and status key for Assemble services and gates.
+reference/work/docs/assemble-architecture.proposed.json,517,full,,7,"Machine-readable proposed component ownership, stages and implemented increments (LEGACY-388)."
+reference/work/docs/assemble-generative-model-design-pass.md,2395,full,,11,"Design proposal for a typed relationship, rule, constraint and authority model of a company."
+reference/work/docs/assemble-generative-model-worked-example.md,1075,full,,6,Worked contract-to-publication example and comparison of four candidate primitive sets.
+reference/work/docs/assemble-information-factory.md,1890,full,,8,Proposal to consolidate research tooling into MAKE and retire na-research in staged steps.
+reference/work/docs/assemble-next-agent-handoff-2026-11-22.md,1117,full,,5,"Dated handoff: local branch heads, next bounded slice, decisions and boundaries."
+reference/work/docs/assemble-stream-generative-design-synthesis-2026-11-29.md,1464,full,,2,Synthesis of the Assemble on STREAM design thread with open questions.
+reference/work/docs/assemble-stream-question-first-foundation.md,1128,full,,6,"Design hypothesis that a company is an evolving set of answers to questions, seeded by Packs."
+reference/work/docs/assemble-stream-source-register.csv,645,full,,1,Register of 22 standards and research sources informing the Assemble and STREAM design.
+reference/work/docs/assemble-system-diagram.svg,2400,skimmed,SVG markup; read all text labels but not the drawing geometry,1,SVG rendering of the total system architecture (text content extracted).
+reference/work/docs/autos-setup-flow-proposal.md,1192,full,,5,"Proposal for a guided Autos setup flow with profiles, plan hash and one-approval goal."
+reference/work/docs/basics-work-selection.md,877,full,,4,Contract for BASICS selection and assessment references on Tasktivity tasks.
+reference/work/docs/bay-package-history-and-telemetry-proposal.md,978,full,,9,"MAKE Bay event journal, issue package lineage and operation timing status and proposals."
+reference/work/docs/current-handoff.md,5285,full,,19,"Long dated checkpoint log of local commits, qualification runs, public export and history scans."
+reference/work/docs/dependencies.csv,187,full,,2,Table of service-to-service contracts with five proposed GAP rows.
+reference/work/docs/make-artifact-lifecycle-map.md,1225,full,,19,"Map of MAKE lifecycle stages to source-of-truth artifacts, narratives and authority limits."
+reference/work/docs/make-bay-isolated-edition-qualification.md,374,full,,1,Scratch qualification note for isolated Bay staging and edition build.
+reference/work/docs/make-shared-bay-hash-binding-defect.md,711,full,,1,Defect report and resolution for the shared-Bay proposal-hash check.
+reference/work/docs/make-stream-event-map.md,1164,full,,7,"Map of MAKE fetch and harness observation surfaces, timing meaning and sequence."
+reference/work/docs/module-ownership.json,1418,skimmed,"long path-to-owner list; parsed counts by owner and role, not every entry",1,Manifest assigning each MAKE-family module and test to an owning service.
+reference/work/docs/na-research-retirement.md,131,full,,4,"Short statement dissolving the na-research repository into MAKE, Publish and service-data."
+reference/work/docs/operations-history-map.csv,171,skimmed,31-row commit hash map; read header and first rows only,1,Per-commit map from source to filtered history for the Operations transfer (31 rows).
+reference/work/docs/operations-service-adoption.md,430,full,,4,Adoption path and limits for WORK-owned Operations service after transfer.
+reference/work/docs/operations-source-pause-resume.md,247,full,,1,"Operations projection of activity start, pause, resume and finish boundaries."
+reference/work/docs/operations-source-transfer-plan.md,838,full,,1,Plan for history-preserving transfer of Operations source from Workwarrior to WORK.
+reference/work/docs/operations-transfer-receipt.md,537,full,,1,"Receipt of the Operations transfer with commits, hashes and qualification."
+reference/work/docs/operations-v1.md,1097,full,,11,"Operations service v1 actions, lifecycle, outbox, observation, ingest and lens contract."
+reference/work/docs/public-history-scan.md,289,full,,2,Description of the reachable-history private-marker scanner.
+reference/work/docs/public-source-export.md,366,full,,2,Description of the exact-commit source archive builder with marker scan.
+reference/work/docs/question-bank-ownership-proposal.md,785,full,,5,"Proposal for owner-controlled question banks, grants and refinement receipts."
+reference/work/docs/question-refinement-guidance-proposal.md,534,full,,4,Proposed versioned guidance record and agent procedure for question refinement.
+reference/work/docs/question-review-queue-proposal.md,684,full,,4,"Proposed high-volume review queue read model, single and batch decisions."
+reference/work/docs/reference/provenance.json,36,full,,1,Provenance hashes of the preserved work-system snapshot files.
+reference/work/docs/reference/work-system/README.md,720,full,,2,Index of the preserved Work and Assembly design sources and role references.
+reference/work/docs/reference/work-system/abc123-contract-architecture.md,4954,full,,13,"ABC123 concept: versioned organisational contracts, adoption, invocation, receipts and versioning."
+reference/work/docs/reference/work-system/company-cli-and-workspace-proposal.md,2273,full,,7,"Proposal for company CLI, file-backed workspace, autosave and sync effects."
+reference/work/docs/reference/work-system/index.csv,36,full,,1,Two-row index of the role matrix sheet set.
+reference/work/docs/reference/work-system/original-role-matrix.csv,1413,skimmed,"66-row CSV duplicating the matrix markdown (read in full); read header, first rows and structure only",2,"Frozen 66-row role matrix across GitHub, Linear and private documentation."
+reference/work/docs/reference/work-system/reference/manifest.json,86,full,,1,Integrity manifest with role counts and hashes for the frozen role reference.
+reference/work/docs/reference/work-system/reference/three-surface-responsibility-matrix-v1.md,2042,full,,8,Original six tables of 66 responsibilities across three surfaces.
+reference/work/docs/reference/work-system/role-coverage.csv,1080,skimmed,"66 rows all unmapped with identical note; read header, first rows and parsed value counts",1,"Coverage crosswalk for the 66 roles, all unmapped."
+reference/work/docs/reference/work-system/work-and-assembly-options.md,6562,full,,10,Analysis of Work and Assembly as independent or integrated products with contracts and failure cases.
+reference/work/docs/regional-news-handover.md,230,full,,1,"Handover of regional-news, News Researcher and Join ownership to MAKE."
+reference/work/docs/repositories.md,392,full,,2,Table of component repository ownership and boundaries.
+reference/work/docs/research-file-map.json,18527,skimmed,"230 KB list of 619 file classification entries; parsed structure, counts and first entry, not every entry",2,Classification of 619 na-research files with proposed owners and actions.

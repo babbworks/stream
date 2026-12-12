@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/seam_lab.py", line 38, in <module>
+    assert stale.accepted and not denied.accepted and reported.accepted and remaining == 80
+                                                                            ^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 344, in <module>
+    main()
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 248, in main
+    assert possible_item.state == "pending", possible_item.state
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: live

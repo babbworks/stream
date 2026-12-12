@@ -1,0 +1,76 @@
+{
+  "experiment": "promotion-binding-recovery-001",
+  "source_basis": "MAKE promotion behavior in the imported join_promotion_batch_test.py; synthetic Store state only",
+  "results": [
+    {
+      "binding": "stable Store actor",
+      "initial_plan_sha256": "sha256:4330718cb6b8aa90c43f9a7220625848d7651f22376bfa14399d453d5b3ebf01",
+      "remainder_plan_sha256": "sha256:1b14fa440ee7d1fb773c7f984f2c41a9fc6a64a1ffc96af570f71ff643154393",
+      "initial_actor": "service:store",
+      "remainder_actor": "service:store",
+      "stale_authorization_refusal": "service guard: c12 is bound to another plan",
+      "recovery": "reconciled",
+      "export_sync_changes_stream_rows": false,
+      "final_effect_positions": [
+        72,
+        3
+      ],
+      "final_store_hash": "sha256:ee34df7b6d8f675afa8b6074849d92a8f8e3e8fdedce8de69973dbfb19563159"
+    },
+    {
+      "binding": "hash-named actor",
+      "initial_plan_sha256": "sha256:4330718cb6b8aa90c43f9a7220625848d7651f22376bfa14399d453d5b3ebf01",
+      "remainder_plan_sha256": "sha256:1b14fa440ee7d1fb773c7f984f2c41a9fc6a64a1ffc96af570f71ff643154393",
+      "initial_actor": "service:store-promote-4330718cb6b8aa90c43f9a7220625848d7651f22376bfa14399d453d5b3ebf01",
+      "remainder_actor": "service:store-promote-1b14fa440ee7d1fb773c7f984f2c41a9fc6a64a1ffc96af570f71ff643154393",
+      "stale_authorization_refusal": "705: actor does not hold this c12",
+      "recovery": "reconciled",
+      "export_sync_changes_stream_rows": false,
+      "final_effect_positions": [
+        72,
+        3
+      ],
+      "final_store_hash": "sha256:ee34df7b6d8f675afa8b6074849d92a8f8e3e8fdedce8de69973dbfb19563159"
+    }
+  ],
+  "comparison": {
+    "same_s1_effects": true,
+    "same_partial_commit_and_reconciliation": true,
+    "same_fresh_plan_requirement_after_commit": true,
+    "stable_actor_cost": "one stable Store principal; exact plan/proposal/baseline guard is external to native c12",
+    "hash_actor_cost": "one principal per reviewed plan plus recorder delegation for each principal; exact Join membership still needs a service guard",
+    "likely_advantage": "stable service identity keeps c72 attribution simple and avoids capability-principal churn",
+    "remaining_question": "whether the external plan guard is logged as an identity-bearing record or remains a Pack/service contract"
+  },
+  "six_bit_natures_unchanged": {
+    "12": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "other",
+      "R": "may",
+      "D": "into"
+    },
+    "72": {
+      "F": "world",
+      "S": "sign",
+      "M": "fact",
+      "O": "other",
+      "R": "in",
+      "D": "into"
+    },
+    "3": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "self",
+      "R": "is",
+      "D": "out of"
+    }
+  },
+  "limitations": [
+    "no MAKE Store, SQLite transaction, Git export, reviewer session, or Stream Reader ran in this model",
+    "the plan hash follows the previously documented synthetic dependency shape, not MAKE's exact serialized plan digest",
+    "the hash-named principal is a candidate Pack/service identity convention, not a Stream kernel feature"
+  ]
+}

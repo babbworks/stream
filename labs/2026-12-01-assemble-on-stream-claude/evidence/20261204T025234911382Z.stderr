@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 160, in refusal
+    fn()
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 177, in <lambda>
+    refusal("c10 forged for actor", lambda: attest_digest(
+                                            ^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 106, in attest_digest
+    raise ValueError("for must equal the authenticated reviewer principal")
+ValueError: for must equal the authenticated reviewer principal
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 177, in <module>
+    refusal("c10 forged for actor", lambda: attest_digest(
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 162, in refusal
+    require(str(error).startswith(prefix), f"{label}: unexpected refusal: {error}")
+  File "<work>/experiments/assemble-map/traces/digest_identity_journal_composition_test.py", line 22, in require
+    raise AssertionError(message)
+AssertionError: c10 forged for actor: unexpected refusal: for must equal the authenticated reviewer principal

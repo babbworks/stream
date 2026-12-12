@@ -1,0 +1,7 @@
+{
+  "both_packs_apply": true,
+  "approval_mutation_refuses": true,
+  "missing_required_pack_refuses": true,
+  "bind_order_invariant": true,
+  "matches_python_evaluator": true
+}

@@ -1,0 +1,18 @@
+{
+  "experiment": "dispatch-transfer-001",
+  "status": "synthetic test of source-described transfer rules",
+  "matrix_reading": {
+    "c8": "actual membership for exact bound Dispatch members",
+    "c10": "attributed claims about Dispatch properties; evidence comparison authenticates the hash content, not the actor",
+    "external_effect": "publication/idempotency left unassigned; file copying has no assumed conserved quantity"
+  },
+  "checks": {
+    "initial_publish_once": true,
+    "same_identity_and_payload_reuses_receipt": true,
+    "wrong_recipient_refused": true,
+    "tampered_file_refused": true,
+    "changed_content_same_identity_refused": true,
+    "operator_approval_label_does_not_authenticate": true
+  },
+  "limitations": "Synthetic IDs, commits and bytes; no real Git provider, credentials, Mach service, transport or concurrent writers."
+}

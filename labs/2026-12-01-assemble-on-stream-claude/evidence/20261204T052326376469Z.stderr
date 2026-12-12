@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py", line 235, in <module>
+    natures = check_natures(valid_rows)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py", line 149, in check_natures
+    assert row["nature"] == expected[row["c"]], row
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'label': 'reviewer-attests-plan-c10', 'accepted': True, 'code': 0, 'reason': '', 'position': 12, 'c': 10, 'nature': {'F': 'frame', 'S': 'sign', 'M': 'fact', 'O': 'other', 'R': 1, 'D': 0}}

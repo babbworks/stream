@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/bundle_promotion_test.py", line 113, in <module>
+    assert sync_state == sync_state_again == 'done' and synced_once == synced_twice == proposal
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

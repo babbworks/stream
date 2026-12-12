@@ -1,0 +1,67 @@
+{
+  "scope": "synthetic S1 ordering model using invented identifiers; one illustrative log namespace shows order, not topology; no Assemble service or real data ran",
+  "confirmed_position_order": [
+    "c12",
+    "c72",
+    "c3"
+  ],
+  "checks": {
+    "pre_commit_failure_has_no_effect_or_result_records": true,
+    "committed_unreported_effect_reconciles_by_promotion_id": true,
+    "c72_reports_database_result_while_exports_are_pending": true,
+    "c3_follows_c72_and_names_old_and_new_standing": true,
+    "reconciliation_is_idempotent": true,
+    "shared_log_prefix_after_interrupted_batch_is_repaired_without_duplicate": true,
+    "store_export_sync_is_idempotent": true,
+    "changed_plan_is_conflict": true
+  },
+  "protocol_candidate": [
+    "Bind c12 to the exact approved promotion plan, starting Store baseline, ordered Join IDs and proposal hashes; a stage receipt is optional context and is not consumed by MAKE store promote. Store creates its numeric promotion ID inside the transaction and returns it as result evidence.",
+    "Treat the Store database commit as the effect boundary; c72 reports the committed membership result, while export synchronization remains separate service state.",
+    "Append c72 then c3 as one log batch after the commit; Stream cannot make the external Store transaction atomic.",
+    "On a missing report, reconcile against Store promotion history by the generated promotion ID or Join identity before retrying.",
+    "Let store sync finish pending CSV/Git exports without emitting a second c72 for unchanged membership."
+  ],
+  "open_questions": [
+    "Which record or service projection should expose export-sync state without changing the immutable c72 membership report?",
+    "Which service response/history query is the authoritative idempotency lookup after a lost result?",
+    "Does a production append API provide durable atomic batch writes, or must each missing member be reconciled by promotion ID?"
+  ],
+  "scenarios": [
+    {
+      "scenario": "failure before DB commit",
+      "store_effect": "none",
+      "stream_positions": "c12 only",
+      "recovery": "no report; no Store history entry",
+      "promotion_id": "promotion:demo-001"
+    },
+    {
+      "scenario": "DB commit then crash before Stream batch",
+      "store_effect": "committed; exports pending",
+      "stream_positions": "c12 only until reconciliation",
+      "recovery": "query stable promotion ID, verify plan/result, append c72 then c3 once, run export sync",
+      "promotion_id": "promotion:demo-001"
+    },
+    {
+      "scenario": "first line of Stream batch persists, then crash",
+      "store_effect": "committed; exports pending",
+      "stream_positions": "c12 \u2192 c72; c3 absent in the illustrative shared log",
+      "recovery": "reopen and inspect by promotion ID; verify the present c72, append only missing c3, then sync",
+      "promotion_id": "promotion:demo-001"
+    },
+    {
+      "scenario": "Stream batch then crash before export sync",
+      "store_effect": "committed; exports pending",
+      "stream_positions": "c12 \u2192 c72 \u2192 c3",
+      "recovery": "idempotent store sync; no duplicate Stream records",
+      "promotion_id": "promotion:demo-001"
+    },
+    {
+      "scenario": "same promotion retried after reconciliation",
+      "store_effect": "adapter returns the recorded outcome; no re-apply",
+      "stream_positions": "c12 \u2192 c72 \u2192 c3 once",
+      "recovery": "same promotion ID and plan replay; changed plan/result is conflict",
+      "promotion_id": "promotion:demo-001"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/publish_receipt_test.py", line 211, in <module>
+    capture = append({'R': 'in', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': destination,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/publish_receipt_test.py", line 187, in append
+    raise AssertionError(f'{result.code}: {result.reason}')
+AssertionError: 705: actor:destination has no authority over site:docs

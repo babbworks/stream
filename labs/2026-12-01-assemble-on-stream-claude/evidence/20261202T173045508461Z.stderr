@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/r3_approval_stage_test.py", line 73, in <module>
+    'Q2': probe('q2', 'thing:question-rev-v1', 'book:selection-question-rev-v1'),
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/r3_approval_stage_test.py", line 65, in probe
+    'claim_grant_subjects_match': claim.slots['s'] == grant.slots['o'],
+                                  ^^^^^^^^^^^
+AttributeError: 'Result' object has no attribute 'slots'

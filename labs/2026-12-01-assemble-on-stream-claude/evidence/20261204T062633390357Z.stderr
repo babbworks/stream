@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/stage_operand_mutations_test.py", line 88, in <module>
+    assert case["record"]["c"] == 64, case
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'name': 'fact-c64-substitution', 'grant': {'coordinate': 12, 'action': 80, 'boundary': 'boundary:stage-proposal-1-baseline-1'}, 'record': {'accepted': False, 'code': 705, 'reason': 'service:join has no authority over boundary:stage-proposal-1-baseline-1', 'position': 8, 'c': None}, 'record_kind': None, 'subject': 'thing:proposal-1', 'target_boundary': 'boundary:stage-proposal-1-baseline-1', 'membership_locations': [], 'membership_present': False}

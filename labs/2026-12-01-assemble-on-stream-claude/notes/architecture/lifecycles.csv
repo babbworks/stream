@@ -1,0 +1,15 @@
+id,object,from_state,to_state,trigger,by_role,guard,source,_batch
+LIF-C1-001,Question,pending,accept,review-question,reviewer,decision binds exact content hash,reference/make/docs/preparation-bundles.md,C1
+LIF-C1-002,Question,pending,rework,review-question,reviewer,decision binds exact content hash,reference/make/docs/preparation-bundles.md,C1
+LIF-C1-003,Question,pending,reject,review-question,reviewer,decision binds exact content hash,reference/make/docs/preparation-bundles.md,C1
+LIF-C1-004,Preparation Bundle,pending,accept,review-bundle,reviewer,exact composition hash,reference/make/docs/preparation-bundles.md,C1
+LIF-C1-005,Preparation Bundle,accepted,stale,substantive composition change,,renewed bundle review required,reference/make/docs/preparation-bundles.md,C1
+LIF-C1-006,Digest,in-review,accept,digest review,reviewer,failed result cannot be accepted,reference/make/docs/returns-console.md,C1
+LIF-C1-007,Digest,in-review,rework,digest review,reviewer,final decisions immutable; fresh Dispatch attempt for rework,reference/make/docs/returns-console.md,C1
+LIF-C1-008,Digest,in-review,reject,digest review,reviewer,final decisions immutable,reference/make/docs/returns-console.md,C1
+LIF-C1-009,Join,pending,accepted,exact proposal review,reviewer,decision binds exact proposal bytes,reference/make/docs/local-pipeline.md,C1
+LIF-C1-010,Bay,unopened,open,bay.opened,owner,existing B record; purpose and scope required,reference/make/docs/bay-event-log.md,C1
+LIF-C1-011,Bay,open,closed,bay.closed,owner,final member snapshot pinned; no later events,reference/make/docs/bay-event-log.md,C1
+LIF-C1-012,Issue item,pending,include,issue-item.decided,editor,eligible candidate; exact item hash and package revision,reference/make/docs/issue-item-review-contract.md,C1
+LIF-C1-013,Issue item,pending,exclude,issue-item.decided,editor,exact item hash and package revision,reference/make/docs/issue-item-review-contract.md,C1
+LIF-C1-014,Issue item,pending,defer,issue-item.decided,editor,exact item hash and package revision,reference/make/docs/issue-item-review-contract.md,C1

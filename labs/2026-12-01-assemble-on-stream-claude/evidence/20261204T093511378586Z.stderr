@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/digest_join_reader_composition_test.py", line 628, in <module>
+    "future_exact_process_grade": provenance_grade(full_process_envelope),
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/digest_join_reader_composition_test.py", line 360, in provenance_grade
+    if not (correlated_return(corr) and
+            ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/experiments/assemble-map/traces/digest_join_reader_composition_test.py", line 327, in correlated_return
+    "sha256": result["files"][0]["sha256"],
+              ~~~~~~^^^^^^^^^
+KeyError: 'files'

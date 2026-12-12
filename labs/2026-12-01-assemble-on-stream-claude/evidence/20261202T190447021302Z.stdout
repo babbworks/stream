@@ -1,0 +1,10 @@
+{
+  "assignment": "ASSIGN c124 shares R (may) and O (other) with GRANT c12 but differs in F/S/M: the assignment is a possible, world, substance invitation, not the fact, frame, sign permission",
+  "freeze": "CREATE c2 registers DP id + manifest SHA; the record carries no permission to run",
+  "gate": "GRANT c12 names DP id + manifest SHA + executor + gate receipt (H010); a grant for another SHA authorizes nothing here",
+  "immutability": "a revised manifest is SUPERSEDE c3 (old SHA -> new SHA), not a re-freeze; the frozen identity does not change",
+  "mismatch": "a tampered envelope is rejected on arrival (hash mismatch), not captured; the worker verifies the hash before recording anything",
+  "thread": "the manifest SHA is the thread: stated at freeze, named in the gate, carried in the assignment and the envelope, verified at capture",
+  "transfer": "CAPTURE c64 + records link to the freeze; the envelope carries the manifest SHA and the DP id is stable across the transfer; no `to` used. Caveat (owner decision 2026-12-02): r3 refuses this c64 + records form with 610 (records polarity); the composition is kept as the record form with the reader gap noted, not presented as r3-compatible"
+}
+6 records, 6 checks

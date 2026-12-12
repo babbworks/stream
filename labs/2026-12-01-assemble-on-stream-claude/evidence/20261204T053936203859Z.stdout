@@ -1,0 +1,17 @@
+{
+  "experiment": "digest-join-reader-001",
+  "reader_positions": [
+    64,
+    2,
+    66,
+    10,
+    12,
+    80,
+    72,
+    3
+  ],
+  "c10_c66_refused": true,
+  "j1_staging_only": true,
+  "s1_final_hash_matches": true,
+  "exact_natures_checked": 9
+}

@@ -1,0 +1,108 @@
+store_format,records
+sqlite,34
+json,24
+not stated,11
+csv,10
+jsonl,9
+not stated in these files (native profile; content at external pointer),7
+document,5
+not stated in these files (native profile; content at external pointer); manifest and sha256 fields,3
+json file,3
+profile json,2
+document (markdown),2
+json outside git,2
+yaml,2
+not stated in these files (native profile; content at external pointer); original text at immutable external artifact,1
+not stated in these files (native profile; content at external pointer); revisioned composition content at external artifact pointers,1
+abc native store (format not stated),1
+"abc native transactions (events, receipts); format not stated",1
+json (inside general.spec.json),1
+packet plus artifact manifest (file layout not stated),1
+machine-readable writes plus readable review; format not stated,1
+"filesystem: staged csvs, local sqlite mirror, provenance, receipts",1
+export files; contract assemble-record-export/v1 / assemble-record-index/v1,1
+private repository of content-addressed objects; bulk spatial data outside git,1
+append-only,1
+receipt (format not stated),1
+"json files (component, terms, interfaces, commands, layout, reconstruction, evidence) plus readme.md",1
+"json (registry.json, collection-lock.json)",1
+"general-spec.md plus general.spec.json (generated), reference.md, glossary.md",1
+json (profile.json; effective spec with difference ledger),1
+json (extension.json),1
+typed artifact manifest (format not stated),1
+immutable external artifact,1
+profile and external composition artifacts,1
+append-only bay journal,1
+per-question jsonl,1
+native review receipt,1
+per-bay jsonl,1
+json index and markdown narratives,1
+native profile and frozen external artifacts,1
+profile and immutable digest,1
+private jsonl,1
+"json file per record (schema, id, kind, fields, status, rev, history)",1
+json counter plus o_excl lock file,1
+"markdown with frontmatter (mach: 1; keys mach,type,title,goal,tool,output; optional permission,path,machine,due,approval,tags,model)",1
+markdown with frontmatter,1
+"profile json; fields include text, lens, region, horizon, trust, sensitivity, intake, cadence, effort, review_decision, review_sha256, service_ref (urn:abc123:...), work_type",1
+profile json (direction internal|external),1
+"profile json (unit_kind pillar|service|product|publication|pipeline|event; stage; promises view,read,make,save,acts; verified)",1
+"profile json pointer (remote, visibility)",1
+"profile json pointer (store_kind database|csv|files|api; location, never data)",1
+"profile json (name, period e.g. 2026-w44, branch, opens, closes, state, store)",1
+"control record json; original request text lives at an external artifact pointer (key, input_sha256, manifest, sha256)",1
+"control record json; revisioned composition at external artifact; review_decision accept|reject|rework with review_sha256, review_actor, review_note",1
+"control record json (key, input_sha256, manifest, sha256, digest link); planned design adds bundle_key, period, questions, pools, frozen library versions, surround, handoffs, state, assessment",1
+"control record json (key, dispatch link, manifest, sha256, input_sha256)",1
+"control record json (key, digest link, manifest, sha256)",1
+"json block {state, labels[{name,value,source,rule}], gaps[]}",1
+versioned json/markdown/csv in the assembly repo,1
+"markdown, one numbered question per gap, text flattened to one line",1
+"json {dispatch, bundle_key, window, files[{path,sha256,rows}], counts, started, finished, status, notes, cost?}",1
+json frozen artifact with its prompt version,1
+sqlite (wal); csv export folder tracked in its own git repo,1
+rows in sqlite and json file,1
+"json plus csv (new_entity_candidates.csv, entity-assignment.csv)",1
+"json (mode, caps, per-region overrides, override, history)",1
+json in research/news/packets/<week>/<region>/<utc>-<tool>.json,1
+"csv event_id,packet_path,local_ref,region_id,story_id",1
+"csv (match_id, story_id, event_id, region_id, field, grok_ref, chatgpt_ref, label, packet paths)",1
+"csv story_id,url,packet_path,article_ref,source_id",1
+"csv (fact_id, entity_id, event_id, claim_id, packet_path, fact_type, value, normalized_value, unit_or_currency, valid_date, superseded_by)",1
+"csv (decision_id, event_id, field, packet_path, decision accept|edit|reject, reason_code, reviewer, decided_at)",1
+git csv of metadata (bytes out of git; snapshot_hash into na_archive_dir),1
+csv/json sheets,1
+generated markdown in git,1
+"csv (66 rows, 6 groups) plus markdown tables plus manifest.json with sha256",1
+csv (66 rows),1
+not decided,1
+"markdown/schema source, csv sheet sets with index.csv, json requests, append-only event artifacts, content-addressed snapshots, rebuildable read models",1
+git,1
+"not selected (compact lines, constrained yaml/toml, graph, or generated json)",1
+document (archive),1
+document (markdown plus json index),1
+"sqlite (workspace db): record, version, receipt, event",1
+sqlite (workspace db),1
+sqlite; exportable json plan file,1
+json files + manifest in an immutable generation directory,1
+operations store (private dir); workwarrior stream journal,1
+operations store,1
+json in installed release,1
+"json {contract, bundle, recipe, start, end, period}",1
+files on a git branch of the private data repository,1
+files on codex/scan-<worker>-<uuid> branch,1
+append-only inbox with idempotent receipts,1
+json (assemble-operator-exchange/v1 config),1
+json index,1
+"json files: component, terms, interfaces, commands, layout, reconstruction, evidence",1
+files in git,1
+"web, reader, email, print html/pdf drafts outside git",1
+sqlite plus derived csv/json exports in its own git repo,1
+sqlite tables,1
+json with source_hashes,1
+sqlite plus content-addressed artifacts,1
+hash-bound files,1
+store table,1
+external runtime dir,1
+native tool stores under profile base,1
+json per task,1

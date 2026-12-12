@@ -1,0 +1,182 @@
+{
+  "experiment": "genero-pack-set-composition-001",
+  "status": "candidate semantics; synthetic profile and records; not Stream Pack enforcement",
+  "fixed_natures": {
+    "2": [
+      "frame",
+      "sign",
+      "fact",
+      "self",
+      "is",
+      "into"
+    ],
+    "8": [
+      "frame",
+      "sign",
+      "fact",
+      "other",
+      "in",
+      "into"
+    ],
+    "10": [
+      "frame",
+      "sign",
+      "fact",
+      "other",
+      "is",
+      "into"
+    ],
+    "12": [
+      "frame",
+      "sign",
+      "fact",
+      "other",
+      "may",
+      "into"
+    ],
+    "24": [
+      "frame",
+      "sign",
+      "possible",
+      "other",
+      "in",
+      "into"
+    ]
+  },
+  "accept_all_active_packs": {
+    "verdict": "accept",
+    "reason": "all-active-pack-rules-passed",
+    "per_pack": [
+      {
+        "pack": "release-integrity",
+        "hash": "sha256:9ed3bb59a46bb06abbfc7c62fa558583ed086c9e6e781507a048feb646f81c67",
+        "bind_position": 2,
+        "rule": "release.identity-and-approval",
+        "verdict": "accept",
+        "failed": []
+      },
+      {
+        "pack": "system-admission-core",
+        "hash": "sha256:00ea55211ee0ffc57ca6d1be2df5ce3a88bc27491f00dc2b290b7a2ac2a47b3b",
+        "bind_position": 1,
+        "rule": "system.admission.invitation-and-authority",
+        "verdict": "accept",
+        "failed": []
+      }
+    ],
+    "projection_delta": "member-added"
+  },
+  "approval_operand_mutation": {
+    "verdict": "refuse",
+    "reason": "one-or-more-pack-rules-refused",
+    "per_pack": [
+      {
+        "pack": "release-integrity",
+        "hash": "sha256:9ed3bb59a46bb06abbfc7c62fa558583ed086c9e6e781507a048feb646f81c67",
+        "bind_position": 2,
+        "rule": "release.identity-and-approval",
+        "verdict": "refuse",
+        "failed": [
+          "prior-exact-release-approval"
+        ]
+      },
+      {
+        "pack": "system-admission-core",
+        "hash": "sha256:00ea55211ee0ffc57ca6d1be2df5ce3a88bc27491f00dc2b290b7a2ac2a47b3b",
+        "bind_position": 1,
+        "rule": "system.admission.invitation-and-authority",
+        "verdict": "accept",
+        "failed": []
+      }
+    ],
+    "projection_delta": "no-change"
+  },
+  "missing_required_pack": {
+    "verdict": "refuse",
+    "reason": "required-pack-not-bound",
+    "missing_pack": "release-integrity"
+  },
+  "bind_order_invariant": true,
+  "same_name_version_fork": "refuse:same-name-pack-version-must-increase",
+  "duplicate_rule_id": "refuse:duplicate-rule-id",
+  "valid_version_upgrade": {
+    "verdict": "accept",
+    "reason": "all-active-pack-rules-passed",
+    "per_pack": [
+      {
+        "pack": "release-integrity",
+        "hash": "sha256:9df1ee774f75b1e81cffcf7e848c9f7c8bb8291f57c3ed6883c666768bf6305d",
+        "bind_position": 8,
+        "rule": "release.identity-and-approval",
+        "verdict": "accept",
+        "failed": []
+      },
+      {
+        "pack": "system-admission-core",
+        "hash": "sha256:00ea55211ee0ffc57ca6d1be2df5ce3a88bc27491f00dc2b290b7a2ac2a47b3b",
+        "bind_position": 1,
+        "rule": "system.admission.invitation-and-authority",
+        "verdict": "accept",
+        "failed": []
+      }
+    ],
+    "projection_delta": "member-added"
+  },
+  "upgrade_approval_manifest_mutation": {
+    "verdict": "refuse",
+    "reason": "one-or-more-pack-rules-refused",
+    "per_pack": [
+      {
+        "pack": "release-integrity",
+        "hash": "sha256:9df1ee774f75b1e81cffcf7e848c9f7c8bb8291f57c3ed6883c666768bf6305d",
+        "bind_position": 8,
+        "rule": "release.identity-and-approval",
+        "verdict": "refuse",
+        "failed": [
+          "prior-exact-release-approval"
+        ]
+      },
+      {
+        "pack": "system-admission-core",
+        "hash": "sha256:00ea55211ee0ffc57ca6d1be2df5ce3a88bc27491f00dc2b290b7a2ac2a47b3b",
+        "bind_position": 1,
+        "rule": "system.admission.invitation-and-authority",
+        "verdict": "accept",
+        "failed": []
+      }
+    ],
+    "projection_delta": "no-change"
+  },
+  "deterministic_multi_pack_refusal": {
+    "verdict": "refuse",
+    "reason": "one-or-more-pack-rules-refused",
+    "per_pack": [
+      {
+        "pack": "release-integrity",
+        "hash": "sha256:9ed3bb59a46bb06abbfc7c62fa558583ed086c9e6e781507a048feb646f81c67",
+        "bind_position": 2,
+        "rule": "release.identity-and-approval",
+        "verdict": "refuse",
+        "failed": [
+          "prior-exact-release-approval"
+        ]
+      },
+      {
+        "pack": "system-admission-core",
+        "hash": "sha256:00ea55211ee0ffc57ca6d1be2df5ce3a88bc27491f00dc2b290b7a2ac2a47b3b",
+        "bind_position": 1,
+        "rule": "system.admission.invitation-and-authority",
+        "verdict": "refuse",
+        "failed": [
+          "prior-action-grant"
+        ]
+      }
+    ],
+    "projection_delta": "no-change"
+  },
+  "limits": [
+    "profile's required Pack closure is a lab input, not a positioned Stream record",
+    "record authorship and grant authenticity are not established",
+    "no current Stream runtime evaluates the Pack set or predicates"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "stream_main_commit": "0a26d6c25a8579cb57e16969f0564df8c49bc1f6",
+  "reader_revision": "r3",
+  "conformance_vectors": "27/27",
+  "reader_unit_tests": 46,
+  "capture": {
+    "coordinate": 64,
+    "entry_position": 5
+  },
+  "acknowledgement": {
+    "coordinate": 10,
+    "entry_position": 6
+  },
+  "acknowledges_targets_capture": true,
+  "duplicate_ack_refused_611": true,
+  "c72_resultant_membership_report": {
+    "coordinate": 72,
+    "entry_position": 8,
+    "observed_membership": [
+      "book:production"
+    ],
+    "authoritative_membership_unchanged": true
+  },
+  "b1_generic_positions": {
+    "question_identity": {
+      "coordinate": 2,
+      "entry_position": 2
+    },
+    "member_permission": {
+      "coordinate": 12,
+      "entry_position": 5
+    },
+    "member_admission": {
+      "coordinate": 8,
+      "entry_position": 6
+    },
+    "property_withdrawal": {
+      "coordinate": 3,
+      "entry_position": 7
+    },
+    "member_is_authoritative": true,
+    "withdrawn_property_undefined": true,
+    "scope": "generic reader behavior; bundle hash, ordered snapshot and review freshness are domain rules"
+  },
+  "d1_link_polarity": {
+    "owner_confirmed_c64_records_form": "refused",
+    "refusal_code": 610,
+    "refusal_reason": "records: turns a reported entry into an enacted one of the same relation and class",
+    "candidate_c64_acknowledges_form": {
+      "coordinate": 64,
+      "entry_position": 6,
+      "target_entry": 3,
+      "accepted_with_party_grant": true
+    },
+    "status": "records composition is owner-confirmed but incompatible with r3 link polarity; acknowledges is only a candidate alternative pending owner review"
+  },
+  "scope": "synthetic reader conformance probe; no Publish effect occurred"
+}

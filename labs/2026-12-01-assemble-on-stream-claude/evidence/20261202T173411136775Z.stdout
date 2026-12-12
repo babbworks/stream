@@ -1,0 +1,51 @@
+{
+  "stream_main_commit": "0a26d6c25a8579cb57e16969f0564df8c49bc1f6",
+  "reader_revision": "r3",
+  "conformance_vectors": "27 of 27 vectors pass",
+  "reader_unit_tests": 46,
+  "hash_in_c12_m_attempt": {
+    "refused": true,
+    "code": 710,
+    "meaning": "c12 is sign-class; m must be a quantity, not a hash"
+  },
+  "Q2_matching_labels": {
+    "claim_coordinate": 10,
+    "grant_coordinate": 12,
+    "claim_subject": "thing:question-rev-v1",
+    "grant_boundary": "book:selection-question-rev-v1",
+    "scope_labels_align": true,
+    "reader_accepted_claim_and_grant": true
+  },
+  "Q2_mismatched_labels": {
+    "claim_coordinate": 10,
+    "grant_coordinate": 12,
+    "claim_subject": "thing:question-rev-v1",
+    "grant_boundary": "book:selection-question-rev-v2",
+    "scope_labels_align": false,
+    "reader_accepted_claim_and_grant": true
+  },
+  "J1_matching_labels": {
+    "claim_coordinate": 10,
+    "grant_coordinate": 12,
+    "claim_subject": "thing:proposal-rev-v1",
+    "grant_boundary": "book:stage-proposal-rev-v1-baseline-v1",
+    "scope_labels_align": true,
+    "reader_accepted_claim_and_grant": true
+  },
+  "J1_mismatched_labels": {
+    "claim_coordinate": 10,
+    "grant_coordinate": 12,
+    "claim_subject": "thing:proposal-rev-v1",
+    "grant_boundary": "book:stage-proposal-rev-v2-baseline-v2",
+    "scope_labels_align": false,
+    "reader_accepted_claim_and_grant": true
+  },
+  "c80_stage_header": {
+    "coordinate": 80,
+    "entry_position": 3,
+    "possible_entry_kind": "pending",
+    "authoritative_membership_unchanged": true,
+    "observed_membership_unchanged": true
+  },
+  "scope": "synthetic c10/c12 acceptance and c80 header projection; grant boundary IDs carry candidate scope labels, but Reader does not validate their hash meaning or relate them to the claim. No review, Join service or production effect occurred."
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 381, in <module>
+    main()
+  File "<work>/experiments/assemble-map/traces/store_promotion_stream_contract_test.py", line 312, in main
+    duplicate_capture["code"] == 611, duplicate_capture
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'accepted': False, 'code': 602, 'reason': '#14 is not an open pending item', 'position': 19, 'c': None, 'body': {'R': 'in', 'D': 0, 'M': 0, 'phase': 'instant', 'rec': 'service:genero-writer', 'for': 'service:make-store', 's': 'store:rehearsal', 'o': 'boundary:promotion-plan:22898ceeee2163c6bdbf4501cbee42bb2ef1255966653257112af90c95db7a25', 'k': 'kind:store-promotion', 'm': '0d0c4a40e216ce69b97b11758225b732b7e8f53a8ac28b53678d80164f13ef6d', 'src': 'service:make-store', 'cites': 14, 'ev': {'realises': [14], 'under': [17]}}}

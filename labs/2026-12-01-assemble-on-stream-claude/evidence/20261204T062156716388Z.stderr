@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/workflow_signature_header_test.py", line 30, in <module>
+    raise AssertionError(
+AssertionError: c10: signature says 'frame/sign/fact/other/is/into with `acknowledges` evidence kind'; table requires 'frame/sign/fact/other/is/into'

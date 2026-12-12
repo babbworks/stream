@@ -1,0 +1,30 @@
+path,words,read,why,state_changes,one_line
+.gitignore,6,full,,1,"Ignore rules for caches, .private and env files."
+README.md,321,full,,2,"Repository overview, boundaries and reading order."
+docs/CONTRACTS-LOGS-AND-VIEWS.md,760,full,,18,"Design agenda for contracts, log topologies, master record and View Pack; nothing adopted."
+docs/HANDOFF.md,229,full,,5,Next-agent handoff for the consolidation.
+docs/IMPORT-POLICY.md,621,full,,4,"Scope, exclusions, transformations and limits of the import."
+docs/STATE-AND-DECISIONS.md,580,full,,13,"Reconciled state table, authority rules and open owner decisions."
+docs/STREAM-APPLICABILITY-AND-READER.md,4833,full,,36,"Prior study applying Stream to Assemble, with Reader design and probe results; Stream observations not extracted."
+docs/STREAM-READER-PROBES.md,656,full,,8,Source and captured results of nine synthetic Stream r2 probes.
+docs/VALIDATION.md,220,full,,3,Initial validation and publication account.
+docs/VISION-AND-SERVICES.md,634,full,,12,Service responsibilities and end-to-end lifecycle account.
+docs/WORK-TRACKING.md,321,full,,8,Record conventions and next implementation sequence for the repository registers.
+provenance/imports.json,6482,skimmed,"360 uniform hash records (shape, counts and states checked by script; not each hash)",3,"Per-file import manifest of 360 files with source, revision, original and export hashes."
+provenance/sources.json,220,full,,2,Revision and selection basis for 13 source groups.
+provenance/unresolved-source-references.json,632,skimmed,105 uniform document/reference pairs; read first entries and per-document counts,1,105 references to source files not imported.
+reference/README.md,995,skimmed,"table read; 360-line file catalogue is a list of links, scanned not read line by line",1,Catalogue of the 13 source groups and their 360 imported files.
+reference/assessments/assemble-file-and-decision-index.md,5031,full,,69,"Numbered lifecycle index of layers, files, changes, decisions and handoffs (v1.0, 2026-11-21)."
+reference/assessments/assemble-file-and-decision-index.svg,1867,skimmed,"text elements extracted and read for header, first layers and footer; layer content duplicates the Markdown index, which was read in full",1,Diagram of the lifecycle index; same content as the Markdown index.
+reference/assessments/github-issue-exchange-map.md,4408,full,,18,"Draft map of GitHub issue exchange points, Workwarrior sync contract and relation policy."
+reference/assessments/sitesical-assemble-projection-crosswalk.md,24684,full,,56,"Working design for Sitesical projection of Assemble records, privacy, feeds, actions and source map (draft 1.04)."
+reference/assessments/sitesical-next-agent-handoff-2026-11-29.md,1391,full,,6,Handoff for Sitesical/Assemble work with gate status and privacy finding.
+reference/assessments/sitesical-state-assessment-2026-11-29.md,968,full,,3,"Dated assessment of Sitesical work, checkouts, privacy evidence and tracking."
+reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md,2936,full,,1,Comparison of Stream candidate methods and implications; mostly Stream observations.
+reference/assessments/work-map-reconciliation-proposal.md,1192,full,,3,Proposal to add Sitesical rows and reconcile pins in the WORK repository map.
+reference/assessments/workwarrior-service-core-tool-index.md,2454,full,,3,"Review draft mapping Workwarrior services to standalone tools, with host observations."
+tools/check_repository.py,349,full,,3,"Validator for hashes, JSON, links, registers and disclosure patterns."
+tracking/decisions.csv,132,full,,8,Decision register ADR-001 to ADR-008.
+tracking/index.csv,20,full,,2,Sheet-set index listing tasks and decisions CSVs.
+tracking/tasks.csv,142,full,,8,Task register ASM-001 to ASM-007.
+AGENTS.md,200,full,,7,Working rules for agents in the repository.

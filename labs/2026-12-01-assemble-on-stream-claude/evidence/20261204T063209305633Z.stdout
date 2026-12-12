@@ -1,0 +1,48 @@
+{
+  "experiment": "make-join-stage-contract-001",
+  "make_source_commit": "f670eb493f848a8aa4b121b7f294b97a4cc2cc9c",
+  "valid_case": {
+    "staged": true,
+    "replay_returns_same_bay": true,
+    "receipt_state": "staged; owner merge/publication still required",
+    "output_hashes_cover_entities_csv": true,
+    "synthetic_only": true
+  },
+  "refusals": [
+    {
+      "case": "wrong-destination",
+      "refused": true,
+      "error": "exact Join proposal must be accepted",
+      "bay_created": false
+    },
+    {
+      "case": "wrong-review-hash",
+      "refused": true,
+      "error": "exact Join proposal must be accepted",
+      "bay_created": false
+    },
+    {
+      "case": "tampered-proposal",
+      "refused": true,
+      "error": "hash changed or missing: changes.json",
+      "bay_created": false
+    },
+    {
+      "case": "wrong-dispatch-lineage",
+      "refused": true,
+      "error": "authorization lineage differs from proposal",
+      "bay_created": false
+    },
+    {
+      "case": "bad-proposed-output-hash",
+      "refused": true,
+      "error": "proposed rows differ from their hash",
+      "bay_created": false
+    }
+  ],
+  "limits": [
+    "All actors, IDs, bytes, CSV rows, and directories are synthetic and disposable.",
+    "No real research data, Store, reviewer session, production bay, or publication was used.",
+    "No Stream Reader or Genero Pack ran; c12/c80 correlation remains an adapter contract."
+  ]
+}

@@ -1,0 +1,5 @@
+STREAM/1 kernel=sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708
+AGAAA {"genesis":{"clock":"system","log":"log:assemble-gateway-001","policy":"sha256:fdf6235879d7e60b4f8a3053140fe45b8cff4b17c37bf26a8cb9603f4b95fc43","roots":["actor:owner"],"seed":"sha256:40e3d2d0d419033eb0a903abd3c28f06497c49108e716d9b882da98743263708","time-unit":"1s","tz":"UTC"},"rec":"actor:owner"}
+STREAM/1 time t=1000000
+AnoAA {"m":"baseline-b","o":"thing:hash","rec":"actor:owner","s":"store:baseline"}
+AnoAA {"m":{"baseline":"baseline-b","effect":"approve-join","request_hash":"6c43e8ac86b3345ffc9f9dd6025b8cd19e2fd3eac94838b2e5b71959ab93aa9f"},"o":"thing:result","rec":"actor:owner","s":"receipt:request-2"}

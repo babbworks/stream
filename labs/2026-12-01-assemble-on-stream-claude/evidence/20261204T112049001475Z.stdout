@@ -1,0 +1,9 @@
+{
+  "experiment": "genero-trusted-writer-rehearsal-001",
+  "adapter_path_c2_c10_c24_c8": true,
+  "append_reopen_policy_equal": true,
+  "reader_enforces_709_706": true,
+  "business_grant_and_pack_guards_distinct": true,
+  "direct_reader_bypasses_c24_guard": true,
+  "rec_for_spoofing_refused": true
+}

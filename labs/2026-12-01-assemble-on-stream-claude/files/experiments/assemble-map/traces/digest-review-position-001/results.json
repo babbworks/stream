@@ -1,0 +1,63 @@
+{
+  "status": "candidate operand contract passed",
+  "scope": "synthetic; not Reader, Pack, MAKE execution, or owner-approved mapping",
+  "position_nature": {
+    "66": [
+      "world",
+      "sign",
+      "fact",
+      "self",
+      "is",
+      "into"
+    ],
+    "10": [
+      "frame",
+      "sign",
+      "fact",
+      "other",
+      "is",
+      "into"
+    ]
+  },
+  "review_decisions": [
+    "accept",
+    "rework",
+    "reject"
+  ],
+  "refusal_count": 5,
+  "refusals": [
+    {
+      "case": "unauthenticated reviewer",
+      "result": "refused",
+      "reason": "reviewer identity is not authenticated"
+    },
+    {
+      "case": "self-review violates O=other",
+      "result": "refused",
+      "reason": "c10 requires an other-owned subject"
+    },
+    {
+      "case": "changed reviewed bytes",
+      "result": "refused",
+      "reason": "reviewed Digest hash does not match the subject"
+    },
+    {
+      "case": "reject without reason",
+      "result": "refused",
+      "reason": "rework and reject require a reason"
+    },
+    {
+      "case": "c66 actor is not subject owner",
+      "result": "refused",
+      "reason": "c66 requires actor to own the reported subject"
+    }
+  ],
+  "interpretation": [
+    "c66 fits only when the entry actor (for, else rec) owns the reported Digest/intake fact; immutable receipt semantics still need an earning-rule decision.",
+    "c10 fits only when the reviewer actor (for, else rec) is authenticated and distinct from the subject owner; the synthetic actor uses MAKE's documented unix:host:uid:login identity shape.",
+    "MAKE's Returns Console obtains the reviewer from review_requests.auth.session and binds it into preview/apply; pipeline.review itself only checks that its reviewer string is nonempty. The documented principal is a local unix:host:uid:login account; shared OS accounts share its trust boundary.",
+    "This focused nature probe does not apply Stream 706/709 admission guards; the composed Digest\u2192Join fixture models the recorder's c12 log-write and record-for grants.",
+    "accept/rework/reject remain decision operands; none alone grants Join writes or factual truth.",
+    "The test checks that candidate names do not override their bit-defined nature."
+  ]
+}

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/digest_join_reader_composition_test.py", line 159, in <module>
+    assert all(x["accepted"] for x in (capture, digest_fact, digest_journal)), (
+AssertionError: ({'label': 'dispatch-return-arrives-c64', 'accepted': True, 'code': 0, 'reason': '', 'position': 11, 'c': 64, 'nature': {'F': 'world', 'S': 'sign', 'M': 'fact', 'O': 'self', 'R': 'in', 'D': 'into'}}, {'label': 'digest-manifest-hash-c2', 'accepted': True, 'code': 0, 'reason': '', 'position': 12, 'c': 2, 'nature': {'F': 'frame', 'S': 'sign', 'M': 'fact', 'O': 'self', 'R': 'is', 'D': 'into'}}, {'label': 'digest-world-journal-c66', 'accepted': False, 'code': 610, 'reason': 'records: turns a reported entry into an enacted one of the same relation and class', 'position': 13, 'c': None})

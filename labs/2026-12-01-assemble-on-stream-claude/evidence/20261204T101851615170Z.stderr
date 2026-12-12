@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/system_admission_guard_contract_test.py", line 211, in <module>
+    require(all(row["accepted"] for row in
+  File "<work>/experiments/assemble-map/traces/system_admission_guard_contract_test.py", line 33, in require
+    raise AssertionError(message)
+AssertionError: {'identity_after_admission_does_not_retroactively_validate': {'reader': {'admission': {'accepted': True, 'code': 0, 'reason': '', 'position': 9, 'coordinate': 8}, 'invite': {'accepted': True, 'code': 0, 'reason': '', 'position': 8, 'coordinate': 24}, 'approval': {'accepted': True, 'code': 0, 'reason': '', 'position': 5, 'coordinate': 2}, 'declarations': {}, 'publisher_log_write': {'accepted': True, 'code': 0, 'reason': '', 'position': 3, 'coordinate': 12}, 'operator_log_write': {'accepted': True, 'code': 0, 'reason': '', 'position': 6, 'coordinate': 12}, 'action_grant': {'accepted': True, 'code': 0, 'reason': '', 'position': 7, 'coordinate': 12}, 'late_rows_after_admission': {'declaration': {'accepted': False, 'code': 707, 'reason': 'this exceeds what the granter holds', 'position': 10, 'coordinate': None}}}, 'genero_guard': {'accepted': False, 'reason': 'exact-release-approval-missing'}}}

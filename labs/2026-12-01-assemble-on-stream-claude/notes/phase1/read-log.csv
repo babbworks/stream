@@ -1,0 +1,381 @@
+batch,path,words,read,why,state_changes,one_line
+A,.gitignore,6,full,,1,"Ignore rules for caches, .private and env files."
+A,README.md,321,full,,2,"Repository overview, boundaries and reading order."
+A,docs/CONTRACTS-LOGS-AND-VIEWS.md,760,full,,18,"Design agenda for contracts, log topologies, master record and View Pack; nothing adopted."
+A,docs/HANDOFF.md,229,full,,5,Next-agent handoff for the consolidation.
+A,docs/IMPORT-POLICY.md,621,full,,4,"Scope, exclusions, transformations and limits of the import."
+A,docs/STATE-AND-DECISIONS.md,580,full,,13,"Reconciled state table, authority rules and open owner decisions."
+A,docs/STREAM-APPLICABILITY-AND-READER.md,4833,full,,36,"Prior study applying Stream to Assemble, with Reader design and probe results; Stream observations not extracted."
+A,docs/STREAM-READER-PROBES.md,656,full,,8,Source and captured results of nine synthetic Stream r2 probes.
+A,docs/VALIDATION.md,220,full,,3,Initial validation and publication account.
+A,docs/VISION-AND-SERVICES.md,634,full,,12,Service responsibilities and end-to-end lifecycle account.
+A,docs/WORK-TRACKING.md,321,full,,8,Record conventions and next implementation sequence for the repository registers.
+A,provenance/imports.json,6482,skimmed,"360 uniform hash records (shape, counts and states checked by script; not each hash)",3,"Per-file import manifest of 360 files with source, revision, original and export hashes."
+A,provenance/sources.json,220,full,,2,Revision and selection basis for 13 source groups.
+A,provenance/unresolved-source-references.json,632,skimmed,105 uniform document/reference pairs; read first entries and per-document counts,1,105 references to source files not imported.
+A,reference/README.md,995,skimmed,"table read; 360-line file catalogue is a list of links, scanned not read line by line",1,Catalogue of the 13 source groups and their 360 imported files.
+A,reference/assessments/assemble-file-and-decision-index.md,5031,full,,69,"Numbered lifecycle index of layers, files, changes, decisions and handoffs (v1.0, 2026-11-21)."
+A,reference/assessments/assemble-file-and-decision-index.svg,1867,skimmed,"text elements extracted and read for header, first layers and footer; layer content duplicates the Markdown index, which was read in full",1,Diagram of the lifecycle index; same content as the Markdown index.
+A,reference/assessments/github-issue-exchange-map.md,4408,full,,18,"Draft map of GitHub issue exchange points, Workwarrior sync contract and relation policy."
+A,reference/assessments/sitesical-assemble-projection-crosswalk.md,24684,full,,56,"Working design for Sitesical projection of Assemble records, privacy, feeds, actions and source map (draft 1.04)."
+A,reference/assessments/sitesical-next-agent-handoff-2026-11-29.md,1391,full,,6,Handoff for Sitesical/Assemble work with gate status and privacy finding.
+A,reference/assessments/sitesical-state-assessment-2026-11-29.md,968,full,,3,"Dated assessment of Sitesical work, checkouts, privacy evidence and tracking."
+A,reference/assessments/stream-methods-and-sitesical-implications-2026-11-29.md,2936,full,,1,Comparison of Stream candidate methods and implications; mostly Stream observations.
+A,reference/assessments/work-map-reconciliation-proposal.md,1192,full,,3,Proposal to add Sitesical rows and reconcile pins in the WORK repository map.
+A,reference/assessments/workwarrior-service-core-tool-index.md,2454,full,,3,"Review draft mapping Workwarrior services to standalone tools, with host observations."
+A,tools/check_repository.py,349,full,,3,"Validator for hashes, JSON, links, registers and disclosure patterns."
+A,tracking/decisions.csv,132,full,,8,Decision register ADR-001 to ADR-008.
+A,tracking/index.csv,20,full,,2,Sheet-set index listing tasks and decisions CSVs.
+A,tracking/tasks.csv,142,full,,8,Task register ASM-001 to ASM-007.
+A,AGENTS.md,200,full,,7,Working rules for agents in the repository.
+B,reference/foundation/README.md,654,full,,8,"Overview of assemble-specs: bundle format, rebuild commands, naming and authority"
+B,reference/foundation/build/GENERAL-SPEC.md,12970,full,,65,"Generated 15-chapter general architecture, component accounts, terminology and entry catalogues"
+B,reference/foundation/build/GLOSSARY.md,3369,skimmed,"Generated glossary; first part read, remainder duplicates the Defined terminology section of GENERAL-SPEC.md which was read in full",0,
+B,reference/foundation/build/REFERENCE.md,1200,skimmed,"Generated component reference; first and last portions read, middle follows the same generated pattern",0,
+B,reference/foundation/build/SPATIAL-WORK-EXTENSION.md,938,full,,4,Design-only Spatial Work extension worked example
+B,reference/foundation/build/general.spec.json,25747,skimmed,"Machine-readable form of the general specification; same chapters, definitions and interfaces as GENERAL-SPEC.md and the bundles; shape inspected by key and section, interfaces list read in full",1,
+B,reference/foundation/collected/make.join/README.md,125,full,,0,Human pickup guide for the component bundle for make.join
+B,reference/foundation/collected/make.join/commands.json,39,full,,0,Command inventory for the component for make.join
+B,reference/foundation/collected/make.join/component.json,192,full,,0,Component identity and operating account for make.join
+B,reference/foundation/collected/make.join/evidence.json,64,full,,3,"Dated evidence, source commit and known gaps for make.join"
+B,reference/foundation/collected/make.join/interfaces.json,46,full,,0,Directed relationships and authority boundaries for make.join
+B,reference/foundation/collected/make.join/layout.json,83,full,,0,"Source, installed, configuration and state roles for make.join"
+B,reference/foundation/collected/make.join/reconstruction.json,82,full,,2,Describe-only setup and qualification limits for make.join
+B,reference/foundation/collected/make.join/terms.json,434,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for make.join"
+B,reference/foundation/collected/make.news-researcher/README.md,126,full,,0,Human pickup guide for the component bundle for make.news-researcher
+B,reference/foundation/collected/make.news-researcher/commands.json,39,full,,0,Command inventory for the component for make.news-researcher
+B,reference/foundation/collected/make.news-researcher/component.json,176,full,,0,Component identity and operating account for make.news-researcher
+B,reference/foundation/collected/make.news-researcher/evidence.json,46,full,,0,"Dated evidence, source commit and known gaps for make.news-researcher"
+B,reference/foundation/collected/make.news-researcher/interfaces.json,47,full,,0,Directed relationships and authority boundaries for make.news-researcher
+B,reference/foundation/collected/make.news-researcher/layout.json,83,full,,0,"Source, installed, configuration and state roles for make.news-researcher"
+B,reference/foundation/collected/make.news-researcher/reconstruction.json,82,full,,0,Describe-only setup and qualification limits for make.news-researcher
+B,reference/foundation/collected/make.news-researcher/terms.json,293,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for make.news-researcher"
+B,reference/foundation/collected/make.regional-news/README.md,129,full,,0,Human pickup guide for the component bundle for make.regional-news
+B,reference/foundation/collected/make.regional-news/commands.json,65,full,,0,Command inventory for the component for make.regional-news
+B,reference/foundation/collected/make.regional-news/component.json,171,full,,0,Component identity and operating account for make.regional-news
+B,reference/foundation/collected/make.regional-news/evidence.json,46,full,,0,"Dated evidence, source commit and known gaps for make.regional-news"
+B,reference/foundation/collected/make.regional-news/interfaces.json,13,full,,0,Directed relationships and authority boundaries for make.regional-news
+B,reference/foundation/collected/make.regional-news/layout.json,52,full,,0,"Source, installed, configuration and state roles for make.regional-news"
+B,reference/foundation/collected/make.regional-news/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for make.regional-news
+B,reference/foundation/collected/make.regional-news/terms.json,316,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for make.regional-news"
+B,reference/foundation/collected/make.sector-research/README.md,126,full,,0,Human pickup guide for the component bundle for make.sector-research
+B,reference/foundation/collected/make.sector-research/commands.json,13,full,,0,Command inventory for the component for make.sector-research
+B,reference/foundation/collected/make.sector-research/component.json,156,full,,1,Component identity and operating account for make.sector-research
+B,reference/foundation/collected/make.sector-research/evidence.json,45,full,,0,"Dated evidence, source commit and known gaps for make.sector-research"
+B,reference/foundation/collected/make.sector-research/interfaces.json,13,full,,0,Directed relationships and authority boundaries for make.sector-research
+B,reference/foundation/collected/make.sector-research/layout.json,52,full,,0,"Source, installed, configuration and state roles for make.sector-research"
+B,reference/foundation/collected/make.sector-research/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for make.sector-research
+B,reference/foundation/collected/make.sector-research/terms.json,13,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for make.sector-research"
+B,reference/foundation/collected/work/README.md,123,full,,0,Human pickup guide for the component bundle for work
+B,reference/foundation/collected/work/commands.json,13,full,,0,Command inventory for the component for work
+B,reference/foundation/collected/work/component.json,162,full,,0,Component identity and operating account for work
+B,reference/foundation/collected/work/evidence.json,46,full,,0,"Dated evidence, source commit and known gaps for work"
+B,reference/foundation/collected/work/interfaces.json,80,full,,2,Directed relationships and authority boundaries for work
+B,reference/foundation/collected/work/layout.json,52,full,,0,"Source, installed, configuration and state roles for work"
+B,reference/foundation/collected/work/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for work
+B,reference/foundation/collected/work/terms.json,207,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for work"
+B,reference/foundation/components/assemble-extension/README.md,67,full,,0,Human pickup guide for the component bundle for assemble-extension
+B,reference/foundation/components/assemble-extension/commands.json,13,full,,0,Command inventory for the component for assemble-extension
+B,reference/foundation/components/assemble-extension/component.json,1285,full,,1,Component identity and operating account for assemble-extension
+B,reference/foundation/components/assemble-extension/evidence.json,41,full,,0,"Dated evidence, source commit and known gaps for assemble-extension"
+B,reference/foundation/components/assemble-extension/interfaces.json,541,full,,0,Directed relationships and authority boundaries for assemble-extension
+B,reference/foundation/components/assemble-extension/layout.json,22,full,,0,"Source, installed, configuration and state roles for assemble-extension"
+B,reference/foundation/components/assemble-extension/reconstruction.json,36,full,,0,Describe-only setup and qualification limits for assemble-extension
+B,reference/foundation/components/assemble-extension/terms.json,185,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for assemble-extension"
+B,reference/foundation/components/assemble/README.md,131,full,,0,Human pickup guide for the component bundle for assemble
+B,reference/foundation/components/assemble/commands.json,13,full,,0,Command inventory for the component for assemble
+B,reference/foundation/components/assemble/component.json,3979,skimmed,architecture_chapters duplicate the 15 chapters of GENERAL-SPEC.md which was read in full; keys and metadata inspected,0,Component identity and operating account for assemble
+B,reference/foundation/components/assemble/evidence.json,45,full,,0,"Dated evidence, source commit and known gaps for assemble"
+B,reference/foundation/components/assemble/interfaces.json,13,full,,0,Directed relationships and authority boundaries for assemble
+B,reference/foundation/components/assemble/layout.json,42,full,,0,"Source, installed, configuration and state roles for assemble"
+B,reference/foundation/components/assemble/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for assemble
+B,reference/foundation/components/assemble/terms.json,507,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",2,"Definitions owned by the component, with adoption states for assemble"
+B,reference/foundation/components/explore/README.md,131,full,,0,Human pickup guide for the component bundle for explore
+B,reference/foundation/components/explore/commands.json,13,full,,0,Command inventory for the component for explore
+B,reference/foundation/components/explore/component.json,192,full,,0,Component identity and operating account for explore
+B,reference/foundation/components/explore/evidence.json,76,full,,0,"Dated evidence, source commit and known gaps for explore"
+B,reference/foundation/components/explore/interfaces.json,13,full,,0,Directed relationships and authority boundaries for explore
+B,reference/foundation/components/explore/layout.json,42,full,,0,"Source, installed, configuration and state roles for explore"
+B,reference/foundation/components/explore/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for explore
+B,reference/foundation/components/explore/terms.json,66,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for explore"
+B,reference/foundation/components/issues/README.md,129,full,,0,Human pickup guide for the component bundle for issues
+B,reference/foundation/components/issues/commands.json,13,full,,0,Command inventory for the component for issues
+B,reference/foundation/components/issues/component.json,156,full,,1,Component identity and operating account for issues
+B,reference/foundation/components/issues/evidence.json,58,full,,0,"Dated evidence, source commit and known gaps for issues"
+B,reference/foundation/components/issues/interfaces.json,13,full,,0,Directed relationships and authority boundaries for issues
+B,reference/foundation/components/issues/layout.json,42,full,,0,"Source, installed, configuration and state roles for issues"
+B,reference/foundation/components/issues/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for issues
+B,reference/foundation/components/issues/terms.json,45,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for issues"
+B,reference/foundation/components/records/README.md,132,full,,0,Human pickup guide for the component bundle for records
+B,reference/foundation/components/records/commands.json,13,full,,0,Command inventory for the component for records
+B,reference/foundation/components/records/component.json,173,full,,1,Component identity and operating account for records
+B,reference/foundation/components/records/evidence.json,58,full,,0,"Dated evidence, source commit and known gaps for records"
+B,reference/foundation/components/records/interfaces.json,43,full,,0,Directed relationships and authority boundaries for records
+B,reference/foundation/components/records/layout.json,42,full,,0,"Source, installed, configuration and state roles for records"
+B,reference/foundation/components/records/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for records
+B,reference/foundation/components/records/terms.json,55,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for records"
+B,reference/foundation/components/repos/README.md,129,full,,0,Human pickup guide for the component bundle for repos
+B,reference/foundation/components/repos/commands.json,13,full,,0,Command inventory for the component for repos
+B,reference/foundation/components/repos/component.json,159,full,,1,Component identity and operating account for repos
+B,reference/foundation/components/repos/evidence.json,58,full,,0,"Dated evidence, source commit and known gaps for repos"
+B,reference/foundation/components/repos/interfaces.json,13,full,,0,Directed relationships and authority boundaries for repos
+B,reference/foundation/components/repos/layout.json,42,full,,0,"Source, installed, configuration and state roles for repos"
+B,reference/foundation/components/repos/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for repos
+B,reference/foundation/components/repos/terms.json,45,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for repos"
+B,reference/foundation/docs/ASSEMBLE-EXTENSION-V1.md,906,full,,7,Extension v1 method and 15-touchpoint map
+B,reference/foundation/docs/COVERAGE.md,453,full,,6,Architecture coverage account dated 2026-11-09
+B,reference/foundation/docs/DECISIONS.md,264,full,,3,Owner decisions of 2026-11-09 carried into the foundation
+B,reference/foundation/docs/GENERAL-AND-PROFILES.md,332,full,,5,How the general baseline and organization profiles compose
+B,reference/foundation/docs/MAINTENANCE.md,396,full,,6,"How to update bundles, pins and qualification records"
+B,reference/foundation/docs/REVIEW-GUIDE.md,237,full,,2,Guide to reviewing the architecture and extension draft
+B,reference/foundation/docs/SELF-ASSEMBLY.md,290,full,,5,Self-assembly contract and three layers of truth
+B,reference/foundation/docs/STORY-BRIEF.md,2339,full,,13,Website narrative with system map and worked journey
+B,reference/foundation/extensions/spatial-work/README.md,70,full,,0,Human pickup guide for the component bundle for spatial-work
+B,reference/foundation/extensions/spatial-work/commands.json,13,full,,0,Command inventory for the component for spatial-work
+B,reference/foundation/extensions/spatial-work/component.json,139,full,,1,Component identity and operating account for spatial-work
+B,reference/foundation/extensions/spatial-work/evidence.json,41,full,,0,"Dated evidence, source commit and known gaps for spatial-work"
+B,reference/foundation/extensions/spatial-work/extension.json,1803,full,,8,Spatial Work extension manifest with 15 touchpoints and qualification scenarios
+B,reference/foundation/extensions/spatial-work/interfaces.json,13,full,,0,Directed relationships and authority boundaries for spatial-work
+B,reference/foundation/extensions/spatial-work/layout.json,22,full,,0,"Source, installed, configuration and state roles for spatial-work"
+B,reference/foundation/extensions/spatial-work/reconstruction.json,36,full,,0,Describe-only setup and qualification limits for spatial-work
+B,reference/foundation/extensions/spatial-work/terms.json,185,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for spatial-work"
+B,reference/foundation/schemas/extension.schema.json,233,full,,1,JSON schema for extension.json (assemble-extension/v1)
+B,reference/foundation/schemas/organization-profile.schema.json,91,full,,1,JSON schema for organization profile changes
+B,reference/foundation/schemas/resource.schema.json,209,full,,0,JSON schema for component resource files
+B,reference/foundation/specs/assemble/README.md,130,full,,0,Human pickup guide for the component bundle for assemble
+B,reference/foundation/specs/assemble/commands.json,40,full,,0,Command inventory for the component for assemble
+B,reference/foundation/specs/assemble/component.json,68,full,,0,Component identity and operating account for assemble
+B,reference/foundation/specs/assemble/evidence.json,45,full,,0,"Dated evidence, source commit and known gaps for assemble"
+B,reference/foundation/specs/assemble/interfaces.json,13,full,,0,Directed relationships and authority boundaries for assemble
+B,reference/foundation/specs/assemble/layout.json,42,full,,0,"Source, installed, configuration and state roles for assemble"
+B,reference/foundation/specs/assemble/reconstruction.json,74,full,,0,Describe-only setup and qualification limits for assemble
+B,reference/foundation/specs/assemble/terms.json,371,skimmed,"Definitions are the same entries shown in GLOSSARY/GENERAL-SPEC; read shape, adoption-state counts and first entry per file",0,"Definitions owned by the component, with adoption states for assemble"
+C1,reference/make-specs/specs/assemble/README.md,125,full,,1,make spec bundle README (component make)
+C1,reference/make-specs/specs/assemble/commands.json,39,full,,0,make spec command inventory (component make)
+C1,reference/make-specs/specs/assemble/component.json,195,full,,4,make spec component architecture account (component make)
+C1,reference/make-specs/specs/assemble/evidence.json,59,full,,2,make spec evidence review record (component make)
+C1,reference/make-specs/specs/assemble/interfaces.json,71,full,,2,make spec interface declarations (component make)
+C1,reference/make-specs/specs/assemble/layout.json,83,full,,0,make spec layout roles (component make)
+C1,reference/make-specs/specs/assemble/reconstruction.json,82,full,,1,make spec reconstruction recipe status (component make)
+C1,reference/make-specs/specs/assemble/services/dispatch/README.md,126,full,,0,dispatch spec bundle README (component make.dispatch)
+C1,reference/make-specs/specs/assemble/services/dispatch/commands.json,40,full,,0,dispatch spec command inventory (component make.dispatch)
+C1,reference/make-specs/specs/assemble/services/dispatch/component.json,180,full,,4,dispatch spec component architecture account (component make.dispatch)
+C1,reference/make-specs/specs/assemble/services/dispatch/evidence.json,46,full,,1,dispatch spec evidence review record (component make.dispatch)
+C1,reference/make-specs/specs/assemble/services/dispatch/interfaces.json,45,full,,0,dispatch spec interface declarations (component make.dispatch)
+C1,reference/make-specs/specs/assemble/services/dispatch/layout.json,52,full,,0,dispatch spec layout roles (component make.dispatch)
+C1,reference/make-specs/specs/assemble/services/dispatch/reconstruction.json,74,full,,0,dispatch spec reconstruction recipe status (component make.dispatch)
+C1,reference/make-specs/specs/assemble/services/dispatch/terms.json,285,full,,0,dispatch spec term definitions (component make.dispatch)
+C1,reference/make-specs/specs/assemble/services/preparation/README.md,125,full,,0,preparation spec bundle README (component make.preparation)
+C1,reference/make-specs/specs/assemble/services/preparation/commands.json,40,full,,0,preparation spec command inventory (component make.preparation)
+C1,reference/make-specs/specs/assemble/services/preparation/component.json,163,full,,6,preparation spec component architecture account (component make.preparation)
+C1,reference/make-specs/specs/assemble/services/preparation/evidence.json,46,full,,0,preparation spec evidence review record (component make.preparation)
+C1,reference/make-specs/specs/assemble/services/preparation/interfaces.json,46,full,,0,preparation spec interface declarations (component make.preparation)
+C1,reference/make-specs/specs/assemble/services/preparation/layout.json,52,full,,0,preparation spec layout roles (component make.preparation)
+C1,reference/make-specs/specs/assemble/services/preparation/reconstruction.json,74,full,,0,preparation spec reconstruction recipe status (component make.preparation)
+C1,reference/make-specs/specs/assemble/services/preparation/terms.json,293,full,,1,preparation spec term definitions (component make.preparation)
+C1,reference/make-specs/specs/assemble/services/review/README.md,129,full,,0,review spec bundle README (component make.review)
+C1,reference/make-specs/specs/assemble/services/review/commands.json,40,full,,0,review spec command inventory (component make.review)
+C1,reference/make-specs/specs/assemble/services/review/component.json,180,full,,4,review spec component architecture account (component make.review)
+C1,reference/make-specs/specs/assemble/services/review/evidence.json,46,full,,1,review spec evidence review record (component make.review)
+C1,reference/make-specs/specs/assemble/services/review/interfaces.json,51,full,,2,review spec interface declarations (component make.review)
+C1,reference/make-specs/specs/assemble/services/review/layout.json,52,full,,0,review spec layout roles (component make.review)
+C1,reference/make-specs/specs/assemble/services/review/reconstruction.json,74,full,,0,review spec reconstruction recipe status (component make.review)
+C1,reference/make-specs/specs/assemble/services/review/terms.json,223,full,,0,review spec term definitions (component make.review)
+C1,reference/make-specs/specs/assemble/terms.json,226,full,,1,make spec term definitions (component make)
+C1,reference/make/README.md,907,full,,10,"MAKE (Assembly System) README: front door, changes, handoff/handback, service interface, request interfaces"
+C1,reference/make/docs/agent-references/basics-make-handoff.md,676,full,,1,agent procedure for carrying a Tasktivity BASICS selection into MAKE
+C1,reference/make/docs/agent-references/issue-package-editing.md,245,full,,2,agent procedure for editorial adjustment of an issue-package item
+C1,reference/make/docs/agent-references/question-refinement.md,346,full,,3,agent procedure for refining a native question as a linked candidate
+C1,reference/make/docs/api.md,332,full,,2,assembly api: versioned make-api/v1 read and Desk action contract
+C1,reference/make/docs/architecture/activity-observation-contract.md,3010,full,,11,"design draft for run activity observation, event envelope and implementation checkpoints"
+C1,reference/make/docs/architecture/scan-purpose-contract-preview.md,2876,full,,3,"scan purpose contract (topics, materiality, geography, baked prompt) for two regional desks"
+C1,reference/make/docs/backlog/27-tracker/README.md,778,full,,5,"tracker rules, status words, themes and session start/finish procedure"
+C1,reference/make/docs/backlog/27-tracker/artifacts.csv,603,full,,4,"register of branches, installs, proposals, data assets and backups"
+C1,reference/make/docs/backlog/27-tracker/decisions.csv,924,full,,8,31 owner decisions with recommendations and answers
+C1,reference/make/docs/backlog/27-tracker/index.csv,83,full,,1,sheet-set index of the tracker CSVs
+C1,reference/make/docs/backlog/27-tracker/items.csv,7852,skimmed,"tool output truncated; text of X-35 tail, X-36 and X-38 start not displayed, rest read",38,"121 work items with status, owner, dependencies and next step"
+C1,reference/make/docs/backlog/27-tracker/log.csv,3603,skimmed,second half read with each long row cut at 600 characters,24,append-only dated work log (100 rows)
+C1,reference/make/docs/backlog/README.md,147,full,,1,note that the tracker is a snapshot copy of the machine-flows source
+C1,reference/make/docs/bay-event-log.md,1814,full,,12,shared Bay append-only event journal and issue-package contract
+C1,reference/make/docs/bay-grouping-guidance.md,531,full,,2,how to group Joins into a regional issue Bay
+C1,reference/make/docs/design.md,272,full,,5,"v0 design notes: creation action, record statuses, overlap with machine-flows"
+C1,reference/make/docs/dispatch-console.md,820,full,,8,"Dispatch console workflow, enrollment, review codes and recovery"
+C1,reference/make/docs/doctor.md,213,full,,2,assembly doctor read-only health check
+C1,reference/make/docs/gaps.md,540,full,,3,"gap register types, commands and rules"
+C1,reference/make/docs/glossary.md,1584,full,,15,pipeline glossary and one-page diagram
+C1,reference/make/docs/handoff-2026-11-12.md,1199,full,,3,"session handoff: data state, what was built, checks and next steps"
+C1,reference/make/docs/handoff-v0.md,532,full,,3,"handoff to and handback from machine-flows, version 0"
+C1,reference/make/docs/issue-item-review-contract.md,865,full,,5,issue item include/exclude/defer and editorial adjustment contract
+C1,reference/make/docs/ledger.md,730,full,,4,"performance ledger tables, commands and budget proposal rule"
+C1,reference/make/docs/local-pipeline.md,1534,full,,10,questions to Dispatch to digest to Join pipeline and strict execution contract
+C1,reference/make/docs/narrative-artifact-contract-draft.md,1628,full,,3,narrative artifact contract draft and Bay record boundaries
+C1,reference/make/docs/native-question-requests.md,716,full,,4,"native question request interface, receipts and recovery"
+C1,reference/make/docs/operator-export.md,581,full,,4,service export projections and artifact indexes for Operator
+C1,reference/make/docs/operator-preparation.md,575,full,,4,Operator preparation request interface and browser workflow
+C1,reference/make/docs/operator-review.md,675,full,,5,account-bound question and bundle review protocol
+C1,reference/make/docs/preparation-bundles.md,1740,full,,12,"Preparation Bundles records, review, library and finalization"
+C1,reference/make/docs/question-adjustment-context.md,687,full,,3,append-only question adjustment context journal
+C1,reference/make/docs/question-bank-hygiene.md,494,full,,2,read-only question-bank hygiene report
+C1,reference/make/docs/regional-routing.md,730,full,,11,"regional news routing, execution approval and return procedure"
+C1,reference/make/docs/research-dissolution.json,1590,skimmed,"156-entry hash list; read the header, owner counts and verification summary, not each entry",1,list of 156 file transfers from na-research with sha256 and a verification summary
+C1,reference/make/docs/returns-console.md,747,full,,3,returned work intake and digest review console contract
+C1,reference/make/docs/service-interface.md,803,full,,1,make-service/v1 JSON read interface and export
+C2,reference/make/docs/stage-commands.md,1252,full,,20,"Terminal stage commands, decision basis, backpressure, typed access failures"
+C2,reference/make/docs/state.md,174,full,,0,assembly state read-only snapshot envelope
+C2,reference/make/docs/store.md,1275,full,,15,"intel store commands, promote, rollback, cutover, restore"
+C2,reference/make/docs/superpowers/plans/2026-10-27-assembly-system-v0.md,1506,full,,6,"Assembly System v0 implementation plan (kinds, ids, create, handoff, handback)"
+C2,reference/make/docs/superpowers/plans/2026-10-27-dispatch-briefing-and-plan-1.md,9062,full,,60,"Dispatch briefing, decision register D1-D36 and Plan 1 (treat, resolve, plan)"
+C2,reference/make/docs/superpowers/specs/scan-batches/README.md,1185,full,,2,"Scan-improvement batch index, dependencies, owner decisions"
+C2,reference/make/docs/superpowers/specs/scan-batches/batch-0-shared-foundation.md,3821,full,,13,"Batch 0 spec: ids, provenance fields, flags, controls, privacy masks"
+C2,reference/make/docs/superpowers/specs/scan-batches/batch-1-identity-and-place.md,1298,full,,4,"Batch 1 spec: matching, story clusters, geocoding, entity matching"
+C2,reference/make/docs/superpowers/specs/scan-batches/batch-2-inputs.md,911,full,,4,"Batch 2 spec: archive fallback, primary lookups, official feeds"
+C2,reference/make/docs/superpowers/specs/scan-batches/batch-3-judgment-and-memory.md,1022,full,,5,"Batch 3 spec: fact log, reliability, follow-up watch, decisions, dashboard"
+C2,reference/make/docs/superpowers/specs/scan-batches/batch-4-cost-and-safety.md,659,full,,2,Batch 4 spec: cost metering and replay tests
+C2,reference/make/docs/superpowers/specs/scan-batches/batch-5-outputs.md,1065,full,,3,Batch 5 spec: weekly roll-up and publish-boundary privacy mask
+C2,reference/make/docs/superpowers/specs/scan-batches/batch-tier1-review.md,796,full,,2,Tier 1 review spec: judgment queue and mechanical repair
+C2,reference/make/docs/trace.md,253,full,,0,assembly trace read-only lineage lookup
+C2,reference/make/docs/work-system/README.md,738,full,,3,Work/Assembly preparation index and status
+C2,reference/make/docs/work-system/abc123-contract-architecture.md,4954,full,,19,ABC123 versioned organizational contracts concept proposal
+C2,reference/make/docs/work-system/company-cli-and-workspace-proposal.md,2337,full,,10,Company CLI and asynchronous workspace proposal
+C2,reference/make/docs/work-system/index.csv,36,full,,1,Sheet-set index of the two role CSVs
+C2,reference/make/docs/work-system/original-role-matrix.csv,1413,skimmed,"66 near-identical role rows; read header and sample rows, shape confirmed",1,"66 frozen role rows across GitHub, Linear, private documentation"
+C2,reference/make/docs/work-system/reference/manifest.json,86,full,,1,Reference manifest with counts and hashes
+C2,reference/make/docs/work-system/reference/three-surface-responsibility-matrix-v1.md,2079,skimmed,read fully for roles; wording of cells not individually analysed,1,Original 66-role responsibility tables (frozen)
+C2,reference/make/docs/work-system/role-coverage.csv,1080,skimmed,"66 rows, all status unmapped with the same note; checked shape and status counts",1,"66-row coverage crosswalk, all unmapped"
+C2,reference/make/docs/work-system/work-and-assembly-options.md,6550,full,,12,Work and Assembly independent versus integrated options analysis
+C2,reference/make/kinds/bay.json,146,full,,2,Kind definition for bay records
+C2,reference/make/kinds/bundle_request.json,141,full,,1,Kind definition for bundle_request records
+C2,reference/make/kinds/dataset.json,95,full,,1,Kind definition for dataset records
+C2,reference/make/kinds/digest.json,65,full,,1,Kind definition for digest records
+C2,reference/make/kinds/dispatch.json,65,full,,1,Kind definition for dispatch records
+C2,reference/make/kinds/goal.json,111,full,,1,Kind definition for goal records
+C2,reference/make/kinds/join.json,57,full,,1,Kind definition for join records
+C2,reference/make/kinds/preparation_bundle.json,116,full,,2,Kind definition for preparation_bundle records
+C2,reference/make/kinds/question.json,809,full,,5,Kind definition for question records
+C2,reference/make/kinds/repo.json,110,full,,1,Kind definition for repo records
+C2,reference/make/kinds/service.json,111,full,,1,Kind definition for service records
+C2,reference/make/kinds/unit.json,189,full,,1,Kind definition for unit records
+C2,reference/make/services/README.md,242,full,,4,MAKE services overview and Operations adapter boundary
+D1,reference/work/README.md,460,full,,10,"Index of the WORK reference: ownership of Tasktivity, Operations, BASICS, export tools and pointers to handoffs."
+D1,reference/work/docs/abc-contracts-and-cmr-proposal.md,537,full,,8,"Owner-directed design for ABC contracts, contract modification requests and question-bank ownership."
+D1,reference/work/docs/agent-pickup.md,697,full,,9,"Pickup guide for agents: reading order, Autos replica restore, approval rules and BASICS pointers."
+D1,reference/work/docs/agent-references/basics-make-handoff.md,768,full,,5,Agent guidance for carrying a Tasktivity BASICS selection hash into MAKE preparation and Dispatch.
+D1,reference/work/docs/agent-references/basics-work-selection.md,1541,full,,6,Agent guidance on selecting and applying BASICS modes with assessment records and task.revise commands.
+D1,reference/work/docs/assemble-architecture-freeflow-v2.md,1535,full,,21,Vertical architecture map with Mermaid diagram and status key for Assemble services and gates.
+D1,reference/work/docs/assemble-architecture.proposed.json,517,full,,7,"Machine-readable proposed component ownership, stages and implemented increments (LEGACY-388)."
+D1,reference/work/docs/assemble-generative-model-design-pass.md,2395,full,,11,"Design proposal for a typed relationship, rule, constraint and authority model of a company."
+D1,reference/work/docs/assemble-generative-model-worked-example.md,1075,full,,6,Worked contract-to-publication example and comparison of four candidate primitive sets.
+D1,reference/work/docs/assemble-information-factory.md,1890,full,,8,Proposal to consolidate research tooling into MAKE and retire na-research in staged steps.
+D1,reference/work/docs/assemble-next-agent-handoff-2026-11-22.md,1117,full,,5,"Dated handoff: local branch heads, next bounded slice, decisions and boundaries."
+D1,reference/work/docs/assemble-stream-generative-design-synthesis-2026-11-29.md,1464,full,,2,Synthesis of the Assemble on STREAM design thread with open questions.
+D1,reference/work/docs/assemble-stream-question-first-foundation.md,1128,full,,6,"Design hypothesis that a company is an evolving set of answers to questions, seeded by Packs."
+D1,reference/work/docs/assemble-stream-source-register.csv,645,full,,1,Register of 22 standards and research sources informing the Assemble and STREAM design.
+D1,reference/work/docs/assemble-system-diagram.svg,2400,skimmed,SVG markup; read all text labels but not the drawing geometry,1,SVG rendering of the total system architecture (text content extracted).
+D1,reference/work/docs/autos-setup-flow-proposal.md,1192,full,,5,"Proposal for a guided Autos setup flow with profiles, plan hash and one-approval goal."
+D1,reference/work/docs/basics-work-selection.md,877,full,,4,Contract for BASICS selection and assessment references on Tasktivity tasks.
+D1,reference/work/docs/bay-package-history-and-telemetry-proposal.md,978,full,,9,"MAKE Bay event journal, issue package lineage and operation timing status and proposals."
+D1,reference/work/docs/current-handoff.md,5285,full,,19,"Long dated checkpoint log of local commits, qualification runs, public export and history scans."
+D1,reference/work/docs/dependencies.csv,187,full,,2,Table of service-to-service contracts with five proposed GAP rows.
+D1,reference/work/docs/make-artifact-lifecycle-map.md,1225,full,,19,"Map of MAKE lifecycle stages to source-of-truth artifacts, narratives and authority limits."
+D1,reference/work/docs/make-bay-isolated-edition-qualification.md,374,full,,1,Scratch qualification note for isolated Bay staging and edition build.
+D1,reference/work/docs/make-shared-bay-hash-binding-defect.md,711,full,,1,Defect report and resolution for the shared-Bay proposal-hash check.
+D1,reference/work/docs/make-stream-event-map.md,1164,full,,7,"Map of MAKE fetch and harness observation surfaces, timing meaning and sequence."
+D1,reference/work/docs/module-ownership.json,1418,skimmed,"long path-to-owner list; parsed counts by owner and role, not every entry",1,Manifest assigning each MAKE-family module and test to an owning service.
+D1,reference/work/docs/na-research-retirement.md,131,full,,4,"Short statement dissolving the na-research repository into MAKE, Publish and service-data."
+D1,reference/work/docs/operations-history-map.csv,171,skimmed,31-row commit hash map; read header and first rows only,1,Per-commit map from source to filtered history for the Operations transfer (31 rows).
+D1,reference/work/docs/operations-service-adoption.md,430,full,,4,Adoption path and limits for WORK-owned Operations service after transfer.
+D1,reference/work/docs/operations-source-pause-resume.md,247,full,,1,"Operations projection of activity start, pause, resume and finish boundaries."
+D1,reference/work/docs/operations-source-transfer-plan.md,838,full,,1,Plan for history-preserving transfer of Operations source from Workwarrior to WORK.
+D1,reference/work/docs/operations-transfer-receipt.md,537,full,,1,"Receipt of the Operations transfer with commits, hashes and qualification."
+D1,reference/work/docs/operations-v1.md,1097,full,,11,"Operations service v1 actions, lifecycle, outbox, observation, ingest and lens contract."
+D1,reference/work/docs/public-history-scan.md,289,full,,2,Description of the reachable-history private-marker scanner.
+D1,reference/work/docs/public-source-export.md,366,full,,2,Description of the exact-commit source archive builder with marker scan.
+D1,reference/work/docs/question-bank-ownership-proposal.md,785,full,,5,"Proposal for owner-controlled question banks, grants and refinement receipts."
+D1,reference/work/docs/question-refinement-guidance-proposal.md,534,full,,4,Proposed versioned guidance record and agent procedure for question refinement.
+D1,reference/work/docs/question-review-queue-proposal.md,684,full,,4,"Proposed high-volume review queue read model, single and batch decisions."
+D1,reference/work/docs/reference/provenance.json,36,full,,1,Provenance hashes of the preserved work-system snapshot files.
+D1,reference/work/docs/reference/work-system/README.md,720,full,,2,Index of the preserved Work and Assembly design sources and role references.
+D1,reference/work/docs/reference/work-system/abc123-contract-architecture.md,4954,full,,13,"ABC123 concept: versioned organisational contracts, adoption, invocation, receipts and versioning."
+D1,reference/work/docs/reference/work-system/company-cli-and-workspace-proposal.md,2273,full,,7,"Proposal for company CLI, file-backed workspace, autosave and sync effects."
+D1,reference/work/docs/reference/work-system/index.csv,36,full,,1,Two-row index of the role matrix sheet set.
+D1,reference/work/docs/reference/work-system/original-role-matrix.csv,1413,skimmed,"66-row CSV duplicating the matrix markdown (read in full); read header, first rows and structure only",2,"Frozen 66-row role matrix across GitHub, Linear and private documentation."
+D1,reference/work/docs/reference/work-system/reference/manifest.json,86,full,,1,Integrity manifest with role counts and hashes for the frozen role reference.
+D1,reference/work/docs/reference/work-system/reference/three-surface-responsibility-matrix-v1.md,2042,full,,8,Original six tables of 66 responsibilities across three surfaces.
+D1,reference/work/docs/reference/work-system/role-coverage.csv,1080,skimmed,"66 rows all unmapped with identical note; read header, first rows and parsed value counts",1,"Coverage crosswalk for the 66 roles, all unmapped."
+D1,reference/work/docs/reference/work-system/work-and-assembly-options.md,6562,full,,10,Analysis of Work and Assembly as independent or integrated products with contracts and failure cases.
+D1,reference/work/docs/regional-news-handover.md,230,full,,1,"Handover of regional-news, News Researcher and Join ownership to MAKE."
+D1,reference/work/docs/repositories.md,392,full,,2,Table of component repository ownership and boundaries.
+D1,reference/work/docs/research-file-map.json,18527,skimmed,"230 KB list of 619 file classification entries; parsed structure, counts and first entry, not every entry",2,Classification of 619 na-research files with proposed owners and actions.
+D2,reference/work/docs/service-boundaries.md,1306,full,,17,"Recommended service boundaries, ownership and legacy research retirement plan"
+D2,reference/work/docs/service-hierarchy.json,208,full,,3,JSON listing of top-level services and MAKE microservices with providers
+D2,reference/work/docs/sync-policy.md,403,full,,7,"Source sync, checkpoint and private-data snapshot policy with tracking authority note"
+D2,reference/work/docs/tasktivity-operations-contract.md,2567,full,,25,"Tasktivity and Operations boundary contract: statuses, provenance, handoffs, CLI, checkpoints"
+D2,reference/work/docs/tasktivity-operations-gap-map.md,36760,full,,83,Dated gap map and long log of continuation checkpoints plus open owner-question table
+D2,reference/work/registers/company-layer-gaps/company-layer-gaps.csv,629,full,,13,Five-row register of company-layer gaps with owner questions and acceptance
+D2,reference/work/registers/company-layer-gaps/index.csv,30,full,,4,Index of the company-layer gap sheet set
+D2,reference/work/tasks/2026-11-19-initial-make-and-work-items.md,1332,full,,17,Initial seven MAKE and WORK task intake descriptions
+D2,reference/work/tasks/cards/TASK-OPS-002.md,459,full,,9,"Task card for exposing Operations as an independent command, marked complete"
+E,reference/abc/README.md,790,full,,8,"ABC overview: local company architecture and drafting tool, commands, workspace setup, plan/apply flow."
+E,reference/abc/docs/agent-protocol.md,680,full,,16,"Agent protocol for ABC operations, plan protocol, historical 0.1 notes and 0.3 additions."
+E,reference/abc/docs/architecture.md,970,full,,8,"Foundation decisions: storage authority, identity, plans, history, local authority."
+E,reference/abc/docs/development-sequence.md,207,full,,0,Four-step development sequence and acceptance for ABC123.
+E,reference/abc/docs/implementation-status.md,590,full,,3,Table of implemented ABC 0.3 capabilities and what is still outside.
+E,reference/abc/docs/operational-providers.md,823,full,,9,"ABC with MAKE and scoped Workwarrior: connections, work request, delivery, recovery, lenses."
+E,reference/abc/docs/operational-roadmap.md,915,full,,8,"Dependency matrix of services with owner, status and execution order."
+E,reference/abc/docs/operator-exchange.md,270,full,,2,ABC export manifest and receive-plan exchange between hosts.
+E,reference/abc/docs/preparation-and-lifecycle.md,1199,full,,13,"Preparation, commentary, recipes, mandates, decisions, reports, routes and browser boundary."
+E,reference/abc/specs/assemble/README.md,127,full,,1,ABC spec bundle readme (same text as autos and publish bundles).
+E,reference/abc/specs/assemble/commands.json,39,full,,0,ABC command inventory stub (one invocation).
+E,reference/abc/specs/assemble/component.json,191,full,,0,"ABC component spec: purpose, responsibility, authority boundaries."
+E,reference/abc/specs/assemble/evidence.json,46,full,,1,ABC spec evidence review record.
+E,reference/abc/specs/assemble/interfaces.json,70,full,,1,"ABC interfaces: prepares-work to MAKE, export read model."
+E,reference/abc/specs/assemble/layout.json,83,full,,0,ABC file layout roles and paths.
+E,reference/abc/specs/assemble/reconstruction.json,82,full,,1,ABC describe-only reconstruction recipe via Autos.
+E,reference/abc/specs/assemble/terms.json,272,full,,4,"ABC term definitions (native identity, mandate, supersession and others)."
+E,reference/autos-current/README.md,991,skimmed,read as a diff against autos/README.md (two paragraphs differ); rest identical,1,"Current Autos README; differs from autos copy in two paragraphs (organs list, tracking authority)."
+E,reference/autos-current/docs/dispatch-transfer.md,827,skimmed,byte-identical to autos copy (cmp),0,Copy of autos/docs/dispatch-transfer.md.
+E,reference/autos-current/docs/distributed-scan-boundary.md,889,skimmed,byte-identical to autos copy (cmp),0,Copy of autos/docs/distributed-scan-boundary.md.
+E,reference/autos-current/docs/organ-contract.md,351,skimmed,byte-identical to autos copy (cmp),0,Copy of autos/docs/organ-contract.md.
+E,reference/autos/README.md,939,full,,7,"Autos README: install plans, Muse pickup, checkpoint, dispatch."
+E,reference/autos/docs/dispatch-transfer.md,827,full,,8,Operator path for sending and receiving distributed Dispatch assignments.
+E,reference/autos/docs/distributed-scan-boundary.md,889,full,,8,Rules for parallel scans and worker return branches with one native writer.
+E,reference/autos/docs/operator-exchange.md,509,full,,5,"Autos exchange report/refresh, records export, launcher preservation, technical checks."
+E,reference/autos/docs/organ-contract.md,351,full,,3,Organ ownership table and installation contract.
+E,reference/autos/specs/assemble/README.md,127,full,,1,Autos spec bundle readme (title and purpose lines differ from abc copy).
+E,reference/autos/specs/assemble/commands.json,39,full,,0,Autos command inventory stub.
+E,reference/autos/specs/assemble/component.json,173,full,,1,Autos component spec.
+E,reference/autos/specs/assemble/evidence.json,46,full,,1,Autos spec evidence review record.
+E,reference/autos/specs/assemble/interfaces.json,49,full,,0,Autos installs-code interface to Mach.
+E,reference/autos/specs/assemble/layout.json,62,full,,0,Autos file layout roles and paths.
+E,reference/autos/specs/assemble/reconstruction.json,80,full,,1,Autos describe-only reconstruction recipe.
+E,reference/autos/specs/assemble/terms.json,218,full,,0,"Autos term definitions (provenance, installation receipt, idempotent replay)."
+E,reference/machine-plans/files/inbox/prompts/20261119-assemble-autos-and-universal-make.md,1005,full,,5,"Mach task handoff: repair Autos, record WORK gaps, prepare scrubbed MAKE export."
+E,reference/machine-plans/plans/27-make-scale-up-and-intel-store.md,4767,full,,21,"MAKE scale-up backlog (batches A to D), phases, Layer 1 status, open data work."
+E,reference/machine-plans/plans/28-make-dispatch-and-scanning-specs.md,4422,full,,40,"Specs S1 to S11 for gaps, sweeps, templates, ledgers, budgets, cache, coverage, lifecycle."
+E,reference/machine-plans/plans/29-store-promote-design.md,4600,full,,27,"Design and rehearsal record for store promote, rollback, cutover."
+E,reference/machine-plans/plans/30-analysis-levels.md,603,full,,5,"Four analysis levels (stated, derived, inferred, question) and build order."
+E,reference/publish/README.md,508,full,,5,Publish repo overview: Desk edition build and preview commands.
+E,reference/publish/docs/desk-edition-v1.md,524,full,,6,desk-edition/v1 draft-only contract and public projection rules.
+E,reference/publish/docs/extraction.md,105,full,,1,Provenance of the extracted Issue One baseline.
+E,reference/publish/docs/verification.md,442,full,,3,"Desk foundation verification record, 2026-11-05."
+E,reference/publish/specs/assemble/README.md,127,skimmed,read as a diff against autos spec README (title and purpose lines differ),1,Publish spec bundle readme.
+E,reference/publish/specs/assemble/commands.json,39,full,,0,Publish command inventory stub.
+E,reference/publish/specs/assemble/component.json,172,full,,1,Publish component spec.
+E,reference/publish/specs/assemble/evidence.json,46,full,,1,Publish spec evidence review record.
+E,reference/publish/specs/assemble/interfaces.json,13,full,,0,Publish interfaces (empty list).
+E,reference/publish/specs/assemble/layout.json,62,full,,0,Publish file layout roles and paths.
+E,reference/publish/specs/assemble/reconstruction.json,82,full,,1,Publish describe-only reconstruction recipe.
+E,reference/publish/specs/assemble/terms.json,220,full,,3,"Publish term definitions (publication, release, correction and others)."
+E,reference/sitesical-boundary/docs/assemble-projection-lineage.md,578,full,,5,Design note: Goal to publication lineage and projection rules.
+E,reference/sitesical-boundary/docs/design-assemble-profile-groups.md,540,full,,2,Design note: stage and type navigation profiles.
+E,reference/sitesical-boundary/docs/design-zako-projection.md,992,full,,4,Design note: ZAKO records as a Sitesical projection source.
+E,reference/work-drafts/docs/assemble-system-copy/01-assemble-system-overview.md,485,full,,5,Draft narrative overview of Assemble and its main flow.
+E,reference/work-drafts/docs/assemble-system-copy/02-work-tasktivity-operations.md,497,full,,16,Draft narrative on MAKE versus Join records and WORK/Tasktivity/Operations.
+E,reference/work-drafts/docs/assemble-system-copy/README.md,124,full,,2,Index of the narrative copy archive.
+E,reference/workwarrior/docs/guides/architecture.md,215,full,,2,"Workwarrior mode split, instance registry and unlock."
+E,reference/workwarrior/docs/guides/services/service-development.md,235,full,,1,How to create and register Workwarrior services.
+E,reference/workwarrior/docs/guides/services/services.md,491,full,,8,Workwarrior service registry and issue-sync engines.
+E,reference/workwarrior/docs/overviews/cross-cutting/sync-engine/overview.md,493,full,,6,"GitHub two-way sync engine map, cycle, state files, fixes, error categories."
+E,reference/workwarrior/docs/overviews/services/groups/groups.md,288,full,,1,Profile groups service and data store.
+E,reference/workwarrior/docs/overviews/services/models/models.md,336,full,,1,LLM provider and model registry service.
+E,reference/workwarrior/docs/overviews/services/questions.md,298,full,,2,Question template service and handlers.

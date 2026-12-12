@@ -1,0 +1,120 @@
+{
+  "experiment": "join-promotion-genesis-001",
+  "rows": [
+    {
+      "label": "delegate-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 2,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "delegate-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 3,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "store-recorder",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 4,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "adapter-records-for-store",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 5,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "scoped-promotion-grant",
+      "accepted": true,
+      "code": 0,
+      "reason": "",
+      "position": 6,
+      "c": 12,
+      "nature": {
+        "F": "frame",
+        "S": "sign",
+        "M": "fact",
+        "O": "other",
+        "R": 2,
+        "D": 0
+      }
+    },
+    {
+      "label": "prior-standing",
+      "accepted": false,
+      "code": 403,
+      "reason": "principal:genero-adapter is not known to this log",
+      "position": 7,
+      "c": null
+    },
+    {
+      "label": "join-membership",
+      "accepted": false,
+      "code": 403,
+      "reason": "principal:genero-adapter is not known to this log",
+      "position": 8,
+      "c": null
+    },
+    {
+      "label": "supersede-standing",
+      "accepted": false,
+      "code": 403,
+      "reason": "principal:genero-adapter is not known to this log",
+      "position": 9,
+      "c": null
+    }
+  ],
+  "all_records_accepted": false,
+  "header_natures": {
+    "12": {
+      "F": "frame",
+      "S": "sign",
+      "M": "fact",
+      "O": "other",
+      "R": 2,
+      "D": 0
+    }
+  }
+}

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<work>/experiments/assemble-map/traces/plan_bound_promotion_recovery_test.py", line 206, in <module>
+    assert c13["accepted"] and c13["c"] == 13, c13
+                               ^^^^^^^^^^^^^^
+AssertionError: {'accepted': True, 'code': 0, 'reason': '', 'position': 16, 'c': 5, 'nature': {'F': 'frame', 'S': 'sign', 'M': 'fact', 'O': 'self', 'R': 2, 'D': 1}}

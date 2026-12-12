@@ -1,0 +1,37 @@
+path,words,read,why,state_changes,one_line
+reference/make/docs/stage-commands.md,1252,full,,20,"Terminal stage commands, decision basis, backpressure, typed access failures"
+reference/make/docs/state.md,174,full,,0,assembly state read-only snapshot envelope
+reference/make/docs/store.md,1275,full,,15,"intel store commands, promote, rollback, cutover, restore"
+reference/make/docs/superpowers/plans/2026-10-27-assembly-system-v0.md,1506,full,,6,"Assembly System v0 implementation plan (kinds, ids, create, handoff, handback)"
+reference/make/docs/superpowers/plans/2026-10-27-dispatch-briefing-and-plan-1.md,9062,full,,60,"Dispatch briefing, decision register D1-D36 and Plan 1 (treat, resolve, plan)"
+reference/make/docs/superpowers/specs/scan-batches/README.md,1185,full,,2,"Scan-improvement batch index, dependencies, owner decisions"
+reference/make/docs/superpowers/specs/scan-batches/batch-0-shared-foundation.md,3821,full,,13,"Batch 0 spec: ids, provenance fields, flags, controls, privacy masks"
+reference/make/docs/superpowers/specs/scan-batches/batch-1-identity-and-place.md,1298,full,,4,"Batch 1 spec: matching, story clusters, geocoding, entity matching"
+reference/make/docs/superpowers/specs/scan-batches/batch-2-inputs.md,911,full,,4,"Batch 2 spec: archive fallback, primary lookups, official feeds"
+reference/make/docs/superpowers/specs/scan-batches/batch-3-judgment-and-memory.md,1022,full,,5,"Batch 3 spec: fact log, reliability, follow-up watch, decisions, dashboard"
+reference/make/docs/superpowers/specs/scan-batches/batch-4-cost-and-safety.md,659,full,,2,Batch 4 spec: cost metering and replay tests
+reference/make/docs/superpowers/specs/scan-batches/batch-5-outputs.md,1065,full,,3,Batch 5 spec: weekly roll-up and publish-boundary privacy mask
+reference/make/docs/superpowers/specs/scan-batches/batch-tier1-review.md,796,full,,2,Tier 1 review spec: judgment queue and mechanical repair
+reference/make/docs/trace.md,253,full,,0,assembly trace read-only lineage lookup
+reference/make/docs/work-system/README.md,738,full,,3,Work/Assembly preparation index and status
+reference/make/docs/work-system/abc123-contract-architecture.md,4954,full,,19,ABC123 versioned organizational contracts concept proposal
+reference/make/docs/work-system/company-cli-and-workspace-proposal.md,2337,full,,10,Company CLI and asynchronous workspace proposal
+reference/make/docs/work-system/index.csv,36,full,,1,Sheet-set index of the two role CSVs
+reference/make/docs/work-system/original-role-matrix.csv,1413,skimmed,"66 near-identical role rows; read header and sample rows, shape confirmed",1,"66 frozen role rows across GitHub, Linear, private documentation"
+reference/make/docs/work-system/reference/manifest.json,86,full,,1,Reference manifest with counts and hashes
+reference/make/docs/work-system/reference/three-surface-responsibility-matrix-v1.md,2079,skimmed,read fully for roles; wording of cells not individually analysed,1,Original 66-role responsibility tables (frozen)
+reference/make/docs/work-system/role-coverage.csv,1080,skimmed,"66 rows, all status unmapped with the same note; checked shape and status counts",1,"66-row coverage crosswalk, all unmapped"
+reference/make/docs/work-system/work-and-assembly-options.md,6550,full,,12,Work and Assembly independent versus integrated options analysis
+reference/make/kinds/bay.json,146,full,,2,Kind definition for bay records
+reference/make/kinds/bundle_request.json,141,full,,1,Kind definition for bundle_request records
+reference/make/kinds/dataset.json,95,full,,1,Kind definition for dataset records
+reference/make/kinds/digest.json,65,full,,1,Kind definition for digest records
+reference/make/kinds/dispatch.json,65,full,,1,Kind definition for dispatch records
+reference/make/kinds/goal.json,111,full,,1,Kind definition for goal records
+reference/make/kinds/join.json,57,full,,1,Kind definition for join records
+reference/make/kinds/preparation_bundle.json,116,full,,2,Kind definition for preparation_bundle records
+reference/make/kinds/question.json,809,full,,5,Kind definition for question records
+reference/make/kinds/repo.json,110,full,,1,Kind definition for repo records
+reference/make/kinds/service.json,111,full,,1,Kind definition for service records
+reference/make/kinds/unit.json,189,full,,1,Kind definition for unit records
+reference/make/services/README.md,242,full,,4,MAKE services overview and Operations adapter boundary

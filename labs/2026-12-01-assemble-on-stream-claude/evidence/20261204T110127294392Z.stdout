@@ -1,0 +1,12 @@
+{
+  "both_packs_apply": true,
+  "approval_mutation_refuses": true,
+  "missing_required_pack_refuses": true,
+  "bind_order_invariant": true,
+  "same_name_version_fork_refuses": true,
+  "duplicate_rule_id_refuses": true,
+  "valid_version_upgrade": true,
+  "upgrade_manifest_mutation_refuses": true,
+  "multi_pack_failure_order_stable": true,
+  "matches_python_evaluator": true
+}
