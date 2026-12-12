@@ -131,14 +131,17 @@ tiers regenerated with the lab generator, seed 20261201).
   contact view over this corpus would show schema, not hubs;
   richer corpora (handoffs, refusals, cross-actor cites) are the
   dataset question, still owner-gated.
-- **Verb occupancy reconciliation** (`verb-occupancy.csv`): DIGEST
-  grid 51 named / 35 proposed / 42 open against 127 seed labels
-  (position 117 unlabeled in both). Seed labels fill 41 of 42
-  open positions and agree with the DIGEST name on only 49 of 86
-  named/proposed positions — the seed relabelled 37. The two
-  sources measure different things (name provenance vs label
-  presence); neither is semantic occupancy, and per-verb argument
-  signatures remain undefined for all 128.
+- **Verb occupancy reconciliation** (`verb-occupancy.csv`): naming
+  attempt 1, the DIGEST grid, 51 named / 35 proposed / 42 open,
+  against naming attempt 2, 127 seed labels (position 117 unlabeled
+  in both). Seed labels fill 41 of 42 open positions and agree with
+  the DIGEST name on only 49 of 86 named/proposed positions — the
+  seed relabelled 37. Attempt 2 is the stronger proposal; neither
+  is definitive, neither is semantic occupancy, and per-verb
+  argument signatures remain undefined for all 128. Owner target
+  2026-12-12: a true Verb Table v1, affirmed by the owner and
+  included with spec v0.1c or v0.1d after multi-stage analysis and
+  improvement of the spec (FND-007).
 
 ## Incomplete spaces and staged computations
 
@@ -155,4 +158,8 @@ tiers regenerated with the lab generator, seed 20261201).
 
 Enumeration confirms or finds holes in claimed maps; it adopts
 nothing. Results bearing on the spec enter Backlog or Decisions
-only through the owner gate.
+only through the owner gate. Minute findings, unprobed areas and
+design questions from both batches are captured uniformly in the
+Findings Register (`design/registers/findings.csv`, FND-001 to
+FND-019 at backfill); this README remains the evidence behind
+those rows.

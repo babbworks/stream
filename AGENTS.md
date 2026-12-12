@@ -36,6 +36,7 @@ Read its README first.
 | Structural kernel questions not yet a lab or decision: options, invariants, settling tests | [`design/kernel-explorations/`](design/kernel-explorations/README.md) |
 | Mathematical spaces baseline: mapped/incomplete spaces, primitive computations | [`design/mathematical-atlas/`](design/mathematical-atlas/README.md) |
 | Session state at a pause or pivot: decisions, queued and parked work | [`design/sessions/`](design/sessions/README.md) |
+| Minute findings, unprobed areas, corrections, design questions from any investigation | [`design/registers/findings.csv`](design/registers/findings.md) |
 | Account-category pairs and their phrases | `design/registers/stream-accounting-pairs` |
 | Test runs, vectors, benchmarks | `design/registers/stream-test-results` |
 | Kernel construction by language | `design/registers/stream-implementations` |
@@ -191,6 +192,16 @@ direction, and an option row is not a design.
   This register never holds the decision itself.
 - Cite rows by bare id (`KEX-Q001`), never `@`-prefixed or as Markdown
   anchor links, for the same concordance reason as EXT rows.
+
+## Findings — uniform capture
+
+Minute findings, unprobed areas, corrections and design questions from any
+lab, atlas batch, comparison, review or probe go in the Findings Register
+([`design/registers/findings.md`](design/registers/findings.md),
+`findings.csv`, `FND-NNN`) in the same pass that finds them, deduplicated.
+No finding lives only in its source document. The register captures; the
+Backlog holds work status and the Decisions log holds choices, both through
+the owner gate.
 
 ## Rules
 

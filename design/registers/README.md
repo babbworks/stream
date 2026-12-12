@@ -33,6 +33,13 @@ lab `labs/2026-12-05-initialization-synthesis-and-session-robotics-codex/`;
 that lab keeps its original copies in `artifacts/` as its record. Edit the
 copies here.
 
+Minute findings, unprobed areas, corrections and design questions from any
+investigation are captured uniformly in [`findings.csv`](findings.md)
+(`FND-NNN`), the capture layer between discovery and disposition. It is a
+CSV beside the workbooks, not a workbook: one row per finding, pointing
+back to its source document. It neither schedules nor decides; work status
+stays in the spec-register Backlog and choices in the Decisions log.
+
 Work status values: Backlog, In progress, In review, Blocked, Paused,
 Complete, Canceled. Nothing here is adopted unless the owner has decided it.
 
