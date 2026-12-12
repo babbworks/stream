@@ -1,0 +1,66 @@
+{
+  "format": "webwarrior-stream",
+  "version": "v0",
+  "exported": "2026-12-06T06:42:44.708Z",
+  "profile": "default",
+  "from_ts": null,
+  "to_ts": null,
+  "event_count": 5,
+  "events": [
+    {
+      "ts": 0,
+      "op": "H",
+      "action": "v0",
+      "object": "stream.log",
+      "ctx": {
+        "fields": "ts op action object ctx",
+        "encoding": "utf8"
+      }
+    },
+    {
+      "ts": 1796539344,
+      "op": "S",
+      "action": "stream-init",
+      "object": "stream.log",
+      "ctx": {
+        "prof": "default"
+      }
+    },
+    {
+      "ts": 1796539349,
+      "op": "M",
+      "action": "nav",
+      "object": "stream",
+      "ctx": {
+        "src": "nav",
+        "prof": "default",
+        "from": "tasks",
+        "to": "stream"
+      }
+    },
+    {
+      "ts": 1796539351,
+      "op": "M",
+      "action": "nav",
+      "object": "tasks",
+      "ctx": {
+        "src": "nav",
+        "prof": "default",
+        "from": "stream",
+        "to": "tasks"
+      }
+    },
+    {
+      "ts": 1796539352,
+      "op": "M",
+      "action": "nav",
+      "object": "stream",
+      "ctx": {
+        "src": "nav",
+        "prof": "default",
+        "from": "tasks",
+        "to": "stream"
+      }
+    }
+  ]
+}

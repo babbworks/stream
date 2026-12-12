@@ -1,0 +1,79 @@
+/* STREAM supporting documents: the splashsheet style.
+   Guide: docs/style/supporting-documents.md. Drawing helpers: docs/style/impressions.js.
+   One sheet = one A3 landscape page. Plain paper, black ink, one accent. */
+
+@page { size: 420mm 297mm; margin: 0; }
+
+:root {
+  --ink: #000;          /* raised dots, text, heavy rules */
+  --muted: #6b6b6b;     /* secondary text, labels */
+  --ring: #bdbdbd;      /* an unmade impression: a 0 bit */
+  --rule: #d6d6d6;      /* light rules between rows */
+  --tintL: #f1f1f1;     /* left column of a cell: the verb (D, R, F) */
+  --tintR: #fafafa;     /* right column of a cell: the context (O, M, S) */
+  --move: #2438a6;      /* the one accent: what relates across places (moves, agreement, link cells) */
+  --sheet-w: 420mm;
+  --sheet-h: 297mm;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #fff; color: var(--ink); }
+body {
+  font-family: "Linux Biolinum O", "Linux Biolinum", sans-serif;
+  font-size: 9pt; line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A sheet. Fixed size, so the screen shows what the printer prints. */
+.sheet {
+  width: var(--sheet-w); height: var(--sheet-h);
+  padding: 13mm 14mm 12mm 16mm;
+  overflow: hidden;
+  display: flex; flex-direction: column; gap: 6mm;
+  break-after: page; page-break-after: always;
+}
+.sheet:last-child { break-after: auto; page-break-after: auto; }
+
+/* Symbols are text, set in DejaVu Sans: the coverage floor. */
+.sym, .braille { font-family: "DejaVu Sans", "Noto Sans Symbols2", "Noto Sans Math", sans-serif; }
+.mono { font-family: "Linux Libertine Mono O", "DejaVu Sans Mono", monospace; }
+
+h1 { font-size: 21pt; font-weight: normal; line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-size: 11pt; font-weight: bold; margin-bottom: 2.5mm; }
+.lede { font-size: 10pt; max-width: 175mm; }
+.note { color: var(--muted); font-size: 8.5pt; }
+.agree, .accent { color: var(--move); }
+
+/* Header band: title left, one plain paragraph right. */
+.sheet > header { display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; align-items: end; }
+
+/* The seal strip: a rolled band of cells, like a cylinder seal across clay. Data, not ornament. */
+.seal-strip { display: flex; justify-content: space-between; align-items: center; }
+
+/* Registers: horizontal bands, ruled like the registers of a tablet. Heavy rule = a new register. */
+.register { display: grid; grid-template-columns: 62mm 1fr; column-gap: 8mm; border-top: 0.35mm solid var(--ink); padding-top: 2.4mm; }
+.register > .case h2 { margin-bottom: 1mm; }
+.register > .case p { font-size: 8.6pt; color: var(--muted); }
+
+/* Log rows. */
+table { border-collapse: collapse; }
+.log { width: 100%; }
+.log td { padding: 1.5mm 3mm 1.5mm 0; border-bottom: 0.15mm solid var(--rule); vertical-align: middle; white-space: nowrap; }
+.log tr:last-child td { border-bottom: none; }
+.log td.margin { width: 9mm; font-size: 10.5pt; }
+.log td.num, .log td.d { color: var(--muted); font-size: 8.6pt; width: 8mm; }
+.log td.b { font-size: 15pt; letter-spacing: 0.06em; width: 13mm; }
+.log td.g { font-size: 11pt; width: 22mm; }
+.log td.idiom { font-size: 9pt; letter-spacing: 0.02em; width: 24mm; }
+.log td.body { font-size: 10pt; white-space: normal; }
+.log td.seal { font-size: 8.6pt; color: var(--muted); width: 34mm; }
+.log td.state { font-size: 10.5pt; width: 10mm; }
+.log tr.refused td { color: var(--muted); }
+.log tr.refused td.margin { color: var(--ink); }
+.log tr.framing td.body { font-family: "Linux Libertine Mono O", "DejaVu Sans Mono", monospace; font-size: 8.8pt; }
+
+@media screen {
+  body { background: #e9e9e9; }
+  .sheet { background: #fff; margin: 10mm auto; box-shadow: 0 0 0 0.2mm #cfcfcf; }
+}
+@media print { body { background: #fff; } }

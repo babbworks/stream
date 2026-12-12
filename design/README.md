@@ -21,6 +21,7 @@ copies of these files and is never where they are edited.
 | `inventory.json` | Generated list of tracked files outside `design/`, with hashes and publication status |
 | `register/` | Element index, authors and tools (more tables are planned, below) |
 | `outside-comparisons/` | Outside Comparisons Register: imported sources, tagged observations and deduplicated suggested work from comparing outside mathematical, scientific and philosophical material with Stream, with the comparison documents and template. Research guidance, never normative; see its README and the two postures in `RESEARCH-METHOD.md` |
+| `visual-reference/` | Selected visual archive: seed-math and architecture diagrams, symbol-layer specimens, Sumer material, with a file-by-file classification of the 64-file archive branch (landed, held large media/print masters, duplicates, unidentified provenance). Standing reference, never normative; see its README |
 | `../reader/` | Each reader as its own codebase, its register (`index.json`) and recorded test runs; see its README. Tested with `record.py reader test`, checked with `reader check` |
 | `../spec/versions/` | The register of spec versions and subversions and the spec texts; see its README. Checked by `design/tools/spec_register.py` |
 | `specs/`, `plans/` | Approved designs for the record's own tooling, and how to build them |

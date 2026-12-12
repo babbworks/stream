@@ -1,0 +1,478 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>STREAM Verb Logic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a long scroll of numbered figures down a centre column, with small context notes in rails on both sides (stacked under the figure when narrow). Colours follow the STREAM Genesis page; terracotta = stored bits, teal = derived bits. */
+:root{
+  --bg:#f7f3ec; --surface:#fffdf8; --surface2:#efe9dd; --ink:#1a1814; --muted:#5c564c; --line:#d8cfbf;
+  --stored:#8a3b12; --derived:#1e5c4d; --gold:#b7791f; --weak:#8a2a1a;
+  --display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14120f; --surface:#1e1b17; --surface2:#2a2620; --ink:#ece6da; --muted:#a89f90; --line:#3a352c;
+  --stored:#e08a4a; --derived:#5ec2a8; --gold:#d9a441; --weak:#f0907a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14120f; --surface:#1e1b17; --surface2:#2a2620; --ink:#ece6da; --muted:#a89f90; --line:#3a352c;
+  --stored:#e08a4a; --derived:#5ec2a8; --gold:#d9a441; --weak:#f0907a; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font:15px/1.6 var(--body)}
+.wrap{max-width:84rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:2.5rem 4rem}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.2;margin:0}
+h1{font-size:clamp(2rem,4.5vw,3.1rem)}
+h2{font-size:1.55rem}
+h3{font-size:1.05rem}
+p{margin:0}
+a{color:var(--derived)}
+code,.mono{font-family:var(--mono);font-size:.9em}
+.eyebrow{font:500 .74rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+.hero{display:grid;gap:1rem;max-width:52rem;margin:0 auto 2.5rem;text-align:left}
+.hero .lede{font-size:1.08rem;color:var(--muted);max-width:44rem}
+.formula{font:500 clamp(1rem,2.4vw,1.35rem)/1.4 var(--mono);padding:.8rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow-x:auto;white-space:nowrap}
+.formula .s{color:var(--stored);font-weight:600}.formula .d{color:var(--derived);font-weight:600}
+.key{display:flex;gap:1.2rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:.4rem}
+.sw{width:.8rem;height:.8rem;border-radius:2px;display:inline-block}
+.sw.s{background:var(--stored)}.sw.d{background:var(--derived)}.sw.w{border:1.5px dashed var(--weak)}
+
+.sec{display:grid;grid-template-columns:13.5rem minmax(0,1fr) 13.5rem;gap:1.5rem;align-items:start;padding-block:2.2rem;border-top:1px solid var(--line)}
+.main{grid-column:2;display:grid;gap:1.1rem;min-width:0}
+.rail{display:grid;gap:.9rem;min-width:0}
+.rail.l{grid-column:1;grid-row:1}.rail.r{grid-column:3;grid-row:1}
+.head{display:grid;gap:.35rem}
+.head p{color:var(--muted);max-width:46rem}
+@media (max-width:1100px){
+  .sec{grid-template-columns:minmax(0,1fr)}
+  .main,.rail.l,.rail.r{grid-column:1;grid-row:auto}
+  .rail{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+}
+
+.note{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.75rem .85rem;font-size:.84rem;line-height:1.5;display:grid;gap:.35rem}
+.note .t{font-weight:600;font-size:.82rem}
+.note .src{font-size:.75rem;color:var(--muted)}
+.note.res{border-left:3px solid var(--gold)}
+.note.kern{border-left:3px solid var(--stored)}
+.nothings{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem;text-align:center;font-family:var(--mono)}
+.nothings b{display:block;font-size:1.25rem}
+.nothings small{font-family:var(--body);font-size:.68rem;color:var(--muted)}
+
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1rem;display:grid;gap:.6rem}
+.scroll{overflow-x:auto}
+.scroll svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+figcaption{font-size:.86rem;color:var(--muted);max-width:60rem}
+
+/* svg classes */
+.ln{stroke:currentColor;fill:none;stroke-width:1.6}
+.thin{stroke:var(--line);fill:none;stroke-width:1.2}
+.dash{stroke-dasharray:5 4}
+.box{fill:var(--surface2);stroke:var(--line);stroke-width:1.2}
+.boxs{fill:color-mix(in srgb,var(--stored) 12%,var(--surface));stroke:var(--stored);stroke-width:1.4}
+.boxd{fill:color-mix(in srgb,var(--derived) 12%,var(--surface));stroke:var(--derived);stroke-width:1.4}
+.boxm{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3}
+.tx{fill:currentColor;font-family:var(--body);font-size:12.5px}
+.tm{fill:var(--muted);font-family:var(--body);font-size:11.5px}
+.tb{fill:currentColor;font-family:var(--body);font-size:13px;font-weight:600}
+.tn{fill:currentColor;font-family:var(--display);font-size:21px;font-weight:700}
+.tc{fill:currentColor;font-family:var(--mono);font-size:12px}
+.ts{fill:var(--stored)}.td{fill:var(--derived)}
+.ss{stroke:var(--stored)}.sd{stroke:var(--derived)}
+.ah{fill:currentColor}
+.gc{fill:color-mix(in srgb,var(--ink) 30%,transparent)}
+.gt{fill:var(--stored)}
+.gw{fill:none;stroke:var(--weak);stroke-width:1;stroke-dasharray:2 1.5}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:.8rem}
+.ax{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.85rem .95rem;display:grid;gap:.45rem;border-top:3px solid var(--stored)}
+.ax.dv{border-top-color:var(--derived)}
+.ax .top{display:flex;align-items:baseline;gap:.6rem}
+.ax .letter{font:700 1.6rem/1 var(--display)}
+.ax.st .letter{color:var(--stored)}.ax.dv .letter{color:var(--derived)}
+.ax .pair{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.ax .mean{font-weight:600}
+.ax .eff{font-size:.86rem;color:var(--muted)}
+.tag{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .4rem;border-radius:3px;justify-self:start}
+.tag.s{color:var(--stored);border:1px solid var(--stored)}.tag.d{color:var(--derived);border:1px solid var(--derived)}
+
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem}
+@media (max-width:640px){.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cont{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:.7rem;display:grid;gap:.25rem;text-align:center}
+.cont .from{font-size:.8rem;color:var(--muted)}
+.cont .arrow{color:var(--muted)}
+.cont .rel{font:700 1.25rem/1 var(--mono);color:var(--stored)}
+.cont .law{font-size:.8rem}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem}
+.rule{border:1px dashed var(--line);border-radius:8px;padding:.7rem .8rem;font-size:.86rem;display:grid;gap:.25rem}
+.rule b{font-weight:600}
+.rule .then{color:var(--muted)}
+
+table.grid2{border-collapse:collapse;font-size:.9rem;width:100%}
+table.grid2 th,table.grid2 td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+table.grid2 th{background:var(--surface2);font-weight:600}
+table.grid2 td .c{font-family:var(--mono);color:var(--stored);font-weight:500}
+
+.fold{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:.5rem;list-style:none;padding:0;margin:0}
+.fold li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.55rem .7rem;font-size:.87rem;display:grid;gap:.15rem}
+.fold li .was{font-family:var(--mono);font-size:.82rem;color:var(--muted)}
+.fold li .now{font-weight:500}
+
+footer{border-top:1px solid var(--line);padding-top:1.5rem;font-size:.82rem;color:var(--muted);display:grid;gap:.5rem}
+footer .srcs{display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+:focus-visible{outline:2px solid var(--derived);outline-offset:2px}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="eyebrow">STREAM · design note · working draft, 30 Nov 2026</span>
+  <h1>STREAM Verb Logic</h1>
+  <p class="lede">The 128 positions read as one system once each bit has a single meaning. Three bits are stored in the entry's type. Three can be worked out from the entry and what the reader already holds. The rest follows by arithmetic: every undo, every pending item's outcome, and every transfer.</p>
+  <div class="formula" aria-label="c equals 64 F plus 32 S plus 16 M plus 8 O plus 2 R plus D">c = 64<span class="d">F</span> + 32<span class="d">S</span> + 16<span class="s">M</span> + 8<span class="d">O</span> + 2<span class="s">R</span> + <span class="s">D</span> &nbsp;·&nbsp; + <span class="s">phase</span> (2 bits, outside c)</div>
+  <div class="key"><span><i class="sw s"></i>stored in the type field</span><span><i class="sw d"></i>derived from roles and Register</span><span><i class="sw w"></i>weak cell, proposed empty</span></div>
+</header>
+
+<!-- A · antecedents -->
+<section class="sec" aria-labelledby="a-h">
+  <div class="main">
+    <div class="head"><span class="eyebrow">A · where the axes come from</span><h2 id="a-h">The kernel's moves, and the meaning each bit now carries</h2>
+    <p>The derivation in the kernel model makes one cut at a time. Each cut doubles the positions. The counts are forced once the axes are chosen; what each bit means is a design choice, fixed here once for every relation.</p></div>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 1000 250" role="img" aria-label="Ten derivation steps from the mark to 512 fact-forms, each labelled with the bit it adds and that bit's single meaning.">
+        <defs><marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="ah"/></marker></defs>
+        <line x1="50" y1="55" x2="950" y2="55" class="thin dash"/>
+        <!-- 1 given -->
+        <circle cx="50" cy="55" r="15" class="ln" style="fill:var(--surface)"/>
+        <!-- 2 cross -->
+        <circle cx="150" cy="55" r="13" class="ln" style="fill:var(--surface)"/><line x1="124" y1="55" x2="174" y2="55" class="ln" marker-end="url(#a1)"/>
+        <!-- 3 call -->
+        <circle cx="241" cy="55" r="9" class="ln" style="fill:var(--surface)"/><circle cx="259" cy="55" r="9" class="ln" style="fill:var(--surface)"/>
+        <!-- 4 combine -->
+        <rect x="336" y="41" width="13" height="13" class="ln" style="fill:var(--surface)"/><rect x="351" y="41" width="13" height="13" class="ln" style="fill:var(--surface)"/><rect x="336" y="56" width="13" height="13" class="ln" style="fill:var(--surface)"/><rect x="351" y="56" width="13" height="13" class="ln" style="fill:var(--surface)"/>
+        <!-- 5 cross -->
+        <circle cx="450" cy="55" r="13" class="ln ss" style="fill:var(--surface)"/><line x1="424" y1="55" x2="474" y2="55" class="ln ss" marker-end="url(#a1)"/>
+        <!-- 6 call -->
+        <circle cx="541" cy="55" r="9" class="ln ss" style="fill:var(--surface)"/><circle cx="559" cy="55" r="9" class="ln ss" style="fill:var(--surface)"/>
+        <!-- 7 re-enter -->
+        <circle cx="650" cy="58" r="12" class="ln sd" style="fill:var(--surface)"/><path d="M664 52 C 682 24, 636 18, 648 44" class="ln sd" marker-end="url(#a1)"/>
+        <!-- 8 call -->
+        <circle cx="741" cy="55" r="9" class="ln sd" style="fill:var(--surface)"/><circle cx="759" cy="55" r="9" class="ln sd" style="fill:var(--surface)"/>
+        <!-- 9 call same -->
+        <circle cx="838" cy="55" r="8" class="ln sd" style="fill:var(--surface)"/><text x="850" y="59" text-anchor="middle" class="tb td">=</text><circle cx="862" cy="55" r="8" class="ln sd" style="fill:var(--surface)"/>
+        <!-- 10 re-enter phase -->
+        <circle cx="950" cy="58" r="12" class="ln ss" style="fill:var(--surface)"/><path d="M964 52 C 982 24, 936 18, 948 44" class="ln ss" marker-end="url(#a1)"/>
+
+        <g text-anchor="middle">
+          <text x="50" y="100" class="tm">1 · given</text><text x="150" y="100" class="tm">2 · cross</text><text x="250" y="100" class="tm">3 · call</text><text x="350" y="100" class="tm">4 · combine</text><text x="450" y="100" class="tm">5 · cross</text><text x="550" y="100" class="tm">6 · call</text><text x="650" y="100" class="tm">7 · re-enter</text><text x="750" y="100" class="tm">8 · call</text><text x="850" y="100" class="tm">9 · call same</text><text x="950" y="100" class="tm">10 · re-enter</text>
+          <text x="50" y="130" class="tn">2</text><text x="150" y="130" class="tn">2</text><text x="250" y="130" class="tn">2</text><text x="350" y="130" class="tn">4</text><text x="450" y="130" class="tn">8</text><text x="550" y="130" class="tn">16</text><text x="650" y="130" class="tn">32</text><text x="750" y="130" class="tn">64</text><text x="850" y="130" class="tn">128</text><text x="950" y="130" class="tn">512</text>
+        </g>
+        <!-- chips -->
+        <rect x="14" y="144" width="72" height="22" rx="3" class="boxm"/><rect x="114" y="144" width="72" height="22" rx="3" class="boxm"/><rect x="214" y="144" width="72" height="22" rx="3" class="boxm"/>
+        <rect x="314" y="144" width="72" height="22" rx="3" class="boxs"/><rect x="414" y="144" width="72" height="22" rx="3" class="boxs"/><rect x="514" y="144" width="72" height="22" rx="3" class="boxs"/>
+        <rect x="614" y="144" width="72" height="22" rx="3" class="boxd"/><rect x="714" y="144" width="72" height="22" rx="3" class="boxd"/><rect x="814" y="144" width="72" height="22" rx="3" class="boxd"/>
+        <rect x="914" y="144" width="72" height="22" rx="3" class="boxs"/>
+        <g text-anchor="middle">
+          <text x="50" y="159" class="tm">the mark</text><text x="150" y="159" class="tm">feeds R</text><text x="250" y="159" class="tm">feeds R</text>
+          <text x="350" y="159" class="tb ts">R</text><text x="450" y="159" class="tb ts">D</text><text x="550" y="159" class="tb ts">M</text>
+          <text x="650" y="159" class="tb td">F</text><text x="750" y="159" class="tb td">S</text><text x="850" y="159" class="tb td">O</text>
+          <text x="950" y="159" class="tb ts">phase</text>
+          <text x="50" y="188" class="tx">a distinction</text><text x="50" y="204" class="tx">is drawn</text>
+          <text x="150" y="188" class="tx">into /</text><text x="150" y="204" class="tx">out of</text>
+          <text x="250" y="188" class="tx">is /</text><text x="250" y="204" class="tx">is not</text>
+          <text x="350" y="188" class="tx">in · is</text><text x="350" y="204" class="tx">may · to</text>
+          <text x="450" y="188" class="tx">establish /</text><text x="450" y="204" class="tx">undo</text>
+          <text x="550" y="188" class="tx">committed /</text><text x="550" y="204" class="tx">pending</text>
+          <text x="650" y="188" class="tx">enact /</text><text x="650" y="204" class="tx">observe</text>
+          <text x="750" y="188" class="tx">record /</text><text x="750" y="204" class="tx">resource</text>
+          <text x="850" y="188" class="tx">recorder /</text><text x="850" y="204" class="tx">another</text>
+          <text x="950" y="188" class="tx">instant · begin</text><text x="950" y="204" class="tx">end · sample</text>
+        </g>
+        <path d="M118 222 V230 H382 V222" class="thin"/><text x="250" y="244" text-anchor="middle" class="tm">two cuts make the four relations</text>
+        <path d="M618 222 V230 H882 V222" class="thin sd"/><text x="750" y="244" text-anchor="middle" class="tm td">readable from the entry, so not stored</text>
+      </svg>
+      </div>
+      <figcaption>Steps 2 and 3 are two binary cuts whose product is the four relations (thing / change × membership / evaluation). Step 5 adds direction, now read the same way for every relation: establish, or undo what an earlier entry did. F, S and O come from re-entry and calling, and the entry itself says which way they fall.</figcaption>
+    </figure>
+
+    <h3>The four containers of the fold become the four relations</h3>
+    <div class="four">
+      <div class="cont"><span class="from">Structure</span><span class="arrow">↓</span><span class="rel">in</span><span class="law">membership; transitive, part–whole</span></div>
+      <div class="cont"><span class="from">Register</span><span class="arrow">↓</span><span class="rel">is</span><span class="law">one value per property</span></div>
+      <div class="cont"><span class="from">Authority</span><span class="arrow">↓</span><span class="rel">may</span><span class="law">every permission traces to a root</span></div>
+      <div class="cont"><span class="from">Books</span><span class="arrow">↓</span><span class="rel">to</span><span class="law">legs sum to zero per book and unit</span></div>
+    </div>
+
+    <h3>The three core rules become three bit behaviours</h3>
+    <div class="rules">
+      <div class="rule"><b>Append only.</b><span class="then">→ D: an undo never edits. It cites the entry it reverses, and both stay in the log.</span></div>
+      <div class="rule"><b>Authority traces to a root.</b><span class="then">→ O: when the affected party is someone else, the guard has to find a grant, a mandate or evidence.</span></div>
+      <div class="rule"><b>Positional reading.</b><span class="then">→ M: a pending entry changes nothing now. A later fact at a later position cites it and lands it.</span></div>
+    </div>
+  </div>
+  <aside class="rail l" aria-label="Context">
+    <div class="note kern"><span class="t">Grading, carried from the kernel model</span>Steps 1–5 and 10 are graded forced, 6–8 strong, 9 promising but newest. Naming the four relations is interpretive. The counts never depend on the names.<span class="src">docs/kernel-model/DIGEST.md §2</span></div>
+    <div class="note kern"><span class="t">Phase sits outside c</span>Each position takes four phases, so 128 × 4 = 512 fact-forms. Phase is stored with M, R and D in the 6-bit type field.</div>
+  </aside>
+  <aside class="rail r" aria-label="Context">
+    <div class="note kern"><span class="t">Four kinds of nothing</span>
+      <div class="nothings"><span><b>∅</b><small>empty set</small></span><span><b>0</b><small>zero amount</small></span><span><b>⊥</b><small>undefined</small></span><span><b>?</b><small>not observed</small></span></div>
+      WITHDRAW leaves a property at ⊥, not at its old value. A book reads ⊥ before its birth and 0 at its birth.<span class="src">note 06 · experiments/mark-boundary</span></div>
+    <div class="note kern"><span class="t">The one executable anchor</span>The mark-boundary experiment runs entry and exit, *() → (*) → *(). That is <code>in</code> with D as establish and undo.</div>
+  </aside>
+</section>
+
+<!-- B · axes -->
+<section class="sec" aria-labelledby="b-h">
+  <div class="main">
+    <div class="head"><span class="eyebrow">B · one meaning per bit</span><h2 id="b-h">Six questions, one answer each, the same for every relation</h2>
+    <p>Each bit asks one question of an entry. The meaning is fixed before any verb is named, so a name has to fit the cell rather than bend the bit.</p></div>
+    <div class="cards">
+      <div class="ax dv"><div class="top"><span class="letter">F</span><span class="pair">0 frame · 1 world</span></div><span class="mean">Enact or observe?</span><span class="eff">Frame: the entry is the act, and the system is the authority. World: the entry reports something seen outside, so it carries a source. World facts can be contradicted later and are reconciled against frame facts.</span><span class="tag d">derived · has a source role?</span></div>
+      <div class="ax dv"><div class="top"><span class="letter">S</span><span class="pair">0 sign · 1 substance</span></div><span class="mean">Record or resource?</span><span class="eff">Records are identities, claims, rights and ledger units. Resources are processes, devices, capacity, energy and stock. Resource books must not go negative; record books may be issuer books.</span><span class="tag d">derived · kind table</span></div>
+      <div class="ax st"><div class="top"><span class="letter">M</span><span class="pair">0 fact · 1 possible</span></div><span class="mean">Committed or pending?</span><span class="eff">Pending covers requests, offers, holds, plans and forecasts. It changes nothing until a fact cites it. Cancel, decline, void and expire all retire it, so none of them needs a cell.</span><span class="tag s">stored</span></div>
+      <div class="ax dv"><div class="top"><span class="letter">O</span><span class="pair">0 self · 1 other</span></div><span class="mean">Is the affected party the recorder?</span><span class="eff">The affected party is the member (in), the bearer (is), the permission holder (may) or the source book (to). "Other" always needs a path through someone else's authority.</span><span class="tag d">derived · owner boundary</span></div>
+      <div class="ax st"><div class="top"><span class="letter">R</span><span class="pair">in · is · may · to</span></div><span class="mean">Which relation?</span><span class="eff">Membership, standing of a property, a permission interval, a quantity flow.</span><span class="tag s">stored · 2 bits</span></div>
+      <div class="ax st"><div class="top"><span class="letter">D</span><span class="pair">0 into · 1 out of</span></div><span class="mean">Establish or undo?</span><span class="eff">Enter / exit, assert / withdraw, confer / withdraw, post / reverse. An undo cites what it undoes. Its cell is the mirror, c XOR 1.</span><span class="tag s">stored</span></div>
+    </div>
+  </div>
+  <aside class="rail l" aria-label="Research notes">
+    <div class="note res"><span class="t">W3C SOSA / SSN</span>Observation, actuation and sampling are separate acts. That separation is what "world" means here: report, don't enact.<span class="src"><a href="https://www.w3.org/TR/vocab-ssn-2023/">w3.org/TR/vocab-ssn-2023</a></span></div>
+    <div class="note res"><span class="t">Kubernetes spec / status</span>Spec is desired and authoritative; status is observed. Here that is frame·is against world·is on one property. Drift is a lens, not a verb.<span class="src"><a href="https://kubernetes.io/docs/concepts/architecture/controller/">kubernetes.io · controllers</a></span></div>
+  </aside>
+  <aside class="rail r" aria-label="Research notes">
+    <div class="note res"><span class="t">DEMO transaction pattern</span>Request → promise → execute → state → accept. Coordination acts are kept apart from production acts. That is the M split.<span class="src"><a href="https://en.wikipedia.org/wiki/Design_%26_Engineering_Methodology_for_Organizations">Dietz · DEMO</a></span></div>
+    <div class="note res"><span class="t">FIPA ACL</span>Refuse and cancel leave the same state: a pending item closes. One state change, one cell; the actor is a role.<span class="src"><a href="https://www.dca.fee.unicamp.br/projects/sapiens/Resources/Agents/Platforms/FIPA/specs/fipa00037/PC00037E.html">FIPA communicative acts</a></span></div>
+  </aside>
+</section>
+
+<!-- C · reading an entry -->
+<section class="sec" aria-labelledby="c-h">
+  <div class="main">
+    <div class="head"><span class="eyebrow">C · reading one entry</span><h2 id="c-h">Three bits are stored, three are read off the entry</h2>
+    <p>A reader that holds the kind table and the owner boundary can answer F, S and O for any entry. Only M, R, D and phase need to travel in the type field. Storing all seven anyway becomes a cheap check: the stored bits must match the derived ones.</p></div>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 1000 450" role="img" aria-label="A HOLD entry is read through six questions. F, S and O are answered from roles and the Register, and M, R and D from the type field. The bits assemble to 0010110, which is position 22, HOLD.">
+        <defs><marker id="c1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="ah"/></marker></defs>
+        <rect x="20" y="30" width="280" height="176" rx="8" class="boxs"/>
+        <text x="36" y="54" class="tm">one entry in the log</text>
+        <text x="36" y="84" class="tc" style="font-weight:600">HOLD</text>
+        <text x="36" y="106" class="tc">from  book:ops   (mine)</text>
+        <text x="36" y="126" class="tc">to    book:acme</text>
+        <text x="36" y="146" class="tc">q     120  unit EUR</text>
+        <text x="36" y="166" class="tc">until 2026-12-07</text>
+        <text x="36" y="192" class="tm ts">type field stores M · R · D · phase</text>
+
+        <rect x="20" y="236" width="280" height="150" rx="8" class="boxd"/>
+        <text x="36" y="260" class="tm">what the reader already holds</text>
+        <text x="36" y="288" class="tc">kind table:  EUR → ledger unit</text>
+        <text x="36" y="310" class="tc">owners:      book:ops → me</text>
+        <text x="36" y="332" class="tc">source role: absent</text>
+        <text x="36" y="370" class="tm td">answers F · S · O</text>
+
+        <g>
+          <text x="340" y="50" class="tb">Does it carry an outside source?</text><text x="340" y="70" class="tm">No source role, so the entry enacts</text>
+          <text x="340" y="112" class="tb">Is the kind a record or a resource?</text><text x="340" y="132" class="tm">EUR is a ledger unit, so a record</text>
+          <text x="340" y="174" class="tb">Committed or pending?</text><text x="340" y="194" class="tm">Reserves now, posts later, so pending</text>
+          <text x="340" y="236" class="tb">Is the affected party the recorder?</text><text x="340" y="256" class="tm">The source book is mine, so self</text>
+          <text x="340" y="298" class="tb">Which relation?</text><text x="340" y="318" class="tm">A quantity moves, so to</text>
+          <text x="340" y="360" class="tb">Establish or undo?</text><text x="340" y="380" class="tm">It opens a hold, so establish</text>
+        </g>
+        <g class="ln">
+          <line x1="640" y1="56" x2="742" y2="56" marker-end="url(#c1)"/><line x1="640" y1="118" x2="742" y2="118" marker-end="url(#c1)"/><line x1="640" y1="180" x2="742" y2="180" marker-end="url(#c1)"/><line x1="640" y1="242" x2="742" y2="242" marker-end="url(#c1)"/><line x1="640" y1="304" x2="742" y2="304" marker-end="url(#c1)"/><line x1="640" y1="366" x2="742" y2="366" marker-end="url(#c1)"/>
+        </g>
+        <rect x="750" y="36" width="56" height="40" rx="4" class="boxd"/><rect x="750" y="98" width="56" height="40" rx="4" class="boxd"/><rect x="750" y="160" width="56" height="40" rx="4" class="boxs"/><rect x="750" y="222" width="56" height="40" rx="4" class="boxd"/><rect x="750" y="284" width="56" height="40" rx="4" class="boxs"/><rect x="750" y="346" width="56" height="40" rx="4" class="boxs"/>
+        <g text-anchor="middle" class="tc" style="font-size:17px;font-weight:600">
+          <text x="778" y="62" class="tc td" style="font-size:17px">0</text><text x="778" y="124" class="tc td" style="font-size:17px">0</text><text x="778" y="186" class="tc ts" style="font-size:17px">1</text><text x="778" y="248" class="tc td" style="font-size:17px">0</text><text x="778" y="310" class="tc ts" style="font-size:17px">11</text><text x="778" y="372" class="tc ts" style="font-size:17px">0</text>
+        </g>
+        <g>
+          <text x="822" y="61" class="tx">F · frame</text><text x="822" y="123" class="tx">S · sign</text><text x="822" y="185" class="tx">M · possible</text><text x="822" y="247" class="tx">O · self</text><text x="822" y="309" class="tx">R · to</text><text x="822" y="371" class="tx">D · into</text>
+        </g>
+        <line x1="340" y1="404" x2="980" y2="404" class="thin"/>
+        <text x="340" y="432" class="tc" style="font-size:14px">c = 0·64 + 0·32 + 1·16 + 0·8 + 3·2 + 0 = <tspan class="ts" style="font-weight:600">22 · HOLD</tspan></text>
+      </svg>
+      </div>
+      <figcaption>Same entry, recorded by the other side: if book:acme's owner records it, the source book is no longer theirs, so O becomes 1 and the cell is 30, PREAUTHORISE (a pull). The bit follows the recorder, not the verb.</figcaption>
+    </figure>
+  </div>
+  <aside class="rail l" aria-label="Context">
+    <div class="note kern"><span class="t">Why derive_context v2 scored 6 of 75</span>It was given exactly these three inputs. It failed because the ZAKO corpus fixed F, S and O per verb, so the entry could not decide them. Under these meanings the entry decides every time.<span class="src">DERIVE-CONTEXT-V2-REPORT · lemmas L1–L4</span></div>
+  </aside>
+  <aside class="rail r" aria-label="Context">
+    <div class="note kern"><span class="t">What the 6-bit claim becomes</span>Type field: R (2) + D (1) + M (1) + phase (2) = 6 bits, now honest. The three context bits are a function of the entry, the kind table and the owner boundary.</div>
+    <div class="note res"><span class="t">W3C PROV-O</span>Entity, activity, agent, and <code>actedOnBehalfOf</code>. Who acted, and for whom, are roles on the entry. That is the material O is read from.<span class="src"><a href="https://w3.org/TR/prov-o/">w3.org/TR/prov-o</a></span></div>
+  </aside>
+</section>
+
+<!-- D · arithmetic -->
+<section class="sec" aria-labelledby="d-h">
+  <div class="main">
+    <div class="head"><span class="eyebrow">D · moving between cells</span><h2 id="d-h">Undo is XOR 1. Landing is −16. The counterparty flips bit 8.</h2>
+    <p>Every cell has a mirror that undoes it, and every pending cell has a fact twin it lands on. When the other party records the outcome, O flips, because O is relative to whoever writes the entry.</p></div>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 1000 320" role="img" aria-label="Left: HOLD 22 lands as SEND 6 by minus 16, and SEND 6 is undone by REVERSE 7 by XOR 1. Right: REQUEST 20 lands as ASSUME 4 when the requester records it, or as GRANT 12 when the granter records it.">
+        <defs><marker id="d1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="ah"/></marker></defs>
+        <text x="40" y="22" class="tm">mirror and twin</text>
+        <rect x="60" y="40" width="160" height="66" rx="6" class="boxs"/><text x="74" y="62" class="tc ts">22</text><text x="74" y="84" class="tb">HOLD</text><text x="74" y="99" class="tm">pending · push</text>
+        <rect x="300" y="40" width="160" height="66" rx="6" class="boxs"/><text x="314" y="62" class="tc ts">23</text><text x="314" y="84" class="tb">RECALL</text><text x="314" y="99" class="tm">pending · undo push</text>
+        <rect x="60" y="210" width="160" height="66" rx="6" class="box"/><text x="74" y="232" class="tc ts">6</text><text x="74" y="254" class="tb">SEND</text><text x="74" y="269" class="tm">committed · push</text>
+        <rect x="300" y="210" width="160" height="66" rx="6" class="box"/><text x="314" y="232" class="tc ts">7</text><text x="314" y="254" class="tb">REVERSE</text><text x="314" y="269" class="tm">committed · undo push</text>
+        <line x1="220" y1="73" x2="296" y2="73" class="ln" marker-end="url(#d1)"/><text x="258" y="64" text-anchor="middle" class="tx">⊕1</text>
+        <line x1="220" y1="243" x2="296" y2="243" class="ln" marker-end="url(#d1)"/><text x="258" y="234" text-anchor="middle" class="tx">⊕1</text>
+        <line x1="140" y1="106" x2="140" y2="206" class="ln" marker-end="url(#d1)"/><text x="150" y="152" class="tx">−16</text><text x="150" y="168" class="tm">lands as</text>
+        <line x1="380" y1="106" x2="380" y2="206" class="ln" marker-end="url(#d1)"/><text x="390" y="152" class="tx">−16</text><text x="390" y="168" class="tm">lands as</text>
+
+        <line x1="500" y1="20" x2="500" y2="300" class="thin dash"/>
+
+        <text x="540" y="22" class="tm">who records the outcome</text>
+        <rect x="680" y="40" width="160" height="66" rx="6" class="boxs"/><text x="694" y="62" class="tc ts">20</text><text x="694" y="84" class="tb">REQUEST</text><text x="694" y="99" class="tm">I ask for a permission</text>
+        <rect x="560" y="210" width="160" height="66" rx="6" class="box"/><text x="574" y="232" class="tc ts">4</text><text x="574" y="254" class="tb">ASSUME</text><text x="574" y="269" class="tm">I take it under policy</text>
+        <rect x="800" y="210" width="160" height="66" rx="6" class="boxd"/><text x="814" y="232" class="tc td">12</text><text x="814" y="254" class="tb">GRANT</text><text x="814" y="269" class="tm">you confer it on me</text>
+        <path d="M730 106 L660 206" class="ln" marker-end="url(#d1)"/><text x="602" y="150" class="tx">I record it</text><text x="602" y="166" class="tm">−16</text>
+        <path d="M790 106 L860 206" class="ln sd" marker-end="url(#d1)"/><text x="846" y="150" class="tx">you record it</text><text x="846" y="166" class="tm td">−16, then ⊕8</text>
+        <text x="740" y="304" text-anchor="middle" class="tm">GRANT 12 ⊕1 = REVOKE 13, its own mirror</text>
+      </svg>
+      </div>
+      <figcaption>Two checks on every name: a cell's mirror must read as its undo, and a pending cell's twin must read as its outcome. 64 mirror pairs and 64 twins hold across the table.</figcaption>
+    </figure>
+  </div>
+  <aside class="rail l" aria-label="Research notes">
+    <div class="note res"><span class="t">Hohfeld's correlatives</span>Right ↔ duty, power ↔ liability: one relation, seen from each side. lands-as = (c − 16) ⊕ 8 is that rule written as arithmetic.<span class="src"><a href="https://www.ics.uci.edu/~alspaugh/cls/shr/hohfeld.html">Hohfeld's legal relations</a></span></div>
+  </aside>
+  <aside class="rail r" aria-label="Research notes">
+    <div class="note res"><span class="t">ODRL: duty has no cell</span>Permission, prohibition, duty. A duty is a pending act the duty-holder owes (a HOLD, an accepted OFFER); its fact twin discharges it. A prohibition is a guard: no <code>may</code>, plus policy.<span class="src"><a href="https://w3.org/TR/odrl-model/">ODRL 2.2</a></span></div>
+    <div class="note kern"><span class="t">Explains corpus lemma L2</span>The same actor is "self" for one verb and "other" for another. O was never a property of the verb.</div>
+  </aside>
+</section>
+
+<!-- E · transfers -->
+<section class="sec" aria-labelledby="e-h">
+  <div class="main">
+    <div class="head"><span class="eyebrow">E · transfers, kept trim</span><h2 id="e-h">One entry per transfer, eight cells for every case</h2>
+    <p>Transfers are the most frequent activity, so they get the leanest shape. One entry names from, to, quantity and unit, and the Books post both legs. O, M and D cover push or pull, two-phase, and reversal. Void, timeout and exchange add no cells.</p></div>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 1000 380" role="img" aria-label="Left: one SEND entry posts a debit leg on book A and a credit leg on book B, summing to zero. Right: HOLD posts as SEND, SEND reverses as REVERSE, and PREAUTHORISE captures as COLLECT under a mandate. Void and timeout retire a pending item without any cell.">
+        <defs><marker id="e1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="ah"/></marker></defs>
+        <text x="40" y="24" class="tm">one entry, two legs</text>
+        <rect x="40" y="140" width="180" height="84" rx="6" class="boxs"/><text x="56" y="164" class="tb">SEND · 6</text><text x="56" y="186" class="tc">from A · to B</text><text x="56" y="206" class="tc">120 EUR</text>
+        <rect x="290" y="56" width="130" height="68" rx="6" class="box"/><text x="306" y="80" class="tx">book A</text><text x="306" y="106" class="tc ts" style="font-size:16px">−120</text>
+        <rect x="290" y="240" width="130" height="68" rx="6" class="box"/><text x="306" y="264" class="tx">book B</text><text x="306" y="290" class="tc td" style="font-size:16px">+120</text>
+        <path d="M220 166 L286 104" class="ln" marker-end="url(#e1)"/><text x="232" y="124" class="tm">debit leg</text>
+        <path d="M220 200 L286 262" class="ln" marker-end="url(#e1)"/><text x="232" y="250" class="tm">credit leg</text>
+        <text x="355" y="186" text-anchor="middle" class="tb">Σ = 0</text>
+        <text x="355" y="204" text-anchor="middle" class="tm">per book and unit</text>
+
+        <line x1="455" y1="20" x2="455" y2="360" class="thin dash"/>
+
+        <text x="480" y="44" class="tm">push · source is my book</text>
+        <rect x="480" y="56" width="140" height="56" rx="6" class="boxs"/><text x="494" y="80" class="tb">HOLD</text><text x="494" y="99" class="tm">22 · reserves q</text>
+        <rect x="700" y="56" width="120" height="56" rx="6" class="box"/><text x="714" y="80" class="tb">SEND</text><text x="714" y="99" class="tm">6 · posts</text>
+        <rect x="870" y="56" width="118" height="56" rx="6" class="box"/><text x="884" y="80" class="tb">REVERSE</text><text x="884" y="99" class="tm">7 · inverse</text>
+        <line x1="620" y1="84" x2="696" y2="84" class="ln" marker-end="url(#e1)"/><text x="658" y="76" text-anchor="middle" class="tm">post · cites</text>
+        <line x1="820" y1="84" x2="866" y2="84" class="ln" marker-end="url(#e1)"/><text x="843" y="76" text-anchor="middle" class="tm">cites</text>
+
+        <circle cx="550" cy="200" r="34" class="boxm"/><text x="550" y="197" text-anchor="middle" class="tb">retire</text><text x="550" y="213" text-anchor="middle" class="tm">no cell</text>
+        <line x1="550" y1="112" x2="550" y2="162" class="ln dash" marker-end="url(#e1)"/><text x="560" y="142" class="tm">void · timeout</text>
+        <line x1="550" y1="290" x2="550" y2="238" class="ln dash" marker-end="url(#e1)"/><text x="560" y="268" class="tm">void · timeout</text>
+
+        <rect x="700" y="232" width="200" height="26" rx="13" class="boxd"/><text x="800" y="249" text-anchor="middle" class="tx td">needs a mandate (may)</text>
+        <text x="480" y="282" class="tm">pull · source is their book</text>
+        <rect x="480" y="290" width="140" height="56" rx="6" class="boxs"/><text x="494" y="314" class="tb">PREAUTHORISE</text><text x="494" y="333" class="tm">30 · reserves q</text>
+        <rect x="700" y="290" width="120" height="56" rx="6" class="box"/><text x="714" y="314" class="tb">COLLECT</text><text x="714" y="333" class="tm">14 · posts</text>
+        <rect x="870" y="290" width="118" height="56" rx="6" class="box"/><text x="884" y="314" class="tb">REFUND</text><text x="884" y="333" class="tm">15 · inverse</text>
+        <line x1="620" y1="318" x2="696" y2="318" class="ln" marker-end="url(#e1)"/><text x="658" y="310" text-anchor="middle" class="tm">capture</text>
+        <line x1="820" y1="318" x2="866" y2="318" class="ln" marker-end="url(#e1)"/><text x="843" y="310" text-anchor="middle" class="tm">cites</text>
+        <line x1="760" y1="262" x2="760" y2="286" class="ln sd"/>
+      </svg>
+      </div>
+      <figcaption>Pending transfers reserve on both books, then post by citing the hold. Void and timeout retire the hold; that is a seed operation, so it takes no cell. Reversals post the exact inverse and cite the original, so corrections stay visible.</figcaption>
+    </figure>
+    <div class="scroll">
+    <table class="grid2">
+      <thead><tr><th></th><th>committed</th><th>pending</th></tr></thead>
+      <tbody>
+        <tr><th>push · source mine</th><td><span class="c">6</span> SEND · <span class="c">7</span> REVERSE</td><td><span class="c">22</span> HOLD · <span class="c">23</span> RECALL</td></tr>
+        <tr><th>pull · source theirs, mandate</th><td><span class="c">14</span> COLLECT · <span class="c">15</span> REFUND</td><td><span class="c">30</span> PREAUTHORISE · <span class="c">31</span> CREDIT-MEMO</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem">The same eight shapes repeat for resources (S = 1: DISPATCH, DRAW, RESERVE, REQUISITION…) and for observation (F = 1: DEBITED, RECEIVED, PAYABLE, RECEIVABLE…).</p>
+  </div>
+  <aside class="rail l" aria-label="Research notes">
+    <div class="note res"><span class="t">TigerBeetle</span>A transfer is one record with a debit account and a credit account. Two-phase: pending reserves, then a follow-up record posts or voids it by <code>pending_id</code>, or a timeout expires it. The original is never edited.<span class="src"><a href="https://docs.tigerbeetle.com/coding/two-phase-transfers/">two-phase transfers</a> · <a href="https://docs.tigerbeetle.com/reference/transfer">transfer</a></span></div>
+  </aside>
+  <aside class="rail r" aria-label="Research notes">
+    <div class="note res"><span class="t">REA duality</span>An exchange is a pair of events, give and take, of different resources, which must balance. Here that is two linked transfers committed together. No EXCHANGE verb.<span class="src"><a href="https://en.wikipedia.org/wiki/Resources,_Events,_Agents">Resources, Events, Agents</a></span></div>
+    <div class="note kern"><span class="t">v1 implied postings stay</span>An end-phase entry with <code>use</code> and <code>pool</code> moves pool → activity at zero extra bytes. It is an internal SEND where both books have one owner.</div>
+  </aside>
+</section>
+
+<!-- F · primitives -->
+<section class="sec" aria-labelledby="f-h">
+  <div class="main">
+    <div class="head"><span class="eyebrow">F · primitives</span><h2 id="f-h">Primitives build and run the matrix. They are not cells in it.</h2>
+    <p>Two levels are kept apart. The meta level supplies the axes, the operations that open and close occurrences, and the framing of the log. The object level is the matrix: recorded changes in relationships between services, resources and principals.</p></div>
+    <figure>
+      <div class="scroll">
+      <svg viewBox="0 0 1000 330" role="img" aria-label="Three meta-level groups sit above the matrix. Laws of Form moves become its axes, seed forms create, close and run its cells, and kernel framing wraps every entry. The matrix below shows 128 cells, with transfer cells and weak cells marked.">
+        <defs><marker id="f1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" class="ah"/></marker></defs>
+        <text x="20" y="24" class="tm">meta · defines and runs the matrix</text>
+        <rect x="20" y="36" width="290" height="96" rx="8" class="box"/><text x="36" y="60" class="tb">Laws of Form moves</text><text x="36" y="82" class="tc">given · cross · call</text><text x="36" y="100" class="tc">combine · re-enter</text><text x="36" y="122" class="tm">they are the axes</text>
+        <rect x="355" y="36" width="290" height="96" rx="8" class="box"/><text x="371" y="60" class="tb">Seed forms</text><text x="371" y="82" class="tc">relation · rule · action · activate</text><text x="371" y="100" class="tc">invoke · fresh · emit · retire</text><text x="371" y="122" class="tm">define, open, close and run cells</text>
+        <rect x="690" y="36" width="290" height="96" rx="8" class="box"/><text x="706" y="60" class="tb">Kernel framing</text><text x="706" y="82" class="tc">OPEN · COMMIT · BIND · ACK</text><text x="706" y="100" class="tc">segments · Register · journal</text><text x="706" y="122" class="tm">frame the log, not facts in it</text>
+        <line x1="165" y1="132" x2="165" y2="196" class="ln" marker-end="url(#f1)"/><text x="175" y="168" class="tm">F S M O R D</text>
+        <line x1="500" y1="132" x2="500" y2="196" class="ln" marker-end="url(#f1)"/><text x="510" y="168" class="tm">fresh · retire</text>
+        <line x1="835" y1="132" x2="835" y2="196" class="ln" marker-end="url(#f1)"/><text x="845" y="168" class="tm">wraps each entry</text>
+        <rect x="20" y="200" width="960" height="116" rx="8" class="boxs" style="fill:var(--surface)"/>
+        <rect class="gc" x="40" y="226" width="8" height="8"/><rect class="gc" x="50" y="226" width="8" height="8"/><rect class="gc" x="60" y="226" width="8" height="8"/><rect class="gc" x="70" y="226" width="8" height="8"/><rect class="gc" x="80" y="226" width="8" height="8"/><rect class="gc" x="90" y="226" width="8" height="8"/><rect class="gt" x="100" y="226" width="8" height="8"/><rect class="gt" x="110" y="226" width="8" height="8"/><rect class="gc" x="120" y="226" width="8" height="8"/><rect class="gc" x="130" y="226" width="8" height="8"/><rect class="gc" x="140" y="226" width="8" height="8"/><rect class="gc" x="150" y="226" width="8" height="8"/><rect class="gc" x="160" y="226" width="8" height="8"/><rect class="gc" x="170" y="226" width="8" height="8"/><rect class="gt" x="180" y="226" width="8" height="8"/><rect class="gt" x="190" y="226" width="8" height="8"/><rect class="gc" x="40" y="236" width="8" height="8"/><rect class="gc" x="50" y="236" width="8" height="8"/><rect class="gc" x="60" y="236" width="8" height="8"/><rect class="gc" x="70" y="236" width="8" height="8"/><rect class="gc" x="80" y="236" width="8" height="8"/><rect class="gc" x="90" y="236" width="8" height="8"/><rect class="gt" x="100" y="236" width="8" height="8"/><rect class="gt" x="110" y="236" width="8" height="8"/><rect class="gc" x="120" y="236" width="8" height="8"/><rect class="gc" x="130" y="236" width="8" height="8"/><rect class="gc" x="140" y="236" width="8" height="8"/><rect class="gc" x="150" y="236" width="8" height="8"/><rect class="gc" x="160" y="236" width="8" height="8"/><rect class="gc" x="170" y="236" width="8" height="8"/><rect class="gt" x="180" y="236" width="8" height="8"/><rect class="gt" x="190" y="236" width="8" height="8"/><rect class="gc" x="40" y="246" width="8" height="8"/><rect class="gc" x="50" y="246" width="8" height="8"/><rect class="gc" x="60" y="246" width="8" height="8"/><rect class="gc" x="70" y="246" width="8" height="8"/><rect class="gc" x="80" y="246" width="8" height="8"/><rect class="gc" x="90" y="246" width="8" height="8"/><rect class="gt" x="100" y="246" width="8" height="8"/><rect class="gt" x="110" y="246" width="8" height="8"/><rect class="gc" x="120" y="246" width="8" height="8"/><rect class="gc" x="130" y="246" width="8" height="8"/><rect class="gc" x="140" y="246" width="8" height="8"/><rect class="gc" x="150" y="246" width="8" height="8"/><rect class="gc" x="160" y="246" width="8" height="8"/><rect class="gc" x="170" y="246" width="8" height="8"/><rect class="gt" x="180" y="246" width="8" height="8"/><rect class="gt" x="190" y="246" width="8" height="8"/><rect class="gc" x="40" y="256" width="8" height="8"/><rect class="gc" x="50" y="256" width="8" height="8"/><rect class="gc" x="60" y="256" width="8" height="8"/><rect class="gc" x="70" y="256" width="8" height="8"/><rect class="gc" x="80" y="256" width="8" height="8"/><rect class="gc" x="90" y="256" width="8" height="8"/><rect class="gt" x="100" y="256" width="8" height="8"/><rect class="gw" x="110" y="256" width="8" height="8"/><rect class="gc" x="120" y="256" width="8" height="8"/><rect class="gw" x="130" y="256" width="8" height="8"/><rect class="gc" x="140" y="256" width="8" height="8"/><rect class="gc" x="150" y="256" width="8" height="8"/><rect class="gc" x="160" y="256" width="8" height="8"/><rect class="gw" x="170" y="256" width="8" height="8"/><rect class="gt" x="180" y="256" width="8" height="8"/><rect class="gt" x="190" y="256" width="8" height="8"/><rect class="gc" x="40" y="266" width="8" height="8"/><rect class="gc" x="50" y="266" width="8" height="8"/><rect class="gc" x="60" y="266" width="8" height="8"/><rect class="gc" x="70" y="266" width="8" height="8"/><rect class="gc" x="80" y="266" width="8" height="8"/><rect class="gc" x="90" y="266" width="8" height="8"/><rect class="gt" x="100" y="266" width="8" height="8"/><rect class="gt" x="110" y="266" width="8" height="8"/><rect class="gc" x="120" y="266" width="8" height="8"/><rect class="gc" x="130" y="266" width="8" height="8"/><rect class="gc" x="140" y="266" width="8" height="8"/><rect class="gc" x="150" y="266" width="8" height="8"/><rect class="gc" x="160" y="266" width="8" height="8"/><rect class="gc" x="170" y="266" width="8" height="8"/><rect class="gt" x="180" y="266" width="8" height="8"/><rect class="gt" x="190" y="266" width="8" height="8"/><rect class="gc" x="40" y="276" width="8" height="8"/><rect class="gc" x="50" y="276" width="8" height="8"/><rect class="gc" x="60" y="276" width="8" height="8"/><rect class="gc" x="70" y="276" width="8" height="8"/><rect class="gc" x="80" y="276" width="8" height="8"/><rect class="gc" x="90" y="276" width="8" height="8"/><rect class="gt" x="100" y="276" width="8" height="8"/><rect class="gt" x="110" y="276" width="8" height="8"/><rect class="gc" x="120" y="276" width="8" height="8"/><rect class="gc" x="130" y="276" width="8" height="8"/><rect class="gc" x="140" y="276" width="8" height="8"/><rect class="gw" x="150" y="276" width="8" height="8"/><rect class="gw" x="160" y="276" width="8" height="8"/><rect class="gw" x="170" y="276" width="8" height="8"/><rect class="gt" x="180" y="276" width="8" height="8"/><rect class="gt" x="190" y="276" width="8" height="8"/><rect class="gc" x="40" y="286" width="8" height="8"/><rect class="gc" x="50" y="286" width="8" height="8"/><rect class="gc" x="60" y="286" width="8" height="8"/><rect class="gc" x="70" y="286" width="8" height="8"/><rect class="gc" x="80" y="286" width="8" height="8"/><rect class="gc" x="90" y="286" width="8" height="8"/><rect class="gt" x="100" y="286" width="8" height="8"/><rect class="gw" x="110" y="286" width="8" height="8"/><rect class="gc" x="120" y="286" width="8" height="8"/><rect class="gc" x="130" y="286" width="8" height="8"/><rect class="gc" x="140" y="286" width="8" height="8"/><rect class="gc" x="150" y="286" width="8" height="8"/><rect class="gc" x="160" y="286" width="8" height="8"/><rect class="gc" x="170" y="286" width="8" height="8"/><rect class="gt" x="180" y="286" width="8" height="8"/><rect class="gt" x="190" y="286" width="8" height="8"/><rect class="gc" x="40" y="296" width="8" height="8"/><rect class="gc" x="50" y="296" width="8" height="8"/><rect class="gc" x="60" y="296" width="8" height="8"/><rect class="gc" x="70" y="296" width="8" height="8"/><rect class="gw" x="80" y="296" width="8" height="8"/><rect class="gw" x="90" y="296" width="8" height="8"/><rect class="gt" x="100" y="296" width="8" height="8"/><rect class="gw" x="110" y="296" width="8" height="8"/><rect class="gc" x="120" y="296" width="8" height="8"/><rect class="gc" x="130" y="296" width="8" height="8"/><rect class="gc" x="140" y="296" width="8" height="8"/><rect class="gw" x="150" y="296" width="8" height="8"/><rect class="gw" x="160" y="296" width="8" height="8"/><rect class="gw" x="170" y="296" width="8" height="8"/><rect class="gt" x="180" y="296" width="8" height="8"/><rect class="gt" x="190" y="296" width="8" height="8"/>
+        <text x="220" y="230" class="tb">object · the 128-cell matrix</text>
+        <text x="220" y="250" class="tx">recorded relationship changes between services, resources and principals</text>
+        <rect x="220" y="264" width="9" height="9" class="gt"/><text x="236" y="272" class="tm">transfer cells (to)</text>
+        <rect x="360" y="264" width="9" height="9" class="gw"/><text x="376" y="272" class="tm">13 weak cells, proposed empty</text>
+        <text x="220" y="298" class="tx">Kept as inhabitants: <tspan class="tc ts">2</tspan> DECLARE (CREATE = DECLARE on a fresh referent) · <tspan class="tc ts">12</tspan> GRANT · <tspan class="tc ts">13</tspan> REVOKE</text>
+      </svg>
+      </div>
+      <figcaption>Each small square is one position, 16 per row (row = c ÷ 16). The matrix stays a full 7-cube for masking even where a cell has no verb.</figcaption>
+    </figure>
+    <h3>Folded into existing cells or into the seed</h3>
+    <ul class="fold">
+      <li><span class="was">AMEND</span><span class="now">DECLARE citing the prior value. <code>is</code> holds one value, so a new value replaces the old.</span></li>
+      <li><span class="was">DELEGATE</span><span class="now">GRANT whose granter's own authority was granted: attenuation guard plus depth.</span></li>
+      <li><span class="was">EXPIRE · LAPSE · VOID · CANCEL · DECLINE</span><span class="now">retire on a pending item; the cause (clock, refusal) is a role.</span></li>
+      <li><span class="was">RESUME · SUSPEND</span><span class="now">START / STOP with <code>preserve-state</code>.</span></li>
+      <li><span class="was">MODE_CHANGE · CALIBRATE</span><span class="now">SET, with the property as a role.</span></li>
+      <li><span class="was">EXCHANGE · split · fee</span><span class="now">linked transfers committed together.</span></li>
+    </ul>
+  </div>
+  <aside class="rail l" aria-label="Research notes">
+    <div class="note res"><span class="t">Object capabilities</span>Authority can be narrowed but never widened, and revocation goes through a caretaker. That is the guard for granting from a grant, and the meaning of REVOKE.<span class="src"><a href="https://en.wikipedia.org/wiki/Object-capability_model">object-capability model</a></span></div>
+  </aside>
+  <aside class="rail r" aria-label="Context">
+    <div class="note kern"><span class="t">Why OPEN and COMMIT leave the matrix</span>They open and seal segments, and BIND and ACK act on the Register and the journal. They shape the log every fact sits in, so they stay in the kernel descriptor.</div>
+    <div class="note kern"><span class="t">Open for the owner</span>Accept F = enact / observe and O = affected party is the recorder? Name or empty the 13 weak cells?</div>
+  </aside>
+</section>
+
+<footer>
+  <span>Working draft, 30 Nov 2026. Candidates only; nothing here is adopted. Built from <code>verb-table-128-fresh.md</code>, which holds the full 128-cell table.</span>
+  <div class="srcs">
+    <a href="https://docs.tigerbeetle.com/coding/two-phase-transfers/">TigerBeetle</a>
+    <a href="https://en.wikipedia.org/wiki/Resources,_Events,_Agents">REA</a>
+    <a href="https://en.wikipedia.org/wiki/Design_%26_Engineering_Methodology_for_Organizations">DEMO</a>
+    <a href="https://www.ics.uci.edu/~alspaugh/cls/shr/hohfeld.html">Hohfeld</a>
+    <a href="https://www.dca.fee.unicamp.br/projects/sapiens/Resources/Agents/Platforms/FIPA/specs/fipa00037/PC00037E.html">FIPA ACL</a>
+    <a href="https://w3.org/TR/odrl-model/">ODRL 2.2</a>
+    <a href="https://www.w3.org/TR/vocab-ssn-2023/">SOSA / SSN</a>
+    <a href="https://w3.org/TR/prov-o/">PROV-O</a>
+    <a href="https://en.wikipedia.org/wiki/Object-capability_model">Object capabilities</a>
+    <a href="https://kubernetes.io/docs/concepts/architecture/controller/">Kubernetes controllers</a>
+  </div>
+</footer>
+</div>
+
+</body></html>
