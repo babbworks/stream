@@ -7,7 +7,7 @@ seal/fuzz limits.
 Standing: **proposal and measured baseline, not spec.** Nothing here changes
 the wire format, kernel, Reader, compact-header draft, or a decision. The
 header-check recommendation requires an owner disposition and a wire-version
-amendment before implementation. Minute findings are FND-076 to FND-084 in
+amendment before implementation. Minute findings are FND-082 to FND-090 in
 the Findings Register; parallel foundational lanes may require renumbering on
 merge.
 
@@ -62,7 +62,7 @@ python3 design/wire-time-analysis/scripts/wire_time_probes.py
    zero. Negative epoch seconds accept. Sample, begin, pending, reported
    and other-subject anchor shapes move the clock because bookkeeping routing
    keys on relation `is` plus kernel property `time`, not the spec c34 shape.
-   Reported-anchor fence overlap is already FND-074.
+   Reported-anchor fence overlap is already FND-080.
 7. **Reversal has two truths that must stay labelled.** Reversing an earlier
    anchor while a later anchor remains live leaves the kernel clock at the
    later anchor; Reader support marks the dependent later entry unsupported
