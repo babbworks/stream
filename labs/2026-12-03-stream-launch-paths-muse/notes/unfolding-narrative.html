@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unfolding — the first kernel activation</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --text: #1a1a1a;
+    --muted: #5a5a5a;
+    --line: #d9d9d9;
+    --accent: #1a5fb4;
+    --code-bg: #f2f2f2;
+    --card: #f7f7f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141414;
+      --text: #e8e8e8;
+      --muted: #a8a8a8;
+      --line: #3a3a3a;
+      --accent: #7fb3e8;
+      --code-bg: #242424;
+      --card: #1e1e1e;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0 auto;
+    max-width: 680px;
+    padding: 24px 20px 64px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Optimistic AI VF", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1 { font-size: 26px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 20px; line-height: 1.3; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 20px 0 6px; }
+  p { margin: 0 0 12px; }
+  .sub { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+  .status {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin: 0 0 24px;
+    font-size: 15px;
+  }
+  .status b { color: var(--accent); }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 14px;
+    background: var(--code-bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  pre {
+    background: var(--code-bg);
+    padding: 12px 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  pre code { background: none; padding: 0; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 16px; font-size: 15px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; }
+  .step {
+    border-left: 3px solid var(--accent);
+    padding: 2px 0 2px 14px;
+    margin: 0 0 16px;
+  }
+  .step .t { color: var(--muted); font-size: 14px; }
+  .open { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; }
+  .open b { color: var(--accent); }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<h1>The Unfolding — the first kernel activation</h1>
+<p class="sub">From the exact moment after the first command is given in the CLI — the kernel’s first activation, starting from 1 unit of kind.</p>
+
+<div class="status">
+<b>Working draft, for iteration — refocused on the first kernel activation.</b> This document is part of the launch-paths lab. It narrates the first command — <code>init</code>, which activates the kernel and creates the log from <b>1 unit of kind</b> — through the zones (Z0–Z5) and the pipeline (P1–P8). The start is one unit, and that unit is (of) kind “kind” (the root kind, the kind of kinds); the unfoldment stays immersed in that one unit. Sections are numbered so you can say “change §3” or “expand §5” and I will. Open points are listed at the end.
+</div>
+
+<h2>§0 · t = 0 — the first command</h2>
+<p>The first command is given: <code>init</code>. It activates the kernel and creates the log. (The exact argv form is the CLI’s own — the log name, the roots, the policy reference, the time source; the path is the same for any <code>init</code>.) The shell reads the line and the process spawns (Z0.1). The interpreter starts in isolated mode (Z0.2, <code>-I</code> — no user site, no <code>PYTHONPATH</code> — so the launch is reproducible on any machine). The import graph loads (Z0.3): the kernel, the reader, the header codec, the canonical body, the store, the packs, the books, genesis and policy. Then argv is parsed and dispatched (Z0.4): the command is <code>init</code>.</p>
+<p>Nothing has been read yet — and there is no log to read. This is the first activation: the unfolding starts from the mark, not from a re-proof.</p>
+
+<h2>§1 · Z1 — Decode: the pure zone</h2>
+<p>Before anything is believed, the genesis request is decoded. The bytes are gated (Z1.1: at most 65,536 bytes). The header is scanned and decoded (Z1.2–Z1.3: the GENESIS entry is c=0, no role bits — there is no header to decode in the usual sense, because the mark has no roles yet). The canonical body is parsed (Z1.4: JSON v1 — sorted keys, no whitespace, integers only, no floats, no duplicate keys, re-dump must equal the input). The body shape is checked (Z1.5: the log name, the roots, the policy reference, the time source — the stipulations that accompany the mark). The names are canonicalised (Z1.6: names fold to a canonical case).</p>
+<p>Z1 never touches the disk, the clock, or the state. It is the pure zone: bytes in, a parsed genesis request out — or a refusal. A refusal here is cheap, because nothing has been created yet.</p>
+
+<h2>§2 · Z2 — Construction: the laws unfold first, then the mark</h2>
+<p>Now the kernel is built. The descriptor loads (Z2.1) and its hash is computed (Z2.2) — the hash <em>is</em> the kernel’s identity, K. The tables build (Z2.3: the 128 positions). The move-law check runs (Z2.4: μ, ν and σ over all 128 values — 768 comparisons). The operation-law check runs (Z2.5: enclose is transitive and irreflexive; call is idempotent; cross is involutive with legs summing to zero; self-apply is a least fixed point). The state initialises (Z2.6: empty Struct, Register, Books and Auth; the chain starting as 64 zero characters).</p>
+<p>This is the math path, and it runs at launch — before any log line exists. The laws unfold first, and the log unfolds after them. If a law check fails there is no refusal code for it (an open finding, L0.1); it raises an assertion, because a law failing at construction is not a bad entry — it is a broken kernel.</p>
+<p>Then the mark is made. The mark draws the log boundary L: inside is this log, outside is everything else. The mark IS the first quantity — <b>1 unit of kind</b>. One unit, and that unit is (of) kind “kind”: the first kind, to be named “cross” by the first <code>is</code> entry that follows. The roots are inside (trust supplied). The kernel hash, the policy reference and the time source are declared — the stipulations that accompany the mark, not separate establishments of a quantity and a kind. The root book holds the 1 unit of kind. O for GENESIS is ⊥ (not applicable) — the mark has no other yet; self/other arises only after the first distinction.</p>
+<p>State S₀ after GENESIS: Struct holds L; the Register is empty (kind “kind” and kind “cross” are defined by the first <code>is</code> entries that follow — the thing is created by the mark, defined by the call); the Books hold the root book with 1 unit of kind; Auth holds the roots. The kind is <em>present</em> at genesis (as the unit’s kind) but <em>defined</em> by the first <code>is</code>.</p>
+
+<h2>§3 · Z3 — Replay: skipped — there is no log yet</h2>
+<p>On the first activation there is no replay. Z3 does not run: the file does not exist, the preamble has not been written, there are no framing lines and no entries to re-prove. The first kernel activation is the only launch with no replay — the unfolding starts from the mark, not from a re-proof. Every later activation replays the whole log through the same pipeline; this one creates it.</p>
+<p>That is the first activation’s distinction, and it is also its cost advantage: the first launch pays the construction (the law checks) and the genesis, but no replay.</p>
+
+<h2>§4 · Z4 — Submit: the GENESIS entry</h2>
+<p>The GENESIS entry (c=0, no role bits, O=⊥) goes through the pipeline (P1–P8). The genesis checks run: the roots are present and well-formed, the policy pack is complete, the time source is declared. A malformed genesis is refused — 210 (the first entry is not GENESIS), 211 (a second GENESIS), 213 (the GENESIS policy pack is missing a policy).</p>
+<p>The effect: the log is created. The boundary L exists. The root book holds 1 unit of kind. The roots are in Auth. The file opens with the preamble (line 1, naming K — this kernel, no other), then the GENESIS entry (position 0). The line is assembled and appended (no fsync, single-writer assumed, no locking — the durability caveat, and the first thing a hardware fact would change), and the first seal is computed (the chain hash over the preamble and GENESIS).</p>
+<p>What was <em>not</em> created: the Register is still empty. No kind has been defined yet — kind “kind” and kind “cross” are defined by the first <code>is</code> entries, which follow the genesis. The genesis creates the thing (1 unit of kind); the call defines it.</p>
+
+<h2>§5 · Z5 — View: the first log exists</h2>
+<p>The model builds from the genesis state (Z5.1), and the result is rendered (Z5.2): the log name, K, the boundary L, the root book with 1 unit of kind, the roots, the empty Register — state S₀. The receipt: the genesis receipt (the log name, K, position 0, the digest). The log is now open for the first <code>is</code> entries, which will define kind “kind” (self-referential — its kind is itself, the root kind self-parented, no regress) and kind “cross” (a member of kind “kind”).</p>
+<p>The command is done. What was added to the world is a log — one preamble, one GENESIS entry, one seal — and everything that log means is derived from it by replay, not stored anywhere else. The next command will be the first opening, and it will replay what this one created.</p>
+
+<h2>§6 · The cost, and the profiles</h2>
+<p>The first activation costs the construction (the law checks) plus the genesis plus the first seal. There is no replay. The profiles — minimal, fast, verified, exhaustive — are unfoldings of different depths for <em>opening</em> a log; on the first activation they do not differentiate the way they do on an opening, because there is nothing to replay. They differ only in what they check at construction. The exhaustive full-replay default is pricey on later activations, and is better as an option or a secondary setting than as the only way to open a log — but the first activation pays no replay at all.</p>
+<p>At every step the admission rule is explicit (P2): each step admits only what it can verify — the byte gate, the header check, the descriptor’s K, the genesis checks, the seal. Nothing is admitted on trust except what the profile names as trusted.</p>
+
+<h2>§7 · What if it fails</h2>
+<p>A refused genesis is not recorded as an entry — there is no log yet to record it in. The refusal is reported, and the log is not created. (A refused <em>entry</em> on a later activation takes a position in the log; a refused <em>genesis</em> leaves nothing behind.)</p>
+
+<table>
+<tr><th>Code</th><th>Where</th><th>What it means</th></tr>
+<tr><td>210</td><td>Z4 · genesis</td><td>First entry is not GENESIS.</td></tr>
+<tr><td>211</td><td>Z4 · genesis</td><td>A second GENESIS.</td></tr>
+<tr><td>213</td><td>Z4 · genesis</td><td>GENESIS policy pack is missing a policy.</td></tr>
+<tr><td>—</td><td>Z2 · construction</td><td>A law-check failure at construction has no refusal code (L0.1) — it raises an assertion.</td></tr>
+</table>
+
+<h2>§8 · Open points (to iterate on)</h2>
+<div class="open"><b>1. The exact init argv form.</b> The narrative uses <code>init</code> with the log name, the roots, the policy reference and the time source. The real CLI syntax (flags vs a JSON request) should be written in once it is settled — the path does not depend on it.</div>
+<div class="open"><b>2. The first <code>is</code> entries.</b> Do the first <code>is</code> entries (defining kind “kind” and kind “cross”) follow immediately as part of the activation, or are they separate commands? The narrative has them following the genesis; whether they are part of the same activation is open.</div>
+<div class="open"><b>3. The root book.</b> §2/§4 state the root book holds 1 unit of kind at genesis and accumulates the counts thereafter (computed by folding). The exact key shape for the counts is open.</div>
+<div class="open"><b>4. Durability.</b> §4 notes no fsync, single-writer assumed, no locking. The launch contract should say what durability the first activation promises for the first seal.</div>
+<div class="open"><b>5. The construction failure.</b> §2/§7 note a law-check failure at construction has no refusal code (L0.1). The narrative should say what the CLI does then — the answer is part of the launch contract, not yet written.</div>
+<div class="open"><b>6. The profiles on first activation.</b> §6 states the profiles do not differentiate on the first activation the way they do on an opening. Whether they should (e.g. a minimal first activation that skips some construction checks) is open.</div>
+
+<footer>
+Part of the launch-paths lab (<code>2026-12-03-stream-launch-paths-muse</code>), branch <code>lab/launch-vectors-muse</code>. Refocused 2026-12-03 on the first kernel activation, starting from 1 unit of kind (owner direction 006). Sources drawn by reference, never copied: the zone map (<code>notes/zone-map-001.md</code>, <code>traces/zones.csv</code>), the launch paths (<code>traces/launch-paths.csv</code>), the O probe and the 64-pair test, the unfoldment workshop (Q1–Q7). Working draft, 2026-12-03.
+</footer>
+
+</body>
+</html>
