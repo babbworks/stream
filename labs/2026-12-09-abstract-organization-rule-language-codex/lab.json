@@ -1,0 +1,117 @@
+{
+  "id": "2026-12-09-abstract-organization-rule-language-codex",
+  "title": "Abstract organization rule language",
+  "question": "Can a small abstract expression and rule language generate useful organizational or system structures with logical dependencies from changing sets of actors, roles, resources, and constraints, without hardcoding departments, teams, or people, and what is the smallest executable test?",
+  "author": "codex",
+  "created": "2026-12-09",
+  "kind": "changes",
+  "base": {
+    "commit": "eb09c645c84736b9d76dbc216797555382d1f8ae",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "section:unfolding-kernel",
+      "how": "uses"
+    },
+    {
+      "ref": "section:relations-and-matrix",
+      "how": "demonstrates"
+    },
+    {
+      "ref": "section:authority-and-packs",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/stage_entry.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/views.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/README.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/structure-inventory.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:design/registers/stream-init-ledger.ods",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/relations-and-matrix.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1c.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/stream/unfolding-kernel.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/tests/test_laws.py",
+      "how": "uses"
+    },
+    {
+      "ref": "lab:2026-12-06-assemble-worktree-recovery-codex",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/authority-seeds-first-unfolding.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/axis-math-and-unfolding-review.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/compare_clingo.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/concern_authority_probe.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/one-concern-comparison.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/probe.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/sole-owner-partnership-seed-space.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/two_root_unanimity.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/unfolding-scenarios.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/abstract-organization-language/unfolding_explorer.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}

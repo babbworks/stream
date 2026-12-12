@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 101, in <module>
+    main()
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 83, in main
+    assert all(verdicts[pos].accepted for pos in (3, 4, 5))
+AssertionError

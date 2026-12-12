@@ -1,0 +1,4 @@
+microgrid: clingo 5.8.3 agrees on 3 arrangements, eligibility, and dependency closure
+archive: clingo 5.8.3 agrees on 3 arrangements, eligibility, and dependency closure
+capacity-zero case: both engines report no feasible arrangement
+PASS: independent clingo results match the prototype on all checked outputs

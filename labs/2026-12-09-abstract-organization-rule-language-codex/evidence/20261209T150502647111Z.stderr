@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 102, in <module>
+    main()
+  File "<work>/experiments/abstract-organization-language/stage_entry.py", line 78, in main
+    verdicts = kernel.run(data)
+               ^^^^^^^^^^^^^^^^
+  File "<work>/kernel/v0.1c/kernel/kernel01c.py", line 89, in run
+    items, entries, register = w.read_log(data)
+                               ^^^^^^^^^^^^^^^^
+  File "<work>/kernel/v0.1c/wire/stream_wire.py", line 541, in read_log
+    f, ctx = _read_fact(rd, lead, pos, facts, ctx, contexts, cells, batch, register, born)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/kernel/v0.1c/wire/stream_wire.py", line 697, in _read_fact
+    x[k] = _identity(x[k], pos, fi, k, facts, batch, register, born)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/kernel/v0.1c/wire/stream_wire.py", line 728, in _identity
+    raise WireError(400, "unknown Register index")
+stream_wire.WireError: 400: unknown Register index

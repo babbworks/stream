@@ -6,6 +6,7 @@ Living workbooks for the Stream standard. Each is kept as `.ods` (master) and
 | Workbook | Holds |
 |---|---|
 | `stream-init-ledger` | The model and its math: coordinates, moves, derivations, paths, evidence, questions, verb candidates, stems, self/other pairs |
+| `stream-organization-unfolding` | Proposed research crosswalk: organizational seed choices, concerns, patterns, traces, findings, packs, sources, and generated phase and move projections |
 | `stream-spec-register` | Engineering and spec tracking: goals and approaches, decisions, kernel rules, links, runtime moments, operation adjustments, Reader design, representation profiles, packs, heuristics, documents, backlog |
 | `stream-research-register` | Outside sources, lineage and adoption status |
 | `stream-accounting-pairs` | The 28 account-category pairs and 56 directional phrases |
@@ -20,3 +21,15 @@ copies here.
 
 Work status values: Backlog, In progress, In review, Blocked, Paused,
 Complete, Canceled. Nothing here is adopted unless the owner has decided it.
+
+The organization-unfolding workbook is a research snapshot, not a replacement
+for the other registers. Its **Overlap and refresh** sheet identifies copied or
+derived material, the authoritative source, and refresh limitations. Its phase
+and move projections are not live links: regenerate and verify them when the
+initialization ledger changes. Source document links and IDs are references,
+not automatic synchronization of decisions or status. Its question and finding
+IDs were renamed on 2026-12-12 to resolve d-088 short-id collisions with
+`stream-init-ledger`: `Q01`–`Q14` → `OU-Q01`–`OU-Q14`, `F01`–`F21` →
+`OU-F01`–`OU-F21`, and choice IDs likewise (`Q01-O01` → `OU-Q01-O01`).
+References in this workbook and in `stream-test-results` use the new labels;
+`stream-init-ledger` IDs are unchanged.
