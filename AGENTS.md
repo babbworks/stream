@@ -33,6 +33,7 @@ Read its README first.
 | The design backlog (Backlog sheet; work status lives there) | `design/registers/stream-spec-register` |
 | Outside sources and adoption status | `design/registers/stream-research-register` |
 | Imported material compared with Stream: tagged observations, suggested tests, two postures | [`design/outside-comparisons/`](design/outside-comparisons/README.md) |
+| Structural kernel questions not yet a lab or decision: options, invariants, settling tests | [`design/kernel-explorations/`](design/kernel-explorations/README.md) |
 | Account-category pairs and their phrases | `design/registers/stream-accounting-pairs` |
 | Test runs, vectors, benchmarks | `design/registers/stream-test-results` |
 | Kernel construction by language | `design/registers/stream-implementations` |
@@ -161,6 +162,33 @@ or other layered conceptual material:
   test or is an owner framing note, and is deduplicated against
   existing rows. The owner gate and Posture A/B guardrails above apply
   unchanged.
+
+## Kernel explorations — structural questions
+
+Owner- or agent-posed structural kernel questions that are not yet a lab,
+not yet a spec decision, and not an imported-material comparison go through
+the Kernel Explorations Register in
+[`design/kernel-explorations/`](design/kernel-explorations/README.md).
+Read that README before logging one. The register is research guidance,
+never normative: registration is not adoption, a question is not a
+direction, and an option row is not a design.
+
+- Log the question first (`questions.csv`, `KEX-QNNN`), in the poser's
+  terms, with who posed it, its layer, invariants at stake, and a settling
+  test. Standing defaults to `parked` after triage: recorded, not
+  scheduled, not lost.
+- Record options (`options.csv`, `KEX-ONNN`) including the status quo, each
+  with posture, fundamental touched, change scale, reversibility,
+  invariants, and settling test — or mark it inspiration-only.
+- Proposed treatments of the 128, the moves, or the table must state
+  generators and relations and how every extension traces back to base
+  positions or entries, checked mechanically. An untraceable extension is
+  a new stipulation and is named as one.
+- Boundaries: imported source to Outside Comparisons, work that runs to a
+  lab, disposition to the Decisions log or Backlog through the owner gate.
+  This register never holds the decision itself.
+- Cite rows by bare id (`KEX-Q001`), never `@`-prefixed or as Markdown
+  anchor links, for the same concordance reason as EXT rows.
 
 ## Rules
 
