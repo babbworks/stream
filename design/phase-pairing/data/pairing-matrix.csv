@@ -1,0 +1,21 @@
+family,target_phase,candidate_phase,verdict,count
+begin_candidate,begin,begin,accepted,16
+begin_candidate,begin,end,accepted,16
+begin_candidate,begin,instant,accepted,16
+begin_candidate,begin,sample,accepted,16
+establishment_candidate,instant,begin,accepted,32
+establishment_candidate,instant,end,refused 603,32
+establishment_candidate,instant,instant,accepted,32
+establishment_candidate,instant,sample,accepted,32
+pending_settle,begin,begin,accepted,16
+pending_settle,begin,end,refused 603,16
+pending_settle,begin,instant,accepted,16
+pending_settle,begin,sample,accepted,16
+pending_settle,instant,begin,accepted,16
+pending_settle,instant,end,refused 603,16
+pending_settle,instant,instant,accepted,16
+pending_settle,instant,sample,accepted,16
+pending_settle,sample,begin,accepted,16
+pending_settle,sample,end,refused 603,16
+pending_settle,sample,instant,accepted,16
+pending_settle,sample,sample,accepted,16
