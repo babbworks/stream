@@ -1,0 +1,41 @@
+code,in kernel,in v0.1c table,static clause,observed refusals,Legal() clause (observed),status,kernel reason
+102,True,,outside 1 to 6,2,not modelled 2,UNCOVERED,time anchor not readable
+110,False,"no preamble first, a second preamble, or a bad magic or wire version",outside 1 to 6,0,,UNOBSERVED,
+120,False,"truncated bytes, a non-minimal varint, invalid UTF-8 or non-NFC text",outside 1 to 6,0,,UNOBSERVED,
+121,False,unknown control code,outside 1 to 6,0,,UNOBSERVED,
+122,False,a reserved bit or code is set,outside 1 to 6,0,,UNOBSERVED,
+123,False,"a fact has no header and no context, or a role has no value",outside 1 to 6,0,,UNOBSERVED,
+124,False,a move record carries a header,outside 1 to 6,0,,UNOBSERVED,
+125,False,a reference or link does not point back to something that exists (or leaves its batch),outside 1 to 6,0,,UNOBSERVED,
+126,False,a compound continuation that is not a fact,outside 1 to 6,0,,UNOBSERVED,
+127,False,"batches nest, a batch is open at a seal, or a close has no batch",outside 1 to 6,0,,UNOBSERVED,
+128,False,"a context number not assigned in the current segment (P2, d-072)",outside 1 to 6,0,,UNOBSERVED,
+200,True,,outside 1 to 6,1,not modelled 1,UNCOVERED,GENESIS seed is not this kernel
+203,True,,outside 1 to 6,1,not modelled 1,UNCOVERED,time anchor goes backwards
+210,True,,outside 1 to 6,1,4 authority 1,MAPPED,GENESIS must be the first entry | the first entry must be GENESIS
+211,True,,outside 1 to 6,1,not modelled 1,UNCOVERED,a log has one GENESIS
+212,True,,outside 1 to 6,3,not modelled 3,UNCOVERED,GENESIS must name at least one root | a further GENESIS fact births a root into the log
+213,True,,outside 1 to 6,1,not modelled 1,UNCOVERED,the policy pack is missing or does not state every policy
+400,True,,outside 1 to 6,2,1 address 1; not modelled 1,MAPPED,Register {reg} is not known | the book is not known
+401,True,,outside 1 to 6,1,Legal() allows 1,UNCOVERED,Register {reg} has not been declared ({pol} is {self.policy.get(pol)}) | kind births are not allowed (births.kinds)
+403,True,,outside 1 to 6,2,4 authority 2,MAPPED,every entry names its recorder (rec) | the recorder or actor is not known to this log
+412,True,"a quantity in a unit with no declared step, or a grant's limit with no unit (d-089)",outside 1 to 6,22,not modelled 14; Legal() allows 4; 3 phase 4,MAPPED,a grant's limit names no unit
+500,True,,1 address,153,1 address 153,MAPPED,stored F={F} S={S} O={O} but the log gives F={dF} S={dS} O={dO}
+501,True,,2 roles,2,2 roles 2,MAPPED,"the subject is absent, so O cannot be derived"
+600,True,,3 phase,100,3 phase 100,MAPPED,an undo cites the entry it undoes | cites: no such entry | retire: no such entry
+601,True,,3 phase,626,3 phase 328; 5 stratum 295; 4 authority 2; not modelled 1,SPLIT,a continuation names the same {key} as what it cites | a settlement flips O exactly when the other party records it | ad
+602,True,,3 phase,500,3 phase 467; Legal() allows 32; not modelled 1,MAPPED,retire: not an open pending or in-progress item | the anchor is already undone | the cited entry is not an open pending 
+603,True,,3 phase,565,3 phase 339; 5 stratum 96; Legal() allows 92; not modelled 34; 6 conservation 4,SPLIT,an end cites an open begin with the same position
+610,True,,outside 1 to 6,10,Legal() allows 5; 5 stratum 4; 4 authority 1,SPLIT,acknowledges: cites a live entry | acknowledges: not a party to the entry | actuates: give the outcome | actuates: links
+611,True,,outside 1 to 6,3,5 stratum 2; Legal() allows 1,MAPPED,already acknowledged | already has a reported outcome | already recorded into this book
+701,True,,2 roles,10,2 roles 10,MAPPED,a reported entry must name its source (src)
+702,True,,6 conservation,3,6 conservation 3,MAPPED,a resource is already in another place
+703,True,,6 conservation,21,3 phase 10; 6 conservation 7; Legal() allows 3; 5 stratum 1,SPLIT,not enough available | reversing would take the book below zero
+704,True,,2 roles,6,Legal() allows 3; 2 roles 3,MAPPED,"a transfer that posts needs from, to, unit and quantity | not in that boundary | nothing to withdraw | unit differs from"
+705,True,,4 authority,54,4 authority 49; not modelled 5,MAPPED,no authority over the boundary | no authority over the subject | no authority over what is granted over | no authority t
+706,True,,4 authority,1,4 authority 1,MAPPED,the recorder holds no grant to record for the actor
+707,True,,4 authority,7,4 authority 7,MAPPED,a widened grant exceeds what the amender holds | re-granting needs the grant action | this exceeds what the granter hold
+708,True,,outside 1 to 6,3,Legal() allows 3,UNCOVERED,step limit reached while tracing authority
+709,True,,4 authority,3,4 authority 3,MAPPED,the recorder holds no right to write to this log
+710,True,,2 roles,0,,UNOBSERVED,quantity must be greater than zero
+715,True,"an anchor advances the clock past its grant's limit (P3, d-073)",outside 1 to 6,1,not modelled 1,UNCOVERED,the anchor advances the clock past its grant's limit
