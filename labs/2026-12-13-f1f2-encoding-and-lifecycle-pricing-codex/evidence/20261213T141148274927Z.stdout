@@ -1,0 +1,47 @@
+{
+  "accepted_one_segment": {
+    "added_sealed_bytes": 129,
+    "entries_bytes": 31,
+    "full_log_bytes": 1527,
+    "segment_and_seal_bytes": 98,
+    "verdict": "accepted"
+  },
+  "accepted_sequence": {
+    "added_sealed_bytes": 325,
+    "full_log_bytes": 1723,
+    "verdict": "accepted"
+  },
+  "baseline_full_log_bytes": 1398,
+  "grant_two_cells": {
+    "entry_bytes": 12,
+    "sealed_segment_bytes": 110,
+    "segment_and_seal_bytes": 98
+  },
+  "missing_settlement_cell": "refused 705",
+  "pending_admission": {
+    "entry_bytes": 8,
+    "sealed_segment_bytes": 106,
+    "segment_and_seal_bytes": 98
+  },
+  "qualification": "root-issued ordinary grant on a single-board v0.1c log; not a d-112 grant, full consent or cross-board gen-spec encoding",
+  "rejected_settlement_attempt": {
+    "entry_bytes": 11,
+    "sealed_segment_bytes": 109,
+    "segment_and_seal_bytes": 98
+  },
+  "revocation": {
+    "entry_bytes": 14,
+    "sealed_segment_bytes": 112,
+    "segment_and_seal_bytes": 98
+  },
+  "revoked_sequence": {
+    "added_sealed_bytes": 437,
+    "full_log_bytes": 1835,
+    "verdict": "refused 705"
+  },
+  "settlement_attempt": {
+    "entry_bytes": 11,
+    "sealed_segment_bytes": 109,
+    "segment_and_seal_bytes": 98
+  }
+}

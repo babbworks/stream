@@ -74,6 +74,26 @@ def main():
     settled_data = w._extend(fs, links)
     settle_cost = component(settled_data[len(w.data):])
 
+    # Replay the very same facts together in one sealed segment. The links and
+    # register references stay the same because entry positions do not change.
+    grant_fact = fact(eb.cell(0, 0, 0, 2, 0, 1), 'sok',
+        {'s':{'reg':base.ids['P']}, 'o':{'reg':base.ids['MQ']},
+         'k':[pending_cell, settled_cell]}, base.boss, uses=5)
+    items, _, _ = eb.stream.w.read_log(base.data)
+    grouped = base.data + eb.stream.w.encode([
+        {'control':'segment', 'prev':items[-1]['chain']},
+        {'entry':[grant_fact]}, {'entry':[fp]},
+        {'entry':[dict(fs, links=links)]}, {'control':'seal'}])
+    previous_kernel = im.REAL.Kernel
+    im.REAL.Kernel = im.KERNELS['C'].Kernel
+    try:
+        status, grouped_kernel = eb.stream.replay_kernel(grouped, base.policy)
+    finally:
+        im.REAL.Kernel = previous_kernel
+    assert status['status'] == 'complete'
+    assert all(grouped_kernel.verdicts[p].accepted for p in (gpos, ppos, ppos + 1))
+    grouped_cost = component(grouped[len(base.data):])
+
     single = base.copy()
     grant(single, (pending_cell,))
     ppos_single, result = single.add(pending(single))
@@ -99,12 +119,17 @@ def main():
            'rejected_settlement_attempt':rejected_cost,
            'accepted_sequence':{'verdict':good['verdict'],
                'full_log_bytes':len(settled_data), 'added_sealed_bytes':len(settled_data)-start},
+           'accepted_one_segment':{'verdict':'accepted',
+               'full_log_bytes':len(grouped), 'added_sealed_bytes':len(grouped)-start,
+               'segment_and_seal_bytes':grouped_cost['segment_and_seal_bytes'],
+               'entries_bytes':grouped_cost['entry_bytes']},
            'missing_settlement_cell':missing_cell['verdict'],
            'revoked_sequence':{'verdict':after_revoke['verdict'],
                'full_log_bytes':len(rejected_data), 'added_sealed_bytes':len(rejected_data)-start},
            'qualification':'root-issued ordinary grant on a single-board v0.1c log; '
                'not a d-112 grant, full consent or cross-board gen-spec encoding'}
     assert out['accepted_sequence']['added_sealed_bytes'] == sum(x['sealed_segment_bytes'] for x in (grant_cost,pending_cost,settle_cost))
+    assert out['accepted_one_segment']['entries_bytes'] == sum(x['entry_bytes'] for x in (grant_cost,pending_cost,settle_cost))
     assert out['revoked_sequence']['added_sealed_bytes'] == sum(x['sealed_segment_bytes'] for x in (grant_cost,pending_cost,revoke_cost,rejected_cost))
     print(json.dumps(out, indent=2, sort_keys=True))
     temp.cleanup()

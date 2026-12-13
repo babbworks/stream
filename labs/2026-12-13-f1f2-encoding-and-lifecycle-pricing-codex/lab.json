@@ -105,12 +105,12 @@
     },
     {
       "ref": "file:experiments/f1f2-encoding/native_consent_wire.py",
-      "how": "changes",
-      "auto": true
+      "how": "tests"
     },
     {
       "ref": "file:experiments/f1f2-encoding/native_consent_wire.py",
-      "how": "tests"
+      "how": "changes",
+      "auto": true
     }
   ]
 }
