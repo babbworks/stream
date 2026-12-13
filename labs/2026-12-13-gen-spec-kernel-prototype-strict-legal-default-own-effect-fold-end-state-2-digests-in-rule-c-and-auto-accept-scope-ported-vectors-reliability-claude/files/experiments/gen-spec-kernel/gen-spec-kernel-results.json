@@ -1,0 +1,585 @@
+{
+ "1 strict default": {
+  "lenient (without the strict phase-law check)": {
+   "buckets": {
+    "corpora": {
+     "declared break": 52,
+     "declared relaxation": 3,
+     "downstream of an earlier divergence (not independently classified)": 42,
+     "not modelled": 110,
+     "same": 830,
+     "same verdict, other clause": 6
+    },
+    "probes": {
+     "declared break": 710,
+     "downstream of an earlier divergence (not independently classified)": 96,
+     "not modelled": 396,
+     "proposed declared relaxation (register row not adopted)": 16,
+     "same": 1856,
+     "same verdict, other clause": 118
+    },
+    "vectors": {
+     "not modelled": 46,
+     "same": 165,
+     "same verdict, other clause": 2
+    }
+   },
+   "downstream, by the divergence that caused it": {
+    "in begin M0 D1: both accept, effect differs in ['members']": 8,
+    "in instant M1 D0: prototype refuses (8.1), v0.1c accepts": 24,
+    "is begin M0 D1: both accept, effect differs in ['registry']": 8,
+    "is instant M0 D0: prototype refuses (7.2), v0.1c accepts": 1,
+    "is instant M1 D0: prototype refuses (8.1), v0.1c accepts": 24,
+    "may instant M1 D0: prototype refuses (8.1), v0.1c accepts": 24,
+    "to begin M0 D1: both accept, effect differs in ['books']": 8,
+    "to instant M0 D0: prototype accepts, v0.1c refuses": 3,
+    "to instant M0 D0: prototype refuses (6.1), v0.1c accepts": 1,
+    "to instant M0 D0: prototype refuses (7.4), v0.1c accepts": 2,
+    "to instant M1 D0: prototype refuses (4.2), v0.1c accepts": 3,
+    "to instant M1 D0: prototype refuses (8.1), v0.1c accepts": 32
+   },
+   "effect audit (both accept, prototype modelled)": {
+    "differs, but downstream of an earlier divergence in the same log (not classified)": 36,
+    "differs: a begin-phase settlement or undo that lenient Legal() allows (LEGAL-GAP-2 and 3; the strict check refuses it)": 36,
+    "differs: a sample changed an item's state in v0.1c (proposed row 8.3-r4b)": 48,
+    "differs: grant uses only (the prototype consumes a use at the completing act only)": 23,
+    "effect agrees": 1027
+   },
+   "entries recorded": 4652,
+   "entries where only one side refused": {
+    "prototype accepts, v0.1c refuses": 117,
+    "prototype refuses, v0.1c accepts": 834
+   },
+   "not modelled, by reason": {
+    "accepted by the prototype; vN.Nc refused N outside the modelled clauses": 18,
+    "amend": 9,
+    "bookkeeping entry": 14,
+    "candidate not observed (wire refused or crash)": 144,
+    "context entry": 1,
+    "continuation shape not modelled (other side)": 52,
+    "end of a pending begin (the reversal interval is not modelled)": 92,
+    "grant limit unit not stated": 13,
+    "move record": 2,
+    "not tracked (a copy made for a compound or batch entry)": 3,
+    "state tainted by an unmodelled entry at N": 202,
+    "unknown reference 'register N'": 1,
+    "validity window (needs the clock)": 1
+   },
+   "unattributed first effect differences, by shape": {},
+   "undeclared divergences": 0,
+   "undeclared, listed": []
+  },
+  "strict (candidate default)": {
+   "buckets": {
+    "corpora": {
+     "declared break": 52,
+     "declared relaxation": 3,
+     "downstream of an earlier divergence (not independently classified)": 50,
+     "not modelled": 110,
+     "proposed declared break (strict phase law; row not adopted)": 64,
+     "same": 758,
+     "same verdict, other clause": 6
+    },
+    "probes": {
+     "declared break": 582,
+     "downstream of an earlier divergence (not independently classified)": 352,
+     "not modelled": 352,
+     "proposed declared break (strict phase law; row not adopted)": 80,
+     "proposed declared relaxation (register row not adopted)": 16,
+     "same": 1696,
+     "same verdict, other clause": 114
+    },
+    "vectors": {
+     "not modelled": 46,
+     "same": 165,
+     "same verdict, other clause": 2
+    }
+   },
+   "downstream, by the divergence that caused it": {
+    "in begin M0 D1: prototype refuses (LAW-COORDINATE), v0.1c accepts": 8,
+    "in instant M1 D0: prototype refuses (8.1), v0.1c accepts": 24,
+    "in sample M1 D0: prototype refuses (LAW-COORDINATE), v0.1c accepts": 64,
+    "is begin M0 D1: prototype refuses (LAW-COORDINATE), v0.1c accepts": 8,
+    "is instant M0 D0: prototype refuses (7.2), v0.1c accepts": 1,
+    "is instant M1 D0: prototype refuses (8.1), v0.1c accepts": 24,
+    "is sample M1 D0: prototype refuses (LAW-COORDINATE), v0.1c accepts": 64,
+    "may begin M0 D1: prototype refuses (LAW-COORDINATE), v0.1c accepts": 8,
+    "may instant M1 D0: prototype refuses (8.1), v0.1c accepts": 24,
+    "may sample M1 D0: prototype refuses (LAW-COORDINATE), v0.1c accepts": 64,
+    "to begin M0 D1: prototype refuses (LAW-COORDINATE), v0.1c accepts": 8,
+    "to instant M0 D0: prototype accepts, v0.1c refuses": 3,
+    "to instant M0 D0: prototype refuses (6.1), v0.1c accepts": 1,
+    "to instant M0 D0: prototype refuses (7.4), v0.1c accepts": 2,
+    "to instant M1 D0: prototype refuses (4.2), v0.1c accepts": 3,
+    "to instant M1 D0: prototype refuses (8.1), v0.1c accepts": 32,
+    "to sample M1 D0: prototype refuses (LAW-COORDINATE), v0.1c accepts": 64
+   },
+   "effect audit (both accept, prototype modelled)": {
+    "differs, but downstream of an earlier divergence in the same log (not classified)": 32,
+    "differs: a sample changed an item's state in v0.1c (proposed row 8.3-r4b)": 32,
+    "differs: grant uses only (the prototype consumes a use at the completing act only)": 3,
+    "effect agrees": 931
+   },
+   "entries recorded": 4652,
+   "entries where only one side refused": {
+    "prototype accepts, v0.1c refuses": 133,
+    "prototype refuses, v0.1c accepts": 1022
+   },
+   "not modelled, by reason": {
+    "accepted by the prototype; vN.Nc refused N outside the modelled clauses": 18,
+    "amend": 9,
+    "bookkeeping entry": 14,
+    "candidate not observed (wire refused or crash)": 144,
+    "context entry": 1,
+    "continuation shape not modelled (other side)": 52,
+    "end of a pending begin (the reversal interval is not modelled)": 48,
+    "grant limit unit not stated": 13,
+    "move record": 2,
+    "not tracked (a copy made for a compound or batch entry)": 3,
+    "state tainted by an unmodelled entry at N": 202,
+    "unknown reference 'register N'": 1,
+    "validity window (needs the clock)": 1
+   },
+   "unattributed first effect differences, by shape": {},
+   "undeclared divergences": 0,
+   "undeclared, listed": []
+  }
+ },
+ "3 replay on the prototype alone": {
+  "clean-interpreter run": "70 vectors replayed on the prototype alone; 70 pass; v0.1c kernel imported: False",
+  "pass": 70,
+  "v0.1c kernel imported": false,
+  "vectors": 70
+ },
+ "3a ported vectors": {
+  "buckets": {
+   "not modelled": 44,
+   "same": 166,
+   "same verdict, other clause": 3
+  },
+  "entries": 213,
+  "per vector": {
+   "at least one entry not modelled": 18,
+   "every entry agrees": 28,
+   "every entry modelled, at least one differs": 6
+  },
+  "vectors": 52
+ },
+ "3b new vectors": {
+  "classes": {
+   "agrees": 98,
+   "decided departure (d-110)": 7,
+   "decided departure (d-112)": 1,
+   "declared (alpha 8.3-r3)": 1,
+   "declared (alpha 8.3-r6)": 1,
+   "proposed (strict phase law; rows LEGAL-GAP-1 to 3, not adopted)": 2,
+   "v0.1c bug candidate (row 8.3-r4b): its earlier sample settled the pending item, so the real settlement is refused": 1
+  },
+  "intent met": 111,
+  "steps": 111,
+  "vectors": 18
+ },
+ "3c refusal families": {
+  "proposal": {
+   "601": {
+    "entries": 574,
+    "prototype families": {
+     "clause 3: phase/identity-mismatch": 130,
+     "clause 3: phase/pairing": 149,
+     "clause 5: stratum/frame-crossing": 290,
+     "downstream of an earlier divergence": 1,
+     "prototype: not modelled": 4
+    },
+    "reason texts that land on more than one clause": [
+     "the cells differ in bits a continuation can't change"
+    ]
+   },
+   "603": {
+    "entries": 533,
+    "prototype families": {
+     "clause 3: phase/coordinate": 16,
+     "clause 3: phase/pairing": 256,
+     "clause 5: stratum/frame-crossing": 96,
+     "downstream of an earlier divergence": 64,
+     "prototype: not modelled": 101
+    },
+    "reason texts that land on more than one clause": [
+     "an end cites an open begin with the same position"
+    ]
+   },
+   "703": {
+    "entries": 26,
+    "prototype families": {
+     "clause 3: phase/identity-mismatch": 4,
+     "clause 3: phase/pairing": 6,
+     "clause 5: stratum/promotion": 1,
+     "clause 6: conservation/balance": 4,
+     "downstream of an earlier divergence": 3,
+     "prototype accepts": 3,
+     "prototype: not modelled": 5
+    },
+    "reason texts that land on more than one clause": [
+     "not enough available"
+    ]
+   }
+  },
+  "table": [
+   {
+    "code": 601,
+    "entries": 290,
+    "prototype": "clause 5: stratum/frame-crossing",
+    "v0.1c reason (digits folded)": "the cells differ in bits a continuation can't change"
+   },
+   {
+    "code": 601,
+    "entries": 144,
+    "prototype": "clause 3: phase/pairing",
+    "v0.1c reason (digits folded)": "settling goes from pending to committed"
+   },
+   {
+    "code": 601,
+    "entries": 65,
+    "prototype": "clause 3: phase/identity-mismatch",
+    "v0.1c reason (digits folded)": "a continuation names the same o as what it cites"
+   },
+   {
+    "code": 601,
+    "entries": 48,
+    "prototype": "clause 3: phase/identity-mismatch",
+    "v0.1c reason (digits folded)": "a continuation names the same s as what it cites"
+   },
+   {
+    "code": 601,
+    "entries": 16,
+    "prototype": "clause 3: phase/identity-mismatch",
+    "v0.1c reason (digits folded)": "a continuation names the same k as what it cites"
+   },
+   {
+    "code": 601,
+    "entries": 5,
+    "prototype": "clause 3: phase/pairing",
+    "v0.1c reason (digits folded)": "settling posts the pending amount, unless it adjusts with a reason (d-N)"
+   },
+   {
+    "code": 601,
+    "entries": 1,
+    "prototype": "clause 3: phase/identity-mismatch",
+    "v0.1c reason (digits folded)": "the cells differ in bits a continuation can't change"
+   },
+   {
+    "code": 601,
+    "entries": 1,
+    "prototype": "prototype: not modelled",
+    "v0.1c reason (digits folded)": "settling posts the pending amount, unless it adjusts with a reason (d-N)"
+   },
+   {
+    "code": 601,
+    "entries": 1,
+    "prototype": "prototype: not modelled",
+    "v0.1c reason (digits folded)": "of bookkeeping entries, only a time anchor can be continued, and only by undoing it"
+   },
+   {
+    "code": 601,
+    "entries": 1,
+    "prototype": "downstream of an earlier divergence",
+    "v0.1c reason (digits folded)": "the cells differ in bits a continuation can't change"
+   },
+   {
+    "code": 601,
+    "entries": 1,
+    "prototype": "prototype: not modelled",
+    "v0.1c reason (digits folded)": "an amendment names the same holder as its grant"
+   },
+   {
+    "code": 601,
+    "entries": 1,
+    "prototype": "prototype: not modelled",
+    "v0.1c reason (digits folded)": "adjust must cite a live grant"
+   },
+   {
+    "code": 603,
+    "entries": 256,
+    "prototype": "clause 3: phase/pairing",
+    "v0.1c reason (digits folded)": "an end cites an open begin with the same position"
+   },
+   {
+    "code": 603,
+    "entries": 101,
+    "prototype": "prototype: not modelled",
+    "v0.1c reason (digits folded)": "an end cites an open begin with the same position"
+   },
+   {
+    "code": 603,
+    "entries": 96,
+    "prototype": "clause 5: stratum/frame-crossing",
+    "v0.1c reason (digits folded)": "an end cites an open begin with the same position"
+   },
+   {
+    "code": 603,
+    "entries": 64,
+    "prototype": "downstream of an earlier divergence",
+    "v0.1c reason (digits folded)": "an end cites an open begin with the same position"
+   },
+   {
+    "code": 603,
+    "entries": 16,
+    "prototype": "clause 3: phase/coordinate",
+    "v0.1c reason (digits folded)": "an end cites an open begin with the same position"
+   },
+   {
+    "code": 703,
+    "entries": 6,
+    "prototype": "clause 3: phase/pairing",
+    "v0.1c reason (digits folded)": "reversing would take the book below zero"
+   },
+   {
+    "code": 703,
+    "entries": 4,
+    "prototype": "clause 6: conservation/balance",
+    "v0.1c reason (digits folded)": "not enough available"
+   },
+   {
+    "code": 703,
+    "entries": 4,
+    "prototype": "clause 3: phase/identity-mismatch",
+    "v0.1c reason (digits folded)": "not enough available"
+   },
+   {
+    "code": 703,
+    "entries": 4,
+    "prototype": "prototype: not modelled",
+    "v0.1c reason (digits folded)": "reversing would take the book below zero"
+   },
+   {
+    "code": 703,
+    "entries": 3,
+    "prototype": "prototype accepts",
+    "v0.1c reason (digits folded)": "not enough available"
+   },
+   {
+    "code": 703,
+    "entries": 2,
+    "prototype": "downstream of an earlier divergence",
+    "v0.1c reason (digits folded)": "reversing would take the book below zero"
+   },
+   {
+    "code": 703,
+    "entries": 1,
+    "prototype": "prototype: not modelled",
+    "v0.1c reason (digits folded)": "not enough available"
+   },
+   {
+    "code": 703,
+    "entries": 1,
+    "prototype": "clause 5: stratum/promotion",
+    "v0.1c reason (digits folded)": "not enough available"
+   },
+   {
+    "code": 703,
+    "entries": 1,
+    "prototype": "downstream of an earlier divergence",
+    "v0.1c reason (digits folded)": "not enough available"
+   }
+  ]
+ },
+ "4 reliability": {
+  "R1 crash and half-apply": {
+   "(entry, fault point) pairs, including before the swap": 1536,
+   "accepted entries tested": 247,
+   "first problems": [],
+   "pairs where a fault left any visible change or did not raise": 0,
+   "pairs where the retry differed from a clean run": 0
+  },
+  "R2 replay determinism": {
+   "combined digest (first 16)": "c01217d87c92fd70",
+   "key order shuffled, equal": 70,
+   "replayed twice, equal": 70,
+   "separate processes, equal digest under hash seeds": {
+    "0": true,
+    "1": true,
+    "424242": true
+   },
+   "vectors": 70
+  },
+  "R3 seal prefix": {
+   "entries mutated (an accepted amount changed)": 86,
+   "mutations where the digest chain did not split exactly at the mutated entry": 0,
+   "prefix mismatches": 0,
+   "prefixes compared (full replay against the prefix alone)": 320
+  },
+  "R4 checks per act": {
+   "by relation and phase": {
+    "in begin": {
+     "acts": 1,
+     "g_holds_calls": {
+      "max": 0,
+      "mean": 0.0
+     },
+     "grants_examined": {
+      "max": 0,
+      "mean": 0.0
+     },
+     "most grants in the log": 0,
+     "ops": {
+      "max": 5,
+      "mean": 5.0
+     }
+    },
+    "in end": {
+     "acts": 1,
+     "g_holds_calls": {
+      "max": 0,
+      "mean": 0.0
+     },
+     "grants_examined": {
+      "max": 0,
+      "mean": 0.0
+     },
+     "most grants in the log": 0,
+     "ops": {
+      "max": 3,
+      "mean": 3.0
+     }
+    },
+    "in instant": {
+     "acts": 106,
+     "g_holds_calls": {
+      "max": 2,
+      "mean": 0.36
+     },
+     "grants_examined": {
+      "max": 10,
+      "mean": 1.4
+     },
+     "most grants in the log": 4,
+     "ops": {
+      "max": 8,
+      "mean": 6.17
+     }
+    },
+    "is instant": {
+     "acts": 4,
+     "g_holds_calls": {
+      "max": 1,
+      "mean": 0.25
+     },
+     "grants_examined": {
+      "max": 0,
+      "mean": 0.0
+     },
+     "most grants in the log": 1,
+     "ops": {
+      "max": 5,
+      "mean": 3.5
+     }
+    },
+    "may instant": {
+     "acts": 77,
+     "g_holds_calls": {
+      "max": 2,
+      "mean": 0.17
+     },
+     "grants_examined": {
+      "max": 6,
+      "mean": 0.49
+     },
+     "most grants in the log": 4,
+     "ops": {
+      "max": 4,
+      "mean": 2.62
+     }
+    },
+    "to begin": {
+     "acts": 1,
+     "g_holds_calls": {
+      "max": 0,
+      "mean": 0.0
+     },
+     "grants_examined": {
+      "max": 0,
+      "mean": 0.0
+     },
+     "most grants in the log": 0,
+     "ops": {
+      "max": 0,
+      "mean": 0.0
+     }
+    },
+    "to instant": {
+     "acts": 83,
+     "g_holds_calls": {
+      "max": 2,
+      "mean": 0.1
+     },
+     "grants_examined": {
+      "max": 12,
+      "mean": 0.36
+     },
+     "most grants in the log": 3,
+     "ops": {
+      "max": 8,
+      "mean": 4.78
+     }
+    },
+    "to sample": {
+     "acts": 5,
+     "g_holds_calls": {
+      "max": 0,
+      "mean": 0.0
+     },
+     "grants_examined": {
+      "max": 0,
+      "mean": 0.0
+     },
+     "most grants in the log": 0,
+     "ops": {
+      "max": 1,
+      "mean": 0.4
+     }
+    }
+   },
+   "growth with the number of grants": [
+    {
+     "accepted": true,
+     "authority check calls for the admission": 2,
+     "grants examined": 8,
+     "grants in the log": 3,
+     "unrelated grants": 0
+    },
+    {
+     "accepted": true,
+     "authority check calls for the admission": 2,
+     "grants examined": 10,
+     "grants in the log": 4,
+     "unrelated grants": 1
+    },
+    {
+     "accepted": true,
+     "authority check calls for the admission": 2,
+     "grants examined": 28,
+     "grants in the log": 13,
+     "unrelated grants": 10
+    },
+    {
+     "accepted": true,
+     "authority check calls for the admission": 2,
+     "grants examined": 108,
+     "grants in the log": 53,
+     "unrelated grants": 50
+    },
+    {
+     "accepted": true,
+     "authority check calls for the admission": 2,
+     "grants examined": 408,
+     "grants in the log": 203,
+     "unrelated grants": 200
+    }
+   ],
+   "maximum over all acts": {
+    "g_holds_calls": 2,
+    "grants_examined": 12,
+    "ops": 8
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+<work>/design/verb-table/signatures_batch1.py:228: ResourceWarning: unclosed file <_io.TextIOWrapper name='<work>/design/verb-table/verb-table-draft.csv' mode='r' encoding='UTF-8'>
+  draft = {int(r["c"]): r for r in csv.DictReader(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<work>/design/verb-table/signatures_batch2.py:212: ResourceWarning: unclosed file <_io.TextIOWrapper name='<work>/design/verb-table/verb-table-draft.csv' mode='r' encoding='UTF-8'>
+  draft = {int(r["c"]): r for r in csv.DictReader(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<work>/design/verb-table/signatures_batch3.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='<work>/design/verb-table/verb-table-draft.csv' mode='r' encoding='UTF-8'>
+  draft = {int(r["c"]): r for r in csv.DictReader(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<work>/design/verb-table/signatures_batch4.py:255: ResourceWarning: unclosed file <_io.TextIOWrapper name='<work>/design/verb-table/verb-table-draft.csv' mode='r' encoding='UTF-8'>
+  draft = {int(r["c"]): r for r in csv.DictReader(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.......<work>/design/verb-table/signatures_batch1.py:228: ResourceWarning: unclosed file <_io.TextIOWrapper name='<work>/design/verb-table/verb-table-draft.csv' mode='r' encoding='UTF-8'>
+  draft = {int(r["c"]): r for r in csv.DictReader(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<work>/design/verb-table/signatures_batch2.py:212: ResourceWarning: unclosed file <_io.TextIOWrapper name='<work>/design/verb-table/verb-table-draft.csv' mode='r' encoding='UTF-8'>
+  draft = {int(r["c"]): r for r in csv.DictReader(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<work>/design/verb-table/signatures_batch3.py:231: ResourceWarning: unclosed file <_io.TextIOWrapper name='<work>/design/verb-table/verb-table-draft.csv' mode='r' encoding='UTF-8'>
+  draft = {int(r["c"]): r for r in csv.DictReader(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+<work>/design/verb-table/signatures_batch4.py:255: ResourceWarning: unclosed file <_io.TextIOWrapper name='<work>/design/verb-table/verb-table-draft.csv' mode='r' encoding='UTF-8'>
+  draft = {int(r["c"]): r for r in csv.DictReader(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+.....
+----------------------------------------------------------------------
+Ran 12 tests in 101.568s
+
+OK
