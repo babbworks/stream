@@ -1,0 +1,232 @@
+{
+  "id": "2026-12-13-legal-terminal-sample-fix-axes-and-roles-minimality-deferred-o-s-f-consequences-with-in-rule-c-and-auto-accept-phase-pairings-one-by-one-canonical-end-state-candidate-and-refusal-to-clause-map-claude",
+  "title": "Legal() terminal-sample fix, axes and roles minimality, deferred O/S/F consequences with in-rule C and auto-accept, phase pairings one by one, canonical end-state candidate and refusal-to-clause map",
+  "question": "With Legal() corrected for sample readings of terminal items (alpha 8.3 rule 5), what do the declared breaks, undeclared divergences and effect-level sample audit become; can the six axes, their order and roles be derived from laws or shown minimal as a stipulation; do O, S and F earn beyond the single act (settlement, two acts, in-rule C, auto-accept scope and revocation); do the 37 of 48 unadmitted phase coordinates match the probe breaks one by one; and what is a canonical end-state serialisation candidate and the map from each v0.1c refusal to a Legal() clause? Nothing adopted.",
+  "author": "claude",
+  "created": "2026-12-13",
+  "kind": "changes",
+  "base": {
+    "commit": "546ac9b98b59a9afe18a9ac85091b2d1046cd7cc",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:experiments/legal-sample-axes/classify_corpora.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/declared_breaks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/earn_o64.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/earn_slice2.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/end-state-digests.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/end_state.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/fbit_attacks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/fbit_classify.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/gen2.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/in_matrix.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/inrule_report.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/legal-sample-axes-results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/monotone_probe.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/phase_vs_legal.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/refusal-to-clause.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/report.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/settle_vs_draft.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/test_generator_phase.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/test_legal_sample_axes.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/variant_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/workload.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/workloads/context.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/workloads/context.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/workloads/explicit.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/workloads/explicit.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/workloads/long-lag.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/workloads/long-lag.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/workloads/mixed.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/workloads/mixed.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/workloads/no-time.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/workloads/no-time.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/legal_core.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/classify_probes.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/phase_laws.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/sample_fix.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/end_state_v2.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/coords_one_by_one.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/refusal_map.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/axes_minimal.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/deferred.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/legal-sample-axes/test_legal_sample_axes.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:design/sessions/2026-12-13-in-rule-c-adopted.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1d-alpha.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:kernel/v0.1c/kernel/kernel01c.py",
+      "how": "tests"
+    }
+  ]
+}
