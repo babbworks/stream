@@ -1747,3 +1747,8 @@ lab,ref,how
 2026-12-12-wire-cost-shared-fold-codex,file:spec/versions/v0.1d-beta-two.md,uses
 2026-12-12-wire-cost-shared-fold-codex,file:experiments/wire-cost/README.md,changes
 2026-12-12-wire-cost-shared-fold-codex,file:experiments/wire-cost/price.py,changes
+2026-12-13-wire-sequence-cost-codex,file:experiments/wire-sequence-cost/README.md,changes
+2026-12-13-wire-sequence-cost-codex,file:experiments/wire-sequence-cost/study.py,changes
+2026-12-13-wire-sequence-cost-codex,file:spec/versions/gen-spec-1.md,uses
+2026-12-13-wire-sequence-cost-codex,file:kernel/v0.1c/wire/stream_wire.py,uses
+2026-12-13-wire-sequence-cost-codex,file:kernel/v0.1c/kernel/kernel01c.py,uses
