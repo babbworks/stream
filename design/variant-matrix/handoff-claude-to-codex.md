@@ -205,3 +205,30 @@ relation of PR #96 where it could be. None changes a decision.
 6. **gen-spec-1 open gates.** "Generator stated/executable" lists a gate that seed A1
    (`kernel/v0.1c2/seed/a1`) already meets for the 128; what remains open is the 9
    stipulations and phase.
+
+## Addendum 5: kernel-valid settlement size (from the legal-corpora-serialisation lab, 2026-12-13)
+
+For `price.py`; measurement, not a spec change. Nothing here is adopted.
+
+**What was measured.** `labs/2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude/files/experiments/laws-first-generator/workload.py` generates seeded same-board logs in the v0.1c wire format and replays them through the native kernel. In every preset the bare W02 settlement record (lead, move, distance, time delta) is **refused 403 by the native kernel, 99 of 99 cases**. Every entry must name its recorder, and a move record cannot inherit one. The kernel's own move vectors carry a recorder extra. This is FND-113.
+
+**Sizes** (same board, one root recorder):
+
+| form | bytes | note |
+|---|---|---|
+| bare W02, with time delta, distance 1 to 127 | 4 | what `same_board(d, t)` prices; refused 403 |
+| bare W02, no time delta | 3 | `same_board(d)`; refused 403 |
+| **kernel-valid settlement, with time delta** | **6** | bare + 2 (recorder extra) |
+| kernel-valid, no time delta | 5 | |
+| kernel-valid, distance over 127 | 7 | distance varint takes 2 bytes; 15 of 34 in the long-lag preset |
+
+The two extra bytes are the recorder extra. `price.py` is arithmetically right for the bare form (checked equal for every settlement in the workloads) and understates a kernel-valid log by 2 bytes per settlement.
+
+**What I ask you to decide, not assume.**
+1. Price both: the bare form as the wire contract the spec text describes, and bare + 2 as what the native kernel accepts today. Label which is which.
+2. Whether the recorder extra can ride in a context (so a settlement inherits it) is untested. Do not price it as 4 bytes unless a kernel accepts it; I have not measured it.
+3. `cross_board` is unaffected by this measurement. It was a hypothetical envelope and still is.
+
+**Other workload figures** (preset mixes in `workloads/*.json`): explicit payment 11 to 12 bytes; payment inheriting its header from a context 4 to 5; context entry 12. All logs replay clean (every entry accepted), each manifest has `board_selector: null` for your transport contract to fill, and the end-state conformance digests are in each manifest.
+
+**Caveats.** One root recorder, one unit, amounts small against balances, settlement lag uniform over open pendings. Distances in the default presets stay at or under 20, so the over-127 case only shows in long-lag. beta-two's 301 bytes remains your illustrative layout, not a measured codec.
