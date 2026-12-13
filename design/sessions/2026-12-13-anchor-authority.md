@@ -1,0 +1,2 @@
+# Anchor authority decision 2026-12-13 (closes d-038 direction)
+Anchor writing is grantable authority. Root holds by default. Root may delegate anchor grant scoped by board, rate, max jump, validity, revocable. Single-authority systems root anchors; group systems delegate to clock service or quorum principal under same mechanism. Anchor reversal root/granter only per d-103; Reader marks unsupported after reversal.
