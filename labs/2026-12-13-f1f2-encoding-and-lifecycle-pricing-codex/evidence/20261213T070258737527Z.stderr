@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "<work>/experiments/f1f2-encoding/native_c.py", line 45, in <module>
+    main()
+  File "<work>/experiments/f1f2-encoding/native_c.py", line 24, in main
+    matrix = importlib.import_module('in_matrix')
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/importlib/__init__.py", line 126, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1206, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1178, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1149, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "<work>/labs/2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude/files/experiments/in-rule-variants/in_matrix.py", line 22, in <module>
+    import legal_core as lc  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/labs/2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude/files/experiments/in-rule-variants/legal_core.py", line 43, in <module>
+    import phase_relation as pr  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<work>/labs/2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude/files/experiments/in-rule-variants/phase_relation.py", line 38, in <module>
+    _spec.loader.exec_module(_seed)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1073, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1130, in get_data
+FileNotFoundError: [Errno 2] No such file or directory: '<work>/labs/2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude/files/kernel/v0.1c2/seed/a1/seed.py'

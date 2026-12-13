@@ -66,6 +66,14 @@
     {
       "ref": "file:experiments/f1f2-encoding/check_all.py",
       "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/native_c.py",
+      "how": "changes"
+    },
+    {
+      "ref": "lab:2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude",
+      "how": "uses"
     }
   ]
 }
