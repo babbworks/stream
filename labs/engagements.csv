@@ -1747,6 +1747,13 @@ lab,ref,how
 2026-12-12-wire-cost-shared-fold-codex,file:spec/versions/v0.1d-beta-two.md,uses
 2026-12-12-wire-cost-shared-fold-codex,file:experiments/wire-cost/README.md,changes
 2026-12-12-wire-cost-shared-fold-codex,file:experiments/wire-cost/price.py,changes
+2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex,file:spec/versions/gen-spec-1.md,uses
+2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex,file:design/kernel-explorations/notes/f1-sector-corpus.md,uses
+2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex,file:design/kernel-explorations/notes/f1f2-fbit-test-design.md,uses
+2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex,file:experiments/f1f2-encoding/pricing.py,changes
+2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex,file:experiments/f1f2-encoding/corpus.py,changes
+2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex,file:experiments/f1f2-encoding/probes.py,changes
+2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex,file:experiments/f1f2-encoding/README.md,changes
 2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude,file:experiments/in-rule-variants/classify_corpora.py,changes
 2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude,file:experiments/in-rule-variants/classify_probes.py,changes
 2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude,file:experiments/in-rule-variants/declared-breaks.csv,changes

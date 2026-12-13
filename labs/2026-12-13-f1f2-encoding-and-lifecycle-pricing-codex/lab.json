@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex",
+  "title": "f1f2 encoding and lifecycle pricing",
+  "question": "How do initiation-centre and annotated alpha compare across the F1 sector corpus, F2 ablations and lifecycle sequence costs?",
+  "author": "codex",
+  "created": "2026-12-13",
+  "kind": "changes",
+  "base": {
+    "commit": "687a14b61fda1ca9142261b49f78de6f4c657fe6",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/gen-spec-1.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/kernel-explorations/notes/f1-sector-corpus.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/kernel-explorations/notes/f1f2-fbit-test-design.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/pricing.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/corpus.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/probes.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/README.md",
+      "how": "changes"
+    }
+  ]
+}

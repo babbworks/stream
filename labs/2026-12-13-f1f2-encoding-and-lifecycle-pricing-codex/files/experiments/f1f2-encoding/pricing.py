@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Reproducible candidate entry pricing. This is not a Stream implementation."""
+from __future__ import annotations
+
+import json
+from dataclasses import dataclass
+
+
+def varint(value: int) -> bytes:
+    if value < 0:
+        raise ValueError(value)
+    output = bytearray()
+    while value >= 128:
+        output.append((value & 127) | 128)
+        value >>= 7
+    output.append(value)
+    return bytes(output)
+
+
+def read_varint(data: bytes, offset: int) -> tuple[int, int]:
+    start = offset
+    value = shift = 0
+    while True:
+        if offset >= len(data) or shift > 63:
+            raise ValueError('truncated or oversized varint')
+        part = data[offset]
+        offset += 1
+        value |= (part & 127) << shift
+        if not part & 128:
+            break
+        shift += 7
+    if data[start:offset] != varint(value):
+        raise ValueError('non-canonical varint')
+    return value, offset
+
+
+# Numeric dictionary identifiers are a model input. Exchanging the dictionary,
+# board genesis, signatures/seals, transport framing and causal ordering is not
+# included. Depth steps are the short (birth, fact, child ordinal) triplets.
+OP = {name: i + 1 for i, name in enumerate((
+    'initiate', 'alpha', 'annotate', 'suspend', 'resume', 'promote',
+    'close_offer', 'consent_request', 'grant', 'admit', 'auto_grant',
+    'auto_accept', 'act', 'sample', 'transfer', 'contact', 'observe',
+    'reserve', 'begin', 'finish', 'reverse', 'hold', 'cite', 'balance',
+))}
+META = {'purpose': 1, 'horizon': 2, 'pace': 3, 'mode': 4, 'reason': 5}
+
+
+@dataclass(frozen=True)
+class Entry:
+    op: str
+    board: tuple[int, ...] = (1,)
+    actor: int = 1
+    delta: int = 1
+    fields: tuple[tuple[int, int], ...] = ()
+
+
+def encode(entry: Entry) -> bytes:
+    """Candidate: selector, depth/triplets, signifier, delta, extras+recorder,
+    field count then tag/value pairs. Each field and ID is an unsigned varint.
+    """
+    path = varint(len(entry.board)) + b''.join(
+        varint(birth) + varint(0) + varint(0) for birth in entry.board)
+    fields = b''.join(varint(key) + varint(value) for key, value in entry.fields)
+    return (b'\x01' + path + varint(OP[entry.op]) + varint(entry.delta)
+            + b'\x01' + varint(entry.actor) + varint(len(entry.fields)) + fields)
+
+
+def decode(data: bytes) -> Entry:
+    if not data or data[0] != 1:
+        raise ValueError('selector')
+    depth, pos = read_varint(data, 1)
+    board = []
+    for _ in range(depth):
+        birth, pos = read_varint(data, pos)
+        fact, pos = read_varint(data, pos)
+        child, pos = read_varint(data, pos)
+        if fact or child:
+            raise ValueError('unsupported path component')
+        board.append(birth)
+    op, pos = read_varint(data, pos)
+    delta, pos = read_varint(data, pos)
+    if pos >= len(data) or data[pos] != 1:
+        raise ValueError('recorder extras')
+    actor, pos = read_varint(data, pos + 1)
+    count, pos = read_varint(data, pos)
+    fields = []
+    for _ in range(count):
+        key, pos = read_varint(data, pos)
+        value, pos = read_varint(data, pos)
+        fields.append((key, value))
+    if pos != len(data) or op not in OP.values():
+        raise ValueError('trailing data or unknown operation')
+    return Entry(next(k for k, v in OP.items() if v == op), tuple(board), actor,
+                 delta, tuple(fields))
+
+
+def metadata(**values: int) -> tuple[tuple[int, int], ...]:
+    return tuple((META[k], v) for k, v in values.items())
+
+
+def opening(board: tuple[int, ...], form: str, *, purpose: int = 1,
+            horizon: int = 30, pace: int = 1, mode: int = 1,
+            reason: int = 1) -> list[Entry]:
+    fields = metadata(purpose=purpose, horizon=horizon, pace=pace,
+                      mode=mode, reason=reason)
+    if form == 'centre':
+        return [Entry('initiate', board, fields=fields)]
+    if form == 'alpha-separate':
+        return [Entry('alpha', board), Entry('annotate', board, fields=fields)]
+    if form == 'alpha-inline':
+        return [Entry('alpha', board, fields=fields)]
+    raise ValueError(form)
+
+
+def price(entries: list[Entry]) -> dict:
+    encoded = [encode(e) for e in entries]
+    assert [decode(b) for b in encoded] == entries
+    return {'entries': len(entries), 'bytes': sum(map(len, encoded)),
+            'lengths': [len(b) for b in encoded],
+            'hex': [b.hex() for b in encoded]}
+
+
+def lifecycle(form: str) -> dict[str, list[Entry]]:
+    # These are alternatives with explicit stipulated operations, not claims
+    # that alpha or gen-spec has this concrete wire or transition semantics.
+    root = (1,)
+    child = (1, 2)
+    opened = opening(child, form)
+    return {
+        'initiate': opened,
+        'suspend_resume_consuming': opening(child, form, mode=1) + [
+            Entry('suspend', child), Entry('resume', child, delta=5)],
+        'suspend_resume_holding': opening(child, form, mode=2) + [
+            Entry('suspend', child), Entry('resume', child, delta=5)],
+        'promote': [Entry('observe', child), Entry('promote', child,
+                    fields=((10, 1), (11, 1), (12, 1)))],
+        'close_offer': [Entry('close_offer', child, fields=((13, 2),))],
+        # One foreign owner; actor 1 holds boundary authority, actor 2 member
+        # authority. Request/grant identifiers and target references are model
+        # fields; routing and authentication are excluded.
+        'cross_owner_manual': [Entry('consent_request', root, 1, fields=((14, 2),)),
+            Entry('grant', root, 2, fields=((15, 1),)),
+            Entry('admit', child, 1, fields=((16, 2), (17, 1)))],
+        # New auto-accept grant is an unadopted proposal; no assumption about
+        # whether an additional acceptance entry is required is hidden.
+        'cross_owner_auto_once_explicit_receipt': [Entry('auto_grant', root, 2,
+            fields=((15, 1), (18, 1))), Entry('consent_request', root, 1,
+            fields=((14, 2),)), Entry('auto_accept', root, 2, fields=((19, 1),)),
+            Entry('admit', child, 1, fields=((16, 2), (17, 1)))],
+        'cross_owner_existing_standing_grant': [Entry('admit', child, 1,
+            fields=((16, 2), (17, 1)))],
+    }
+
+
+def main() -> None:
+    for n in (0, 1, 127, 128, 16383, 16384):
+        assert read_varint(varint(n), 0) == (n, len(varint(n)))
+    result = {form: {name: price(entries) for name, entries in lifecycle(form).items()}
+              for form in ('centre', 'alpha-separate', 'alpha-inline')}
+    print(json.dumps(result, indent=2, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()
