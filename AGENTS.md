@@ -38,6 +38,7 @@ Read its README first.
 | Outside sources and adoption status | `design/registers/stream-research-register` |
 | Imported material compared with Stream: tagged observations, suggested tests, two postures | [`design/outside-comparisons/`](design/outside-comparisons/README.md); uniform method [`METHOD.md`](design/outside-comparisons/METHOD.md) |
 | Outside concepts joined to laws, fuse verdicts, costs, tests, owner decisions | [`design/synthesis/fuse-tracking.csv`](design/synthesis/fuse-tracking.csv) |
+| Pure statements: English laws/rules as points/subpoints with standing markers | [`design/synthesis/statements.csv`](design/synthesis/statements.csv); generated story [`statements.md`](design/synthesis/statements.md) |
 | Structural kernel questions not yet a lab or decision: options, invariants, settling tests | [`design/kernel-explorations/`](design/kernel-explorations/README.md) |
 | Mathematical spaces baseline: mapped/incomplete spaces, primitive computations | [`design/mathematical-atlas/`](design/mathematical-atlas/README.md) |
 | Draft Verb Table 128 working table toward affirmed Verb Table v1 | [`design/verb-table/`](design/verb-table/README.md) |
