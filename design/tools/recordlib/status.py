@@ -47,12 +47,14 @@ def append(repo, lab_id, status, by, date, learned=""):
         raise Refused("a rejected lab needs --learned: say what it showed")
     path = inside(repo.root, STATUS)
     path.parent.mkdir(parents=True, exist_ok=True)
-    existing = path.read_text(encoding="utf-8") if path.is_file() else ",".join(STATUS_COLUMNS) + "\n"
+    raw = path.read_bytes() if path.is_file() else (",".join(STATUS_COLUMNS) + "\n").encode("utf-8")
+    ending = registers.line_ending(raw)             # the file keeps its own line ending; only the new row is added
+    existing = raw.decode("utf-8")
     if not existing.endswith("\n"):
-        existing += "\n"
+        existing += ending
     line = io.StringIO()
-    csv.writer(line, lineterminator="\n").writerow([date, lab_id, status, by, learned])
-    path.write_text(existing + line.getvalue(), encoding="utf-8")
+    csv.writer(line, lineterminator=ending).writerow([date, lab_id, status, by, learned])
+    path.write_bytes((existing + line.getvalue()).encode("utf-8"))
 
 
 def _published_on(record):
@@ -87,4 +89,4 @@ def write_index(repo):
     for name, text in build(repo).items():
         path = inside(repo.root, f"labs/{name}")
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
+        registers.write_like(path, text)
