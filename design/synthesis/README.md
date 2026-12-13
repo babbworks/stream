@@ -5,6 +5,21 @@ comparison, extraction, ranking, and disposition are all proposals; the owner
 disposes. No spec text changes from this directory without an owner decision
 in a Draft Spec Amendment session.
 
+## Canonical files and generated views
+
+Uniform method: [`../outside-comparisons/METHOD.md`](../outside-comparisons/METHOD.md).
+Concepts are canonical in `concept-register.csv` (no duplicate
+`concepts.csv`); sources/observations/work remain canonical in
+`design/outside-comparisons/`; findings remain canonical in
+`design/registers/findings.csv`. Fuse decision/cost/test tracking for all
+52 concepts is canonical in `fuse-tracking.csv`. The gen-spec re-mine is a
+generated view:
+
+```sh
+python3 design/synthesis/build_fuse_tracking.py --check
+python3 design/synthesis/build_fuse_tracking.py --write-remine
+```
+
 ## Why this home
 
 `design/synthesis/` sits beside `design/outside-comparisons/` (the register:

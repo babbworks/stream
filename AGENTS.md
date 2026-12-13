@@ -16,10 +16,14 @@
   research guidance, not a normative specification.
 - For imported material compared against Stream — outside papers, theorems
   and ideas, and what they suggest — read
-  [`design/outside-comparisons/README.md`](design/outside-comparisons/README.md):
-  the Outside Comparisons Register, its two postures (compare as-is and
-  revisionary), and the ingestion protocol. Research guidance, not a
-  normative specification.
+  [`design/outside-comparisons/METHOD.md`](design/outside-comparisons/METHOD.md)
+  and [`design/outside-comparisons/README.md`](design/outside-comparisons/README.md):
+  the uniform outside-comparison/method-adoption protocol, the Outside
+  Comparisons Register, and its two postures (compare as-is and revisionary).
+  Research guidance, not a normative specification. No outside concept
+  enters a spec, profile, Reader, or method without a
+  `design/synthesis/fuse-tracking.csv` row naming its law, principle/patch
+  classification, recurring costs, settling test, falsifier, and owner gate.
 
 ## Project documents
 
@@ -32,7 +36,8 @@ Read its README first.
 | Decisions, kernel rules, links, runtime moments, operation adjustments, Reader design, representation profiles, packs, heuristics, documents | `design/registers/stream-spec-register` |
 | The design backlog (Backlog sheet; work status lives there) | `design/registers/stream-spec-register` |
 | Outside sources and adoption status | `design/registers/stream-research-register` |
-| Imported material compared with Stream: tagged observations, suggested tests, two postures | [`design/outside-comparisons/`](design/outside-comparisons/README.md) |
+| Imported material compared with Stream: tagged observations, suggested tests, two postures | [`design/outside-comparisons/`](design/outside-comparisons/README.md); uniform method [`METHOD.md`](design/outside-comparisons/METHOD.md) |
+| Outside concepts joined to laws, fuse verdicts, costs, tests, owner decisions | [`design/synthesis/fuse-tracking.csv`](design/synthesis/fuse-tracking.csv) |
 | Structural kernel questions not yet a lab or decision: options, invariants, settling tests | [`design/kernel-explorations/`](design/kernel-explorations/README.md) |
 | Mathematical spaces baseline: mapped/incomplete spaces, primitive computations | [`design/mathematical-atlas/`](design/mathematical-atlas/README.md) |
 | Draft Verb Table 128 working table toward affirmed Verb Table v1 | [`design/verb-table/`](design/verb-table/README.md) |
@@ -77,7 +82,11 @@ philosophical material for conceptual or technical comparison with Stream —
 a paper, a theorem, a design tradition, a philosophical idea — it goes
 through the Outside Comparisons Register in
 [`design/outside-comparisons/`](design/outside-comparisons/README.md).
-Read that README and its `comparison-template.md` before starting. The
+Read [`METHOD.md`](design/outside-comparisons/METHOD.md), that README, and
+its `comparison-template.md` before starting. METHOD.md is the uniform
+protocol for intake, analogy discipline, concept extraction, principle-vs-
+patch classification, recurring-cost accounting, fuse decisions, file
+updates by stage, and falsification. The
 register is research guidance and inspiration tracking, never normative:
 registration is not adoption, an analogy is not a claim about Stream, and no
 spec change flows directly from a comparison.
