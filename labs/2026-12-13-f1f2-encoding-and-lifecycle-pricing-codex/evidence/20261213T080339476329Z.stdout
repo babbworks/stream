@@ -1,0 +1,83 @@
+{
+  "qualification": "UTF-8 labels and short entry indices only; event semantics, purpose and identity dictionaries, authentication and distribution remain extra",
+  "scenarios": {
+    "S1": {
+      "alpha-inline": {
+        "entries": 54,
+        "external_manifest_sequence_bytes": 1075,
+        "inline_added_bytes": 1217,
+        "inline_manifest_envelope_bytes": 2292,
+        "labels": 49,
+        "manifest_payload_bytes": 1209
+      },
+      "alpha-separate": {
+        "entries": 59,
+        "external_manifest_sequence_bytes": 1145,
+        "inline_added_bytes": 1217,
+        "inline_manifest_envelope_bytes": 2362,
+        "labels": 49,
+        "manifest_payload_bytes": 1209
+      },
+      "centre": {
+        "entries": 54,
+        "external_manifest_sequence_bytes": 1075,
+        "inline_added_bytes": 1217,
+        "inline_manifest_envelope_bytes": 2292,
+        "labels": 49,
+        "manifest_payload_bytes": 1209
+      }
+    },
+    "S2": {
+      "alpha-inline": {
+        "entries": 53,
+        "external_manifest_sequence_bytes": 1299,
+        "inline_added_bytes": 1221,
+        "inline_manifest_envelope_bytes": 2520,
+        "labels": 46,
+        "manifest_payload_bytes": 1213
+      },
+      "alpha-separate": {
+        "entries": 61,
+        "external_manifest_sequence_bytes": 1417,
+        "inline_added_bytes": 1221,
+        "inline_manifest_envelope_bytes": 2638,
+        "labels": 46,
+        "manifest_payload_bytes": 1213
+      },
+      "centre": {
+        "entries": 53,
+        "external_manifest_sequence_bytes": 1299,
+        "inline_added_bytes": 1221,
+        "inline_manifest_envelope_bytes": 2520,
+        "labels": 46,
+        "manifest_payload_bytes": 1213
+      }
+    },
+    "S3": {
+      "alpha-inline": {
+        "entries": 50,
+        "external_manifest_sequence_bytes": 994,
+        "inline_added_bytes": 1270,
+        "inline_manifest_envelope_bytes": 2264,
+        "labels": 46,
+        "manifest_payload_bytes": 1262
+      },
+      "alpha-separate": {
+        "entries": 54,
+        "external_manifest_sequence_bytes": 1047,
+        "inline_added_bytes": 1270,
+        "inline_manifest_envelope_bytes": 2317,
+        "labels": 46,
+        "manifest_payload_bytes": 1262
+      },
+      "centre": {
+        "entries": 50,
+        "external_manifest_sequence_bytes": 994,
+        "inline_added_bytes": 1270,
+        "inline_manifest_envelope_bytes": 2264,
+        "labels": 46,
+        "manifest_payload_bytes": 1262
+      }
+    }
+  }
+}

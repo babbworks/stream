@@ -86,6 +86,22 @@
     {
       "ref": "file:experiments/f1f2-encoding/f2_costs.py",
       "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/native_s3.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/consent_costs.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/manifest_costs.py",
+      "how": "changes"
+    },
+    {
+      "ref": "lab:2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude",
+      "how": "uses"
     }
   ]
 }

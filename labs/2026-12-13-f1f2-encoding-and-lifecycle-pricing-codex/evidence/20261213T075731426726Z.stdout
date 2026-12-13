@@ -1,0 +1,62 @@
+{
+  "native_v01c": {
+    "accounting_entries": 28,
+    "all_accepted": true,
+    "entries_including_genesis": 29,
+    "events": [
+      "invoice 1: place escrow",
+      "bootstrap left book",
+      "bootstrap right book",
+      "invoice 1: partial settlement",
+      "invoice 1: settle remainder",
+      "invoice 2: place escrow",
+      "invoice 2: partial settlement",
+      "invoice 2: settle remainder",
+      "invoice 3: place escrow",
+      "invoice 3: partial settlement",
+      "invoice 3: settle remainder",
+      "invoice 4: place escrow",
+      "invoice 4: partial settlement",
+      "invoice 4: settle remainder",
+      "invoice 5: place escrow",
+      "invoice 5: partial settlement",
+      "invoice 5: settle remainder",
+      "invoice 6: place escrow",
+      "invoice 6: partial settlement",
+      "invoice 6: settle remainder",
+      "invoice 7: place escrow",
+      "invoice 7: partial settlement",
+      "invoice 7: settle remainder",
+      "invoice 8: place escrow",
+      "invoice 8: partial settlement",
+      "invoice 8: settle remainder",
+      "reverse last leg",
+      "repay reversed leg"
+    ],
+    "log_bytes": 542,
+    "net_balances_after_bootstrap_subtraction": {
+      "escrow": 0,
+      "left": 9,
+      "right": 7
+    },
+    "overdraft": {
+      "accepted": false,
+      "books_unchanged": true,
+      "code": 703,
+      "reason": "not enough available"
+    },
+    "repeat_reversal": {
+      "accepted": false,
+      "books_unchanged": true,
+      "code": 602,
+      "reason": "the cited entry is not live, or is already undone"
+    },
+    "sha256": "b7b3d05aa2f259d68cbb06e08592bab58b78c8630925f40202834e3bf6546267"
+  },
+  "proxy_s3_business_balance_subset": {
+    "escrow": 0,
+    "left": 9,
+    "right": 7
+  },
+  "qualification": "single-board root-recorder accounting analogue; not equivalent gen-spec sequence or proxy-wire decoding"
+}

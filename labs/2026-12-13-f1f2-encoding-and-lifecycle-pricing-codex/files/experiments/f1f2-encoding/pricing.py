@@ -41,10 +41,16 @@ OP = {name: i + 1 for i, name in enumerate((
     'initiate', 'alpha', 'annotate', 'suspend', 'resume', 'promote',
     'close_offer', 'consent_request', 'grant', 'admit', 'auto_grant',
     'auto_accept', 'act', 'sample', 'transfer', 'contact', 'observe',
-    'reserve', 'begin', 'finish', 'reverse', 'hold', 'cite', 'balance',
+    'reserve', 'begin', 'finish', 'reverse', 'hold', 'cite', 'balance', 'revoke',
 ))}
 META = {'purpose': 1, 'horizon': 2, 'pace': 3, 'mode': 4, 'reason': 5,
         'horizon_kind': 6, 'reason_target': 7}
+
+# Candidate d-112 auto-grant scope: action, counterparty, kind, boundary,
+# limit, uses, valid-from and valid-until. IDs are short and shared; there is
+# no implicit wildcard. The validity interval [0,168) is a lab convention.
+AUTO_SCOPE = ((40, OP['admit']), (41, 1), (42, 1), (43, 2), (44, 1),
+              (45, 5), (46, 0), (47, 168))
 
 
 @dataclass(frozen=True)
@@ -156,6 +162,23 @@ def price(entries: list[Entry]) -> dict:
             'hex': [b.hex() for b in encoded]}
 
 
+def consent_request(actor: int, owner: int, request_id: int) -> Entry:
+    # Explicit request identity and scoped facts; boundary and kind use short
+    # shared IDs. The request has enough information for the model's match.
+    return Entry('consent_request', (1,), actor, fields=((14, owner), (21, request_id),
+        (40, OP['admit']), (41, actor), (42, 1), (43, 2), (44, 1)))
+
+
+def admission(actor: int, grant_ids: tuple[int, ...], request_ids: tuple[int, ...]) -> Entry:
+    if not 1 <= len(grant_ids) <= 2 or len(request_ids) > 2:
+        raise ValueError('proxy supports one or two grants and at most two requests')
+    fields = ((16, 2), (17, 1))
+    fields += tuple((19+i, grant) for i, grant in enumerate(grant_ids))
+    fields += tuple((21+i, request) for i, request in enumerate(request_ids))
+    fields += ((42, 1), (44, 1))  # member kind and magnitude
+    return Entry('admit', (1, 2), actor, fields=fields)
+
+
 def lifecycle(form: str) -> dict[str, list[Entry]]:
     # These are alternatives with explicit stipulated operations, not claims
     # that alpha or gen-spec has this concrete wire or transition semantics.
@@ -178,26 +201,45 @@ def lifecycle(form: str) -> dict[str, list[Entry]]:
         # One foreign owner; actor 1 holds boundary authority, actor 2 member
         # authority. Request/grant identifiers and target references are model
         # fields; routing and authentication are excluded.
-        'cross_owner_manual': [Entry('consent_request', root, 1, fields=((14, 2),)),
-            Entry('grant', root, 2, fields=((15, 1),)),
-            Entry('admit', child, 1, fields=((16, 2), (17, 1)))],
-        'cross_owner_both_manual': [Entry('consent_request', root, 3, fields=((14, 1),)),
-            Entry('consent_request', root, 3, fields=((14, 2),)),
-            Entry('grant', root, 1, fields=((15, 3),)),
-            Entry('grant', root, 2, fields=((15, 3),)),
-            Entry('admit', child, 3, fields=((16, 2), (17, 1)))],
-        # New auto-accept grant is an unadopted proposal; no assumption about
-        # whether an additional acceptance entry is required is hidden.
+        'cross_owner_manual': [consent_request(1, 2, 1),
+            Entry('grant', root, 2, fields=((15, 1), (18, 1)) + AUTO_SCOPE),
+            admission(1, (1,), (1,))],
+        'cross_owner_both_manual': [consent_request(3, 1, 1),
+            consent_request(3, 2, 2),
+            Entry('grant', root, 1, fields=((15, 3), (18, 1)) +
+                  tuple((k, 3 if k == 41 else v) for k, v in AUTO_SCOPE)),
+            Entry('grant', root, 2, fields=((15, 3), (18, 2)) +
+                  tuple((k, 3 if k == 41 else v) for k, v in AUTO_SCOPE)),
+            admission(3, (1, 2), (1, 2))],
+        # Scoped/revocable auto-acceptance is adopted as a mechanism (d-112).
+        # This wire and a separate receipt remain experiment choices.
         'cross_owner_auto_once_explicit_receipt': [Entry('auto_grant', root, 2,
-            fields=((15, 1), (18, 1))), Entry('consent_request', root, 1,
-            fields=((14, 2),)), Entry('auto_accept', root, 2, fields=((19, 1),)),
-            Entry('admit', child, 1, fields=((16, 2), (17, 1)))],
+            fields=((15, 1), (18, 1)) + AUTO_SCOPE), consent_request(1, 2, 1),
+            Entry('auto_accept', root, 2, fields=((19, 1), (21, 1))),
+            admission(1, (1,), (1,))],
         'cross_owner_auto_existing_explicit_receipt': [
-            Entry('consent_request', root, 1, fields=((14, 2),)),
-            Entry('auto_accept', root, 2, fields=((19, 1),)),
-            Entry('admit', child, 1, fields=((16, 2), (17, 1)))],
-        'cross_owner_existing_standing_grant': [Entry('admit', child, 1,
-            fields=((16, 2), (17, 1)))],
+            consent_request(1, 2, 1),
+            Entry('auto_accept', root, 2, fields=((19, 1), (21, 1))),
+            admission(1, (1,), (1,))],
+        'cross_owner_auto_existing_no_receipt': [
+            consent_request(1, 2, 1), admission(1, (1,), (1,))],
+        'cross_owner_auto_then_revoke_then_manual': [
+            Entry('auto_grant', root, 2, fields=((15, 1), (18, 1)) + AUTO_SCOPE),
+            consent_request(1, 2, 1),
+            Entry('auto_accept', root, 2, fields=((19, 1), (21, 1))),
+            Entry('revoke', root, 2, fields=((19, 1),)),
+            consent_request(1, 2, 2),
+            Entry('grant', root, 2, fields=((15, 1), (18, 2)) + AUTO_SCOPE),
+            admission(1, (2,), (2,))],
+        'cross_owner_one_auto_one_manual': [
+            Entry('auto_grant', root, 1, fields=((15, 3), (18, 1)) +
+                  tuple((k, 3 if k == 41 else v) for k, v in AUTO_SCOPE)),
+            consent_request(3, 1, 1), consent_request(3, 2, 2),
+            Entry('auto_accept', root, 1, fields=((19, 1), (21, 1))),
+            Entry('grant', root, 2, fields=((15, 3), (18, 2)) +
+                  tuple((k, 3 if k == 41 else v) for k, v in AUTO_SCOPE)),
+            admission(3, (1, 2), (1, 2))],
+        'cross_owner_existing_standing_grant': [admission(1, (1,), ())],
     }
 
 

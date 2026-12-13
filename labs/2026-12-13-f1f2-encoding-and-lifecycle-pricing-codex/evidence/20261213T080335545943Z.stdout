@@ -1,0 +1,265 @@
+{
+  "qualification": "shared short IDs, five uses, no revocation, scope changes, routing, authentication or board creation; receipt and direct-standing semantics are experimental and do not decide d-112 implementation",
+  "series": {
+    "1": {
+      "auto_no_receipt": {
+        "bytes": 88,
+        "bytes_per_admission": 88.0,
+        "entries": 3,
+        "grant_creations": 1
+      },
+      "auto_receipt": {
+        "bytes": 103,
+        "bytes_per_admission": 103.0,
+        "entries": 4,
+        "grant_creations": 1
+      },
+      "manual_per_use": {
+        "bytes": 88,
+        "bytes_per_admission": 88.0,
+        "entries": 3,
+        "grant_creations": 1
+      },
+      "manual_standing": {
+        "bytes": 61,
+        "bytes_per_admission": 61.0,
+        "entries": 2,
+        "grant_creations": 1
+      }
+    },
+    "10": {
+      "auto_no_receipt": {
+        "bytes": 579,
+        "bytes_per_admission": 57.9,
+        "entries": 22,
+        "grant_creations": 2
+      },
+      "auto_receipt": {
+        "bytes": 729,
+        "bytes_per_admission": 72.9,
+        "entries": 32,
+        "grant_creations": 2
+      },
+      "manual_per_use": {
+        "bytes": 835,
+        "bytes_per_admission": 83.5,
+        "entries": 30,
+        "grant_creations": 10
+      },
+      "manual_standing": {
+        "bytes": 309,
+        "bytes_per_admission": 30.9,
+        "entries": 12,
+        "grant_creations": 2
+      }
+    },
+    "2": {
+      "auto_no_receipt": {
+        "bytes": 139,
+        "bytes_per_admission": 69.5,
+        "entries": 5,
+        "grant_creations": 1
+      },
+      "auto_receipt": {
+        "bytes": 169,
+        "bytes_per_admission": 84.5,
+        "entries": 7,
+        "grant_creations": 1
+      },
+      "manual_per_use": {
+        "bytes": 171,
+        "bytes_per_admission": 85.5,
+        "entries": 6,
+        "grant_creations": 2
+      },
+      "manual_standing": {
+        "bytes": 85,
+        "bytes_per_admission": 42.5,
+        "entries": 3,
+        "grant_creations": 1
+      }
+    },
+    "3": {
+      "auto_no_receipt": {
+        "bytes": 190,
+        "bytes_per_admission": 63.333,
+        "entries": 7,
+        "grant_creations": 1
+      },
+      "auto_receipt": {
+        "bytes": 235,
+        "bytes_per_admission": 78.333,
+        "entries": 10,
+        "grant_creations": 1
+      },
+      "manual_per_use": {
+        "bytes": 254,
+        "bytes_per_admission": 84.667,
+        "entries": 9,
+        "grant_creations": 3
+      },
+      "manual_standing": {
+        "bytes": 109,
+        "bytes_per_admission": 36.333,
+        "entries": 4,
+        "grant_creations": 1
+      }
+    },
+    "4": {
+      "auto_no_receipt": {
+        "bytes": 241,
+        "bytes_per_admission": 60.25,
+        "entries": 9,
+        "grant_creations": 1
+      },
+      "auto_receipt": {
+        "bytes": 301,
+        "bytes_per_admission": 75.25,
+        "entries": 13,
+        "grant_creations": 1
+      },
+      "manual_per_use": {
+        "bytes": 337,
+        "bytes_per_admission": 84.25,
+        "entries": 12,
+        "grant_creations": 4
+      },
+      "manual_standing": {
+        "bytes": 133,
+        "bytes_per_admission": 33.25,
+        "entries": 5,
+        "grant_creations": 1
+      }
+    },
+    "5": {
+      "auto_no_receipt": {
+        "bytes": 292,
+        "bytes_per_admission": 58.4,
+        "entries": 11,
+        "grant_creations": 1
+      },
+      "auto_receipt": {
+        "bytes": 367,
+        "bytes_per_admission": 73.4,
+        "entries": 16,
+        "grant_creations": 1
+      },
+      "manual_per_use": {
+        "bytes": 420,
+        "bytes_per_admission": 84.0,
+        "entries": 15,
+        "grant_creations": 5
+      },
+      "manual_standing": {
+        "bytes": 157,
+        "bytes_per_admission": 31.4,
+        "entries": 6,
+        "grant_creations": 1
+      }
+    },
+    "6": {
+      "auto_no_receipt": {
+        "bytes": 375,
+        "bytes_per_admission": 62.5,
+        "entries": 14,
+        "grant_creations": 2
+      },
+      "auto_receipt": {
+        "bytes": 465,
+        "bytes_per_admission": 77.5,
+        "entries": 20,
+        "grant_creations": 2
+      },
+      "manual_per_use": {
+        "bytes": 503,
+        "bytes_per_admission": 83.833,
+        "entries": 18,
+        "grant_creations": 6
+      },
+      "manual_standing": {
+        "bytes": 213,
+        "bytes_per_admission": 35.5,
+        "entries": 8,
+        "grant_creations": 2
+      }
+    },
+    "7": {
+      "auto_no_receipt": {
+        "bytes": 426,
+        "bytes_per_admission": 60.857,
+        "entries": 16,
+        "grant_creations": 2
+      },
+      "auto_receipt": {
+        "bytes": 531,
+        "bytes_per_admission": 75.857,
+        "entries": 23,
+        "grant_creations": 2
+      },
+      "manual_per_use": {
+        "bytes": 586,
+        "bytes_per_admission": 83.714,
+        "entries": 21,
+        "grant_creations": 7
+      },
+      "manual_standing": {
+        "bytes": 237,
+        "bytes_per_admission": 33.857,
+        "entries": 9,
+        "grant_creations": 2
+      }
+    },
+    "8": {
+      "auto_no_receipt": {
+        "bytes": 477,
+        "bytes_per_admission": 59.625,
+        "entries": 18,
+        "grant_creations": 2
+      },
+      "auto_receipt": {
+        "bytes": 597,
+        "bytes_per_admission": 74.625,
+        "entries": 26,
+        "grant_creations": 2
+      },
+      "manual_per_use": {
+        "bytes": 669,
+        "bytes_per_admission": 83.625,
+        "entries": 24,
+        "grant_creations": 8
+      },
+      "manual_standing": {
+        "bytes": 261,
+        "bytes_per_admission": 32.625,
+        "entries": 10,
+        "grant_creations": 2
+      }
+    },
+    "9": {
+      "auto_no_receipt": {
+        "bytes": 528,
+        "bytes_per_admission": 58.667,
+        "entries": 20,
+        "grant_creations": 2
+      },
+      "auto_receipt": {
+        "bytes": 663,
+        "bytes_per_admission": 73.667,
+        "entries": 29,
+        "grant_creations": 2
+      },
+      "manual_per_use": {
+        "bytes": 752,
+        "bytes_per_admission": 83.556,
+        "entries": 27,
+        "grant_creations": 9
+      },
+      "manual_standing": {
+        "bytes": 285,
+        "bytes_per_admission": 31.667,
+        "entries": 11,
+        "grant_creations": 2
+      }
+    }
+  }
+}

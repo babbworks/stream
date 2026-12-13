@@ -11,7 +11,8 @@ def main():
     folder = Path(__file__).resolve().parent
     names = ('pricing.py', 'corpus.py', 'probes.py', 'probe_matrix.py',
              'replay.py', 'lifecycle.py', 'consent.py', 'attacks.py', 'ablation.py',
-             'native_c.py', 'cost_components.py', 'cadence_audit.py', 'f2_costs.py')
+             'native_c.py', 'cost_components.py', 'cadence_audit.py', 'f2_costs.py',
+             'native_s3.py', 'consent_costs.py', 'manifest_costs.py')
     result = {}
     for name in names:
         output = StringIO()
