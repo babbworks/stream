@@ -7,6 +7,7 @@ seals or generic phase-pairing conformance.
 """
 import json
 import re
+from dataclasses import replace
 from corpus import manufacture, research, settlement, build, board_profiles, correction_profile
 from pricing import decode, opening, META
 
@@ -19,8 +20,10 @@ def check_encodings(events, boards):
     # Compare every decoded event to its source; the replacement correction
     # expands to the explicitly charged opening variant at its actual position.
     forms = ('centre', 'alpha-separate', 'alpha-inline')
+    decoded_business = []
     for form, records in zip(forms, decoded):
         pos = 0
+        business = []
         for path, details in board_profiles(events):
             expected = opening(path, form, **details)
             assert records[pos:pos + len(expected)] == expected
@@ -32,8 +35,15 @@ def check_encodings(events, boards):
             else:
                 expected = [item['entry']]
             assert records[pos:pos + len(expected)] == expected
+            actual = records[pos]
+            if item['name'] == 'spawn correction relationship' and len(expected) == 2:
+                # Combine the decoded alpha and its concurrent metadata for
+                # the common proxy fold; both records remain charged.
+                actual = replace(actual, fields=records[pos + 1].fields)
+            business.append({'name': item['name'], 'entry': actual})
             pos += len(expected)
         assert pos == len(records)
+        decoded_business.append(business)
     clocks = [check_clock(records) for records in decoded]
     # Compare logical time for each meaningful event: the separate metadata
     # entry is concurrent with the alpha opening, not an extra hour of elapsed
@@ -44,7 +54,7 @@ def check_encodings(events, boards):
             'alpha_inline': (variants[2]['entries'], variants[2]['bytes']),
             'clock': {'logical_time_hours': clocks[0]['end'],
                       'event_times_match': True,
-                      'bounded_horizon_events_checked': clocks[0]['bounded_events']}}
+                      'bounded_horizon_events_checked': clocks[0]['bounded_events']}}, decoded_business
 
 
 def check_clock(records):
@@ -183,6 +193,16 @@ def replay_research(events):
     for item in events:
         name, entry = item['name'], item['entry']
         assert entry.frame == (1 if name.endswith('observe reported') else 0)
+        if name == 'spawn correction relationship':
+            fields = dict(entry.fields)
+            # The original fixture labels this as an event placeholder; the
+            # independently decoded encodings carry a real opening instead.
+            target = fields.get(META['reason_target'], correction_profile()[1]['reason_target'])
+            if entry.op in ('initiate', 'alpha'):
+                assert fields[META['reason']] == 3
+            assert target in promoted
+            correction = True
+            continue
         subject = dict(entry.fields)[20]
         if name == 'grant executor manifest':
             granted = True
@@ -214,9 +234,6 @@ def replay_research(events):
         elif name == 'resume scan':
             assert suspended
             suspended = False
-        elif name == 'spawn correction relationship':
-            assert correction_profile()[1]['reason_target'] in promoted
-            correction = True
         elif name == 'close scan A':
             assert correction and not suspended
         elif name == 'cite correction genealogy':
@@ -289,8 +306,12 @@ def main():
                 ('S3-settlement', 4, settlement(), replay_settlement)]
     out = {}
     for name, boards, events, replay in fixtures:
-        out[name] = {'pricing': check_encodings(events, boards),
-                     'proxy_final_state': replay(events),
+        prices, decoded_variants = check_encodings(events, boards)
+        states = [replay(variant) for variant in decoded_variants]
+        assert states[0] == states[1] == states[2]
+        out[name] = {'pricing': prices,
+                     'proxy_final_state': states[0],
+                     'decoded_variant_states_equal': True,
                      'qualification': 'business checks only; not a STREAM legality verdict'}
     print(json.dumps(out, indent=2, sort_keys=True))
 
