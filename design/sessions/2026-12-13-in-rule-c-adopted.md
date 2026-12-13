@@ -32,3 +32,20 @@ requires consent from the other owner before the move is legal.
   notification channel beyond Reader (none assumed; log is channel).
 
 Same-owner admission is unaffected: no prompt, no ceremony.
+
+## Auto-acceptance grant (owner-raised, 2026-12-13)
+
+C also opens a new grant kind: **auto-acceptance** — an owner
+pre-consents to admission requests within a scope, until revoked.
+Either side may want it: boundary owner auto-admitting members of a
+kind/from a counterparty; member owner auto-consenting to placement
+in named boundaries. Issues to design: scope shape (counterparty,
+kind, boundary, uses, expiry — never unbounded by default);
+asymmetry (one side auto, other manual is normal, partial-consent
+state still applies); revocation effect on pending vs completed
+admissions (completed stand, pending lose consent); visibility
+(Reader must show auto-accepted admissions distinctly from manual
+consent, provenance names the auto-accept grant); abuse (auto-accept
+as silent-absorption back door if scope too broad — scope discipline
+is the guardrail). Not adopted as mechanism yet; design question
+recorded with C.
