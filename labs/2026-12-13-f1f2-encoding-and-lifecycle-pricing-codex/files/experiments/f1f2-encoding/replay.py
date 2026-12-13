@@ -20,7 +20,12 @@ def check_encodings(events, boards):
     # expands to the explicitly charged opening variant at its actual position.
     forms = ('centre', 'alpha-separate', 'alpha-inline')
     for form, records in zip(forms, decoded):
-        pos = boards * (2 if form == 'alpha-separate' else 1)
+        pos = 0
+        for child in range(1, boards + 1):
+            path = (1,) if child == 1 else (1, child)
+            expected = opening(path, form, purpose=child, reason=child)
+            assert records[pos:pos + len(expected)] == expected
+            pos += len(expected)
         for item in events:
             if item['name'] == 'spawn correction relationship':
                 expected = opening((1, 4, 6), form, purpose=6, mode=2, reason=3)

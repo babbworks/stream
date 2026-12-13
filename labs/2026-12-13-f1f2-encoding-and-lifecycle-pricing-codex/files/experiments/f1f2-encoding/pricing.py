@@ -35,8 +35,8 @@ def read_varint(data: bytes, offset: int) -> tuple[int, int]:
 
 
 # Numeric dictionary identifiers are a model input. Exchanging the dictionary,
-# board genesis, signatures/seals, transport framing and causal ordering is not
-# included. Depth steps are the short (birth, fact, child ordinal) triplets.
+# board genesis, signatures/seals and causal ordering is not included. The
+# candidate sequence frame is charged. Depth steps are short triplets.
 OP = {name: i + 1 for i, name in enumerate((
     'initiate', 'alpha', 'annotate', 'suspend', 'resume', 'promote',
     'close_offer', 'consent_request', 'grant', 'admit', 'auto_grant',
@@ -116,7 +116,21 @@ def opening(board: tuple[int, ...], form: str, *, purpose: int = 1,
 def price(entries: list[Entry]) -> dict:
     encoded = [encode(e) for e in entries]
     assert [decode(b) for b in encoded] == entries
-    return {'entries': len(entries), 'bytes': sum(map(len, encoded)),
+    frame = b'F1P1' + varint(len(encoded)) + b''.join(
+        varint(len(record)) + record for record in encoded)
+    assert frame[:4] == b'F1P1'
+    count, pos = read_varint(frame, 4)
+    restored = []
+    for _ in range(count):
+        size, pos = read_varint(frame, pos)
+        if pos + size > len(frame):
+            raise ValueError('truncated record')
+        restored.append(decode(frame[pos:pos + size]))
+        pos += size
+    assert pos == len(frame) and restored == entries
+    raw = sum(map(len, encoded))
+    return {'entries': len(entries), 'bytes': len(frame),
+            'entry_bytes': raw, 'framing_bytes': len(frame) - raw,
             'lengths': [len(b) for b in encoded],
             'hex': [b.hex() for b in encoded]}
 

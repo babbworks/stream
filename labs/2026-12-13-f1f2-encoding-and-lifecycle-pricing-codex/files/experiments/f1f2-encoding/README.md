@@ -10,15 +10,15 @@ Gen-spec-1 specifies horizon expiration and promotion boundaries, but does not d
 
 ## Experimental byte accounting
 
-`pricing.py` encodes each candidate entry as a selector, short parent-relative board path triplets, synthetic operation/signifier, time delta, extras mask and recorder reference, and varint tagged numeric fields. The recorder is explicit on every record. It decodes each record and verifies equality to the input. This is an experimental record grammar, not v0.1c bytes or a gen-spec encoding. It assumes pre-shared numeric dictionaries and short values; dictionary distribution, board genesis, complete payloads, authentication, per-record transport framing and shared-state synchronization are not charged. No accounting below is an authenticated wire size. The parent/child tuples are assumptions, not proven genealogies.
+`pricing.py` encodes each candidate entry as a selector, short parent-relative board path triplets, synthetic operation/signifier, time delta, extras mask and recorder reference, and varint tagged numeric fields. The recorder is explicit on every record. Each sequence includes the four-byte `F1P1` marker, varint entry count, and a varint length before every entry; the script decodes the entire frame and verifies each recovered record. All totals below include this **experimental framing** once per sequence. This is not v0.1c bytes or a gen-spec encoding. It assumes pre-shared numeric dictionaries and short values; dictionary distribution, board genesis, complete payloads, authentication and shared-state synchronization are not charged. No accounting below is an authenticated wire size. The parent/child tuples are assumptions, not proven genealogies.
 
 An initiation-centre opening puts metadata in one entry; `alpha-separate` uses one alpha entry and one metadata entry per board; `alpha-inline` stores the identical metadata on its alpha entry. Each entry is charged as one *proxy* author step. Actual interface gestures are unmeasured. Under these stated assumptions, encoded sizes are:
 
 | Scenario | Centre entries / bytes / steps | Alpha separate | Alpha inline |
 |---|---:|---:|---:|
-| S1 manufacturing | 53 / 940 / 53 | 57 / 989 / 57 | 53 / 940 / 53 |
-| S2 research | 51 / 903 / 51 | 57 / 981 / 57 | 51 / 903 / 51 |
-| S3 settlement | 50 / 923 / 50 | 54 / 972 / 54 | 50 / 923 / 50 |
+| S1 manufacturing | 53 / 998 / 53 | 57 / 1,051 / 57 | 53 / 998 / 53 |
+| S2 research | 51 / 959 / 51 | 57 / 1,043 / 57 | 51 / 959 / 51 |
+| S3 settlement | 50 / 978 / 50 | 54 / 1,031 / 54 | 50 / 978 / 50 |
 
 `corpus.py` records each event name and entry hex in the test stdout. S2 charges the replacement correction as a depth-three opening, with the local numeric reason value 3 meaning `replaces`; it does not treat that spawn as a regular act. The metadata placement assumption completely determines the entry advantage in this proxy. There is no demonstrated >=20% byte or entry saving here, and no valid settling conclusion.
 
@@ -28,16 +28,16 @@ These are sums of experimental entry encodings, inclusive of the listed setup en
 
 | Isolated sequence and assumptions | Entries | Bytes |
 |---|---:|---:|
-| Initiate one child | 1 | 23 |
-| Initiate, suspend consuming, resume before expiry | 3 | 49 |
-| Initiate, suspend holding, resume | 3 | 49 |
-| Record an observation then promote | 2 | 32 |
-| Send a closure offer (no response assumed) | 1 | 15 |
-| Cross-owner C: request, manual grant, admission | 3 | 41 |
-| Cross-owner C: both owners missing, two requests, two grants, admission | 5 | 65 |
-| Cross-owner C: create auto grant, request, explicit auto-accept receipt, admission | 4 | 55 |
-| Cross-owner C: pre-existing auto grant, request, explicit receipt, admission | 3 | 41 |
-| Cross-owner C: admission with existing standing grant | 1 | 17 |
+| Initiate one child | 1 | 29 |
+| Initiate, suspend consuming, resume before expiry | 3 | 57 |
+| Initiate, suspend holding, resume | 3 | 57 |
+| Record an observation then promote | 2 | 39 |
+| Send a closure offer (no response assumed) | 1 | 21 |
+| Cross-owner C: request, manual grant, admission | 3 | 49 |
+| Cross-owner C: both owners missing, two requests, two grants, admission | 5 | 75 |
+| Cross-owner C: create auto grant, request, explicit auto-accept receipt, admission | 4 | 64 |
+| Cross-owner C: pre-existing auto grant, request, explicit receipt, admission | 3 | 49 |
+| Cross-owner C: admission with existing standing grant | 1 | 23 |
 
 The auto-acceptance row is a proposed design, not an adopted grant kind; an implementation might not have a separate receipt. The standing-grant row assumes pre-existing sufficient scope and does not amortise its creation. The observation/promote row does not establish preservation of subject/object/kind or the guard's outcome. Full hex and alternative-alpha prices appear in the recorded output.
 
