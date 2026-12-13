@@ -1,0 +1,104 @@
+{
+  "native_v01c": {
+    "accounting_entries": 36,
+    "all_accepted": true,
+    "entries_including_genesis": 37,
+    "events": [
+      "invoice 1: place escrow",
+      "bootstrap left book",
+      "bootstrap right book",
+      "invoice 1: sample transfer shape",
+      "invoice 1: partial settlement",
+      "invoice 1: settle remainder",
+      "invoice 2: place escrow",
+      "invoice 2: sample transfer shape",
+      "invoice 2: partial settlement",
+      "invoice 2: settle remainder",
+      "invoice 3: place escrow",
+      "invoice 3: sample transfer shape",
+      "invoice 3: partial settlement",
+      "invoice 3: settle remainder",
+      "invoice 4: place escrow",
+      "invoice 4: sample transfer shape",
+      "invoice 4: partial settlement",
+      "invoice 4: settle remainder",
+      "invoice 5: place escrow",
+      "invoice 5: sample transfer shape",
+      "invoice 5: partial settlement",
+      "invoice 5: settle remainder",
+      "invoice 6: place escrow",
+      "invoice 6: sample transfer shape",
+      "invoice 6: partial settlement",
+      "invoice 6: settle remainder",
+      "invoice 7: place escrow",
+      "invoice 7: sample transfer shape",
+      "invoice 7: partial settlement",
+      "invoice 7: settle remainder",
+      "invoice 8: place escrow",
+      "invoice 8: sample transfer shape",
+      "invoice 8: partial settlement",
+      "invoice 8: settle remainder",
+      "reverse last leg",
+      "repay reversed leg"
+    ],
+    "log_bytes": 630,
+    "net_balances_after_bootstrap_subtraction": {
+      "escrow": 0,
+      "left": 9,
+      "right": 7
+    },
+    "overdraft": {
+      "accepted": false,
+      "books_unchanged": true,
+      "code": 703,
+      "reason": "not enough available"
+    },
+    "repeat_reversal": {
+      "accepted": false,
+      "books_unchanged": true,
+      "code": 602,
+      "reason": "the cited entry is not live, or is already undone"
+    },
+    "sample_transfer_shape_checks": {
+      "5": {
+        "accepted": true,
+        "effects_unchanged": true
+      },
+      "9": {
+        "accepted": true,
+        "effects_unchanged": true
+      },
+      "13": {
+        "accepted": true,
+        "effects_unchanged": true
+      },
+      "17": {
+        "accepted": true,
+        "effects_unchanged": true
+      },
+      "21": {
+        "accepted": true,
+        "effects_unchanged": true
+      },
+      "25": {
+        "accepted": true,
+        "effects_unchanged": true
+      },
+      "29": {
+        "accepted": true,
+        "effects_unchanged": true
+      },
+      "33": {
+        "accepted": true,
+        "effects_unchanged": true
+      }
+    },
+    "sha256": "758191302292d6e4fa919f23348dc78972688c0989ef2ff7613b18882e2c4fad"
+  },
+  "proxy_s3_business_balance_subset": {
+    "escrow": 0,
+    "left": 9,
+    "right": 7
+  },
+  "qualification": "single-board root-recorder accounting analogue; not equivalent gen-spec sequence or proxy-wire decoding"
+}

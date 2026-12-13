@@ -9,6 +9,7 @@ counterparty books exist; the reported comparison subtracts those balances.
 import hashlib
 import importlib
 import json
+import copy
 import sys
 from pathlib import Path
 
@@ -50,13 +51,48 @@ def main():
     for invoice in range(1, 9):
         if invoice > 1:
             add(f'invoice {invoice}: place escrow', pay({'reg':outside}, {'reg':escrow}, 2))
+        reading = pay({'reg':escrow}, {'reg':left}, 1)
+        reading['phase'] = 'sample'
+        add(f'invoice {invoice}: sample transfer shape', reading)
         add(f'invoice {invoice}: partial settlement', pay({'reg':escrow}, {'reg':left}, 1))
         add(f'invoice {invoice}: settle remainder', pay({'reg':escrow}, {'reg':right}, 1))
     add('reverse last leg', {'move':['mu'], 'cites':1, 't':1, 'extras':{'rec':rec}})
     add('repay reversed leg', pay({'reg':escrow}, {'reg':left}, 1))
     legal_items = items + [{'control':'seal'}]
     wire = w.w.encode(legal_items)
-    kernel = w.replay(wire, policy, ph)
+    sample_positions = {index + 2 for index, name in enumerate(labels) if ': sample ' in name}
+    assert len(sample_positions) == 8
+    checks = {}
+    original_submit = w.kernel01c.Kernel.submit
+
+    def observable(kernel):
+        # Exclude the new reading item and the log position itself. Include
+        # states of existing items, grants, ledger, reserves and other effects.
+        return copy.deepcopy({'symbols':kernel.sym, 'roots':kernel.roots,
+            'log':kernel.log, 'policy':kernel.policy,
+            'books':kernel.books, 'reserved':kernel.reserved,
+            'members':kernel.members, 'properties':kernel.reg, 'grants':kernel.grants,
+            'used':kernel.used, 'time':kernel.time, 'steps':kernel.steps,
+            'packs':kernel.packs, 'peers':kernel.peers, 'issuers':kernel.issuers,
+            'existing_items':kernel.items})
+
+    def observed_submit(kernel, entry):
+        pos = entry['pos']
+        before = observable(kernel) if pos in sample_positions else None
+        verdict = original_submit(kernel, entry)
+        if before is not None:
+            after = observable(kernel)
+            after['existing_items'].pop(pos, None)
+            checks[pos] = {'accepted':verdict.accepted, 'effects_unchanged':before == after}
+        return verdict
+
+    w.kernel01c.Kernel.submit = observed_submit
+    try:
+        kernel = w.replay(wire, policy, ph)
+    finally:
+        w.kernel01c.Kernel.submit = original_submit
+    assert set(checks) == sample_positions
+    assert all(c['accepted'] and c['effects_unchanged'] for c in checks.values()), checks
     verdicts = {pos: v for pos, v in kernel.verdicts.items()}
     assert all(v.accepted for v in verdicts.values()), [
         (pos, v.code, v.reason) for pos, v in verdicts.items() if not v.accepted]
@@ -88,6 +124,7 @@ def main():
     print(json.dumps({'native_v01c':{'log_bytes':len(wire),
         'sha256':hashlib.sha256(wire).hexdigest(), 'entries_including_genesis':len(verdicts),
         'all_accepted':True, 'accounting_entries':len(labels), 'events':labels,
+        'sample_transfer_shape_checks':checks,
         'net_balances_after_bootstrap_subtraction':actual,
         'overdraft':{'accepted':last.accepted,'code':last.code,'reason':last.reason,
                      'books_unchanged':True},
