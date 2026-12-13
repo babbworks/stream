@@ -24,6 +24,8 @@ An initiation-centre opening puts metadata in one entry; `alpha-separate` uses o
 
 `corpus.py` records each event name and entry hex in the test stdout. S2 charges the replacement correction as a depth-three opening, with the local numeric reason value 3 meaning `replaces`; it does not treat that spawn as a regular act. The metadata placement assumption completely determines the entry advantage in this proxy. There is no demonstrated >=20% byte or entry saving here, and no valid settling conclusion.
 
+Against the separately encoded annotation alternative, the centre saves 7.0% of entries and 5.0% of bytes in S1, 10.5% and 8.1% in S2, and 7.4% and 5.1% in S3. Against inline annotation it saves 0% in all three. These are conditional on the modeled metadata placement and omitted costs; the independent equal-verdict/equal-outcome premise has not been established.
+
 ## Lifecycle prices in the centre model
 
 These are sums of experimental entry encodings, inclusive of the listed setup entries and recorder fields, with the same omissions above. They are not exhaustive end-to-end costs or proven legal sequences. The price depends on the fields, length of identifiers, amount and path depth.
