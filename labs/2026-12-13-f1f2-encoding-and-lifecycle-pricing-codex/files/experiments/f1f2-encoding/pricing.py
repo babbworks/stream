@@ -165,8 +165,8 @@ def lifecycle(form: str) -> dict[str, list[Entry]]:
             Entry('suspend', child), Entry('resume', child, delta=5)],
         # Existing reported and enacted boards assumed. Explicitly charge a
         # three-level reported source path in addition to the destination.
-        'promote': [Entry('observe', (1, 2, 5), frame=1),
-                    Entry('promote', child, fields=((10, 1), (11, 1), (12, 1),
+        'promote': [Entry('observe', (1, 2, 5), fields=((20, 1), (23, 1), (24, 1)), frame=1),
+                    Entry('promote', child, fields=((20, 1), (23, 1), (24, 1),
                         (25, 3), (26, 1), (27, 0), (28, 0), (29, 2), (30, 0),
                         (31, 0), (32, 5), (33, 0), (34, 0)))],
         'close_offer': [Entry('close_offer', child, fields=((13, 2),))],

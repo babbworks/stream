@@ -51,6 +51,8 @@ def check_clock(records):
     """One global proxy clock in hours; standing review is not expiry."""
     now = 0
     opened = {}
+    observations = {}
+    promotions = set()
     event_times = []
     bounded_events = 0
     for entry in records:
@@ -75,12 +77,21 @@ def check_clock(records):
             continue
         metadata = state['metadata']
         assert metadata is not None and set(META.values()) - {META['reason_target']} <= metadata.keys()
+        fields = dict(entry.fields)
+        if entry.op == 'observe' and entry.frame == 1:
+            identity = (fields[20], fields[23], fields[24])
+            key = (entry.board, fields[20])
+            assert key not in observations
+            observations[key] = identity
         if entry.op == 'promote':
-            fields = dict(entry.fields)
             depth = fields[25]
             source = tuple(fields[26 + 3*i] for i in range(depth))
             assert all(fields[27 + 3*i] == fields[28 + 3*i] == 0 for i in range(depth))
             assert entry.frame == 0 and source in opened and opened[source]['frame'] == 1
+            key = (source, fields[20])
+            assert key in observations and key not in promotions
+            assert observations[key] == (fields[20], fields[23], fields[24])
+            promotions.add(key)
         held = state['held'] + (now - state['held_at'] if state['held_at'] is not None else 0)
         elapsed = now - state['start'] - held
         if metadata[META['horizon_kind']] == 2:
@@ -103,6 +114,7 @@ def replay_manufacturing(events):
     stock = 0
     started, cut, inspected, shipped = set(), set(), set(), set()
     held = reported = promoted = suspended = inspection_closed = False
+    report_identity = None
     for item in events:
         name, entry = item['name'], item['entry']
         assert entry.frame == (1 if name == 'report defect' else 0)
@@ -141,8 +153,10 @@ def replay_manufacturing(events):
         elif name == 'report defect':
             assert held
             reported = True
+            report_identity = (fields[20], fields[23], fields[24])
         elif name == 'promote defect':
-            assert reported
+            assert reported and not promoted
+            assert report_identity == (fields[20], fields[23], fields[24])
             promoted = True
         elif name == 'suspend consuming':
             assert not suspended
@@ -165,6 +179,7 @@ def replay_manufacturing(events):
 def replay_research(events):
     granted = suspended = correction = False
     observed, reviewed, promoted, published = set(), set(), set(), set()
+    identities = {}
     for item in events:
         name, entry = item['name'], item['entry']
         assert entry.frame == (1 if name.endswith('observe reported') else 0)
@@ -176,13 +191,17 @@ def replay_research(events):
             if name.endswith('observe reported'):
                 assert subject not in observed
                 observed.add(subject)
+                fields = dict(entry.fields)
+                identities[subject] = (subject, fields[23], fields[24])
             elif name.endswith('contact review'):
                 assert subject in observed
             elif name.endswith('inspect finding'):
                 assert subject in observed and dict(entry.fields)[21] == 0
                 reviewed.add(subject)
             elif name.endswith('promote finding'):
-                assert subject in reviewed
+                fields = dict(entry.fields)
+                assert subject in reviewed and subject not in promoted
+                assert identities[subject] == (subject, fields[23], fields[24])
                 promoted.add(subject)
             elif name.endswith('contact publish'):
                 assert subject in promoted

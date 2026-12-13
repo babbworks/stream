@@ -1,0 +1,19 @@
+{
+  "proxy_refused": {
+    "S1_missing_operator_grant": true,
+    "S1_promotion_without_report": true,
+    "S2_publication_without_promotion": true,
+    "S2_reported_observation_forged_enacted": true,
+    "S2_promotion_changes_kind": true,
+    "S2_duplicate_promotion": true,
+    "S3_duplicate_settlement": true,
+    "S3_escrow_overdraft": true,
+    "S3_release_without_condition_check": true,
+    "S1_act_after_bounded_horizon": true,
+    "S1_annotation_shifts_logical_time": true,
+    "S2_promotion_from_enacted_source": true,
+    "S2_encoded_promotion_changes_kind": true,
+    "S2_encoded_duplicate_promotion": true
+  },
+  "qualification": "assertion failures in the narrow business model; not native Stream typed refusal codes"
+}

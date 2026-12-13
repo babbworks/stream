@@ -8,7 +8,7 @@ Gen-spec-1 specifies horizon expiration and promotion boundaries, but does not d
 
 `probe_matrix.py` provides a second, fully specified hypothetical policy for all 17 probes with each pre-state and guard verdict in its recorded output. With enforcement shared by both forms, the candidate model refuses 6/6 S1, 5/5 S2, and 6/6 S3 probes under both A and B. If B's horizon annotation is made passive, the two S1 expiry guards pass; the other 15 isolated guards still refuse. These are consequences of the stipulated policy, not evidence that annotation must be passive, that a whole move would be accepted, or that either encoding is a legal Stream execution. In particular, retry identity, no-supremum handling, forced-closure and the holding clock are model choices. `probes.py` remains the source-based account of which guards are unspecified.
 
-For each probe the same script emits the candidate bytes and framed total for the complete scenario fixture plus that attempted act, for centre, separate and inline annotation. The attempt is appended for accounting; its hypothetical pre-state is **not** asserted to occur at the endpoint of the legal fixture. Its small pre-state fields are explicitly charged in the attempt, even though a future shared-fold encoding might derive them. Centre totals range S1 1,083 bytes, S2 1,251–1,253, S3 1,008–1,010; separate-annotation totals are S1 1,153, S2 1,369–1,371, S3 1,061–1,063; inline totals match centre in this layout. Full per-probe values, attempted bytes, and isolated guard outcomes are in the recorded output. Framing and snapshot choices make these sensitivity figures rather than spec wire lengths.
+For each probe the same script emits the candidate bytes and framed total for the complete scenario fixture plus that attempted act, for centre, separate and inline annotation. The attempt is appended for accounting; its hypothetical pre-state is **not** asserted to occur at the endpoint of the legal fixture. Its small pre-state fields are explicitly charged in the attempt, even though a future shared-fold encoding might derive them. Centre totals range S1 1,091 bytes, S2 1,315–1,317, S3 1,008–1,010; separate-annotation totals are S1 1,161, S2 1,433–1,435, S3 1,061–1,063; inline totals match centre in this layout. Full per-probe values, attempted bytes, and isolated guard outcomes are in the recorded output. Framing and snapshot choices make these sensitivity figures rather than spec wire lengths.
 
 ## Experimental byte accounting
 
@@ -18,13 +18,13 @@ An initiation-centre opening puts metadata in one entry; `alpha-separate` uses o
 
 | Scenario | Centre entries / bytes / steps | Alpha separate | Alpha inline |
 |---|---:|---:|---:|
-| S1 manufacturing | 54 / 1,063 / 54 | 59 / 1,133 / 59 | 54 / 1,063 / 54 |
-| S2 research | 53 / 1,231 / 53 | 61 / 1,349 / 61 | 53 / 1,231 / 53 |
+| S1 manufacturing | 54 / 1,071 / 54 | 59 / 1,141 / 59 | 54 / 1,071 / 54 |
+| S2 research | 53 / 1,295 / 53 | 61 / 1,413 / 61 | 53 / 1,295 / 53 |
 | S3 settlement | 50 / 990 / 50 | 54 / 1,043 / 54 | 50 / 990 / 50 |
 
-`corpus.py` records each event name and entry hex in the test stdout. Purpose IDs are local shared dictionary references, with dictionary distribution excluded. The experimental clock unit is one hour. S1 encodes a bounded 720-hour horizon, 24-hour pace, consuming suspension, and child relations serves, serves, contests. S2 encodes standing review every 168 hours, weekly pace, holding suspension, separate scan causes, and candidate watches/serves relations for review/publish (the source does not supply those two relations). Its correction is a depth-three opening with `replaces` and an explicit prior-item identifier. S3 uses the source's bounded/instant-pace shape; its seven-day bound and serves relations for counterparties are experiment choices. S1 adds one reported child board and S2 two; their `watches` relations and parentage are priceable candidate choices, not established rules. Each promotion carries the complete source path as depth and tagged `(birth,fact,ordinal)` components, plus the fixture's short subject ID. For transparent pricing each board carries its declared fields; no free metadata inheritance is assumed. Separate alpha metadata has a zero time delta and is encoded at the same logical instant as its opening. The metadata placement assumption completely determines the entry advantage in this proxy. There is no demonstrated >=20% byte or entry saving here, and no valid settling conclusion.
+`corpus.py` records each event name and entry hex in the test stdout. Purpose IDs are local shared dictionary references, with dictionary distribution excluded. The experimental clock unit is one hour. S1 encodes a bounded 720-hour horizon, 24-hour pace, consuming suspension, and child relations serves, serves, contests. S2 encodes standing review every 168 hours, weekly pace, holding suspension, separate scan causes, and candidate watches/serves relations for review/publish (the source does not supply those two relations). Its correction is a depth-three opening with `replaces` and an explicit prior-item identifier. S3 uses the source's bounded/instant-pace shape; its seven-day bound and serves relations for counterparties are experiment choices. S1 adds one reported child board and S2 two; their `watches` relations and parentage are priceable candidate choices, not established rules. Each promotion carries the complete source path as depth and tagged `(birth,fact,ordinal)` components, plus short subject, object and kind identifiers. The corresponding reported observation carries the same three identifiers, and the proxy fold checks equality and at most one promotion per observed source item. These numeric identities and their interpretation are fixture assumptions, not a native gen-spec identity proof. For transparent pricing each board carries its declared fields; no free metadata inheritance is assumed. Separate alpha metadata has a zero time delta and is encoded at the same logical instant as its opening. The metadata placement assumption completely determines the entry advantage in this proxy. There is no demonstrated >=20% byte or entry saving here, and no valid settling conclusion.
 
-Against the separately encoded annotation alternative, the centre saves 8.5% of entries and 6.2% of bytes in S1, 13.1% and 8.7% in S2, and 7.4% and 5.1% in S3. Against inline annotation it saves 0% in all three. These are conditional on the modeled metadata placement and omitted costs; the independent equal-verdict/equal-outcome premise has not been established.
+Against the separately encoded annotation alternative, the centre saves 8.5% of entries and 6.1% of bytes in S1, 13.1% and 8.4% in S2, and 7.4% and 5.1% in S3. Against inline annotation it saves 0% in all three. These are conditional on the modeled metadata placement and omitted costs; the independent equal-verdict/equal-outcome premise has not been established.
 
 ## Lifecycle prices in the centre model
 
@@ -35,7 +35,7 @@ These are sums of experimental entry encodings, inclusive of the listed setup en
 | Initiate one child | 1 | 31 |
 | Initiate, suspend consuming, resume before expiry | 3 | 59 |
 | Initiate, suspend holding, resume | 3 | 59 |
-| Record an observation then promote across existing boards | 2 | 62 |
+| Record an observation then promote across existing boards | 2 | 68 |
 | Send a closure offer (no response assumed) | 1 | 21 |
 | Cross-owner C: request, manual grant, admission | 3 | 49 |
 | Cross-owner C: both owners missing, two requests, two grants, admission | 5 | 75 |
@@ -43,7 +43,7 @@ These are sums of experimental entry encodings, inclusive of the listed setup en
 | Cross-owner C: pre-existing auto grant, request, explicit receipt, admission | 3 | 49 |
 | Cross-owner C: admission with existing standing grant | 1 | 23 |
 
-The auto-acceptance row is a proposed design, not an adopted grant kind; an implementation might not have a separate receipt. The standing-grant row assumes pre-existing sufficient scope and does not amortise its creation. The observation/promote row does not establish preservation of subject/object/kind or the guard's outcome. Full hex and alternative-alpha prices appear in the recorded output.
+The auto-acceptance row is a proposed design, not an adopted grant kind; an implementation might not have a separate receipt. The standing-grant row assumes pre-existing sufficient scope and does not amortise its creation. The observation/promote row includes matching synthetic subject/object/kind identifiers and a source path; whether those identify valid gen-spec roles or satisfy the guard is not established. Full hex and alternative-alpha prices appear in the recorded output.
 
 ## Evidence and open work
 
@@ -53,7 +53,7 @@ Still needed: independent stateful legal transition and replay checks, explicit 
 
 ## Additional executable proxy checks
 
-`attacks.py` mutates the replay fixture and confirms that its narrow business model refuses ten named conditions: missing operator grant, promotion without a report, publication without promotion, a forged F on a reported observation, promotion from an enacted source, duplicate settlement, escrow overdraft, release without a condition check, an act after the bounded horizon and an annotation that shifts logical time. These are assertion failures in this model, not native Stream refusal codes or coverage of every F1 probe.
+`attacks.py` mutates the replay fixture and confirms that its narrow business model refuses fourteen checks: missing operator grant, promotion without a report, publication without promotion, a forged F on a reported observation, promotion from an enacted source, changed-kind and duplicate promotion checked at both the business and decoded-record layers, duplicate settlement, escrow overdraft, release without a condition check, an act after the bounded horizon and an annotation that shifts logical time. These are assertion failures in this model, not native Stream refusal codes or coverage of every F1 probe.
 
 `lifecycle.py` runs an explicitly stipulated clock: with a ten-unit horizon, suspend at time 3 and resume at time 12, consuming mode refuses while holding mode accepts; removing the horizon guard makes consuming mode accept. It also checks promotion-once and a closure offer that leaves the child open. The chosen clock arithmetic, identity semantics and closure behavior are model assumptions. These guard checks are separate from the byte counts above; the traces have not been shown to decode into a native Stream state.
 

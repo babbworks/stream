@@ -10,12 +10,16 @@ from pricing import Entry, opening, price
 
 
 def event(name, op, board, subject, *, actor=1, delta=1, phase=3, amount=None,
-          frame=0, source_board=None):
+          frame=0, source_board=None, object_id=None, kind_id=None):
     # Model fields: subject identity and phase. Real content and dictionary
     # distribution are outside this candidate layout.
     fields = ((20, subject), (21, phase))
     if amount is not None:
         fields += ((22, amount),)
+    if (object_id is None) != (kind_id is None):
+        raise ValueError('object and kind must be supplied together')
+    if object_id is not None:
+        fields += ((23, object_id), (24, kind_id))
     if source_board is not None:
         # Explicit source board path: depth and each (birth, fact, ordinal)
         # component. Tags make this an experimental upper-cost proxy.
@@ -37,8 +41,8 @@ def manufacture():
                        ('finish cut', 'finish', 1), ('inspect result', 'observe', 0),
                        ('transfer completed brackets', 'transfer', 3)))
     out += [event('quality hold', 'hold', b, 9),
-            event('report defect', 'observe', (1, 2, 5), 9, frame=1),
-            event('promote defect', 'promote', b, 9, source_board=(1, 2, 5)),
+            event('report defect', 'observe', (1, 2, 5), 9, frame=1, object_id=1, kind_id=1),
+            event('promote defect', 'promote', b, 9, source_board=(1, 2, 5), object_id=1, kind_id=1),
             event('suspend consuming', 'suspend', b, 9),
             event('resume before expiry', 'resume', b, 9),
             event('close inspection', 'finish', (1, 3), 9),
@@ -51,10 +55,10 @@ def research():
     out = [event('grant executor manifest', 'grant', a, 1)]
     for source in range(1, 9):
         board = (1, 2, 6) if source % 2 else (1, 3, 7)
-        out += [event(f'source {source}: observe reported', 'observe', board, source, frame=1),
+        out += [event(f'source {source}: observe reported', 'observe', board, source, frame=1, object_id=2, kind_id=2),
                 event(f'source {source}: contact review', 'contact', review, source),
                 event(f'source {source}: inspect finding', 'sample', review, source, phase=0),
-                event(f'source {source}: promote finding', 'promote', review, source, source_board=board),
+                event(f'source {source}: promote finding', 'promote', review, source, source_board=board, object_id=2, kind_id=2),
                 event(f'source {source}: contact publish', 'contact', publish, source)]
     out += [event('suspend scan holding', 'suspend', a, 9),
             event('resume scan', 'resume', a, 9),
