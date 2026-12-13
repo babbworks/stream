@@ -102,6 +102,15 @@
     {
       "ref": "lab:2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude",
       "how": "uses"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/native_consent_wire.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/native_consent_wire.py",
+      "how": "tests"
     }
   ]
 }
