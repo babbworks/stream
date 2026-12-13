@@ -1,0 +1,2 @@
+# Adoption gates scorecard 2026-12-13
+1 decisions done d094-d112+anchor. 2 centre F1/F2 open Codex119. 3 Legal executable open Claude kernel strict. 4 generator partial axes stipulated. 5 serialisation partial end-state2 parity open. 6 benchmark open. 7 naming done Verb Table v1. 8 holes d093 open, notification spec below. 9 Reader minimum done spec, implementation open. 10 owner adoption not yet.
