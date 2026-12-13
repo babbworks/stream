@@ -25,6 +25,7 @@ their home files.
 | Concepts | `design/synthesis/concept-register.csv` | Canonical 52-concept layer; do not create a duplicate `concepts.csv`. |
 | Findings | `design/registers/findings.csv` | Uniform capture in the same pass that finds them. |
 | Fuse tracking | `design/synthesis/fuse-tracking.csv` | One row per concept: law, verdict, principle/patch, rule, alternatives, invariants, declared break, recurring costs, benefit, failure, test, falsifier, reversibility, migration, owner gate/decision, status, evidence. |
+| Statement tracker | `design/synthesis/statements.csv` | Pure statements as points/subpoints with markers; several per source allowed; earlier principle and existing-element adjustment recorded so a new element must prove necessity. Generated story: `statements.md`. |
 | Declared breaks | declared-breaks register when landed | Until then fuse-tracking records `none recorded; declared-breaks register pending` rather than inventing a break id. |
 | Spec proposal | `spec/versions/gen-spec-1.md` or successor proposal | Edited only for an owner-approved proposal change; a fuse verdict alone never edits spec text. |
 
@@ -183,7 +184,7 @@ decision in the Decisions log/Backlog or an approved spec proposal.
 
 | Stage | Files updated |
 |---|---|
-| Dialogue only | `fuse-tracking.csv` decision/cost/principle/test/status fields. |
+| Dialogue only | `fuse-tracking.csv` decision/cost/principle/test/status fields; pure statements distilled in the dialogue append to `statements.csv` with markers and regenerate `statements.md`. |
 | Source intake/comparison | `sources.csv`, `observations.csv`, `suggested-work.csv`, comparison document. |
 | Concept extraction/ranking | `concept-register.csv`; generated synthesis views regenerated. |
 | New evidence/finding | `findings.csv` uniform row in the same pass. |
