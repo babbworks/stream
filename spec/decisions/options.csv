@@ -189,3 +189,9 @@ d-092,a,2026-12-08,selected,supported,"The Reader marks them when it builds a vi
 d-092,b,2026-12-08,set-aside,possible,The kernel re-checks every later entry at the reversal and keeps a list of unsupported entries,spec 6,Not chosen by the owner: the Reader does it; the kernel stays simpler
 d-093,a,2026-12-08,proposed,potential,"No: a bind or a pin is a seal. Once written it stands; a correction is a later bind or pin, so a counterparty can rely on it",owner's reading 2026-12-08; current kernels (601),
 d-093,b,2026-12-08,proposed,possible,"Yes, by mu, with a rule for the later entries that depended on the pack or the pin",,
+d-110,a,2026-12-13,set-aside,supported,Boundary only authority,PR #107 matrix,A accepts foreign member into own boundary; member owner no veto.
+d-110,b,2026-12-13,set-aside,supported,Member only authority,PR #107 matrix,B accepts own member into foreign boundary; boundary owner no veto; 8 tighter 8 looser vs v0.1c.
+d-110,c,2026-12-13,selected,established,Both boundary and member authority,PR #107 matrix; FND-114,C refuses both attacks, never looser, no extra kernel check; author cost 12 grants vs 6 across 9 owner pairs.
+d-111,a,2026-12-13,selected,established,stored+checked,PR114,kept
+d-111,b,2026-12-13,set-aside,established,derived from stratum,PR114,accepts src-loss attack
+d-111,c,2026-12-13,set-aside,established,dropped,PR114,same attack zero saving

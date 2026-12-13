@@ -1,0 +1,8 @@
+....<work>/experiments/laws-first-generator/test_end_state.py:62: ResourceWarning: unclosed file <_io.TextIOWrapper name='<work>/experiments/laws-first-generator/end-state-digests.csv' mode='r' encoding='UTF-8'>
+  saved = list(csv.DictReader((HERE / "end-state-digests.csv").open()))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+......
+----------------------------------------------------------------------
+Ran 10 tests in 1.101s
+
+OK

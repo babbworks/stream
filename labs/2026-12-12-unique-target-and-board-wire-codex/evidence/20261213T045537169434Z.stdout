@@ -1,0 +1,27 @@
+{
+  "paths_with_time": {
+    "1": {
+      "bare_bytes": 10,
+      "recorder_bytes": 12,
+      "hex_with_recorder": "0101010000040096041e0138"
+    },
+    "2": {
+      "bare_bytes": 13,
+      "recorder_bytes": 15,
+      "hex_with_recorder": "0102010000020000040096041e0138"
+    },
+    "3": {
+      "bare_bytes": 16,
+      "recorder_bytes": 18,
+      "hex_with_recorder": "0103010000020000030000040096041e0138"
+    },
+    "4": {
+      "bare_bytes": 19,
+      "recorder_bytes": 21,
+      "hex_with_recorder": "0104010000020000030000040000040096041e0138"
+    }
+  },
+  "same_explicit_no_time_short_distance": 3,
+  "implicit_no_time": 2,
+  "focus_update_short_distance": 2
+}
