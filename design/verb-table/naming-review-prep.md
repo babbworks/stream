@@ -75,3 +75,6 @@ Card 16 affirmed naming attempt 2 base incl c117 review. Prep only: batches by s
 
 ## Decision format
 Per batch: adopt attempt2 all / adopt attempt1 all / row-by-row exceptions named. c117 separate: name proposed in review or carry open named.
+
+## Owner decision 2026-12-13: uniqueness rule + fixes
+One name one coordinate, enforced by table check; name never identity without c. Attempt2 zero duplicates 127 labelled. c125 DELEGATE_EVENT renamed RECALL. c117 named RETRACT (pairs PETITION c116; M1D1 unreachable, carried open until legality settles; SELF_REVOKE earlier candidate set aside). Near-synonyms allowed only across stems. ENCLOSURE attempt2 approved in dialogue.
