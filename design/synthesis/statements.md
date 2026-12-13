@@ -662,7 +662,7 @@ could remove the need for a new element.
   - History: 2026-12-12 backfill
   - **Composition happens only by legal move; no join is invented.** `[candidate; secondary; admittance]` (STMT-035)
     - Formal: `join(a,b) defined ⇔ legal move or declared lawful join`
-    - Source: fuse dialogue C006 2026-12-12 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C006; FND-118;FND-119
+    - Source: fuse dialogue C006 2026-12-12 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C006; FND-122;FND-123
     - Earlier principle: Legal-moves-only + typed absence positions + authored contact. Adjustment: Explicit composition clause/test; no new annotation mechanism needed. Cost: author 0/act; local composition check; Reader annotation.
     - Test/falsifier: Incomparable gaps/boards/strata refuse invented join; profile joins lawful; homomorphism preserves incomparability
     - History: 2026-12-12 C006 looks good to owner; candidate not adopted; 2026-12-13 C006 candidate owner looks-good, not adopted; implementation/test pending
@@ -674,10 +674,10 @@ could remove the need for a new element.
       - History: 2026-12-12 backfill; annotation-only form is patch risk
   - **Identifiability is a stratum of its own.** `[not-adopted; secondary; admittance]` (STMT-037)
     - Formal: `known / inferred / forbidden kept distinct`
-    - Source: re-mine fuse C040; verbal-analogy risk (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §4; joins: SYN-C040; FND-118;FND-119
+    - Source: re-mine fuse C040; verbal-analogy risk (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §4; joins: SYN-C040; FND-122;FND-123
     - Earlier principle: Approximant labelling may already cover this. Adjustment: Restate structurally beside enacted/reported/projected before any adoption. Cost: unknown until restated.
     - Test/falsifier: Structural restatement with settling test required
-    - History: 2026-12-12 backfill; FND-118 flags conflict; 2026-12-13 C040 parked verbal-analogy/necessity unproven; alternatives provenance/typed gap/contact-promotion/Reader label
+    - History: 2026-12-12 backfill; FND-122 flags conflict; 2026-12-13 C040 parked verbal-analogy/necessity unproven; alternatives provenance/typed gap/contact-promotion/Reader label
 - **Feedback is deliberately broken: sensing and reporting do not move authoritative state; an actor must enact under authority.** `[adopted-in-part; primary; admittance]` (STMT-250)
   - Formal: `sense/report does not imply delta-authoritative`
   - Source: adaptive C13 (existing fence); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C036
@@ -860,7 +860,7 @@ could remove the need for a new element.
   - History: 2026-12-12 backfill; alpha partial
 - **Standing is staged and owner-set; admissibility is not inferred.** `[candidate; primary; admittance]` (STMT-056)
   - Formal: `standing stages declared; thresholds authored`
-  - Source: re-mine fuse C037/C044 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §3; §8; joins: SYN-C037;SYN-C044; FND-118;FND-119
+  - Source: re-mine fuse C037/C044 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §3; §8; joins: SYN-C037;SYN-C044; FND-122;FND-123
   - Earlier principle: Authored thresholds, no silent defaults. Adjustment: Declare stages/bands in profile or grant once. Cost: setup declaration; local band check.
   - Test/falsifier: Act below standing/threshold refuses with named stage
   - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C037 fuse standing stages owner admissibility; C044 fuse authored thresholds profile law; implementation/test pending, not spec-adopted
@@ -971,7 +971,7 @@ could remove the need for a new element.
   - History: 2026-12-12 backfill; guardrail
 - **Local arithmetic is exact; global hardness is priced, not hidden.** `[candidate; primary; mechanics]` (STMT-065)
   - Formal: `local check O(1)-ish; global fold/addressing priced separately`
-  - Source: re-mine fuse C029; wire-cost PR97/99 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §9; joins: SYN-C029; FND-118;FND-119
+  - Source: re-mine fuse C029; wire-cost PR97/99 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §9; joins: SYN-C029; FND-122;FND-123
   - Earlier principle: Two-byte local, fold global. Adjustment: Price shared fold, target selection, timing, board path. Cost: shared context setup; local signifier small.
   - Test/falsifier: W02 four bytes with time; two-byte only uniquely selected shared target
   - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C029 fuse local/global transmission; global costs priced separately; implementation/test pending, not spec-adopted
@@ -1070,7 +1070,7 @@ could remove the need for a new element.
 
 - **Order exists only where causality is recorded.** `[candidate; primary; mechanics]` (STMT-070)
   - Formal: `a<b ⇔ recorded causal/contact path a→b`
-  - Source: fuse dialogue C007 owner-approved (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C007; FND-015;FND-029;FND-118;FND-119
+  - Source: fuse dialogue C007 owner-approved (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C007; FND-015;FND-029;FND-122;FND-123
   - Earlier principle: Append-only chain + cites/contacts derive order. Adjustment: Partial order derived; no new ordering object. Cost: author links already in acts; Reader closure cost.
   - Test/falsifier: Disconnected swaps preserve verdicts/end state; connected swaps declared
   - History: 2026-12-12 C007 fuse derived causality law; implementation pending; 2026-12-13 C007 fuse derived causality law; implementation/test pending, not spec-adopted
@@ -1082,31 +1082,31 @@ could remove the need for a new element.
     - History: 2026-12-12 backfill
 - **Two causes jointly produce one effect.** `[candidate; primary; mechanics]` (STMT-072)
   - Formal: `cause₁ ∧ cause₂ → effect; neither alone suffices`
-  - Source: fuse dialogue C010 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010; FND-118;FND-119
+  - Source: fuse dialogue C010 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010; FND-122;FND-123
   - Earlier principle: Parallel causes vs identical retry. Adjustment: Co-caused contact set declared. Cost: contact setup; local completeness check.
   - Test/falsifier: Effect refuses until both causes present
   - History: 2026-12-12 backfill; C010 decision pending; 2026-12-13 C010 fuse parallel causes/retry legality, Petri/manufacturing joint production; implementation/test pending, not spec-adopted
   - **An identical retry is one act, not two effects.** `[candidate; tertiary; mechanics]` (STMT-073)
     - Formal: `retry(key) idempotent: effect once`
-    - Source: fuse dialogue C010 X1 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010; FND-118;FND-119
+    - Source: fuse dialogue C010 X1 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010; FND-122;FND-123
     - Earlier principle: Effect identity / idempotency scope. Adjustment: Key scope declared; rival claims distinguished. Cost: key state retention; local duplicate check.
     - Test/falsifier: Identical retry posts once; second returns recorded verdict
     - History: 2026-12-12 backfill; 2026-12-13 C010 fuse identical-retry distinction into legality; implementation/test pending
   - **Rival acts claiming one effect are both recorded; neither silently wins.** `[candidate; tertiary; mechanics]` (STMT-074)
     - Formal: `rival(a,b,effect) ⇒ both recorded, conflict typed`
-    - Source: fuse dialogue C010 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010;SYN-C031; FND-118;FND-119
+    - Source: fuse dialogue C010 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010;SYN-C031; FND-122;FND-123
     - Earlier principle: Conflict at board contacts. Adjustment: Promotion/decision act resolves; no last-writer-wins. Cost: conflict state until resolved.
     - Test/falsifier: Rivals visible; effect not double-posted
     - History: 2026-12-12 backfill; 2026-12-13 C010 fuse rival claims recorded, neither silently wins; implementation/test pending
 - **Contact history is first-class history.** `[candidate; primary; mechanics]` (STMT-075)
   - Formal: `contacts born/changed only by recorded acts`
-  - Source: re-mine fuse C011/C014 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C011;SYN-C014; FND-118;FND-119
+  - Source: re-mine fuse C011/C014 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C011;SYN-C014; FND-122;FND-123
   - Earlier principle: Authored co-evolution: rewiring only by declared moves. Adjustment: Contact graph derived from acts; no inferred edges. Cost: contact declaration at boundary; Reader fold.
   - Test/falsifier: Inferred succession labelled inferred or absent
   - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C011 fuse contact-history derived board history; C014 fuse authored co-evolution declared rewiring; implementation/test pending
 - **Current state does not contain its own history; the fold does.** `[adopted-in-part; primary; mechanics]` (STMT-076)
   - Formal: `state = fold(log); snapshot ⊉ path`
-  - Source: re-mine fuse C012; replay-as-fold (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C012;SYN-C051; FND-118;FND-119
+  - Source: re-mine fuse C012; replay-as-fold (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C012;SYN-C051; FND-122;FND-123
   - Earlier principle: Path dependence justifies fold over snapshot. Adjustment: End-state serialisation canonical before conformance. Cost: replay compute.
   - Test/falsifier: Same end state, different path, distinguishable by log
   - History: 2026-12-12 backfill; 2026-12-13 C012 fuse path dependence replay-fold law; implementation/test pending, not spec-adopted
@@ -1325,7 +1325,7 @@ could remove the need for a new element.
     - History: 2026-12-12 backfill; narrow 20/20 not overclaimed
 - **Unfolding and folding are one pair: genesis unfolds, replay folds.** `[candidate; primary; mechanics]` (STMT-085)
   - Formal: `unfold(genesis) ⇄ fold(log)`
-  - Source: re-mine fuse C030 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §1; §10; joins: SYN-C030; FND-118;FND-119
+  - Source: re-mine fuse C030 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §1; §10; joins: SYN-C030; FND-122;FND-123
   - Earlier principle: Fold discipline / origami contact. Adjustment: View pair derived; fold distance parked until priced. Cost: Reader computation.
   - Test/falsifier: Genesis-to-state and log-to-state views agree
   - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C030 fuse unfolding/folding genesis/replay view pair; implementation/test pending
@@ -1454,13 +1454,13 @@ could remove the need for a new element.
   - History: 2026-12-12 backfill
   - **Differentiation is a view: boards and strata are shown becoming distinct.** `[candidate; secondary; derived]` (STMT-091)
     - Formal: `differentiation view over boards/strata`
-    - Source: re-mine fuse C017 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C017; FND-118;FND-119
+    - Source: re-mine fuse C017 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C017; FND-122;FND-123
     - Earlier principle: Ball differentiation counts as view. Adjustment: Wait for Reader views; no kernel dynamics imported. Cost: Reader cost.
     - Test/falsifier: View shows split without changing verdicts
     - History: 2026-12-12 backfill; fuse queue, view family; 2026-12-13 C017 fuse differentiation Reader view, zero-shared allowed; implementation/test pending
   - **An estimate is labelled an estimate; a sample is not a settlement.** `[candidate; secondary; derived]` (STMT-092)
     - Formal: `estimate/sample labelled; authority time separate`
-    - Source: re-mine fuse C024 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; alpha §11; joins: SYN-C024; FND-118;FND-119
+    - Source: re-mine fuse C024 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; alpha §11; joins: SYN-C024; FND-122;FND-123
     - Earlier principle: Approximant labelling. Adjustment: Cumulative time from cadence labelled estimate only. Cost: Reader labelling.
     - Test/falsifier: Cadence-derived time never moves authority clock
     - History: 2026-12-12 backfill; 2026-12-13 C024 fuse estimate discipline sample/view law; implementation/test pending
@@ -1652,7 +1652,7 @@ could remove the need for a new element.
   - History: 2026-12-12 backfill; guardrail
 - **Genesis distinction is authored, not spontaneous.** `[candidate; primary; commentary]` (STMT-105)
   - Formal: `first distinction: forced vs authored stated honestly`
-  - Source: re-mine fuse C016 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §1; joins: SYN-C016; FND-118;FND-119
+  - Source: re-mine fuse C016 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §1; joins: SYN-C016; FND-122;FND-123
   - Earlier principle: Genesis honesty. Adjustment: Record authored choice; no symmetry-breaking dynamics claimed. Cost: genesis declaration once.
   - Test/falsifier: Genesis replay shows authored parameters explicitly
   - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C016 fuse genesis honesty supplied-logic law; implementation/test pending, not spec-adopted
