@@ -1,0 +1,37 @@
+{
+  "id": "2026-12-12-unique-target-and-board-wire-codex",
+  "title": "unique target and board wire",
+  "question": "Which deterministic target rules make a two-byte move unambiguous, how do board paths price, and how do declared legality breaks affect wire costs?",
+  "author": "codex",
+  "created": "2026-12-12",
+  "kind": "changes",
+  "base": {
+    "commit": "7ceeca495db6b05aef5707219876db2a2abc04ab",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/gen-spec-1.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1c.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/unique-target-wire/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/unique-target-wire/probe.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:design/kernel-explorations/notes/gen-spec-1-legal-moves.md",
+      "how": "uses"
+    }
+  ]
+}

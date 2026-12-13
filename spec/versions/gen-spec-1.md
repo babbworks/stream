@@ -87,3 +87,24 @@ no-supremum annotation for incomparable gaps.
 Generator stated/executable, earn-its-bit 64 pairs, phase relation,
 F-bit, benchmark harness, conformance suites, decision cards 1-16,
 naming affirmation incl. c117 last. Nothing here settles them.
+
+## Owner decisions 2026-12-13 (d-094 to d-110)
+
+Decision cards 1-16 complete and in-act authority C adopted;
+records design/sessions/2026-12-13-decision-cards-1-16.md and
+2026-12-13-in-rule-c-adopted.md, Decisions log d-094..d-110.
+Governing: refusal totality (d-094), typed absence/labelling
+(d-095), authority lifecycle (d-096), two-axis phase (d-097),
+replay-as-fold (d-099), canonical/seal (d-100),
+benchmark-before-claims (d-101), fragmentation/per-counterparty
+outside (d-102), anchor/unsupported (d-103), contact-history and
+Reader view set (d-104, d-105), parallel causes (d-106),
+manufacturing pilot first standard-only (d-107), method/id
+normalization (d-108), naming affirmation incl c117 review
+(d-109), in-act authority both boundary and member (d-110, with
+notification/acceptance dependency and auto-acceptance grant
+design question). Probes running: monotonicity (d-098),
+invariance audit (d-100), F-bit, F1/F2. Still open: anchor-authority
+d-038, d-093, generator, conformance, naming review execution.
+This section records decisions; gen-spec-1 standing remains
+proposal until adoption criteria met and owner adopts.

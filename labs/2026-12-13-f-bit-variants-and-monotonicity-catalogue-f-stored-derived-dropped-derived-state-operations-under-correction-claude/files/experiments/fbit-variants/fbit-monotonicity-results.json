@@ -1,0 +1,1125 @@
+{
+ "f_attacks_board": [
+  {
+   "a": "legal",
+   "b": "legal",
+   "board stratum": 0,
+   "c": "legal",
+   "case": "honest enacted entry on an enacted board (control)",
+   "src": 0,
+   "stored F": 0
+  },
+  {
+   "a": "legal",
+   "b": "legal",
+   "board stratum": 1,
+   "c": "legal",
+   "case": "honest reported entry on a reported board (control)",
+   "src": 1,
+   "stored F": 1
+  },
+  {
+   "a": "illegal (clause 1: stored F0 but the board's stratum is 1)",
+   "b": "illegal (clause 2: reported fact without src)",
+   "board stratum": 1,
+   "c": "illegal (clause 2: reported fact without src)",
+   "case": "enacted-labelled entry, no src, placed on a REPORTED board",
+   "src": 0,
+   "stored F": 0
+  },
+  {
+   "a": "illegal (clause 1: stored F1 but the board's stratum is 0)",
+   "b": "illegal (clause 1: src present but the board's stratum is 0)",
+   "board stratum": 0,
+   "c": "illegal (clause 1: src present but the board's stratum is 0)",
+   "case": "reported-labelled entry with src, placed on an ENACTED board",
+   "src": 1,
+   "stored F": 1
+  },
+  {
+   "a": "illegal (clause 2: reported fact without src)",
+   "b": "illegal (clause 2: reported fact without src)",
+   "board stratum": 1,
+   "c": "illegal (clause 2: reported fact without src)",
+   "case": "reported label but src lost, on a reported board",
+   "src": 0,
+   "stored F": 1
+  },
+  {
+   "a": "illegal (clause 1: stored F0S0O0 but derived F1S0O0)",
+   "b": "illegal (clause 1: src present but the board's stratum is 0)",
+   "board stratum": 0,
+   "c": "illegal (clause 1: src present but the board's stratum is 0)",
+   "case": "enacted label but src present, on an ENACTED board",
+   "src": 1,
+   "stored F": 0
+  },
+  {
+   "a": "illegal (clause 1: stored F0 but the board's stratum is 1)",
+   "b": "legal",
+   "board stratum": 1,
+   "c": "legal",
+   "case": "enacted label but src present, on a REPORTED board",
+   "src": 1,
+   "stored F": 0
+  }
+ ],
+ "f_attacks_kernel": [
+  {
+   "a": {
+    "alice's enacted act under it": "accepted",
+    "grant": "accepted"
+   },
+   "b": {
+    "alice's enacted act under it": "accepted",
+    "grant": "accepted"
+   },
+   "c": {
+    "alice's enacted act under it": "accepted",
+    "grant": "accepted"
+   },
+   "scenario": "reported grant used enacted: honest control"
+  },
+  {
+   "a": {
+    "alice's enacted act under it": "refused 709",
+    "grant": "refused 701",
+    "live grants": 0
+   },
+   "b": {
+    "alice's enacted act under it": "accepted",
+    "grant": "accepted",
+    "live grants": 1
+   },
+   "c": {
+    "alice's enacted act under it": "accepted",
+    "grant": "accepted",
+    "live grants": 1
+   },
+   "scenario": "reported grant used enacted: reported label, src lost (forged)"
+  },
+  {
+   "a": {
+    "alice's enacted act under it": "refused 709",
+    "grant": "refused 500"
+   },
+   "b": {
+    "alice's enacted act under it": "accepted",
+    "grant": "accepted"
+   },
+   "c": {
+    "alice's enacted act under it": "accepted",
+    "grant": "accepted"
+   },
+   "scenario": "reported content carried as enacted: enacted label, src present (forged)"
+  },
+  {
+   "a": {
+    "enacted act after it": "refused 703",
+    "pending": "accepted"
+   },
+   "b": {
+    "enacted act after it": "refused 703",
+    "pending": "accepted"
+   },
+   "c": {
+    "enacted act after it": "refused 703",
+    "pending": "accepted"
+   },
+   "scenario": "reported reserve blocking enacted: honest control"
+  },
+  {
+   "a": {
+    "enacted act after it": "accepted",
+    "pending": "refused 701"
+   },
+   "b": {
+    "enacted act after it": "refused 703",
+    "pending": "accepted"
+   },
+   "c": {
+    "enacted act after it": "refused 703",
+    "pending": "accepted"
+   },
+   "scenario": "reported reserve: reported label, src lost (forged)"
+  },
+  {
+   "a": {
+    "promotion": "accepted",
+    "reported fact": "accepted"
+   },
+   "b": {
+    "promotion": "accepted",
+    "reported fact": "accepted"
+   },
+   "c": {
+    "promotion": "accepted",
+    "reported fact": "accepted"
+   },
+   "scenario": "promotion crossing: honest records link"
+  },
+  {
+   "a": {
+    "promotion with src and enacted label": "refused 500",
+    "reported fact": "accepted"
+   },
+   "b": {
+    "promotion with src and enacted label": "refused 610",
+    "reported fact": "accepted"
+   },
+   "c": {
+    "promotion with src and enacted label": "refused 610",
+    "reported fact": "accepted"
+   },
+   "scenario": "promotion crossing with mismatched F (enacted label, src present)"
+  },
+  {
+   "a": {
+    "enacted settlement citing it": "refused 601",
+    "reported pending": "accepted"
+   },
+   "b": {
+    "enacted settlement citing it": "refused 601",
+    "reported pending": "accepted"
+   },
+   "c": {
+    "enacted settlement citing it": "refused 601",
+    "reported pending": "accepted"
+   },
+   "scenario": "enacted settlement of a reported pending, no crossing link"
+  },
+  {
+   "a": {
+    "reported pending": "accepted",
+    "settlement labelled reported, no src": "refused 701"
+   },
+   "b": {
+    "reported pending": "accepted",
+    "settlement labelled reported, no src": "refused 601"
+   },
+   "c": {
+    "reported pending": "accepted",
+    "settlement labelled reported, no src": "refused 601"
+   },
+   "scenario": "settlement hiding the crossing: reported label, src dropped (forged)"
+  }
+ ],
+ "f_survey": {
+  "corpora": {
+   "F=0 | src=0 | cites F=0 | no crossing link": 404,
+   "F=0 | src=0 | cites F=1 | no crossing link": 9,
+   "F=0 | src=0 | cites F=None | no crossing link": 1,
+   "F=0 | src=0 | fresh | crossing link": 17,
+   "F=0 | src=0 | fresh | no crossing link": 6236,
+   "F=0 | src=1 | fresh | no crossing link": 1,
+   "F=1 | src=0 | fresh | no crossing link": 9,
+   "F=1 | src=1 | cites F=0 | no crossing link": 5,
+   "F=1 | src=1 | cites F=1 | no crossing link": 176,
+   "F=1 | src=1 | fresh | crossing link": 2,
+   "F=1 | src=1 | fresh | no crossing link": 607
+  },
+  "phase probes": {
+   "F=0 | src=0 | cites F=0 | no crossing link": 1200,
+   "F=0 | src=0 | cites F=1 | no crossing link": 192,
+   "F=0 | src=0 | fresh | no crossing link": 3585,
+   "F=1 | src=1 | cites F=0 | no crossing link": 192,
+   "F=1 | src=1 | cites F=1 | no crossing link": 1240,
+   "F=1 | src=1 | fresh | no crossing link": 1720
+  },
+  "vectors": {
+   "F=0 | src=0 | cites F=0 | no crossing link": 26,
+   "F=0 | src=0 | fresh | crossing link": 2,
+   "F=0 | src=0 | fresh | no crossing link": 130,
+   "F=1 | src=0 | fresh | no crossing link": 1,
+   "F=1 | src=1 | fresh | no crossing link": 1
+  }
+ },
+ "f_variants": {
+  "counts": {
+   "a": {
+    "corpora": {
+     "declared break": 60,
+     "declared relaxation": 35,
+     "not modelled": 40,
+     "same": 904,
+     "same verdict, other clause": 4
+    },
+    "observer_errors": 0,
+    "phase probes": {
+     "declared break": 822,
+     "declared relaxation": 60,
+     "not modelled": 208,
+     "same": 1984,
+     "same verdict, other clause": 118
+    },
+    "vectors": {
+     "not modelled": 72,
+     "same": 138,
+     "same verdict, other clause": 3
+    }
+   },
+   "b": {
+    "corpora": {
+     "declared break": 60,
+     "declared relaxation": 35,
+     "not modelled": 40,
+     "open (decision pending)": 9,
+     "same": 895,
+     "same verdict, other clause": 4
+    },
+    "observer_errors": 0,
+    "phase probes": {
+     "declared break": 822,
+     "declared relaxation": 60,
+     "not modelled": 208,
+     "same": 1984,
+     "same verdict, other clause": 118
+    },
+    "vectors": {
+     "not modelled": 72,
+     "open (decision pending)": 1,
+     "same": 137,
+     "same verdict, other clause": 3
+    }
+   },
+   "c": {
+    "corpora": {
+     "declared break": 60,
+     "declared relaxation": 35,
+     "not modelled": 40,
+     "open (decision pending)": 9,
+     "same": 895,
+     "same verdict, other clause": 4
+    },
+    "observer_errors": 0,
+    "phase probes": {
+     "declared break": 822,
+     "declared relaxation": 60,
+     "not modelled": 208,
+     "same": 1984,
+     "same verdict, other clause": 118
+    },
+    "vectors": {
+     "not modelled": 72,
+     "open (decision pending)": 1,
+     "same": 137,
+     "same verdict, other clause": 3
+    }
+   },
+   "f_checks": {
+    "a": {
+     "corpora": {
+      "f_stored_vs_src": 7264,
+      "in_acts": 266,
+      "standing_boundary": 266,
+      "standing_boundary_withdraw": 16,
+      "standing_member": 266,
+      "stratum_frame": 476
+     },
+     "phase probes": {
+      "f_stored_vs_src": 8129,
+      "in_acts": 518,
+      "standing_boundary": 518,
+      "standing_member": 518,
+      "stratum_frame": 2740
+     },
+     "vectors": {
+      "f_stored_vs_src": 139,
+      "in_acts": 3,
+      "standing_boundary": 3,
+      "standing_member": 3,
+      "stratum_frame": 17
+     }
+    },
+    "b": {
+     "corpora": {
+      "in_acts": 268,
+      "standing_boundary": 268,
+      "standing_boundary_withdraw": 16,
+      "standing_member": 268,
+      "stratum_frame": 476
+     },
+     "phase probes": {
+      "in_acts": 518,
+      "standing_boundary": 518,
+      "standing_member": 518,
+      "stratum_frame": 2740
+     },
+     "vectors": {
+      "in_acts": 3,
+      "standing_boundary": 3,
+      "standing_member": 3,
+      "stratum_frame": 17
+     }
+    },
+    "c": {
+     "corpora": {
+      "in_acts": 268,
+      "standing_boundary": 268,
+      "standing_boundary_withdraw": 16,
+      "standing_member": 268,
+      "stratum_frame": 476
+     },
+     "phase probes": {
+      "in_acts": 518,
+      "standing_boundary": 518,
+      "standing_member": 518,
+      "stratum_frame": 2740
+     },
+     "vectors": {
+      "in_acts": 3,
+      "standing_boundary": 3,
+      "standing_member": 3,
+      "stratum_frame": 17
+     }
+    }
+   }
+  },
+  "divergent entries": {
+   "a": {
+    "corpora": 0,
+    "probes": 0,
+    "vectors": 0
+   },
+   "b": {
+    "corpora": 9,
+    "probes": 0,
+    "vectors": 1
+   },
+   "c": {
+    "corpora": 9,
+    "probes": 0,
+    "vectors": 1
+   }
+  }
+ },
+ "invariance": {
+  "baseline fingerprint": {
+   "balances": [
+    -1000,
+    10,
+    990
+   ],
+   "entries": 6,
+   "grants": 1,
+   "grants live": 0,
+   "members": 2,
+   "reserved": []
+  },
+  "baseline verdicts": {
+   "A1": "accepted",
+   "A2": "accepted",
+   "B1": "accepted",
+   "C1": "accepted",
+   "C2": "accepted"
+  },
+  "controls": [
+   {
+    "changed": true,
+    "control": "two payments of 600 from one book funded with 1000, P then Q",
+    "order": "A1 P1 Q1",
+    "verdicts": {
+     "A1": "accepted",
+     "P1": "accepted",
+     "Q1": "refused 703"
+    }
+   },
+   {
+    "changed": true,
+    "control": "two payments of 600 from one book funded with 1000, Q then P",
+    "order": "A1 Q1 P1",
+    "verdicts": {
+     "A1": "accepted",
+     "P1": "refused 703",
+     "Q1": "accepted"
+    }
+   }
+  ],
+  "failures": [],
+  "interleavings equal to baseline": 30,
+  "interleavings run": 30
+ },
+ "monotonicity": {
+  "accepted entries counted": {
+   "corpora": 531,
+   "grant-widening checks": 639,
+   "phase probes": 1792,
+   "vectors": 65
+  },
+  "chain-state automaton": {
+   "states on a cycle": [],
+   "terminal states": [
+    "Rt",
+    "U"
+   ],
+   "transitions (sample excluded)": 13,
+   "transitions whose relation effect is negative": {
+    "E-un->U": -1
+   }
+  },
+  "examples": {
+   "compound entry | balance, enacted (books.auth) | both": {
+    "hash": "f59972420031",
+    "pos": 3,
+    "set": "phase probes"
+   },
+   "compound entry | balance, reported (books.obs) | both": {
+    "hash": "84de335db6eb",
+    "pos": 3,
+    "set": "phase probes"
+   },
+   "in undo end reported | membership, reported | shrink": {
+    "hash": "f4190b7b0e5f",
+    "pos": 4,
+    "set": "corpora"
+   },
+   "in undo end | membership, enacted | shrink": {
+    "hash": "641ef39965cb",
+    "pos": 4,
+    "set": "corpora"
+   },
+   "in undo instant reported | membership, reported | shrink": {
+    "hash": "28c7f5d57470",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "in undo instant | membership, enacted | shrink": {
+    "hash": "a699c553411a",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "is do instant | register properties, enacted | both": {
+    "hash": "ea63cb0b24bb",
+    "pos": 3,
+    "set": "corpora"
+   },
+   "is undo end reported | register properties, reported | shrink": {
+    "hash": "2785c089187c",
+    "pos": 4,
+    "set": "corpora"
+   },
+   "is undo end | register properties, enacted | shrink": {
+    "hash": "24198320850a",
+    "pos": 4,
+    "set": "corpora"
+   },
+   "is undo instant reported | register properties, reported | shrink": {
+    "hash": "a2ddf3d3f2da",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "is undo instant | kernel clock | shrink": {
+    "hash": "61be07d5e09b",
+    "pos": 8,
+    "set": "corpora"
+   },
+   "is undo instant | register properties, enacted | shrink": {
+    "hash": "b6f74801f341",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "may do instant adjust reported | grant actions allowed | shrink": {
+    "hash": "9bed32abd43b",
+    "pos": 4,
+    "set": "corpora"
+   },
+   "may do instant adjust | existing grant widened or revived: uses raised | both": {
+    "hash": "eee98ec5c2fd",
+    "pos": 13,
+    "set": "corpora"
+   },
+   "may do instant adjust | grant actions allowed | shrink": {
+    "hash": "8c2f38524b87",
+    "pos": 5,
+    "set": "corpora"
+   },
+   "may do instant adjust | grant uses remaining | shrink": {
+    "hash": "36eb6e9aaeee",
+    "pos": 12,
+    "set": "corpora"
+   },
+   "may do instant | grant uses remaining | both": {
+    "hash": "18b0ebc81349",
+    "pos": 5,
+    "set": "corpora"
+   },
+   "may undo instant reported | grants live | shrink": {
+    "hash": "ffba3c4dc66a",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "may undo instant | grants live | shrink": {
+    "hash": "5cd21ee5bfc5",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "move mu reported | balance, reported (books.obs) | both": {
+    "hash": "e67939485fc2",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "move mu reported | grants live | shrink": {
+    "hash": "a0d65bad21c7",
+    "pos": 3,
+    "set": "phase probes"
+   },
+   "move mu reported | membership, reported | shrink": {
+    "hash": "c5dccc8e8e94",
+    "pos": 3,
+    "set": "phase probes"
+   },
+   "move mu reported | register properties, reported | shrink": {
+    "hash": "6e919a770d05",
+    "pos": 3,
+    "set": "phase probes"
+   },
+   "move mu | balance, enacted (books.auth) | both": {
+    "hash": "fe31cff4811c",
+    "pos": 4,
+    "set": "vectors"
+   },
+   "move mu | grants live | shrink": {
+    "hash": "18fc89b442d0",
+    "pos": 3,
+    "set": "phase probes"
+   },
+   "move mu | kernel clock | shrink": {
+    "hash": "e1ff4c21dce9",
+    "pos": 6,
+    "set": "vectors"
+   },
+   "move mu | membership, enacted | shrink": {
+    "hash": "3100cae0a278",
+    "pos": 3,
+    "set": "phase probes"
+   },
+   "move mu | register properties, enacted | shrink": {
+    "hash": "abbc7378476f",
+    "pos": 3,
+    "set": "phase probes"
+   },
+   "move mu+sigma reported | balance, reported (books.obs) | both": {
+    "hash": "4d4cdce4d082",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "move mu+sigma reported | reserved amount | shrink": {
+    "hash": "4d4cdce4d082",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "move sigma adjust | balance, enacted (books.auth) | both": {
+    "hash": "ffd6a5a5e440",
+    "pos": 7,
+    "set": "vectors"
+   },
+   "move sigma adjust | reserved amount | shrink": {
+    "hash": "ffd6a5a5e440",
+    "pos": 7,
+    "set": "vectors"
+   },
+   "move sigma reported | balance, reported (books.obs) | both": {
+    "hash": "437d49df0c9d",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "move sigma reported | reserved amount | shrink": {
+    "hash": "437d49df0c9d",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "move sigma | balance, enacted (books.auth) | both": {
+    "hash": "f207ceb7f2c5",
+    "pos": 4,
+    "set": "vectors"
+   },
+   "move sigma | reserved amount | shrink": {
+    "hash": "f207ceb7f2c5",
+    "pos": 4,
+    "set": "vectors"
+   },
+   "to do begin pending [retire] | reserved amount | shrink": {
+    "hash": "638524370332",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "to do begin pending reported [retire] | reserved amount | shrink": {
+    "hash": "100f0bffa002",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "to do begin | grant uses remaining | shrink": {
+    "hash": "09cb7a18e769",
+    "pos": 6,
+    "set": "corpora"
+   },
+   "to do end pending [retire] | reserved amount | shrink": {
+    "hash": "f71ac145218c",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "to do end pending reported [retire] | reserved amount | shrink": {
+    "hash": "08291ebcabc7",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "to do end reported | balance, reported (books.obs) | both": {
+    "hash": "a95c4c7f645e",
+    "pos": 5,
+    "set": "phase probes"
+   },
+   "to do end | balance, enacted (books.auth) | both": {
+    "hash": "a49daac5b571",
+    "pos": 5,
+    "set": "phase probes"
+   },
+   "to do instant [records] | balance, enacted (books.auth) | both": {
+    "hash": "a9e9847491cb",
+    "pos": 3,
+    "set": "vectors"
+   },
+   "to do instant [under] | balance, enacted (books.auth) | both": {
+    "hash": "7417ab926f9e",
+    "pos": 7,
+    "set": "vectors"
+   },
+   "to do instant [under] | grant uses remaining | shrink": {
+    "hash": "7417ab926f9e",
+    "pos": 7,
+    "set": "vectors"
+   },
+   "to do instant adjust [records] | balance, enacted (books.auth) | both": {
+    "hash": "07b0b170c481",
+    "pos": 4,
+    "set": "corpora"
+   },
+   "to do instant adjust | balance, enacted (books.auth) | both": {
+    "hash": "09a8d9a870b0",
+    "pos": 4,
+    "set": "vectors"
+   },
+   "to do instant adjust | reserved amount | shrink": {
+    "hash": "09a8d9a870b0",
+    "pos": 4,
+    "set": "vectors"
+   },
+   "to do instant pending [retire] | reserved amount | shrink": {
+    "hash": "0d0e8cad6eb1",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "to do instant pending reported [retire] | reserved amount | shrink": {
+    "hash": "7fa66eb289d0",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "to do instant reported [actuates] | balance, reported (books.obs) | both": {
+    "hash": "d8be0c17abf9",
+    "pos": 5,
+    "set": "corpora"
+   },
+   "to do instant reported | balance, reported (books.obs) | both": {
+    "hash": "1100dac96a5b",
+    "pos": 2,
+    "set": "vectors"
+   },
+   "to do instant reported | reserved amount | shrink": {
+    "hash": "6054c5738b3c",
+    "pos": 5,
+    "set": "phase probes"
+   },
+   "to do instant | balance, enacted (books.auth) | both": {
+    "hash": "6ac943189672",
+    "pos": 2,
+    "set": "vectors"
+   },
+   "to do instant | grant uses remaining | shrink": {
+    "hash": "67964591e292",
+    "pos": 15,
+    "set": "corpora"
+   },
+   "to do instant | reserved amount | shrink": {
+    "hash": "03f876bc7cc2",
+    "pos": 4,
+    "set": "vectors"
+   },
+   "to do sample pending [retire] | reserved amount | shrink": {
+    "hash": "1f9d803f13ff",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "to do sample pending reported [retire] | reserved amount | shrink": {
+    "hash": "0c303c7af867",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "to do sample | grant uses remaining | shrink": {
+    "hash": "65900d7d3c6b",
+    "pos": 5,
+    "set": "corpora"
+   },
+   "to undo end reported | balance, reported (books.obs) | both": {
+    "hash": "8e020a8e8aab",
+    "pos": 5,
+    "set": "corpora"
+   },
+   "to undo end | balance, enacted (books.auth) | both": {
+    "hash": "faf41f698daf",
+    "pos": 5,
+    "set": "corpora"
+   },
+   "to undo instant reported | balance, reported (books.obs) | both": {
+    "hash": "6b1859eab057",
+    "pos": 5,
+    "set": "phase probes"
+   },
+   "to undo instant reported | reserved amount | shrink": {
+    "hash": "e0dbbe09aea5",
+    "pos": 4,
+    "set": "phase probes"
+   },
+   "to undo instant | balance, enacted (books.auth) | both": {
+    "hash": "540e49c2c66e",
+    "pos": 4,
+    "set": "vectors"
+   }
+  },
+  "projections": {
+   "balance, enacted (books.auth)": {
+    "breaks": {
+     "compound entry": {
+      "both": 8
+     },
+     "move mu": {
+      "both": 3
+     },
+     "move sigma": {
+      "both": 3
+     },
+     "move sigma adjust": {
+      "both": 1
+     },
+     "to do end": {
+      "both": 19
+     },
+     "to do instant": {
+      "both": 147
+     },
+     "to do instant [records]": {
+      "both": 4
+     },
+     "to do instant [under]": {
+      "both": 1
+     },
+     "to do instant adjust": {
+      "both": 2
+     },
+     "to do instant adjust [records]": {
+      "both": 1
+     },
+     "to undo end": {
+      "both": 4
+     },
+     "to undo instant": {
+      "both": 18
+     }
+    },
+    "counts": {
+     "both": 211,
+     "same": 2177
+    }
+   },
+   "balance, reported (books.obs)": {
+    "breaks": {
+     "compound entry": {
+      "both": 8
+     },
+     "move mu reported": {
+      "both": 2
+     },
+     "move mu+sigma reported": {
+      "both": 2
+     },
+     "move sigma reported": {
+      "both": 2
+     },
+     "to do end reported": {
+      "both": 24
+     },
+     "to do instant reported": {
+      "both": 74
+     },
+     "to do instant reported [actuates]": {
+      "both": 1
+     },
+     "to undo end reported": {
+      "both": 4
+     },
+     "to undo instant reported": {
+      "both": 20
+     }
+    },
+    "counts": {
+     "both": 137,
+     "same": 2251
+    }
+   },
+   "contact edges (cites)": {
+    "breaks": {},
+    "counts": {
+     "grow": 1514,
+     "same": 874
+    }
+   },
+   "evidence used": {
+    "breaks": {},
+    "counts": {
+     "grow": 8,
+     "same": 2380
+    }
+   },
+   "existing grant widened or revived: uses raised": {
+    "breaks": {
+     "may do instant adjust": {
+      "both": 2
+     }
+    },
+    "counts": {
+     "both": 2
+    }
+   },
+   "grant actions allowed": {
+    "breaks": {
+     "may do instant adjust": {
+      "shrink": 2
+     },
+     "may do instant adjust reported": {
+      "shrink": 1
+     }
+    },
+    "counts": {
+     "grow": 288,
+     "same": 2097,
+     "shrink": 3
+    }
+   },
+   "grant uses remaining": {
+    "breaks": {
+     "may do instant": {
+      "both": 3
+     },
+     "may do instant adjust": {
+      "shrink": 1
+     },
+     "to do begin": {
+      "shrink": 1
+     },
+     "to do instant": {
+      "shrink": 18
+     },
+     "to do instant [under]": {
+      "shrink": 1
+     },
+     "to do sample": {
+      "shrink": 1
+     }
+    },
+    "counts": {
+     "both": 3,
+     "grow": 14,
+     "same": 2349,
+     "shrink": 22
+    }
+   },
+   "grants ever made": {
+    "breaks": {},
+    "counts": {
+     "grow": 288,
+     "same": 2100
+    }
+   },
+   "grants live": {
+    "breaks": {
+     "may undo instant": {
+      "shrink": 23
+     },
+     "may undo instant reported": {
+      "shrink": 18
+     },
+     "move mu": {
+      "shrink": 2
+     },
+     "move mu reported": {
+      "shrink": 2
+     }
+    },
+    "counts": {
+     "grow": 288,
+     "same": 2055,
+     "shrink": 45
+    }
+   },
+   "items closed (state not live)": {
+    "breaks": {},
+    "counts": {
+     "grow": 1337,
+     "same": 1051
+    }
+   },
+   "items ever": {
+    "breaks": {},
+    "counts": {
+     "grow": 2388
+    }
+   },
+   "kernel clock": {
+    "breaks": {
+     "is undo instant": {
+      "shrink": 1
+     },
+     "move mu": {
+      "shrink": 1
+     }
+    },
+    "counts": {
+     "grow": 13,
+     "same": 2373,
+     "shrink": 2
+    }
+   },
+   "membership, enacted": {
+    "breaks": {
+     "in undo end": {
+      "shrink": 4
+     },
+     "in undo instant": {
+      "shrink": 19
+     },
+     "move mu": {
+      "shrink": 2
+     }
+    },
+    "counts": {
+     "grow": 104,
+     "same": 2259,
+     "shrink": 25
+    }
+   },
+   "membership, reported": {
+    "breaks": {
+     "in undo end reported": {
+      "shrink": 4
+     },
+     "in undo instant reported": {
+      "shrink": 20
+     },
+     "move mu reported": {
+      "shrink": 2
+     }
+    },
+    "counts": {
+     "grow": 89,
+     "same": 2273,
+     "shrink": 26
+    }
+   },
+   "register properties, enacted": {
+    "breaks": {
+     "is do instant": {
+      "both": 2
+     },
+     "is undo end": {
+      "shrink": 4
+     },
+     "is undo instant": {
+      "shrink": 20
+     },
+     "move mu": {
+      "shrink": 2
+     }
+    },
+    "counts": {
+     "both": 2,
+     "grow": 105,
+     "same": 2255,
+     "shrink": 26
+    }
+   },
+   "register properties, reported": {
+    "breaks": {
+     "is undo end reported": {
+      "shrink": 4
+     },
+     "is undo instant reported": {
+      "shrink": 20
+     },
+     "move mu reported": {
+      "shrink": 2
+     }
+    },
+    "counts": {
+     "grow": 91,
+     "same": 2271,
+     "shrink": 26
+    }
+   },
+   "reserved amount": {
+    "breaks": {
+     "move mu+sigma reported": {
+      "shrink": 2
+     },
+     "move sigma": {
+      "shrink": 3
+     },
+     "move sigma adjust": {
+      "shrink": 1
+     },
+     "move sigma reported": {
+      "shrink": 2
+     },
+     "to do begin pending [retire]": {
+      "shrink": 6
+     },
+     "to do begin pending reported [retire]": {
+      "shrink": 6
+     },
+     "to do end pending [retire]": {
+      "shrink": 6
+     },
+     "to do end pending reported [retire]": {
+      "shrink": 6
+     },
+     "to do instant": {
+      "shrink": 39
+     },
+     "to do instant adjust": {
+      "shrink": 2
+     },
+     "to do instant pending [retire]": {
+      "shrink": 7
+     },
+     "to do instant pending reported [retire]": {
+      "shrink": 7
+     },
+     "to do instant reported": {
+      "shrink": 40
+     },
+     "to do sample pending [retire]": {
+      "shrink": 6
+     },
+     "to do sample pending reported [retire]": {
+      "shrink": 6
+     },
+     "to undo instant reported": {
+      "shrink": 2
+     }
+    },
+    "counts": {
+     "grow": 54,
+     "same": 2193,
+     "shrink": 141
+    }
+   }
+  }
+ }
+}

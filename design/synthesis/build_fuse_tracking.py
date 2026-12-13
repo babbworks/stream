@@ -116,7 +116,7 @@ def validate(rows: list[dict[str, str]]) -> list[str]:
     else:
         exact = {
             "status": "candidate-not-adopted-owner-looks-good",
-            "owner_decision": "candidate-approved-in-dialogue-2026-12-12",
+            "owner_decision": "candidate-owner-looks-good-not-adopted",
             "author_steps_per_act": "0 per act",
             "wire_bytes": "0",
         }
