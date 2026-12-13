@@ -1,0 +1,1763 @@
+{
+ "1 sample fix and effect audit": {
+  "buckets, fix off (earlier labs)": {
+   "corpora": {
+    "declared break": 60,
+    "declared relaxation": 35,
+    "not modelled": 40,
+    "same": 904,
+    "same verdict, other clause": 4
+   },
+   "phase probes": {
+    "declared break": 822,
+    "declared relaxation": 60,
+    "not modelled": 208,
+    "same": 1984,
+    "same verdict, other clause": 118
+   },
+   "vectors": {
+    "not modelled": 72,
+    "same": 138,
+    "same verdict, other clause": 3
+   }
+  },
+  "buckets, fix on, register as it is": {
+   "corpora": {
+    "declared break": 60,
+    "declared relaxation": 35,
+    "not modelled": 40,
+    "same": 904,
+    "same verdict, other clause": 4
+   },
+   "phase probes": {
+    "declared break": 774,
+    "declared relaxation": 60,
+    "not modelled": 208,
+    "same": 2000,
+    "same verdict, other clause": 118,
+    "undeclared divergence": 32
+   },
+   "vectors": {
+    "not modelled": 72,
+    "same": 138,
+    "same verdict, other clause": 3
+   }
+  },
+  "buckets, fix on, strict coordinates (the laws as a Legal() check)": {
+   "corpora": {
+    "declared break": 60,
+    "declared relaxation": 35,
+    "not modelled": 40,
+    "same": 808,
+    "same verdict, other clause": 4,
+    "undeclared divergence": 96
+   },
+   "phase probes": {
+    "declared break": 774,
+    "declared relaxation": 32,
+    "not modelled": 208,
+    "same": 1936,
+    "same verdict, other clause": 114,
+    "undeclared divergence": 128
+   },
+   "vectors": {
+    "not modelled": 72,
+    "same": 138,
+    "same verdict, other clause": 3
+   }
+  },
+  "buckets, fix on, with proposed row 8.3-r5b": {
+   "corpora": {
+    "declared break": 60,
+    "declared relaxation": 35,
+    "not modelled": 40,
+    "same": 904,
+    "same verdict, other clause": 4
+   },
+   "phase probes": {
+    "declared break": 774,
+    "declared relaxation": 60,
+    "not modelled": 208,
+    "proposed declared relaxation (register row not adopted)": 32,
+    "same": 2000,
+    "same verdict, other clause": 118
+   },
+   "vectors": {
+    "not modelled": 72,
+    "same": 138,
+    "same verdict, other clause": 3
+   }
+  },
+  "effect-level audit": {
+   "changed; declared (Legal() refuses by alpha 8.3 8.3-r3)": 110,
+   "changed; declared (Legal() refuses by alpha 8.3 8.3-r6)": 64,
+   "changed; not modelled (move record or shape outside the clauses)": 30,
+   "changed; v0.1c bug candidate (Legal() allows the reading, v0.1c changes state)": 50,
+   "effect unchanged": 218
+  },
+  "samples accepted by v0.1c": 472,
+  "the divergences the fix exposes": {
+   "by family, candidate phase, v0.1c": {
+    "terminal_candidate | sample | refused 602": 32
+   },
+   "count": 32,
+   "legal verdict and clause": {
+    "legal | None": 32
+   },
+   "traces": {
+    "('T', 's')": 32
+   }
+  },
+  "v0.1c bug candidates by chain state and what changed": {
+   "M=0 ('N', 's') changed ['grants_effect']": 1,
+   "M=0 ('P', 's') changed ['item_state']": 17,
+   "M=0 ('PB', 's') changed ['item_state']": 32
+  }
+ },
+ "2 axes": {
+  "act and follow-up": {
+   "ablation": {
+    "D": {
+     "behaviours that merge if the axis is forgotten": 32,
+     "groups whose members behave differently": 32,
+     "position groups (axis forgotten)": 64
+    },
+    "F": {
+     "behaviours that merge if the axis is forgotten": 24,
+     "groups whose members behave differently": 24,
+     "position groups (axis forgotten)": 48
+    },
+    "M": {
+     "behaviours that merge if the axis is forgotten": 32,
+     "groups whose members behave differently": 32,
+     "position groups (axis forgotten)": 64
+    },
+    "O": {
+     "behaviours that merge if the axis is forgotten": 44,
+     "groups whose members behave differently": 44,
+     "position groups (axis forgotten)": 48
+    },
+    "R0": {
+     "behaviours that merge if the axis is forgotten": 38,
+     "groups whose members behave differently": 38,
+     "position groups (axis forgotten)": 48
+    },
+    "R1": {
+     "behaviours that merge if the axis is forgotten": 36,
+     "groups whose members behave differently": 36,
+     "position groups (axis forgotten)": 48
+    },
+    "S": {
+     "behaviours that merge if the axis is forgotten": 2,
+     "groups whose members behave differently": 2,
+     "position groups (axis forgotten)": 48
+    }
+   },
+   "bits in the six axes (F S M O R1 R0 D)": 7,
+   "bits needed to separate C classes": 5,
+   "dead (M=1, D=1)": 32,
+   "distinct signatures among the live positions (C)": 30,
+   "live": 96,
+   "no scaffold": 0,
+   "positions": 128,
+   "positions sharing a signature": 92,
+   "resolution": "act and follow-up",
+   "signature classes by size": {
+    "1": 4,
+    "2": 16,
+    "4": 7,
+    "6": 1,
+    "12": 1,
+    "14": 1
+   }
+  },
+  "axis order is a label": {
+   "orders tested": 720,
+   "orders whose content differs": []
+  },
+  "laws that mention each axis": {
+   "D": [
+    "PL7: undo withdraws an applied effect once",
+    "LM4: moved by a bijection (do and undo)",
+    "LM5: moved"
+   ],
+   "F": [
+    "d-040: F = src present (derived, stored and checked, d-111)",
+    "LM1: not moved by a correction (a stem axis)",
+    "frame fence: reported and enacted partitions"
+   ],
+   "M": [
+    "PL2 PL3 PL4 PL5: pending takes a reserve; settlement releases it",
+    "LM3: a correction only clears M (never makes pending)",
+    "LM5: moved"
+   ],
+   "O": [
+    "owner derivation: O = the actor does not own the subject",
+    "LM4: moved by a bijection",
+    "in-rule C: both boundary and member standing"
+   ],
+   "R": [
+    "four relation positions are (direction, comparison) pairs",
+    "LM1: not moved (a stem axis)",
+    "each relation has its own effect (members, registry, grants, books)"
+   ],
+   "S": [
+    "subject class (resource or record) is derived; one-place rule 702 applies only to a resource",
+    "LM1: not moved (a stem axis)"
+   ]
+  },
+  "signatures": {
+   "in|0|0|0|0|0": "(('accepted', ('members.auth',), ('establishment', 'live')), ('accepted', ('item_state', 'members.auth'), ('establishment', 'live')), ('accepted', ('members.auth',), ('establishment', 'live')))",
+   "in|0|0|0|0|1": "(('accepted', ('members.auth',), ('establishment', 'live')), ('refused 705', (), None))",
+   "in|0|0|0|1|0": "(('accepted', ('item_state', 'members.auth'), ('establishment', 'live')), None)",
+   "in|0|0|0|1|1": "(('refused 705', (), None), None)",
+   "in|0|0|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('item_state', 'members.auth'), ('establishment', 'live')))",
+   "in|0|0|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "in|0|0|1|1|0": "(('refused 602', (), None), None)",
+   "in|0|0|1|1|1": "(('refused 602', (), None), None)",
+   "in|0|1|0|0|0": "(('accepted', ('members.auth',), ('establishment', 'live')), ('accepted', ('item_state', 'members.auth'), ('establishment', 'live')), ('refused 702', (), None))",
+   "in|0|1|0|0|1": "(('accepted', ('members.auth',), ('establishment', 'live')), ('refused 705', (), None))",
+   "in|0|1|0|1|0": "(('accepted', ('item_state', 'members.auth'), ('establishment', 'live')), None)",
+   "in|0|1|0|1|1": "(('refused 705', (), None), None)",
+   "in|0|1|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('item_state', 'members.auth'), ('establishment', 'live')))",
+   "in|0|1|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "in|0|1|1|1|0": "(('refused 602', (), None), None)",
+   "in|0|1|1|1|1": "(('refused 602', (), None), None)",
+   "in|1|0|0|0|0": "(('accepted', ('members.obs',), ('establishment', 'live')), ('accepted', ('item_state', 'members.obs'), ('establishment', 'live')), ('accepted', ('members.obs',), ('establishment', 'live')))",
+   "in|1|0|0|0|1": "(('accepted', ('members.obs',), ('establishment', 'live')), ('refused 705', (), None))",
+   "in|1|0|0|1|0": "(('accepted', ('item_state', 'members.obs'), ('establishment', 'live')), None)",
+   "in|1|0|0|1|1": "(('refused 705', (), None), None)",
+   "in|1|0|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('item_state', 'members.obs'), ('establishment', 'live')))",
+   "in|1|0|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "in|1|0|1|1|0": "(('refused 602', (), None), None)",
+   "in|1|0|1|1|1": "(('refused 602', (), None), None)",
+   "in|1|1|0|0|0": "(('accepted', ('members.obs',), ('establishment', 'live')), ('accepted', ('item_state', 'members.obs'), ('establishment', 'live')), ('refused 702', (), None))",
+   "in|1|1|0|0|1": "(('accepted', ('members.obs',), ('establishment', 'live')), ('refused 705', (), None))",
+   "in|1|1|0|1|0": "(('accepted', ('item_state', 'members.obs'), ('establishment', 'live')), None)",
+   "in|1|1|0|1|1": "(('refused 705', (), None), None)",
+   "in|1|1|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('item_state', 'members.obs'), ('establishment', 'live')))",
+   "in|1|1|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "in|1|1|1|1|0": "(('refused 602', (), None), None)",
+   "in|1|1|1|1|1": "(('refused 602', (), None), None)",
+   "is|0|0|0|0|0": "(('accepted', ('registry.auth',), ('establishment', 'live')), ('accepted', ('item_state', 'registry.auth'), ('establishment', 'live')))",
+   "is|0|0|0|0|1": "(('refused 705', (), None), ('refused 705', (), None))",
+   "is|0|0|0|1|0": "(('accepted', ('item_state', 'registry.auth'), ('establishment', 'live')), None)",
+   "is|0|0|0|1|1": "(('refused 705', (), None), None)",
+   "is|0|0|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('item_state', 'registry.auth'), ('establishment', 'live')))",
+   "is|0|0|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "is|0|0|1|1|0": "(('refused 602', (), None), None)",
+   "is|0|0|1|1|1": "(('refused 602', (), None), None)",
+   "is|0|1|0|0|0": "(('accepted', ('registry.auth',), ('establishment', 'live')), ('accepted', ('item_state', 'registry.auth'), ('establishment', 'live')))",
+   "is|0|1|0|0|1": "(('refused 705', (), None), ('refused 705', (), None))",
+   "is|0|1|0|1|0": "(('accepted', ('item_state', 'registry.auth'), ('establishment', 'live')), None)",
+   "is|0|1|0|1|1": "(('refused 705', (), None), None)",
+   "is|0|1|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('item_state', 'registry.auth'), ('establishment', 'live')))",
+   "is|0|1|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "is|0|1|1|1|0": "(('refused 602', (), None), None)",
+   "is|0|1|1|1|1": "(('refused 602', (), None), None)",
+   "is|1|0|0|0|0": "(('accepted', ('registry.obs',), ('establishment', 'live')), ('accepted', ('item_state', 'registry.obs'), ('establishment', 'live')))",
+   "is|1|0|0|0|1": "(('accepted', ('registry.obs',), ('establishment', 'live')), ('accepted', ('item_state', 'registry.obs'), ('establishment', 'live')))",
+   "is|1|0|0|1|0": "(('accepted', ('item_state', 'registry.obs'), ('establishment', 'live')), None)",
+   "is|1|0|0|1|1": "(('accepted', ('item_state', 'registry.obs'), ('establishment', 'live')), None)",
+   "is|1|0|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('item_state', 'registry.obs'), ('establishment', 'live')))",
+   "is|1|0|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "is|1|0|1|1|0": "(('refused 602', (), None), None)",
+   "is|1|0|1|1|1": "(('refused 602', (), None), None)",
+   "is|1|1|0|0|0": "(('accepted', ('registry.obs',), ('establishment', 'live')), ('accepted', ('item_state', 'registry.obs'), ('establishment', 'live')))",
+   "is|1|1|0|0|1": "(('accepted', ('registry.obs',), ('establishment', 'live')), ('accepted', ('item_state', 'registry.obs'), ('establishment', 'live')))",
+   "is|1|1|0|1|0": "(('accepted', ('item_state', 'registry.obs'), ('establishment', 'live')), None)",
+   "is|1|1|0|1|1": "(('accepted', ('item_state', 'registry.obs'), ('establishment', 'live')), None)",
+   "is|1|1|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('item_state', 'registry.obs'), ('establishment', 'live')))",
+   "is|1|1|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "is|1|1|1|1|0": "(('refused 602', (), None), None)",
+   "is|1|1|1|1|1": "(('refused 602', (), None), None)",
+   "may|0|0|0|0|0": "(('accepted', ('grants_effect',), ('establishment', 'live')), ('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')))",
+   "may|0|0|0|0|1": "(('accepted', ('grants_effect',), ('establishment', 'live')), ('refused 705', (), None))",
+   "may|0|0|0|1|0": "(('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')), None)",
+   "may|0|0|0|1|1": "(('refused 705', (), None), None)",
+   "may|0|0|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')))",
+   "may|0|0|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "may|0|0|1|1|0": "(('refused 602', (), None), None)",
+   "may|0|0|1|1|1": "(('refused 602', (), None), None)",
+   "may|0|1|0|0|0": "(('accepted', ('grants_effect',), ('establishment', 'live')), ('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')))",
+   "may|0|1|0|0|1": "(('accepted', ('grants_effect',), ('establishment', 'live')), ('refused 705', (), None))",
+   "may|0|1|0|1|0": "(('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')), None)",
+   "may|0|1|0|1|1": "(('refused 705', (), None), None)",
+   "may|0|1|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')))",
+   "may|0|1|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "may|0|1|1|1|0": "(('refused 602', (), None), None)",
+   "may|0|1|1|1|1": "(('refused 602', (), None), None)",
+   "may|1|0|0|0|0": "(('accepted', ('grants_effect',), ('establishment', 'live')), ('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')))",
+   "may|1|0|0|0|1": "(('accepted', ('grants_effect',), ('establishment', 'live')), ('refused 705', (), None))",
+   "may|1|0|0|1|0": "(('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')), None)",
+   "may|1|0|0|1|1": "(('refused 705', (), None), None)",
+   "may|1|0|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')))",
+   "may|1|0|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "may|1|0|1|1|0": "(('refused 602', (), None), None)",
+   "may|1|0|1|1|1": "(('refused 602', (), None), None)",
+   "may|1|1|0|0|0": "(('accepted', ('grants_effect',), ('establishment', 'live')), ('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')))",
+   "may|1|1|0|0|1": "(('accepted', ('grants_effect',), ('establishment', 'live')), ('refused 705', (), None))",
+   "may|1|1|0|1|0": "(('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')), None)",
+   "may|1|1|0|1|1": "(('refused 705', (), None), None)",
+   "may|1|1|1|0|0": "(('accepted', (), ('pending', 'live')), ('accepted', ('grants_effect', 'item_state'), ('establishment', 'live')))",
+   "may|1|1|1|0|1": "(('accepted', (), ('pending', 'live')), ('refused 601', (), None))",
+   "may|1|1|1|1|0": "(('refused 602', (), None), None)",
+   "may|1|1|1|1|1": "(('refused 602', (), None), None)",
+   "to|0|0|0|0|0": "(('accepted', ('books.auth',), ('establishment', 'live')), ('accepted', ('books.auth', 'item_state'), ('establishment', 'live')))",
+   "to|0|0|0|0|1": "(('refused 705', (), None), ('refused 705', (), None))",
+   "to|0|0|0|1|0": "(('accepted', ('books.auth', 'item_state'), ('establishment', 'live')), None)",
+   "to|0|0|0|1|1": "(('refused 705', (), None), None)",
+   "to|0|0|1|0|0": "(('accepted', ('reserved',), ('pending', 'live')), ('accepted', ('books.auth', 'item_state', 'reserved'), ('establishment', 'live')))",
+   "to|0|0|1|0|1": "(('accepted', ('reserved',), ('pending', 'live')), ('refused 601', (), None))",
+   "to|0|0|1|1|0": "(('refused 602', (), None), None)",
+   "to|0|0|1|1|1": "(('refused 602', (), None), None)",
+   "to|0|1|0|0|0": "(('accepted', ('books.auth',), ('establishment', 'live')), ('accepted', ('books.auth', 'item_state'), ('establishment', 'live')))",
+   "to|0|1|0|0|1": "(('refused 705', (), None), ('refused 705', (), None))",
+   "to|0|1|0|1|0": "(('accepted', ('books.auth', 'item_state'), ('establishment', 'live')), None)",
+   "to|0|1|0|1|1": "(('refused 705', (), None), None)",
+   "to|0|1|1|0|0": "(('accepted', ('reserved',), ('pending', 'live')), ('accepted', ('books.auth', 'item_state', 'reserved'), ('establishment', 'live')))",
+   "to|0|1|1|0|1": "(('accepted', ('reserved',), ('pending', 'live')), ('refused 601', (), None))",
+   "to|0|1|1|1|0": "(('refused 602', (), None), None)",
+   "to|0|1|1|1|1": "(('refused 602', (), None), None)",
+   "to|1|0|0|0|0": "(('accepted', ('books.obs',), ('establishment', 'live')), ('accepted', ('books.obs', 'item_state'), ('establishment', 'live')))",
+   "to|1|0|0|0|1": "(('refused 705', (), None), ('refused 705', (), None))",
+   "to|1|0|0|1|0": "(('accepted', ('books.obs', 'item_state'), ('establishment', 'live')), None)",
+   "to|1|0|0|1|1": "(('refused 705', (), None), None)",
+   "to|1|0|1|0|0": "(('accepted', ('reserved',), ('pending', 'live')), ('accepted', ('books.obs', 'item_state', 'reserved'), ('establishment', 'live')))",
+   "to|1|0|1|0|1": "(('accepted', ('reserved',), ('pending', 'live')), ('refused 601', (), None))",
+   "to|1|0|1|1|0": "(('refused 602', (), None), None)",
+   "to|1|0|1|1|1": "(('refused 602', (), None), None)",
+   "to|1|1|0|0|0": "(('accepted', ('books.obs',), ('establishment', 'live')), ('accepted', ('books.obs', 'item_state'), ('establishment', 'live')))",
+   "to|1|1|0|0|1": "(('refused 705', (), None), ('refused 705', (), None))",
+   "to|1|1|0|1|0": "(('accepted', ('books.obs', 'item_state'), ('establishment', 'live')), None)",
+   "to|1|1|0|1|1": "(('refused 705', (), None), None)",
+   "to|1|1|1|0|0": "(('accepted', ('reserved',), ('pending', 'live')), ('accepted', ('books.obs', 'item_state', 'reserved'), ('establishment', 'live')))",
+   "to|1|1|1|0|1": "(('accepted', ('reserved',), ('pending', 'live')), ('refused 601', (), None))",
+   "to|1|1|1|1|0": "(('refused 602', (), None), None)",
+   "to|1|1|1|1|1": "(('refused 602', (), None), None)"
+  },
+  "single act": {
+   "ablation": {
+    "D": {
+     "behaviours that merge if the axis is forgotten": 26,
+     "groups whose members behave differently": 26,
+     "position groups (axis forgotten)": 64
+    },
+    "F": {
+     "behaviours that merge if the axis is forgotten": 18,
+     "groups whose members behave differently": 18,
+     "position groups (axis forgotten)": 48
+    },
+    "M": {
+     "behaviours that merge if the axis is forgotten": 32,
+     "groups whose members behave differently": 32,
+     "position groups (axis forgotten)": 64
+    },
+    "O": {
+     "behaviours that merge if the axis is forgotten": 20,
+     "groups whose members behave differently": 20,
+     "position groups (axis forgotten)": 48
+    },
+    "R0": {
+     "behaviours that merge if the axis is forgotten": 34,
+     "groups whose members behave differently": 34,
+     "position groups (axis forgotten)": 48
+    },
+    "R1": {
+     "behaviours that merge if the axis is forgotten": 32,
+     "groups whose members behave differently": 32,
+     "position groups (axis forgotten)": 48
+    },
+    "S": {
+     "behaviours that merge if the axis is forgotten": 0,
+     "groups whose members behave differently": 0,
+     "position groups (axis forgotten)": 48
+    }
+   },
+   "bits in the six axes (F S M O R1 R0 D)": 7,
+   "bits needed to separate C classes": 5,
+   "dead (M=1, D=1)": 32,
+   "distinct signatures among the live positions (C)": 17,
+   "live": 96,
+   "no scaffold": 0,
+   "positions": 128,
+   "positions sharing a signature": 96,
+   "resolution": "single act",
+   "signature classes by size": {
+    "2": 8,
+    "4": 5,
+    "8": 2,
+    "20": 1,
+    "24": 1
+   }
+  }
+ },
+ "3 deferred consequences": {
+  "A: O at settlement (pending pairs)": [
+   {
+    "F": 0,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "accepted",
+    "S": 0,
+    "classification": "no consequence at settlement (twins agree)",
+    "relation": "in"
+   },
+   {
+    "F": 0,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "accepted",
+    "S": 1,
+    "classification": "no consequence at settlement (twins agree)",
+    "relation": "in"
+   },
+   {
+    "F": 1,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "accepted",
+    "S": 0,
+    "classification": "no consequence at settlement (twins agree)",
+    "relation": "in"
+   },
+   {
+    "F": 1,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "accepted",
+    "S": 1,
+    "classification": "no consequence at settlement (twins agree)",
+    "relation": "in"
+   },
+   {
+    "F": 0,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "refused 705",
+    "S": 0,
+    "classification": "earned at settlement (twins differ without a grant)",
+    "relation": "is"
+   },
+   {
+    "F": 0,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "refused 705",
+    "S": 1,
+    "classification": "earned at settlement (twins differ without a grant)",
+    "relation": "is"
+   },
+   {
+    "F": 1,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "accepted",
+    "S": 0,
+    "classification": "no consequence at settlement (twins agree)",
+    "relation": "is"
+   },
+   {
+    "F": 1,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "accepted",
+    "S": 1,
+    "classification": "no consequence at settlement (twins agree)",
+    "relation": "is"
+   },
+   {
+    "F": 0,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "accepted",
+    "S": 0,
+    "classification": "no consequence at settlement (twins agree)",
+    "relation": "may"
+   },
+   {
+    "F": 0,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "accepted",
+    "S": 1,
+    "classification": "no consequence at settlement (twins agree)",
+    "relation": "may"
+   },
+   {
+    "F": 1,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "accepted",
+    "S": 0,
+    "classification": "no consequence at settlement (twins agree)",
+    "relation": "may"
+   },
+   {
+    "F": 1,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "accepted",
+    "S": 1,
+    "classification": "no consequence at settlement (twins agree)",
+    "relation": "may"
+   },
+   {
+    "F": 0,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "refused 705",
+    "S": 0,
+    "classification": "earned at settlement (twins differ without a grant)",
+    "relation": "to"
+   },
+   {
+    "F": 0,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "refused 705",
+    "S": 1,
+    "classification": "earned at settlement (twins differ without a grant)",
+    "relation": "to"
+   },
+   {
+    "F": 1,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "refused 705",
+    "S": 0,
+    "classification": "earned at settlement (twins differ without a grant)",
+    "relation": "to"
+   },
+   {
+    "F": 1,
+    "O0_own": "accepted",
+    "O1_grant": "accepted",
+    "O1_no_grant": "refused 705",
+    "S": 1,
+    "classification": "earned at settlement (twins differ without a grant)",
+    "relation": "to"
+   }
+  ],
+  "B: in-rule C (the in-rule lab's matrix, re-run)": {
+   "t1_vs_v01c": {
+    "A": {
+     "Legal() agrees with its patched kernel": 36,
+     "same": 36
+    },
+    "B": {
+     "Legal() agrees with its patched kernel": 36,
+     "looser: v0.1c refuses, variant accepts": 8,
+     "same": 20,
+     "tighter: v0.1c accepts, variant refuses": 8
+    },
+    "C": {
+     "Legal() agrees with its patched kernel": 36,
+     "same": 28,
+     "tighter: v0.1c accepts, variant refuses": 8
+    },
+    "C1 verdicts equal C (the no-new-check patch)": 36,
+    "situations": 36
+   },
+   "t2_o_twins": {
+    "A": {
+     "twin_pairs": 12,
+     "verdict_differs": 0
+    },
+    "B": {
+     "twin_pairs": 12,
+     "verdict_differs": 12
+    },
+    "C": {
+     "twin_pairs": 12,
+     "verdict_differs": 8
+    }
+   }
+  },
+  "C: F beyond the act": {
+   "board cases": [
+    {
+     "a": "legal",
+     "b": "legal",
+     "case": "honest enacted entry on an enacted board (control)"
+    },
+    {
+     "a": "legal",
+     "b": "legal",
+     "case": "honest reported entry on a reported board (control)"
+    },
+    {
+     "a": "illegal (clause 1: stored F0 but the board's stratum is 1)",
+     "b": "illegal (clause 2: reported fact without src)",
+     "case": "enacted-labelled entry, no src, placed on a REPORTED board"
+    },
+    {
+     "a": "illegal (clause 1: stored F1 but the board's stratum is 0)",
+     "b": "illegal (clause 1: src present but the board's stratum is 0)",
+     "case": "reported-labelled entry with src, placed on an ENACTED board"
+    },
+    {
+     "a": "illegal (clause 2: reported fact without src)",
+     "b": "illegal (clause 2: reported fact without src)",
+     "case": "reported label but src lost, on a reported board"
+    },
+    {
+     "a": "illegal (clause 1: stored F0S0O0 but derived F1S0O0)",
+     "b": "illegal (clause 1: src present but the board's stratum is 0)",
+     "case": "enacted label but src present, on an ENACTED board"
+    },
+    {
+     "a": "illegal (clause 1: stored F0 but the board's stratum is 1)",
+     "b": "legal",
+     "case": "enacted label but src present, on a REPORTED board"
+    }
+   ],
+   "kernel scenarios": [
+    {
+     "a (stored and checked)": {
+      "alice's enacted act under it": "accepted",
+      "grant": "accepted"
+     },
+     "b or c (derived or dropped)": {
+      "alice's enacted act under it": "accepted",
+      "grant": "accepted"
+     },
+     "scenario": "reported grant used enacted: honest control"
+    },
+    {
+     "a (stored and checked)": {
+      "alice's enacted act under it": "refused 709",
+      "grant": "refused 701",
+      "live grants": 0
+     },
+     "b or c (derived or dropped)": {
+      "alice's enacted act under it": "accepted",
+      "grant": "accepted",
+      "live grants": 1
+     },
+     "scenario": "reported grant used enacted: reported label, src lost (forged)"
+    },
+    {
+     "a (stored and checked)": {
+      "alice's enacted act under it": "refused 709",
+      "grant": "refused 500"
+     },
+     "b or c (derived or dropped)": {
+      "alice's enacted act under it": "accepted",
+      "grant": "accepted"
+     },
+     "scenario": "reported content carried as enacted: enacted label, src present (forged)"
+    },
+    {
+     "a (stored and checked)": {
+      "enacted act after it": "refused 703",
+      "pending": "accepted"
+     },
+     "b or c (derived or dropped)": {
+      "enacted act after it": "refused 703",
+      "pending": "accepted"
+     },
+     "scenario": "reported reserve blocking enacted: honest control"
+    },
+    {
+     "a (stored and checked)": {
+      "enacted act after it": "accepted",
+      "pending": "refused 701"
+     },
+     "b or c (derived or dropped)": {
+      "enacted act after it": "refused 703",
+      "pending": "accepted"
+     },
+     "scenario": "reported reserve: reported label, src lost (forged)"
+    },
+    {
+     "a (stored and checked)": {
+      "promotion": "accepted",
+      "reported fact": "accepted"
+     },
+     "b or c (derived or dropped)": {
+      "promotion": "accepted",
+      "reported fact": "accepted"
+     },
+     "scenario": "promotion crossing: honest records link"
+    },
+    {
+     "a (stored and checked)": {
+      "promotion with src and enacted label": "refused 500",
+      "reported fact": "accepted"
+     },
+     "b or c (derived or dropped)": {
+      "promotion with src and enacted label": "refused 610",
+      "reported fact": "accepted"
+     },
+     "scenario": "promotion crossing with mismatched F (enacted label, src present)"
+    },
+    {
+     "a (stored and checked)": {
+      "enacted settlement citing it": "refused 601",
+      "reported pending": "accepted"
+     },
+     "b or c (derived or dropped)": {
+      "enacted settlement citing it": "refused 601",
+      "reported pending": "accepted"
+     },
+     "scenario": "enacted settlement of a reported pending, no crossing link"
+    },
+    {
+     "a (stored and checked)": {
+      "reported pending": "accepted",
+      "settlement labelled reported, no src": "refused 701"
+     },
+     "b or c (derived or dropped)": {
+      "reported pending": "accepted",
+      "settlement labelled reported, no src": "refused 601"
+     },
+     "scenario": "settlement hiding the crossing: reported label, src dropped (forged)"
+    }
+   ]
+  },
+  "D: S beyond the act": {
+   "F0 S0: second placement of the same subject in another boundary": {
+    "effect parts changed": [
+     "members.auth"
+    ],
+    "verdict": "accepted"
+   },
+   "F0 S1: second placement of the same subject in another boundary": {
+    "effect parts changed": [],
+    "verdict": "refused 702"
+   },
+   "F1 S0: second placement of the same subject in another boundary": {
+    "effect parts changed": [
+     "members.obs"
+    ],
+    "verdict": "accepted"
+   },
+   "F1 S1: second placement of the same subject in another boundary": {
+    "effect parts changed": [],
+    "verdict": "refused 702"
+   }
+  },
+  "E: auto-acceptance, as ordinary grants": {
+   "1 no consent held: A (v0.1c) / C": [
+    "accepted",
+    "refused 705"
+   ],
+   "2 grant with uses=1: first admission / second admission (C)": [
+    "accepted",
+    "refused 705"
+   ],
+   "3 completed admission, then revoke, then another admission": {
+    "admission (C)": "accepted",
+    "after revoke": 2,
+    "completed admission stands": true,
+    "later admission (C)": "refused 705",
+    "member's boundaries before revoke": 2,
+    "revocation": "accepted"
+   },
+   "4 pending admission and its settlement": {
+    "grant names both, revoked between request and settlement": {
+     "pending request (C)": "accepted",
+     "settlement (C)": "refused 705"
+    },
+    "grant names pending and settling cells, no revoke": {
+     "pending request (C)": "accepted",
+     "settlement (C)": "accepted"
+    },
+    "grant names the pending cell only, no revoke": {
+     "pending request (C)": "accepted",
+     "settlement (C)": "refused 705"
+    }
+   },
+   "scope it cannot express (design questions of the in-rule-C note)": [
+    "counterparty",
+    "kind of member",
+    "expiry of a REQUEST",
+    "rate limit",
+    "provenance label for the Reader"
+   ],
+   "scope the existing grant can express": [
+    "holder",
+    "over (the member)",
+    "the act cells it names",
+    "uses",
+    "validity window (alpha 6.4, not exercised here)",
+    "delegation chain"
+   ]
+  }
+ },
+ "4 phase coordinates one by one": {
+  "compound probes refused at the wire (no coordinate)": 144,
+  "of those, Legal() allows (a disagreement with the laws)": [
+   "sample M1 D0 fresh",
+   "sample M1 D0 cites",
+   "end M1 D1 cites",
+   "begin M0 D0 cites",
+   "begin M0 D1 cites"
+  ],
+  "of those, Legal() refuses": 1484,
+  "of those, v0.1c accepts (breaks by coordinate)": 556,
+  "probes": 3192,
+  "probes on unadmitted combinations": 1640,
+  "probes with an observed candidate": 3048,
+  "table A": [
+   {
+    "Legal() allows": 16,
+    "Legal() refuses": 0,
+    "admitted by the laws": true,
+    "coordinate": "sample M0 D0 fresh",
+    "probes": 16,
+    "v0.1c accepts": 16,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 192,
+    "Legal() refuses": 68,
+    "admitted by the laws": true,
+    "coordinate": "sample M0 D0 cites",
+    "probes": 264,
+    "v0.1c accepts": 160,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 48,
+    "admitted by the laws": false,
+    "coordinate": "sample M0 D0 retire",
+    "probes": 48,
+    "v0.1c accepts": 16,
+    "v0.1c accepts what Legal() refuses (a break)": 16
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 16,
+    "admitted by the laws": false,
+    "coordinate": "sample M0 D1 fresh",
+    "probes": 16,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 232,
+    "admitted by the laws": false,
+    "coordinate": "sample M0 D1 cites",
+    "probes": 232,
+    "v0.1c accepts": 94,
+    "v0.1c accepts what Legal() refuses (a break)": 94
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 0,
+    "admitted by the laws": false,
+    "coordinate": "sample M0 D1 retire",
+    "probes": 0,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 16,
+    "Legal() refuses": 0,
+    "admitted by the laws": false,
+    "coordinate": "sample M1 D0 fresh",
+    "probes": 16,
+    "v0.1c accepts": 16,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 48,
+    "Legal() refuses": 16,
+    "admitted by the laws": false,
+    "coordinate": "sample M1 D0 cites",
+    "probes": 64,
+    "v0.1c accepts": 48,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 48,
+    "admitted by the laws": false,
+    "coordinate": "sample M1 D0 retire",
+    "probes": 48,
+    "v0.1c accepts": 48,
+    "v0.1c accepts what Legal() refuses (a break)": 48
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 16,
+    "admitted by the laws": false,
+    "coordinate": "sample M1 D1 fresh",
+    "probes": 16,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 96,
+    "admitted by the laws": false,
+    "coordinate": "sample M1 D1 cites",
+    "probes": 96,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 0,
+    "admitted by the laws": false,
+    "coordinate": "sample M1 D1 retire",
+    "probes": 0,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 0,
+    "admitted by the laws": false,
+    "coordinate": "end M0 D0 fresh",
+    "probes": 16,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 80,
+    "Legal() refuses": 244,
+    "admitted by the laws": true,
+    "coordinate": "end M0 D0 cites",
+    "probes": 328,
+    "v0.1c accepts": 108,
+    "v0.1c accepts what Legal() refuses (a break)": 28
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 48,
+    "admitted by the laws": false,
+    "coordinate": "end M0 D0 retire",
+    "probes": 48,
+    "v0.1c accepts": 16,
+    "v0.1c accepts what Legal() refuses (a break)": 16
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 16,
+    "admitted by the laws": false,
+    "coordinate": "end M0 D1 fresh",
+    "probes": 16,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 64,
+    "admitted by the laws": false,
+    "coordinate": "end M0 D1 cites",
+    "probes": 64,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 0,
+    "admitted by the laws": false,
+    "coordinate": "end M0 D1 retire",
+    "probes": 0,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 0,
+    "admitted by the laws": false,
+    "coordinate": "end M1 D0 fresh",
+    "probes": 16,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 32,
+    "Legal() refuses": 32,
+    "admitted by the laws": true,
+    "coordinate": "end M1 D0 cites",
+    "probes": 64,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 48,
+    "admitted by the laws": false,
+    "coordinate": "end M1 D0 retire",
+    "probes": 48,
+    "v0.1c accepts": 48,
+    "v0.1c accepts what Legal() refuses (a break)": 48
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 16,
+    "admitted by the laws": false,
+    "coordinate": "end M1 D1 fresh",
+    "probes": 16,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 28,
+    "Legal() refuses": 68,
+    "admitted by the laws": false,
+    "coordinate": "end M1 D1 cites",
+    "probes": 96,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 0,
+    "admitted by the laws": false,
+    "coordinate": "end M1 D1 retire",
+    "probes": 0,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 16,
+    "Legal() refuses": 0,
+    "admitted by the laws": true,
+    "coordinate": "begin M0 D0 fresh",
+    "probes": 16,
+    "v0.1c accepts": 16,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 16,
+    "Legal() refuses": 176,
+    "admitted by the laws": false,
+    "coordinate": "begin M0 D0 cites",
+    "probes": 192,
+    "v0.1c accepts": 128,
+    "v0.1c accepts what Legal() refuses (a break)": 112
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 48,
+    "admitted by the laws": false,
+    "coordinate": "begin M0 D0 retire",
+    "probes": 48,
+    "v0.1c accepts": 16,
+    "v0.1c accepts what Legal() refuses (a break)": 16
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 16,
+    "admitted by the laws": false,
+    "coordinate": "begin M0 D1 fresh",
+    "probes": 16,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 16,
+    "Legal() refuses": 48,
+    "admitted by the laws": false,
+    "coordinate": "begin M0 D1 cites",
+    "probes": 64,
+    "v0.1c accepts": 30,
+    "v0.1c accepts what Legal() refuses (a break)": 14
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 0,
+    "admitted by the laws": false,
+    "coordinate": "begin M0 D1 retire",
+    "probes": 0,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 16,
+    "Legal() refuses": 0,
+    "admitted by the laws": true,
+    "coordinate": "begin M1 D0 fresh",
+    "probes": 16,
+    "v0.1c accepts": 16,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 64,
+    "admitted by the laws": false,
+    "coordinate": "begin M1 D0 cites",
+    "probes": 64,
+    "v0.1c accepts": 48,
+    "v0.1c accepts what Legal() refuses (a break)": 48
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 48,
+    "admitted by the laws": false,
+    "coordinate": "begin M1 D0 retire",
+    "probes": 48,
+    "v0.1c accepts": 48,
+    "v0.1c accepts what Legal() refuses (a break)": 48
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 16,
+    "admitted by the laws": false,
+    "coordinate": "begin M1 D1 fresh",
+    "probes": 16,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 96,
+    "admitted by the laws": false,
+    "coordinate": "begin M1 D1 cites",
+    "probes": 96,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 0,
+    "admitted by the laws": false,
+    "coordinate": "begin M1 D1 retire",
+    "probes": 0,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 16,
+    "Legal() refuses": 0,
+    "admitted by the laws": true,
+    "coordinate": "instant M0 D0 fresh",
+    "probes": 16,
+    "v0.1c accepts": 16,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 76,
+    "Legal() refuses": 328,
+    "admitted by the laws": true,
+    "coordinate": "instant M0 D0 cites",
+    "probes": 424,
+    "v0.1c accepts": 252,
+    "v0.1c accepts what Legal() refuses (a break)": 160
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 48,
+    "admitted by the laws": true,
+    "coordinate": "instant M0 D0 retire",
+    "probes": 48,
+    "v0.1c accepts": 16,
+    "v0.1c accepts what Legal() refuses (a break)": 16
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 16,
+    "admitted by the laws": false,
+    "coordinate": "instant M0 D1 fresh",
+    "probes": 16,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 52,
+    "Legal() refuses": 148,
+    "admitted by the laws": true,
+    "coordinate": "instant M0 D1 cites",
+    "probes": 200,
+    "v0.1c accepts": 62,
+    "v0.1c accepts what Legal() refuses (a break)": 14
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 0,
+    "admitted by the laws": false,
+    "coordinate": "instant M0 D1 retire",
+    "probes": 0,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 16,
+    "Legal() refuses": 0,
+    "admitted by the laws": true,
+    "coordinate": "instant M1 D0 fresh",
+    "probes": 16,
+    "v0.1c accepts": 16,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 64,
+    "admitted by the laws": false,
+    "coordinate": "instant M1 D0 cites",
+    "probes": 64,
+    "v0.1c accepts": 48,
+    "v0.1c accepts what Legal() refuses (a break)": 48
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 48,
+    "admitted by the laws": false,
+    "coordinate": "instant M1 D0 retire",
+    "probes": 48,
+    "v0.1c accepts": 48,
+    "v0.1c accepts what Legal() refuses (a break)": 48
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 16,
+    "admitted by the laws": false,
+    "coordinate": "instant M1 D1 fresh",
+    "probes": 16,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 96,
+    "admitted by the laws": false,
+    "coordinate": "instant M1 D1 cites",
+    "probes": 96,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   },
+   {
+    "Legal() allows": 0,
+    "Legal() refuses": 0,
+    "admitted by the laws": false,
+    "coordinate": "instant M1 D1 retire",
+    "probes": 0,
+    "v0.1c accepts": 0,
+    "v0.1c accepts what Legal() refuses (a break)": 0
+   }
+  ],
+  "table B: disagreements": {},
+  "table B: disagreements total": 0,
+  "table B: probes on admitted coordinates, Legal() agrees with the derived relation": 1056,
+  "the probes Legal() allows on unadmitted combinations, by coordinate (as Legal() was)": {
+   "begin M0 D0 cites": 16,
+   "begin M0 D1 cites": 16,
+   "end M1 D1 cites": 28,
+   "sample M1 D0 cites": 48,
+   "sample M1 D0 fresh": 16
+  },
+  "unadmitted combinations": 37,
+  "unadmitted combinations never probed": [
+   "sample M0 D1 retire",
+   "sample M1 D1 retire",
+   "end M0 D1 retire",
+   "end M1 D1 retire",
+   "begin M0 D1 retire",
+   "begin M1 D1 retire",
+   "instant M0 D1 retire",
+   "instant M1 D1 retire"
+  ],
+  "unadmitted combinations used by at least one probe": 29,
+  "with the laws as a Legal() check (strict coordinates)": {
+   "probes on unadmitted combinations": 1640,
+   "probes on unadmitted combinations Legal() allows": [],
+   "probes on unadmitted combinations Legal() refuses": 1608,
+   "table B disagreements": 0
+  }
+ },
+ "5a end-state candidate 2": {
+  "all partition and determinism checks pass": true,
+  "vector kernels": 52
+ },
+ "5b refusal to clause": [
+  {
+   "Legal() clause (observed)": "not modelled 2",
+   "code": 102,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "time anchor not readable",
+   "observed refusals": 2,
+   "static clause": "outside 1 to 6",
+   "status": "UNCOVERED"
+  },
+  {
+   "Legal() clause (observed)": "",
+   "code": 110,
+   "in kernel": false,
+   "in v0.1c table": "no preamble first, a second preamble, or a bad magic or wire version",
+   "kernel reason": "",
+   "observed refusals": 0,
+   "static clause": "outside 1 to 6",
+   "status": "UNOBSERVED"
+  },
+  {
+   "Legal() clause (observed)": "",
+   "code": 120,
+   "in kernel": false,
+   "in v0.1c table": "truncated bytes, a non-minimal varint, invalid UTF-8 or non-NFC text",
+   "kernel reason": "",
+   "observed refusals": 0,
+   "static clause": "outside 1 to 6",
+   "status": "UNOBSERVED"
+  },
+  {
+   "Legal() clause (observed)": "",
+   "code": 121,
+   "in kernel": false,
+   "in v0.1c table": "unknown control code",
+   "kernel reason": "",
+   "observed refusals": 0,
+   "static clause": "outside 1 to 6",
+   "status": "UNOBSERVED"
+  },
+  {
+   "Legal() clause (observed)": "",
+   "code": 122,
+   "in kernel": false,
+   "in v0.1c table": "a reserved bit or code is set",
+   "kernel reason": "",
+   "observed refusals": 0,
+   "static clause": "outside 1 to 6",
+   "status": "UNOBSERVED"
+  },
+  {
+   "Legal() clause (observed)": "",
+   "code": 123,
+   "in kernel": false,
+   "in v0.1c table": "a fact has no header and no context, or a role has no value",
+   "kernel reason": "",
+   "observed refusals": 0,
+   "static clause": "outside 1 to 6",
+   "status": "UNOBSERVED"
+  },
+  {
+   "Legal() clause (observed)": "",
+   "code": 124,
+   "in kernel": false,
+   "in v0.1c table": "a move record carries a header",
+   "kernel reason": "",
+   "observed refusals": 0,
+   "static clause": "outside 1 to 6",
+   "status": "UNOBSERVED"
+  },
+  {
+   "Legal() clause (observed)": "",
+   "code": 125,
+   "in kernel": false,
+   "in v0.1c table": "a reference or link does not point back to something that exists (or leaves its batch)",
+   "kernel reason": "",
+   "observed refusals": 0,
+   "static clause": "outside 1 to 6",
+   "status": "UNOBSERVED"
+  },
+  {
+   "Legal() clause (observed)": "",
+   "code": 126,
+   "in kernel": false,
+   "in v0.1c table": "a compound continuation that is not a fact",
+   "kernel reason": "",
+   "observed refusals": 0,
+   "static clause": "outside 1 to 6",
+   "status": "UNOBSERVED"
+  },
+  {
+   "Legal() clause (observed)": "",
+   "code": 127,
+   "in kernel": false,
+   "in v0.1c table": "batches nest, a batch is open at a seal, or a close has no batch",
+   "kernel reason": "",
+   "observed refusals": 0,
+   "static clause": "outside 1 to 6",
+   "status": "UNOBSERVED"
+  },
+  {
+   "Legal() clause (observed)": "",
+   "code": 128,
+   "in kernel": false,
+   "in v0.1c table": "a context number not assigned in the current segment (P2, d-072)",
+   "kernel reason": "",
+   "observed refusals": 0,
+   "static clause": "outside 1 to 6",
+   "status": "UNOBSERVED"
+  },
+  {
+   "Legal() clause (observed)": "not modelled 1",
+   "code": 200,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "GENESIS seed is not this kernel",
+   "observed refusals": 1,
+   "static clause": "outside 1 to 6",
+   "status": "UNCOVERED"
+  },
+  {
+   "Legal() clause (observed)": "not modelled 1",
+   "code": 203,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "time anchor goes backwards",
+   "observed refusals": 1,
+   "static clause": "outside 1 to 6",
+   "status": "UNCOVERED"
+  },
+  {
+   "Legal() clause (observed)": "4 authority 1",
+   "code": 210,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "GENESIS must be the first entry | the first entry must be GENESIS",
+   "observed refusals": 1,
+   "static clause": "outside 1 to 6",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "not modelled 1",
+   "code": 211,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "a log has one GENESIS",
+   "observed refusals": 1,
+   "static clause": "outside 1 to 6",
+   "status": "UNCOVERED"
+  },
+  {
+   "Legal() clause (observed)": "not modelled 3",
+   "code": 212,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "GENESIS must name at least one root | a further GENESIS fact births a root into the log",
+   "observed refusals": 3,
+   "static clause": "outside 1 to 6",
+   "status": "UNCOVERED"
+  },
+  {
+   "Legal() clause (observed)": "not modelled 1",
+   "code": 213,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "the policy pack is missing or does not state every policy",
+   "observed refusals": 1,
+   "static clause": "outside 1 to 6",
+   "status": "UNCOVERED"
+  },
+  {
+   "Legal() clause (observed)": "1 address 1; not modelled 1",
+   "code": 400,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "Register {reg} is not known | the book is not known",
+   "observed refusals": 2,
+   "static clause": "outside 1 to 6",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "Legal() allows 1",
+   "code": 401,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "Register {reg} has not been declared ({pol} is {self.policy.get(pol)}) | kind births are not allowed (births.kinds)",
+   "observed refusals": 1,
+   "static clause": "outside 1 to 6",
+   "status": "UNCOVERED"
+  },
+  {
+   "Legal() clause (observed)": "4 authority 2",
+   "code": 403,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "every entry names its recorder (rec) | the recorder or actor is not known to this log",
+   "observed refusals": 2,
+   "static clause": "outside 1 to 6",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "not modelled 14; Legal() allows 4; 3 phase 4",
+   "code": 412,
+   "in kernel": true,
+   "in v0.1c table": "a quantity in a unit with no declared step, or a grant's limit with no unit (d-089)",
+   "kernel reason": "a grant's limit names no unit",
+   "observed refusals": 22,
+   "static clause": "outside 1 to 6",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "1 address 153",
+   "code": 500,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "stored F={F} S={S} O={O} but the log gives F={dF} S={dS} O={dO}",
+   "observed refusals": 153,
+   "static clause": "1 address",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "2 roles 2",
+   "code": 501,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "the subject is absent, so O cannot be derived",
+   "observed refusals": 2,
+   "static clause": "2 roles",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "3 phase 100",
+   "code": 600,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "an undo cites the entry it undoes | cites: no such entry | retire: no such entry",
+   "observed refusals": 100,
+   "static clause": "3 phase",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "3 phase 328; 5 stratum 295; 4 authority 2; not modelled 1",
+   "code": 601,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "a continuation names the same {key} as what it cites | a settlement flips O exactly when the other party records it | ad",
+   "observed refusals": 626,
+   "static clause": "3 phase",
+   "status": "SPLIT"
+  },
+  {
+   "Legal() clause (observed)": "3 phase 467; Legal() allows 32; not modelled 1",
+   "code": 602,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "retire: not an open pending or in-progress item | the anchor is already undone | the cited entry is not an open pending ",
+   "observed refusals": 500,
+   "static clause": "3 phase",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "3 phase 339; 5 stratum 96; Legal() allows 92; not modelled 34; 6 conservation 4",
+   "code": 603,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "an end cites an open begin with the same position",
+   "observed refusals": 565,
+   "static clause": "3 phase",
+   "status": "SPLIT"
+  },
+  {
+   "Legal() clause (observed)": "Legal() allows 5; 5 stratum 4; 4 authority 1",
+   "code": 610,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "acknowledges: cites a live entry | acknowledges: not a party to the entry | actuates: give the outcome | actuates: links",
+   "observed refusals": 10,
+   "static clause": "outside 1 to 6",
+   "status": "SPLIT"
+  },
+  {
+   "Legal() clause (observed)": "5 stratum 2; Legal() allows 1",
+   "code": 611,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "already acknowledged | already has a reported outcome | already recorded into this book",
+   "observed refusals": 3,
+   "static clause": "outside 1 to 6",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "2 roles 10",
+   "code": 701,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "a reported entry must name its source (src)",
+   "observed refusals": 10,
+   "static clause": "2 roles",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "6 conservation 3",
+   "code": 702,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "a resource is already in another place",
+   "observed refusals": 3,
+   "static clause": "6 conservation",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "3 phase 10; 6 conservation 7; Legal() allows 3; 5 stratum 1",
+   "code": 703,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "not enough available | reversing would take the book below zero",
+   "observed refusals": 21,
+   "static clause": "6 conservation",
+   "status": "SPLIT"
+  },
+  {
+   "Legal() clause (observed)": "Legal() allows 3; 2 roles 3",
+   "code": 704,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "a transfer that posts needs from, to, unit and quantity | not in that boundary | nothing to withdraw | unit differs from",
+   "observed refusals": 6,
+   "static clause": "2 roles",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "4 authority 49; not modelled 5",
+   "code": 705,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "no authority over the boundary | no authority over the subject | no authority over what is granted over | no authority t",
+   "observed refusals": 54,
+   "static clause": "4 authority",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "4 authority 1",
+   "code": 706,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "the recorder holds no grant to record for the actor",
+   "observed refusals": 1,
+   "static clause": "4 authority",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "4 authority 7",
+   "code": 707,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "a widened grant exceeds what the amender holds | re-granting needs the grant action | this exceeds what the granter hold",
+   "observed refusals": 7,
+   "static clause": "4 authority",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "Legal() allows 3",
+   "code": 708,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "step limit reached while tracing authority",
+   "observed refusals": 3,
+   "static clause": "outside 1 to 6",
+   "status": "UNCOVERED"
+  },
+  {
+   "Legal() clause (observed)": "4 authority 3",
+   "code": 709,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "the recorder holds no right to write to this log",
+   "observed refusals": 3,
+   "static clause": "4 authority",
+   "status": "MAPPED"
+  },
+  {
+   "Legal() clause (observed)": "",
+   "code": 710,
+   "in kernel": true,
+   "in v0.1c table": "",
+   "kernel reason": "quantity must be greater than zero",
+   "observed refusals": 0,
+   "static clause": "2 roles",
+   "status": "UNOBSERVED"
+  },
+  {
+   "Legal() clause (observed)": "not modelled 1",
+   "code": 715,
+   "in kernel": true,
+   "in v0.1c table": "an anchor advances the clock past its grant's limit (P3, d-073)",
+   "kernel reason": "the anchor advances the clock past its grant's limit",
+   "observed refusals": 1,
+   "static clause": "outside 1 to 6",
+   "status": "UNCOVERED"
+  }
+ ],
+ "5c init sketch codes against the map": [
+  {
+   "all clauses seen": {
+    "1 address": 153
+   },
+   "code": 500,
+   "judged by a clause": 153,
+   "observed refusals": 153,
+   "on the sketch's clause": 153,
+   "share": 1.0,
+   "sketch clause": "1 address"
+  },
+  {
+   "all clauses seen": {
+    "2 roles": 3,
+    "Legal() allows": 3
+   },
+   "code": 704,
+   "judged by a clause": 3,
+   "observed refusals": 6,
+   "on the sketch's clause": 3,
+   "share": 1.0,
+   "sketch clause": "2 roles"
+  },
+  {
+   "all clauses seen": {
+    "3 phase": 339,
+    "5 stratum": 96,
+    "6 conservation": 4,
+    "Legal() allows": 92,
+    "not modelled": 34
+   },
+   "code": 603,
+   "judged by a clause": 439,
+   "observed refusals": 565,
+   "on the sketch's clause": 339,
+   "share": 0.77,
+   "sketch clause": "3 phase"
+  },
+  {
+   "all clauses seen": {
+    "4 authority": 49,
+    "not modelled": 5
+   },
+   "code": 705,
+   "judged by a clause": 49,
+   "observed refusals": 54,
+   "on the sketch's clause": 49,
+   "share": 1.0,
+   "sketch clause": "4 authority"
+  },
+  {
+   "all clauses seen": {
+    "3 phase": 328,
+    "4 authority": 2,
+    "5 stratum": 295,
+    "not modelled": 1
+   },
+   "code": 601,
+   "judged by a clause": 625,
+   "observed refusals": 626,
+   "on the sketch's clause": 295,
+   "share": 0.47,
+   "sketch clause": "5 stratum"
+  },
+  {
+   "all clauses seen": {
+    "3 phase": 10,
+    "5 stratum": 1,
+    "6 conservation": 7,
+    "Legal() allows": 3
+   },
+   "code": 703,
+   "judged by a clause": 18,
+   "observed refusals": 21,
+   "on the sketch's clause": 7,
+   "share": 0.39,
+   "sketch clause": "6 conservation"
+  },
+  {
+   "all clauses seen": {
+    "4 authority": 7
+   },
+   "code": 707,
+   "judged by a clause": 7,
+   "observed refusals": 7,
+   "on the sketch's clause": 7,
+   "share": 1.0,
+   "sketch clause": "4 authority"
+  }
+ ]
+}
