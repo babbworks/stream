@@ -1808,3 +1808,8 @@ lab,ref,how
 2026-12-13-laws-first-generator-gen-2-positions-stems-continuations-and-the-phase-category-from-stated-laws-earn-its-bit-per-axis-claude,file:kernel/v0.1c2/seed/a1/seed.py,uses
 2026-12-13-laws-first-generator-gen-2-positions-stems-continuations-and-the-phase-category-from-stated-laws-earn-its-bit-per-axis-claude,file:design/verb-table/verb-table-draft.csv,uses
 2026-12-13-laws-first-generator-gen-2-positions-stems-continuations-and-the-phase-category-from-stated-laws-earn-its-bit-per-axis-claude,file:spec/versions/v0.1d-alpha.md,uses
+2026-12-13-wire-sequence-f1-f2-codex,file:experiments/wire-sequence/README.md,changes
+2026-12-13-wire-sequence-f1-f2-codex,file:experiments/wire-sequence/pricing.py,changes
+2026-12-13-wire-sequence-f1-f2-codex,file:experiments/wire-sequence/results.json,changes
+2026-12-13-wire-sequence-f1-f2-codex,file:experiments/wire-sequence/test_pricing.py,changes
+2026-12-13-wire-sequence-f1-f2-codex,file:spec/versions/gen-spec-1.md,uses

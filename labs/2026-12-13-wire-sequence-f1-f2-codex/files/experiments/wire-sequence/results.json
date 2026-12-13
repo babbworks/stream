@@ -1,0 +1,107 @@
+{
+  "assumptions": "short refs, one-byte time and recorder reference; unique target after opener; no payload",
+  "sequences": {
+    "initiate": {
+      "actions": [
+        "open"
+      ],
+      "author_steps": 1,
+      "explicit_bytes": 6,
+      "implicit_bytes": 6,
+      "focus_bytes": 6
+    },
+    "suspend": {
+      "actions": [
+        "open",
+        "suspend"
+      ],
+      "author_steps": 2,
+      "explicit_bytes": 12,
+      "implicit_bytes": 11,
+      "focus_bytes": 13
+    },
+    "resume": {
+      "actions": [
+        "open",
+        "suspend",
+        "resume"
+      ],
+      "author_steps": 3,
+      "explicit_bytes": 18,
+      "implicit_bytes": 16,
+      "focus_bytes": 18
+    },
+    "promote": {
+      "actions": [
+        "open",
+        "report",
+        "promote"
+      ],
+      "author_steps": 3,
+      "explicit_bytes": 18,
+      "implicit_bytes": 16,
+      "focus_bytes": 18
+    },
+    "contact": {
+      "actions": [
+        "open",
+        "contact"
+      ],
+      "author_steps": 2,
+      "explicit_bytes": 12,
+      "implicit_bytes": 11,
+      "focus_bytes": 13
+    },
+    "grant": {
+      "actions": [
+        "open",
+        "grant"
+      ],
+      "author_steps": 2,
+      "explicit_bytes": 12,
+      "implicit_bytes": 11,
+      "focus_bytes": 13
+    },
+    "settle": {
+      "actions": [
+        "open",
+        "offer",
+        "settle"
+      ],
+      "author_steps": 3,
+      "explicit_bytes": 18,
+      "implicit_bytes": 16,
+      "focus_bytes": 18
+    },
+    "reverse": {
+      "actions": [
+        "open",
+        "offer",
+        "settle",
+        "reverse"
+      ],
+      "author_steps": 4,
+      "explicit_bytes": 24,
+      "implicit_bytes": 21,
+      "focus_bytes": 23
+    }
+  },
+  "cross_board": {
+    "1": {
+      "bare": 10,
+      "recorder": 12
+    },
+    "2": {
+      "bare": 13,
+      "recorder": 15
+    },
+    "3": {
+      "bare": 16,
+      "recorder": 18
+    },
+    "4": {
+      "bare": 19,
+      "recorder": 21
+    }
+  }
+}

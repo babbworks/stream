@@ -1,0 +1,39 @@
+{
+  "id": "2026-12-13-wire-sequence-f1-f2-codex",
+  "title": "Wire sequence F1 F2",
+  "question": "What do complete sequences, initiation-centred encodings and replay costs require?",
+  "author": "codex",
+  "created": "2026-12-13",
+  "kind": "changes",
+  "base": {
+    "commit": "7f0a3e0dc8e87eacfa0803685012d7c3cf47dd47",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:experiments/wire-sequence/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/wire-sequence/pricing.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/wire-sequence/results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/wire-sequence/test_pricing.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:spec/versions/gen-spec-1.md",
+      "how": "uses"
+    }
+  ]
+}
