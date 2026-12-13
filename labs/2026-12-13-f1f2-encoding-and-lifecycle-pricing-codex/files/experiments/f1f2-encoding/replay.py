@@ -7,8 +7,8 @@ seals or generic phase-pairing conformance.
 """
 import json
 import re
-from corpus import manufacture, research, settlement, build
-from pricing import decode, opening
+from corpus import manufacture, research, settlement, build, board_profiles, correction_profile
+from pricing import decode, opening, META
 
 
 def check_encodings(events, boards):
@@ -21,31 +21,91 @@ def check_encodings(events, boards):
     forms = ('centre', 'alpha-separate', 'alpha-inline')
     for form, records in zip(forms, decoded):
         pos = 0
-        for child in range(1, boards + 1):
-            path = (1,) if child == 1 else (1, child)
-            expected = opening(path, form, purpose=child, reason=child)
+        for path, details in board_profiles(events):
+            expected = opening(path, form, **details)
             assert records[pos:pos + len(expected)] == expected
             pos += len(expected)
         for item in events:
             if item['name'] == 'spawn correction relationship':
-                expected = opening((1, 4, 6), form, purpose=6, mode=2, reason=3)
+                path, details = correction_profile()
+                expected = opening(path, form, **details)
             else:
                 expected = [item['entry']]
             assert records[pos:pos + len(expected)] == expected
             pos += len(expected)
         assert pos == len(records)
+    clocks = [check_clock(records) for records in decoded]
+    # Compare logical time for each meaningful event: the separate metadata
+    # entry is concurrent with the alpha opening, not an extra hour of elapsed
+    # horizon. This remains a simple experiment clock, not an anchor clock.
+    assert clocks[0]['event_times'] == clocks[1]['event_times'] == clocks[2]['event_times']
     return {'centre': (variants[0]['entries'], variants[0]['bytes']),
             'alpha_separate': (variants[1]['entries'], variants[1]['bytes']),
-            'alpha_inline': (variants[2]['entries'], variants[2]['bytes'])}
+            'alpha_inline': (variants[2]['entries'], variants[2]['bytes']),
+            'clock': {'logical_time_hours': clocks[0]['end'],
+                      'event_times_match': True,
+                      'bounded_horizon_events_checked': clocks[0]['bounded_events']}}
+
+
+def check_clock(records):
+    """One global proxy clock in hours; standing review is not expiry."""
+    now = 0
+    opened = {}
+    event_times = []
+    bounded_events = 0
+    for entry in records:
+        now += entry.delta
+        assert entry.actor > 0
+        if entry.op in ('initiate', 'alpha'):
+            assert entry.board not in opened
+            if len(entry.board) > 1:
+                assert entry.board[:-1] in opened
+            opened[entry.board] = {'start': now, 'metadata': None, 'frame': entry.frame,
+                                   'held_at': None, 'held': 0}
+            if entry.fields:
+                opened[entry.board]['metadata'] = dict(entry.fields)
+            event_times.append(now)
+            continue
+        assert entry.board in opened
+        state = opened[entry.board]
+        assert entry.frame == state['frame']
+        if entry.op == 'annotate':
+            assert state['metadata'] is None and entry.delta == 0
+            state['metadata'] = dict(entry.fields)
+            continue
+        metadata = state['metadata']
+        assert metadata is not None and set(META.values()) - {META['reason_target']} <= metadata.keys()
+        if entry.op == 'promote':
+            fields = dict(entry.fields)
+            depth = fields[25]
+            source = tuple(fields[26 + 3*i] for i in range(depth))
+            assert all(fields[27 + 3*i] == fields[28 + 3*i] == 0 for i in range(depth))
+            assert entry.frame == 0 and source in opened and opened[source]['frame'] == 1
+        held = state['held'] + (now - state['held_at'] if state['held_at'] is not None else 0)
+        elapsed = now - state['start'] - held
+        if metadata[META['horizon_kind']] == 2:
+            assert elapsed < metadata[META['horizon']]
+            bounded_events += 1
+        if entry.op == 'suspend' and metadata[META['mode']] == 2:
+            assert state['held_at'] is None
+            state['held_at'] = now
+        elif entry.op == 'resume' and metadata[META['mode']] == 2:
+            assert state['held_at'] is not None
+            state['held'] += now - state['held_at']
+            state['held_at'] = None
+        event_times.append(now)
+    assert all(b['metadata'] is not None for b in opened.values())
+    return {'end':now, 'bounded_events':bounded_events, 'event_times':event_times}
 
 
 def replay_manufacturing(events):
     granted = False
     stock = 0
     started, cut, inspected, shipped = set(), set(), set(), set()
-    reported = promoted = suspended = False
+    held = reported = promoted = suspended = inspection_closed = False
     for item in events:
         name, entry = item['name'], item['entry']
+        assert entry.frame == (1 if name == 'report defect' else 0)
         fields = dict(entry.fields)
         amount = fields.get(22)
         if name == 'grant operator':
@@ -75,7 +135,11 @@ def replay_manufacturing(events):
                 shipped.add(batch)
             else:
                 raise AssertionError(name)
+        elif name == 'quality hold':
+            assert len(shipped) == 8
+            held = True
         elif name == 'report defect':
+            assert held
             reported = True
         elif name == 'promote defect':
             assert reported
@@ -86,7 +150,12 @@ def replay_manufacturing(events):
         elif name == 'resume before expiry':
             assert suspended
             suspended = False
-        elif name not in ('quality hold', 'close inspection', 'offer closure to rework'):
+        elif name == 'close inspection':
+            assert promoted and not suspended
+            inspection_closed = True
+        elif name == 'offer closure to rework':
+            assert inspection_closed
+        else:
             raise AssertionError(name)
     assert stock == 0 and len(shipped) == 8 and promoted and not suspended
     return {'reserved_stock_remaining': stock, 'batches_shipped': len(shipped),
@@ -94,10 +163,11 @@ def replay_manufacturing(events):
 
 
 def replay_research(events):
-    granted = suspended = False
+    granted = suspended = correction = False
     observed, reviewed, promoted, published = set(), set(), set(), set()
     for item in events:
         name, entry = item['name'], item['entry']
+        assert entry.frame == (1 if name.endswith('observe reported') else 0)
         subject = dict(entry.fields)[20]
         if name == 'grant executor manifest':
             granted = True
@@ -125,10 +195,16 @@ def replay_research(events):
         elif name == 'resume scan':
             assert suspended
             suspended = False
-        elif name not in ('spawn correction relationship', 'close scan A',
-                          'cite correction genealogy'):
+        elif name == 'spawn correction relationship':
+            assert correction_profile()[1]['reason_target'] in promoted
+            correction = True
+        elif name == 'close scan A':
+            assert correction and not suspended
+        elif name == 'cite correction genealogy':
+            assert correction
+        else:
             raise AssertionError(name)
-    assert len(published) == 8 and not suspended
+    assert len(published) == 8 and correction and not suspended
     return {'observed': len(observed), 'reviewed': len(reviewed),
             'promoted': len(promoted), 'publication_contacts': len(published)}
 
@@ -136,9 +212,10 @@ def replay_research(events):
 def replay_settlement(events):
     grant = False
     escrow = left = right = external = 0
-    placed, partial, settled, reversed_ids = set(), set(), set(), set()
+    placed, checked, partial, settled, reversed_ids = set(), set(), set(), set(), set()
     for item in events:
         name, entry = item['name'], item['entry']
+        assert entry.frame == 0
         fields = dict(entry.fields)
         subject, amount = fields[20], fields.get(22)
         if name == 'grant release condition':
@@ -154,8 +231,9 @@ def replay_settlement(events):
             assert subject in placed and fields[21] == 0
         elif name.endswith('condition checked'):
             assert grant and subject in placed
+            checked.add(subject)
         elif name.endswith('partial settlement'):
-            assert grant and subject in placed and subject not in partial and escrow >= amount == 1
+            assert grant and subject in checked and subject not in partial and escrow >= amount == 1
             partial.add(subject)
             escrow -= amount
             left += amount

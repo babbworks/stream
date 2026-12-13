@@ -43,7 +43,8 @@ OP = {name: i + 1 for i, name in enumerate((
     'auto_accept', 'act', 'sample', 'transfer', 'contact', 'observe',
     'reserve', 'begin', 'finish', 'reverse', 'hold', 'cite', 'balance',
 ))}
-META = {'purpose': 1, 'horizon': 2, 'pace': 3, 'mode': 4, 'reason': 5}
+META = {'purpose': 1, 'horizon': 2, 'pace': 3, 'mode': 4, 'reason': 5,
+        'horizon_kind': 6, 'reason_target': 7}
 
 
 @dataclass(frozen=True)
@@ -53,6 +54,7 @@ class Entry:
     actor: int = 1
     delta: int = 1
     fields: tuple[tuple[int, int], ...] = ()
+    frame: int = 0
 
 
 def encode(entry: Entry) -> bytes:
@@ -62,7 +64,12 @@ def encode(entry: Entry) -> bytes:
     path = varint(len(entry.board)) + b''.join(
         varint(birth) + varint(0) + varint(0) for birth in entry.board)
     fields = b''.join(varint(key) + varint(value) for key, value in entry.fields)
-    return (b'\x01' + path + varint(OP[entry.op]) + varint(entry.delta)
+    if entry.frame not in (0, 1):
+        raise ValueError('invalid stored F bit')
+    # The operation number is a surrogate, not the full generated coordinate.
+    # Bit 6 explicitly carries F as in the owner decision d-111.
+    signifier = OP[entry.op] | (entry.frame << 6)
+    return (b'\x01' + path + varint(signifier) + varint(entry.delta)
             + b'\x01' + varint(entry.actor) + varint(len(entry.fields)) + fields)
 
 
@@ -78,7 +85,10 @@ def decode(data: bytes) -> Entry:
         if fact or child:
             raise ValueError('unsupported path component')
         board.append(birth)
-    op, pos = read_varint(data, pos)
+    signifier, pos = read_varint(data, pos)
+    if signifier >= 128:
+        raise ValueError('oversized surrogate signifier')
+    frame, op = signifier >> 6, signifier & 63
     delta, pos = read_varint(data, pos)
     if pos >= len(data) or data[pos] != 1:
         raise ValueError('recorder extras')
@@ -92,7 +102,7 @@ def decode(data: bytes) -> Entry:
     if pos != len(data) or op not in OP.values():
         raise ValueError('trailing data or unknown operation')
     return Entry(next(k for k, v in OP.items() if v == op), tuple(board), actor,
-                 delta, tuple(fields))
+                 delta, tuple(fields), frame)
 
 
 def metadata(**values: int) -> tuple[tuple[int, int], ...]:
@@ -101,15 +111,21 @@ def metadata(**values: int) -> tuple[tuple[int, int], ...]:
 
 def opening(board: tuple[int, ...], form: str, *, purpose: int = 1,
             horizon: int = 30, pace: int = 1, mode: int = 1,
-            reason: int = 1) -> list[Entry]:
+            reason: int = 1, horizon_kind: int = 2,
+            reason_target: int | None = None, frame: int = 0) -> list[Entry]:
     fields = metadata(purpose=purpose, horizon=horizon, pace=pace,
-                      mode=mode, reason=reason)
+                      mode=mode, reason=reason, horizon_kind=horizon_kind)
+    if reason_target is not None:
+        fields += metadata(reason_target=reason_target)
     if form == 'centre':
-        return [Entry('initiate', board, fields=fields)]
+        return [Entry('initiate', board, fields=fields, frame=frame)]
     if form == 'alpha-separate':
-        return [Entry('alpha', board), Entry('annotate', board, fields=fields)]
+        # The metadata is authored at the same logical instant as its opening;
+        # an extra entry must not silently shift the rest of the scenario.
+        return [Entry('alpha', board, frame=frame),
+                Entry('annotate', board, delta=0, fields=fields, frame=frame)]
     if form == 'alpha-inline':
-        return [Entry('alpha', board, fields=fields)]
+        return [Entry('alpha', board, fields=fields, frame=frame)]
     raise ValueError(form)
 
 
@@ -147,8 +163,12 @@ def lifecycle(form: str) -> dict[str, list[Entry]]:
             Entry('suspend', child), Entry('resume', child, delta=5)],
         'suspend_resume_holding': opening(child, form, mode=2) + [
             Entry('suspend', child), Entry('resume', child, delta=5)],
-        'promote': [Entry('observe', child), Entry('promote', child,
-                    fields=((10, 1), (11, 1), (12, 1)))],
+        # Existing reported and enacted boards assumed. Explicitly charge a
+        # three-level reported source path in addition to the destination.
+        'promote': [Entry('observe', (1, 2, 5), frame=1),
+                    Entry('promote', child, fields=((10, 1), (11, 1), (12, 1),
+                        (25, 3), (26, 1), (27, 0), (28, 0), (29, 2), (30, 0),
+                        (31, 0), (32, 5), (33, 0), (34, 0)))],
         'close_offer': [Entry('close_offer', child, fields=((13, 2),))],
         # One foreign owner; actor 1 holds boundary authority, actor 2 member
         # authority. Request/grant identifiers and target references are model

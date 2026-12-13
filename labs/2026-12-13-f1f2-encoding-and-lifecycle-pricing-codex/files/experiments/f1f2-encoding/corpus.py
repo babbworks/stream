@@ -9,13 +9,20 @@ import json
 from pricing import Entry, opening, price
 
 
-def event(name, op, board, subject, *, actor=1, delta=1, phase=3, amount=None):
+def event(name, op, board, subject, *, actor=1, delta=1, phase=3, amount=None,
+          frame=0, source_board=None):
     # Model fields: subject identity and phase. Real content and dictionary
     # distribution are outside this candidate layout.
     fields = ((20, subject), (21, phase))
     if amount is not None:
         fields += ((22, amount),)
-    return {'name': name, 'entry': Entry(op, board, actor, delta, fields)}
+    if source_board is not None:
+        # Explicit source board path: depth and each (birth, fact, ordinal)
+        # component. Tags make this an experimental upper-cost proxy.
+        fields += ((25, len(source_board)),)
+        for i, birth in enumerate(source_board):
+            fields += ((26 + 3*i, birth), (27 + 3*i, 0), (28 + 3*i, 0))
+    return {'name': name, 'entry': Entry(op, board, actor, delta, fields, frame)}
 
 
 def manufacture():
@@ -30,8 +37,8 @@ def manufacture():
                        ('finish cut', 'finish', 1), ('inspect result', 'observe', 0),
                        ('transfer completed brackets', 'transfer', 3)))
     out += [event('quality hold', 'hold', b, 9),
-            event('report defect', 'observe', b, 9),
-            event('promote defect', 'promote', b, 9),
+            event('report defect', 'observe', (1, 2, 5), 9, frame=1),
+            event('promote defect', 'promote', b, 9, source_board=(1, 2, 5)),
             event('suspend consuming', 'suspend', b, 9),
             event('resume before expiry', 'resume', b, 9),
             event('close inspection', 'finish', (1, 3), 9),
@@ -43,11 +50,11 @@ def research():
     a, b, review, publish = (1, 2), (1, 3), (1, 4), (1, 5)
     out = [event('grant executor manifest', 'grant', a, 1)]
     for source in range(1, 9):
-        board = a if source % 2 else b
-        out += [event(f'source {source}: observe reported', 'observe', board, source),
+        board = (1, 2, 6) if source % 2 else (1, 3, 7)
+        out += [event(f'source {source}: observe reported', 'observe', board, source, frame=1),
                 event(f'source {source}: contact review', 'contact', review, source),
                 event(f'source {source}: inspect finding', 'sample', review, source, phase=0),
-                event(f'source {source}: promote finding', 'promote', review, source),
+                event(f'source {source}: promote finding', 'promote', review, source, source_board=board),
                 event(f'source {source}: contact publish', 'contact', publish, source)]
     out += [event('suspend scan holding', 'suspend', a, 9),
             event('resume scan', 'resume', a, 9),
@@ -74,19 +81,63 @@ def settlement():
     return out
 
 
+def board_profiles(events):
+    """The source corpus is sparse; every added value is a named assumption.
+
+    Time unit is one hour. horizon_kind: 2 bounded, 3 standing review.
+    Reason: 0 root, 1 serves, 3 replaces, 4 contests, 5 watches.
+    Purpose IDs are local to each fixture. A child's declared values are
+    repeated for comparison, rather than assuming a free inheritance rule.
+    """
+    first = events[0]['name']
+    if first == 'grant operator':
+        reasons, horizon, kind, pace, mode = (0, 1, 1, 4), 720, 2, 24, 1
+        reported_paths = ((1, 2, 5),)
+    elif first == 'grant executor manifest':
+        # Review and publishing relations are plausible candidate assignments;
+        # the corpus does not state them. Two scans are separate causes.
+        reasons, horizon, kind, pace, mode = (0, 1, 1, 5, 1), 168, 3, 168, 2
+        reported_paths = ((1, 2, 6), (1, 3, 7))
+    elif first == 'grant release condition':
+        # Seven-day bound is an explicit experimental choice; corpus says only
+        # bounded. Counterparty relations are likewise assumptions.
+        reasons, horizon, kind, pace, mode = (0, 1, 1, 1), 168, 2, 0, 1
+        reported_paths = ()
+    else:
+        raise ValueError(first)
+    base = [((1,) if index == 1 else (1, index),
+             dict(purpose=index, reason=reason, horizon=horizon,
+                  horizon_kind=kind, pace=pace, mode=mode))
+            for index, reason in enumerate(reasons, 1)]
+    # Candidate reported observation boards are explicit children; their
+    # creation and metadata are charged. Their watches relation is stipulated.
+    for index, path in enumerate(reported_paths, len(base) + 1):
+        base.append((path, dict(purpose=index, reason=5, horizon=horizon,
+                    horizon_kind=kind, pace=pace, mode=mode, frame=1)))
+    return base
+
+
+def correction_profile():
+    # Standing weekly research correction replaces identified prior item 1.
+    return (1, 4, 6), dict(purpose=6, reason=3, reason_target=1,
+                           horizon=168, horizon_kind=3, pace=168, mode=2)
+
+
 def build(form, child_count, events):
     entries = []
     labels = []
-    for child in range(1, child_count + 1):
-        path = (1,) if child == 1 else (1, child)
-        created = opening(path, form, purpose=child, reason=child)
+    profiles = board_profiles(events)
+    assert child_count <= len(profiles)
+    for child, (path, details) in enumerate(profiles, 1):
+        created = opening(path, form, **details)
         entries.extend(created)
         labels.extend(f'open board {child}: {e.op}' for e in created)
     for item in events:
         if item['name'] == 'spawn correction relationship':
             # A real candidate opening, not an ordinary act placeholder.
             # reason=3 is the local dictionary's 'replaces' relation.
-            correction = opening((1, 4, 6), form, purpose=6, mode=2, reason=3)
+            path, details = correction_profile()
+            correction = opening(path, form, **details)
             entries.extend(correction)
             labels.extend(f"{item['name']}: {e.op}" for e in correction)
         else:
