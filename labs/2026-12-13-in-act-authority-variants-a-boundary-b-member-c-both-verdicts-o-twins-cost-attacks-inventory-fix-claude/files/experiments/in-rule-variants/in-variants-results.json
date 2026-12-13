@@ -1,0 +1,1752 @@
+{
+ "rows": [
+  {
+   "O": 0,
+   "boundary_owner": "P",
+   "grant": "none",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "P",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 4,
+   "owns_C1": 3
+  },
+  {
+   "O": 0,
+   "boundary_owner": "P",
+   "grant": "boundary",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "P",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 4,
+   "owns_C1": 3
+  },
+  {
+   "O": 0,
+   "boundary_owner": "P",
+   "grant": "member",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "P",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 4,
+   "owns_C1": 3
+  },
+  {
+   "O": 0,
+   "boundary_owner": "P",
+   "grant": "both",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "P",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 4,
+   "owns_C1": 3
+  },
+  {
+   "O": 1,
+   "boundary_owner": "P",
+   "grant": "none",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "accepted",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "legal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 4,
+   "owns_B": 3,
+   "owns_C": 4,
+   "owns_C1": 4
+  },
+  {
+   "O": 1,
+   "boundary_owner": "P",
+   "grant": "boundary",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "accepted",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "legal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 4,
+   "owns_B": 3,
+   "owns_C": 4,
+   "owns_C1": 4
+  },
+  {
+   "O": 1,
+   "boundary_owner": "P",
+   "grant": "member",
+   "holds_A": 1,
+   "holds_B": 2,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 4,
+   "owns_B": 4,
+   "owns_C": 5,
+   "owns_C1": 5
+  },
+  {
+   "O": 1,
+   "boundary_owner": "P",
+   "grant": "both",
+   "holds_A": 1,
+   "holds_B": 2,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 4,
+   "owns_B": 4,
+   "owns_C": 5,
+   "owns_C1": 5
+  },
+  {
+   "O": 1,
+   "boundary_owner": "P",
+   "grant": "none",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "accepted",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "legal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 4,
+   "owns_B": 3,
+   "owns_C": 4,
+   "owns_C1": 4
+  },
+  {
+   "O": 1,
+   "boundary_owner": "P",
+   "grant": "boundary",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "accepted",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "legal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 4,
+   "owns_B": 3,
+   "owns_C": 4,
+   "owns_C1": 4
+  },
+  {
+   "O": 1,
+   "boundary_owner": "P",
+   "grant": "member",
+   "holds_A": 1,
+   "holds_B": 2,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 4,
+   "owns_B": 4,
+   "owns_C": 5,
+   "owns_C1": 5
+  },
+  {
+   "O": 1,
+   "boundary_owner": "P",
+   "grant": "both",
+   "holds_A": 1,
+   "holds_B": 2,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 4,
+   "owns_B": 4,
+   "owns_C": 5,
+   "owns_C1": 5
+  },
+  {
+   "O": 0,
+   "boundary_owner": "Q",
+   "grant": "none",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "accepted",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "legal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "P",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 0,
+   "boundary_owner": "Q",
+   "grant": "boundary",
+   "holds_A": 2,
+   "holds_B": 1,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "P",
+   "owns_A": 4,
+   "owns_B": 3,
+   "owns_C": 5,
+   "owns_C1": 4
+  },
+  {
+   "O": 0,
+   "boundary_owner": "Q",
+   "grant": "member",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "accepted",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "legal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "P",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 0,
+   "boundary_owner": "Q",
+   "grant": "both",
+   "holds_A": 2,
+   "holds_B": 1,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "P",
+   "owns_A": 4,
+   "owns_B": 3,
+   "owns_C": 5,
+   "owns_C1": 4
+  },
+  {
+   "O": 1,
+   "boundary_owner": "Q",
+   "grant": "none",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 1,
+   "boundary_owner": "Q",
+   "grant": "boundary",
+   "holds_A": 3,
+   "holds_B": 1,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "legal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 6,
+   "owns_B": 3,
+   "owns_C": 5,
+   "owns_C1": 5
+  },
+  {
+   "O": 1,
+   "boundary_owner": "Q",
+   "grant": "member",
+   "holds_A": 1,
+   "holds_B": 2,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "accepted",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "legal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 3,
+   "owns_B": 4,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 1,
+   "boundary_owner": "Q",
+   "grant": "both",
+   "holds_A": 3,
+   "holds_B": 2,
+   "holds_C": 3,
+   "holds_C1": 3,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 6,
+   "owns_B": 4,
+   "owns_C": 6,
+   "owns_C1": 6
+  },
+  {
+   "O": 1,
+   "boundary_owner": "Q",
+   "grant": "none",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 1,
+   "boundary_owner": "Q",
+   "grant": "boundary",
+   "holds_A": 3,
+   "holds_B": 1,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "legal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 6,
+   "owns_B": 3,
+   "owns_C": 5,
+   "owns_C1": 5
+  },
+  {
+   "O": 1,
+   "boundary_owner": "Q",
+   "grant": "member",
+   "holds_A": 1,
+   "holds_B": 2,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "accepted",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "legal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 3,
+   "owns_B": 4,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 1,
+   "boundary_owner": "Q",
+   "grant": "both",
+   "holds_A": 3,
+   "holds_B": 2,
+   "holds_C": 3,
+   "holds_C1": 3,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 6,
+   "owns_B": 4,
+   "owns_C": 6,
+   "owns_C1": 6
+  },
+  {
+   "O": 0,
+   "boundary_owner": "boss",
+   "grant": "none",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "accepted",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "legal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "P",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 0,
+   "boundary_owner": "boss",
+   "grant": "boundary",
+   "holds_A": 2,
+   "holds_B": 1,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "P",
+   "owns_A": 4,
+   "owns_B": 3,
+   "owns_C": 5,
+   "owns_C1": 4
+  },
+  {
+   "O": 0,
+   "boundary_owner": "boss",
+   "grant": "member",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "accepted",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "legal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "P",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 0,
+   "boundary_owner": "boss",
+   "grant": "both",
+   "holds_A": 2,
+   "holds_B": 1,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "P",
+   "owns_A": 4,
+   "owns_B": 3,
+   "owns_C": 5,
+   "owns_C1": 4
+  },
+  {
+   "O": 1,
+   "boundary_owner": "boss",
+   "grant": "none",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 1,
+   "boundary_owner": "boss",
+   "grant": "boundary",
+   "holds_A": 3,
+   "holds_B": 1,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "legal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 6,
+   "owns_B": 3,
+   "owns_C": 5,
+   "owns_C1": 5
+  },
+  {
+   "O": 1,
+   "boundary_owner": "boss",
+   "grant": "member",
+   "holds_A": 1,
+   "holds_B": 2,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "accepted",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "legal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 3,
+   "owns_B": 4,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 1,
+   "boundary_owner": "boss",
+   "grant": "both",
+   "holds_A": 3,
+   "holds_B": 2,
+   "holds_C": 3,
+   "holds_C1": 3,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "Q",
+   "owns_A": 6,
+   "owns_B": 4,
+   "owns_C": 6,
+   "owns_C1": 6
+  },
+  {
+   "O": 1,
+   "boundary_owner": "boss",
+   "grant": "none",
+   "holds_A": 1,
+   "holds_B": 1,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 3,
+   "owns_B": 3,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 1,
+   "boundary_owner": "boss",
+   "grant": "boundary",
+   "holds_A": 3,
+   "holds_B": 1,
+   "holds_C": 2,
+   "holds_C1": 2,
+   "kernel_A": "accepted",
+   "kernel_B": "refused 705",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "legal",
+   "legal_B": "illegal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 6,
+   "owns_B": 3,
+   "owns_C": 5,
+   "owns_C1": 5
+  },
+  {
+   "O": 1,
+   "boundary_owner": "boss",
+   "grant": "member",
+   "holds_A": 1,
+   "holds_B": 2,
+   "holds_C": 1,
+   "holds_C1": 1,
+   "kernel_A": "refused 705",
+   "kernel_B": "accepted",
+   "kernel_C": "refused 705",
+   "kernel_C1": "refused 705",
+   "legal_A": "illegal",
+   "legal_B": "legal",
+   "legal_C": "illegal",
+   "legal_C1": "illegal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 3,
+   "owns_B": 4,
+   "owns_C": 3,
+   "owns_C1": 3
+  },
+  {
+   "O": 1,
+   "boundary_owner": "boss",
+   "grant": "both",
+   "holds_A": 3,
+   "holds_B": 2,
+   "holds_C": 3,
+   "holds_C1": 3,
+   "kernel_A": "accepted",
+   "kernel_B": "accepted",
+   "kernel_C": "accepted",
+   "kernel_C1": "accepted",
+   "legal_A": "legal",
+   "legal_B": "legal",
+   "legal_C": "legal",
+   "legal_C1": "legal",
+   "legal_checks_A": {
+    "in_acts": 1,
+    "standing_boundary": 1
+   },
+   "legal_checks_B": {
+    "in_acts": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "legal_checks_C1": {
+    "in_acts": 1,
+    "standing_boundary": 1,
+    "standing_member": 1
+   },
+   "member_owner": "boss",
+   "owns_A": 6,
+   "owns_B": 4,
+   "owns_C": 6,
+   "owns_C1": 6
+  }
+ ],
+ "t1_vs_v01c": {
+  "A": {
+   "Legal() agrees with its patched kernel": 36,
+   "same": 36
+  },
+  "B": {
+   "Legal() agrees with its patched kernel": 36,
+   "looser: v0.1c refuses, variant accepts": 8,
+   "same": 20,
+   "tighter: v0.1c accepts, variant refuses": 8
+  },
+  "C": {
+   "Legal() agrees with its patched kernel": 36,
+   "same": 28,
+   "tighter: v0.1c accepts, variant refuses": 8
+  },
+  "C1 verdicts equal C (the no-new-check patch)": 36,
+  "situations": 36
+ },
+ "t2_o_twins": {
+  "A": {
+   "twin_pairs": 12,
+   "verdict_differs": 0,
+   "where": []
+  },
+  "B": {
+   "twin_pairs": 12,
+   "verdict_differs": 12,
+   "where": [
+    "B:P grant:none O0 accepted / M:Q O1 refused 705",
+    "B:P grant:none O0 accepted / M:boss O1 refused 705",
+    "B:P grant:boundary O0 accepted / M:Q O1 refused 705",
+    "B:P grant:boundary O0 accepted / M:boss O1 refused 705",
+    "B:Q grant:none O0 accepted / M:Q O1 refused 705",
+    "B:Q grant:none O0 accepted / M:boss O1 refused 705",
+    "B:Q grant:boundary O0 accepted / M:Q O1 refused 705",
+    "B:Q grant:boundary O0 accepted / M:boss O1 refused 705",
+    "B:boss grant:none O0 accepted / M:Q O1 refused 705",
+    "B:boss grant:none O0 accepted / M:boss O1 refused 705",
+    "B:boss grant:boundary O0 accepted / M:Q O1 refused 705",
+    "B:boss grant:boundary O0 accepted / M:boss O1 refused 705"
+   ]
+  },
+  "C": {
+   "twin_pairs": 12,
+   "verdict_differs": 8,
+   "where": [
+    "B:P grant:none O0 accepted / M:Q O1 refused 705",
+    "B:P grant:none O0 accepted / M:boss O1 refused 705",
+    "B:P grant:boundary O0 accepted / M:Q O1 refused 705",
+    "B:P grant:boundary O0 accepted / M:boss O1 refused 705",
+    "B:Q grant:boundary O0 accepted / M:Q O1 refused 705",
+    "B:Q grant:boundary O0 accepted / M:boss O1 refused 705",
+    "B:boss grant:boundary O0 accepted / M:Q O1 refused 705",
+    "B:boss grant:boundary O0 accepted / M:boss O1 refused 705"
+   ]
+  }
+ },
+ "t3_cost": {
+  "A": {
+   "O0": {
+    "acts": 12,
+    "kernel_holds_calls_mean": 1.33,
+    "kernel_owns_calls_mean": 3.33
+   },
+   "O1": {
+    "acts": 24,
+    "kernel_holds_calls_mean": 1.67,
+    "kernel_owns_calls_mean": 4.33
+   },
+   "grants_total": 6,
+   "legal_standing_checks_per_act": {
+    "in_acts": 1.0,
+    "standing_boundary": 1.0
+   },
+   "min_grants_to_accept": {
+    "B:P M:P": 0,
+    "B:P M:Q": 0,
+    "B:P M:boss": 0,
+    "B:Q M:P": 1,
+    "B:Q M:Q": 1,
+    "B:Q M:boss": 1,
+    "B:boss M:P": 1,
+    "B:boss M:Q": 1,
+    "B:boss M:boss": 1
+   }
+  },
+  "B": {
+   "O0": {
+    "acts": 12,
+    "kernel_holds_calls_mean": 1.0,
+    "kernel_owns_calls_mean": 3.0
+   },
+   "O1": {
+    "acts": 24,
+    "kernel_holds_calls_mean": 1.5,
+    "kernel_owns_calls_mean": 3.5
+   },
+   "grants_total": 6,
+   "legal_standing_checks_per_act": {
+    "in_acts": 1.0,
+    "standing_member": 1.0
+   },
+   "min_grants_to_accept": {
+    "B:P M:P": 0,
+    "B:P M:Q": 1,
+    "B:P M:boss": 1,
+    "B:Q M:P": 0,
+    "B:Q M:Q": 1,
+    "B:Q M:boss": 1,
+    "B:boss M:P": 0,
+    "B:boss M:Q": 1,
+    "B:boss M:boss": 1
+   }
+  },
+  "C": {
+   "O0": {
+    "acts": 12,
+    "kernel_holds_calls_mean": 1.33,
+    "kernel_owns_calls_mean": 4.0
+   },
+   "O1": {
+    "acts": 24,
+    "kernel_holds_calls_mean": 1.67,
+    "kernel_owns_calls_mean": 4.33
+   },
+   "grants_total": 12,
+   "legal_standing_checks_per_act": {
+    "in_acts": 1.0,
+    "standing_boundary": 1.0,
+    "standing_member": 0.67
+   },
+   "min_grants_to_accept": {
+    "B:P M:P": 0,
+    "B:P M:Q": 1,
+    "B:P M:boss": 1,
+    "B:Q M:P": 1,
+    "B:Q M:Q": 2,
+    "B:Q M:boss": 2,
+    "B:boss M:P": 1,
+    "B:boss M:Q": 2,
+    "B:boss M:boss": 2
+   }
+  },
+  "C1": {
+   "O0": {
+    "acts": 12,
+    "kernel_holds_calls_mean": 1.33,
+    "kernel_owns_calls_mean": 3.33
+   },
+   "O1": {
+    "acts": 24,
+    "kernel_holds_calls_mean": 1.67,
+    "kernel_owns_calls_mean": 4.33
+   },
+   "grants_total": 12,
+   "legal_standing_checks_per_act": {
+    "in_acts": 1.0,
+    "standing_boundary": 1.0,
+    "standing_member": 0.67
+   },
+   "min_grants_to_accept": {
+    "B:P M:P": 0,
+    "B:P M:Q": 1,
+    "B:P M:boss": 1,
+    "B:Q M:P": 1,
+    "B:Q M:Q": 2,
+    "B:Q M:boss": 2,
+    "B:boss M:P": 1,
+    "B:boss M:Q": 2,
+    "B:boss M:boss": 2
+   }
+  }
+ },
+ "t4_attacks": {
+  "admit foreign member to own boundary (P places Q's member in P's boundary, no grant)": {
+   "A": "accepted",
+   "B": "refused 705",
+   "C": "refused 705"
+  },
+  "admit root's member to own boundary (no grant)": {
+   "A": "accepted",
+   "B": "refused 705",
+   "C": "refused 705"
+  },
+  "grant over both: foreign member, foreign boundary": {
+   "A": "accepted",
+   "B": "accepted",
+   "C": "accepted"
+  },
+  "grant over boundary only: foreign member, foreign boundary": {
+   "A": "accepted",
+   "B": "refused 705",
+   "C": "refused 705"
+  },
+  "grant over boundary only: own member, foreign boundary": {
+   "A": "accepted",
+   "B": "accepted",
+   "C": "accepted"
+  },
+  "grant over member only: foreign member, foreign boundary": {
+   "A": "refused 705",
+   "B": "accepted",
+   "C": "refused 705"
+  },
+  "grant over member only: foreign member, own boundary": {
+   "A": "accepted",
+   "B": "accepted",
+   "C": "accepted"
+  },
+  "place own member in foreign boundary (P's member into Q's boundary, no grant)": {
+   "A": "refused 705",
+   "B": "accepted",
+   "C": "refused 705"
+  },
+  "place own member in the root's boundary (no grant)": {
+   "A": "refused 705",
+   "B": "accepted",
+   "C": "refused 705"
+  },
+  "third party puts Q's member in a boundary Q does not own (P's), no grant": {
+   "A": "accepted",
+   "B": "refused 705",
+   "C": "refused 705"
+  }
+ },
+ "t4_pending_settlement": {
+  "A": {
+   "pend accepted; settle accepted": 11,
+   "pend accepted; settle refused 601": 6,
+   "pend accepted; settle refused 705": 10
+  },
+  "B": {
+   "pend accepted; settle accepted": 12,
+   "pend accepted; settle refused 601": 6,
+   "pend accepted; settle refused 705": 9
+  },
+  "C": {
+   "pend accepted; settle accepted": 8,
+   "pend accepted; settle refused 601": 6,
+   "pend accepted; settle refused 705": 13
+  },
+  "scenarios": 27
+ },
+ "t4_pending_settlement_P_settles": [
+  {
+   "boundary_owner": "P",
+   "member_owner": "P",
+   "settle_A": "accepted",
+   "settle_B": "accepted",
+   "settle_C": "accepted"
+  },
+  {
+   "boundary_owner": "P",
+   "member_owner": "Q",
+   "settle_A": "accepted",
+   "settle_B": "refused 705",
+   "settle_C": "refused 705"
+  },
+  {
+   "boundary_owner": "P",
+   "member_owner": "boss",
+   "settle_A": "accepted",
+   "settle_B": "refused 705",
+   "settle_C": "refused 705"
+  },
+  {
+   "boundary_owner": "Q",
+   "member_owner": "P",
+   "settle_A": "refused 705",
+   "settle_B": "accepted",
+   "settle_C": "refused 705"
+  },
+  {
+   "boundary_owner": "Q",
+   "member_owner": "Q",
+   "settle_A": "refused 705",
+   "settle_B": "refused 705",
+   "settle_C": "refused 705"
+  },
+  {
+   "boundary_owner": "Q",
+   "member_owner": "boss",
+   "settle_A": "refused 705",
+   "settle_B": "refused 705",
+   "settle_C": "refused 705"
+  },
+  {
+   "boundary_owner": "boss",
+   "member_owner": "P",
+   "settle_A": "refused 705",
+   "settle_B": "accepted",
+   "settle_C": "refused 705"
+  },
+  {
+   "boundary_owner": "boss",
+   "member_owner": "Q",
+   "settle_A": "refused 705",
+   "settle_B": "refused 705",
+   "settle_C": "refused 705"
+  },
+  {
+   "boundary_owner": "boss",
+   "member_owner": "boss",
+   "settle_A": "refused 705",
+   "settle_B": "refused 705",
+   "settle_C": "refused 705"
+  }
+ ],
+ "t4_withdraw_D1": [
+  {
+   "member_owner": "P",
+   "nest_owner": "P",
+   "withdraw_A": "accepted",
+   "withdraw_B": "accepted",
+   "withdraw_C": "accepted"
+  },
+  {
+   "member_owner": "Q",
+   "nest_owner": "Q",
+   "withdraw_A": "refused 705",
+   "withdraw_B": "refused 705",
+   "withdraw_C": "refused 705"
+  },
+  {
+   "member_owner": "boss",
+   "nest_owner": "boss",
+   "withdraw_A": "refused 705",
+   "withdraw_B": "refused 705",
+   "withdraw_C": "refused 705"
+  }
+ ]
+}
