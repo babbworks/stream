@@ -1,0 +1,2 @@
+# Fuse statements
+C007 partial order: concurrency incomparability. C010 parallel causes distinct retry/rival. C011 contact history derived. C012 path dependence replay fold. C014 authored co-evolution declared rewiring. C016 genesis honesty supplied logic. C017 differentiation zero-shared allowed. C024 estimate discipline sample/view. C029 local arithmetic global hardness transmission. C030 unfolding/folding genesis/replay. C037 standing stages admissibility. C044 authored thresholds profile. C006 candidate no-supremum. C040 parked.
