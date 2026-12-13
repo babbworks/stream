@@ -131,6 +131,7 @@ def replay_manufacturing(events):
         fields = dict(entry.fields)
         amount = fields.get(22)
         if name == 'grant operator':
+            assert fields[35] <= fields[36]
             granted = True
         elif name == 'reserve stock':
             assert granted and amount == 8
@@ -144,6 +145,7 @@ def replay_manufacturing(events):
             elif name.endswith('sample dimension'):
                 before = stock
                 assert batch in started and fields[21] == 0
+                assert fields.get(22, 0) == 0
                 assert stock == before
             elif name.endswith('finish cut'):
                 assert batch in started and batch not in cut and stock > 0
@@ -205,6 +207,8 @@ def replay_research(events):
             continue
         subject = dict(entry.fields)[20]
         if name == 'grant executor manifest':
+            fields = dict(entry.fields)
+            assert fields[35] <= fields[36]
             granted = True
         elif name.startswith('source '):
             assert granted and not suspended
@@ -255,6 +259,7 @@ def replay_settlement(events):
         fields = dict(entry.fields)
         subject, amount = fields[20], fields.get(22)
         if name == 'grant release condition':
+            assert fields[35] <= fields[36]
             grant = True
         elif name == 'record counterparty contact':
             pass

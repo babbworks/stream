@@ -61,6 +61,9 @@ def encode(entry: Entry) -> bytes:
     """Candidate: selector, depth/triplets, signifier, delta, extras+recorder,
     field count then tag/value pairs. Each field and ID is an unsigned varint.
     """
+    keys = [key for key, _ in entry.fields]
+    if keys != sorted(set(keys)):
+        raise ValueError('field tags must be unique and increasing')
     path = varint(len(entry.board)) + b''.join(
         varint(birth) + varint(0) + varint(0) for birth in entry.board)
     fields = b''.join(varint(key) + varint(value) for key, value in entry.fields)
@@ -98,6 +101,8 @@ def decode(data: bytes) -> Entry:
     for _ in range(count):
         key, pos = read_varint(data, pos)
         value, pos = read_varint(data, pos)
+        if fields and key <= fields[-1][0]:
+            raise ValueError('non-canonical or duplicate field tag')
         fields.append((key, value))
     if pos != len(data) or op not in OP.values():
         raise ValueError('trailing data or unknown operation')
@@ -199,6 +204,22 @@ def lifecycle(form: str) -> dict[str, list[Entry]]:
 def main() -> None:
     for n in (0, 1, 127, 128, 16383, 16384):
         assert read_varint(varint(n), 0) == (n, len(varint(n)))
+    # A duplicate tag is not a second spelling of the same record.
+    try:
+        encode(Entry('act', fields=((20, 1), (20, 2))))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('duplicate tag accepted by encoder')
+    canonical = encode(Entry('act', fields=((20, 1), (21, 1))))
+    assert canonical[-5:] == bytes((2, 20, 1, 21, 1))
+    duplicate = canonical[:-2] + bytes((20, 1))
+    try:
+        decode(duplicate)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('duplicate tag accepted by decoder')
     result = {form: {name: price(entries) for name, entries in lifecycle(form).items()}
               for form in ('centre', 'alpha-separate', 'alpha-inline')}
     print(json.dumps(result, indent=2, sort_keys=True))

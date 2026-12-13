@@ -1,0 +1,195 @@
+{
+  "S1": {
+    "candidate_gate_refusals": 7,
+    "events": [
+      {
+        "candidate_hard_gate": "accept",
+        "event": "batch 1: transfer completed brackets",
+        "interval_hours": null,
+        "pace_ablated": "accept",
+        "time_hours": 12
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "batch 2: transfer completed brackets",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 17
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "batch 3: transfer completed brackets",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 22
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "batch 4: transfer completed brackets",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 27
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "batch 5: transfer completed brackets",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 32
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "batch 6: transfer completed brackets",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 37
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "batch 7: transfer completed brackets",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 42
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "batch 8: transfer completed brackets",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 47
+      }
+    ],
+    "minimum_interval_hours": 24,
+    "paced_verdict_in_source_spec": "unknown",
+    "same_logical_times_across_encodings": true
+  },
+  "S2": {
+    "candidate_gate_refusals": 7,
+    "events": [
+      {
+        "candidate_hard_gate": "accept",
+        "event": "source 1: contact publish",
+        "interval_hours": null,
+        "pace_ablated": "accept",
+        "time_hours": 13
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "source 2: contact publish",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 18
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "source 3: contact publish",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 23
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "source 4: contact publish",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 28
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "source 5: contact publish",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 33
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "source 6: contact publish",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 38
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "source 7: contact publish",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 43
+      },
+      {
+        "candidate_hard_gate": "refuse",
+        "event": "source 8: contact publish",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 48
+      }
+    ],
+    "minimum_interval_hours": 168,
+    "paced_verdict_in_source_spec": "unknown",
+    "same_logical_times_across_encodings": true
+  },
+  "S3": {
+    "candidate_gate_refusals": 0,
+    "events": [
+      {
+        "candidate_hard_gate": "accept",
+        "event": "invoice 1: settle remainder",
+        "interval_hours": null,
+        "pace_ablated": "accept",
+        "time_hours": 11
+      },
+      {
+        "candidate_hard_gate": "accept",
+        "event": "invoice 2: settle remainder",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 16
+      },
+      {
+        "candidate_hard_gate": "accept",
+        "event": "invoice 3: settle remainder",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 21
+      },
+      {
+        "candidate_hard_gate": "accept",
+        "event": "invoice 4: settle remainder",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 26
+      },
+      {
+        "candidate_hard_gate": "accept",
+        "event": "invoice 5: settle remainder",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 31
+      },
+      {
+        "candidate_hard_gate": "accept",
+        "event": "invoice 6: settle remainder",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 36
+      },
+      {
+        "candidate_hard_gate": "accept",
+        "event": "invoice 7: settle remainder",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 41
+      },
+      {
+        "candidate_hard_gate": "accept",
+        "event": "invoice 8: settle remainder",
+        "interval_hours": 5,
+        "pace_ablated": "accept",
+        "time_hours": 46
+      }
+    ],
+    "minimum_interval_hours": 0,
+    "paced_verdict_in_source_spec": "unknown",
+    "same_logical_times_across_encodings": true
+  },
+  "qualification": "A chosen hard gate applied to authored attempts; not a gen-spec rule, not an accepted-event schedule or native legality verdict."
+}

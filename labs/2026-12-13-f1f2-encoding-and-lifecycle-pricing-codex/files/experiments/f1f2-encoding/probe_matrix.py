@@ -71,6 +71,11 @@ KEYS = {name: 30 + i for i, name in enumerate((
     'charge','balance','withdrawal','grant_live','boundary_authority',
     'member_authority'))}
 SYMBOLS = {'sample': 1, 'reported': 2, 'holding': 3}
+BOOLEAN_KEYS = {'promoted', 'parent_closed', 'child_closed_by_force',
+                'retry_id_seen', 'would_apply_again', 'rivals', 'has_supremum',
+                'collapse', 'suspended', 'grant_live', 'boundary_authority',
+                'member_authority'}
+SYMBOL_KEYS = {'phase', 'source', 'mode'}
 
 
 def encoded_value(value):
@@ -82,6 +87,25 @@ def encoded_value(value):
     return SYMBOLS[value]
 
 
+def decoded_state(entry):
+    reverse_keys = {v: k for k, v in KEYS.items()}
+    reverse_symbols = {v: k for k, v in SYMBOLS.items()}
+    state = {}
+    for tag, value in entry.fields:
+        if tag == 29:  # per-probe label, not part of the pre-state
+            continue
+        key = reverse_keys[tag]
+        if key in BOOLEAN_KEYS:
+            if value not in (0, 1):
+                raise ValueError('non-boolean')
+            state[key] = bool(value)
+        elif key in SYMBOL_KEYS:
+            state[key] = reverse_symbols[value]
+        else:
+            state[key] = value // 2 if value % 2 == 0 else -(value // 2) - 1
+    return state
+
+
 def input_entry(index, kind, state):
     ops = {'horizon':'resume','sample_reserve':'sample','reported_move':'transfer',
            'grant_attenuation':'grant','forced_close':'finish','retry':'transfer',
@@ -89,8 +113,8 @@ def input_entry(index, kind, state):
            'condition':'transfer','in_c':'admit'}
     # Snapshot fields are carried explicitly in this conservative experiment;
     # whether a real wire would carry or derive them is a separate question.
-    fields = ((29, index),) + tuple((KEYS[k], encoded_value(v))
-                                  for k, v in sorted(state.items()))
+    fields = ((29, index),) + tuple(sorted((KEYS[k], encoded_value(v))
+                                           for k, v in state.items()))
     return Entry(ops[kind], (1, 2), fields=fields)
 
 
@@ -116,8 +140,15 @@ def main():
             # together; the attempt is not claimed to alter the legal state.
             entries = scenario_entries(form, scenario) + [attempted]
             costs = price(entries)
+            recovered = decode(bytes.fromhex(costs['hex'][-1]))
+            recovered_state = decoded_state(recovered)
+            assert recovered_state == state
+            decoded_verdict = verdict(kind, recovered_state)
+            assert decoded_verdict == centre
             encoded[form] = {'entries':costs['entries'], 'bytes':costs['bytes'],
-                             'attempt_hex':costs['hex'][-1]}
+                             'attempt_hex':costs['hex'][-1],
+                             'decoded_enforced_verdict':decoded_verdict,
+                             'decoded_horizon_passive_verdict':verdict(kind, recovered_state, horizon=False)}
         result.append({'scenario':scenario,'probe':label,'guard':kind,
                        'prestate':state,'centre':centre,
                        'alpha_enforced':enforced,'alpha_passive':passive,

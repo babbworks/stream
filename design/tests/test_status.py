@@ -41,6 +41,31 @@ class StatusTests(WorkingCase):
         self.assertEqual(self.status("deferred", "peers8862")[0], 0)
         self.assertEqual(self.status("open", "claude")[0], 1, "reopening the owner's decision")
 
+    def crlf(self, name):
+        path = self.clone / "labs" / name
+        raw = path.read_bytes()
+        path.write_bytes(raw.replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+        return path.read_bytes()
+
+    def test_a_crlf_register_stays_crlf_and_only_new_rows_change(self):
+        """Regression: status and index rewrote every line of a CRLF table with LF endings (repeated in two labs)."""
+        self.assertEqual(self.run_tool("lab", "index")[0], 0)      # the generated tables exist before they are converted
+        before = {name: self.crlf(name) for name in ("status.csv", "labs.csv", "engagements.csv")}
+        self.assertEqual(self.status("deferred", "peers8862", "--learned", "later")[0], 0)
+        self.assertEqual(self.run_tool("lab", "index")[0], 0)
+        for name, old in before.items():
+            new = (self.clone / "labs" / name).read_bytes()
+            self.assertEqual(new.count(b"\n"), new.count(b"\r\n"), f"{name} has a bare LF line")
+        status = (self.clone / "labs/status.csv").read_bytes()
+        self.assertTrue(status.startswith(before["status.csv"]), "earlier status rows must not change")
+        self.assertEqual(status.count(b"\n") - before["status.csv"].count(b"\n"), 1)
+
+    def test_an_lf_register_stays_lf(self):
+        self.assertEqual(self.status("deferred", "peers8862")[0], 0)
+        self.assertEqual(self.run_tool("lab", "index")[0], 0)
+        for name in ("status.csv", "labs.csv", "engagements.csv"):
+            self.assertNotIn(b"\r", (self.clone / "labs" / name).read_bytes(), name)
+
     def test_unknown_status_author_or_lab_is_refused(self):
         self.assertEqual(self.status("paused", "peers8862")[0], 2)
         self.assertEqual(self.status("open", "nobody")[0], 1)

@@ -1,0 +1,13 @@
+{
+  "pricing.py": "passed; detailed output available by running file directly",
+  "corpus.py": "passed; detailed output available by running file directly",
+  "probes.py": "passed; detailed output available by running file directly",
+  "probe_matrix.py": "passed; detailed output available by running file directly",
+  "replay.py": "passed; detailed output available by running file directly",
+  "lifecycle.py": "passed; detailed output available by running file directly",
+  "consent.py": "passed; detailed output available by running file directly",
+  "attacks.py": "passed; detailed output available by running file directly",
+  "ablation.py": "passed; detailed output available by running file directly",
+  "native_c.py": "passed; detailed output available by running file directly",
+  "cost_components.py": "passed; detailed output available by running file directly"
+}

@@ -1,0 +1,2310 @@
+{
+ "earn-its-bit": {
+  "S witness (two acts)": {
+   "S=0, a thing (a record)": {
+    "first placement": "accepted",
+    "second placement, another boundary": "accepted"
+   },
+   "S=1, an item (a resource)": {
+    "first placement": "accepted",
+    "second placement, another boundary": "refused 702"
+   }
+  },
+  "axis earn at the act": {
+   "D": {
+    "act-level verdicts differ": 12,
+    "agree": 4,
+    "comparable": 16,
+    "not comparable": 16,
+    "twin pairs": 32
+   },
+   "F": {
+    "act-level verdicts differ": 4,
+    "agree": 20,
+    "comparable": 24,
+    "not comparable": 8,
+    "twin pairs": 32
+   },
+   "M": {
+    "act-level verdicts differ": 6,
+    "agree": 10,
+    "comparable": 16,
+    "not comparable": 16,
+    "twin pairs": 32
+   },
+   "R0": {
+    "act-level verdicts differ": 8,
+    "agree": 16,
+    "comparable": 24,
+    "not comparable": 8,
+    "twin pairs": 32
+   },
+   "R1": {
+    "act-level verdicts differ": 10,
+    "agree": 14,
+    "comparable": 24,
+    "not comparable": 8,
+    "twin pairs": 32
+   },
+   "S": {
+    "act-level verdicts differ": 0,
+    "agree": 24,
+    "comparable": 24,
+    "not comparable": 8,
+    "twin pairs": 32
+   }
+  },
+  "dead positions": {
+   "(M, D) of the pairs refused in both twins, measured": [
+    [
+     1,
+     1
+    ]
+   ],
+   "(M, D) with no admitted event, from the phase laws": [
+    [
+     1,
+     1
+    ]
+   ],
+   "pairs measured dead but not predicted": 0,
+   "pairs predicted dead": 16,
+   "pairs predicted dead and measured dead": 16,
+   "positions of the 128 that no accepted entry can occupy (predicted = measured)": 32
+  },
+  "rows": [
+   {
+    "D": 0,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 0,
+    "c_O0": 0,
+    "c_O1": 8,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "in",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "no authority over the subject",
+    "S": 0,
+    "c_O0": 1,
+    "c_O1": 9,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "in",
+    "source": "slice 2"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 0,
+    "c_O0": 16,
+    "c_O1": 24,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "in",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 0,
+    "c_O0": 17,
+    "c_O1": 25,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "in",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 1,
+    "c_O0": 32,
+    "c_O1": 40,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "in",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "no authority over the subject",
+    "S": 1,
+    "c_O0": 33,
+    "c_O1": 41,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "in",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 1,
+    "c_O0": 48,
+    "c_O1": 56,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "in",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 1,
+    "c_O0": 49,
+    "c_O1": 57,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "in",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 0,
+    "c_O0": 64,
+    "c_O1": 72,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "in",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "no authority over the subject",
+    "S": 0,
+    "c_O0": 65,
+    "c_O1": 73,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "in",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 0,
+    "c_O0": 80,
+    "c_O1": 88,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "in",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 0,
+    "c_O0": 81,
+    "c_O1": 89,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "in",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 1,
+    "c_O0": 96,
+    "c_O1": 104,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "in",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "no authority over the subject",
+    "S": 1,
+    "c_O0": 97,
+    "c_O1": 105,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "in",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 1,
+    "c_O0": 112,
+    "c_O1": 120,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "in",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 1,
+    "c_O0": 113,
+    "c_O1": 121,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "in",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 0,
+    "c_O0": 2,
+    "c_O1": 10,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "is",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "no authority over the subject",
+    "S": 0,
+    "c_O0": 3,
+    "c_O1": 11,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "is",
+    "source": "slice 2"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 0,
+    "c_O0": 18,
+    "c_O1": 26,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "is",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 0,
+    "c_O0": 19,
+    "c_O1": 27,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "is",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 1,
+    "c_O0": 34,
+    "c_O1": 42,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "is",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "no authority over the subject",
+    "S": 1,
+    "c_O0": 35,
+    "c_O1": 43,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "is",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 1,
+    "c_O0": 50,
+    "c_O1": 58,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "is",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 1,
+    "c_O0": 51,
+    "c_O1": 59,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "is",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 0,
+    "c_O0": 66,
+    "c_O1": 74,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "is",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 0,
+    "c_O0": 67,
+    "c_O1": 75,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "is",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 0,
+    "c_O0": 82,
+    "c_O1": 90,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "is",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 0,
+    "c_O0": 83,
+    "c_O1": 91,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "is",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 1,
+    "c_O0": 98,
+    "c_O1": 106,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "is",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 1,
+    "c_O0": 99,
+    "c_O1": 107,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "is",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": null,
+    "O0_own_why": "slice-1 runner reports the kernel verdict only",
+    "O1_grant": "accepted",
+    "O1_grant_legal": null,
+    "O1_grant_why": "slice-1 runner reports the kernel verdict only",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": null,
+    "O1_no_grant_why": "slice-1 runner reports the kernel verdict only",
+    "S": 1,
+    "c_O0": 114,
+    "c_O1": 122,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "is",
+    "source": "slice 1"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 1,
+    "c_O0": 115,
+    "c_O1": 123,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "is",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 0,
+    "c_O0": 4,
+    "c_O1": 12,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "may",
+    "source": "slice 2"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "refused 705",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "only the granter, the owner or a root may revoke",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "only the granter, the owner or a root may revoke",
+    "S": 0,
+    "c_O0": 5,
+    "c_O1": 13,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "may",
+    "source": "slice 2"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 0,
+    "c_O0": 20,
+    "c_O1": 28,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "may",
+    "source": "slice 2"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 0,
+    "c_O0": 21,
+    "c_O1": 29,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "may",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 1,
+    "c_O0": 36,
+    "c_O1": 44,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "may",
+    "source": "this lab"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "refused 705",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "only the granter, the owner or a root may revoke",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "only the granter, the owner or a root may revoke",
+    "S": 1,
+    "c_O0": 37,
+    "c_O1": 45,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "may",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 1,
+    "c_O0": 52,
+    "c_O1": 60,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "may",
+    "source": "this lab"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 1,
+    "c_O0": 53,
+    "c_O1": 61,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "may",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 0,
+    "c_O0": 68,
+    "c_O1": 76,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "may",
+    "source": "slice 2"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "refused 705",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "only the granter, the owner or a root may revoke",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "only the granter, the owner or a root may revoke",
+    "S": 0,
+    "c_O0": 69,
+    "c_O1": 77,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "may",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 0,
+    "c_O0": 84,
+    "c_O1": 92,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "may",
+    "source": "slice 2"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 0,
+    "c_O0": 85,
+    "c_O1": 93,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "may",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 1,
+    "c_O0": 100,
+    "c_O1": 108,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "may",
+    "source": "this lab"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "refused 705",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "only the granter, the owner or a root may revoke",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "only the granter, the owner or a root may revoke",
+    "S": 1,
+    "c_O0": 101,
+    "c_O1": 109,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "may",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 1,
+    "c_O0": 116,
+    "c_O1": 124,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "may",
+    "source": "this lab"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 1,
+    "c_O0": 117,
+    "c_O1": 125,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "may",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "no authority over the subject",
+    "S": 0,
+    "c_O0": 6,
+    "c_O1": 14,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "to",
+    "source": "slice 2"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "refused 705",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "reversing takes from a book that needs its owner's authority",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "reversing takes from a book that needs its owner's authority",
+    "S": 0,
+    "c_O0": 7,
+    "c_O1": 15,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "to",
+    "source": "slice 2"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 0,
+    "c_O0": 22,
+    "c_O1": 30,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "to",
+    "source": "slice 2"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 0,
+    "c_O0": 23,
+    "c_O1": 31,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "to",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "no authority over the subject",
+    "S": 1,
+    "c_O0": 38,
+    "c_O1": 46,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "to",
+    "source": "this lab"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "refused 705",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "reversing takes from a book that needs its owner's authority",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "reversing takes from a book that needs its owner's authority",
+    "S": 1,
+    "c_O0": 39,
+    "c_O1": 47,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "to",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 0,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 1,
+    "c_O0": 54,
+    "c_O1": 62,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "to",
+    "source": "this lab"
+   },
+   {
+    "D": 1,
+    "F": 0,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 1,
+    "c_O0": 55,
+    "c_O1": 63,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "to",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "no authority over the subject",
+    "S": 0,
+    "c_O0": 70,
+    "c_O1": 78,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "to",
+    "source": "slice 2"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "refused 705",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "reversing takes from a book that needs its owner's authority",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "reversing takes from a book that needs its owner's authority",
+    "S": 0,
+    "c_O0": 71,
+    "c_O1": 79,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "to",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 0,
+    "c_O0": 86,
+    "c_O1": 94,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "to",
+    "source": "slice 2"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 0,
+    "c_O0": 87,
+    "c_O1": 95,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "to",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "no authority over the subject",
+    "S": 1,
+    "c_O0": 102,
+    "c_O1": 110,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "to",
+    "source": "this lab"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 0,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "refused 705",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "reversing takes from a book that needs its owner's authority",
+    "O1_no_grant": "refused 705",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "reversing takes from a book that needs its owner's authority",
+    "S": 1,
+    "c_O0": 103,
+    "c_O1": 111,
+    "classification": "earned at the act (twins differ without a grant)",
+    "relation": "to",
+    "source": "this lab"
+   },
+   {
+    "D": 0,
+    "F": 1,
+    "M": 1,
+    "O0_own": "accepted",
+    "O0_own_legal": "legal",
+    "O0_own_why": "",
+    "O1_grant": "accepted",
+    "O1_grant_legal": "legal",
+    "O1_grant_why": "",
+    "O1_no_grant": "accepted",
+    "O1_no_grant_legal": "legal",
+    "O1_no_grant_why": "",
+    "S": 1,
+    "c_O0": 118,
+    "c_O1": 126,
+    "classification": "no consequence at the act (twins agree)",
+    "relation": "to",
+    "source": "this lab"
+   },
+   {
+    "D": 1,
+    "F": 1,
+    "M": 1,
+    "O0_own": "refused 602",
+    "O0_own_legal": "illegal",
+    "O0_own_why": "the cited entry is not live, or is already undone",
+    "O1_grant": "refused 602",
+    "O1_grant_legal": "illegal",
+    "O1_grant_why": "the cited entry is not live, or is already undone",
+    "O1_no_grant": "refused 602",
+    "O1_no_grant_legal": "illegal",
+    "O1_no_grant_why": "the cited entry is not live, or is already undone",
+    "S": 1,
+    "c_O0": 119,
+    "c_O1": 127,
+    "classification": "no valid comparison: both twins refused (refused 602); the position is not a legal act here",
+    "relation": "to",
+    "source": "this lab"
+   }
+  ],
+  "summary": {
+   "earned at the act": 20,
+   "no consequence at the act": 28,
+   "no valid comparison": 16
+  }
+ },
+ "generator": {
+  "against seed A1": {
+   "continuation count": [
+    768,
+    768
+   ],
+   "continuations equal (as set of pairs)": true,
+   "monoid elements equal (as set of maps)": true,
+   "monoid size": [
+    8,
+    8
+   ],
+   "positions equal": true,
+   "roots equal": true,
+   "stem count and size": [
+    16,
+    8
+   ],
+   "stems equal (as partition)": true
+  },
+  "axis order invariance": {
+   "orders tested": 720,
+   "orders whose content differs": []
+  },
+  "continuations": 768,
+  "continuations and dead positions": {
+   "between positions that can be acts": 448,
+   "continuations": 768,
+   "dead positions (M=1, D=1)": 32,
+   "from a live position to a dead one": 64,
+   "touching a dead position": 320
+  },
+  "generators chosen by the laws": [
+   [
+    "M",
+    "clear"
+   ],
+   [
+    "O",
+    "toggle"
+   ],
+   [
+    "D",
+    "toggle"
+   ]
+  ],
+  "ledger": {
+   "A1 stipulations": 9,
+   "gen-2 stipulations in all": 7,
+   "kept (machine, carrier reading, axis list and roles)": 3,
+   "label only (shown by exhaustive relabelling)": 2,
+   "not needed by this generator": 3,
+   "replaced by stated laws (needed ones; LM6 is implied by LM3 and LM4)": 4,
+   "rows": [
+    [
+     "ST01",
+     "machine",
+     "representation, equality, iteration, integers",
+     "kept",
+     "needed by any executable construction"
+    ],
+    [
+     "ST02",
+     "machine",
+     "SHA-256 for the seal",
+     "not needed",
+     "gen-2 builds no seal; the seal belongs to A1's canonical bytes"
+    ],
+    [
+     "ST03",
+     "reading",
+     "the two states read as 0 and 1",
+     "kept",
+     "the carrier"
+    ],
+    [
+     "ST04",
+     "reading",
+     "each later axis is a further two-state distinction (and the list F S M O R D with roles)",
+     "kept, named",
+     "the axis list and roles are the one stipulation that cannot be derived; earn-its-bit (README) is the evidence for it"
+    ],
+    [
+     "ST05",
+     "order",
+     "axis order F S M O R D",
+     "label only",
+     "all 720 orders give identical label-free content (axis_order_invariance)"
+    ],
+    [
+     "ST06",
+     "bridge",
+     "relation order by (crossed q, d)",
+     "label only",
+     "relation positions are the 4 pairs (d, q); only the integer R depends on the order"
+    ],
+    [
+     "ST07",
+     "choice",
+     "generators toggle D, toggle O, clear M",
+     "replaced by laws",
+     "LM1, LM3, LM4, LM5 select it uniquely; LM6 is implied (necessity table)"
+    ],
+    [
+     "ST08",
+     "format",
+     "canonical byte layout",
+     "not needed",
+     "gen-2 compares content as sets, not bytes"
+    ],
+    [
+     "ST09",
+     "reading",
+     "direction defined only where a change happened (table 7)",
+     "not needed",
+     "table 7 feeds no position, move, monoid, continuation or stem"
+    ]
+   ]
+  },
+  "monoid elements": 8,
+  "necessity of each law": [
+   {
+    "chosen set among them": true,
+    "laws active": "all five",
+    "sets": 1,
+    "sizes of surviving sets": [
+     3
+    ]
+   },
+   {
+    "chosen set among them": false,
+    "laws active": "all but LM1",
+    "sets": 1,
+    "sizes of surviving sets": [
+     7
+    ]
+   },
+   {
+    "chosen set among them": true,
+    "laws active": "all but LM3",
+    "sets": 3,
+    "sizes of surviving sets": [
+     3
+    ]
+   },
+   {
+    "chosen set among them": true,
+    "laws active": "all but LM4",
+    "sets": 9,
+    "sizes of surviving sets": [
+     3
+    ]
+   },
+   {
+    "chosen set among them": true,
+    "laws active": "all but LM5",
+    "sets": 7,
+    "sizes of surviving sets": [
+     1,
+     2,
+     3
+    ]
+   },
+   {
+    "chosen set among them": true,
+    "laws active": "all but LM6",
+    "sets": 1,
+    "sizes of surviving sets": [
+     3
+    ]
+   }
+  ],
+  "positions": 128,
+  "root sizes": [
+   16
+  ],
+  "roots": 8,
+  "stem size": [
+   8
+  ],
+  "stems": 16
+ },
+ "phase against Legal() and v0.1c": {
+  "declared breaks (bucket) in the probes": 822,
+  "declared breaks by rule": {
+   "8.1": 64,
+   "8.3-r1": 28,
+   "8.3-r2": 64,
+   "8.3-r3": 94,
+   "8.3-r4": 304,
+   "8.3-r5": 48,
+   "8.3-r6": 192,
+   "8.3-r7": 28
+  },
+  "declared breaks by rule and pairing": {
+   "8.1": {
+    "N.rt": 64
+   },
+   "8.3-r1": {
+    "no phase step.8.3-r1": 28
+   },
+   "8.3-r2": {
+    "PB.st": 64
+   },
+   "8.3-r3": {
+    "coordinates.8.3-r3": 94
+   },
+   "8.3-r4": {
+    "coordinates.8.3-r4": 304
+   },
+   "8.3-r5": {
+    "T.s": 48
+   },
+   "8.3-r6": {
+    "coordinates.8.3-r6": 192
+   },
+   "8.3-r7": {
+    "coordinates.8.3-r7": 28
+   }
+  },
+  "pairings (state, event) it leaves undefined": 59,
+  "pairings (state, event) the derived relation defines": 21,
+  "probe candidates": 3192,
+  "sample counterexamples by changed state, Legal() verdict and rule": [
+   {
+    "Legal()": "illegal",
+    "changed": [
+     "items closed (state not live)"
+    ],
+    "entries": 110,
+    "has retire link": false,
+    "is a move record": false,
+    "rule": "8.3-r3"
+   },
+   {
+    "Legal()": "illegal",
+    "changed": [
+     "items closed (state not live)"
+    ],
+    "entries": 52,
+    "has retire link": true,
+    "is a move record": false,
+    "rule": "8.3-r6"
+   },
+   {
+    "Legal()": "legal",
+    "changed": [
+     "items closed (state not live)"
+    ],
+    "entries": 49,
+    "has retire link": false,
+    "is a move record": false,
+    "rule": null
+   },
+   {
+    "Legal()": null,
+    "changed": [
+     "items closed (state not live)"
+    ],
+    "entries": 30,
+    "has retire link": false,
+    "is a move record": true,
+    "rule": null
+   },
+   {
+    "Legal()": "illegal",
+    "changed": [
+     "items closed (state not live)",
+     "reserved amount"
+    ],
+    "entries": 12,
+    "has retire link": true,
+    "is a move record": false,
+    "rule": "8.3-r6"
+   },
+   {
+    "Legal()": "legal",
+    "changed": [
+     "grant uses remaining"
+    ],
+    "entries": 1,
+    "has retire link": false,
+    "is a move record": false,
+    "rule": null
+   }
+  ],
+  "sample entries accepted by v0.1c (all sets)": 442,
+  "sample entries accepted by v0.1c that changed effect state (history excluded)": 254,
+  "sample on a terminal item (alpha 8.3 rule 5), probe buckets": {
+   "as in the earlier labs": {
+    "declared break": 822,
+    "declared relaxation": 60,
+    "not modelled": 208,
+    "same": 1984,
+    "same verdict, other clause": 118
+   },
+   "corrected": {
+    "declared break": 774,
+    "declared relaxation": 60,
+    "not modelled": 208,
+    "same": 2000,
+    "same verdict, other clause": 118,
+    "undeclared divergence": 32
+   }
+  },
+  "table": [
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 80,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 4,
+    "defined": true,
+    "pairing": "B.e0"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 48,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 4,
+    "defined": true,
+    "pairing": "B.s"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 64,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "E.e0"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 32,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "E.e1"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 16,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": true,
+    "pairing": "E.s"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 32,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "E.st"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 64,
+    "Legal() legal, v0.1c refuses (a relaxation)": 4,
+    "Legal() unmodelled": 0,
+    "defined": true,
+    "pairing": "E.un"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 16,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": true,
+    "pairing": "N.b0"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 16,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": true,
+    "pairing": "N.b1"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 16,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": true,
+    "pairing": "N.i0"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 16,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": true,
+    "pairing": "N.i1"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 64,
+    "Legal() illegal, v0.1c refuses": 32,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "N.rt"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 32,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": true,
+    "pairing": "N.s"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 32,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "P.e0"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 32,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "P.e1"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 32,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": true,
+    "pairing": "P.s"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 92,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 4,
+    "defined": true,
+    "pairing": "P.st"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 32,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "P.un"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 32,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "PB.e0"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 4,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 60,
+    "Legal() unmodelled": 0,
+    "defined": true,
+    "pairing": "PB.e1"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 64,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": true,
+    "pairing": "PB.s"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 64,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "PB.st"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 64,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "PB.un"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 80,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "T.e0"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 48,
+    "Legal() illegal, v0.1c refuses": 32,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "T.s"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 64,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "T.st"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 32,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "T.un"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 96,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "coordinates.8.1"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 94,
+    "Legal() illegal, v0.1c refuses": 182,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "coordinates.8.3-r3"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 304,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "coordinates.8.3-r4"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 192,
+    "Legal() illegal, v0.1c refuses": 96,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "coordinates.8.3-r6"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 28,
+    "Legal() illegal, v0.1c refuses": 68,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "coordinates.8.3-r7"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 600,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 144,
+    "defined": false,
+    "pairing": "no phase step.-"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 28,
+    "Legal() illegal, v0.1c refuses": 0,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 0,
+    "defined": false,
+    "pairing": "no phase step.8.3-r1"
+   },
+   {
+    "Legal() illegal, v0.1c accepts (a break)": 0,
+    "Legal() illegal, v0.1c refuses": 4,
+    "Legal() legal, v0.1c accepts": 0,
+    "Legal() legal, v0.1c refuses (a relaxation)": 0,
+    "Legal() unmodelled": 48,
+    "defined": false,
+    "pairing": "not traced.-"
+   }
+  ],
+  "undefined pairings never probed": 49,
+  "undefined pairings probed at least once": 10
+ },
+ "phase laws": {
+  "category: longest path found": 3,
+  "category: objects": 8,
+  "category: pairs of objects with an arrow": 29,
+  "category: pairs with two arrows of different effect (non-thin)": {},
+  "composition: ordered event pairs": 100,
+  "composition: pairs defined on at least one state": 30,
+  "composition: pairs with an empty composite (no state admits both in order)": 70,
+  "coordinate combinations no law admits (of 48)": [
+   [
+    "begin",
+    0,
+    0,
+    "cites"
+   ],
+   [
+    "begin",
+    0,
+    0,
+    "retire"
+   ],
+   [
+    "begin",
+    0,
+    1,
+    "cites"
+   ],
+   [
+    "begin",
+    0,
+    1,
+    "fresh"
+   ],
+   [
+    "begin",
+    0,
+    1,
+    "retire"
+   ],
+   [
+    "begin",
+    1,
+    0,
+    "cites"
+   ],
+   [
+    "begin",
+    1,
+    0,
+    "retire"
+   ],
+   [
+    "begin",
+    1,
+    1,
+    "cites"
+   ],
+   [
+    "begin",
+    1,
+    1,
+    "fresh"
+   ],
+   [
+    "begin",
+    1,
+    1,
+    "retire"
+   ],
+   [
+    "end",
+    0,
+    0,
+    "fresh"
+   ],
+   [
+    "end",
+    0,
+    0,
+    "retire"
+   ],
+   [
+    "end",
+    0,
+    1,
+    "cites"
+   ],
+   [
+    "end",
+    0,
+    1,
+    "fresh"
+   ],
+   [
+    "end",
+    0,
+    1,
+    "retire"
+   ],
+   [
+    "end",
+    1,
+    0,
+    "fresh"
+   ],
+   [
+    "end",
+    1,
+    0,
+    "retire"
+   ],
+   [
+    "end",
+    1,
+    1,
+    "cites"
+   ],
+   [
+    "end",
+    1,
+    1,
+    "fresh"
+   ],
+   [
+    "end",
+    1,
+    1,
+    "retire"
+   ],
+   [
+    "instant",
+    0,
+    1,
+    "fresh"
+   ],
+   [
+    "instant",
+    0,
+    1,
+    "retire"
+   ],
+   [
+    "instant",
+    1,
+    0,
+    "cites"
+   ],
+   [
+    "instant",
+    1,
+    0,
+    "retire"
+   ],
+   [
+    "instant",
+    1,
+    1,
+    "cites"
+   ],
+   [
+    "instant",
+    1,
+    1,
+    "fresh"
+   ],
+   [
+    "instant",
+    1,
+    1,
+    "retire"
+   ],
+   [
+    "sample",
+    0,
+    0,
+    "retire"
+   ],
+   [
+    "sample",
+    0,
+    1,
+    "cites"
+   ],
+   [
+    "sample",
+    0,
+    1,
+    "fresh"
+   ],
+   [
+    "sample",
+    0,
+    1,
+    "retire"
+   ],
+   [
+    "sample",
+    1,
+    0,
+    "cites"
+   ],
+   [
+    "sample",
+    1,
+    0,
+    "fresh"
+   ],
+   [
+    "sample",
+    1,
+    0,
+    "retire"
+   ],
+   [
+    "sample",
+    1,
+    1,
+    "cites"
+   ],
+   [
+    "sample",
+    1,
+    1,
+    "fresh"
+   ],
+   [
+    "sample",
+    1,
+    1,
+    "retire"
+   ]
+  ],
+  "events": [
+   "b0",
+   "b1",
+   "e0",
+   "e1",
+   "i0",
+   "i1",
+   "rt",
+   "s",
+   "st",
+   "un"
+  ],
+  "sample identity": {
+   "e;s equals e for all ten events": true,
+   "s;e equals e for all ten events (e = s included)": true,
+   "sample is defined on every state and is the identity there, effect 0": true
+  },
+  "stage-1 comparison": {
+   "derived minus typed": [],
+   "equal": true,
+   "sample fresh rows": 8,
+   "state names match": true,
+   "states derived": 8,
+   "states in stage 1": 8,
+   "transitions derived (coordinate rows, sample twice)": 29,
+   "typed (same counting)": 29,
+   "typed minus derived": []
+  }
+ },
+ "settling against the draft table": {
+  "continuations differ": [],
+  "coordinates differ": [],
+  "exactly equal": true,
+  "rows": 128,
+  "stem name per generator stem": {
+   "0,1,8...": [
+    "ENCLOSURE"
+   ],
+   "100,101,108...": [
+    "ACCESS"
+   ],
+   "102,103,110...": [
+    "MOVEMENT"
+   ],
+   "2,3,10...": [
+    "CLAIM"
+   ],
+   "32,33,40...": [
+    "OPERATION"
+   ],
+   "34,35,42...": [
+    "SETTING"
+   ],
+   "36,37,44...": [
+    "CLEARANCE"
+   ],
+   "38,39,46...": [
+    "SUPPLY"
+   ],
+   "4,5,12...": [
+    "PERMISSION"
+   ],
+   "6,7,14...": [
+    "POSTING"
+   ],
+   "64,65,72...": [
+    "ENROLMENT"
+   ],
+   "66,67,74...": [
+    "NOTATION"
+   ],
+   "68,69,76...": [
+    "SHARING"
+   ],
+   "70,71,78...": [
+    "MESSAGE"
+   ],
+   "96,97,104...": [
+    "PRESENCE"
+   ],
+   "98,99,106...": [
+    "PROGRESS"
+   ]
+  },
+  "stem names in draft": 16,
+  "stems equal (as partition)": true,
+  "stems only in draft": [],
+  "stems only in generator": [],
+  "unreadable": []
+ }
+}

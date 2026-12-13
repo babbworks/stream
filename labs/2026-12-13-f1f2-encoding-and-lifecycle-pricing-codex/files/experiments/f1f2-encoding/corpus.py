@@ -10,7 +10,7 @@ from pricing import Entry, opening, price
 
 
 def event(name, op, board, subject, *, actor=1, delta=1, phase=3, amount=None,
-          frame=0, source_board=None, object_id=None, kind_id=None):
+          frame=0, source_board=None, object_id=None, kind_id=None, scope=None):
     # Model fields: subject identity and phase. Real content and dictionary
     # distribution are outside this candidate layout.
     fields = ((20, subject), (21, phase))
@@ -20,6 +20,10 @@ def event(name, op, board, subject, *, actor=1, delta=1, phase=3, amount=None,
         raise ValueError('object and kind must be supplied together')
     if object_id is not None:
         fields += ((23, object_id), (24, kind_id))
+    if scope is not None:
+        # Child and parent scope are small model ordinals; they are not a
+        # complete authority manifest or proof of set containment.
+        fields += ((35, scope[0]), (36, scope[1]))
     if source_board is not None:
         # Explicit source board path: depth and each (birth, fact, ordinal)
         # component. Tags make this an experimental upper-cost proxy.
@@ -31,7 +35,7 @@ def event(name, op, board, subject, *, actor=1, delta=1, phase=3, amount=None,
 
 def manufacture():
     b = (1, 2)
-    out = [event('grant operator', 'grant', b, 1),
+    out = [event('grant operator', 'grant', b, 1, scope=(1, 1)),
            event('reserve stock', 'reserve', b, 1, amount=8)]
     for batch in range(1, 9):
         out.extend(event(f'batch {batch}: {name}', op, b, batch, phase=phase,
@@ -52,7 +56,7 @@ def manufacture():
 
 def research():
     a, b, review, publish = (1, 2), (1, 3), (1, 4), (1, 5)
-    out = [event('grant executor manifest', 'grant', a, 1)]
+    out = [event('grant executor manifest', 'grant', a, 1, scope=(1, 1))]
     for source in range(1, 9):
         board = (1, 2, 6) if source % 2 else (1, 3, 7)
         out += [event(f'source {source}: observe reported', 'observe', board, source, frame=1, object_id=2, kind_id=2),
@@ -70,7 +74,7 @@ def research():
 
 def settlement():
     escrow, left, right = (1, 2), (1, 3), (1, 4)
-    out = [event('grant release condition', 'grant', escrow, 1),
+    out = [event('grant release condition', 'grant', escrow, 1, scope=(1, 1)),
            event('record counterparty contact', 'contact', right, 1)]
     for invoice in range(1, 9):
         out += [event(f'invoice {invoice}: place escrow', 'transfer', escrow, invoice, amount=2),

@@ -1,0 +1,129 @@
+{
+  "id": "2026-12-13-laws-first-generator-gen-2-positions-stems-continuations-and-the-phase-category-from-stated-laws-earn-its-bit-per-axis-claude",
+  "title": "Laws-first generator gen-2: positions, stems, continuations and the phase category from stated laws; earn-its-bit per axis",
+  "question": "From stated laws, with no verb-table lookup, can an executable construction derive the 128 positions, stems, continuations and the phase partial monoid and category; how many stipulations remain and what is derived versus assumed; does each axis earn its bit (including the remaining O pairs and the stored F check); and does the generator output equal the draft table's coordinates, stems and continuations exactly? Nothing adopted.",
+  "author": "claude",
+  "created": "2026-12-13",
+  "kind": "changes",
+  "base": {
+    "commit": "66d017970b689f8ed24d260901bcd04cf42f90f6",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:experiments/generator-phase/classify_corpora.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/declared_breaks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/earn_slice2.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/fbit_attacks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/fbit_classify.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/generator-phase-results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/in_matrix.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/monotone_probe.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/phase-composition.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/report.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/test_generator_phase.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/variant_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/generator-phase/gen2.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/generator-phase/phase_laws.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/generator-phase/phase_vs_legal.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/generator-phase/earn_o64.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/generator-phase/settle_vs_draft.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/generator-phase/legal_core.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/generator-phase/classify_probes.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/generator-phase/test_generator_phase.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:kernel/v0.1c2/seed/a1/seed.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/verb-table/verb-table-draft.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1d-alpha.md",
+      "how": "uses"
+    }
+  ]
+}
