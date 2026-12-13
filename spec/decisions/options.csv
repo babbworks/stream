@@ -192,3 +192,6 @@ d-093,b,2026-12-08,proposed,possible,"Yes, by mu, with a rule for the later entr
 d-110,a,2026-12-13,set-aside,supported,Boundary only authority,PR #107 matrix,A accepts foreign member into own boundary; member owner no veto.
 d-110,b,2026-12-13,set-aside,supported,Member only authority,PR #107 matrix,B accepts own member into foreign boundary; boundary owner no veto; 8 tighter 8 looser vs v0.1c.
 d-110,c,2026-12-13,selected,established,Both boundary and member authority,PR #107 matrix; FND-114,C refuses both attacks, never looser, no extra kernel check; author cost 12 grants vs 6 across 9 owner pairs.
+d-111,a,2026-12-13,selected,established,stored+checked,PR114,kept
+d-111,b,2026-12-13,set-aside,established,derived from stratum,PR114,accepts src-loss attack
+d-111,c,2026-12-13,set-aside,established,dropped,PR114,same attack zero saving
