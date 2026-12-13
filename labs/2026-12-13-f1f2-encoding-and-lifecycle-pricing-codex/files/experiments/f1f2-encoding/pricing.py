@@ -142,11 +142,20 @@ def lifecycle(form: str) -> dict[str, list[Entry]]:
         'cross_owner_manual': [Entry('consent_request', root, 1, fields=((14, 2),)),
             Entry('grant', root, 2, fields=((15, 1),)),
             Entry('admit', child, 1, fields=((16, 2), (17, 1)))],
+        'cross_owner_both_manual': [Entry('consent_request', root, 3, fields=((14, 1),)),
+            Entry('consent_request', root, 3, fields=((14, 2),)),
+            Entry('grant', root, 1, fields=((15, 3),)),
+            Entry('grant', root, 2, fields=((15, 3),)),
+            Entry('admit', child, 3, fields=((16, 2), (17, 1)))],
         # New auto-accept grant is an unadopted proposal; no assumption about
         # whether an additional acceptance entry is required is hidden.
         'cross_owner_auto_once_explicit_receipt': [Entry('auto_grant', root, 2,
             fields=((15, 1), (18, 1))), Entry('consent_request', root, 1,
             fields=((14, 2),)), Entry('auto_accept', root, 2, fields=((19, 1),)),
+            Entry('admit', child, 1, fields=((16, 2), (17, 1)))],
+        'cross_owner_auto_existing_explicit_receipt': [
+            Entry('consent_request', root, 1, fields=((14, 2),)),
+            Entry('auto_accept', root, 2, fields=((19, 1),)),
             Entry('admit', child, 1, fields=((16, 2), (17, 1)))],
         'cross_owner_existing_standing_grant': [Entry('admit', child, 1,
             fields=((16, 2), (17, 1)))],

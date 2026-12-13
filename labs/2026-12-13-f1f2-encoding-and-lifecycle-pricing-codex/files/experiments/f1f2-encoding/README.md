@@ -6,6 +6,8 @@ The source corpus gives scenario outlines, not 50–100 executable events per sc
 
 Gen-spec-1 specifies horizon expiration and promotion boundaries, but does not define an executable pace-mismatch rule or an implementation of closure offers, and the owner's auto-acceptance note explicitly says that mechanism is not adopted. `probes.py` lists every source illegal probe, its cited basis, and the results of isolated *assumed* guards. `unknown` means the needed guard is not specified by the supplied context. A guard-level pass is not acceptance of a complete move. Passive and enforced annotation differ by hypothesis in whether the horizon guard is applied; enforcement is not an inherent limitation of annotation. The hypothetical horizon ablation changes its guard result; pace and reason remain unknown and cannot be demoted from this experiment.
 
+`probe_matrix.py` provides a second, fully specified hypothetical policy for all 17 probes with each pre-state and guard verdict in its recorded output. With enforcement shared by both forms, the candidate model refuses 6/6 S1, 5/5 S2, and 6/6 S3 probes under both A and B. If B's horizon annotation is made passive, the two S1 expiry guards pass; the other 15 isolated guards still refuse. These are consequences of the stipulated policy, not evidence that annotation must be passive, that a whole move would be accepted, or that either encoding is a legal Stream execution. In particular, retry identity, no-supremum handling, forced-closure and the holding clock are model choices. `probes.py` remains the source-based account of which guards are unspecified.
+
 ## Experimental byte accounting
 
 `pricing.py` encodes each candidate entry as a selector, short parent-relative board path triplets, synthetic operation/signifier, time delta, extras mask and recorder reference, and varint tagged numeric fields. The recorder is explicit on every record. It decodes each record and verifies equality to the input. This is an experimental record grammar, not v0.1c bytes or a gen-spec encoding. It assumes pre-shared numeric dictionaries and short values; dictionary distribution, board genesis, complete payloads, authentication, per-record transport framing and shared-state synchronization are not charged. No accounting below is an authenticated wire size. The parent/child tuples are assumptions, not proven genealogies.
@@ -32,7 +34,9 @@ These are sums of experimental entry encodings, inclusive of the listed setup en
 | Record an observation then promote | 2 | 32 |
 | Send a closure offer (no response assumed) | 1 | 15 |
 | Cross-owner C: request, manual grant, admission | 3 | 41 |
+| Cross-owner C: both owners missing, two requests, two grants, admission | 5 | 65 |
 | Cross-owner C: create auto grant, request, explicit auto-accept receipt, admission | 4 | 55 |
+| Cross-owner C: pre-existing auto grant, request, explicit receipt, admission | 3 | 41 |
 | Cross-owner C: admission with existing standing grant | 1 | 17 |
 
 The auto-acceptance row is a proposed design, not an adopted grant kind; an implementation might not have a separate receipt. The standing-grant row assumes pre-existing sufficient scope and does not amortise its creation. The observation/promote row does not establish preservation of subject/object/kind or the guard's outcome. Full hex and alternative-alpha prices appear in the recorded output.

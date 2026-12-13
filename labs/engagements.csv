@@ -1777,6 +1777,7 @@ lab,ref,how
 2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex,file:experiments/f1f2-encoding/consent.py,changes
 2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex,file:experiments/f1f2-encoding/lifecycle.py,changes
 2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex,file:experiments/f1f2-encoding/replay.py,changes
+2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex,file:experiments/f1f2-encoding/probe_matrix.py,changes
 2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude,file:experiments/in-rule-variants/classify_corpora.py,changes
 2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude,file:experiments/in-rule-variants/classify_probes.py,changes
 2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude,file:experiments/in-rule-variants/declared-breaks.csv,changes

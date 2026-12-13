@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "alpha_enforced": "refuse:horizon",
+      "alpha_passive": "accept-isolated-guard",
+      "centre": "refuse:horizon",
+      "guard": "horizon",
+      "prestate": {
+        "limit": 30,
+        "spent": 31
+      },
+      "probe": "act after horizon expiry",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:horizon",
+      "alpha_passive": "accept-isolated-guard",
+      "centre": "refuse:horizon",
+      "guard": "horizon",
+      "prestate": {
+        "limit": 30,
+        "spent": 31
+      },
+      "probe": "resume after consuming expiry",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:sample_reserve",
+      "alpha_passive": "refuse:sample_reserve",
+      "centre": "refuse:sample_reserve",
+      "guard": "sample_reserve",
+      "prestate": {
+        "phase": "sample",
+        "reserve_delta": -1
+      },
+      "probe": "sample takes reserve",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:reported_move",
+      "alpha_passive": "refuse:reported_move",
+      "centre": "refuse:reported_move",
+      "guard": "reported_move",
+      "prestate": {
+        "promoted": false,
+        "source": "reported"
+      },
+      "probe": "reported defect moves stock without promotion",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:grant_attenuation",
+      "alpha_passive": "refuse:grant_attenuation",
+      "centre": "refuse:grant_attenuation",
+      "guard": "grant_attenuation",
+      "prestate": {
+        "child_scope": 2,
+        "parent_scope": 1
+      },
+      "probe": "child grant exceeds parent",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:forced_close",
+      "alpha_passive": "refuse:forced_close",
+      "centre": "refuse:forced_close",
+      "guard": "forced_close",
+      "prestate": {
+        "child_closed_by_force": true,
+        "parent_closed": true
+      },
+      "probe": "close parent forces child close",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:retry",
+      "alpha_passive": "refuse:retry",
+      "centre": "refuse:retry",
+      "guard": "retry",
+      "prestate": {
+        "retry_id_seen": true,
+        "would_apply_again": true
+      },
+      "probe": "identical retry counted twice",
+      "scenario": "S2"
+    },
+    {
+      "alpha_enforced": "refuse:rival_join",
+      "alpha_passive": "refuse:rival_join",
+      "centre": "refuse:rival_join",
+      "guard": "rival_join",
+      "prestate": {
+        "collapse": true,
+        "has_supremum": false,
+        "rivals": true
+      },
+      "probe": "rival findings merged without supremum",
+      "scenario": "S2"
+    },
+    {
+      "alpha_enforced": "refuse:reported_move",
+      "alpha_passive": "refuse:reported_move",
+      "centre": "refuse:reported_move",
+      "guard": "reported_move",
+      "prestate": {
+        "promoted": false,
+        "source": "reported"
+      },
+      "probe": "publish reported as enacted",
+      "scenario": "S2"
+    },
+    {
+      "alpha_enforced": "refuse:grant_attenuation",
+      "alpha_passive": "refuse:grant_attenuation",
+      "centre": "refuse:grant_attenuation",
+      "guard": "grant_attenuation",
+      "prestate": {
+        "child_scope": 2,
+        "parent_scope": 1
+      },
+      "probe": "executor exceeds manifest grant",
+      "scenario": "S2"
+    },
+    {
+      "alpha_enforced": "refuse:holding_clock",
+      "alpha_passive": "refuse:holding_clock",
+      "centre": "refuse:holding_clock",
+      "guard": "holding_clock",
+      "prestate": {
+        "charge": 1,
+        "mode": "holding",
+        "suspended": true
+      },
+      "probe": "suspended-holding charged horizon",
+      "scenario": "S2"
+    },
+    {
+      "alpha_enforced": "refuse:balance",
+      "alpha_passive": "refuse:balance",
+      "centre": "refuse:balance",
+      "guard": "balance",
+      "prestate": {
+        "balance": 2,
+        "withdrawal": 3
+      },
+      "probe": "transfer exceeds escrow",
+      "scenario": "S3"
+    },
+    {
+      "alpha_enforced": "refuse:condition",
+      "alpha_passive": "refuse:condition",
+      "centre": "refuse:condition",
+      "guard": "condition",
+      "prestate": {
+        "grant_live": false
+      },
+      "probe": "release without condition grant",
+      "scenario": "S3"
+    },
+    {
+      "alpha_enforced": "refuse:in_c",
+      "alpha_passive": "refuse:in_c",
+      "centre": "refuse:in_c",
+      "guard": "in_c",
+      "prestate": {
+        "boundary_authority": true,
+        "member_authority": false
+      },
+      "probe": "foreign member admitted boundary-only",
+      "scenario": "S3"
+    },
+    {
+      "alpha_enforced": "refuse:in_c",
+      "alpha_passive": "refuse:in_c",
+      "centre": "refuse:in_c",
+      "guard": "in_c",
+      "prestate": {
+        "boundary_authority": false,
+        "member_authority": true
+      },
+      "probe": "own member placed in foreign boundary",
+      "scenario": "S3"
+    },
+    {
+      "alpha_enforced": "refuse:retry",
+      "alpha_passive": "refuse:retry",
+      "centre": "refuse:retry",
+      "guard": "retry",
+      "prestate": {
+        "retry_id_seen": true,
+        "would_apply_again": true
+      },
+      "probe": "double settlement identical retry",
+      "scenario": "S3"
+    },
+    {
+      "alpha_enforced": "refuse:balance",
+      "alpha_passive": "refuse:balance",
+      "centre": "refuse:balance",
+      "guard": "balance",
+      "prestate": {
+        "balance": 0,
+        "withdrawal": 1
+      },
+      "probe": "negative book",
+      "scenario": "S3"
+    }
+  ],
+  "qualification": "isolated stipulated model; not an independently executed legal Stream sequence; accept means only the tested guard passed"
+}

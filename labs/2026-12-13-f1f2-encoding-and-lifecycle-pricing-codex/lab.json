@@ -58,6 +58,10 @@
     {
       "ref": "file:experiments/f1f2-encoding/replay.py",
       "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/probe_matrix.py",
+      "how": "changes"
     }
   ]
 }
