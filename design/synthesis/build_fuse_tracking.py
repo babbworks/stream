@@ -34,7 +34,8 @@ REQUIRED_FIELDS = [
     "state_growth", "reader_cost", "latency_class", "who_pays", "benefit",
     "failure_if_omitted", "settling_test", "falsifier", "reversibility",
     "migration", "owner_gate", "owner_decision", "status", "evidence_type",
-    "evidence_links", "remine_note",
+    "evidence_links", "remine_note", "earlier_principle",
+    "existing_adjustment", "additional_element_necessity", "removal_condition",
 ]
 EXPECTED_VERDICTS = {"fused": 9, "fuse": 14, "fuse-test": 14, "park": 9, "guardrail": 6}
 

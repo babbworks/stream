@@ -12,8 +12,12 @@ Concepts are canonical in `concept-register.csv` (no duplicate
 `concepts.csv`); sources/observations/work remain canonical in
 `design/outside-comparisons/`; findings remain canonical in
 `design/registers/findings.csv`. Fuse decision/cost/test tracking for all
-52 concepts is canonical in `fuse-tracking.csv`. The gen-spec re-mine is a
-generated view:
+52 concepts is canonical in `fuse-tracking.csv`. Pure statements — English
+expressions of the operations, laws and rules the system is composed of,
+as points/subpoints with adopted/part/candidate/parked/rejected markers —
+are canonical in `statements.csv`; `statements.md` is its generated
+classical-story view (`python3 design/synthesis/build_statements.py --write`).
+The gen-spec re-mine is a generated view:
 
 ```sh
 python3 design/synthesis/build_fuse_tracking.py --check
