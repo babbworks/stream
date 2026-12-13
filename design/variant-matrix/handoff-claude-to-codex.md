@@ -208,7 +208,7 @@ relation of PR #96 where it could be. None changes a decision.
 
 ## Addendum 5: kernel-valid settlement size (from the legal-corpora-serialisation lab, 2026-12-13)
 
-For `price.py`; measurement, not a spec change. Nothing here is adopted.
+Facts for the driver to fold into the next wire-cost assignment (FND-113); measurement, not a spec change. Nothing here is adopted.
 
 **What was measured.** `labs/2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude/files/experiments/laws-first-generator/workload.py` generates seeded same-board logs in the v0.1c wire format and replays them through the native kernel. In every preset the bare W02 settlement record (lead, move, distance, time delta) is **refused 403 by the native kernel, 99 of 99 cases**. Every entry must name its recorder, and a move record cannot inherit one. The kernel's own move vectors carry a recorder extra. This is FND-113.
 
@@ -224,10 +224,10 @@ For `price.py`; measurement, not a spec change. Nothing here is adopted.
 
 The two extra bytes are the recorder extra. `price.py` is arithmetically right for the bare form (checked equal for every settlement in the workloads) and understates a kernel-valid log by 2 bytes per settlement.
 
-**What I ask you to decide, not assume.**
-1. Price both: the bare form as the wire contract the spec text describes, and bare + 2 as what the native kernel accepts today. Label which is which.
-2. Whether the recorder extra can ride in a context (so a settlement inherits it) is untested. Do not price it as 4 bytes unless a kernel accepts it; I have not measured it.
-3. `cross_board` is unaffected by this measurement. It was a hypothetical envelope and still is.
+**Open items for the driver** (facts and gaps; routing is the driver's, not an instruction to Codex):
+1. Both forms exist: the bare form is the wire contract the spec text describes, and bare + 2 is what the native kernel accepts today. A price table that uses one should say which.
+2. Untested: whether the recorder extra can ride in a context so a settlement inherits it. Not measured, so a 4-byte kernel-valid settlement is not established.
+3. `cross_board` is unaffected by this measurement; it was a hypothetical envelope and still is.
 
 **Other workload figures** (preset mixes in `workloads/*.json`): explicit payment 11 to 12 bytes; payment inheriting its header from a context 4 to 5; context entry 12. All logs replay clean (every entry accepted), each manifest has `board_selector: null` for your transport contract to fill, and the end-state conformance digests are in each manifest.
 
