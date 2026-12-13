@@ -29,6 +29,7 @@ copies of these files and is never where they are edited.
 | `state-authority-map/` | Baseline map of state objects, relation/phase transitions, invariants, authority operations, refusal families and gaps, with evidence and finding rows. Map standing, never normative; see its README |
 | `phase-pairing/` | Phase pairing analysis: begin/end/sample/instant with pending, direction, frame and relation; reproducible probes, options, recommendation and settling vectors. Analysis standing, never normative; see its README |
 | `wire-time-analysis/` | Wire and time proposal evidence: header check options/vectors, encoding census, corruption/seal limits, anchor/validity/cadence/sample probes. Proposal standing, never normative; see its README |
+| `init-sketch/` | STREAM init sketch: kernel constitution in C, three-page image set, transcription and initiation-to-Reader/profile sequence. Proposal standing, not adopted, never normative; see its README |
 | `sessions/` | Dated session notes: state at a pause or pivot, decisions, queued and parked work. Standing record, never normative; see its README |
 | `findings-inventory/` | Amendment-basis inventory of all findings: batches A-G, dedup clusters, options, recommendations, settling vectors, decisions queued. Basis standing, never normative; see its README |
 | `registers/findings.csv` | Findings Register: uniform capture of minute findings, unprobed areas, corrections and design questions between discovery and disposition. Standing record, never normative; see `registers/findings.md` |
