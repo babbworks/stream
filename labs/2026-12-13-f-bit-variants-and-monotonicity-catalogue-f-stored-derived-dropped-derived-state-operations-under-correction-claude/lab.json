@@ -1,0 +1,95 @@
+{
+  "id": "2026-12-13-f-bit-variants-and-monotonicity-catalogue-f-stored-derived-dropped-derived-state-operations-under-correction-claude",
+  "title": "F-bit variants and monotonicity catalogue: F stored, derived, dropped; derived-state operations under correction",
+  "question": "Is the F bit redundant once strata are boards: do F derived from stratum, or F dropped with the stratum clause only, give the same verdicts as F stored and checked over 52 vectors, 1,043 corpus logs and 3,192 phase probes, and which forged-F attacks does each refuse? Which derived-state operations grow monotonically and which shrink under correction, revoke or reversal? Nothing adopted.",
+  "author": "claude",
+  "created": "2026-12-13",
+  "kind": "changes",
+  "base": {
+    "commit": "687a14b61fda1ca9142261b49f78de6f4c657fe6",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:experiments/fbit-variants/classify_corpora.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/fbit-variants/classify_probes.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/fbit-variants/declared_breaks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/fbit-variants/earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/fbit-variants/fbit-monotonicity-results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/fbit-variants/phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/fbit-variants/report.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/fbit-variants/test_fbit.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/fbit-variants/legal_core.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/fbit-variants/fbit_classify.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/fbit-variants/fbit_attacks.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/fbit-variants/monotone_probe.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/fbit-variants/invariance_audit.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/fbit-variants/survey_f.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/fbit-variants/test_fbit.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:kernel/v0.1c/kernel/kernel01c.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:design/kernel-explorations/notes/f1f2-fbit-test-design.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:spec/versions/v0.1c.md",
+      "how": "uses"
+    }
+  ]
+}
