@@ -135,6 +135,14 @@
       "ref": "file:experiments/laws-first-generator/workloads/no-time.stream",
       "how": "changes",
       "auto": true
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/classify_corpora.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/laws-first-generator/test_classify_corpora.py",
+      "how": "changes"
     }
   ]
 }

@@ -1732,6 +1732,8 @@ lab,ref,how
 2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude,file:experiments/laws-first-generator/workloads/mixed.stream,changes
 2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude,file:experiments/laws-first-generator/workloads/no-time.json,changes
 2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude,file:experiments/laws-first-generator/workloads/no-time.stream,changes
+2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude,file:experiments/laws-first-generator/classify_corpora.py,changes
+2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude,file:experiments/laws-first-generator/test_classify_corpora.py,changes
 2026-12-12-trace-diagram-origami-muse,file:kernel/v0.1c/vectors/kernel-v0.1c-moves.jsonl,uses
 2026-12-12-trace-diagram-origami-muse,file:design/outside-comparisons/comparisons/origami-folding-inspiration.md,uses
 2026-12-12-trace-diagram-origami-muse,file:design/outside-comparisons/suggested-work.csv,changes

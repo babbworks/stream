@@ -63,6 +63,49 @@ OWN = [
 ]
 
 
+# Part A2 (rule level, owner direction 2026-12-12): each break at the numbered alpha rule that declares it.
+# (rule id, alpha heading (checked against the spec text), area, v0.1c behaviour, alpha rule, legal clause, source finding)
+# Rule ids are the ids legal_core.py returns. 'modelled' says whether Legal() judges it today.
+RULES = [
+    ("4.2", "4.2 Absent required roles refuse 704", "Absent roles", "a missing role is accepted with a degenerate effect or crashes", "refuse 704 before guards, every frame, class and phase", 2, "FND-021, FND-036, FND-047, FND-075", True),
+    ("4.3", "4.3 Dead and shadowed sites; taxonomy", "Undo of an is-fact", "a second withdraw is accepted (the registry key is kept as null)", "a second withdraw of the same property is refused 704", 3, "FND-022, FND-076", True),
+    ("5.3", "5.3 Signatures", "Signatures", "required roles are semantic, not kernel-enforced; reported facts and quantity below 1 differ by phase", "required roles kernel-enforced; reported facts carry src; quantity at least 1", 2, "FND-036, FND-052", True),
+    ("5.4", "5.4 One place, same boundary", "One place", "same-boundary re-enclose accepted; reported placement not partition-local", "same boundary again refused 702; reported placement partition-local", 6, "FND-046, FND-062", True),
+    ("6.1", "6.1 Grant form and limit unit", "Authority limit and unit", "limit checked in one unit with mixed-unit chains clipped", "same unit within the limit; mixed units cover nothing", 4, "d-089", True),
+    ("6.2", "6.2 Amending a grant", "Amend", "amend ignores valid, c bits, phase and the o slot; resurrects exhausted grants; a third party can widen", "re-run creation guards; frame pinned; no resurrection; widening needs the grant action", 4, "FND-023, FND-080", True),
+    ("6.3", "6.3 Uses: once per act", "Uses", "sample and begin each consume; begin and end double-charge; record-over-log grants never consumed", "once per act by a stated lattice", None, "FND-024", False),
+    ("6.4", "6.4 Validity windows", "Validity", "an inverted window is stored never-live", "an inverted window is refused 704 at creation and amendment", 4, "FND-025, FND-087", True),
+    ("6.5", "6.5 Reach", "Reach", "reach is in the spec and not implemented", "reach implemented: holder, direct, transitive", None, "FND-056", False),
+    ("6.6", "6.6 Deference, deferred lifecycle stated", "Deference", "acknowledge keeps the act pending in spec text and not in the kernel", "warnings kept; acknowledge lifecycle deferred, said so", None, "FND-060", False),
+    ("6.7", "6.7 Context authority and source inheritance", "Context authority", "write right unchecked; src not inherited; effects can ride inside a context", "write right enforced; src inherited; context entry single-fact", None, "FND-059, FND-088", False),
+    ("6.8", "6.8 Anchors: shape, bootstrap, reversal", "Anchor shape", "anchor shape routed on relation and property; reported and non-c34 shapes move the clock", "exactly c34 instant enacted, no src; negative refused 203", 4, "FND-080, FND-086", True),
+    ("7.1", "7.1 Partitions", "Frame partitions", "grants, reserves and evidence use are global", "frame field on grants, reserves and evidence use, filtered in every guard", 5, "FND-051, FND-057", True),
+    ("7.2", "7.2 Reported authority and reserves do not act enacted", "Reported authority", "a reported grant covers an enacted act; a reported reserve blocks an enacted posting; cross-frame amend accepted", "reported grants and reserves never act enacted; cross-frame amend, revoke and under refused 601", 5, "FND-077, FND-078", True),
+    ("7.4", "7.4 Records promotion: the sole crossing", "Promotion", "a reported fact can be promoted to a second destination; altered scope promoted", "promotion once per reported fact, same s o k, amount exact unless adjusted", 5, "FND-079", True),
+    ("8.1", "8.1 Item identity and axes", "Item identity", "item keyed by entry position, kind by precedence", "item identity pos.fact; modality and lifecycle as two axes", 3, "FND-058, FND-095", False),
+    ("8.3-r1", "8.3 Pairing rules", "Phase rule 1", "an end cites only an in-progress begin; a pending begin cannot end (603)", "an end of a pending begin closes the interval only; reserve stays until settle or retire", 3, "FND-093, FND-094", True),
+    ("8.3-r2", "8.3 Pairing rules", "Phase rule 2", "begin or sample settlement accepted (state change without effect)", "settlement is instant only; begin or sample settlement refused 601", 3, "FND-092", True),
+    ("8.3-r3", "8.3 Pairing rules", "Phase rule 3", "a sample with D=1 or a begin undo transitions the target without the effect", "undo is instant or a reversal interval; sample D=1 refused 601", 3, "FND-092, FND-096", True),
+    ("8.3-r4", "8.3 Pairing rules", "Phase rule 4", "instant and begin same-act citations of a live item accepted", "one open item per act identity; same-act citations refused 601 or 602", 3, "FND-094", True),
+    ("8.3-r5", "8.3 Pairing rules", "Phase rule 5", "citations of done, settled, retired or undone items accepted", "citations of terminal items refused 602 except sample readings", 3, "FND-094", True),
+    ("8.3-r6", "8.3 Pairing rules", "Phase rule 6", "retire in any phase; retiring an establishment accepted", "retire is instant only; retiring an establishment or reading refused", 3, "FND-093", True),
+    ("8.3-r7", "8.3 Pairing rules", "Phase rule 7", "mu with sigma accepted; M=1 D=1 citations accepted", "mu with sigma refused 601; pending items are retired or settled, never reversed", 3, "FND-037, FND-095", True),
+    ("8.3-r8", "8.3 Pairing rules", "Phase rule 8", "settlement O derived loosely", "settlement amount and identity follow 13.5; O derived at the settlement position", 3, "FND-006, FND-092", True),
+]
+# the one row whose decision is open (owner choice 2026-12-12, pending gen-spec-1 text and the Decisions log)
+OPEN_RULES = {"OPEN-in-both": "authority for in acts: boundary and member both (owner choice, open)"}
+
+
+def declared_rule_ids():
+    return {r[0] for r in RULES}
+
+
+def alpha_headings():
+    text = ALPHA.read_text()
+    import re
+    return {m.group(1).strip() for m in re.finditer(r"^#{2,3} (.+)$", text, re.M)}
+
+
 def parse_alpha_rows():
     text = ALPHA.read_text()
     section = text.split("## 1. What changes from v0.1c", 1)[1].split("\n## 2.", 1)[0]
@@ -84,6 +127,17 @@ def build():
         out.append({"id": f"DB-A{i:02d}", "part": "alpha-declared", "area": area, "v0.1c": old, "rule": new,
                     "status": "proposed (alpha)", "declared_in": "alpha section 1 (" + ev + ")", "gen_spec_1_stance": st[0] if st else "UNMAPPED",
                     "gen_spec_1_where": st[1] if st else "", "note": st[2] if st else ""})
+    for r in RULES:
+        rid, heading, area, old, new, clause, finding, modelled = r
+        out.append({"id": f"DB-R{rid}", "part": "alpha-rule", "area": area, "v0.1c": old, "rule": new,
+                    "status": "proposed (alpha)", "declared_in": "alpha " + heading,
+                    "gen_spec_1_stance": "", "gen_spec_1_where": "",
+                    "note": f"{finding}; legal clause {clause}; modelled by Legal(): {'yes' if modelled else 'no'}"})
+    for rid, text in OPEN_RULES.items():
+        out.append({"id": f"DB-{rid}", "part": "alpha-rule", "area": "Authority for in acts", "v0.1c": "authority over the boundary only",
+                    "rule": text, "status": "OPEN: owner choice, pending gen-spec-1 text and the Decisions log",
+                    "declared_in": "owner choice 2026-12-12 (conversation)", "gen_spec_1_stance": "", "gen_spec_1_where": "",
+                    "note": "stays OPEN: results that depend on it are reported as open, never as declared"})
     for j, (area, old, new, where, status, test) in enumerate(OWN, 1):
         out.append({"id": f"DB-G{j:02d}", "part": "gen-spec-1 own", "area": area, "v0.1c": old, "rule": new,
                     "status": ("OPEN: owner choice, pending gen-spec-1 text and the Decisions log" if area == "Authority for in acts"
@@ -98,7 +152,9 @@ def summary(rows):
     count = lambda k: sum(1 for r in a if r["gen_spec_1_stance"] == k)
     return {"alpha_declared": len(a), "stated": count("stated"), "partial": count("partial"),
             "silent": count("silent"), "unmapped": count("UNMAPPED"),
-            "gen_spec_1_own": sum(1 for r in rows if r["part"] == "gen-spec-1 own")}
+            "gen_spec_1_own": sum(1 for r in rows if r["part"] == "gen-spec-1 own"),
+            "alpha_rules": sum(1 for r in rows if r["part"] == "alpha-rule" and r["status"].startswith("proposed")),
+            "open_rules": sum(1 for r in rows if r["part"] == "alpha-rule" and r["status"].startswith("OPEN"))}
 
 
 def to_csv(rows):

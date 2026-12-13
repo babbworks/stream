@@ -100,6 +100,7 @@ def generate(n, seed, books, pending, ctx, lag_max, with_time, settle_p=0.45, ba
                      "extras": {"rec": rec, "context": {"mask": "m", "cadence": 0}}}, "context")
                 ctx_no[(kind, a, b)] = len(ctx_no)
     open_pending = []                    # (pos, amount)
+    moves_info = []                      # one record per settlement: position, distance, time delta
     pos = 1 + len(forms)                 # genesis is position 1; next entry is pos + 1
     for _ in range(n):
         pos += 1
@@ -109,6 +110,7 @@ def generate(n, seed, books, pending, ctx, lag_max, with_time, settle_p=0.45, ba
             cand = [p for p in open_pending if pos - p[0] <= lag_max] or open_pending[:1]
             ppos, _amt = cand[rnd.randrange(len(cand))]
             open_pending.remove((ppos, _amt))
+            moves_info.append({"pos": pos, "distance": pos - ppos, "t": t.get("t")})
             mv = {"move": ["sigma"], "cites": pos - ppos, **t}
             if not bare_moves:                      # the kernel refuses an entry with no recorder (403)
                 mv["extras"] = {"rec": rec}
@@ -140,7 +142,7 @@ def generate(n, seed, books, pending, ctx, lag_max, with_time, settle_p=0.45, ba
         data = w.encode(items)
     finally:
         w.enc_fact = orig
-    return data, policy, policy_hash, sizes[1:], forms          # sizes[0] is genesis
+    return data, policy, policy_hash, sizes[1:], forms, moves_info          # sizes[0] is genesis
 
 
 def replay(data, policy, policy_hash):
@@ -150,7 +152,7 @@ def replay(data, policy, policy_hash):
 
 
 def manifest(params):
-    data, policy, ph, sizes, forms = generate(**params)
+    data, policy, ph, sizes, forms, moves_info = generate(**params)
     k = replay(data, policy, ph)
     assert len(sizes) == len(forms)
     refused = [p for p, v in k.verdicts.items() if not v.accepted]
@@ -172,7 +174,7 @@ def manifest(params):
         d["bytes"] += s
         d["min"], d["max"] = min(d["min"], s), max(d["max"], s)
     mv = [s for f, s in zip(forms, sizes) if f == "move"]
-    _, _, _, bare_sizes, bare_forms = generate(**params, bare_moves=True)
+    _, _, _, bare_sizes, bare_forms, _ = generate(**params, bare_moves=True)
     bare = [s for f, s in zip(bare_forms, bare_sizes) if f == "move"]
     return {
         "params": params, "log_bytes": len(data), "log_sha256": hashlib.sha256(data).hexdigest(),
@@ -186,6 +188,7 @@ def manifest(params):
                           "max": max((m["distance"] for m in moves), default=None),
                           "over_127": sum(1 for m in moves if m["distance"] > 127)},
         "state_digest": es.state_digest(k), "conformance_digest": es.conformance_digest(k),
+        "moves": [{**m, "kernel_valid_bytes": kv, "bare_wire_bytes": bw} for m, kv, bw in zip(moves_info, mv, bare)],
         "board_selector": None,
     }, data
 

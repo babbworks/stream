@@ -59,6 +59,246 @@
   },
   "note": "the W02 form; valid on the wire, refused 403 by the native kernel"
  },
+ "moves": [
+  {
+   "bare_wire_bytes": 4,
+   "distance": 2,
+   "kernel_valid_bytes": 6,
+   "pos": 36,
+   "t": 119
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 7,
+   "kernel_valid_bytes": 6,
+   "pos": 48,
+   "t": 45
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 19,
+   "kernel_valid_bytes": 6,
+   "pos": 51,
+   "t": 33
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 25,
+   "kernel_valid_bytes": 6,
+   "pos": 74,
+   "t": 86
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 63,
+   "kernel_valid_bytes": 6,
+   "pos": 120,
+   "t": 81
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 42,
+   "kernel_valid_bytes": 6,
+   "pos": 122,
+   "t": 78
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 9,
+   "kernel_valid_bytes": 6,
+   "pos": 137,
+   "t": 88
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 112,
+   "kernel_valid_bytes": 6,
+   "pos": 142,
+   "t": 6
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 43,
+   "kernel_valid_bytes": 6,
+   "pos": 145,
+   "t": 70
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 93,
+   "kernel_valid_bytes": 6,
+   "pos": 148,
+   "t": 25
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 68,
+   "kernel_valid_bytes": 6,
+   "pos": 181,
+   "t": 73
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 112,
+   "kernel_valid_bytes": 6,
+   "pos": 208,
+   "t": 49
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 177,
+   "kernel_valid_bytes": 7,
+   "pos": 243,
+   "t": 83
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 8,
+   "kernel_valid_bytes": 6,
+   "pos": 257,
+   "t": 60
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 127,
+   "kernel_valid_bytes": 6,
+   "pos": 285,
+   "t": 5
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 35,
+   "kernel_valid_bytes": 6,
+   "pos": 303,
+   "t": 30
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 134,
+   "kernel_valid_bytes": 7,
+   "pos": 308,
+   "t": 19
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 169,
+   "kernel_valid_bytes": 7,
+   "pos": 319,
+   "t": 30
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 253,
+   "kernel_valid_bytes": 7,
+   "pos": 320,
+   "t": 45
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 286,
+   "kernel_valid_bytes": 7,
+   "pos": 333,
+   "t": 69
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 292,
+   "kernel_valid_bytes": 7,
+   "pos": 345,
+   "t": 71
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 240,
+   "kernel_valid_bytes": 7,
+   "pos": 349,
+   "t": 42
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 177,
+   "kernel_valid_bytes": 7,
+   "pos": 360,
+   "t": 107
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 254,
+   "kernel_valid_bytes": 7,
+   "pos": 425,
+   "t": 87
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 144,
+   "kernel_valid_bytes": 7,
+   "pos": 501,
+   "t": 110
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 151,
+   "kernel_valid_bytes": 7,
+   "pos": 512,
+   "t": 82
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 18,
+   "kernel_valid_bytes": 6,
+   "pos": 516,
+   "t": 113
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 205,
+   "kernel_valid_bytes": 7,
+   "pos": 560,
+   "t": 57
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 372,
+   "kernel_valid_bytes": 7,
+   "pos": 566,
+   "t": 100
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 124,
+   "kernel_valid_bytes": 6,
+   "pos": 569,
+   "t": 17
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 56,
+   "kernel_valid_bytes": 6,
+   "pos": 570,
+   "t": 71
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 134,
+   "kernel_valid_bytes": 7,
+   "pos": 571,
+   "t": 39
+  },
+  {
+   "bare_wire_bytes": 5,
+   "distance": 265,
+   "kernel_valid_bytes": 7,
+   "pos": 611,
+   "t": 81
+  },
+  {
+   "bare_wire_bytes": 4,
+   "distance": 40,
+   "kernel_valid_bytes": 6,
+   "pos": 624,
+   "t": 92
+  }
+ ],
  "params": {
   "books": 4,
   "ctx": 0.5,

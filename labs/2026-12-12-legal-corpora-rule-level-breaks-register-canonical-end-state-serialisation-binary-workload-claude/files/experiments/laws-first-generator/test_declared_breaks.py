@@ -24,7 +24,7 @@ class Register(unittest.TestCase):
 
     def test_stance_counts(self):
         self.assertEqual(db.summary(db.build()),
-                         {"alpha_declared": 17, "stated": 4, "partial": 4, "silent": 9, "unmapped": 0, "gen_spec_1_own": 12})
+                         {"alpha_declared": 17, "stated": 4, "partial": 4, "silent": 9, "unmapped": 0, "gen_spec_1_own": 12, "alpha_rules": 24, "open_rules": 1})
 
     def test_stance_map_has_no_stale_keys(self):
         areas = {r[0] for r in db.parse_alpha_rows()}

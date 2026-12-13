@@ -39,13 +39,13 @@ class Vectors(unittest.TestCase):
 
     def test_no_divergence_on_the_vectors(self):
         _, res = vectors()
-        self.assertEqual(lc.summarise(res), collections.Counter({"same": 134, "not modelled": 79}))
+        self.assertEqual(lc.summarise(res), collections.Counter({"same": 138, "not modelled": 72, "same verdict, other clause": 3}))
 
     def test_legal_reproduces_v01c_refusals_independently(self):
         # not vacuous: entries v0.1c refuses are also found illegal here, for the matching clause
         _, res = vectors()
         agree = [r for r in res if (not r["accepted"]) and r["legal"][0] == "illegal" and r["bucket"] == "same"]
-        self.assertEqual(len(agree), 15)
+        self.assertEqual(len(agree), 23)
 
 
 class Probes(unittest.TestCase):
@@ -55,8 +55,8 @@ class Probes(unittest.TestCase):
     def test_buckets(self):
         c = collections.Counter(r["bucket"] for r in probes())
         self.assertEqual(c, collections.Counter({
-            "same": 1988, "declared break": 822, "not modelled": 208,
-            "same verdict, other clause": 114, "declared relaxation (area level)": 60}))
+            "same": 1984, "declared break": 822, "not modelled": 208,
+            "same verdict, other clause": 118, "declared relaxation": 60}))
 
     def test_no_undeclared_divergence(self):
         self.assertEqual([r for r in probes() if r["bucket"] == "undeclared divergence"], [])

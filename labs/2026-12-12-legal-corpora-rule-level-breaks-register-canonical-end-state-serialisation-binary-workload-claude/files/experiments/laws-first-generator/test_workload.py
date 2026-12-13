@@ -8,6 +8,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import workload as wl  # noqa: E402
 
@@ -48,7 +49,7 @@ class Workload(unittest.TestCase):
             self.assertEqual(sorted(k - 2 for k in kv), sorted(bare), name)
 
     def test_the_bare_form_is_refused_403_by_the_native_kernel(self):
-        data, policy, ph, sizes, forms = wl.generate(**wl.PRESETS["mixed"], bare_moves=True)
+        data, policy, ph, sizes, forms, _ = wl.generate(**wl.PRESETS["mixed"], bare_moves=True)
         k = wl.replay(data, policy, ph)
         refused = [(p, v.code) for p, v in k.verdicts.items() if not v.accepted]
         self.assertEqual(len(refused), forms.count("move"))
@@ -71,6 +72,21 @@ class Workload(unittest.TestCase):
         self.assertEqual((m["by_form"]["explicit"]["min"], m["by_form"]["explicit"]["max"]), (11, 12))
         self.assertEqual((m["by_form"]["inherited"]["min"], m["by_form"]["inherited"]["max"]), (4, 5))
         self.assertEqual(m["by_form"]["context"]["max"], 12)
+
+    def test_bare_form_equals_the_wire_cost_contract_and_kernel_valid_adds_two(self):
+        # Codex's accounting contract (labs/2026-12-12-wire-cost-shared-fold-codex, price.py): same_board(d, t) = 2 + U(d) + U(t)
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("price", ROOT / "labs/2026-12-12-wire-cost-shared-fold-codex/files/experiments/wire-cost/price.py")
+        price = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(price)
+        checked = 0
+        for name in wl.PRESETS:
+            m, _ = man(name)
+            for mv in m["moves"]:
+                self.assertEqual(mv["bare_wire_bytes"], price.same_board(mv["distance"], mv["t"]), (name, mv))
+                self.assertEqual(mv["kernel_valid_bytes"], mv["bare_wire_bytes"] + 2, (name, mv))
+                checked += 1
+        self.assertGreater(checked, 400)
 
     def test_board_selector_is_left_null_for_the_transport_contract(self):
         self.assertIsNone(man("mixed")[0]["board_selector"])

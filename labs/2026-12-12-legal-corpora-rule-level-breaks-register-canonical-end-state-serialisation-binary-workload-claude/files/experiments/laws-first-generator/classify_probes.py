@@ -38,7 +38,7 @@ def observe_submit_factory(orig):
             try:
                 lg = lc.legal(self, entry["pos"], entry)
             except Exception as exc:
-                lg = ("unmodelled", None, f"observer error {type(exc).__name__}: {exc}")
+                lg = lc.res("unmodelled", None, f"observer error {type(exc).__name__}: {exc}")
             v = orig(self, entry)
             STATE["last"] = {"pos": entry["pos"], "legal": lg, "accepted": v.accepted, "code": v.code, "reason": v.reason}
             return v
@@ -62,7 +62,7 @@ def wrap_record(orig_record):
         row = {"family": family, "frame": "reported" if F else "enacted", "class": "resource" if S else "record",
                "relation": rel, "candidate_phase": candidate_phase, "link": link, "setup": setup_desc}
         if last is None:
-            row.update({"legal": ("unmodelled", None, "candidate not observed (wire refused or crash)"),
+            row.update({"legal": lc.res("unmodelled", None, "candidate not observed (wire refused or crash)"),
                         "accepted": None, "code": None, "reason": pp.ROWS[-1]["verdict"] if len(pp.ROWS) > before else ""})
         else:
             row.update(last)
@@ -71,9 +71,8 @@ def wrap_record(orig_record):
 
 
 def classify_row(r):
-    verdict, clause, why = r["legal"]
     if r["accepted"] is None:
-        return "not modelled", why
+        return "not modelled", r["legal"][2]
     one = lc.classify([{"legal": r["legal"], "accepted": r["accepted"], "code": r["code"], "reason": r["reason"], "pos": 0}])[0]
     return one["bucket"], one["why"]
 
@@ -96,10 +95,7 @@ def run():
     out = []
     for r in OBS:
         bucket, why = classify_row(r)
-        if bucket == "declared break":
-            bucket_detail = lc.DECLARED.get(r["legal"][1])
-        else:
-            bucket_detail = None
+        bucket_detail = r["legal"][3] if bucket in ("declared break", "declared relaxation", "open (decision pending)", "undeclared divergence") else None
         out.append({**{k: r[k] for k in ("family", "frame", "class", "relation", "candidate_phase", "link", "setup")},
                     "v0.1c": "accepted" if r["accepted"] else ("refused %s" % r["code"] if r["accepted"] is False else "n/a"),
                     "legal": r["legal"][0], "clause": r["legal"][1], "bucket": bucket, "why": why,
@@ -119,6 +115,6 @@ if __name__ == "__main__":
         fam = collections.Counter((r["family"], r["bucket"]) for r in rows)
         for (f, bkt), n in sorted(fam.items()):
             print(f"{n:5}  {f:28} {bkt}")
-        print("\n-- declared breaks by clause --")
-        for (c, d), n in sorted(collections.Counter((r["clause"], str(r["declared_as"])) for r in rows if r["bucket"] == "declared break").items(), key=lambda kv: str(kv[0])):
-            print(f"{n:5}  clause {c} -> {d}")
+        print("\n-- divergences by rule --")
+        for (bk, d), n in sorted(collections.Counter((r["bucket"], str(r["declared_as"])) for r in rows if r["declared_as"]).items(), key=lambda kv: str(kv[0])):
+            print(f"{n:5}  {bk}: rule {d}")
