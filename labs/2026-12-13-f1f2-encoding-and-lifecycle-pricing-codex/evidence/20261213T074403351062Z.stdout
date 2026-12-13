@@ -1,0 +1,243 @@
+{
+  "S1": {
+    "alpha-inline": {
+      "horizon": {
+        "baseline_bytes": 1075,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 25,
+        "metadata_records_changed": 5,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1050
+      },
+      "pace": {
+        "baseline_bytes": 1075,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 10,
+        "metadata_records_changed": 5,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1065
+      },
+      "reason": {
+        "baseline_bytes": 1075,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 10,
+        "metadata_records_changed": 5,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1065
+      }
+    },
+    "alpha-separate": {
+      "horizon": {
+        "baseline_bytes": 1145,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 25,
+        "metadata_records_changed": 5,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1120
+      },
+      "pace": {
+        "baseline_bytes": 1145,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 10,
+        "metadata_records_changed": 5,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1135
+      },
+      "reason": {
+        "baseline_bytes": 1145,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 10,
+        "metadata_records_changed": 5,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1135
+      }
+    },
+    "centre": {
+      "horizon": {
+        "baseline_bytes": 1075,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 25,
+        "metadata_records_changed": 5,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1050
+      },
+      "pace": {
+        "baseline_bytes": 1075,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 10,
+        "metadata_records_changed": 5,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1065
+      },
+      "reason": {
+        "baseline_bytes": 1075,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 10,
+        "metadata_records_changed": 5,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1065
+      }
+    }
+  },
+  "S2": {
+    "alpha-inline": {
+      "horizon": {
+        "baseline_bytes": 1299,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 40,
+        "metadata_records_changed": 8,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1259
+      },
+      "pace": {
+        "baseline_bytes": 1299,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 24,
+        "metadata_records_changed": 8,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1275
+      },
+      "reason": {
+        "baseline_bytes": 1299,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 16,
+        "metadata_records_changed": 8,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1283
+      }
+    },
+    "alpha-separate": {
+      "horizon": {
+        "baseline_bytes": 1417,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 40,
+        "metadata_records_changed": 8,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1377
+      },
+      "pace": {
+        "baseline_bytes": 1417,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 24,
+        "metadata_records_changed": 8,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1393
+      },
+      "reason": {
+        "baseline_bytes": 1417,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 16,
+        "metadata_records_changed": 8,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1401
+      }
+    },
+    "centre": {
+      "horizon": {
+        "baseline_bytes": 1299,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 40,
+        "metadata_records_changed": 8,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1259
+      },
+      "pace": {
+        "baseline_bytes": 1299,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 24,
+        "metadata_records_changed": 8,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1275
+      },
+      "reason": {
+        "baseline_bytes": 1299,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 16,
+        "metadata_records_changed": 8,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1283
+      }
+    }
+  },
+  "S3": {
+    "alpha-inline": {
+      "horizon": {
+        "baseline_bytes": 994,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 20,
+        "metadata_records_changed": 4,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 974
+      },
+      "pace": {
+        "baseline_bytes": 994,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 8,
+        "metadata_records_changed": 4,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 986
+      },
+      "reason": {
+        "baseline_bytes": 994,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 8,
+        "metadata_records_changed": 4,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 986
+      }
+    },
+    "alpha-separate": {
+      "horizon": {
+        "baseline_bytes": 1047,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 20,
+        "metadata_records_changed": 4,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1027
+      },
+      "pace": {
+        "baseline_bytes": 1047,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 8,
+        "metadata_records_changed": 4,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1039
+      },
+      "reason": {
+        "baseline_bytes": 1047,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 8,
+        "metadata_records_changed": 4,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 1039
+      }
+    },
+    "centre": {
+      "horizon": {
+        "baseline_bytes": 994,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 20,
+        "metadata_records_changed": 4,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 974
+      },
+      "pace": {
+        "baseline_bytes": 994,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 8,
+        "metadata_records_changed": 4,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 986
+      },
+      "reason": {
+        "baseline_bytes": 994,
+        "behavioral_guard_consequence": "unknown from this byte ablation",
+        "bytes_removed": 8,
+        "metadata_records_changed": 4,
+        "proxy_requires_field": "refused missing metadata",
+        "without_field_bytes": 986
+      }
+    }
+  },
+  "qualification": "The explicit-field proxy rejects every omission. This presence check is not a value-sensitive legality result; separate candidate policy and native verdict evidence are required."
+}

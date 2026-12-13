@@ -82,6 +82,10 @@
     {
       "ref": "file:experiments/f1f2-encoding/cadence_audit.py",
       "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/f2_costs.py",
+      "how": "changes"
     }
   ]
 }
