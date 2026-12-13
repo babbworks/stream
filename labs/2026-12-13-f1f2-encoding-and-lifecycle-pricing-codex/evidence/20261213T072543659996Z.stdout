@@ -1,0 +1,29 @@
+{
+  "S1": {
+    "promotion_source_path_field_bytes": 20,
+    "promotions": 1,
+    "reported_openings": 1,
+    "reported_openings_bytes_including_entry_frames": 30,
+    "selected_component_bytes": 50,
+    "selected_component_percent": 4.67,
+    "total_bytes": 1071
+  },
+  "S2": {
+    "promotion_source_path_field_bytes": 160,
+    "promotions": 8,
+    "reported_openings": 2,
+    "reported_openings_bytes_including_entry_frames": 62,
+    "selected_component_bytes": 222,
+    "selected_component_percent": 17.14,
+    "total_bytes": 1295
+  },
+  "S3": {
+    "promotion_source_path_field_bytes": 0,
+    "promotions": 0,
+    "reported_openings": 0,
+    "reported_openings_bytes_including_entry_frames": 0,
+    "selected_component_bytes": 0,
+    "selected_component_percent": 0.0,
+    "total_bytes": 990
+  }
+}
