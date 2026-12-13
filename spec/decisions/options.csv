@@ -195,3 +195,6 @@ d-110,c,2026-12-13,selected,established,Both boundary and member authority,PR #1
 d-111,a,2026-12-13,selected,established,stored+checked,PR114,kept
 d-111,b,2026-12-13,set-aside,established,derived from stratum,PR114,accepts src-loss attack
 d-111,c,2026-12-13,set-aside,established,dropped,PR114,same attack zero saving
+d-112,a,2026-12-13,selected,potential,"Auto-acceptance grant either side, scoped and revocable",in-rule C d-110; design/sessions/2026-12-13-in-rule-c-adopted.md,"Boundary or member owner pre-consents within declared scope; revocation kills pending, completed stand; Reader shows auto vs manual."
+d-112,b,2026-12-13,set-aside,potential,Auto-acceptance boundary owner only,in-rule C d-110,Member owner still manual every admission; asymmetry forced rather than chosen. Not chosen by the owner.
+d-112,c,2026-12-13,set-aside,potential,No auto-acceptance; manual consent always,in-rule C d-110,Every cross-owner admission waits on a person; standing scoped grants already remove some friction. Not chosen by the owner.
