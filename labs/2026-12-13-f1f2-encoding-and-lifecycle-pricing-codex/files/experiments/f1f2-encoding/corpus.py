@@ -9,19 +9,22 @@ import json
 from pricing import Entry, opening, price
 
 
-def event(name, op, board, subject, *, actor=1, delta=1, phase=3):
+def event(name, op, board, subject, *, actor=1, delta=1, phase=3, amount=None):
     # Model fields: subject identity and phase. Real content and dictionary
     # distribution are outside this candidate layout.
-    return {'name': name, 'entry': Entry(op, board, actor, delta,
-            ((20, subject), (21, phase)))}
+    fields = ((20, subject), (21, phase))
+    if amount is not None:
+        fields += ((22, amount),)
+    return {'name': name, 'entry': Entry(op, board, actor, delta, fields)}
 
 
 def manufacture():
     b = (1, 2)
     out = [event('grant operator', 'grant', b, 1),
-           event('reserve stock', 'reserve', b, 1)]
+           event('reserve stock', 'reserve', b, 1, amount=8)]
     for batch in range(1, 9):
-        out.extend(event(f'batch {batch}: {name}', op, b, batch, phase=phase)
+        out.extend(event(f'batch {batch}: {name}', op, b, batch, phase=phase,
+                         amount=1 if op == 'transfer' else None)
                    for name, op, phase in (
                        ('begin cut', 'begin', 2), ('sample dimension', 'sample', 0),
                        ('finish cut', 'finish', 1), ('inspect result', 'observe', 0),
@@ -59,13 +62,13 @@ def settlement():
     out = [event('grant release condition', 'grant', escrow, 1),
            event('record counterparty contact', 'contact', right, 1)]
     for invoice in range(1, 9):
-        out += [event(f'invoice {invoice}: place escrow', 'transfer', escrow, invoice),
+        out += [event(f'invoice {invoice}: place escrow', 'transfer', escrow, invoice, amount=2),
                 event(f'invoice {invoice}: sample balance', 'sample', escrow, invoice, phase=0),
                 event(f'invoice {invoice}: condition checked', 'observe', escrow, invoice),
-                event(f'invoice {invoice}: partial settlement', 'transfer', left, invoice),
-                event(f'invoice {invoice}: settle remainder', 'transfer', right, invoice)]
-    out += [event('reverse linked leg', 'reverse', right, 8),
-            event('repay reversed leg', 'transfer', left, 8),
+                event(f'invoice {invoice}: partial settlement', 'transfer', left, invoice, amount=1),
+                event(f'invoice {invoice}: settle remainder', 'transfer', right, invoice, amount=1)]
+    out += [event('reverse linked leg', 'reverse', right, 8, amount=1),
+            event('repay reversed leg', 'transfer', left, 8, amount=1),
             event('close escrow', 'finish', escrow, 9),
             event('check zero book', 'balance', escrow, 9)]
     return out
@@ -80,8 +83,15 @@ def build(form, child_count, events):
         entries.extend(created)
         labels.extend(f'open board {child}: {e.op}' for e in created)
     for item in events:
-        entries.append(item['entry'])
-        labels.append(item['name'])
+        if item['name'] == 'spawn correction relationship':
+            # A real candidate opening, not an ordinary act placeholder.
+            # reason=3 is the local dictionary's 'replaces' relation.
+            correction = opening((1, 4, 6), form, purpose=6, mode=2, reason=3)
+            entries.extend(correction)
+            labels.extend(f"{item['name']}: {e.op}" for e in correction)
+        else:
+            entries.append(item['entry'])
+            labels.append(item['name'])
     assert len(entries) == len(labels)
     return {'act_names': labels, **price(entries),
             # Candidate UI assumption: one action per persisted entry.

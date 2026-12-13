@@ -1,0 +1,10 @@
+{
+  "proxy_refused": {
+    "S1_missing_operator_grant": true,
+    "S1_promotion_without_report": true,
+    "S2_publication_without_promotion": true,
+    "S3_duplicate_settlement": true,
+    "S3_escrow_overdraft": true
+  },
+  "qualification": "assertion failures in the narrow business model; not native Stream typed refusal codes"
+}

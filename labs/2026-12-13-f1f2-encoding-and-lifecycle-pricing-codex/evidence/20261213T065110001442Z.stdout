@@ -1,0 +1,21 @@
+{
+  "horizon": {
+    "scenario": "S1 consuming suspension expiry",
+    "with": "refused",
+    "without": "accepted",
+    "basis": "gen-spec-1 section 7, candidate clock arithmetic"
+  },
+  "pace": {
+    "scenario": "S1 daily machining delivery at hour 1",
+    "with": "refused",
+    "without": "accepted",
+    "basis": "hypothetical gate; gen-spec-1 does not state it"
+  },
+  "reason": {
+    "scenario": "S1 rework contests; automatic escalation",
+    "with": "refused",
+    "without": "accepted",
+    "basis": "hypothetical contest policy; gen-spec-1 does not state it"
+  },
+  "qualification": "isolated candidate verdicts, not measured corpus or adoption"
+}

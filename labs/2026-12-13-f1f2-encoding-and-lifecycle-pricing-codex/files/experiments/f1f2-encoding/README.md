@@ -2,7 +2,7 @@
 
 Lab work in progress. The comparison is experimental: neither the byte layout nor the implementation below is an adopted Stream encoding or a legality proof. The intended authoritative context is main `e82d49bcfdb100be7ac858701d269d79080c4c74`. The local lab base is `687a14b61fda1ca9142261b49f78de6f4c657fe6` because direct GitHub DNS is unavailable; the later context was read via the connected GitHub service. A publication branch must use the later base.
 
-The source corpus gives scenario outlines, not 50–100 executable events per scenario. `corpus.py` expands them into named synthetic events and short numeric fields; these are **pricing fixtures, not demonstrated legal Stream traces**. Eight different production batches, sources or invoices supply realistic repeated shapes but are introduced by this experiment, not observed data. Amounts, manifests, conditions and detailed grants are not represented. The F1 settling bar cannot yet be applied to these totals because legality and equal outcomes have not been demonstrated.
+The source corpus gives scenario outlines, not 50–100 executable events per scenario. `corpus.py` expands them into named synthetic events and short numeric fields; these are **pricing fixtures, not demonstrated legal Stream traces**. Eight different production batches, sources or invoices supply repeated shapes but are introduced by this experiment, not observed data. Quantity values are encoded for stock transfers; manifests, conditions and detailed grant scopes are not represented. The F1 settling bar cannot yet be applied to these totals because full legality and equivalent Stream outcomes have not been demonstrated.
 
 Gen-spec-1 specifies horizon expiration and promotion boundaries, but does not define an executable pace-mismatch rule or an implementation of closure offers, and the owner's auto-acceptance note explicitly says that mechanism is not adopted. `probes.py` lists every source illegal probe, its cited basis, and the results of isolated *assumed* guards. `unknown` means the needed guard is not specified by the supplied context. A guard-level pass is not acceptance of a complete move. Passive and enforced annotation differ by hypothesis in whether the horizon guard is applied; enforcement is not an inherent limitation of annotation. The hypothetical horizon ablation changes its guard result; pace and reason remain unknown and cannot be demoted from this experiment.
 
@@ -14,11 +14,11 @@ An initiation-centre opening puts metadata in one entry; `alpha-separate` uses o
 
 | Scenario | Centre entries / bytes / steps | Alpha separate | Alpha inline |
 |---|---:|---:|---:|
-| S1 manufacturing | 53 / 922 / 53 | 57 / 971 / 57 | 53 / 922 / 53 |
-| S2 research | 51 / 894 / 51 | 56 / 956 / 56 | 51 / 894 / 51 |
-| S3 settlement | 50 / 871 / 50 | 54 / 920 / 54 | 50 / 871 / 50 |
+| S1 manufacturing | 53 / 940 / 53 | 57 / 989 / 57 | 53 / 940 / 53 |
+| S2 research | 51 / 903 / 51 | 57 / 981 / 57 | 51 / 903 / 51 |
+| S3 settlement | 50 / 923 / 50 | 54 / 972 / 54 | 50 / 923 / 50 |
 
-`corpus.py` records each event name and entry hex in the test stdout. The metadata placement assumption completely determines the entry advantage in this proxy. There is no demonstrated >=20% byte or entry saving here, and no valid settling conclusion.
+`corpus.py` records each event name and entry hex in the test stdout. S2 charges the replacement correction as a depth-three opening, with the local numeric reason value 3 meaning `replaces`; it does not treat that spawn as a regular act. The metadata placement assumption completely determines the entry advantage in this proxy. There is no demonstrated >=20% byte or entry saving here, and no valid settling conclusion.
 
 ## Lifecycle prices in the centre model
 
@@ -39,9 +39,19 @@ The auto-acceptance row is a proposed design, not an adopted grant kind; an impl
 
 ## Evidence and open work
 
-`pricing.py` tests varint boundaries and per-entry round trips. `corpus.py` verifies the synthetic fixture lengths and emits all encoded records. `probes.py` emits the guard-isolation table; it is not a semantic test. A first corpus test failed because S3 had 49 entries; a counterparty-contact event was then added to the hypothetical settlement scenario, and the rerun passed. That 50-entry minimum is a size requirement, not evidence of legality. Tests and failures are preserved in the lab evidence.
+`pricing.py` tests varint boundaries and per-entry round trips. `corpus.py` verifies the synthetic fixture lengths and emits all encoded records. `replay.py` verifies that the decoded business acts are identical under all three encodings and checks a deliberately narrow business-state model: eight batches shipped, eight findings promoted and contacted for publication, and eight invoices settled with a conserved zero escrow balance. This is a check on the fixture's own business assumptions, not proof of Stream legal state or a complete interpretation of the entries. `probes.py` emits the guard-isolation table; it is not a semantic test. A first corpus test failed because S3 had 49 entries; a counterparty-contact event was then added to the hypothetical settlement scenario, and the rerun passed. That 50-entry minimum is a size requirement, not evidence of legality. Tests and failures are preserved in the lab evidence.
 
 Still needed: independent stateful legal transition and replay checks, explicit amounts and metadata necessary to establish same outcomes, executable verdicts for every illegal probe, and sufficient semantics to exercise pace and reason ablations. The present lifecycle rows also need a validated alpha mapping and true end-to-end transport costs before they answer the requested sequence comparison.
+
+## Additional executable proxy checks
+
+`attacks.py` mutates the replay fixture and confirms that its narrow business model refuses five named conditions: missing operator grant, promotion without a report, publication without promotion, duplicate settlement and escrow overdraft. These are assertion failures in this model, not native Stream refusal codes or coverage of every F1 probe.
+
+`lifecycle.py` runs an explicitly stipulated clock: with a ten-unit horizon, suspend at time 3 and resume at time 12, consuming mode refuses while holding mode accepts; removing the horizon guard makes consuming mode accept. It also checks promotion-once and a closure offer that leaves the child open. The chosen clock arithmetic, identity semantics and closure behavior are model assumptions. These guard checks are separate from the byte counts above; the traces have not been shown to decode into a native Stream state.
+
+`ablation.py` additionally demonstrates *conditional* pace and reason ablations using two explicitly invented policies: a daily unbuffered-delivery gate and a rule that a contest cannot automatically promote an objection. Each changes an isolated candidate verdict when removed; controls show the hypothetical rules also allow a timely delivery or explicit promotion. Neither policy is specified by gen-spec-1, so these results establish only what those chosen policies would do, not that pace or reason earns its field or that either should be demoted. The pace and reason rows of `probes.py` remain unknown for the supplied specification.
+
+`consent.py` models two independent ownership checks: it refuses either a foreign member or a foreign boundary until the missing owner grants, tests a partial-consent state and a revoked pending grant, and checks that a later revoke leaves an already completed admission recorded. It also exercises same-owner admission. Scope matching, delegation, expiry, signatures and concurrent revocation are omitted. The auto-acceptance entry in `pricing.py` is only a proposed price under the stated hypothetical receipt convention.
 
 ## Recorder and authority handoff to Claude lane
 

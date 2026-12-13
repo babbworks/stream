@@ -38,6 +38,26 @@
     {
       "ref": "file:experiments/f1f2-encoding/README.md",
       "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/ablation.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/attacks.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/consent.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/lifecycle.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/replay.py",
+      "how": "changes"
     }
   ]
 }
