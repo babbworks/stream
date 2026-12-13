@@ -47,5 +47,6 @@ admissions (completed stand, pending lose consent); visibility
 (Reader must show auto-accepted admissions distinctly from manual
 consent, provenance names the auto-accept grant); abuse (auto-accept
 as silent-absorption back door if scope too broad — scope discipline
-is the guardrail). Not adopted as mechanism yet; design question
-recorded with C.
+is the guardrail). Decided 2026-12-13 (d-112): either side, scoped,
+revocable — see `2026-12-13-auto-accept-grant.md`. Mechanism design
+adopted; implementation/test pending.

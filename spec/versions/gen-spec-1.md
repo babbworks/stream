@@ -102,8 +102,12 @@ Reader view set (d-104, d-105), parallel causes (d-106),
 manufacturing pilot first standard-only (d-107), method/id
 normalization (d-108), naming affirmation incl c117 review
 (d-109), in-act authority both boundary and member (d-110, with
-notification/acceptance dependency and auto-acceptance grant
-design question). Probes running: monotonicity (d-098),
+notification/acceptance dependency), auto-acceptance grant either
+side scoped revocable (d-112, record
+design/sessions/2026-12-13-auto-accept-grant.md; revocation kills
+pending consent, completed admissions stand, Reader distinguishes
+auto vs manual, broad scope silent-absorption risk). Probes
+running: monotonicity (d-098),
 invariance audit (d-100), F-bit, F1/F2. Still open: anchor-authority
 d-038, d-093, generator, conformance, naming review execution.
 This section records decisions; gen-spec-1 standing remains
