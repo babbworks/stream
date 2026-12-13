@@ -1,0 +1,23 @@
+{
+  "paths_with_time": {
+    "1": {
+      "bytes": 10,
+      "hex": "0101010000040092041e"
+    },
+    "2": {
+      "bytes": 13,
+      "hex": "0102010000020000040092041e"
+    },
+    "3": {
+      "bytes": 16,
+      "hex": "0103010000020000030000040092041e"
+    },
+    "4": {
+      "bytes": 19,
+      "hex": "0104010000020000030000040000040092041e"
+    }
+  },
+  "same_explicit_no_time_short_distance": 3,
+  "implicit_no_time": 2,
+  "focus_update_short_distance": 2
+}

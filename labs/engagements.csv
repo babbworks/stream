@@ -1737,6 +1737,11 @@ lab,ref,how
 2026-12-12-trace-diagram-origami-muse,file:kernel/v0.1c/vectors/kernel-v0.1c-moves.jsonl,uses
 2026-12-12-trace-diagram-origami-muse,file:design/outside-comparisons/comparisons/origami-folding-inspiration.md,uses
 2026-12-12-trace-diagram-origami-muse,file:design/outside-comparisons/suggested-work.csv,changes
+2026-12-12-unique-target-and-board-wire-codex,file:spec/versions/gen-spec-1.md,uses
+2026-12-12-unique-target-and-board-wire-codex,file:spec/versions/v0.1c.md,uses
+2026-12-12-unique-target-and-board-wire-codex,file:experiments/unique-target-wire/README.md,changes
+2026-12-12-unique-target-and-board-wire-codex,file:experiments/unique-target-wire/probe.py,changes
+2026-12-12-unique-target-and-board-wire-codex,file:design/kernel-explorations/notes/gen-spec-1-legal-moves.md,uses
 2026-12-12-wire-cost-shared-fold-codex,file:spec/versions/v0.1c.md,uses
 2026-12-12-wire-cost-shared-fold-codex,file:docs/wire/byte-walkthrough.md,uses
 2026-12-12-wire-cost-shared-fold-codex,file:spec/versions/v0.1d-beta-two.md,uses
