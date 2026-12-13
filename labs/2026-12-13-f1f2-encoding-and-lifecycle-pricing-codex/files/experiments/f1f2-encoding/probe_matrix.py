@@ -7,6 +7,8 @@ rival, closure-propagation and holding-clock policies require design work.
 Each input is a hypothetical pre-state at the named corpus point.
 """
 import json
+from corpus import build, manufacture, research, settlement
+from pricing import Entry, decode, price
 
 
 def verdict(kind, state, *, horizon=True):
@@ -62,21 +64,69 @@ CASES = [
 ]
 
 
+KEYS = {name: 30 + i for i, name in enumerate((
+    'spent','limit','phase','reserve_delta','source','promoted','child_scope',
+    'parent_scope','parent_closed','child_closed_by_force','retry_id_seen',
+    'would_apply_again','rivals','has_supremum','collapse','suspended','mode',
+    'charge','balance','withdrawal','grant_live','boundary_authority',
+    'member_authority'))}
+SYMBOLS = {'sample': 1, 'reported': 2, 'holding': 3}
+
+
+def encoded_value(value):
+    # Signed small ints use zig-zag; booleans and symbols are typed by key.
+    if isinstance(value, bool):
+        return int(value)
+    if isinstance(value, int):
+        return 2 * value if value >= 0 else -2 * value - 1
+    return SYMBOLS[value]
+
+
+def input_entry(index, kind, state):
+    ops = {'horizon':'resume','sample_reserve':'sample','reported_move':'transfer',
+           'grant_attenuation':'grant','forced_close':'finish','retry':'transfer',
+           'rival_join':'promote','holding_clock':'act','balance':'transfer',
+           'condition':'transfer','in_c':'admit'}
+    # Snapshot fields are carried explicitly in this conservative experiment;
+    # whether a real wire would carry or derive them is a separate question.
+    fields = ((29, index),) + tuple((KEYS[k], encoded_value(v))
+                                  for k, v in sorted(state.items()))
+    return Entry(ops[kind], (1, 2), fields=fields)
+
+
+def scenario_entries(form, scenario):
+    board_count, events = {'S1': (4, manufacture()), 'S2': (5, research()),
+                           'S3': (4, settlement())}[scenario]
+    records = build(form, board_count, events)['hex']
+    return [decode(bytes.fromhex(record)) for record in records]
+
+
 def main():
     result = []
-    for scenario, label, kind, state in CASES:
+    for index, (scenario, label, kind, state) in enumerate(CASES, 1):
         centre = verdict(kind, state)
         enforced = verdict(kind, state)
         passive = verdict(kind, state, horizon=False)
         assert centre == enforced and centre.startswith('refuse:')
         assert (centre != passive) == (kind == 'horizon')
+        attempted = input_entry(index, kind, state)
+        encoded = {}
+        for form in ('centre', 'alpha-separate', 'alpha-inline'):
+            # The complete fixture and the attempted illegal act are framed
+            # together; the attempt is not claimed to alter the legal state.
+            entries = scenario_entries(form, scenario) + [attempted]
+            costs = price(entries)
+            encoded[form] = {'entries':costs['entries'], 'bytes':costs['bytes'],
+                             'attempt_hex':costs['hex'][-1]}
         result.append({'scenario':scenario,'probe':label,'guard':kind,
                        'prestate':state,'centre':centre,
-                       'alpha_enforced':enforced,'alpha_passive':passive})
+                       'alpha_enforced':enforced,'alpha_passive':passive,
+                       'encoded_fixture_plus_attempt':encoded})
     assert len(result) == 17
     print(json.dumps({'cases':result,
-        'qualification':'isolated stipulated model; not an independently executed '
-                        'legal Stream sequence; accept means only the tested guard passed'},
+        'qualification':'isolated stipulated model; the encoded attempt is appended '
+                        'to a complete fixture for pricing, not asserted to occur '
+                        'at the fixture endpoint; accept means only the tested guard passed'},
                      indent=2, sort_keys=True))
 
 
