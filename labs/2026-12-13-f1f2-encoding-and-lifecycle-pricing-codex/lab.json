@@ -108,7 +108,16 @@
       "how": "tests"
     },
     {
+      "ref": "file:experiments/f1f2-encoding/prototype_crosscheck.py",
+      "how": "tests"
+    },
+    {
       "ref": "file:experiments/f1f2-encoding/native_consent_wire.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/prototype_crosscheck.py",
       "how": "changes",
       "auto": true
     }
