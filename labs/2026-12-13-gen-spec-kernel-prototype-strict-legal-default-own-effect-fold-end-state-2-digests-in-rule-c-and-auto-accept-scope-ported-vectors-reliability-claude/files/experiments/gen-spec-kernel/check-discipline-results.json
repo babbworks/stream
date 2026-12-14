@@ -31,7 +31,7 @@
    ],
    "generated": "probes: terminal_candidate (sample on a closed item)",
    "needs": "declared row 8.3-r5b (proposed, PR 121) + statement amendment (STMT-041 falsifier already names terminal)",
-   "state_bytes": "no state, no bytes; removes 80 refusals of a legal reading",
+   "state_bytes": "no state, no bytes; 64 probe rows flip from refused to legal",
    "generated-vector steps that change when it is off": 0,
    "vectors that fail when the check is off": [
     "new/S02"
@@ -227,7 +227,7 @@
      "rows changed": 40,
      "verdict flips (legal/illegal/unmodelled)": 40
     },
-    "effect rows that change (against v0.1c)": 44
+    "effect rows that change (against v0.1c)": 32
    },
    "R1 fault points that leave a visible change when it is off": null,
    "cost per act (check on minus check off)": {
@@ -485,7 +485,7 @@
     "d-094"
    ],
    "named": [],
-   "generated": "R1: a fault before every operation of every accepted entry (1,536 points)",
+   "generated": "R1: a fault before every operation of every accepted entry (the count is in reliability.py R1)",
    "needs": "none (kernel structure; no clause changes)",
    "state_bytes": "state: a full copy of the derived state per act (O(state)); a journal of the operations would be O(operations)",
    "generated-vector steps that change when it is off": 0,

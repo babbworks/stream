@@ -274,7 +274,7 @@ def verdict(res):
 
 
 REMOVED = {
-    "strict:pending-sample": "the general rule 'no phase law admits this coordinate' (STMT-112) is NOT shipped: measured, it changes 0 rows beyond these three cases",
+    "strict:pending-sample": "the general rule 'no phase law admits this coordinate' (STMT-112, candidate) is kept as DENY BY DEFAULT (security review): it changes 0 measured rows, but absence of a row is no proof; strict_case() only names which mutation switches a case off",
     "strict:begin-settle": "with the table (subsume): event_for's 8.3-r6, 8.3-r3 and 8.1 coordinate refusals are redundant (0 rows change)",
     "strict:reversal-interval": "as above",
 }

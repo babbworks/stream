@@ -477,9 +477,9 @@ def legal(k, pos, entry):
         co = (phase, M, D, ref)
         CHECKS["coordinate_lookups"] += 1
         _case = strict_case(co)
-        # only the three gap cases are refused HERE: the measurement (check_discipline.py) shows the general rule changes no row (every other unadmitted
-        # coordinate is already refused by an older check), so it is not shipped
-        if co not in _pl.admitted_coordinates() and _case != "other" and ("strict:" + _case) not in DISABLED:
+        # deny by default: every coordinate no phase law admits is refused. strict_case() only names the mutation (a probe sweep reached no other
+        # case, but absence of a row is not a proof: an end with D=1, M=0 citing a begin reaches here; vector S09)
+        if co not in _pl.admitted_coordinates() and ("strict:" + _case) not in DISABLED:
             return res("illegal", 3, f"no phase law admits the event coordinate {co}", "LAW-COORDINATE")
     relax = "8.3-r1" if (ev == "e1" and state == "PB") else None
     if SAMPLE_ON_TERMINAL and PROPOSE_R5B and state == "T" and ev == "s":

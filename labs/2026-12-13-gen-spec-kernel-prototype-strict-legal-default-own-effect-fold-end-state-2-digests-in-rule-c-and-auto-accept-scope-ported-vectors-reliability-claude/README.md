@@ -139,10 +139,10 @@ Every check this patch adds or tightens is listed with its pure statement and de
 | check | statement | decision | counterexample test (kills the mutation) | generated rows that change | cost per act (on minus off) | removed or redundant | verdict |
 |---|---|---|---|---|---|---|---|
 | sample may cite a terminal item (relaxation of a core clause) | STMT-041 (adopted-in-part) | d-097 | new/S02 | 64 | ops 0.0026, coordinate_lookups 0.0026 | nothing removed | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
-| strict coordinates: a pending sample (M=1) is refused | STMT-041 (adopted-in-part); STMT-061 (adopted-in-part) | d-097 | new/S04 | 352 | ops -0.0026 | the general rule 'no phase law admits this coordinate' (STMT-112) is NOT shipped: measured, it changes 0 rows beyond these three cases | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
+| strict coordinates: a pending sample (M=1) is refused | STMT-041 (adopted-in-part); STMT-061 (adopted-in-part) | d-097 | new/S04 | 352 | ops -0.0026 | the general rule 'no phase law admits this coordinate' (STMT-112, candidate) is kept as DENY BY DEFAULT (security review): it changes 0 measured rows, but absence of a row is no proof; strict_case() only names which mutation switches a case off | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
 | strict coordinates: a begin-phase settlement is refused | STMT-043 (adopted-in-part) | d-097 | new/S06 | 32 | ops -0.013 | with the table (subsume): event_for's 8.3-r6, 8.3-r3 and 8.1 coordinate refusals are redundant (0 rows change) | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
 | strict coordinates: the end of a pending begin with M=1 and D=1 (a pending reversal) is refused | STMT-045 (adopted-in-part) | d-097 | new/S08 | 16 | 0 on every counter | nothing removed | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
-| strict coordinates: a begin-phase undo (the reversal interval) is refused | STMT-044 (adopted-in-part) | d-097 | new/S07 | 100 | ops -0.0104 | as above | **LAB-ONLY** |
+| strict coordinates: a begin-phase undo (the reversal interval) is refused | STMT-044 (adopted-in-part) | d-097 | new/S07 | 88 | ops -0.0104 | as above | **LAB-ONLY** |
 | auto-acceptance scope match (counterparty, kind, boundary) | STMT-241 (adopted-in-part) | d-112, d-110 | new/A02, new/A03, new/A04, new/A07 | 19 | g_holds_calls -0.0573, grants_examined -0.1146, ops -0.1719, scope_comparisons 0.1615 | nothing removed | **LAB-ONLY** |
 | an auto-acceptance grant is bounded by uses or validity | NONE | d-112 | new/A05 | 0 | ops -0.0052 | nothing removed | **LAB-ONLY** |
 | in-rule C: standing over BOTH boundary and member | NONE | d-110 | new/A01, new/A02, new/A03, new/A04, new/A06, new/A07, new/C01, new/C02, new/C03 | 19 | g_holds_calls 0.0286, grants_examined 2.2865, ops -0.1094, scope_comparisons 0.1615 | nothing removed | **LAB-ONLY** |
@@ -153,7 +153,6 @@ Every check this patch adds or tightens is listed with its pure statement and de
 
 Subsume test: event_for's refusals 8.3-r6 (retire outside instant), 8.3-r3 (sample D=1), 8.1 (undo cites nothing) replaced by coordinate_rule(): one table keyed by the phase laws: rows that change 0, vectors that fail [].
 
-
 **Lab-only flags (fail the rule):**
 - *begin-phase undo refused (reversal interval)*: conflicts with alpha 8.3 r3, which allows undo as "instant or a reversal interval"; an owner question (model it or refuse it).
 - *auto-acceptance scope match*: STMT-241 says a grant carries scope but names no counterparty, kind or boundary field.
@@ -163,7 +162,7 @@ Subsume test: event_for's refusals 8.3-r6 (retire outside instant), 8.3-r3 (samp
 - *atomic commit* ships as a property only: this implementation copies the whole derived state per act (O(state)); a journal of operations would be O(operations).
 
 **What the measurement removed or changed in my own work:**
-- The general strict check "no phase law admits this coordinate" (STMT-112, candidate) changed 0 rows beyond the three gap cases, so it was dropped; only those cases remain.
+- The general strict check "no phase law admits this coordinate" (STMT-112, candidate) changes 0 measured rows beyond the three gap cases. I first narrowed it to those cases; a security review pointed out that no row reaching a coordinate is not proof none can (an unadmitted coordinate that is not one of the three would be accepted). It is back as **deny by default**; the three case names only say which mutation switches a case off. A vector for end with D=1, M=0 was tried and killed nothing (an older clause already refuses it), so it was not kept.
 - Replacing event_for's three coordinate refusals (8.3-r6, 8.3-r3, 8.1) by one table keyed by the phase laws changed 0 rows and failed 0 vectors: the three branches are redundant (not removed from the core; frozen clause, a declared break would be needed).
 - Duplicate controls U01c and U01d were deleted; U01 was replaced by generated per-phase vectors U01a/U01b; S02 now cites a genuinely terminal item (it killed nothing before); A07 is generated (27 combinations).
 - Vectors S03, S05 and F01 kill none of the named mutations; they stay only as conformance candidates for frozen clauses.
