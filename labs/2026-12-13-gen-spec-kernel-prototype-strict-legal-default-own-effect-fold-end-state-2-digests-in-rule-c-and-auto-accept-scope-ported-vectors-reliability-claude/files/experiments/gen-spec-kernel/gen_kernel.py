@@ -164,7 +164,7 @@ class GenKernel:
     def submit_batch(self, entries, mode):
         """A batch. Mode 1: each entry on its own. Mode 0 (all or nothing): staged on a copy; committed only if every entry is accepted, else every
         entry is refused with the first refusal's clause (rule 'batch')."""
-        if mode == 1:
+        if mode == 1 or "batch-atomic" in gl.DISABLED:
             return [self.submit(e) for e in entries]
         work = copy.deepcopy(self)
         work.fail_at = None
@@ -383,14 +383,15 @@ class GenKernel:
                 ops.append(("used_add", ("records", p, slots.get("o") or slots["s"])))
             elif ln["kind"] in ("actuates", "acknowledges"):
                 ops.append(("used_add", (ln["kind"], p)))
-        if ev in COMPLETING:
+        if "uses-never" not in gl.DISABLED and (ev in COMPLETING or ("uses-at-completion" in gl.DISABLED and ev in ("i0", "i1", "b0", "b1", "s", "e0", "st", "un", "rt"))):
             for gpos in dict.fromkeys(self._grants_used):
                 g = next((y for y in self.grants if y["pos"] == gpos), None)
                 if g is not None and g.get("uses") is not None:
                     delta = -x["uses"] if (rel == "may" and D == 0 and ev == "i0" and x.get("uses")) else -1
                     ops.append(("grant_uses", gpos, delta))
         if ev == "s":
-            pass                                              # a sample is a reading: it posts nothing, takes no reserve, transitions nothing
+            if "sample-no-transition" in gl.DISABLED and target is not None and target.kind == "pending":
+                ops.append(("item_state", target.pos, "settled"))      # the mutation: v0.1c's behaviour, a sample that settles a pending item
         elif M == 1 and ev in ("i1", "b1"):
             if rel == "to" and q is not None:
                 ops.append(("reserve", (slots["s"], slots["k"]), q))
@@ -435,7 +436,7 @@ class GenKernel:
 
     # ---- the atomic commit --------------------------------------------------------------------------
     def _commit(self, ops):
-        st = copy.deepcopy(self._s)
+        st = self._s if "atomic-commit" in gl.DISABLED else copy.deepcopy(self._s)          # the mutation applies operations to the LIVE state
         for i, op in enumerate(ops):
             if self.fail_at is not None and i == self.fail_at:
                 raise InjectedFault(f"fault injected before operation {i} of {len(ops)}")

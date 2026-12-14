@@ -1,0 +1,575 @@
+{
+ "baseline": {
+  "vectors failing unmutated": [],
+  "acts costed": 384,
+  "counters": {
+   "ops": 1571,
+   "f_stored_vs_src": 307,
+   "coordinate_lookups": 299,
+   "stratum_frame": 23,
+   "g_holds_calls": 139,
+   "grants_examined": 1262,
+   "in_acts": 92,
+   "standing_boundary": 92,
+   "standing_member": 92,
+   "scope_comparisons": 62
+  }
+ },
+ "checks": [
+  {
+   "check": "sample may cite a terminal item (relaxation of a core clause)",
+   "mutation": "sample-terminal",
+   "kind": "Legal clause 3 (relaxation)",
+   "statements": [
+    "STMT-041"
+   ],
+   "decisions": [
+    "d-097"
+   ],
+   "named": [
+    "new/S02"
+   ],
+   "generated": "probes: terminal_candidate (sample on a closed item)",
+   "needs": "declared row 8.3-r5b (proposed, PR 121) + statement amendment (STMT-041 falsifier already names terminal)",
+   "state_bytes": "no state, no bytes; removes 80 refusals of a legal reading",
+   "generated-vector steps that change when it is off": 0,
+   "vectors that fail when the check is off": [
+    "new/S02"
+   ],
+   "probe and corpus rows that change when it is off": {
+    "vectors": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "probes": {
+     "rows changed": 64,
+     "verdict flips (legal/illegal/unmodelled)": 64
+    },
+    "corpora": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "effect rows that change (against v0.1c)": 0
+   },
+   "R1 fault points that leave a visible change when it is off": null,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": 0.0,
+    "grants_examined": 0.0,
+    "ops": 0.0026,
+    "coordinate_lookups": 0.0026,
+    "scope_comparisons": 0.0
+   }
+  },
+  {
+   "check": "strict coordinates: a pending sample (M=1) is refused",
+   "mutation": "strict:pending-sample",
+   "kind": "Legal clause 3 (stricter)",
+   "statements": [
+    "STMT-041",
+    "STMT-061"
+   ],
+   "decisions": [
+    "d-097"
+   ],
+   "named": [
+    "new/S04"
+   ],
+   "generated": "probes: pending_sample / pending_same_candidate",
+   "needs": "declared row LEGAL-GAP-1 (proposed) + amendment: STMT-041/061 say a sample changes nothing and creates no reserve; none says it is refused",
+   "state_bytes": "none; one set lookup per act on an 11-row table derived from the phase laws",
+   "generated-vector steps that change when it is off": 0,
+   "vectors that fail when the check is off": [
+    "new/S04"
+   ],
+   "probe and corpus rows that change when it is off": {
+    "vectors": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "probes": {
+     "rows changed": 304,
+     "verdict flips (legal/illegal/unmodelled)": 288
+    },
+    "corpora": {
+     "rows changed": 32,
+     "verdict flips (legal/illegal/unmodelled)": 32
+    },
+    "effect rows that change (against v0.1c)": 16
+   },
+   "R1 fault points that leave a visible change when it is off": null,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": 0.0,
+    "grants_examined": 0.0,
+    "ops": -0.0026,
+    "coordinate_lookups": 0.0,
+    "scope_comparisons": 0.0
+   }
+  },
+  {
+   "check": "strict coordinates: a begin-phase settlement is refused",
+   "mutation": "strict:begin-settle",
+   "kind": "Legal clause 3 (stricter)",
+   "statements": [
+    "STMT-043"
+   ],
+   "decisions": [
+    "d-097"
+   ],
+   "named": [
+    "new/S06"
+   ],
+   "generated": "probes: pending_settle in the begin phase",
+   "needs": "declared row LEGAL-GAP-2 (proposed); alpha 8.3 r2 already declared",
+   "state_bytes": "none; the same set lookup",
+   "generated-vector steps that change when it is off": 0,
+   "vectors that fail when the check is off": [
+    "new/S06"
+   ],
+   "probe and corpus rows that change when it is off": {
+    "vectors": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "probes": {
+     "rows changed": 16,
+     "verdict flips (legal/illegal/unmodelled)": 16
+    },
+    "corpora": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "effect rows that change (against v0.1c)": 16
+   },
+   "R1 fault points that leave a visible change when it is off": null,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": 0.0,
+    "grants_examined": 0.0,
+    "ops": -0.013,
+    "coordinate_lookups": 0.0,
+    "scope_comparisons": 0.0
+   }
+  },
+  {
+   "check": "strict coordinates: the end of a pending begin with M=1 and D=1 (a pending reversal) is refused",
+   "mutation": "strict:pending-reversal",
+   "kind": "Legal clause 3 (stricter)",
+   "statements": [
+    "STMT-045"
+   ],
+   "decisions": [
+    "d-097"
+   ],
+   "named": [
+    "new/S08"
+   ],
+   "generated": "probes: pending_reverse end",
+   "needs": "declared row LEGAL-GAP-3 (proposed); STMT-045's falsifier is 'M1D1 matrix never accepts'",
+   "state_bytes": "none; the same set lookup",
+   "generated-vector steps that change when it is off": 0,
+   "vectors that fail when the check is off": [
+    "new/S08"
+   ],
+   "probe and corpus rows that change when it is off": {
+    "vectors": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "probes": {
+     "rows changed": 16,
+     "verdict flips (legal/illegal/unmodelled)": 14
+    },
+    "corpora": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "effect rows that change (against v0.1c)": 0
+   },
+   "R1 fault points that leave a visible change when it is off": null,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": 0.0,
+    "grants_examined": 0.0,
+    "ops": 0.0,
+    "coordinate_lookups": 0.0,
+    "scope_comparisons": 0.0
+   }
+  },
+  {
+   "check": "strict coordinates: a begin-phase undo (the reversal interval) is refused",
+   "mutation": "strict:reversal-interval",
+   "kind": "Legal clause 3 (stricter)",
+   "statements": [
+    "STMT-044"
+   ],
+   "decisions": [
+    "d-097"
+   ],
+   "named": [
+    "new/S07"
+   ],
+   "generated": "probes: establishment_candidate begin undo",
+   "conflict": "alpha 8.3 r3 ALLOWS undo as 'instant or a reversal interval'; the eight phase laws omit the interval only by stipulation P4, so this refuses a shape the text allows: an open design question, not a gap",
+   "needs": "owner decision: model the reversal interval or refuse it (declared row LEGAL-GAP-3 would need alpha 8.3 r3 amended)",
+   "state_bytes": "none; the same set lookup",
+   "generated-vector steps that change when it is off": 0,
+   "vectors that fail when the check is off": [
+    "new/S07"
+   ],
+   "probe and corpus rows that change when it is off": {
+    "vectors": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "probes": {
+     "rows changed": 16,
+     "verdict flips (legal/illegal/unmodelled)": 16
+    },
+    "corpora": {
+     "rows changed": 40,
+     "verdict flips (legal/illegal/unmodelled)": 40
+    },
+    "effect rows that change (against v0.1c)": 44
+   },
+   "R1 fault points that leave a visible change when it is off": null,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": 0.0,
+    "grants_examined": 0.0,
+    "ops": -0.0104,
+    "coordinate_lookups": 0.0,
+    "scope_comparisons": 0.0
+   }
+  },
+  {
+   "check": "auto-acceptance scope match (counterparty, kind, boundary)",
+   "mutation": "scope-match",
+   "kind": "Legal clause 4 (new)",
+   "statements": [
+    "STMT-241"
+   ],
+   "decisions": [
+    "d-112",
+    "d-110"
+   ],
+   "named": [
+    "new/A02",
+    "new/A03",
+    "new/A04"
+   ],
+   "generated": "vector A07: all 27 combinations of counterparty, kind and boundary, outcome derived from the rule",
+   "needs": "a statement for scoped consent: STMT-241 says a grant carries scope, from an outside comparison, and does not name counterparty, kind or boundary",
+   "state_bytes": "state: a scope of three register ids per scoped grant; bytes: wire form not designed",
+   "generated-vector steps that change when it is off": 19,
+   "vectors that fail when the check is off": [
+    "new/A02",
+    "new/A03",
+    "new/A04",
+    "new/A07"
+   ],
+   "probe and corpus rows that change when it is off": {
+    "vectors": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "probes": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "corpora": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "effect rows that change (against v0.1c)": 0
+   },
+   "R1 fault points that leave a visible change when it is off": null,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": -0.0573,
+    "grants_examined": -0.1146,
+    "ops": -0.1719,
+    "coordinate_lookups": 0.0,
+    "scope_comparisons": 0.1615
+   }
+  },
+  {
+   "check": "an auto-acceptance grant is bounded by uses or validity",
+   "mutation": "auto-accept-bounded",
+   "kind": "Legal clause 4 (new)",
+   "statements": [],
+   "decisions": [
+    "d-112"
+   ],
+   "named": [
+    "new/A05"
+   ],
+   "generated": "none (a scoped grant has two bounds, uses and validity; validity needs the clock)",
+   "needs": "a statement: none says an auto-acceptance grant is never unbounded (STMT-051 bounds a child by its granter, not a root grant)",
+   "state_bytes": "none",
+   "generated-vector steps that change when it is off": 0,
+   "vectors that fail when the check is off": [
+    "new/A05"
+   ],
+   "probe and corpus rows that change when it is off": {
+    "vectors": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "probes": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "corpora": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "effect rows that change (against v0.1c)": 0
+   },
+   "R1 fault points that leave a visible change when it is off": null,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": 0.0,
+    "grants_examined": 0.0,
+    "ops": -0.0052,
+    "coordinate_lookups": 0.0,
+    "scope_comparisons": 0.0
+   }
+  },
+  {
+   "check": "in-rule C: standing over BOTH boundary and member",
+   "mutation": "in-rule-C",
+   "new": false,
+   "kind": "Legal clause 4 (adopted d-110; already in Legal since PR 107, not new in this patch)",
+   "statements": [],
+   "decisions": [
+    "d-110"
+   ],
+   "named": [
+    "new/C01",
+    "new/C02",
+    "new/C03"
+   ],
+   "generated": "the 36-situation matrix of the in-rule lab",
+   "needs": "a statement: the tracker has none for admission standing (STMT-355 is a different, not-adopted admission-gate statement)",
+   "state_bytes": "none; retargeted, one extra authority-check call on a committed in act",
+   "generated-vector steps that change when it is off": 19,
+   "vectors that fail when the check is off": [
+    "new/A01",
+    "new/A02",
+    "new/A03",
+    "new/A04",
+    "new/A06",
+    "new/A07",
+    "new/C01",
+    "new/C02",
+    "new/C03"
+   ],
+   "probe and corpus rows that change when it is off": {
+    "vectors": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "probes": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "corpora": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "effect rows that change (against v0.1c)": 0
+   },
+   "R1 fault points that leave a visible change when it is off": null,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": 0.0286,
+    "grants_examined": 2.2865,
+    "ops": -0.1094,
+    "coordinate_lookups": 0.0,
+    "scope_comparisons": 0.1615
+   }
+  },
+  {
+   "check": "a grant's use is consumed by the completing act only",
+   "mutation": "uses-at-completion",
+   "kind": "effect fold rule",
+   "statements": [
+    "STMT-052"
+   ],
+   "decisions": [
+    "d-096"
+   ],
+   "named": [
+    "new/U01a",
+    "new/U01b"
+   ],
+   "generated": "the vectors are one per phase (the statement's own falsifier: exhaustion at each phase)",
+   "needs": "declared row alpha 6.3 (FND-024) already in the register",
+   "state_bytes": "none; removes a decrement at begin and sample",
+   "generated-vector steps that change when it is off": 2,
+   "vectors that fail when the check is off": [
+    "new/U01a",
+    "new/U01b"
+   ],
+   "probe and corpus rows that change when it is off": {
+    "vectors": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "probes": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "corpora": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "effect rows that change (against v0.1c)": 2
+   },
+   "R1 fault points that leave a visible change when it is off": null,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": 0.0052,
+    "grants_examined": 0.0104,
+    "ops": 0.0208,
+    "coordinate_lookups": 0.0,
+    "scope_comparisons": 0.0
+   }
+  },
+  {
+   "check": "a sample citing a pending item changes nothing",
+   "mutation": "sample-no-transition",
+   "kind": "effect fold rule",
+   "statements": [
+    "STMT-041"
+   ],
+   "decisions": [
+    "d-097"
+   ],
+   "named": [
+    "new/S01"
+   ],
+   "generated": "effect audit: 931 agree, 32 differ (v0.1c settles)",
+   "needs": "declared row 8.3-r4b (proposed)",
+   "state_bytes": "none",
+   "generated-vector steps that change when it is off": 0,
+   "vectors that fail when the check is off": [
+    "new/S01"
+   ],
+   "probe and corpus rows that change when it is off": {
+    "vectors": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "probes": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "corpora": {
+     "rows changed": 0,
+     "verdict flips (legal/illegal/unmodelled)": 0
+    },
+    "effect rows that change (against v0.1c)": 32
+   },
+   "R1 fault points that leave a visible change when it is off": null,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": 0.0,
+    "grants_examined": 0.0,
+    "ops": 0.0078,
+    "coordinate_lookups": 0.0026,
+    "scope_comparisons": 0.0
+   }
+  },
+  {
+   "check": "an entry commits atomically (copy then one assignment)",
+   "mutation": "atomic-commit",
+   "kind": "kernel structure",
+   "statements": [
+    "STMT-011",
+    "STMT-287"
+   ],
+   "decisions": [
+    "d-094"
+   ],
+   "named": [],
+   "generated": "R1: a fault before every operation of every accepted entry (1,536 points)",
+   "needs": "none (kernel structure; no clause changes)",
+   "state_bytes": "state: a full copy of the derived state per act (O(state)); a journal of the operations would be O(operations)",
+   "generated-vector steps that change when it is off": 0,
+   "vectors that fail when the check is off": [],
+   "probe and corpus rows that change when it is off": null,
+   "R1 fault points that leave a visible change when it is off": 1571,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": 0.0,
+    "grants_examined": 0.0,
+    "ops": 0.0,
+    "coordinate_lookups": 0.0,
+    "scope_comparisons": 0.0
+   }
+  },
+  {
+   "check": "a batch is all-or-nothing",
+   "mutation": "batch-atomic",
+   "new": false,
+   "kind": "kernel structure (v0.1c already does it; not new in this patch)",
+   "statements": [
+    "STMT-271"
+   ],
+   "decisions": [
+    "d-094"
+   ],
+   "named": [
+    "ported/KB01"
+   ],
+   "generated": "none",
+   "needs": "none",
+   "state_bytes": "state: a copy of the whole kernel per batch",
+   "generated-vector steps that change when it is off": 0,
+   "vectors that fail when the check is off": [
+    "ported/KB01"
+   ],
+   "probe and corpus rows that change when it is off": null,
+   "R1 fault points that leave a visible change when it is off": null,
+   "cost per act (check on minus check off)": {
+    "g_holds_calls": 0.0,
+    "grants_examined": 0.0,
+    "ops": 0.0,
+    "coordinate_lookups": 0.0,
+    "scope_comparisons": 0.0
+   }
+  }
+ ],
+ "core": [
+  {
+   "mutation": "f-check",
+   "what": "the stored F bit is compared with the derivation (STMT-014)",
+   "vectors that fail when it is off": [
+    "new/F02"
+   ]
+  },
+  {
+   "mutation": "uses-never",
+   "what": "a grant's use is never consumed (STMT-052)",
+   "vectors that fail when it is off": [
+    "new/A01",
+    "new/A07",
+    "new/C02",
+    "new/C03",
+    "new/U01a",
+    "new/U01b"
+   ]
+  }
+ ],
+ "subsume": {
+  "what": "event_for's refusals 8.3-r6 (retire outside instant), 8.3-r3 (sample D=1), 8.1 (undo cites nothing) replaced by coordinate_rule(): one table keyed by the phase laws",
+  "rows that change": {
+   "vectors": {
+    "rows changed": 0,
+    "verdict flips (legal/illegal/unmodelled)": 0
+   },
+   "probes": {
+    "rows changed": 0,
+    "verdict flips (legal/illegal/unmodelled)": 0
+   },
+   "corpora": {
+    "rows changed": 0,
+    "verdict flips (legal/illegal/unmodelled)": 0
+   },
+   "effect rows that change (against v0.1c)": 0
+  },
+  "vectors that fail": []
+ }
+}

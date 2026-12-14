@@ -122,18 +122,46 @@ def chain_state(item):
     return "T"
 
 
+def coordinate_rule(co):
+    """The declared rule that names a coordinate no phase law admits; LAW-COORDINATE when no register row names it. A TABLE, not code per case."""
+    phase, M, D, ref = co
+    if ref == "retire" and phase != "instant":
+        return "8.3-r6", "retire is instant only"
+    if phase == "sample" and D == 1:
+        return "8.3-r3", "a sample with D=1 is refused"
+    if ref == "fresh" and D == 1:
+        return "8.1", "an undo cites the entry it undoes"
+    return "LAW-COORDINATE", f"no phase law admits the event coordinate {co}"
+
+
+def strict_case(co):
+    """Which kind of refusal the strict coordinate check makes (for mutation testing): the five coordinates Legal() used to allow, by their gap."""
+    phase, M, D, ref = co
+    if phase == "sample" and M == 1:
+        return "pending-sample"
+    if phase == "begin" and D == 0 and M == 0 and ref == "cites":
+        return "begin-settle"
+    if phase == "end" and M == 1 and D == 1:
+        return "pending-reversal"                       # STMT-045: pending reversal is unreachable
+    if phase == "begin" and D == 1:
+        return "reversal-interval"                      # alpha 8.3 r3 allows it; the eight laws omit it (P4): an open question, not a gap
+    return "other"
+
+
 def event_for(fact, cited):
     """The stage 1 event a candidate fact is, or None if not modelled; ILLEGAL:<rule>:<why> if refused outright."""
     c, phase = fact["c"], fact["phase"]
     M, D = c >> 4 & 1, c & 1
     links = fact.get("links", [])
     if any(l["kind"] == "retire" for l in links):
-        return "rt" if phase == "instant" else "ILLEGAL:8.3-r6:retire is instant only"
+        return "rt" if (phase == "instant" or SUBSUME_BRANCHES) else "ILLEGAL:8.3-r6:retire is instant only"
     if phase == "sample":
-        return "s" if D == 0 else "ILLEGAL:8.3-r3:a sample with D=1 is refused"
+        return "s" if (D == 0 or SUBSUME_BRANCHES) else "ILLEGAL:8.3-r3:a sample with D=1 is refused"
     if cited is None:
-        if D == 1:
+        if D == 1 and not SUBSUME_BRANCHES:
             return "ILLEGAL:8.1:an undo cites the entry it undoes"
+        if D == 1:
+            return None
         return {("instant", 0): "i0", ("instant", 1): "i1", ("begin", 0): "b0", ("begin", 1): "b1"}.get((phase, M))
     if phase == "end":
         return "e0" if M == 0 else "e1"
@@ -209,8 +237,9 @@ def scope_ok(k, g):
     """Auto-acceptance scope (d-112): a grant with a scope applies only to an in act whose context it names. Fields left None are not
     constrained; a scoped grant never applies outside an in act (no context)."""
     sc = g.get("scope")
-    if not sc:
+    if not sc or "scope-match" in DISABLED:
         return True
+    CHECKS["scope_comparisons"] += 1
     ctx = getattr(k, "_scope_ctx", None)
     if ctx is None:
         return False
@@ -321,6 +350,8 @@ CHECKS = collections.Counter()   # standing checks run for in acts (cost table);
 
 SAMPLE_ON_TERMINAL = True    # alpha 8.3 rule 5: a sample reading may cite a terminal item (the fix; False reproduces the earlier labs, which refused it)
 STRICT_COORDINATES = True    # (the strict candidate default in this lab) refuse any event coordinate (phase, M, D, reference) that no phase law admits (phase_laws.py); False = Legal() as the earlier labs had it
+DISABLED = set()             # names of checks switched OFF to measure what each one kills (check_discipline.py); EMPTY in normal use, never shipped
+SUBSUME_BRANCHES = False     # replace three coordinate-only refusals of event_for (8.3-r6, 8.3-r3, 8.1) by one table keyed by the phase laws (a removal under test)
 PROPOSE_R5B = True           # tag v0.1c refusals of such a reading with the PROPOSED register row 8.3-r5b; False = the register as it is
 PHASE_TRACE = {"last": None}      # (chain state, event) of the entry Legal() last judged, for the phase-relation lab
 
@@ -391,7 +422,7 @@ def legal(k, pos, entry):
                 CHECKS["f_stored_vs_board"] += 1
                 if F != board:
                     return res("illegal", 1, f"stored F{F} but the board's stratum is {board}", "2.3")
-            if (dF, dS, dO) != (F, S, O):
+            if ((dS, dO) != (S, O)) if "f-check" in DISABLED else ((dF, dS, dO) != (F, S, O)):      # f-check OFF = the reference mutation of the F, S, O derivation
                 return res("illegal", 1, f"stored F{F}S{S}O{O} but derived F{dF}S{dS}O{dO}", "2.3")
         else:
             if board is not None:
@@ -420,6 +451,14 @@ def legal(k, pos, entry):
     if ev == "st" and rel == "to" and cited is not None and "m" in cited.fact["slots"] \
             and sl.get("m") != cited.fact["slots"]["m"] and not (x.get("adjust") and x.get("reason")):
         return res("illegal", 3, "a settlement posts the held amount unless it adjusts with a reason", "8.3-r8")
+    if SUBSUME_BRANCHES and "move" not in f:
+        import phase_laws as _pl
+        _ref = "retire" if any(l["kind"] == "retire" for l in links) else ("cites" if cited is not None else "fresh")
+        _co = (phase, M, D, _ref)
+        _rule, _why = coordinate_rule(_co)
+        CHECKS["coordinate_lookups"] += 1
+        if _rule != "LAW-COORDINATE" and _co not in _pl.admitted_coordinates():
+            return res("illegal", 3, _why, _rule)
     if ev is None:
         return res("unmodelled", None, "continuation shape not modelled (other side)")
     if ev.startswith("ILLEGAL:"):
@@ -436,7 +475,11 @@ def legal(k, pos, entry):
         import phase_laws as _pl
         ref = "retire" if any(l["kind"] == "retire" for l in links) else ("cites" if cited is not None else "fresh")
         co = (phase, M, D, ref)
-        if co not in _pl.admitted_coordinates():
+        CHECKS["coordinate_lookups"] += 1
+        _case = strict_case(co)
+        # only the three gap cases are refused HERE: the measurement (check_discipline.py) shows the general rule changes no row (every other unadmitted
+        # coordinate is already refused by an older check), so it is not shipped
+        if co not in _pl.admitted_coordinates() and _case != "other" and ("strict:" + _case) not in DISABLED:
             return res("illegal", 3, f"no phase law admits the event coordinate {co}", "LAW-COORDINATE")
     relax = "8.3-r1" if (ev == "e1" and state == "PB") else None
     if SAMPLE_ON_TERMINAL and PROPOSE_R5B and state == "T" and ev == "s":
@@ -510,7 +553,7 @@ def legal(k, pos, entry):
         if ln["kind"] == "under":
             under = int(ln["path"].split(".")[0])
     fr = F
-    if rel == "may" and committed and D == 0 and x.get("scope") and x.get("uses") is None and not x.get("valid"):
+    if rel == "may" and committed and D == 0 and x.get("scope") and x.get("uses") is None and not x.get("valid") and "auto-accept-bounded" not in DISABLED:
         return res("illegal", 4, "an auto-acceptance grant is bounded by uses or validity (never unbounded by default)", "d-112")
     if rel == "may" and committed and D == 0:
         lim = None

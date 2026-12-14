@@ -5,13 +5,13 @@ Facts for the driver to route; not instructions. Registration is not adoption; n
 ## Facts
 
 - A gen-spec kernel prototype exists in `files/experiments/gen-spec-kernel/` (1,241 lines: `gen_kernel.py`, `gen_legal.py`, `gen_digest.py`, `gen_model.py`). It imports nothing from the v0.1c kernel. It consumes DECODED entries (the shape the wire bridge produces), so it does not touch the wire.
-- `gen-vectors-ported.jsonl` (the 52 vectors, 213 entries) and `gen-vectors-new.jsonl` (18 vectors, 111 steps) are self-contained: decoded entries, frozen verdicts and four digests. `run_vectors.py` replays them with no v0.1c in the loop. A second implementation can be checked against them without v0.1c.
+- `gen-vectors-ported.jsonl` (the 52 vectors, 213 entries) and `gen-vectors-new.jsonl` (22 vectors, 216 steps) are self-contained: decoded entries, frozen verdicts and four digests. `run_vectors.py` replays them with no v0.1c in the loop. A second implementation can be checked against them without v0.1c.
 - The conformance digest is over history, effect and verdicts, each with its own SHA-256 (stream-end-state/2). The verdict digest is over (position, accepted, clause, refusal family), not a numeric code.
 
 ## Parameters for pricing
 
 - A refusal needs a CLAUSE and a FAMILY, not only a code: v0.1c's 601, 603 and 703 each cover several families (`refusal-families.csv`; 603 is one reason text over phase pairing, stratum and coordinate). A typed refusal on the wire costs the clause (3 bits would hold 6 clauses) plus a family index; the code table is not decided.
-- Per act: at most 2 authority-check calls and 8 effect operations (measured over 70 vectors); a standing grant is looked up by scan, linear in the number of grants (8 to 408 grants examined for 0 to 200 unrelated grants). An index by holder and target would change a wire-level lookup cost; not built.
+- Per act: at most 3 authority-check calls and 8 effect operations (measured over 74 vectors); a standing grant is looked up by scan, linear in the number of grants (8 to 408 grants examined for 0 to 200 unrelated grants). An index by holder and target would change a wire-level lookup cost; not built.
 - An auto-acceptance grant carries a scope (counterparty, kind, boundary) beside its actions, uses and validity (d-112). In the prototype it is an extra on the `may` entry; its wire form is not designed.
 
 ## Divergences recorded

@@ -31,14 +31,14 @@ class Independence(unittest.TestCase):
                 "assert ind, 'v0.1c kernel imported'; assert all(not p for _i, p in res), 'a vector failed'; print(len(res))" % str(HERE))
         out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True, cwd=str(HERE))
         self.assertEqual(out.returncode, 0, out.stderr[-400:])
-        self.assertEqual(out.stdout.strip(), "70")
+        self.assertEqual(out.stdout.strip(), "74")
 
 
 class Vectors(unittest.TestCase):
-    def test_all_70_vectors_replay_with_their_frozen_verdicts_and_digests(self):
+    def test_all_74_vectors_replay_with_their_frozen_verdicts_and_digests(self):
         results, _independent = rv.main(rv.FILES)          # independence is checked in a clean subprocess below, not in this shared interpreter
         self.assertEqual([i for i, p in results if p], [])
-        self.assertEqual(len(results), 70)
+        self.assertEqual(len(results), 74)
 
     def test_ported_52_vectors(self):
         s = vp.summarise(vp.port_all())
@@ -48,12 +48,12 @@ class Vectors(unittest.TestCase):
     def test_new_vectors_meet_their_hand_written_intent_and_every_difference_is_classified(self):
         built = vn.build()
         rows = [r for v in built for r in v["expect"]]
-        self.assertEqual((len(built), len(rows)), (18, 111))
+        self.assertEqual((len(built), len(rows)), (22, 216))
         self.assertTrue(all(r["intent met"] for r in rows))
         classes = collections.Counter(r["class"] for r in rows)
-        self.assertEqual(classes["agrees"], 98)
+        self.assertEqual(classes["agrees"], 180)
         self.assertEqual(classes["undeclared"], 0)
-        self.assertEqual(sum(v for k, v in classes.items() if k != "agrees"), 13)
+        self.assertEqual(sum(v for k, v in classes.items() if k != "agrees"), 36)
 
 
 class StrictDefault(unittest.TestCase):
@@ -85,12 +85,12 @@ class Reliability(unittest.TestCase):
 
     def test_a_fault_at_every_operation_leaves_no_trace(self):
         r = rel.r1_crash(self.vecs)
-        self.assertEqual(r["(entry, fault point) pairs, including before the swap"], 1536)
+        self.assertEqual(r["(entry, fault point) pairs, including before the swap"], 1900)
         self.assertEqual((r["pairs where a fault left any visible change or did not raise"], r["pairs where the retry differed from a clean run"]), (0, 0))
 
     def test_replay_is_deterministic(self):
         r = rel.r2_determinism(self.vecs)
-        self.assertEqual((r["replayed twice, equal"], r["key order shuffled, equal"]), (70, 70))
+        self.assertEqual((r["replayed twice, equal"], r["key order shuffled, equal"]), (74, 74))
         self.assertTrue(all(r["separate processes, equal digest under hash seeds"].values()))
 
     def test_prefix_integrity(self):
@@ -100,7 +100,7 @@ class Reliability(unittest.TestCase):
 
     def test_checks_per_act_are_bounded_in_calls_and_linear_in_grants(self):
         r = rel.r4_checks(self.vecs)
-        self.assertLessEqual(r["maximum over all acts"]["g_holds_calls"], 2)
+        self.assertLessEqual(r["maximum over all acts"]["g_holds_calls"], 3)
         self.assertLessEqual(r["maximum over all acts"]["ops"], 8)
         g = {x["unrelated grants"]: x for x in r["growth with the number of grants"]}
         self.assertEqual({x["authority check calls for the admission"] for x in g.values()}, {2})

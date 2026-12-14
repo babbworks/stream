@@ -70,7 +70,7 @@ mode recovers most of them (96 + 42 remain) at the price of letting the LEGAL-GA
 
 ## 2. The prototype's divergences from v0.1c, classified
 
-On the 52 vectors, the 18 new vectors and the corpora, every difference falls in one class: **declared** (an alpha 8.3 register row), **proposed** (rows 8.3-r4b, 8.3-r5b and
+On the 52 vectors, the 22 new vectors and the corpora, every difference falls in one class: **declared** (an alpha 8.3 register row), **proposed** (rows 8.3-r4b, 8.3-r5b and
 LEGAL-GAP-1 to 3 of PR #121; not adopted), **decided departure** (d-110 in-rule C, d-112 auto-acceptance), **v0.1c bug candidate** (the sample that settles a pending item), **downstream**
 or **not modelled**. None is left undeclared. A **v0.1c bug candidate** is a question for the owner, not a verdict.
 
@@ -81,7 +81,7 @@ and four digests): 166 entries agree, 3 same verdict by another clause (the two 
 every entry, 6 are fully modelled with a difference of clause, 18 contain an unmodelled entry. (The corpus run counts 46 not-modelled vector entries rather than 44: it judges a repeated log
 from v0.1c's entry stream, the port from the vector once.) The first port had 1 undeclared: an **all-or-nothing batch**, which the prototype took entry by entry; it now has `submit_batch`.
 
-**18 new vectors** (`gen-vectors-new.jsonl`, 111 steps): sample (S01 to S06), uses at the completing act (U01), in-rule C (C01 to C03), scoped auto-acceptance (A01 to A06), F stored (F01, F02).
+**22 new vectors** (`gen-vectors-new.jsonl`, 216 steps): sample and strict coordinates (S01 to S08), uses at the completing act, one vector per phase (U01a, U01b), in-rule C (C01 to C03), scoped auto-acceptance (A01 to A07, A07 generated: 27 combinations), F stored (F01, F02).
 The expected outcome of each step was **written by hand before the prototype ran**: **111 of 111 intents met** (the first run met 108: three steps in two vectors, S01 and S02, cited a pending transfer
 with the wrong destination book, an authoring error both kernels refused; fixed). Against v0.1c the same entries give 98 agreements and 13 differences, each classified:
 
@@ -108,13 +108,13 @@ Part of this is check order (the clause that decides depends on the order of che
 
 ## 4. Reliability (measured, nothing timed)
 
-- **Crash and half-apply.** A fault was injected before every operation of the effect plan of every accepted entry, and before the swap: **247 accepted entries, 1,536 fault points, 0** left any
+- **Crash and half-apply.** A fault was injected before every operation of the effect plan of every accepted entry, and before the swap: **329 accepted entries, 1,900 fault points, 0** left any
   visible change (history, effect, verdicts or taint), and **0** retries differed from a clean run. (A first version swapped 16 fields one by one, which is not atomic; the state is now one object
   replaced in one assignment.) Not tested: a process killed mid-write, a fault inside a batch, durability of a log.
-- **Replay determinism.** All 70 vectors: replayed twice equal; with every dict's key order shuffled equal; equal digests in separate processes under three hash seeds (0, 1, 424242).
-- **Seal prefix.** 320 prefixes: the digests after n entries from a full replay equal those of the first n entries alone (0 mismatches); 86 mutations of an accepted amount split the history-digest
+- **Replay determinism.** All 74 vectors: replayed twice equal; with every dict's key order shuffled equal; equal digests in separate processes under three hash seeds (0, 1, 424242).
+- **Seal prefix.** 425 prefixes: the digests after n entries from a full replay equal those of the first n entries alone (0 mismatches); 97 mutations of an accepted amount split the history-digest
   chain exactly at the mutated entry (0 exceptions). This is prefix integrity only; finality is external (d-100) and nothing here claims it.
-- **Bounded checks per act.** At most **2** authority-check calls and **8** effect operations per act over all vectors; a growth test (one admission, 0 to 200 unrelated grants) gives 2 calls
+- **Bounded checks per act.** At most **3** authority-check calls and **8** effect operations per act over all vectors; a growth test (one admission, 0 to 200 unrelated grants) gives 2 calls
   every time but **grants examined 8, 10, 28, 108, 408**: exactly two scans of each added grant. **Calls are constant; the scan is linear in the number of grants.** An index by holder and target
   would change that; it is not built and not claimed.
 
@@ -131,6 +131,44 @@ FND-131 to FND-134 in `design/registers/findings.csv`. No proposed row is new; r
 - The first port had a batch entry accepted; batches were added to the prototype.
 - Three steps in two new vectors (S01, S02) named the wrong destination book; both kernels refused; fixed.
 - A first recorded report said "v0.1c kernel imported: True" because it computed independence in a process that imports the v0.1c-side harness; it is now computed in a clean interpreter.
+
+## 5. Check discipline (standing rule of main 38401d0, applied to this patch)
+
+Every check this patch adds or tightens is listed with its pure statement and decision id, the frozen vector that kills it when it is switched off (a named mutation, `check_discipline.py`), generated rows that change, cost per act, and what it removes. Measured, recorded run: `files/experiments/gen-spec-kernel/check-discipline-results.json`. A check with no adopted statement that names its case, no decision, no killing vector, no generated counterexample, or an open conflict is **LAB-ONLY**: it stays in the prototype and ships nowhere. The rest are **SHIPPABLE AFTER THE GATE**: they need a declared break and a statement amendment first; nothing here is adopted.
+
+| check | statement | decision | counterexample test (kills the mutation) | generated rows that change | cost per act (on minus off) | removed or redundant | verdict |
+|---|---|---|---|---|---|---|---|
+| sample may cite a terminal item (relaxation of a core clause) | STMT-041 (adopted-in-part) | d-097 | new/S02 | 64 | ops 0.0026, coordinate_lookups 0.0026 | nothing removed | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
+| strict coordinates: a pending sample (M=1) is refused | STMT-041 (adopted-in-part); STMT-061 (adopted-in-part) | d-097 | new/S04 | 352 | ops -0.0026 | the general rule 'no phase law admits this coordinate' (STMT-112) is NOT shipped: measured, it changes 0 rows beyond these three cases | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
+| strict coordinates: a begin-phase settlement is refused | STMT-043 (adopted-in-part) | d-097 | new/S06 | 32 | ops -0.013 | with the table (subsume): event_for's 8.3-r6, 8.3-r3 and 8.1 coordinate refusals are redundant (0 rows change) | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
+| strict coordinates: the end of a pending begin with M=1 and D=1 (a pending reversal) is refused | STMT-045 (adopted-in-part) | d-097 | new/S08 | 16 | 0 on every counter | nothing removed | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
+| strict coordinates: a begin-phase undo (the reversal interval) is refused | STMT-044 (adopted-in-part) | d-097 | new/S07 | 100 | ops -0.0104 | as above | **LAB-ONLY** |
+| auto-acceptance scope match (counterparty, kind, boundary) | STMT-241 (adopted-in-part) | d-112, d-110 | new/A02, new/A03, new/A04, new/A07 | 19 | g_holds_calls -0.0573, grants_examined -0.1146, ops -0.1719, scope_comparisons 0.1615 | nothing removed | **LAB-ONLY** |
+| an auto-acceptance grant is bounded by uses or validity | NONE | d-112 | new/A05 | 0 | ops -0.0052 | nothing removed | **LAB-ONLY** |
+| in-rule C: standing over BOTH boundary and member | NONE | d-110 | new/A01, new/A02, new/A03, new/A04, new/A06, new/A07, new/C01, new/C02, new/C03 | 19 | g_holds_calls 0.0286, grants_examined 2.2865, ops -0.1094, scope_comparisons 0.1615 | nothing removed | **LAB-ONLY** |
+| a grant's use is consumed by the completing act only | STMT-052 (adopted-in-part) | d-096 | new/U01a, new/U01b | 4 | g_holds_calls 0.0052, grants_examined 0.0104, ops 0.0208 | nothing removed | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
+| a sample citing a pending item changes nothing | STMT-041 (adopted-in-part) | d-097 | new/S01 | 32 | ops 0.0078, coordinate_lookups 0.0026 | nothing removed | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
+| an entry commits atomically (copy then one assignment) | STMT-011 (adopted-in-part); STMT-287 (adopted-in-part) | d-094 | NONE kills it | 1571 | 0 on every counter | nothing removed | **SHIPPABLE AFTER THE GATE (declared break and statement amendment)** |
+| a batch is all-or-nothing | STMT-271 (adopted-in-part) | d-094 | ported/KB01 | not applicable | 0 on every counter | nothing removed | **LAB-ONLY** |
+
+Subsume test: event_for's refusals 8.3-r6 (retire outside instant), 8.3-r3 (sample D=1), 8.1 (undo cites nothing) replaced by coordinate_rule(): one table keyed by the phase laws: rows that change 0, vectors that fail [].
+
+
+**Lab-only flags (fail the rule):**
+- *begin-phase undo refused (reversal interval)*: conflicts with alpha 8.3 r3, which allows undo as "instant or a reversal interval"; an owner question (model it or refuse it).
+- *auto-acceptance scope match*: STMT-241 says a grant carries scope but names no counterparty, kind or boundary field.
+- *grant never unbounded*: no statement, no generated counterexample (validity needs a clock).
+- *in-rule C*: no statement for admission standing; not new in this patch (already in Legal since PR 107).
+- *batch all-or-nothing*: not new (v0.1c does it); listed so the gap is visible; generic falsifier only.
+- *atomic commit* ships as a property only: this implementation copies the whole derived state per act (O(state)); a journal of operations would be O(operations).
+
+**What the measurement removed or changed in my own work:**
+- The general strict check "no phase law admits this coordinate" (STMT-112, candidate) changed 0 rows beyond the three gap cases, so it was dropped; only those cases remain.
+- Replacing event_for's three coordinate refusals (8.3-r6, 8.3-r3, 8.1) by one table keyed by the phase laws changed 0 rows and failed 0 vectors: the three branches are redundant (not removed from the core; frozen clause, a declared break would be needed).
+- Duplicate controls U01c and U01d were deleted; U01 was replaced by generated per-phase vectors U01a/U01b; S02 now cites a genuinely terminal item (it killed nothing before); A07 is generated (27 combinations).
+- Vectors S03, S05 and F01 kill none of the named mutations; they stay only as conformance candidates for frozen clauses.
+- Core mutations measured: dropping the F check is killed only by F02; never consuming a use is killed by A01, A07, C02, C03, U01a, U01b.
+- `--render` of the table was added after the recorded run; it changes formatting only (two descriptive strings were also corrected).
 
 ## Limits
 

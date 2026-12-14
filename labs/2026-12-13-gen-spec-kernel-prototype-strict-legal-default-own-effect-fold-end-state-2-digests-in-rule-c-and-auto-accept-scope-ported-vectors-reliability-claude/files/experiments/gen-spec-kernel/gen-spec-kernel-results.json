@@ -146,10 +146,10 @@
   }
  },
  "3 replay on the prototype alone": {
-  "clean-interpreter run": "70 vectors replayed on the prototype alone; 70 pass; v0.1c kernel imported: False",
-  "pass": 70,
+  "clean-interpreter run": "74 vectors replayed on the prototype alone; 74 pass; v0.1c kernel imported: False",
+  "pass": 74,
   "v0.1c kernel imported": false,
-  "vectors": 70
+  "vectors": 74
  },
  "3a ported vectors": {
   "buckets": {
@@ -167,17 +167,19 @@
  },
  "3b new vectors": {
   "classes": {
-   "agrees": 98,
-   "decided departure (d-110)": 7,
+   "agrees": 180,
+   "decided departure (d-110)": 26,
    "decided departure (d-112)": 1,
+   "declared (alpha 6.3, FND-024): the use is consumed by the completing act only (STMT-052, d-096)": 2,
    "declared (alpha 8.3-r3)": 1,
    "declared (alpha 8.3-r6)": 1,
-   "proposed (strict phase law; rows LEGAL-GAP-1 to 3, not adopted)": 2,
+   "proposed (row 8.3-r5b, not adopted): v0.1c refuses a sample reading of a terminal item that alpha 8.3 r5 allows": 1,
+   "proposed (strict phase law; rows LEGAL-GAP-1 to 3, not adopted)": 3,
    "v0.1c bug candidate (row 8.3-r4b): its earlier sample settled the pending item, so the real settlement is refused": 1
   },
-  "intent met": 111,
-  "steps": 111,
-  "vectors": 18
+  "intent met": 216,
+  "steps": 216,
+  "vectors": 22
  },
  "3c refusal families": {
   "proposal": {
@@ -384,28 +386,28 @@
  },
  "4 reliability": {
   "R1 crash and half-apply": {
-   "(entry, fault point) pairs, including before the swap": 1536,
-   "accepted entries tested": 247,
+   "(entry, fault point) pairs, including before the swap": 1900,
+   "accepted entries tested": 329,
    "first problems": [],
    "pairs where a fault left any visible change or did not raise": 0,
    "pairs where the retry differed from a clean run": 0
   },
   "R2 replay determinism": {
-   "combined digest (first 16)": "c01217d87c92fd70",
-   "key order shuffled, equal": 70,
-   "replayed twice, equal": 70,
+   "combined digest (first 16)": "838d166f7551473a",
+   "key order shuffled, equal": 74,
+   "replayed twice, equal": 74,
    "separate processes, equal digest under hash seeds": {
     "0": true,
     "1": true,
     "424242": true
    },
-   "vectors": 70
+   "vectors": 74
   },
   "R3 seal prefix": {
-   "entries mutated (an accepted amount changed)": 86,
+   "entries mutated (an accepted amount changed)": 97,
    "mutations where the digest chain did not split exactly at the mutated entry": 0,
    "prefix mismatches": 0,
-   "prefixes compared (full replay against the prefix alone)": 320
+   "prefixes compared (full replay against the prefix alone)": 425
   },
   "R4 checks per act": {
    "by relation and phase": {
@@ -442,19 +444,19 @@
      }
     },
     "in instant": {
-     "acts": 106,
+     "acts": 165,
      "g_holds_calls": {
       "max": 2,
-      "mean": 0.36
+      "mean": 0.61
      },
      "grants_examined": {
-      "max": 10,
-      "mean": 1.4
+      "max": 58,
+      "mean": 6.9
      },
-     "most grants in the log": 4,
+     "most grants in the log": 29,
      "ops": {
       "max": 8,
-      "mean": 6.17
+      "mean": 4.98
      }
     },
     "is instant": {
@@ -474,67 +476,83 @@
      }
     },
     "may instant": {
-     "acts": 77,
+     "acts": 108,
      "g_holds_calls": {
       "max": 2,
-      "mean": 0.17
+      "mean": 0.12
      },
      "grants_examined": {
       "max": 6,
-      "mean": 0.49
+      "mean": 0.35
      },
-     "most grants in the log": 4,
+     "most grants in the log": 29,
      "ops": {
       "max": 4,
-      "mean": 2.62
+      "mean": 2.47
      }
     },
     "to begin": {
-     "acts": 1,
+     "acts": 4,
      "g_holds_calls": {
-      "max": 0,
-      "mean": 0.0
+      "max": 3,
+      "mean": 0.75
      },
      "grants_examined": {
-      "max": 0,
-      "mean": 0.0
+      "max": 10,
+      "mean": 2.5
      },
-     "most grants in the log": 0,
+     "most grants in the log": 2,
      "ops": {
-      "max": 0,
-      "mean": 0.0
+      "max": 3,
+      "mean": 1.25
+     }
+    },
+    "to end": {
+     "acts": 2,
+     "g_holds_calls": {
+      "max": 3,
+      "mean": 1.5
+     },
+     "grants_examined": {
+      "max": 10,
+      "mean": 5.0
+     },
+     "most grants in the log": 2,
+     "ops": {
+      "max": 5,
+      "mean": 2.5
      }
     },
     "to instant": {
-     "acts": 83,
+     "acts": 92,
      "g_holds_calls": {
-      "max": 2,
-      "mean": 0.1
+      "max": 3,
+      "mean": 0.16
      },
      "grants_examined": {
       "max": 12,
-      "mean": 0.36
+      "mean": 0.61
      },
      "most grants in the log": 3,
      "ops": {
       "max": 8,
-      "mean": 4.78
+      "mean": 4.73
      }
     },
     "to sample": {
-     "acts": 5,
+     "acts": 6,
      "g_holds_calls": {
-      "max": 0,
-      "mean": 0.0
+      "max": 3,
+      "mean": 0.5
      },
      "grants_examined": {
-      "max": 0,
-      "mean": 0.0
+      "max": 10,
+      "mean": 1.67
      },
-     "most grants in the log": 0,
+     "most grants in the log": 2,
      "ops": {
       "max": 1,
-      "mean": 0.4
+      "mean": 0.5
      }
     }
    },
@@ -576,8 +594,8 @@
     }
    ],
    "maximum over all acts": {
-    "g_holds_calls": 2,
-    "grants_examined": 12,
+    "g_holds_calls": 3,
+    "grants_examined": 58,
     "ops": 8
    }
   }

@@ -102,10 +102,11 @@ def vectors():
     s.transfer(book, unit, "ok", "settling the pending item still works afterwards (it was not settled by the sample)", M=0, links=s.cites(pend), o_reg=dest)
     out.append(s)
 
-    s = Scn("S02", "A sample may cite a terminal item with no transition (alpha 8.3 rule 5; proposed row 8.3-r5b)", ["8.3-r5", "d-097"])
+    s = Scn("S02", "A sample may cite a terminal item with no transition (alpha 8.3 rule 5; proposed row 8.3-r5b)", ["8.3-r5", "STMT-041", "d-097"])
     book, unit, _ = s.fund()
-    done, dest = s.transfer(book, unit, "ok", "an enacted transfer")
-    s.transfer(book, unit, "ok", "a sample cites the transfer: a reading", phase="sample", links=s.cites(done), o_reg=dest)
+    pend, dest = s.transfer(book, unit, "ok", "a pending transfer", M=1)
+    s.transfer(book, unit, "ok", "its settlement: the pending item is now TERMINAL (settled)", M=0, links=s.cites(pend), o_reg=dest)
+    s.transfer(book, unit, "ok", "a sample cites the settled pending item: a reading, no transition", phase="sample", links=s.cites(pend), o_reg=dest)
     out.append(s)
 
     s = Scn("S03", "A sample with D=1 is refused: a reading never undoes (alpha 8.3 rule 3)", ["8.3-r3", "d-097"])
@@ -118,6 +119,20 @@ def vectors():
     s = Scn("S04", "A sample with M=1 is refused: a sample takes no reserve (strict phase law, proposed LEGAL-GAP-1)", ["d-097"])
     book, unit, _ = s.fund()
     s.add("refused:3", "a pending sample", cell(0, 0, 1, 3, 0, 0), "sokm", {"s": {"reg": book}, "o": {"reg": book}, "k": {"reg": unit}, "m": {"steps": 10}}, phase="sample")
+    out.append(s)
+
+    s = Scn("S07", "The reversal interval is refused: a begin-phase undo of an establishment (strict; proposed LEGAL-GAP-3; no statement says it is refused)", ["8.3-r3", "STMT-044"])
+    book, unit, _ = s.fund()
+    done, dest = s.transfer(book, unit, "ok", "an enacted transfer")
+    s.add("refused:3", "a begin-phase undo citing it", cell(0, 0, 0, 3, 1, 0), "sokm", {"s": {"reg": book}, "o": {"reg": dest}, "k": {"reg": unit}, "m": {"steps": 10}},
+          links=s.cites(done), phase="begin")
+    out.append(s)
+
+    s = Scn("S08", "A pending reversal is unreachable: the end of a pending begin with M=1 and D=1 is refused (STMT-045; strict, proposed LEGAL-GAP-3)", ["STMT-045", "8.3-r7"])
+    book, unit, _ = s.fund()
+    bpos, dest = s.transfer(book, unit, "ok", "a pending begin (reserve held)", M=1, phase="begin")
+    s.add("refused:3", "an end carrying M=1 and D=1 citing it", cell(0, 0, 1, 3, 1, 0), "sokm", {"s": {"reg": book}, "o": {"reg": dest}, "k": {"reg": unit}, "m": {"steps": 10}},
+          links=s.cites(bpos), phase="end")
     out.append(s)
 
     s = Scn("S05", "Retire is instant only: a sample or begin with a retire link is refused (alpha 8.3 rule 6)", ["8.3-r6"])
@@ -133,14 +148,34 @@ def vectors():
     s.transfer(book, unit, "refused:3", "a settlement in the begin phase", M=0, phase="begin", links=s.cites(pend), o_reg=dest)
     out.append(s)
 
-    # ---------- uses are consumed by the completing act only (d-096) ----------
-    s = Scn("U01", "A grant's use is consumed by the completing act, not by a sample or a pending creation (d-096; v0.1c consumes at begin and sample)", ["d-096"])
-    p = s.principal("P")
-    book, unit, _ = s.fund()
-    pos = len(s.entries) + 1
-    s.add("ok", "root lets P pull from the book, 1 use, naming the settling act cell", cell(0, 0, 0, 2, 0, 1), "sok", {"s": {"reg": p}, "o": {"reg": book}, "k": ["pull", cell(0, 0, 0, 3, 0, 1)]},
-          extras={"uses": 1})
+    # ---------- uses are consumed by the completing act only (STMT-052, d-096): one vector per phase, generated ----------
+    def uses_world(tag, title):
+        s = Scn(tag, title, ["STMT-052", "d-096", "alpha 6.3"])
+        p = s.principal("P")
+        book, unit, _ = s.fund()
+        pos = len(s.entries) + 1
+        s.add("ok", "root lets P pull from the book, ONE use", cell(0, 0, 0, 2, 0, 1), "sok", {"s": {"reg": p}, "o": {"reg": book}, "k": ["pull"]}, extras={"uses": 1})
+        return s, p, book, unit
+
+    def p_transfer(s, p, book, unit, expect, note, phase="instant", M=0, links=None, o_reg=None):
+        pos = len(s.entries) + 1
+        o = s.new(pos, "o", BOOK) if o_reg is None else {"reg": o_reg}
+        s.add(expect, note, cell(0, 0, M, 3, 0, 1), "sokm", {"s": {"reg": book}, "o": o, "k": {"reg": unit}, "m": {"steps": 10}}, rec=p, links=links, phase=phase)
+        return pos, o["reg"]
+
+    s, p, book, unit = uses_world("U01a", "A sample does not consume the grant's one use; the next completing act does (v0.1c consumes at the sample)")
+    t, dest = s.transfer(book, unit, "ok", "root makes an enacted transfer T")
+    p_transfer(s, p, book, unit, "ok", "P samples T under the grant: a reading, no use consumed", phase="sample", links=s.cites(t), o_reg=dest)
+    p_transfer(s, p, book, unit, "ok", "P's instant transfer consumes the one use")
+    p_transfer(s, p, book, unit, "refused:4", "the use is gone: the next transfer is refused")
     out.append(s)
+
+    s, p, book, unit = uses_world("U01b", "A begin does not consume the use; the end does (v0.1c consumes at the begin and again at the end)")
+    bpos, dest = p_transfer(s, p, book, unit, "ok", "P begins a transfer: no use consumed", phase="begin")
+    p_transfer(s, p, book, unit, "ok", "P ends it: the completing act consumes the one use", phase="end", links=s.cites(bpos), o_reg=dest)
+    p_transfer(s, p, book, unit, "refused:4", "the use is gone")
+    out.append(s)
+
 
     # ---------- in-rule C (d-110) ----------
     s = Scn("C01", "In-rule C: a boundary owner cannot admit another owner's member without that owner's consent (v0.1c admits it)", ["d-110"])
@@ -199,6 +234,26 @@ def vectors():
                           "the grant names kind ITEM, MQ is a thing"))
     out.append(auto_world("A04", "Auto-acceptance: a wrong boundary is outside the scope", {"counterparty": "ok", "kind": "ok", "boundary": 99}, "refused:4",
                           "the grant names another boundary"))
+
+    # GENERATED: the scope match exhaustively. Each of counterparty, kind, boundary is unspecified, matching, or not matching: 27 combinations. The expected outcome is
+    # DERIVED from the rule (accepted iff every specified field matches), not written per case.
+    s = Scn("A07", "Auto-acceptance scope, generated: all 27 combinations of counterparty, kind and boundary (unspecified, matching, not matching)", ["d-112", "STMT-241"])
+    p, q = s.principal("P"), s.principal("Q")
+    _, bp = s.place(p, note="P owns BP")
+    act = cell(0, 0, 0, 0, 0, 1)
+    for cp_ in ("none", "match", "miss"):
+        for kd in ("none", "match", "miss"):
+            for bd in ("none", "match", "miss"):
+                pos = len(s.entries) + 1
+                m_ = s.new(pos, "s", THING)
+                s.add("ok", f"Q places a thing for combination counterparty={cp_} kind={kd} boundary={bd}", cell(0, 0, 0, 0, 0, 0), "so", {"s": m_, "o": s.new(pos, "o", BOUNDARY)}, rec=q)
+                scope = {"counterparty": {"none": None, "match": p, "miss": 99}[cp_], "kind": {"none": None, "match": THING, "miss": ITEM}[kd],
+                         "boundary": {"none": None, "match": bp, "miss": 98}[bd]}
+                s.add("ok", f"consent grant to P over the thing, scope {cp_}/{kd}/{bd}, 1 use", cell(0, 0, 0, 2, 0, 1), "sok", {"s": {"reg": p}, "o": {"reg": m_["reg"]}, "k": [act]},
+                      extras={"uses": 1, "scope": scope})
+                ok = all(x != "miss" for x in (cp_, kd, bd))
+                s.add("ok" if ok else "refused:4", f"P admits the thing into BP: {'inside' if ok else 'outside'} the scope", act, "so", {"s": {"reg": m_["reg"]}, "o": {"reg": bp}}, rec=p)
+    out.append(s)
 
     s = Scn("A05", "Auto-acceptance is never unbounded by default: a scoped grant with neither uses nor validity is refused (d-112)", ["d-112"])
     p, q = s.principal("P"), s.principal("Q")
@@ -263,6 +318,10 @@ def classify_difference(vid, row, declared):
     rule = row["rule"]
     if vid == "new/S01" and p_ok and not v_ok:
         return "v0.1c bug candidate (row 8.3-r4b): its earlier sample settled the pending item, so the real settlement is refused"
+    if vid in ("new/U01a", "new/U01b") and "6.3" in declared:
+        return "declared (alpha 6.3, FND-024): the use is consumed by the completing act only (STMT-052, d-096)"
+    if rule and rule.endswith("-PROPOSED"):
+        return "proposed (row 8.3-r5b, not adopted): v0.1c refuses a sample reading of a terminal item that alpha 8.3 r5 allows"
     if rule in ("d-110", "d-112"):
         return f"decided departure ({rule})"
     if rule == "LAW-COORDINATE":
