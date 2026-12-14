@@ -152,7 +152,7 @@ Semicolon-separated lists are used inside `comparison`, `source_ids`, and
 `observation_ids` fields. Every row points back to the exact comparison document
 and section it came from, so any one-liner can be audited against its source prose.
 
-### `sources.csv` — one row per outside source (18 backfill rows + 1 pending + 1 Aaronson-Watrous + 1 Cleve Anaxagoras + 1 Ball symmetry breaking + 1 Recursive Value of Learning claim sheet = 23)
+### `sources.csv` — one row per outside source (18 backfill rows + 1 pending + 1 Aaronson-Watrous + 1 Cleve Anaxagoras + 1 Ball symmetry breaking + 1 Recursive Value of Learning claim sheet + 3 OpenAI math summary registrations + 1 Naibo & Seiller = 27)
 
 | Column | Meaning |
 |---|---|
@@ -167,7 +167,7 @@ and section it came from, so any one-liner can be audited against its source pro
 | `comparison_doc` | Document(s) where the source is compared. |
 | `notes` | Verification state, local copies, caveats. |
 
-### `observations.csv` — one row per specific observation (76 rows at backfill; 136 after 2026-12-12 Macauley-Mortveit, Petri, Aaronson-Watrous and Cleve Anaxagoras full reads and trace-diagram commentary; 168 after Ball symmetry breaking; 192 after Recursive Value of Learning; 204 after adaptive networks and domain theory full-read summaries; 254 after adaptive networks and domain theory full comparisons)
+### `observations.csv` — one row per specific observation (76 rows at backfill; 136 after 2026-12-12 Macauley-Mortveit, Petri, Aaronson-Watrous and Cleve Anaxagoras full reads and trace-diagram commentary; 168 after Ball symmetry breaking; 192 after Recursive Value of Learning; 204 after adaptive networks and domain theory full-read summaries; 254 after adaptive networks and domain theory full comparisons; 274 after Naibo & Seiller)
 
 | Column | Meaning |
 |---|---|
@@ -191,7 +191,7 @@ limits, nonmonotonic items, T1–T5 dispositions, unreviewed-branch pointer; ori
 M1–M10 (plus the open/amusing sub-items inside M4, M5, M6 as their own rows),
 E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by item.
 
-### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending + 2 PR #41 extraction rows + 1 Macauley-Mortveit row + 3 Petri rows + 3 Aaronson-Watrous rows + 4 Cleve Anaxagoras rows + 3 Ball rows + 2 Recursive Value rows + 5 decision-16 rows + 2 adaptive full-comparison rows + 3 domain-theory full-comparison rows = 51)
+### `suggested-work.csv` — suggested tests/questions, deduplicated (22 backfill rows + 1 pending + 2 PR #41 extraction rows + 1 Macauley-Mortveit row + 3 Petri rows + 3 Aaronson-Watrous rows + 4 Cleve Anaxagoras rows + 3 Ball rows + 2 Recursive Value rows + 5 decision-16 rows + 2 adaptive full-comparison rows + 3 domain-theory full-comparison rows + 3 OpenAI math comparison rows + 4 Naibo & Seiller rows = 58)
 
 | Column | Meaning |
 |---|---|
@@ -214,6 +214,7 @@ E1–E5 framing, and §4 breaks 1–7. `backfill-checklist.md` accounts item by 
 
 Backfill status breakdown: **20 parked, 0 queued, 0 active, 1 done, 1 set_aside**, plus one post-backfill parked row for the pending q-stability comparison. On 2026-12-12 EXT-WORK-018 was dispositioned done by review/extraction and EXT-WORK-024/025 were added parked from PR #41, giving **22 parked, 0 queued, 0 active, 2 done, 1 set_aside** (25 total).
 On 2026-12-12 Macauley & Mortveit (EXT-SRC-003) was read in full via arXiv:0909.1723, adding EXT-OBS-093–102 and parked EXT-WORK-027. The Petri nets source (EXT-SRC-004) was also read in full, adding EXT-OBS-103–116 and parked EXT-WORK-028/029/030, giving **26 parked, 0 queued, 0 active, 2 done, 1 set_aside** (29 total); observations rose to 100. Aaronson & Watrous (EXT-SRC-020) was then read in full, adding EXT-OBS-117–132 and parked EXT-WORK-031–033 (renumbered during merge conflict resolution before landing to avoid collisions with parallel register rows), giving **29 parked, 0 queued, 0 active, 2 done, 1 set_aside** (32 total); observations rose to 116. Cleve Anaxagoras (EXT-SRC-021) was then read in full as OCR allows, adding EXT-OBS-133-151 and parked EXT-WORK-034-037, giving **33 parked, 0 queued, 0 active, 2 done, 1 set_aside** (36 total); observations rose to 135. Copyrighted 1949 text not committed. On 2026-12-12 the owner adopted the philosophical ingestion guidance (EXT-WORK-036 dispositioned done; concise protocol in `AGENTS.md`, full text `comparisons/philosophical-ingestion-guidance-draft.md`, template source-layers section added), giving **32 parked, 0 queued, 0 active, 3 done, 1 set_aside** (36 total); sources and observations unchanged. On 2026-12-12 agent commentary on the KM03 trace-diagram sketch was logged in the trace lab and as EXT-OBS-152, observations rising to 136; EXT-WORK-002 remains parked pending owner judgement and the replay-probe independence criterion. On 2026-12-12 Ball Chapter 1 symmetry breaking (EXT-SRC-022, read in full; book mapped only, CC BY-NC-ND 4.0, PDF not committed) added EXT-OBS-153-184 and parked EXT-WORK-038-040, and extended EXT-WORK-030/035 origins, giving **35 parked, 0 queued, 0 active, 3 done, 1 set_aside** (39 total); sources rose to 22, observations to 168. On 2026-12-12 the owner supplied the whole Recursive Value of Learning message attributed to an X post (EXT-SRC-023, unverified provenance, verbatim text fenced in comparison appendix; math audit found w_lambda formula false as stated for small lambda) adding EXT-OBS-185-208 and parked EXT-WORK-041-042, and extended EXT-WORK-001/007/038 origins, giving **37 parked, 0 queued, 0 active, 3 done, 1 set_aside** (41 total); sources rose to 23, observations to 192. On 2026-12-12 decision 16 full reads completed for adaptive networks (EXT-SRC-002, arXiv v1, licence/published identity unverified) and DTU domain theory lecture (EXT-SRC-005, unsigned, no licence), summary-level docs per owner source rule, adding EXT-OBS-209-220 and parked EXT-WORK-043-047, dispositioning EXT-WORK-020 done, giving **41 parked, 0 queued, 0 active, 4 done, 1 set_aside** (46 total); sources unchanged at 23, observations rose to 204. On 2026-12-12 owner explicitly asked full comparison for adaptive networks (EXT-SRC-002 only, domain theory summary at that pass), adding EXT-OBS-221-256 and parked EXT-WORK-048/049, extending EXT-WORK-001/030/038/043/044 origins, giving **43 parked, 0 queued, 0 active, 4 done, 1 set_aside** (48 total); sources unchanged 23, observations rose to 240. On 2026-12-12 the owner asked for the full domain theory comparison also (EXT-SRC-005, baseline main 5002cfe, stacked on adaptive PR #76), adding EXT-OBS-257-270 and parked EXT-WORK-050-052 (DC1 no-supremum Reader annotation revisionary/minor), extending EXT-WORK-038/046/047 origins, giving **46 parked, 0 queued, 0 active, 4 done, 1 set_aside** (51 total); sources unchanged at 23, observations rose to 254. Nothing adopted.
+On 2026-12-12 three OpenAI math manuscripts were registered at summary level on the owner's direction (EXT-SRC-024/025/026, mapped_from_note, papers not read) with parked comparison rows EXT-WORK-053/054/055, giving **49 parked, 0 queued, 0 active, 4 done, 1 set_aside** (54 total); sources rose to 26, observations unchanged at 254. (Counts in this README lagged those rows until reconciled in the Naibo & Seiller pass.) On 2026-12-13 the owner supplied Naibo & Seiller, "Mathematical proofs as algorithms, formalized proofs as programs" (EXT-SRC-027, 21-slide APMP deck read in full, CC BY-NC-ND 4.0, PDF not committed, baseline main `4728683`), adding EXT-OBS-271-290 and parked EXT-WORK-056-059 (DC1 restatement record revisionary/minor, gated on EXT-WORK-056 audit), extending EXT-WORK-001/017/027 origins, giving **53 parked, 0 queued, 0 active, 4 done, 1 set_aside** (58 total); sources rose to 27, observations to 274. Nothing adopted.
 Nothing backfilled is queued or active, because the owner has not queued it — parked
 is the honest state for "not yet, but do not lose it." The done row is polycursion
 T4 (changing a link alters later possibilities — already decided spec behaviour,
@@ -344,9 +345,9 @@ parts are proposals, captured as work rows, no new observation warranted).
 ## Files in this folder
 
 - `README.md` — this file.
-- `sources.csv` — 23 source rows (18 backfill + 1 pending q-stability, abstract only + Aaronson-Watrous, Cleve Anaxagoras, Ball Chapter 1 and Recursive Value of Learning claim sheet read in full as supplied).
-- `observations.csv` — 254 observation rows (76 backfill + 10 Macauley-Mortveit + 14 Petri + 16 Aaronson-Watrous + 19 Cleve Anaxagoras + 1 trace-diagram commentary + 32 Ball symmetry breaking + 24 Recursive Value of Learning + 12 decision-16 full-read summaries + 36 adaptive networks full comparison + 14 domain theory full comparison).
-- `suggested-work.csv` — 51 suggested-work rows (46 parked incl. pending q-stability, PR #41 extraction, Macauley-Mortveit, Petri, Aaronson-Watrous, Cleve Anaxagoras, Ball, Recursive Value and decision-16 rows, 4 done incl. EXT-WORK-036 guidance adoption and EXT-WORK-020 full reads, 1 set aside).
+- `sources.csv` — 27 source rows (18 backfill + 1 pending q-stability, abstract only + Aaronson-Watrous, Cleve Anaxagoras, Ball Chapter 1 and Recursive Value of Learning claim sheet read in full as supplied + 3 OpenAI math summary registrations, papers not read + Naibo & Seiller deck read in full).
+- `observations.csv` — 274 observation rows (76 backfill + 10 Macauley-Mortveit + 14 Petri + 16 Aaronson-Watrous + 19 Cleve Anaxagoras + 1 trace-diagram commentary + 32 Ball symmetry breaking + 24 Recursive Value of Learning + 12 decision-16 full-read summaries + 36 adaptive networks full comparison + 14 domain theory full comparison + 20 Naibo & Seiller).
+- `suggested-work.csv` — 58 suggested-work rows (53 parked incl. pending q-stability, PR #41 extraction, Macauley-Mortveit, Petri, Aaronson-Watrous, Cleve Anaxagoras, Ball, Recursive Value, decision-16, OpenAI math and Naibo & Seiller rows, 4 done incl. EXT-WORK-036 guidance adoption and EXT-WORK-020 full reads, 1 set aside).
 - `comparison-template.md` — template for future comparison documents.
 - `backfill-checklist.md` — item-by-item accounting for the three backfilled
   comparisons, counts, deduplication decisions, and verification results.
@@ -388,3 +389,8 @@ parts are proposals, captured as work rows, no new observation warranted).
 - `comparisons/domain-theory-dtu-2022.md` — DTU domain theory lecture
   full comparison, 2026-12-12 (EXT-SRC-005; unsigned page, no licence;
   summary expanded on owner ask, DC1 parked EXT-WORK-050).
+- `comparisons/naibo-seiller-proofs-algorithms-2026.md` — Naibo &
+  Seiller proofs-as-algorithms comparison, 2026-12-13 (EXT-SRC-027;
+  21-slide APMP deck read in full, CC BY-NC-ND 4.0, PDF not committed,
+  baseline main `4728683`; DC1 restatement record parked EXT-WORK-059,
+  gated on EXT-WORK-056 audit).
