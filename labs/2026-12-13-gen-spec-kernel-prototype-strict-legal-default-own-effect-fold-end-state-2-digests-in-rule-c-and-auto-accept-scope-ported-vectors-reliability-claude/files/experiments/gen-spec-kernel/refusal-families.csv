@@ -1,0 +1,27 @@
+code,v0.1c reason (digits folded),prototype,entries
+601,the cells differ in bits a continuation can't change,clause 5: stratum/frame-crossing,290
+601,settling goes from pending to committed,clause 3: phase/pairing,144
+601,a continuation names the same o as what it cites,clause 3: phase/identity-mismatch,65
+601,a continuation names the same s as what it cites,clause 3: phase/identity-mismatch,48
+601,a continuation names the same k as what it cites,clause 3: phase/identity-mismatch,16
+601,"settling posts the pending amount, unless it adjusts with a reason (d-N)",clause 3: phase/pairing,5
+601,the cells differ in bits a continuation can't change,clause 3: phase/identity-mismatch,1
+601,"settling posts the pending amount, unless it adjusts with a reason (d-N)",prototype: not modelled,1
+601,"of bookkeeping entries, only a time anchor can be continued, and only by undoing it",prototype: not modelled,1
+601,the cells differ in bits a continuation can't change,downstream of an earlier divergence,1
+601,an amendment names the same holder as its grant,prototype: not modelled,1
+601,adjust must cite a live grant,prototype: not modelled,1
+603,an end cites an open begin with the same position,clause 3: phase/pairing,256
+603,an end cites an open begin with the same position,prototype: not modelled,101
+603,an end cites an open begin with the same position,clause 5: stratum/frame-crossing,96
+603,an end cites an open begin with the same position,downstream of an earlier divergence,64
+603,an end cites an open begin with the same position,clause 3: phase/coordinate,16
+703,reversing would take the book below zero,clause 3: phase/pairing,6
+703,not enough available,clause 6: conservation/balance,4
+703,not enough available,clause 3: phase/identity-mismatch,4
+703,reversing would take the book below zero,prototype: not modelled,4
+703,not enough available,prototype accepts,3
+703,reversing would take the book below zero,downstream of an earlier divergence,2
+703,not enough available,prototype: not modelled,1
+703,not enough available,clause 5: stratum/promotion,1
+703,not enough available,downstream of an earlier divergence,1

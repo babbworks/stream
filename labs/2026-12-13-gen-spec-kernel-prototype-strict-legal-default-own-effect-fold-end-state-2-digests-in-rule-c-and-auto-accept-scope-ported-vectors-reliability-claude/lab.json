@@ -1,0 +1,321 @@
+{
+  "id": "2026-12-13-gen-spec-kernel-prototype-strict-legal-default-own-effect-fold-end-state-2-digests-in-rule-c-and-auto-accept-scope-ported-vectors-reliability-claude",
+  "title": "Gen-spec kernel prototype: strict Legal default, own effect fold, end-state/2 digests, in-rule C and auto-accept scope, ported vectors, reliability",
+  "question": "Can a gen-spec kernel prototype with its own state and effect fold, the Legal clauses, in-rule C, scoped auto-acceptance grants and the two-section end-state digests reproduce the 52 vectors and the probe corpora with every divergence from v0.1c classified (declared, v0.1c bug, undeclared); with the strict Legal default and the sample rows what remains undeclared or not modelled; what do crash and half-apply, replay determinism, seal prefix and checks per act measure; and what split of refusal codes 601, 603 and 703 does the evidence suggest? Nothing adopted; no speed claim.",
+  "author": "claude",
+  "created": "2026-12-13",
+  "kind": "changes",
+  "base": {
+    "commit": "75e84507166e3015ba3124f66f35f9d6e0753f6a",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen_kernel.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen_legal.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen_digest.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen_model.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/shadow.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/strict_report.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/vectors_port.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/vectors_new.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/run_vectors.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/refusal_families.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/reliability.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/test_gen_spec_kernel.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:kernel/v0.1c/kernel/kernel01c.py",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/init-sketch/stream.c",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/axes_minimal.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/check-discipline-first-run.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/check-discipline-results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/check_discipline.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/classify_corpora.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/classify_probes.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/coords_one_by_one.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/declared_breaks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/deferred.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/earn_o64.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/earn_slice2.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/end-state-digests.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/end_state.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/end_state_v2.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/fbit_attacks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/fbit_classify.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen-spec-kernel-results.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen-vectors-new.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen-vectors-ported.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen2.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/in_matrix.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/inrule_report.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/legal_core.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/monotone_probe.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/phase_laws.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/phase_vs_legal.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/refusal-families.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/refusal-to-clause.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/refusal_map.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/report.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/sample_fix.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/settle_vs_draft.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/test_check_discipline.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/test_gen_spec_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/test_generator_phase.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/test_legal_sample_axes.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/variant_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workload.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workloads/context.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workloads/context.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workloads/explicit.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workloads/explicit.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workloads/long-lag.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workloads/long-lag.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workloads/mixed.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workloads/mixed.stream",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workloads/no-time.json",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workloads/no-time.stream",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
