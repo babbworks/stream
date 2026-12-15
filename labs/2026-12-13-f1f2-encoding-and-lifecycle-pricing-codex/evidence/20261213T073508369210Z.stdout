@@ -1,0 +1,601 @@
+{
+  "cases": [
+    {
+      "alpha_enforced": "refuse:horizon",
+      "alpha_passive": "accept-isolated-guard",
+      "centre": "refuse:horizon",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "010201000002000005010101031d011e3e1f3c",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:horizon",
+          "decoded_horizon_passive_verdict": "accept-isolated-guard",
+          "entries": 55
+        },
+        "alpha-separate": {
+          "attempt_hex": "010201000002000005010101031d011e3e1f3c",
+          "bytes": 1165,
+          "decoded_enforced_verdict": "refuse:horizon",
+          "decoded_horizon_passive_verdict": "accept-isolated-guard",
+          "entries": 60
+        },
+        "centre": {
+          "attempt_hex": "010201000002000005010101031d011e3e1f3c",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:horizon",
+          "decoded_horizon_passive_verdict": "accept-isolated-guard",
+          "entries": 55
+        }
+      },
+      "guard": "horizon",
+      "prestate": {
+        "limit": 30,
+        "spent": 31
+      },
+      "probe": "act after horizon expiry",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:horizon",
+      "alpha_passive": "accept-isolated-guard",
+      "centre": "refuse:horizon",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "010201000002000005010101031d021e3e1f3c",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:horizon",
+          "decoded_horizon_passive_verdict": "accept-isolated-guard",
+          "entries": 55
+        },
+        "alpha-separate": {
+          "attempt_hex": "010201000002000005010101031d021e3e1f3c",
+          "bytes": 1165,
+          "decoded_enforced_verdict": "refuse:horizon",
+          "decoded_horizon_passive_verdict": "accept-isolated-guard",
+          "entries": 60
+        },
+        "centre": {
+          "attempt_hex": "010201000002000005010101031d021e3e1f3c",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:horizon",
+          "decoded_horizon_passive_verdict": "accept-isolated-guard",
+          "entries": 55
+        }
+      },
+      "guard": "horizon",
+      "prestate": {
+        "limit": 30,
+        "spent": 31
+      },
+      "probe": "resume after consuming expiry",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:sample_reserve",
+      "alpha_passive": "refuse:sample_reserve",
+      "centre": "refuse:sample_reserve",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "01020100000200000e010101031d0320012101",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:sample_reserve",
+          "decoded_horizon_passive_verdict": "refuse:sample_reserve",
+          "entries": 55
+        },
+        "alpha-separate": {
+          "attempt_hex": "01020100000200000e010101031d0320012101",
+          "bytes": 1165,
+          "decoded_enforced_verdict": "refuse:sample_reserve",
+          "decoded_horizon_passive_verdict": "refuse:sample_reserve",
+          "entries": 60
+        },
+        "centre": {
+          "attempt_hex": "01020100000200000e010101031d0320012101",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:sample_reserve",
+          "decoded_horizon_passive_verdict": "refuse:sample_reserve",
+          "entries": 55
+        }
+      },
+      "guard": "sample_reserve",
+      "prestate": {
+        "phase": "sample",
+        "reserve_delta": -1
+      },
+      "probe": "sample takes reserve",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:reported_move",
+      "alpha_passive": "refuse:reported_move",
+      "centre": "refuse:reported_move",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "01020100000200000f010101031d0422022300",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:reported_move",
+          "decoded_horizon_passive_verdict": "refuse:reported_move",
+          "entries": 55
+        },
+        "alpha-separate": {
+          "attempt_hex": "01020100000200000f010101031d0422022300",
+          "bytes": 1165,
+          "decoded_enforced_verdict": "refuse:reported_move",
+          "decoded_horizon_passive_verdict": "refuse:reported_move",
+          "entries": 60
+        },
+        "centre": {
+          "attempt_hex": "01020100000200000f010101031d0422022300",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:reported_move",
+          "decoded_horizon_passive_verdict": "refuse:reported_move",
+          "entries": 55
+        }
+      },
+      "guard": "reported_move",
+      "prestate": {
+        "promoted": false,
+        "source": "reported"
+      },
+      "probe": "reported defect moves stock without promotion",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:grant_attenuation",
+      "alpha_passive": "refuse:grant_attenuation",
+      "centre": "refuse:grant_attenuation",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "010201000002000009010101031d0524042502",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:grant_attenuation",
+          "decoded_horizon_passive_verdict": "refuse:grant_attenuation",
+          "entries": 55
+        },
+        "alpha-separate": {
+          "attempt_hex": "010201000002000009010101031d0524042502",
+          "bytes": 1165,
+          "decoded_enforced_verdict": "refuse:grant_attenuation",
+          "decoded_horizon_passive_verdict": "refuse:grant_attenuation",
+          "entries": 60
+        },
+        "centre": {
+          "attempt_hex": "010201000002000009010101031d0524042502",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:grant_attenuation",
+          "decoded_horizon_passive_verdict": "refuse:grant_attenuation",
+          "entries": 55
+        }
+      },
+      "guard": "grant_attenuation",
+      "prestate": {
+        "child_scope": 2,
+        "parent_scope": 1
+      },
+      "probe": "child grant exceeds parent",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:forced_close",
+      "alpha_passive": "refuse:forced_close",
+      "centre": "refuse:forced_close",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "010201000002000014010101031d0626012701",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:forced_close",
+          "decoded_horizon_passive_verdict": "refuse:forced_close",
+          "entries": 55
+        },
+        "alpha-separate": {
+          "attempt_hex": "010201000002000014010101031d0626012701",
+          "bytes": 1165,
+          "decoded_enforced_verdict": "refuse:forced_close",
+          "decoded_horizon_passive_verdict": "refuse:forced_close",
+          "entries": 60
+        },
+        "centre": {
+          "attempt_hex": "010201000002000014010101031d0626012701",
+          "bytes": 1095,
+          "decoded_enforced_verdict": "refuse:forced_close",
+          "decoded_horizon_passive_verdict": "refuse:forced_close",
+          "entries": 55
+        }
+      },
+      "guard": "forced_close",
+      "prestate": {
+        "child_closed_by_force": true,
+        "parent_closed": true
+      },
+      "probe": "close parent forces child close",
+      "scenario": "S1"
+    },
+    {
+      "alpha_enforced": "refuse:retry",
+      "alpha_passive": "refuse:retry",
+      "centre": "refuse:retry",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "01020100000200000f010101031d0728012901",
+          "bytes": 1319,
+          "decoded_enforced_verdict": "refuse:retry",
+          "decoded_horizon_passive_verdict": "refuse:retry",
+          "entries": 54
+        },
+        "alpha-separate": {
+          "attempt_hex": "01020100000200000f010101031d0728012901",
+          "bytes": 1437,
+          "decoded_enforced_verdict": "refuse:retry",
+          "decoded_horizon_passive_verdict": "refuse:retry",
+          "entries": 62
+        },
+        "centre": {
+          "attempt_hex": "01020100000200000f010101031d0728012901",
+          "bytes": 1319,
+          "decoded_enforced_verdict": "refuse:retry",
+          "decoded_horizon_passive_verdict": "refuse:retry",
+          "entries": 54
+        }
+      },
+      "guard": "retry",
+      "prestate": {
+        "retry_id_seen": true,
+        "would_apply_again": true
+      },
+      "probe": "identical retry counted twice",
+      "scenario": "S2"
+    },
+    {
+      "alpha_enforced": "refuse:rival_join",
+      "alpha_passive": "refuse:rival_join",
+      "centre": "refuse:rival_join",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "010201000002000006010101041d082a012b002c01",
+          "bytes": 1321,
+          "decoded_enforced_verdict": "refuse:rival_join",
+          "decoded_horizon_passive_verdict": "refuse:rival_join",
+          "entries": 54
+        },
+        "alpha-separate": {
+          "attempt_hex": "010201000002000006010101041d082a012b002c01",
+          "bytes": 1439,
+          "decoded_enforced_verdict": "refuse:rival_join",
+          "decoded_horizon_passive_verdict": "refuse:rival_join",
+          "entries": 62
+        },
+        "centre": {
+          "attempt_hex": "010201000002000006010101041d082a012b002c01",
+          "bytes": 1321,
+          "decoded_enforced_verdict": "refuse:rival_join",
+          "decoded_horizon_passive_verdict": "refuse:rival_join",
+          "entries": 54
+        }
+      },
+      "guard": "rival_join",
+      "prestate": {
+        "collapse": true,
+        "has_supremum": false,
+        "rivals": true
+      },
+      "probe": "rival findings merged without supremum",
+      "scenario": "S2"
+    },
+    {
+      "alpha_enforced": "refuse:reported_move",
+      "alpha_passive": "refuse:reported_move",
+      "centre": "refuse:reported_move",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "01020100000200000f010101031d0922022300",
+          "bytes": 1319,
+          "decoded_enforced_verdict": "refuse:reported_move",
+          "decoded_horizon_passive_verdict": "refuse:reported_move",
+          "entries": 54
+        },
+        "alpha-separate": {
+          "attempt_hex": "01020100000200000f010101031d0922022300",
+          "bytes": 1437,
+          "decoded_enforced_verdict": "refuse:reported_move",
+          "decoded_horizon_passive_verdict": "refuse:reported_move",
+          "entries": 62
+        },
+        "centre": {
+          "attempt_hex": "01020100000200000f010101031d0922022300",
+          "bytes": 1319,
+          "decoded_enforced_verdict": "refuse:reported_move",
+          "decoded_horizon_passive_verdict": "refuse:reported_move",
+          "entries": 54
+        }
+      },
+      "guard": "reported_move",
+      "prestate": {
+        "promoted": false,
+        "source": "reported"
+      },
+      "probe": "publish reported as enacted",
+      "scenario": "S2"
+    },
+    {
+      "alpha_enforced": "refuse:grant_attenuation",
+      "alpha_passive": "refuse:grant_attenuation",
+      "centre": "refuse:grant_attenuation",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "010201000002000009010101031d0a24042502",
+          "bytes": 1319,
+          "decoded_enforced_verdict": "refuse:grant_attenuation",
+          "decoded_horizon_passive_verdict": "refuse:grant_attenuation",
+          "entries": 54
+        },
+        "alpha-separate": {
+          "attempt_hex": "010201000002000009010101031d0a24042502",
+          "bytes": 1437,
+          "decoded_enforced_verdict": "refuse:grant_attenuation",
+          "decoded_horizon_passive_verdict": "refuse:grant_attenuation",
+          "entries": 62
+        },
+        "centre": {
+          "attempt_hex": "010201000002000009010101031d0a24042502",
+          "bytes": 1319,
+          "decoded_enforced_verdict": "refuse:grant_attenuation",
+          "decoded_horizon_passive_verdict": "refuse:grant_attenuation",
+          "entries": 54
+        }
+      },
+      "guard": "grant_attenuation",
+      "prestate": {
+        "child_scope": 2,
+        "parent_scope": 1
+      },
+      "probe": "executor exceeds manifest grant",
+      "scenario": "S2"
+    },
+    {
+      "alpha_enforced": "refuse:holding_clock",
+      "alpha_passive": "refuse:holding_clock",
+      "centre": "refuse:holding_clock",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "01020100000200000d010101041d0b2d012e032f02",
+          "bytes": 1321,
+          "decoded_enforced_verdict": "refuse:holding_clock",
+          "decoded_horizon_passive_verdict": "refuse:holding_clock",
+          "entries": 54
+        },
+        "alpha-separate": {
+          "attempt_hex": "01020100000200000d010101041d0b2d012e032f02",
+          "bytes": 1439,
+          "decoded_enforced_verdict": "refuse:holding_clock",
+          "decoded_horizon_passive_verdict": "refuse:holding_clock",
+          "entries": 62
+        },
+        "centre": {
+          "attempt_hex": "01020100000200000d010101041d0b2d012e032f02",
+          "bytes": 1321,
+          "decoded_enforced_verdict": "refuse:holding_clock",
+          "decoded_horizon_passive_verdict": "refuse:holding_clock",
+          "entries": 54
+        }
+      },
+      "guard": "holding_clock",
+      "prestate": {
+        "charge": 1,
+        "mode": "holding",
+        "suspended": true
+      },
+      "probe": "suspended-holding charged horizon",
+      "scenario": "S2"
+    },
+    {
+      "alpha_enforced": "refuse:balance",
+      "alpha_passive": "refuse:balance",
+      "centre": "refuse:balance",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "01020100000200000f010101031d0c30043106",
+          "bytes": 1014,
+          "decoded_enforced_verdict": "refuse:balance",
+          "decoded_horizon_passive_verdict": "refuse:balance",
+          "entries": 51
+        },
+        "alpha-separate": {
+          "attempt_hex": "01020100000200000f010101031d0c30043106",
+          "bytes": 1067,
+          "decoded_enforced_verdict": "refuse:balance",
+          "decoded_horizon_passive_verdict": "refuse:balance",
+          "entries": 55
+        },
+        "centre": {
+          "attempt_hex": "01020100000200000f010101031d0c30043106",
+          "bytes": 1014,
+          "decoded_enforced_verdict": "refuse:balance",
+          "decoded_horizon_passive_verdict": "refuse:balance",
+          "entries": 51
+        }
+      },
+      "guard": "balance",
+      "prestate": {
+        "balance": 2,
+        "withdrawal": 3
+      },
+      "probe": "transfer exceeds escrow",
+      "scenario": "S3"
+    },
+    {
+      "alpha_enforced": "refuse:condition",
+      "alpha_passive": "refuse:condition",
+      "centre": "refuse:condition",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "01020100000200000f010101021d0d3200",
+          "bytes": 1012,
+          "decoded_enforced_verdict": "refuse:condition",
+          "decoded_horizon_passive_verdict": "refuse:condition",
+          "entries": 51
+        },
+        "alpha-separate": {
+          "attempt_hex": "01020100000200000f010101021d0d3200",
+          "bytes": 1065,
+          "decoded_enforced_verdict": "refuse:condition",
+          "decoded_horizon_passive_verdict": "refuse:condition",
+          "entries": 55
+        },
+        "centre": {
+          "attempt_hex": "01020100000200000f010101021d0d3200",
+          "bytes": 1012,
+          "decoded_enforced_verdict": "refuse:condition",
+          "decoded_horizon_passive_verdict": "refuse:condition",
+          "entries": 51
+        }
+      },
+      "guard": "condition",
+      "prestate": {
+        "grant_live": false
+      },
+      "probe": "release without condition grant",
+      "scenario": "S3"
+    },
+    {
+      "alpha_enforced": "refuse:in_c",
+      "alpha_passive": "refuse:in_c",
+      "centre": "refuse:in_c",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "01020100000200000a010101031d0e33013400",
+          "bytes": 1014,
+          "decoded_enforced_verdict": "refuse:in_c",
+          "decoded_horizon_passive_verdict": "refuse:in_c",
+          "entries": 51
+        },
+        "alpha-separate": {
+          "attempt_hex": "01020100000200000a010101031d0e33013400",
+          "bytes": 1067,
+          "decoded_enforced_verdict": "refuse:in_c",
+          "decoded_horizon_passive_verdict": "refuse:in_c",
+          "entries": 55
+        },
+        "centre": {
+          "attempt_hex": "01020100000200000a010101031d0e33013400",
+          "bytes": 1014,
+          "decoded_enforced_verdict": "refuse:in_c",
+          "decoded_horizon_passive_verdict": "refuse:in_c",
+          "entries": 51
+        }
+      },
+      "guard": "in_c",
+      "prestate": {
+        "boundary_authority": true,
+        "member_authority": false
+      },
+      "probe": "foreign member admitted boundary-only",
+      "scenario": "S3"
+    },
+    {
+      "alpha_enforced": "refuse:in_c",
+      "alpha_passive": "refuse:in_c",
+      "centre": "refuse:in_c",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "01020100000200000a010101031d0f33003401",
+          "bytes": 1014,
+          "decoded_enforced_verdict": "refuse:in_c",
+          "decoded_horizon_passive_verdict": "refuse:in_c",
+          "entries": 51
+        },
+        "alpha-separate": {
+          "attempt_hex": "01020100000200000a010101031d0f33003401",
+          "bytes": 1067,
+          "decoded_enforced_verdict": "refuse:in_c",
+          "decoded_horizon_passive_verdict": "refuse:in_c",
+          "entries": 55
+        },
+        "centre": {
+          "attempt_hex": "01020100000200000a010101031d0f33003401",
+          "bytes": 1014,
+          "decoded_enforced_verdict": "refuse:in_c",
+          "decoded_horizon_passive_verdict": "refuse:in_c",
+          "entries": 51
+        }
+      },
+      "guard": "in_c",
+      "prestate": {
+        "boundary_authority": false,
+        "member_authority": true
+      },
+      "probe": "own member placed in foreign boundary",
+      "scenario": "S3"
+    },
+    {
+      "alpha_enforced": "refuse:retry",
+      "alpha_passive": "refuse:retry",
+      "centre": "refuse:retry",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "01020100000200000f010101031d1028012901",
+          "bytes": 1014,
+          "decoded_enforced_verdict": "refuse:retry",
+          "decoded_horizon_passive_verdict": "refuse:retry",
+          "entries": 51
+        },
+        "alpha-separate": {
+          "attempt_hex": "01020100000200000f010101031d1028012901",
+          "bytes": 1067,
+          "decoded_enforced_verdict": "refuse:retry",
+          "decoded_horizon_passive_verdict": "refuse:retry",
+          "entries": 55
+        },
+        "centre": {
+          "attempt_hex": "01020100000200000f010101031d1028012901",
+          "bytes": 1014,
+          "decoded_enforced_verdict": "refuse:retry",
+          "decoded_horizon_passive_verdict": "refuse:retry",
+          "entries": 51
+        }
+      },
+      "guard": "retry",
+      "prestate": {
+        "retry_id_seen": true,
+        "would_apply_again": true
+      },
+      "probe": "double settlement identical retry",
+      "scenario": "S3"
+    },
+    {
+      "alpha_enforced": "refuse:balance",
+      "alpha_passive": "refuse:balance",
+      "centre": "refuse:balance",
+      "encoded_fixture_plus_attempt": {
+        "alpha-inline": {
+          "attempt_hex": "01020100000200000f010101031d1130003102",
+          "bytes": 1014,
+          "decoded_enforced_verdict": "refuse:balance",
+          "decoded_horizon_passive_verdict": "refuse:balance",
+          "entries": 51
+        },
+        "alpha-separate": {
+          "attempt_hex": "01020100000200000f010101031d1130003102",
+          "bytes": 1067,
+          "decoded_enforced_verdict": "refuse:balance",
+          "decoded_horizon_passive_verdict": "refuse:balance",
+          "entries": 55
+        },
+        "centre": {
+          "attempt_hex": "01020100000200000f010101031d1130003102",
+          "bytes": 1014,
+          "decoded_enforced_verdict": "refuse:balance",
+          "decoded_horizon_passive_verdict": "refuse:balance",
+          "entries": 51
+        }
+      },
+      "guard": "balance",
+      "prestate": {
+        "balance": 0,
+        "withdrawal": 1
+      },
+      "probe": "negative book",
+      "scenario": "S3"
+    }
+  ],
+  "qualification": "isolated stipulated model; the encoded attempt is appended to a complete fixture for pricing, not asserted to occur at the fixture endpoint; accept means only the tested guard passed"
+}

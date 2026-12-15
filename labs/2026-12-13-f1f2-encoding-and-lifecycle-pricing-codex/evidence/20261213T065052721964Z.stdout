@@ -1,0 +1,164 @@
+{
+  "F2": {
+    "horizon": {
+      "probe": "act after expiry; expiry known",
+      "qualification": "conditional model: removal also removes the expiry guard",
+      "with": "refused by isolated assumed guard",
+      "without": "passes isolated guard: horizon not enforced"
+    },
+    "pace": {
+      "probe": "pace mismatch buffer/sample/gate",
+      "qualification": "gen-spec-1 does not define a pace mismatch refusal rule",
+      "with": "unknown",
+      "without": "unknown"
+    },
+    "reason": {
+      "probe": "remove child reason relation",
+      "qualification": "required declaration exists; no consequence rule specified",
+      "with": "unknown",
+      "without": "unknown"
+    }
+  },
+  "S1-manufacturing": [
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "passes isolated guard: horizon not enforced",
+      "basis": "gen-spec-1 section 7",
+      "centre": "refused by isolated assumed guard",
+      "guard": "horizon",
+      "probe": "act after horizon expiry"
+    },
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "passes isolated guard: horizon not enforced",
+      "basis": "gen-spec-1 section 7",
+      "centre": "refused by isolated assumed guard",
+      "guard": "horizon",
+      "probe": "resume after consuming expiry"
+    },
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "refused by isolated assumed guard",
+      "basis": "decision card 4",
+      "centre": "refused by isolated assumed guard",
+      "guard": "sample",
+      "probe": "sample takes reserve"
+    },
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "refused by isolated assumed guard",
+      "basis": "gen-spec-1 section 4",
+      "centre": "refused by isolated assumed guard",
+      "guard": "stratum",
+      "probe": "reported defect moves stock without promotion"
+    },
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "refused by isolated assumed guard",
+      "basis": "decision card 3",
+      "centre": "refused by isolated assumed guard",
+      "guard": "authority",
+      "probe": "child grant exceeds parent"
+    },
+    {
+      "alpha_enforced": "unknown: transition guard not specified",
+      "alpha_passive": "unknown: transition guard not specified",
+      "basis": "unspecified guard",
+      "centre": "unknown: transition guard not specified",
+      "guard": "closure_propagation",
+      "probe": "close parent forces child close"
+    }
+  ],
+  "S2-research": [
+    {
+      "alpha_enforced": "unknown: transition guard not specified",
+      "alpha_passive": "unknown: transition guard not specified",
+      "basis": "decision card 13; exact matching open",
+      "centre": "unknown: transition guard not specified",
+      "guard": "retry",
+      "probe": "identical retry counted twice"
+    },
+    {
+      "alpha_enforced": "unknown: transition guard not specified",
+      "alpha_passive": "unknown: transition guard not specified",
+      "basis": "decision cards 2 and 13",
+      "centre": "unknown: transition guard not specified",
+      "guard": "rival",
+      "probe": "rival findings merged without supremum"
+    },
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "refused by isolated assumed guard",
+      "basis": "gen-spec-1 section 4",
+      "centre": "refused by isolated assumed guard",
+      "guard": "stratum",
+      "probe": "publish reported as enacted"
+    },
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "refused by isolated assumed guard",
+      "basis": "decision card 3",
+      "centre": "refused by isolated assumed guard",
+      "guard": "authority",
+      "probe": "executor exceeds manifest grant"
+    },
+    {
+      "alpha_enforced": "unknown: transition guard not specified",
+      "alpha_passive": "unknown: transition guard not specified",
+      "basis": "gen-spec-1 section 7; clock details open",
+      "centre": "unknown: transition guard not specified",
+      "guard": "holding_clock",
+      "probe": "suspended-holding charged horizon"
+    }
+  ],
+  "S3-settlement": [
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "refused by isolated assumed guard",
+      "basis": "gen-spec-1 section 3",
+      "centre": "refused by isolated assumed guard",
+      "guard": "conservation",
+      "probe": "transfer exceeds escrow"
+    },
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "refused by isolated assumed guard",
+      "basis": "decision card 3",
+      "centre": "refused by isolated assumed guard",
+      "guard": "authority",
+      "probe": "release without condition grant"
+    },
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "refused by isolated assumed guard",
+      "basis": "in-rule C owner decision",
+      "centre": "refused by isolated assumed guard",
+      "guard": "in_c",
+      "probe": "foreign member admitted boundary-only"
+    },
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "refused by isolated assumed guard",
+      "basis": "in-rule C owner decision",
+      "centre": "refused by isolated assumed guard",
+      "guard": "in_c",
+      "probe": "own member placed in foreign boundary"
+    },
+    {
+      "alpha_enforced": "unknown: transition guard not specified",
+      "alpha_passive": "unknown: transition guard not specified",
+      "basis": "decision card 13; exact matching open",
+      "centre": "unknown: transition guard not specified",
+      "guard": "retry",
+      "probe": "double settlement identical retry"
+    },
+    {
+      "alpha_enforced": "refused by isolated assumed guard",
+      "alpha_passive": "refused by isolated assumed guard",
+      "basis": "gen-spec-1 section 3",
+      "centre": "refused by isolated assumed guard",
+      "guard": "conservation",
+      "probe": "negative book"
+    }
+  ]
+}

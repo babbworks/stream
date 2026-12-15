@@ -1,0 +1,194 @@
+{
+  "foreign_boundary": {
+    "after_grant": {
+      "missing_owners": [],
+      "verdict": "accepted"
+    },
+    "before_grant": {
+      "missing_owners": [
+        2
+      ],
+      "verdict": "refused"
+    },
+    "completed_survives_revoke": true
+  },
+  "foreign_member": {
+    "after_grant": {
+      "missing_owners": [],
+      "verdict": "accepted"
+    },
+    "before_grant": {
+      "missing_owners": [
+        2
+      ],
+      "verdict": "refused"
+    },
+    "completed_survives_revoke": true
+  },
+  "partial_then_revoked": {
+    "missing_owners": [
+      3
+    ],
+    "verdict": "refused"
+  },
+  "priced_sequences": {
+    "cross_owner_auto_existing_explicit_receipt": {
+      "bytes": 71,
+      "entries": 3,
+      "entry_bytes": 63,
+      "framing_bytes": 8,
+      "hex": [
+        "010101000008010101070e021501280a29012a012b022c01",
+        "01010100000c0101020213011501",
+        "01020100000200000a0101010610021101130115012a012c01"
+      ],
+      "lengths": [
+        24,
+        14,
+        25
+      ]
+    },
+    "cross_owner_auto_existing_no_receipt": {
+      "bytes": 56,
+      "entries": 2,
+      "entry_bytes": 49,
+      "framing_bytes": 7,
+      "hex": [
+        "010101000008010101070e021501280a29012a012b022c01",
+        "01020100000200000a0101010610021101130115012a012c01"
+      ],
+      "lengths": [
+        24,
+        25
+      ]
+    },
+    "cross_owner_auto_once_explicit_receipt": {
+      "bytes": 103,
+      "entries": 4,
+      "entry_bytes": 94,
+      "framing_bytes": 9,
+      "hex": [
+        "01010100000b0101020a0f011201280a29012a012b022c012d052e002fa801",
+        "010101000008010101070e021501280a29012a012b022c01",
+        "01010100000c0101020213011501",
+        "01020100000200000a0101010610021101130115012a012c01"
+      ],
+      "lengths": [
+        31,
+        24,
+        14,
+        25
+      ]
+    },
+    "cross_owner_auto_then_revoke_then_manual": {
+      "bytes": 171,
+      "entries": 7,
+      "entry_bytes": 159,
+      "framing_bytes": 12,
+      "hex": [
+        "01010100000b0101020a0f011201280a29012a012b022c012d052e002fa801",
+        "010101000008010101070e021501280a29012a012b022c01",
+        "01010100000c0101020213011501",
+        "010101000019010102011301",
+        "010101000008010101070e021502280a29012a012b022c01",
+        "010101000009010102090f01280a29012a012b022c012d052e002fa801",
+        "01020100000200000a0101010610021101130215022a012c01"
+      ],
+      "lengths": [
+        31,
+        24,
+        14,
+        12,
+        24,
+        29,
+        25
+      ]
+    },
+    "cross_owner_both_manual": {
+      "bytes": 145,
+      "entries": 5,
+      "entry_bytes": 135,
+      "framing_bytes": 10,
+      "hex": [
+        "010101000008010103070e011501280a29032a012b022c01",
+        "010101000008010103070e021502280a29032a012b022c01",
+        "010101000009010101090f03280a29032a012b022c012d052e002fa801",
+        "010101000009010102090f03280a29032a012b022c012d052e002fa801",
+        "01020100000200000a010103081002110113011402150116022a012c01"
+      ],
+      "lengths": [
+        24,
+        24,
+        29,
+        29,
+        29
+      ]
+    },
+    "cross_owner_existing_standing_grant": {
+      "bytes": 29,
+      "entries": 1,
+      "entry_bytes": 23,
+      "framing_bytes": 6,
+      "hex": [
+        "01020100000200000a010101051002110113012a012c01"
+      ],
+      "lengths": [
+        23
+      ]
+    },
+    "cross_owner_manual": {
+      "bytes": 86,
+      "entries": 3,
+      "entry_bytes": 78,
+      "framing_bytes": 8,
+      "hex": [
+        "010101000008010101070e021501280a29012a012b022c01",
+        "010101000009010102090f01280a29012a012b022c012d052e002fa801",
+        "01020100000200000a0101010610021101130115012a012c01"
+      ],
+      "lengths": [
+        24,
+        29,
+        25
+      ]
+    },
+    "cross_owner_one_auto_one_manual": {
+      "bytes": 162,
+      "entries": 6,
+      "entry_bytes": 151,
+      "framing_bytes": 11,
+      "hex": [
+        "01010100000b0101010a0f031201280a29032a012b022c012d052e002fa801",
+        "010101000008010103070e011501280a29032a012b022c01",
+        "010101000008010103070e021502280a29032a012b022c01",
+        "01010100000c0101010213011501",
+        "010101000009010102090f03280a29032a012b022c012d052e002fa801",
+        "01020100000200000a010103081002110113011402150116022a012c01"
+      ],
+      "lengths": [
+        31,
+        24,
+        24,
+        14,
+        29,
+        29
+      ]
+    }
+  },
+  "same_owner": "accepted without grant",
+  "scoped_auto": {
+    "completed_survives_revoke": true,
+    "duplicate_and_exhausted_reuse_refused": true,
+    "either_side_and_asymmetric_mix": true,
+    "missing_scope_fields_refused": 8,
+    "priced_scope_and_decoded_request_match": true,
+    "provenance": {
+      "grant_id": 7,
+      "grantor": 2,
+      "mode": "auto",
+      "uses_remaining": 1
+    },
+    "revoked_pending_loses_consent": true,
+    "scope_mismatches_refused": 8
+  }
+}

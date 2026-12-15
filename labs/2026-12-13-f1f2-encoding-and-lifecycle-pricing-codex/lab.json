@@ -1,0 +1,125 @@
+{
+  "id": "2026-12-13-f1f2-encoding-and-lifecycle-pricing-codex",
+  "title": "f1f2 encoding and lifecycle pricing",
+  "question": "How do initiation-centre and annotated alpha compare across the F1 sector corpus, F2 ablations and lifecycle sequence costs?",
+  "author": "codex",
+  "created": "2026-12-13",
+  "kind": "changes",
+  "base": {
+    "commit": "687a14b61fda1ca9142261b49f78de6f4c657fe6",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/gen-spec-1.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/kernel-explorations/notes/f1-sector-corpus.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/kernel-explorations/notes/f1f2-fbit-test-design.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/pricing.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/corpus.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/probes.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/README.md",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/ablation.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/attacks.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/consent.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/lifecycle.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/replay.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/probe_matrix.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/check_all.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/native_c.py",
+      "how": "changes"
+    },
+    {
+      "ref": "lab:2026-12-13-in-act-authority-variants-a-boundary-b-member-c-both-verdicts-o-twins-cost-attacks-inventory-fix-claude",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/cost_components.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/cadence_audit.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/f2_costs.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/native_s3.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/consent_costs.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/manifest_costs.py",
+      "how": "changes"
+    },
+    {
+      "ref": "lab:2026-12-12-legal-corpora-rule-level-breaks-register-canonical-end-state-serialisation-binary-workload-claude",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/native_consent_wire.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/prototype_crosscheck.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/native_consent_wire.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1f2-encoding/prototype_crosscheck.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}

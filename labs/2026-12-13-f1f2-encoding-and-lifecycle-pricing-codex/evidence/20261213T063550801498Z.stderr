@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "<work>/experiments/f1f2-encoding/corpus.py", line 103, in <module>
+    main()
+  File "<work>/experiments/f1f2-encoding/corpus.py", line 96, in main
+    assert len(events) + boards >= 50, (name, len(events), boards)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('S3-settlement', 45, 4)

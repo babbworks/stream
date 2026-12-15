@@ -1,0 +1,72 @@
+{
+  "S1-manufacturing": {
+    "pricing": {
+      "alpha_inline": [
+        53,
+        998
+      ],
+      "alpha_separate": [
+        57,
+        1051
+      ],
+      "centre": [
+        53,
+        998
+      ]
+    },
+    "proxy_final_state": {
+      "batches_shipped": 8,
+      "defect_promoted": true,
+      "reserved_stock_remaining": 0,
+      "suspended": false
+    },
+    "qualification": "business checks only; not a STREAM legality verdict"
+  },
+  "S2-research": {
+    "pricing": {
+      "alpha_inline": [
+        51,
+        959
+      ],
+      "alpha_separate": [
+        57,
+        1043
+      ],
+      "centre": [
+        51,
+        959
+      ]
+    },
+    "proxy_final_state": {
+      "observed": 8,
+      "promoted": 8,
+      "publication_contacts": 8,
+      "reviewed": 8
+    },
+    "qualification": "business checks only; not a STREAM legality verdict"
+  },
+  "S3-settlement": {
+    "pricing": {
+      "alpha_inline": [
+        50,
+        978
+      ],
+      "alpha_separate": [
+        54,
+        1031
+      ],
+      "centre": [
+        50,
+        978
+      ]
+    },
+    "proxy_final_state": {
+      "escrow": 0,
+      "external": -16,
+      "left": 9,
+      "right": 7,
+      "settled_invoices": 8
+    },
+    "qualification": "business checks only; not a STREAM legality verdict"
+  }
+}

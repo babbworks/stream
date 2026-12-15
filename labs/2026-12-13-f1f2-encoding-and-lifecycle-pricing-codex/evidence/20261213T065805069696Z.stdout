@@ -1,0 +1,103 @@
+{
+  "close_offer": "offer recorded; child remains open",
+  "horizon": [
+    {
+      "elapsed_charged": 12,
+      "enforce_horizon": true,
+      "mode": "consuming",
+      "next_act": "refused",
+      "resume": "refused",
+      "resume_at": 12
+    },
+    {
+      "elapsed_charged": 3,
+      "enforce_horizon": true,
+      "mode": "holding",
+      "next_act": "accepted",
+      "resume": "accepted",
+      "resume_at": 12
+    },
+    {
+      "elapsed_charged": 12,
+      "enforce_horizon": false,
+      "mode": "consuming",
+      "next_act": "accepted",
+      "resume": "accepted",
+      "resume_at": 12
+    }
+  ],
+  "prices": {
+    "close_offer": {
+      "bytes": 21,
+      "entries": 1,
+      "entry_bytes": 15,
+      "framing_bytes": 6,
+      "hex": [
+        "010201000002000007010101010d02"
+      ],
+      "lengths": [
+        15
+      ]
+    },
+    "initiate": {
+      "bytes": 29,
+      "entries": 1,
+      "entry_bytes": 23,
+      "framing_bytes": 6,
+      "hex": [
+        "010201000002000001010101050101021e030104010501"
+      ],
+      "lengths": [
+        23
+      ]
+    },
+    "promote": {
+      "bytes": 39,
+      "entries": 2,
+      "entry_bytes": 32,
+      "framing_bytes": 7,
+      "hex": [
+        "01020100000200001101010100",
+        "010201000002000006010101030a010b010c01"
+      ],
+      "lengths": [
+        13,
+        19
+      ]
+    },
+    "suspend_resume_consuming": {
+      "bytes": 57,
+      "entries": 3,
+      "entry_bytes": 49,
+      "framing_bytes": 8,
+      "hex": [
+        "010201000002000001010101050101021e030104010501",
+        "01020100000200000401010100",
+        "01020100000200000505010100"
+      ],
+      "lengths": [
+        23,
+        13,
+        13
+      ]
+    },
+    "suspend_resume_holding": {
+      "bytes": 57,
+      "entries": 3,
+      "entry_bytes": 49,
+      "framing_bytes": 8,
+      "hex": [
+        "010201000002000001010101050101021e030104020501",
+        "01020100000200000401010100",
+        "01020100000200000505010100"
+      ],
+      "lengths": [
+        23,
+        13,
+        13
+      ]
+    }
+  },
+  "promotion": "reported identity promoted once; enacted source refused by model",
+  "qualification": "deterministic candidate model, not a STREAM legality proof"
+}

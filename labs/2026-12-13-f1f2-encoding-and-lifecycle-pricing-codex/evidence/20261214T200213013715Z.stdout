@@ -1,0 +1,144 @@
+{
+  "qualification": "Frozen upstream prototype vectors reexecuted without v0.1c; analogues for sample and authority probes only, not the F1 scenario traces, F2 clocks or a wire encoding.",
+  "source_commit": "703e99899a3d868821895edda145cfe9cd98f89f",
+  "vectors": [
+    {
+      "all_verdicts_and_four_digests": "matched",
+      "entries": 5,
+      "last_clause": null,
+      "last_outcome": "accepted",
+      "refusals": [],
+      "title": "A sample citing a pending item is a reading: the pending item stays pending and its reserve stays held (proposed row 8.3-r4b)",
+      "vector": "new/S01"
+    },
+    {
+      "all_verdicts_and_four_digests": "matched",
+      "entries": 3,
+      "last_clause": 3,
+      "last_outcome": "refused",
+      "refusals": [
+        {
+          "clause": 3,
+          "note": "a pending sample",
+          "pos": 3
+        }
+      ],
+      "title": "A sample with M=1 is refused: a sample takes no reserve (strict phase law, proposed LEGAL-GAP-1)",
+      "vector": "new/S04"
+    },
+    {
+      "all_verdicts_and_four_digests": "matched",
+      "entries": 7,
+      "last_clause": null,
+      "last_outcome": "accepted",
+      "refusals": [
+        {
+          "clause": 4,
+          "note": "P admits Q's member MQ into BP with no consent",
+          "pos": 6
+        }
+      ],
+      "title": "In-rule C: a boundary owner cannot admit another owner's member without that owner's consent (v0.1c admits it)",
+      "vector": "new/C01"
+    },
+    {
+      "all_verdicts_and_four_digests": "matched",
+      "entries": 9,
+      "last_clause": 4,
+      "last_outcome": "refused",
+      "refusals": [
+        {
+          "clause": 4,
+          "note": "P admits MQ into BP2: the consent's one use is gone",
+          "pos": 9
+        }
+      ],
+      "title": "In-rule C: a standing consent grant from the member's owner lets the boundary owner admit; uses bound it",
+      "vector": "new/C02"
+    },
+    {
+      "all_verdicts_and_four_digests": "matched",
+      "entries": 9,
+      "last_clause": null,
+      "last_outcome": "accepted",
+      "refusals": [],
+      "title": "Auto-acceptance: an admission inside the scope (counterparty, kind, boundary) is accepted",
+      "vector": "new/A01"
+    },
+    {
+      "all_verdicts_and_four_digests": "matched",
+      "entries": 9,
+      "last_clause": 4,
+      "last_outcome": "refused",
+      "refusals": [
+        {
+          "clause": 4,
+          "note": "the grant names another counterparty",
+          "pos": 9
+        }
+      ],
+      "title": "Auto-acceptance: a wrong counterparty is outside the scope",
+      "vector": "new/A02"
+    },
+    {
+      "all_verdicts_and_four_digests": "matched",
+      "entries": 9,
+      "last_clause": 4,
+      "last_outcome": "refused",
+      "refusals": [
+        {
+          "clause": 4,
+          "note": "the grant names kind ITEM, MQ is a thing",
+          "pos": 9
+        }
+      ],
+      "title": "Auto-acceptance: a wrong kind is outside the scope",
+      "vector": "new/A03"
+    },
+    {
+      "all_verdicts_and_four_digests": "matched",
+      "entries": 9,
+      "last_clause": 4,
+      "last_outcome": "refused",
+      "refusals": [
+        {
+          "clause": 4,
+          "note": "the grant names another boundary",
+          "pos": 9
+        }
+      ],
+      "title": "Auto-acceptance: a wrong boundary is outside the scope",
+      "vector": "new/A04"
+    },
+    {
+      "all_verdicts_and_four_digests": "matched",
+      "entries": 5,
+      "last_clause": 4,
+      "last_outcome": "refused",
+      "refusals": [
+        {
+          "clause": 4,
+          "note": "a scoped grant with no uses and no validity",
+          "pos": 5
+        }
+      ],
+      "title": "Auto-acceptance is never unbounded by default: a scoped grant with neither uses nor validity is refused (d-112)",
+      "vector": "new/A05"
+    },
+    {
+      "all_verdicts_and_four_digests": "matched",
+      "entries": 9,
+      "last_clause": 4,
+      "last_outcome": "refused",
+      "refusals": [
+        {
+          "clause": 4,
+          "note": "the settlement is refused: the pending request lost its consent",
+          "pos": 9
+        }
+      ],
+      "title": "A pending admission needs the grant to name the settling cell too; revoking between request and settlement refuses the settlement (d-112)",
+      "vector": "new/A06"
+    }
+  ]
+}

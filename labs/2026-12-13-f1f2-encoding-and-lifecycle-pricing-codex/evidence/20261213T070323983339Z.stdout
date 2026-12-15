@@ -1,0 +1,106 @@
+{
+  "cases": {
+    "both_foreign_both_grants": {
+      "kernel_holds_calls": 3,
+      "kernel_owns_calls": 6,
+      "legal": [
+        "legal",
+        null,
+        "clauses 1,2,3,5,6 and authority pass",
+        null
+      ],
+      "legal_checks": {
+        "in_acts": 1,
+        "standing_boundary": 1,
+        "standing_member": 1
+      },
+      "reason": "",
+      "verdict": "accepted"
+    },
+    "both_foreign_one_grant": {
+      "kernel_holds_calls": 2,
+      "kernel_owns_calls": 5,
+      "legal": [
+        "illegal",
+        4,
+        "in act needs both: boundary ok, member NO",
+        "OPEN-in-C"
+      ],
+      "legal_checks": {
+        "in_acts": 1,
+        "standing_boundary": 1,
+        "standing_member": 1
+      },
+      "reason": "no authority over the member",
+      "verdict": "refused 705"
+    },
+    "foreign_boundary_granted": {
+      "kernel_holds_calls": 2,
+      "kernel_owns_calls": 5,
+      "legal": [
+        "legal",
+        null,
+        "clauses 1,2,3,5,6 and authority pass",
+        null
+      ],
+      "legal_checks": {
+        "in_acts": 1,
+        "standing_boundary": 1,
+        "standing_member": 1
+      },
+      "reason": "",
+      "verdict": "accepted"
+    },
+    "foreign_boundary_no_grant": {
+      "kernel_holds_calls": 1,
+      "kernel_owns_calls": 3,
+      "legal": [
+        "illegal",
+        4,
+        "in act needs both: boundary NO, member NO",
+        "OPEN-in-C"
+      ],
+      "legal_checks": {
+        "in_acts": 1,
+        "standing_boundary": 1
+      },
+      "reason": "no authority over the boundary",
+      "verdict": "refused 705"
+    },
+    "foreign_member_granted": {
+      "kernel_holds_calls": 2,
+      "kernel_owns_calls": 5,
+      "legal": [
+        "legal",
+        null,
+        "clauses 1,2,3,5,6 and authority pass",
+        null
+      ],
+      "legal_checks": {
+        "in_acts": 1,
+        "standing_boundary": 1,
+        "standing_member": 1
+      },
+      "reason": "",
+      "verdict": "accepted"
+    },
+    "foreign_member_no_grant": {
+      "kernel_holds_calls": 1,
+      "kernel_owns_calls": 4,
+      "legal": [
+        "illegal",
+        4,
+        "in act needs both: boundary ok, member NO",
+        "OPEN-in-C"
+      ],
+      "legal_checks": {
+        "in_acts": 1,
+        "standing_boundary": 1,
+        "standing_member": 1
+      },
+      "reason": "no authority over the member",
+      "verdict": "refused 705"
+    }
+  },
+  "qualification": "C-patched v0.1c and Legal() agree on these fixtures; no proof of gen-spec lifecycle, request delivery, auto-acceptance or proxy byte equivalence"
+}

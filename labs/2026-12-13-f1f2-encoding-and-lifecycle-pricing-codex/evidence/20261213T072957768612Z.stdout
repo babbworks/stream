@@ -1,0 +1,90 @@
+{
+  "S1-manufacturing": {
+    "decoded_variant_states_equal": true,
+    "pricing": {
+      "alpha_inline": [
+        54,
+        1075
+      ],
+      "alpha_separate": [
+        59,
+        1145
+      ],
+      "centre": [
+        54,
+        1075
+      ],
+      "clock": {
+        "bounded_horizon_events_checked": 49,
+        "event_times_match": true,
+        "logical_time_hours": 54
+      }
+    },
+    "proxy_final_state": {
+      "batches_shipped": 8,
+      "defect_promoted": true,
+      "reserved_stock_remaining": 0,
+      "suspended": false
+    },
+    "qualification": "business checks only; not a STREAM legality verdict"
+  },
+  "S2-research": {
+    "decoded_variant_states_equal": true,
+    "pricing": {
+      "alpha_inline": [
+        53,
+        1299
+      ],
+      "alpha_separate": [
+        61,
+        1417
+      ],
+      "centre": [
+        53,
+        1299
+      ],
+      "clock": {
+        "bounded_horizon_events_checked": 0,
+        "event_times_match": true,
+        "logical_time_hours": 53
+      }
+    },
+    "proxy_final_state": {
+      "observed": 8,
+      "promoted": 8,
+      "publication_contacts": 8,
+      "reviewed": 8
+    },
+    "qualification": "business checks only; not a STREAM legality verdict"
+  },
+  "S3-settlement": {
+    "decoded_variant_states_equal": true,
+    "pricing": {
+      "alpha_inline": [
+        50,
+        994
+      ],
+      "alpha_separate": [
+        54,
+        1047
+      ],
+      "centre": [
+        50,
+        994
+      ],
+      "clock": {
+        "bounded_horizon_events_checked": 46,
+        "event_times_match": true,
+        "logical_time_hours": 50
+      }
+    },
+    "proxy_final_state": {
+      "escrow": 0,
+      "external": -16,
+      "left": 9,
+      "right": 7,
+      "settled_invoices": 8
+    },
+    "qualification": "business checks only; not a STREAM legality verdict"
+  }
+}
