@@ -1,0 +1,1690 @@
+[
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "611d4003c1c678104bdcfcfb432ba95b56c3bc61ce4573b51484f8fae4f6882e",
+    "common_bytes_unchanged": 583,
+    "depth": 1,
+    "eligibility_proxy": {
+      "ambiguous_pending": 46,
+      "most_recent_fallbacks": 25,
+      "most_recent_hits": 72,
+      "pending_count_histogram": {
+        "1": 51,
+        "2": 27,
+        "3": 13,
+        "4": 1,
+        "5": 2,
+        "6": 3
+      },
+      "settlements": 97,
+      "sole_pending": 51,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "12": 97
+        },
+        "max": 12,
+        "mean": 7.24,
+        "min": 4,
+        "p50": 5.0,
+        "total": 2172
+      },
+      "rebinds": 97,
+      "reuse_hits": 0,
+      "setup_bytes": 194,
+      "whole_sequence_bytes": 2755
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "12": 35,
+          "13": 62
+        },
+        "max": 13,
+        "mean": 7.447,
+        "min": 4,
+        "p50": 5.0,
+        "total": 2234
+      },
+      "whole_sequence_bytes": 2817
+    },
+    "preset": "context",
+    "remaining_open": 0,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "6": 97
+        },
+        "max": 6,
+        "mean": 5.3,
+        "min": 4,
+        "p50": 5.0,
+        "total": 1590
+      },
+      "whole_sequence_bytes": 2173
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "611d4003c1c678104bdcfcfb432ba95b56c3bc61ce4573b51484f8fae4f6882e",
+    "common_bytes_unchanged": 583,
+    "depth": 2,
+    "eligibility_proxy": {
+      "ambiguous_pending": 46,
+      "most_recent_fallbacks": 25,
+      "most_recent_hits": 72,
+      "pending_count_histogram": {
+        "1": 51,
+        "2": 27,
+        "3": 13,
+        "4": 1,
+        "5": 2,
+        "6": 3
+      },
+      "settlements": 97,
+      "sole_pending": 51,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "15": 97
+        },
+        "max": 15,
+        "mean": 8.21,
+        "min": 4,
+        "p50": 5.0,
+        "total": 2463
+      },
+      "rebinds": 97,
+      "reuse_hits": 0,
+      "setup_bytes": 194,
+      "whole_sequence_bytes": 3046
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "15": 35,
+          "16": 62
+        },
+        "max": 16,
+        "mean": 8.417,
+        "min": 4,
+        "p50": 5.0,
+        "total": 2525
+      },
+      "whole_sequence_bytes": 3108
+    },
+    "preset": "context",
+    "remaining_open": 0,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "6": 97
+        },
+        "max": 6,
+        "mean": 5.3,
+        "min": 4,
+        "p50": 5.0,
+        "total": 1590
+      },
+      "whole_sequence_bytes": 2173
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "611d4003c1c678104bdcfcfb432ba95b56c3bc61ce4573b51484f8fae4f6882e",
+    "common_bytes_unchanged": 583,
+    "depth": 3,
+    "eligibility_proxy": {
+      "ambiguous_pending": 46,
+      "most_recent_fallbacks": 25,
+      "most_recent_hits": 72,
+      "pending_count_histogram": {
+        "1": 51,
+        "2": 27,
+        "3": 13,
+        "4": 1,
+        "5": 2,
+        "6": 3
+      },
+      "settlements": 97,
+      "sole_pending": 51,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "18": 97
+        },
+        "max": 18,
+        "mean": 9.18,
+        "min": 4,
+        "p50": 5.0,
+        "total": 2754
+      },
+      "rebinds": 97,
+      "reuse_hits": 0,
+      "setup_bytes": 194,
+      "whole_sequence_bytes": 3337
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "18": 35,
+          "19": 62
+        },
+        "max": 19,
+        "mean": 9.387,
+        "min": 4,
+        "p50": 5.0,
+        "total": 2816
+      },
+      "whole_sequence_bytes": 3399
+    },
+    "preset": "context",
+    "remaining_open": 0,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "6": 97
+        },
+        "max": 6,
+        "mean": 5.3,
+        "min": 4,
+        "p50": 5.0,
+        "total": 1590
+      },
+      "whole_sequence_bytes": 2173
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "611d4003c1c678104bdcfcfb432ba95b56c3bc61ce4573b51484f8fae4f6882e",
+    "common_bytes_unchanged": 583,
+    "depth": 4,
+    "eligibility_proxy": {
+      "ambiguous_pending": 46,
+      "most_recent_fallbacks": 25,
+      "most_recent_hits": 72,
+      "pending_count_histogram": {
+        "1": 51,
+        "2": 27,
+        "3": 13,
+        "4": 1,
+        "5": 2,
+        "6": 3
+      },
+      "settlements": 97,
+      "sole_pending": 51,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "21": 97
+        },
+        "max": 21,
+        "mean": 10.15,
+        "min": 4,
+        "p50": 5.0,
+        "total": 3045
+      },
+      "rebinds": 97,
+      "reuse_hits": 0,
+      "setup_bytes": 194,
+      "whole_sequence_bytes": 3628
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "21": 35,
+          "22": 62
+        },
+        "max": 22,
+        "mean": 10.357,
+        "min": 4,
+        "p50": 5.0,
+        "total": 3107
+      },
+      "whole_sequence_bytes": 3690
+    },
+    "preset": "context",
+    "remaining_open": 0,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 7,
+          "5": 196,
+          "6": 97
+        },
+        "max": 6,
+        "mean": 5.3,
+        "min": 4,
+        "p50": 5.0,
+        "total": 1590
+      },
+      "whole_sequence_bytes": 2173
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "0fea4a0cf0d14af942e9b9e0155632c555071d8d09ab87a60f076ac87e599697",
+    "common_bytes_unchanged": 295,
+    "depth": 1,
+    "eligibility_proxy": {
+      "ambiguous_pending": 63,
+      "most_recent_fallbacks": 30,
+      "most_recent_hits": 69,
+      "pending_count_histogram": {
+        "1": 36,
+        "2": 34,
+        "3": 17,
+        "4": 5,
+        "5": 5,
+        "6": 2
+      },
+      "settlements": 99,
+      "sole_pending": 36,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "11": 7,
+          "12": 293
+        },
+        "max": 12,
+        "mean": 11.977,
+        "min": 11,
+        "p50": 12.0,
+        "total": 3593
+      },
+      "rebinds": 99,
+      "reuse_hits": 0,
+      "setup_bytes": 198,
+      "whole_sequence_bytes": 3888
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "11": 7,
+          "12": 238,
+          "13": 55
+        },
+        "max": 13,
+        "mean": 12.16,
+        "min": 11,
+        "p50": 12.0,
+        "total": 3648
+      },
+      "whole_sequence_bytes": 3943
+    },
+    "preset": "explicit",
+    "remaining_open": 1,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "6": 99,
+          "11": 7,
+          "12": 194
+        },
+        "max": 12,
+        "mean": 9.997,
+        "min": 6,
+        "p50": 12.0,
+        "total": 2999
+      },
+      "whole_sequence_bytes": 3294
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "0fea4a0cf0d14af942e9b9e0155632c555071d8d09ab87a60f076ac87e599697",
+    "common_bytes_unchanged": 295,
+    "depth": 2,
+    "eligibility_proxy": {
+      "ambiguous_pending": 63,
+      "most_recent_fallbacks": 30,
+      "most_recent_hits": 69,
+      "pending_count_histogram": {
+        "1": 36,
+        "2": 34,
+        "3": 17,
+        "4": 5,
+        "5": 5,
+        "6": 2
+      },
+      "settlements": 99,
+      "sole_pending": 36,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "11": 7,
+          "12": 194,
+          "15": 99
+        },
+        "max": 15,
+        "mean": 12.967,
+        "min": 11,
+        "p50": 12.0,
+        "total": 3890
+      },
+      "rebinds": 99,
+      "reuse_hits": 0,
+      "setup_bytes": 198,
+      "whole_sequence_bytes": 4185
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "11": 7,
+          "12": 194,
+          "15": 44,
+          "16": 55
+        },
+        "max": 16,
+        "mean": 13.15,
+        "min": 11,
+        "p50": 12.0,
+        "total": 3945
+      },
+      "whole_sequence_bytes": 4240
+    },
+    "preset": "explicit",
+    "remaining_open": 1,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "6": 99,
+          "11": 7,
+          "12": 194
+        },
+        "max": 12,
+        "mean": 9.997,
+        "min": 6,
+        "p50": 12.0,
+        "total": 2999
+      },
+      "whole_sequence_bytes": 3294
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "0fea4a0cf0d14af942e9b9e0155632c555071d8d09ab87a60f076ac87e599697",
+    "common_bytes_unchanged": 295,
+    "depth": 3,
+    "eligibility_proxy": {
+      "ambiguous_pending": 63,
+      "most_recent_fallbacks": 30,
+      "most_recent_hits": 69,
+      "pending_count_histogram": {
+        "1": 36,
+        "2": 34,
+        "3": 17,
+        "4": 5,
+        "5": 5,
+        "6": 2
+      },
+      "settlements": 99,
+      "sole_pending": 36,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "11": 7,
+          "12": 194,
+          "18": 99
+        },
+        "max": 18,
+        "mean": 13.957,
+        "min": 11,
+        "p50": 12.0,
+        "total": 4187
+      },
+      "rebinds": 99,
+      "reuse_hits": 0,
+      "setup_bytes": 198,
+      "whole_sequence_bytes": 4482
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "11": 7,
+          "12": 194,
+          "18": 44,
+          "19": 55
+        },
+        "max": 19,
+        "mean": 14.14,
+        "min": 11,
+        "p50": 12.0,
+        "total": 4242
+      },
+      "whole_sequence_bytes": 4537
+    },
+    "preset": "explicit",
+    "remaining_open": 1,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "6": 99,
+          "11": 7,
+          "12": 194
+        },
+        "max": 12,
+        "mean": 9.997,
+        "min": 6,
+        "p50": 12.0,
+        "total": 2999
+      },
+      "whole_sequence_bytes": 3294
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "0fea4a0cf0d14af942e9b9e0155632c555071d8d09ab87a60f076ac87e599697",
+    "common_bytes_unchanged": 295,
+    "depth": 4,
+    "eligibility_proxy": {
+      "ambiguous_pending": 63,
+      "most_recent_fallbacks": 30,
+      "most_recent_hits": 69,
+      "pending_count_histogram": {
+        "1": 36,
+        "2": 34,
+        "3": 17,
+        "4": 5,
+        "5": 5,
+        "6": 2
+      },
+      "settlements": 99,
+      "sole_pending": 36,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "11": 7,
+          "12": 194,
+          "21": 99
+        },
+        "max": 21,
+        "mean": 14.947,
+        "min": 11,
+        "p50": 12.0,
+        "total": 4484
+      },
+      "rebinds": 99,
+      "reuse_hits": 0,
+      "setup_bytes": 198,
+      "whole_sequence_bytes": 4779
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "11": 7,
+          "12": 194,
+          "21": 44,
+          "22": 55
+        },
+        "max": 22,
+        "mean": 15.13,
+        "min": 11,
+        "p50": 12.0,
+        "total": 4539
+      },
+      "whole_sequence_bytes": 4834
+    },
+    "preset": "explicit",
+    "remaining_open": 1,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "6": 99,
+          "11": 7,
+          "12": 194
+        },
+        "max": 12,
+        "mean": 9.997,
+        "min": 6,
+        "p50": 12.0,
+        "total": 2999
+      },
+      "whole_sequence_bytes": 3294
+    }
+  },
+  {
+    "act_count": 600,
+    "all_accepted_v01c": true,
+    "base_sha256": "4aaf36e11ddd07b365e64aef95c6c80861e45ede1a67a556798bfcf795991ae4",
+    "common_bytes_unchanged": 583,
+    "depth": 1,
+    "eligibility_proxy": {
+      "ambiguous_pending": 34,
+      "most_recent_fallbacks": 34,
+      "most_recent_hits": 0,
+      "pending_count_histogram": {
+        "6": 1,
+        "15": 1,
+        "16": 1,
+        "30": 1,
+        "64": 2,
+        "74": 1,
+        "76": 3,
+        "103": 1,
+        "121": 1,
+        "149": 1,
+        "157": 1,
+        "178": 1,
+        "193": 1,
+        "195": 1,
+        "201": 1,
+        "202": 1,
+        "210": 1,
+        "218": 2,
+        "226": 1,
+        "277": 1,
+        "339": 1,
+        "346": 1,
+        "348": 1,
+        "379": 1,
+        "381": 1,
+        "382": 1,
+        "383": 2,
+        "410": 1,
+        "418": 1
+      },
+      "settlements": 34,
+      "sole_pending": 0,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "11": 10,
+          "12": 305,
+          "13": 15
+        },
+        "max": 13,
+        "mean": 8.843,
+        "min": 4,
+        "p50": 12.0,
+        "total": 5306
+      },
+      "rebinds": 34,
+      "reuse_hits": 0,
+      "setup_bytes": 83,
+      "whole_sequence_bytes": 5889
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "11": 10,
+          "12": 302,
+          "13": 18
+        },
+        "max": 13,
+        "mean": 8.848,
+        "min": 4,
+        "p50": 12.0,
+        "total": 5309
+      },
+      "whole_sequence_bytes": 5892
+    },
+    "preset": "long-lag",
+    "remaining_open": 418,
+    "v01c": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "6": 19,
+          "7": 15,
+          "11": 10,
+          "12": 286
+        },
+        "max": 12,
+        "mean": 8.503,
+        "min": 4,
+        "p50": 7.0,
+        "total": 5102
+      },
+      "whole_sequence_bytes": 5685
+    }
+  },
+  {
+    "act_count": 600,
+    "all_accepted_v01c": true,
+    "base_sha256": "4aaf36e11ddd07b365e64aef95c6c80861e45ede1a67a556798bfcf795991ae4",
+    "common_bytes_unchanged": 583,
+    "depth": 2,
+    "eligibility_proxy": {
+      "ambiguous_pending": 34,
+      "most_recent_fallbacks": 34,
+      "most_recent_hits": 0,
+      "pending_count_histogram": {
+        "6": 1,
+        "15": 1,
+        "16": 1,
+        "30": 1,
+        "64": 2,
+        "74": 1,
+        "76": 3,
+        "103": 1,
+        "121": 1,
+        "149": 1,
+        "157": 1,
+        "178": 1,
+        "193": 1,
+        "195": 1,
+        "201": 1,
+        "202": 1,
+        "210": 1,
+        "218": 2,
+        "226": 1,
+        "277": 1,
+        "339": 1,
+        "346": 1,
+        "348": 1,
+        "379": 1,
+        "381": 1,
+        "382": 1,
+        "383": 2,
+        "410": 1,
+        "418": 1
+      },
+      "settlements": 34,
+      "sole_pending": 0,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "11": 10,
+          "12": 286,
+          "15": 19,
+          "16": 15
+        },
+        "max": 16,
+        "mean": 9.013,
+        "min": 4,
+        "p50": 12.0,
+        "total": 5408
+      },
+      "rebinds": 34,
+      "reuse_hits": 0,
+      "setup_bytes": 83,
+      "whole_sequence_bytes": 5991
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "11": 10,
+          "12": 286,
+          "15": 16,
+          "16": 18
+        },
+        "max": 16,
+        "mean": 9.018,
+        "min": 4,
+        "p50": 12.0,
+        "total": 5411
+      },
+      "whole_sequence_bytes": 5994
+    },
+    "preset": "long-lag",
+    "remaining_open": 418,
+    "v01c": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "6": 19,
+          "7": 15,
+          "11": 10,
+          "12": 286
+        },
+        "max": 12,
+        "mean": 8.503,
+        "min": 4,
+        "p50": 7.0,
+        "total": 5102
+      },
+      "whole_sequence_bytes": 5685
+    }
+  },
+  {
+    "act_count": 600,
+    "all_accepted_v01c": true,
+    "base_sha256": "4aaf36e11ddd07b365e64aef95c6c80861e45ede1a67a556798bfcf795991ae4",
+    "common_bytes_unchanged": 583,
+    "depth": 3,
+    "eligibility_proxy": {
+      "ambiguous_pending": 34,
+      "most_recent_fallbacks": 34,
+      "most_recent_hits": 0,
+      "pending_count_histogram": {
+        "6": 1,
+        "15": 1,
+        "16": 1,
+        "30": 1,
+        "64": 2,
+        "74": 1,
+        "76": 3,
+        "103": 1,
+        "121": 1,
+        "149": 1,
+        "157": 1,
+        "178": 1,
+        "193": 1,
+        "195": 1,
+        "201": 1,
+        "202": 1,
+        "210": 1,
+        "218": 2,
+        "226": 1,
+        "277": 1,
+        "339": 1,
+        "346": 1,
+        "348": 1,
+        "379": 1,
+        "381": 1,
+        "382": 1,
+        "383": 2,
+        "410": 1,
+        "418": 1
+      },
+      "settlements": 34,
+      "sole_pending": 0,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "11": 10,
+          "12": 286,
+          "18": 19,
+          "19": 15
+        },
+        "max": 19,
+        "mean": 9.183,
+        "min": 4,
+        "p50": 12.0,
+        "total": 5510
+      },
+      "rebinds": 34,
+      "reuse_hits": 0,
+      "setup_bytes": 83,
+      "whole_sequence_bytes": 6093
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "11": 10,
+          "12": 286,
+          "18": 16,
+          "19": 18
+        },
+        "max": 19,
+        "mean": 9.188,
+        "min": 4,
+        "p50": 12.0,
+        "total": 5513
+      },
+      "whole_sequence_bytes": 6096
+    },
+    "preset": "long-lag",
+    "remaining_open": 418,
+    "v01c": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "6": 19,
+          "7": 15,
+          "11": 10,
+          "12": 286
+        },
+        "max": 12,
+        "mean": 8.503,
+        "min": 4,
+        "p50": 7.0,
+        "total": 5102
+      },
+      "whole_sequence_bytes": 5685
+    }
+  },
+  {
+    "act_count": 600,
+    "all_accepted_v01c": true,
+    "base_sha256": "4aaf36e11ddd07b365e64aef95c6c80861e45ede1a67a556798bfcf795991ae4",
+    "common_bytes_unchanged": 583,
+    "depth": 4,
+    "eligibility_proxy": {
+      "ambiguous_pending": 34,
+      "most_recent_fallbacks": 34,
+      "most_recent_hits": 0,
+      "pending_count_histogram": {
+        "6": 1,
+        "15": 1,
+        "16": 1,
+        "30": 1,
+        "64": 2,
+        "74": 1,
+        "76": 3,
+        "103": 1,
+        "121": 1,
+        "149": 1,
+        "157": 1,
+        "178": 1,
+        "193": 1,
+        "195": 1,
+        "201": 1,
+        "202": 1,
+        "210": 1,
+        "218": 2,
+        "226": 1,
+        "277": 1,
+        "339": 1,
+        "346": 1,
+        "348": 1,
+        "379": 1,
+        "381": 1,
+        "382": 1,
+        "383": 2,
+        "410": 1,
+        "418": 1
+      },
+      "settlements": 34,
+      "sole_pending": 0,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "11": 10,
+          "12": 286,
+          "21": 19,
+          "22": 15
+        },
+        "max": 22,
+        "mean": 9.353,
+        "min": 4,
+        "p50": 12.0,
+        "total": 5612
+      },
+      "rebinds": 34,
+      "reuse_hits": 0,
+      "setup_bytes": 83,
+      "whole_sequence_bytes": 6195
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "11": 10,
+          "12": 286,
+          "21": 16,
+          "22": 18
+        },
+        "max": 22,
+        "mean": 9.358,
+        "min": 4,
+        "p50": 12.0,
+        "total": 5615
+      },
+      "whole_sequence_bytes": 6198
+    },
+    "preset": "long-lag",
+    "remaining_open": 418,
+    "v01c": {
+      "act_distribution": {
+        "count": 600,
+        "histogram": {
+          "4": 9,
+          "5": 261,
+          "6": 19,
+          "7": 15,
+          "11": 10,
+          "12": 286
+        },
+        "max": 12,
+        "mean": 8.503,
+        "min": 4,
+        "p50": 7.0,
+        "total": 5102
+      },
+      "whole_sequence_bytes": 5685
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "99d4a917d8a596c329b1d4fa06d2b88704f1c20aaed0a3809d9615e0c445f8d4",
+    "common_bytes_unchanged": 583,
+    "depth": 1,
+    "eligibility_proxy": {
+      "ambiguous_pending": 46,
+      "most_recent_fallbacks": 25,
+      "most_recent_hits": 72,
+      "pending_count_histogram": {
+        "1": 51,
+        "2": 27,
+        "3": 13,
+        "4": 1,
+        "5": 2,
+        "6": 3
+      },
+      "settlements": 97,
+      "sole_pending": 51,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "11": 6,
+          "12": 198
+        },
+        "max": 12,
+        "mean": 9.737,
+        "min": 4,
+        "p50": 12.0,
+        "total": 2921
+      },
+      "rebinds": 97,
+      "reuse_hits": 0,
+      "setup_bytes": 194,
+      "whole_sequence_bytes": 3504
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "11": 6,
+          "12": 136,
+          "13": 62
+        },
+        "max": 13,
+        "mean": 9.943,
+        "min": 4,
+        "p50": 12.0,
+        "total": 2983
+      },
+      "whole_sequence_bytes": 3566
+    },
+    "preset": "mixed",
+    "remaining_open": 0,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "6": 97,
+          "11": 6,
+          "12": 101
+        },
+        "max": 12,
+        "mean": 7.797,
+        "min": 4,
+        "p50": 6.0,
+        "total": 2339
+      },
+      "whole_sequence_bytes": 2922
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "99d4a917d8a596c329b1d4fa06d2b88704f1c20aaed0a3809d9615e0c445f8d4",
+    "common_bytes_unchanged": 583,
+    "depth": 2,
+    "eligibility_proxy": {
+      "ambiguous_pending": 46,
+      "most_recent_fallbacks": 25,
+      "most_recent_hits": 72,
+      "pending_count_histogram": {
+        "1": 51,
+        "2": 27,
+        "3": 13,
+        "4": 1,
+        "5": 2,
+        "6": 3
+      },
+      "settlements": 97,
+      "sole_pending": 51,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "11": 6,
+          "12": 101,
+          "15": 97
+        },
+        "max": 15,
+        "mean": 10.707,
+        "min": 4,
+        "p50": 12.0,
+        "total": 3212
+      },
+      "rebinds": 97,
+      "reuse_hits": 0,
+      "setup_bytes": 194,
+      "whole_sequence_bytes": 3795
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "11": 6,
+          "12": 101,
+          "15": 35,
+          "16": 62
+        },
+        "max": 16,
+        "mean": 10.913,
+        "min": 4,
+        "p50": 12.0,
+        "total": 3274
+      },
+      "whole_sequence_bytes": 3857
+    },
+    "preset": "mixed",
+    "remaining_open": 0,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "6": 97,
+          "11": 6,
+          "12": 101
+        },
+        "max": 12,
+        "mean": 7.797,
+        "min": 4,
+        "p50": 6.0,
+        "total": 2339
+      },
+      "whole_sequence_bytes": 2922
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "99d4a917d8a596c329b1d4fa06d2b88704f1c20aaed0a3809d9615e0c445f8d4",
+    "common_bytes_unchanged": 583,
+    "depth": 3,
+    "eligibility_proxy": {
+      "ambiguous_pending": 46,
+      "most_recent_fallbacks": 25,
+      "most_recent_hits": 72,
+      "pending_count_histogram": {
+        "1": 51,
+        "2": 27,
+        "3": 13,
+        "4": 1,
+        "5": 2,
+        "6": 3
+      },
+      "settlements": 97,
+      "sole_pending": 51,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "11": 6,
+          "12": 101,
+          "18": 97
+        },
+        "max": 18,
+        "mean": 11.677,
+        "min": 4,
+        "p50": 12.0,
+        "total": 3503
+      },
+      "rebinds": 97,
+      "reuse_hits": 0,
+      "setup_bytes": 194,
+      "whole_sequence_bytes": 4086
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "11": 6,
+          "12": 101,
+          "18": 35,
+          "19": 62
+        },
+        "max": 19,
+        "mean": 11.883,
+        "min": 4,
+        "p50": 12.0,
+        "total": 3565
+      },
+      "whole_sequence_bytes": 4148
+    },
+    "preset": "mixed",
+    "remaining_open": 0,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "6": 97,
+          "11": 6,
+          "12": 101
+        },
+        "max": 12,
+        "mean": 7.797,
+        "min": 4,
+        "p50": 6.0,
+        "total": 2339
+      },
+      "whole_sequence_bytes": 2922
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "99d4a917d8a596c329b1d4fa06d2b88704f1c20aaed0a3809d9615e0c445f8d4",
+    "common_bytes_unchanged": 583,
+    "depth": 4,
+    "eligibility_proxy": {
+      "ambiguous_pending": 46,
+      "most_recent_fallbacks": 25,
+      "most_recent_hits": 72,
+      "pending_count_histogram": {
+        "1": 51,
+        "2": 27,
+        "3": 13,
+        "4": 1,
+        "5": 2,
+        "6": 3
+      },
+      "settlements": 97,
+      "sole_pending": 51,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "11": 6,
+          "12": 101,
+          "21": 97
+        },
+        "max": 21,
+        "mean": 12.647,
+        "min": 4,
+        "p50": 12.0,
+        "total": 3794
+      },
+      "rebinds": 97,
+      "reuse_hits": 0,
+      "setup_bytes": 194,
+      "whole_sequence_bytes": 4377
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "11": 6,
+          "12": 101,
+          "21": 35,
+          "22": 62
+        },
+        "max": 22,
+        "mean": 12.853,
+        "min": 4,
+        "p50": 12.0,
+        "total": 3856
+      },
+      "whole_sequence_bytes": 4439
+    },
+    "preset": "mixed",
+    "remaining_open": 0,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 1,
+          "5": 95,
+          "6": 97,
+          "11": 6,
+          "12": 101
+        },
+        "max": 12,
+        "mean": 7.797,
+        "min": 4,
+        "p50": 6.0,
+        "total": 2339
+      },
+      "whole_sequence_bytes": 2922
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "0aa9e46c755c124836d3fb348fd3f76f93701bb62b9a493920092792740956d2",
+    "common_bytes_unchanged": 583,
+    "depth": 1,
+    "eligibility_proxy": {
+      "ambiguous_pending": 63,
+      "most_recent_fallbacks": 31,
+      "most_recent_hits": 67,
+      "pending_count_histogram": {
+        "1": 35,
+        "2": 29,
+        "3": 23,
+        "4": 9,
+        "5": 2
+      },
+      "settlements": 98,
+      "sole_pending": 35,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "10": 8,
+          "11": 185
+        },
+        "max": 11,
+        "mean": 8.477,
+        "min": 4,
+        "p50": 11.0,
+        "total": 2543
+      },
+      "rebinds": 98,
+      "reuse_hits": 0,
+      "setup_bytes": 196,
+      "whole_sequence_bytes": 3126
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "10": 8,
+          "11": 124,
+          "12": 61
+        },
+        "max": 12,
+        "mean": 8.68,
+        "min": 4,
+        "p50": 11.0,
+        "total": 2604
+      },
+      "whole_sequence_bytes": 3187
+    },
+    "preset": "no-time",
+    "remaining_open": 4,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "5": 98,
+          "10": 8,
+          "11": 87
+        },
+        "max": 11,
+        "mean": 6.517,
+        "min": 4,
+        "p50": 5.0,
+        "total": 1955
+      },
+      "whole_sequence_bytes": 2538
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "0aa9e46c755c124836d3fb348fd3f76f93701bb62b9a493920092792740956d2",
+    "common_bytes_unchanged": 583,
+    "depth": 2,
+    "eligibility_proxy": {
+      "ambiguous_pending": 63,
+      "most_recent_fallbacks": 31,
+      "most_recent_hits": 67,
+      "pending_count_histogram": {
+        "1": 35,
+        "2": 29,
+        "3": 23,
+        "4": 9,
+        "5": 2
+      },
+      "settlements": 98,
+      "sole_pending": 35,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "10": 8,
+          "11": 87,
+          "14": 98
+        },
+        "max": 14,
+        "mean": 9.457,
+        "min": 4,
+        "p50": 11.0,
+        "total": 2837
+      },
+      "rebinds": 98,
+      "reuse_hits": 0,
+      "setup_bytes": 196,
+      "whole_sequence_bytes": 3420
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "10": 8,
+          "11": 87,
+          "14": 37,
+          "15": 61
+        },
+        "max": 15,
+        "mean": 9.66,
+        "min": 4,
+        "p50": 11.0,
+        "total": 2898
+      },
+      "whole_sequence_bytes": 3481
+    },
+    "preset": "no-time",
+    "remaining_open": 4,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "5": 98,
+          "10": 8,
+          "11": 87
+        },
+        "max": 11,
+        "mean": 6.517,
+        "min": 4,
+        "p50": 5.0,
+        "total": 1955
+      },
+      "whole_sequence_bytes": 2538
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "0aa9e46c755c124836d3fb348fd3f76f93701bb62b9a493920092792740956d2",
+    "common_bytes_unchanged": 583,
+    "depth": 3,
+    "eligibility_proxy": {
+      "ambiguous_pending": 63,
+      "most_recent_fallbacks": 31,
+      "most_recent_hits": 67,
+      "pending_count_histogram": {
+        "1": 35,
+        "2": 29,
+        "3": 23,
+        "4": 9,
+        "5": 2
+      },
+      "settlements": 98,
+      "sole_pending": 35,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "10": 8,
+          "11": 87,
+          "17": 98
+        },
+        "max": 17,
+        "mean": 10.437,
+        "min": 4,
+        "p50": 11.0,
+        "total": 3131
+      },
+      "rebinds": 98,
+      "reuse_hits": 0,
+      "setup_bytes": 196,
+      "whole_sequence_bytes": 3714
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "10": 8,
+          "11": 87,
+          "17": 37,
+          "18": 61
+        },
+        "max": 18,
+        "mean": 10.64,
+        "min": 4,
+        "p50": 11.0,
+        "total": 3192
+      },
+      "whole_sequence_bytes": 3775
+    },
+    "preset": "no-time",
+    "remaining_open": 4,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "5": 98,
+          "10": 8,
+          "11": 87
+        },
+        "max": 11,
+        "mean": 6.517,
+        "min": 4,
+        "p50": 5.0,
+        "total": 1955
+      },
+      "whole_sequence_bytes": 2538
+    }
+  },
+  {
+    "act_count": 300,
+    "all_accepted_v01c": true,
+    "base_sha256": "0aa9e46c755c124836d3fb348fd3f76f93701bb62b9a493920092792740956d2",
+    "common_bytes_unchanged": 583,
+    "depth": 4,
+    "eligibility_proxy": {
+      "ambiguous_pending": 63,
+      "most_recent_fallbacks": 31,
+      "most_recent_hits": 67,
+      "pending_count_histogram": {
+        "1": 35,
+        "2": 29,
+        "3": 23,
+        "4": 9,
+        "5": 2
+      },
+      "settlements": 98,
+      "sole_pending": 35,
+      "zero_pending": 0
+    },
+    "focus_rebind": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "10": 8,
+          "11": 87,
+          "20": 98
+        },
+        "max": 20,
+        "mean": 11.417,
+        "min": 4,
+        "p50": 11.0,
+        "total": 3425
+      },
+      "rebinds": 98,
+      "reuse_hits": 0,
+      "setup_bytes": 196,
+      "whole_sequence_bytes": 4008
+    },
+    "path_envelope": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "10": 8,
+          "11": 87,
+          "20": 37,
+          "21": 61
+        },
+        "max": 21,
+        "mean": 11.62,
+        "min": 4,
+        "p50": 11.0,
+        "total": 3486
+      },
+      "whole_sequence_bytes": 4069
+    },
+    "preset": "no-time",
+    "remaining_open": 4,
+    "v01c": {
+      "act_distribution": {
+        "count": 300,
+        "histogram": {
+          "4": 107,
+          "5": 98,
+          "10": 8,
+          "11": 87
+        },
+        "max": 11,
+        "mean": 6.517,
+        "min": 4,
+        "p50": 5.0,
+        "total": 1955
+      },
+      "whole_sequence_bytes": 2538
+    }
+  }
+]

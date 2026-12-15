@@ -1945,3 +1945,10 @@ lab,ref,how
 2026-12-13-legal-terminal-sample-fix-axes-and-roles-minimality-deferred-o-s-f-consequences-with-in-rule-c-and-auto-accept-phase-pairings-one-by-one-canonical-end-state-candidate-and-refusal-to-clause-map-claude,file:design/sessions/2026-12-13-in-rule-c-adopted.md,uses
 2026-12-13-legal-terminal-sample-fix-axes-and-roles-minimality-deferred-o-s-f-consequences-with-in-rule-c-and-auto-accept-phase-pairings-one-by-one-canonical-end-state-candidate-and-refusal-to-clause-map-claude,file:spec/versions/v0.1d-alpha.md,uses
 2026-12-13-legal-terminal-sample-fix-axes-and-roles-minimality-deferred-o-s-f-consequences-with-in-rule-c-and-auto-accept-phase-pairings-one-by-one-canonical-end-state-candidate-and-refusal-to-clause-map-claude,file:kernel/v0.1c/kernel/kernel01c.py,tests
+2026-12-13-wire-sequence-cost-codex,file:spec/versions/gen-spec-1.md,uses
+2026-12-13-wire-sequence-cost-codex,file:kernel/v0.1c/wire/stream_wire.py,uses
+2026-12-13-wire-sequence-cost-codex,file:kernel/v0.1c/kernel/kernel01c.py,uses
+2026-12-13-wire-sequence-cost-codex,file:experiments/wire-sequence-cost/benchmark_replay.py,tests
+2026-12-13-wire-sequence-cost-codex,file:experiments/wire-sequence-cost/README.md,changes
+2026-12-13-wire-sequence-cost-codex,file:experiments/wire-sequence-cost/benchmark_replay.py,changes
+2026-12-13-wire-sequence-cost-codex,file:experiments/wire-sequence-cost/study.py,changes

@@ -1,0 +1,188 @@
+{
+  "hardware": {
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "cpu_model": "Intel(R) Core(TM) i5-4300M CPU @ 2.60GHz",
+    "logical_cpus": 4,
+    "machine": "x86_64",
+    "python": "3.11.2 (main, Oct  7 2026, 12:35:07) [GCC 12.2.0]",
+    "system": "Linux-6.1.0-58-amd64-x86_64-with-glibc2.36"
+  },
+  "method": {
+    "clock": "perf_counter_ns and process_time_ns",
+    "excluded": "workload generation, disk I/O, initial reference, digest and result assertions",
+    "execution": "one process, sequential; no CPU isolation or frequency control",
+    "measured_replays": 20,
+    "timed": "in-memory fresh-kernel creation, wire parsing and kernel replay",
+    "warmup_replays": 3
+  },
+  "workloads": [
+    {
+      "all_accepted_each_replay": true,
+      "business_acts": 300,
+      "conformance_digest_each_replay": "3cc4f0e333ba9f6d09dd7174b4eb908a5f6d7d7989234bfbf695eb8652d99667",
+      "entries_including_setup_and_genesis": 329,
+      "forms": {
+        "context": 24,
+        "explicit": 107,
+        "inherited": 96,
+        "move": 97,
+        "setup": 4
+      },
+      "log_bytes": 2922,
+      "log_sha256": "99d4a917d8a596c329b1d4fa06d2b88704f1c20aaed0a3809d9615e0c445f8d4",
+      "parameters": {
+        "books": 4,
+        "ctx": 0.5,
+        "lag_max": 12,
+        "n": 300,
+        "pending": 0.5,
+        "seed": 1,
+        "with_time": true
+      },
+      "preset": "mixed",
+      "process_cpu_ns": {
+        "max": 15708871,
+        "median": 10945395.5,
+        "min": 9807165,
+        "p95_nearest_rank": 15569668,
+        "samples": [
+          15352051,
+          10859584,
+          9895980,
+          9807165,
+          11611943,
+          10409008,
+          10907038,
+          15569668,
+          10550331,
+          9930470,
+          11519242,
+          15708871,
+          10212531,
+          11200833,
+          12879624,
+          12138729,
+          10671805,
+          11202532,
+          10981523,
+          10909268
+        ]
+      },
+      "wall_ns": {
+        "max": 15702376,
+        "median": 10939125.0,
+        "min": 9801350,
+        "p95_nearest_rank": 15562347,
+        "samples": [
+          15345141,
+          10851748,
+          9889256,
+          9801350,
+          11604592,
+          10403749,
+          10900666,
+          15562347,
+          10543579,
+          9924600,
+          11513533,
+          15702376,
+          10206776,
+          11194447,
+          12881372,
+          12130988,
+          10664000,
+          11196946,
+          10975714,
+          10902536
+        ]
+      }
+    },
+    {
+      "all_accepted_each_replay": true,
+      "business_acts": 600,
+      "conformance_digest_each_replay": "ca8b270ba8625ada61a88c3b37c952b58c7f2a0b448e062f10f59d39effb154b",
+      "entries_including_setup_and_genesis": 629,
+      "forms": {
+        "context": 24,
+        "explicit": 296,
+        "inherited": 270,
+        "move": 34,
+        "setup": 4
+      },
+      "log_bytes": 5685,
+      "log_sha256": "4aaf36e11ddd07b365e64aef95c6c80861e45ede1a67a556798bfcf795991ae4",
+      "parameters": {
+        "books": 4,
+        "ctx": 0.5,
+        "lag_max": 400,
+        "n": 600,
+        "pending": 0.8,
+        "seed": 1,
+        "settle_p": 0.06,
+        "with_time": true
+      },
+      "preset": "long-lag",
+      "process_cpu_ns": {
+        "max": 31103375,
+        "median": 22360533.0,
+        "min": 19888363,
+        "p95_nearest_rank": 30434508,
+        "samples": [
+          31103375,
+          21999799,
+          19888363,
+          25310302,
+          23536010,
+          21508134,
+          22265591,
+          27160683,
+          21407739,
+          23127441,
+          30029455,
+          23921947,
+          20492370,
+          20526753,
+          22149581,
+          22455475,
+          21903033,
+          25767819,
+          21883939,
+          30434508
+        ]
+      },
+      "wall_ns": {
+        "max": 31094918,
+        "median": 22358486.5,
+        "min": 19880455,
+        "p95_nearest_rank": 30425444,
+        "samples": [
+          31094918,
+          22004013,
+          19880455,
+          25301380,
+          23526823,
+          21501007,
+          22269982,
+          27145507,
+          21399566,
+          23120288,
+          30020323,
+          23910353,
+          20483190,
+          20519190,
+          22140785,
+          22446991,
+          21893912,
+          25760524,
+          21875050,
+          30425444
+        ]
+      }
+    }
+  ]
+}
