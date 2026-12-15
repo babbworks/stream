@@ -1,0 +1,2872 @@
+{
+ "check table": [
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "sample may cite a terminal item (relaxation of a core clause)",
+   "decisions": [
+    "d-097"
+   ],
+   "frozen counterexample vectors (PR 128)": [
+    "new/S02"
+   ],
+   "mutation": "sample-terminal",
+   "statements": [
+    "STMT-041"
+   ]
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [
+    "P-sample-reserve"
+   ],
+   "check": "strict coordinates: a pending sample (M=1) is refused",
+   "decisions": [
+    "d-097"
+   ],
+   "frozen counterexample vectors (PR 128)": [
+    "new/S04"
+   ],
+   "mutation": "strict:pending-sample",
+   "statements": [
+    "STMT-041",
+    "STMT-061"
+   ]
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "strict coordinates: a begin-phase settlement is refused",
+   "decisions": [
+    "d-097"
+   ],
+   "frozen counterexample vectors (PR 128)": [
+    "new/S06"
+   ],
+   "mutation": "strict:begin-settle",
+   "statements": [
+    "STMT-043"
+   ]
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "strict coordinates: the end of a pending begin with M=1 and D=1 (a pending reversal) is refused",
+   "decisions": [
+    "d-097"
+   ],
+   "frozen counterexample vectors (PR 128)": [
+    "new/S08"
+   ],
+   "mutation": "strict:pending-reversal",
+   "statements": [
+    "STMT-045"
+   ]
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "strict coordinates: a begin-phase undo (the reversal interval) is refused",
+   "decisions": [
+    "d-097"
+   ],
+   "frozen counterexample vectors (PR 128)": [
+    "new/S07"
+   ],
+   "mutation": "strict:reversal-interval",
+   "statements": [
+    "STMT-044"
+   ]
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "auto-acceptance scope match (counterparty, kind, boundary)",
+   "decisions": [
+    "d-112",
+    "d-110"
+   ],
+   "frozen counterexample vectors (PR 128)": [
+    "new/A02",
+    "new/A03",
+    "new/A04"
+   ],
+   "mutation": "scope-match",
+   "statements": [
+    "STMT-241"
+   ]
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "an auto-acceptance grant is bounded by uses or validity",
+   "decisions": [
+    "d-112"
+   ],
+   "frozen counterexample vectors (PR 128)": [
+    "new/A05"
+   ],
+   "mutation": "auto-accept-bounded",
+   "statements": []
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [
+    "C01"
+   ],
+   "check": "in-rule C: standing over BOTH boundary and member",
+   "decisions": [
+    "d-110"
+   ],
+   "frozen counterexample vectors (PR 128)": [
+    "new/C01",
+    "new/C02",
+    "new/C03"
+   ],
+   "mutation": "in-rule-C",
+   "statements": []
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "a grant's use is consumed by the completing act only",
+   "decisions": [
+    "d-096"
+   ],
+   "frozen counterexample vectors (PR 128)": [
+    "new/U01a",
+    "new/U01b"
+   ],
+   "mutation": "uses-at-completion",
+   "statements": [
+    "STMT-052"
+   ]
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "a grant's use is never consumed (STMT-052)",
+   "decisions": [],
+   "frozen counterexample vectors (PR 128)": [
+    "new/A01",
+    "new/A07",
+    "new/C02",
+    "new/C03",
+    "new/U01a",
+    "new/U01b"
+   ],
+   "mutation": "uses-never",
+   "statements": []
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "a sample citing a pending item changes nothing",
+   "decisions": [
+    "d-097"
+   ],
+   "frozen counterexample vectors (PR 128)": [
+    "new/S01"
+   ],
+   "mutation": "sample-no-transition",
+   "statements": [
+    "STMT-041"
+   ]
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "an entry commits atomically (copy then one assignment)",
+   "decisions": [
+    "d-094"
+   ],
+   "frozen counterexample vectors (PR 128)": [],
+   "mutation": "atomic-commit",
+   "statements": [
+    "STMT-011",
+    "STMT-287"
+   ]
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "a batch is all-or-nothing",
+   "decisions": [
+    "d-094"
+   ],
+   "frozen counterexample vectors (PR 128)": [
+    "ported/KB01"
+   ],
+   "mutation": "batch-atomic",
+   "statements": [
+    "STMT-271"
+   ]
+  },
+  {
+   "F1 fixture rows that discriminate it": 0,
+   "F1 probes that discriminate it": [],
+   "check": "the stored F bit is compared with the derivation (STMT-014)",
+   "decisions": [],
+   "frozen counterexample vectors (PR 128)": [
+    "new/F02"
+   ],
+   "mutation": "f-check",
+   "statements": []
+  }
+ ],
+ "codex_commit": "249f448c554fd0bebf003db7c03dd6a8a918d027",
+ "codex_file_hashes": {
+  "corpus.py": "824db7b2e0dd6c97",
+  "pricing.py": "a01a0a7b5b85a48c"
+ },
+ "end-state/2 section differences (fixture positions kept)": {
+  "S1-manufacturing": {
+   "centre vs alpha-inline": [],
+   "centre vs alpha-separate": [
+    "history.items_identity",
+    "effect.item_state"
+   ]
+  },
+  "S2-research": {
+   "centre vs alpha-inline": [],
+   "centre vs alpha-separate": [
+    "history.items_identity"
+   ]
+  },
+  "S3-settlement": {
+   "centre vs alpha-inline": [],
+   "centre vs alpha-separate": [
+    "history.items_identity",
+    "effect.item_state"
+   ]
+  }
+ },
+ "mutation sweep": {
+  "atomic-commit": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  },
+  "auto-accept-bounded": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  },
+  "batch-atomic": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  },
+  "f-check": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  },
+  "in-rule-C": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [
+    "C01"
+   ],
+   "scenarios whose digests change": 0
+  },
+  "sample-no-transition": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  },
+  "sample-terminal": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  },
+  "scope-match": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  },
+  "strict:begin-settle": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  },
+  "strict:pending-reversal": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  },
+  "strict:pending-sample": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [
+    "P-sample-reserve"
+   ],
+   "scenarios whose digests change": 0
+  },
+  "strict:reversal-interval": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  },
+  "uses-at-completion": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  },
+  "uses-never": {
+   "fixture rows whose outcome changes": 0,
+   "probe scenarios whose verdict changes": [],
+   "scenarios whose digests change": 0
+  }
+ },
+ "probe list": [
+  {
+   "how": "no clock, horizon or expiry in the prototype",
+   "kind": "unmodelled",
+   "probe": "act after horizon expiry",
+   "scenario": "S1-manufacturing"
+  },
+  {
+   "how": "no clock, horizon, suspension or pace",
+   "kind": "unmodelled",
+   "probe": "resume after consuming expiry",
+   "scenario": "S1-manufacturing"
+  },
+  {
+   "how": "P-sample-reserve",
+   "kind": "built",
+   "probe": "sample takes reserve",
+   "scenario": "S1-manufacturing"
+  },
+  {
+   "how": "P-stratum",
+   "kind": "built",
+   "probe": "reported defect moves stock without promotion",
+   "scenario": "S1-manufacturing"
+  },
+  {
+   "how": "needs grant-chain authoring; the fixture's scope ordinals are not the prototype's counterparty/kind/boundary scope",
+   "kind": "not built",
+   "probe": "child grant exceeds parent",
+   "scenario": "S1-manufacturing"
+  },
+  {
+   "how": "closure propagation is unspecified (gen-spec-1) and absent from the prototype",
+   "kind": "unmodelled",
+   "probe": "close parent forces child close",
+   "scenario": "S1-manufacturing"
+  },
+  {
+   "how": "retry identity is an open decision (card 13); no shape",
+   "kind": "unmodelled",
+   "probe": "identical retry counted twice",
+   "scenario": "S2-research"
+  },
+  {
+   "how": "rivals and supremum are not modelled",
+   "kind": "unmodelled",
+   "probe": "rival findings merged without supremum",
+   "scenario": "S2-research"
+  },
+  {
+   "how": "P-stratum",
+   "kind": "built",
+   "probe": "publish reported as enacted",
+   "scenario": "S2-research"
+  },
+  {
+   "how": "needs grant-chain authoring, as above",
+   "kind": "not built",
+   "probe": "executor exceeds manifest grant",
+   "scenario": "S2-research"
+  },
+  {
+   "how": "no clock, horizon or suspension",
+   "kind": "unmodelled",
+   "probe": "suspended-holding charged horizon",
+   "scenario": "S2-research"
+  },
+  {
+   "how": "P-overspend",
+   "kind": "built",
+   "probe": "transfer exceeds escrow",
+   "scenario": "S3-settlement"
+  },
+  {
+   "how": "needs grant authoring and a condition fact; conditions are unmodelled",
+   "kind": "not built",
+   "probe": "release without condition grant",
+   "scenario": "S3-settlement"
+  },
+  {
+   "how": "frozen vector C01 (in-rule C, d-110)",
+   "kind": "analogue",
+   "probe": "foreign member admitted boundary-only",
+   "scenario": "S3-settlement"
+  },
+  {
+   "how": "frozen vectors C01/C02 cover the foreign-owner pairing; this exact orientation is not a separate vector",
+   "kind": "analogue",
+   "probe": "own member placed in foreign boundary",
+   "scenario": "S3-settlement"
+  },
+  {
+   "how": "P-double-settle (the settlement of a settled item; 'identical retry' identity is not modelled)",
+   "kind": "built",
+   "probe": "double settlement identical retry",
+   "scenario": "S3-settlement"
+  },
+  {
+   "how": "P-negative",
+   "kind": "built",
+   "probe": "negative book",
+   "scenario": "S3-settlement"
+  }
+ ],
+ "probe verdicts": {
+  "C01": {
+   "probe": {
+    "clause": 4,
+    "outcome": "refused:4",
+    "pos": 6,
+    "reason": "in act needs both: boundary ok, member NO",
+    "rule": "d-110"
+   },
+   "steps": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "refused:4",
+    "ok"
+   ]
+  },
+  "P-double-settle": {
+   "probe": {
+    "clause": 3,
+    "outcome": "refused:3",
+    "pos": 5,
+    "reason": "st is not a move from chain state T",
+    "rule": "8.3-r5"
+   },
+   "steps": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "refused:3"
+   ]
+  },
+  "P-negative": {
+   "probe": {
+    "clause": 2,
+    "outcome": "refused:2",
+    "pos": 5,
+    "reason": "quantity below 1",
+    "rule": "5.3"
+   },
+   "steps": [
+    "ok",
+    "ok",
+    "ok",
+    "refused:6",
+    "refused:2"
+   ]
+  },
+  "P-overspend": {
+   "probe": {
+    "clause": 6,
+    "outcome": "refused:6",
+    "pos": 4,
+    "reason": "not enough available",
+    "rule": "5.1"
+   },
+   "steps": [
+    "ok",
+    "ok",
+    "ok",
+    "refused:6",
+    "refused:2"
+   ]
+  },
+  "P-sample-reserve": {
+   "legal reading": {
+    "clause": null,
+    "outcome": "ok",
+    "pos": 4,
+    "reason": "",
+    "rule": null
+   },
+   "probe": {
+    "clause": 3,
+    "outcome": "refused:3",
+    "pos": 5,
+    "reason": "no phase law admits the event coordinate ('sample', 1, 0, 'fresh')",
+    "rule": "LAW-COORDINATE"
+   },
+   "steps": [
+    "ok",
+    "ok",
+    "ok",
+    "ok",
+    "refused:3"
+   ]
+  },
+  "P-stratum": {
+   "probe": {
+    "clause": 2,
+    "outcome": "refused:2",
+    "pos": 3,
+    "reason": "reported fact without src",
+    "rule": "5.3"
+   },
+   "steps": [
+    "ok",
+    "ok",
+    "refused:2"
+   ]
+  }
+ },
+ "scenarios": {
+  "S1-manufacturing": {
+   "as written (stand-in at every unmodelled entry)": {
+    "alpha-inline": {
+     "digests": {
+      "conformance": "8d4c4b470ea62e97a1e01082077375b1411aab2c4f179ca7c4be9fa6040d8551",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "e679ddf6eee42f84bc962bebea3b3a080e788b052478001e6e3711b4c3aa4973",
+      "verdicts": "a80dcbe284399f8ca78a696482505b021a349e1396f59879e51adb5ae2ec2866"
+     },
+     "fixture entries": 54,
+     "kinds": {
+      "modelled": 34,
+      "unmodelled": 20
+     },
+     "tainted_at": 3,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 53,
+      "ok": 1
+     }
+    },
+    "alpha-separate": {
+     "digests": {
+      "conformance": "0bfda9864e269fdd60b3f08972d35563bed3f69568ad0815b39bf259cd47eb03",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "e679ddf6eee42f84bc962bebea3b3a080e788b052478001e6e3711b4c3aa4973",
+      "verdicts": "655283ef0ddb47a8d1ae400848b837b649bc207727335bb5e98a526e5bff3c57"
+     },
+     "fixture entries": 59,
+     "kinds": {
+      "modelled": 34,
+      "unmodelled": 25
+     },
+     "tainted_at": 3,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 58,
+      "ok": 1
+     }
+    },
+    "centre": {
+     "digests": {
+      "conformance": "8d4c4b470ea62e97a1e01082077375b1411aab2c4f179ca7c4be9fa6040d8551",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "e679ddf6eee42f84bc962bebea3b3a080e788b052478001e6e3711b4c3aa4973",
+      "verdicts": "a80dcbe284399f8ca78a696482505b021a349e1396f59879e51adb5ae2ec2866"
+     },
+     "fixture entries": 54,
+     "kinds": {
+      "modelled": 34,
+      "unmodelled": 20
+     },
+     "tainted_at": 3,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 53,
+      "ok": 1
+     }
+    }
+   },
+   "entries by form": {
+    "alpha-inline": 54,
+    "alpha-separate": 59,
+    "centre": 54
+   },
+   "op counts (centre)": {
+    "begin": 8,
+    "close_offer": 1,
+    "finish": 9,
+    "grant": 1,
+    "hold": 1,
+    "initiate": 5,
+    "observe": 9,
+    "promote": 1,
+    "reserve": 1,
+    "resume": 1,
+    "sample": 8,
+    "suspend": 1,
+    "transfer": 8
+   },
+   "projection (unmodelled entries dropped)": {
+    "alpha-inline": {
+     "digests": {
+      "conformance": "34837ef31381664a08b151cd67efc07561cdc6828f8d69edcecd9df6b7a9cf4d",
+      "effect": "163e058c042363c1d308859693175c1bc79524801704dd4ffea7bea5051d3cfe",
+      "history": "8bba631d42a72848b74c4707bd37f783e1196e1d6a56d4c5c46914ebcd7093ac",
+      "verdicts": "9a9a423c66c3af89b94b293fb1687d3c19e6424f6214813bfd9a2fea729e52bd"
+     },
+     "fixture entries": 54,
+     "kinds": {
+      "modelled": 34,
+      "unmodelled": 20
+     },
+     "tainted_at": 36,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 33,
+      "unmodelled (dropped)": 20
+     }
+    },
+    "alpha-separate": {
+     "digests": {
+      "conformance": "34837ef31381664a08b151cd67efc07561cdc6828f8d69edcecd9df6b7a9cf4d",
+      "effect": "163e058c042363c1d308859693175c1bc79524801704dd4ffea7bea5051d3cfe",
+      "history": "8bba631d42a72848b74c4707bd37f783e1196e1d6a56d4c5c46914ebcd7093ac",
+      "verdicts": "9a9a423c66c3af89b94b293fb1687d3c19e6424f6214813bfd9a2fea729e52bd"
+     },
+     "fixture entries": 59,
+     "kinds": {
+      "modelled": 34,
+      "unmodelled": 25
+     },
+     "tainted_at": 36,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 33,
+      "unmodelled (dropped)": 25
+     }
+    },
+    "centre": {
+     "digests": {
+      "conformance": "34837ef31381664a08b151cd67efc07561cdc6828f8d69edcecd9df6b7a9cf4d",
+      "effect": "163e058c042363c1d308859693175c1bc79524801704dd4ffea7bea5051d3cfe",
+      "history": "8bba631d42a72848b74c4707bd37f783e1196e1d6a56d4c5c46914ebcd7093ac",
+      "verdicts": "9a9a423c66c3af89b94b293fb1687d3c19e6424f6214813bfd9a2fea729e52bd"
+     },
+     "fixture entries": 54,
+     "kinds": {
+      "modelled": 34,
+      "unmodelled": 20
+     },
+     "tainted_at": 36,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 33,
+      "unmodelled (dropped)": 20
+     }
+    }
+   },
+   "projection rows (centre)": [
+    {
+     "clause": null,
+     "fixture_pos": 1,
+     "kind": "unmodelled",
+     "name": "open board 1: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 2,
+     "kind": "unmodelled",
+     "name": "open board 2: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 3,
+     "kind": "unmodelled",
+     "name": "open board 3: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 4,
+     "kind": "unmodelled",
+     "name": "open board 4: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 5,
+     "kind": "unmodelled",
+     "name": "open board 5: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 6,
+     "kind": "unmodelled",
+     "name": "grant operator",
+     "op": "grant",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a grant by scope ordinals (child, parent): the prototype's grants carry counterparty, kind and boundary scope, not ordinals"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 7,
+     "kind": "modelled",
+     "name": "reserve stock",
+     "op": "reserve",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a pending transfer (M=1) holding the amount as reserve"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 8,
+     "kind": "modelled",
+     "name": "batch 1: begin cut",
+     "op": "begin",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a begin-phase transfer act of one unit (the fixture carries no amount; one unit is invented)"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 9,
+     "kind": "modelled",
+     "name": "batch 1: sample dimension",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 10,
+     "kind": "modelled",
+     "name": "batch 1: finish cut",
+     "op": "finish",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an end-phase act citing the open begin; with no open begin it is a bare end"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 11,
+     "kind": "unmodelled",
+     "name": "batch 1: inspect result",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 12,
+     "kind": "modelled",
+     "name": "batch 1: transfer completed brackets",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 13,
+     "kind": "modelled",
+     "name": "batch 2: begin cut",
+     "op": "begin",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a begin-phase transfer act of one unit (the fixture carries no amount; one unit is invented)"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 14,
+     "kind": "modelled",
+     "name": "batch 2: sample dimension",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 15,
+     "kind": "modelled",
+     "name": "batch 2: finish cut",
+     "op": "finish",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an end-phase act citing the open begin; with no open begin it is a bare end"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 16,
+     "kind": "unmodelled",
+     "name": "batch 2: inspect result",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 17,
+     "kind": "modelled",
+     "name": "batch 2: transfer completed brackets",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 18,
+     "kind": "modelled",
+     "name": "batch 3: begin cut",
+     "op": "begin",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a begin-phase transfer act of one unit (the fixture carries no amount; one unit is invented)"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 19,
+     "kind": "modelled",
+     "name": "batch 3: sample dimension",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 20,
+     "kind": "modelled",
+     "name": "batch 3: finish cut",
+     "op": "finish",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an end-phase act citing the open begin; with no open begin it is a bare end"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 21,
+     "kind": "unmodelled",
+     "name": "batch 3: inspect result",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 22,
+     "kind": "modelled",
+     "name": "batch 3: transfer completed brackets",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 23,
+     "kind": "modelled",
+     "name": "batch 4: begin cut",
+     "op": "begin",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a begin-phase transfer act of one unit (the fixture carries no amount; one unit is invented)"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 24,
+     "kind": "modelled",
+     "name": "batch 4: sample dimension",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 25,
+     "kind": "modelled",
+     "name": "batch 4: finish cut",
+     "op": "finish",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an end-phase act citing the open begin; with no open begin it is a bare end"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 26,
+     "kind": "unmodelled",
+     "name": "batch 4: inspect result",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 27,
+     "kind": "modelled",
+     "name": "batch 4: transfer completed brackets",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 28,
+     "kind": "modelled",
+     "name": "batch 5: begin cut",
+     "op": "begin",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a begin-phase transfer act of one unit (the fixture carries no amount; one unit is invented)"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 29,
+     "kind": "modelled",
+     "name": "batch 5: sample dimension",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 30,
+     "kind": "modelled",
+     "name": "batch 5: finish cut",
+     "op": "finish",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an end-phase act citing the open begin; with no open begin it is a bare end"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 31,
+     "kind": "unmodelled",
+     "name": "batch 5: inspect result",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 32,
+     "kind": "modelled",
+     "name": "batch 5: transfer completed brackets",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 33,
+     "kind": "modelled",
+     "name": "batch 6: begin cut",
+     "op": "begin",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a begin-phase transfer act of one unit (the fixture carries no amount; one unit is invented)"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 34,
+     "kind": "modelled",
+     "name": "batch 6: sample dimension",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 35,
+     "kind": "modelled",
+     "name": "batch 6: finish cut",
+     "op": "finish",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an end-phase act citing the open begin; with no open begin it is a bare end"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 36,
+     "kind": "unmodelled",
+     "name": "batch 6: inspect result",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 37,
+     "kind": "modelled",
+     "name": "batch 6: transfer completed brackets",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 38,
+     "kind": "modelled",
+     "name": "batch 7: begin cut",
+     "op": "begin",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a begin-phase transfer act of one unit (the fixture carries no amount; one unit is invented)"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 39,
+     "kind": "modelled",
+     "name": "batch 7: sample dimension",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 40,
+     "kind": "modelled",
+     "name": "batch 7: finish cut",
+     "op": "finish",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an end-phase act citing the open begin; with no open begin it is a bare end"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 41,
+     "kind": "unmodelled",
+     "name": "batch 7: inspect result",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 42,
+     "kind": "modelled",
+     "name": "batch 7: transfer completed brackets",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 43,
+     "kind": "modelled",
+     "name": "batch 8: begin cut",
+     "op": "begin",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a begin-phase transfer act of one unit (the fixture carries no amount; one unit is invented)"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 44,
+     "kind": "modelled",
+     "name": "batch 8: sample dimension",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 45,
+     "kind": "modelled",
+     "name": "batch 8: finish cut",
+     "op": "finish",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an end-phase act citing the open begin; with no open begin it is a bare end"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 46,
+     "kind": "unmodelled",
+     "name": "batch 8: inspect result",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 47,
+     "kind": "modelled",
+     "name": "batch 8: transfer completed brackets",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 48,
+     "kind": "unmodelled",
+     "name": "quality hold",
+     "op": "hold",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "quality hold: no hold fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 49,
+     "kind": "unmodelled",
+     "name": "report defect",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 50,
+     "kind": "unmodelled",
+     "name": "promote defect",
+     "op": "promote",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "promotion of a reported item across strata: deferred in the prototype"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 51,
+     "kind": "unmodelled",
+     "name": "suspend consuming",
+     "op": "suspend",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "suspension: the prototype has no clock, horizon or suspension"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 52,
+     "kind": "unmodelled",
+     "name": "resume before expiry",
+     "op": "resume",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "resume: no clock or horizon"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 53,
+     "kind": "modelled",
+     "name": "close inspection",
+     "op": "finish",
+     "reason": "continuation shape not modelled (other side)",
+     "rule": null,
+     "verdict": "not modelled",
+     "why": "an end-phase act citing the open begin; with no open begin it is a bare end"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 54,
+     "kind": "unmodelled",
+     "name": "offer closure to rework",
+     "op": "close_offer",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "closure offer: no closure semantics in gen-spec-1 or the prototype"
+    }
+   ],
+   "projection, fixture positions kept (gaps)": {
+    "alpha-inline": {
+     "digests": {
+      "conformance": "d657368195794461a9f67d484067829d5405e5e1a9431d9aa08e4ec2eddd7835",
+      "effect": "989d9fae95123b74fa125556d0fb3a3e7229292906280a8a006a37503ad5b1e9",
+      "history": "59f5589bdd29b37dbb501f1c3dba5f1863e0fc564722be458808246e36a09461",
+      "verdicts": "ec6dab107f8f6d11120c66307f2b3cdb2bc4e94d8cb90c9c615879e4a4b6c430"
+     },
+     "fixture entries": 54,
+     "kinds": {
+      "modelled": 34,
+      "unmodelled": 20
+     },
+     "tainted_at": 55,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 33,
+      "unmodelled (dropped)": 20
+     }
+    },
+    "alpha-separate": {
+     "digests": {
+      "conformance": "92740aba454f919cc572ecde2ca16262964298764b61084d134c8869a703bb0b",
+      "effect": "e45f1302529ad50f550b76c26b115320d53eca18e611e4e13b9b5ef1a1cbd7bd",
+      "history": "d3e63cad9484a5ccfa76a34a0c4f47de5dbf6de420d149a493847ebab29b0ddf",
+      "verdicts": "2a369b8ab938268aae8ec39d7e9ea07fcec49ea3ab415f8bdc92ccd99c7e2d11"
+     },
+     "fixture entries": 59,
+     "kinds": {
+      "modelled": 34,
+      "unmodelled": 25
+     },
+     "tainted_at": 60,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 33,
+      "unmodelled (dropped)": 25
+     }
+    },
+    "centre": {
+     "digests": {
+      "conformance": "d657368195794461a9f67d484067829d5405e5e1a9431d9aa08e4ec2eddd7835",
+      "effect": "989d9fae95123b74fa125556d0fb3a3e7229292906280a8a006a37503ad5b1e9",
+      "history": "59f5589bdd29b37dbb501f1c3dba5f1863e0fc564722be458808246e36a09461",
+      "verdicts": "ec6dab107f8f6d11120c66307f2b3cdb2bc4e94d8cb90c9c615879e4a4b6c430"
+     },
+     "fixture entries": 54,
+     "kinds": {
+      "modelled": 34,
+      "unmodelled": 20
+     },
+     "tainted_at": 55,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 33,
+      "unmodelled (dropped)": 20
+     }
+    }
+   }
+  },
+  "S2-research": {
+   "as written (stand-in at every unmodelled entry)": {
+    "alpha-inline": {
+     "digests": {
+      "conformance": "0e44df391a167f1cb7b5674b52dc3c90f3631267878c0dc50f1f9702c6ed317c",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "e679ddf6eee42f84bc962bebea3b3a080e788b052478001e6e3711b4c3aa4973",
+      "verdicts": "e44848d9b32c9520f4743e6b45a6fd131d44e08a1ceafb0f1dd12a274bd4ba1c"
+     },
+     "fixture entries": 53,
+     "kinds": {
+      "modelled": 9,
+      "unmodelled": 44
+     },
+     "tainted_at": 3,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 52,
+      "ok": 1
+     }
+    },
+    "alpha-separate": {
+     "digests": {
+      "conformance": "fc6296dbc131640bd71dba8ce09a41c8f988d3846cb99f694debd96f649d3ea7",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "e679ddf6eee42f84bc962bebea3b3a080e788b052478001e6e3711b4c3aa4973",
+      "verdicts": "2d880815db2025274bf43f0ca6bbba9262296c804748cf0049da1960acda0f7c"
+     },
+     "fixture entries": 61,
+     "kinds": {
+      "modelled": 9,
+      "unmodelled": 52
+     },
+     "tainted_at": 3,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 60,
+      "ok": 1
+     }
+    },
+    "centre": {
+     "digests": {
+      "conformance": "0e44df391a167f1cb7b5674b52dc3c90f3631267878c0dc50f1f9702c6ed317c",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "e679ddf6eee42f84bc962bebea3b3a080e788b052478001e6e3711b4c3aa4973",
+      "verdicts": "e44848d9b32c9520f4743e6b45a6fd131d44e08a1ceafb0f1dd12a274bd4ba1c"
+     },
+     "fixture entries": 53,
+     "kinds": {
+      "modelled": 9,
+      "unmodelled": 44
+     },
+     "tainted_at": 3,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 52,
+      "ok": 1
+     }
+    }
+   },
+   "entries by form": {
+    "alpha-inline": 53,
+    "alpha-separate": 61,
+    "centre": 53
+   },
+   "op counts (centre)": {
+    "cite": 1,
+    "contact": 16,
+    "finish": 1,
+    "grant": 1,
+    "initiate": 8,
+    "observe": 8,
+    "promote": 8,
+    "resume": 1,
+    "sample": 8,
+    "suspend": 1
+   },
+   "projection (unmodelled entries dropped)": {
+    "alpha-inline": {
+     "digests": {
+      "conformance": "2e1f7c15aee29cdc7961676ffa7465131214e1bcd54a85e0fa1d0b0203901a67",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "7d3ca33207c3e5a0c02c8bf8f1e956dcf5ce7f6f7c66311f71a832e4da7ee978",
+      "verdicts": "5fe547d33283099101ed24db7f94db838add6dd0b229c54cbe8450ef7eb99321"
+     },
+     "fixture entries": 53,
+     "kinds": {
+      "modelled": 9,
+      "unmodelled": 44
+     },
+     "tainted_at": 11,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 8,
+      "unmodelled (dropped)": 44
+     }
+    },
+    "alpha-separate": {
+     "digests": {
+      "conformance": "2e1f7c15aee29cdc7961676ffa7465131214e1bcd54a85e0fa1d0b0203901a67",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "7d3ca33207c3e5a0c02c8bf8f1e956dcf5ce7f6f7c66311f71a832e4da7ee978",
+      "verdicts": "5fe547d33283099101ed24db7f94db838add6dd0b229c54cbe8450ef7eb99321"
+     },
+     "fixture entries": 61,
+     "kinds": {
+      "modelled": 9,
+      "unmodelled": 52
+     },
+     "tainted_at": 11,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 8,
+      "unmodelled (dropped)": 52
+     }
+    },
+    "centre": {
+     "digests": {
+      "conformance": "2e1f7c15aee29cdc7961676ffa7465131214e1bcd54a85e0fa1d0b0203901a67",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "7d3ca33207c3e5a0c02c8bf8f1e956dcf5ce7f6f7c66311f71a832e4da7ee978",
+      "verdicts": "5fe547d33283099101ed24db7f94db838add6dd0b229c54cbe8450ef7eb99321"
+     },
+     "fixture entries": 53,
+     "kinds": {
+      "modelled": 9,
+      "unmodelled": 44
+     },
+     "tainted_at": 11,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 8,
+      "unmodelled (dropped)": 44
+     }
+    }
+   },
+   "projection rows (centre)": [
+    {
+     "clause": null,
+     "fixture_pos": 1,
+     "kind": "unmodelled",
+     "name": "open board 1: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 2,
+     "kind": "unmodelled",
+     "name": "open board 2: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 3,
+     "kind": "unmodelled",
+     "name": "open board 3: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 4,
+     "kind": "unmodelled",
+     "name": "open board 4: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 5,
+     "kind": "unmodelled",
+     "name": "open board 5: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 6,
+     "kind": "unmodelled",
+     "name": "open board 6: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 7,
+     "kind": "unmodelled",
+     "name": "open board 7: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 8,
+     "kind": "unmodelled",
+     "name": "grant executor manifest",
+     "op": "grant",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a grant by scope ordinals (child, parent): the prototype's grants carry counterparty, kind and boundary scope, not ordinals"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 9,
+     "kind": "unmodelled",
+     "name": "source 1: observe reported",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 10,
+     "kind": "unmodelled",
+     "name": "source 1: contact review",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 11,
+     "kind": "modelled",
+     "name": "source 1: inspect finding",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 12,
+     "kind": "unmodelled",
+     "name": "source 1: promote finding",
+     "op": "promote",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "promotion of a reported item across strata: deferred in the prototype"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 13,
+     "kind": "unmodelled",
+     "name": "source 1: contact publish",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 14,
+     "kind": "unmodelled",
+     "name": "source 2: observe reported",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 15,
+     "kind": "unmodelled",
+     "name": "source 2: contact review",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 16,
+     "kind": "modelled",
+     "name": "source 2: inspect finding",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 17,
+     "kind": "unmodelled",
+     "name": "source 2: promote finding",
+     "op": "promote",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "promotion of a reported item across strata: deferred in the prototype"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 18,
+     "kind": "unmodelled",
+     "name": "source 2: contact publish",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 19,
+     "kind": "unmodelled",
+     "name": "source 3: observe reported",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 20,
+     "kind": "unmodelled",
+     "name": "source 3: contact review",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 21,
+     "kind": "modelled",
+     "name": "source 3: inspect finding",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 22,
+     "kind": "unmodelled",
+     "name": "source 3: promote finding",
+     "op": "promote",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "promotion of a reported item across strata: deferred in the prototype"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 23,
+     "kind": "unmodelled",
+     "name": "source 3: contact publish",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 24,
+     "kind": "unmodelled",
+     "name": "source 4: observe reported",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 25,
+     "kind": "unmodelled",
+     "name": "source 4: contact review",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 26,
+     "kind": "modelled",
+     "name": "source 4: inspect finding",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 27,
+     "kind": "unmodelled",
+     "name": "source 4: promote finding",
+     "op": "promote",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "promotion of a reported item across strata: deferred in the prototype"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 28,
+     "kind": "unmodelled",
+     "name": "source 4: contact publish",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 29,
+     "kind": "unmodelled",
+     "name": "source 5: observe reported",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 30,
+     "kind": "unmodelled",
+     "name": "source 5: contact review",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 31,
+     "kind": "modelled",
+     "name": "source 5: inspect finding",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 32,
+     "kind": "unmodelled",
+     "name": "source 5: promote finding",
+     "op": "promote",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "promotion of a reported item across strata: deferred in the prototype"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 33,
+     "kind": "unmodelled",
+     "name": "source 5: contact publish",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 34,
+     "kind": "unmodelled",
+     "name": "source 6: observe reported",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 35,
+     "kind": "unmodelled",
+     "name": "source 6: contact review",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 36,
+     "kind": "modelled",
+     "name": "source 6: inspect finding",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 37,
+     "kind": "unmodelled",
+     "name": "source 6: promote finding",
+     "op": "promote",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "promotion of a reported item across strata: deferred in the prototype"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 38,
+     "kind": "unmodelled",
+     "name": "source 6: contact publish",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 39,
+     "kind": "unmodelled",
+     "name": "source 7: observe reported",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 40,
+     "kind": "unmodelled",
+     "name": "source 7: contact review",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 41,
+     "kind": "modelled",
+     "name": "source 7: inspect finding",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 42,
+     "kind": "unmodelled",
+     "name": "source 7: promote finding",
+     "op": "promote",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "promotion of a reported item across strata: deferred in the prototype"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 43,
+     "kind": "unmodelled",
+     "name": "source 7: contact publish",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 44,
+     "kind": "unmodelled",
+     "name": "source 8: observe reported",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 45,
+     "kind": "unmodelled",
+     "name": "source 8: contact review",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 46,
+     "kind": "modelled",
+     "name": "source 8: inspect finding",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 47,
+     "kind": "unmodelled",
+     "name": "source 8: promote finding",
+     "op": "promote",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "promotion of a reported item across strata: deferred in the prototype"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 48,
+     "kind": "unmodelled",
+     "name": "source 8: contact publish",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 49,
+     "kind": "unmodelled",
+     "name": "suspend scan holding",
+     "op": "suspend",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "suspension: the prototype has no clock, horizon or suspension"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 50,
+     "kind": "unmodelled",
+     "name": "resume scan",
+     "op": "resume",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "resume: no clock or horizon"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 51,
+     "kind": "unmodelled",
+     "name": "spawn correction relationship: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 52,
+     "kind": "modelled",
+     "name": "close scan A",
+     "op": "finish",
+     "reason": "continuation shape not modelled (other side)",
+     "rule": null,
+     "verdict": "not modelled",
+     "why": "an end-phase act citing the open begin; with no open begin it is a bare end"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 53,
+     "kind": "unmodelled",
+     "name": "cite correction genealogy",
+     "op": "cite",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "citation of a correction genealogy: no genealogy fact"
+    }
+   ],
+   "projection, fixture positions kept (gaps)": {
+    "alpha-inline": {
+     "digests": {
+      "conformance": "a8fd1a2d9c80ae47ff9ceba8a136fc7e3255fd7d781f601b08cfef7e40a3995f",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "12e2cac5fb0f8a37f4a62262f6134e85e43ab0725f7c813e80c17c0c2ed4deeb",
+      "verdicts": "6fcca90d7c028026a4c9a00d00492f3cfe96f2c3b3c1d525a56f766ec019d0be"
+     },
+     "fixture entries": 53,
+     "kinds": {
+      "modelled": 9,
+      "unmodelled": 44
+     },
+     "tainted_at": 54,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 8,
+      "unmodelled (dropped)": 44
+     }
+    },
+    "alpha-separate": {
+     "digests": {
+      "conformance": "ae8324ec12b30a28fb2186ecf1f77391d8f9eb0740d3bf3b2e52686329e8d55d",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "6750e5c13815d513ae51391726b3ad73ee454cb4f96939d8ed7b0f2d88c6f247",
+      "verdicts": "072797dac4043b3338b2a31f3d1d9dab7b2b89600dbfb64f5f7025ba85eaa1cc"
+     },
+     "fixture entries": 61,
+     "kinds": {
+      "modelled": 9,
+      "unmodelled": 52
+     },
+     "tainted_at": 62,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 8,
+      "unmodelled (dropped)": 52
+     }
+    },
+    "centre": {
+     "digests": {
+      "conformance": "a8fd1a2d9c80ae47ff9ceba8a136fc7e3255fd7d781f601b08cfef7e40a3995f",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "12e2cac5fb0f8a37f4a62262f6134e85e43ab0725f7c813e80c17c0c2ed4deeb",
+      "verdicts": "6fcca90d7c028026a4c9a00d00492f3cfe96f2c3b3c1d525a56f766ec019d0be"
+     },
+     "fixture entries": 53,
+     "kinds": {
+      "modelled": 9,
+      "unmodelled": 44
+     },
+     "tainted_at": 54,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 8,
+      "unmodelled (dropped)": 44
+     }
+    }
+   }
+  },
+  "S3-settlement": {
+   "as written (stand-in at every unmodelled entry)": {
+    "alpha-inline": {
+     "digests": {
+      "conformance": "4daaddb57a108d020554bd66242ce86dc8439ecb3a50b6319df551ab2606898e",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "e679ddf6eee42f84bc962bebea3b3a080e788b052478001e6e3711b4c3aa4973",
+      "verdicts": "4d2c9cf085a168521fa4e912ad7fc6a200b6691552a5b5cbe7f4a083e7b60f13"
+     },
+     "fixture entries": 50,
+     "kinds": {
+      "modelled": 35,
+      "unmodelled": 15
+     },
+     "tainted_at": 3,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 49,
+      "ok": 1
+     }
+    },
+    "alpha-separate": {
+     "digests": {
+      "conformance": "8d4c4b470ea62e97a1e01082077375b1411aab2c4f179ca7c4be9fa6040d8551",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "e679ddf6eee42f84bc962bebea3b3a080e788b052478001e6e3711b4c3aa4973",
+      "verdicts": "a80dcbe284399f8ca78a696482505b021a349e1396f59879e51adb5ae2ec2866"
+     },
+     "fixture entries": 54,
+     "kinds": {
+      "modelled": 35,
+      "unmodelled": 19
+     },
+     "tainted_at": 3,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 53,
+      "ok": 1
+     }
+    },
+    "centre": {
+     "digests": {
+      "conformance": "4daaddb57a108d020554bd66242ce86dc8439ecb3a50b6319df551ab2606898e",
+      "effect": "362be180db95a0158c0277c56ef6506c612372075dd234804226038f8bf8198b",
+      "history": "e679ddf6eee42f84bc962bebea3b3a080e788b052478001e6e3711b4c3aa4973",
+      "verdicts": "4d2c9cf085a168521fa4e912ad7fc6a200b6691552a5b5cbe7f4a083e7b60f13"
+     },
+     "fixture entries": 50,
+     "kinds": {
+      "modelled": 35,
+      "unmodelled": 15
+     },
+     "tainted_at": 3,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 49,
+      "ok": 1
+     }
+    }
+   },
+   "entries by form": {
+    "alpha-inline": 50,
+    "alpha-separate": 54,
+    "centre": 50
+   },
+   "op counts (centre)": {
+    "balance": 1,
+    "contact": 1,
+    "finish": 1,
+    "grant": 1,
+    "initiate": 4,
+    "observe": 8,
+    "reverse": 1,
+    "sample": 8,
+    "transfer": 25
+   },
+   "projection (unmodelled entries dropped)": {
+    "alpha-inline": {
+     "digests": {
+      "conformance": "27839e9e6bc929f75d8ce4e55081a6d2faad04bcb39256f0101ca09d8c175a0d",
+      "effect": "d7899853b793f042820459f6d48ad285ec580bea1d287ad611b3ac981ea54824",
+      "history": "137fb9a01c9e82cc613c02af2947d6c91df1259ebb8ccf26710eb6946b73d29d",
+      "verdicts": "a3bd4d2c82eeb8c07cf5a965b4bd57b673fb2250f7715143334ea568da7c525c"
+     },
+     "fixture entries": 50,
+     "kinds": {
+      "modelled": 35,
+      "unmodelled": 15
+     },
+     "tainted_at": 37,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 34,
+      "unmodelled (dropped)": 15
+     }
+    },
+    "alpha-separate": {
+     "digests": {
+      "conformance": "27839e9e6bc929f75d8ce4e55081a6d2faad04bcb39256f0101ca09d8c175a0d",
+      "effect": "d7899853b793f042820459f6d48ad285ec580bea1d287ad611b3ac981ea54824",
+      "history": "137fb9a01c9e82cc613c02af2947d6c91df1259ebb8ccf26710eb6946b73d29d",
+      "verdicts": "a3bd4d2c82eeb8c07cf5a965b4bd57b673fb2250f7715143334ea568da7c525c"
+     },
+     "fixture entries": 54,
+     "kinds": {
+      "modelled": 35,
+      "unmodelled": 19
+     },
+     "tainted_at": 37,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 34,
+      "unmodelled (dropped)": 19
+     }
+    },
+    "centre": {
+     "digests": {
+      "conformance": "27839e9e6bc929f75d8ce4e55081a6d2faad04bcb39256f0101ca09d8c175a0d",
+      "effect": "d7899853b793f042820459f6d48ad285ec580bea1d287ad611b3ac981ea54824",
+      "history": "137fb9a01c9e82cc613c02af2947d6c91df1259ebb8ccf26710eb6946b73d29d",
+      "verdicts": "a3bd4d2c82eeb8c07cf5a965b4bd57b673fb2250f7715143334ea568da7c525c"
+     },
+     "fixture entries": 50,
+     "kinds": {
+      "modelled": 35,
+      "unmodelled": 15
+     },
+     "tainted_at": 37,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 34,
+      "unmodelled (dropped)": 15
+     }
+    }
+   },
+   "projection rows (centre)": [
+    {
+     "clause": null,
+     "fixture_pos": 1,
+     "kind": "unmodelled",
+     "name": "open board 1: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 2,
+     "kind": "unmodelled",
+     "name": "open board 2: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 3,
+     "kind": "unmodelled",
+     "name": "open board 3: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 4,
+     "kind": "unmodelled",
+     "name": "open board 4: initiate",
+     "op": "initiate",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "board opening with purpose, reason, horizon, pace and mode: the prototype has no board or F2 metadata fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 5,
+     "kind": "unmodelled",
+     "name": "grant release condition",
+     "op": "grant",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a grant by scope ordinals (child, parent): the prototype's grants carry counterparty, kind and boundary scope, not ordinals"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 6,
+     "kind": "unmodelled",
+     "name": "record counterparty contact",
+     "op": "contact",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "recorded counterparty contact: no contact fact"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 7,
+     "kind": "modelled",
+     "name": "invoice 1: place escrow",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 8,
+     "kind": "modelled",
+     "name": "invoice 1: sample balance",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 9,
+     "kind": "unmodelled",
+     "name": "invoice 1: condition checked",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 10,
+     "kind": "modelled",
+     "name": "invoice 1: partial settlement",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 11,
+     "kind": "modelled",
+     "name": "invoice 1: settle remainder",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 12,
+     "kind": "modelled",
+     "name": "invoice 2: place escrow",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 13,
+     "kind": "modelled",
+     "name": "invoice 2: sample balance",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 14,
+     "kind": "unmodelled",
+     "name": "invoice 2: condition checked",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 15,
+     "kind": "modelled",
+     "name": "invoice 2: partial settlement",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 16,
+     "kind": "modelled",
+     "name": "invoice 2: settle remainder",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 17,
+     "kind": "modelled",
+     "name": "invoice 3: place escrow",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 18,
+     "kind": "modelled",
+     "name": "invoice 3: sample balance",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 19,
+     "kind": "unmodelled",
+     "name": "invoice 3: condition checked",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 20,
+     "kind": "modelled",
+     "name": "invoice 3: partial settlement",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 21,
+     "kind": "modelled",
+     "name": "invoice 3: settle remainder",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 22,
+     "kind": "modelled",
+     "name": "invoice 4: place escrow",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 23,
+     "kind": "modelled",
+     "name": "invoice 4: sample balance",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 24,
+     "kind": "unmodelled",
+     "name": "invoice 4: condition checked",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 25,
+     "kind": "modelled",
+     "name": "invoice 4: partial settlement",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 26,
+     "kind": "modelled",
+     "name": "invoice 4: settle remainder",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 27,
+     "kind": "modelled",
+     "name": "invoice 5: place escrow",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 28,
+     "kind": "modelled",
+     "name": "invoice 5: sample balance",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 29,
+     "kind": "unmodelled",
+     "name": "invoice 5: condition checked",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 30,
+     "kind": "modelled",
+     "name": "invoice 5: partial settlement",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 31,
+     "kind": "modelled",
+     "name": "invoice 5: settle remainder",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 32,
+     "kind": "modelled",
+     "name": "invoice 6: place escrow",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 33,
+     "kind": "modelled",
+     "name": "invoice 6: sample balance",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 34,
+     "kind": "unmodelled",
+     "name": "invoice 6: condition checked",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 35,
+     "kind": "modelled",
+     "name": "invoice 6: partial settlement",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 36,
+     "kind": "modelled",
+     "name": "invoice 6: settle remainder",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 37,
+     "kind": "modelled",
+     "name": "invoice 7: place escrow",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 38,
+     "kind": "modelled",
+     "name": "invoice 7: sample balance",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 39,
+     "kind": "unmodelled",
+     "name": "invoice 7: condition checked",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 40,
+     "kind": "modelled",
+     "name": "invoice 7: partial settlement",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 41,
+     "kind": "modelled",
+     "name": "invoice 7: settle remainder",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 42,
+     "kind": "modelled",
+     "name": "invoice 8: place escrow",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 43,
+     "kind": "modelled",
+     "name": "invoice 8: sample balance",
+     "op": "sample",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "a sample of one unit: citing the begin of the same batch if one is open, otherwise a bare sample"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 44,
+     "kind": "unmodelled",
+     "name": "invoice 8: condition checked",
+     "op": "observe",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a reading or a reported observation (F=1 with a source): not built as a shape here; only the F stored-and-checked vectors exist"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 45,
+     "kind": "modelled",
+     "name": "invoice 8: partial settlement",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 46,
+     "kind": "modelled",
+     "name": "invoice 8: settle remainder",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 47,
+     "kind": "modelled",
+     "name": "reverse linked leg",
+     "op": "reverse",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an undo (D=1) of the latest outflow to the same board"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 48,
+     "kind": "modelled",
+     "name": "repay reversed leg",
+     "op": "transfer",
+     "reason": "",
+     "rule": null,
+     "verdict": "ok",
+     "why": "an instant transfer: into the source book when the event name says 'place', otherwise out of it"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 49,
+     "kind": "modelled",
+     "name": "close escrow",
+     "op": "finish",
+     "reason": "continuation shape not modelled (other side)",
+     "rule": null,
+     "verdict": "not modelled",
+     "why": "an end-phase act citing the open begin; with no open begin it is a bare end"
+    },
+    {
+     "clause": null,
+     "fixture_pos": 50,
+     "kind": "unmodelled",
+     "name": "check zero book",
+     "op": "balance",
+     "reason": null,
+     "rule": null,
+     "verdict": null,
+     "why": "a balance check is a read, not an entry"
+    }
+   ],
+   "projection, fixture positions kept (gaps)": {
+    "alpha-inline": {
+     "digests": {
+      "conformance": "b883aa54a2892623bf7caa77f1376f62a0496f0d20dfb01210c36dc34daa59ec",
+      "effect": "3464b663f08e6f9b09462ddb74727d37db3b865fd90ed526bbb986b312ae0b5c",
+      "history": "4cc105e112ce59ea686eec59ab506116945bed2908f0bc078474018a071e8b22",
+      "verdicts": "f5813b4fb37b9768a9d18876fde39c42013cd3b9f9bbad123222849b131dc6f2"
+     },
+     "fixture entries": 50,
+     "kinds": {
+      "modelled": 35,
+      "unmodelled": 15
+     },
+     "tainted_at": 51,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 34,
+      "unmodelled (dropped)": 15
+     }
+    },
+    "alpha-separate": {
+     "digests": {
+      "conformance": "bc15c17fd8ac91e9ffd42145ea0f04f909ada132df91a0d2b8ed42b3b5e5a653",
+      "effect": "c6a0fdb639ee8f87692ba2c0b75693f40e59e2ad035f8d686d0388111cd93e60",
+      "history": "7ca683e4aba82d1788b87c9c62e06501381c577da5e6932b16a6c92fd19d35c6",
+      "verdicts": "77b2072cd154f22803863d813a0b8b26a829764c1ea5ba6c1ae79c3aee1aa3e2"
+     },
+     "fixture entries": 54,
+     "kinds": {
+      "modelled": 35,
+      "unmodelled": 19
+     },
+     "tainted_at": 55,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 34,
+      "unmodelled (dropped)": 19
+     }
+    },
+    "centre": {
+     "digests": {
+      "conformance": "b883aa54a2892623bf7caa77f1376f62a0496f0d20dfb01210c36dc34daa59ec",
+      "effect": "3464b663f08e6f9b09462ddb74727d37db3b865fd90ed526bbb986b312ae0b5c",
+      "history": "4cc105e112ce59ea686eec59ab506116945bed2908f0bc078474018a071e8b22",
+      "verdicts": "f5813b4fb37b9768a9d18876fde39c42013cd3b9f9bbad123222849b131dc6f2"
+     },
+     "fixture entries": 50,
+     "kinds": {
+      "modelled": 35,
+      "unmodelled": 15
+     },
+     "tainted_at": 51,
+     "translator additions": 1,
+     "verdicts": {
+      "not modelled": 1,
+      "ok": 34,
+      "unmodelled (dropped)": 15
+     }
+    }
+   }
+  }
+ }
+}
