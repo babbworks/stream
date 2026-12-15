@@ -191,7 +191,7 @@ d-093,a,2026-12-08,proposed,potential,"No: a bind or a pin is a seal. Once writt
 d-093,b,2026-12-08,proposed,possible,"Yes, by mu, with a rule for the later entries that depended on the pack or the pin",,
 d-110,a,2026-12-13,set-aside,supported,Boundary only authority,PR #107 matrix,A accepts foreign member into own boundary; member owner no veto.
 d-110,b,2026-12-13,set-aside,supported,Member only authority,PR #107 matrix,B accepts own member into foreign boundary; boundary owner no veto; 8 tighter 8 looser vs v0.1c.
-d-110,c,2026-12-13,selected,established,Both boundary and member authority,PR #107 matrix; FND-114,C refuses both attacks, never looser, no extra kernel check; author cost 12 grants vs 6 across 9 owner pairs.
+d-110,c,2026-12-13,selected,established,Both boundary and member authority,PR #107 matrix; FND-114,"C refuses both attacks, never looser, no extra kernel check; author cost 12 grants vs 6 across 9 owner pairs."
 d-111,a,2026-12-13,selected,established,stored+checked,PR114,kept
 d-111,b,2026-12-13,set-aside,established,derived from stratum,PR114,accepts src-loss attack
 d-111,c,2026-12-13,set-aside,established,dropped,PR114,same attack zero saving
@@ -200,3 +200,7 @@ d-112,b,2026-12-13,set-aside,potential,Auto-acceptance boundary owner only,in-ru
 d-112,c,2026-12-13,set-aside,potential,No auto-acceptance; manual consent always,in-rule C d-110,Every cross-owner admission waits on a person; standing scoped grants already remove some friction. Not chosen by the owner.
 d-093,a,2026-12-14,selected,potential,"No: a bind or a pin is a seal. Once written it stands; a correction is a later bind or pin, so a counterparty can rely on it",owner decision 2026-12-14; current kernels (601),Selected by the owner 2026-12-14 on the d-093 decision card.
 d-093,b,2026-12-14,set-aside,possible,"Yes, by mu, with a rule for the later entries that depended on the pack or the pin",,"Set aside 2026-12-14: reversal would weaken the seal property that makes binds and pins reliable in exchanges, and mu never erases, only marks unsupported, which a superseding bind or pin plus the Reader view already expresses."
+d-113,a,2026-12-14,selected,supported,"Effect-location derivation: per-act O-relevant principal table, GENESIS boundary comparator, derived-and-checked (500), pinning vectors added",O probe 2026-12-03 20/20; beneficiary acceptance 2026-12-03; anomaly analysis; may cells 16/16,"Selected by the owner 2026-12-14. Table generated from the principle, frozen as kernel data."
+d-113,b,2026-12-14,set-aside,possible,"Formula O = [owner(s) != actor] (v0.1c reading), no per-act table",v0.1c section 13.2,"Set aside 2026-12-14: kills the auditor case (F=1, O=0), breaks the giver-receiver counterparty reading for grants, restates the principle as a neighbouring formula that fails the discriminating case."
+d-113,c,2026-12-14,set-aside,possible,"Split O into effect-side and owner-side values, record both",,Set aside 2026-12-14: encoding change against the 128 geometry to solve a one-case divergence; disproportionate.
+d-113,d,2026-12-14,set-aside,possible,"Drop the stored O bit, derive only",d-111 F-bit reasoning,"Set aside 2026-12-14: stored-and-checked catches encoder and restatement drift at zero byte saving, per d-111."
