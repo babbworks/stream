@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<work>/experiments/reader-semantic-topology/test_topology.py", line 8, in <module>
+    spec.loader.exec_module(t)
+  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "<work>/experiments/reader-semantic-topology/topology.py", line 160
+    for m in (0, 1) for d in (0, 1)},
+                                   ^
+SyntaxError: closing parenthesis '}' does not match opening parenthesis '[' on line 159
