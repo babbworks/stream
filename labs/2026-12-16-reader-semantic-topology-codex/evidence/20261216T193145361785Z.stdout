@@ -1,0 +1,30 @@
+{
+  "edges": [
+    {
+      "effect_delta": 1,
+      "event": {
+        "D": 0,
+        "M": 0,
+        "phase": "instant",
+        "reference": "fresh"
+      },
+      "outcome": "accepted",
+      "source": "N",
+      "target": "E"
+    },
+    {
+      "effect_delta": -1,
+      "event": {
+        "D": 1,
+        "M": 0,
+        "phase": "instant",
+        "reference": "cites"
+      },
+      "outcome": "accepted",
+      "source": "E",
+      "target": "U"
+    }
+  ],
+  "outcome": "reachable in phase model",
+  "qualification": "Eight-state phase-law model only; absence here is not a full kernel refusal."
+}

@@ -1,0 +1,64 @@
+{
+  "id": "2026-12-16-reader-semantic-topology-codex",
+  "title": "Reader semantic topology",
+  "question": "How can a derived, labelled Reader view show position neighbours and evidence-backed legal continuations, refusals, paths, dead regions and semantic distance without treating names or the view as kernel truth?",
+  "author": "codex",
+  "created": "2026-12-16",
+  "kind": "changes",
+  "base": {
+    "commit": "f0a3096fb6f11354018c8ac0763eb81e946a2a82",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:design/verb-table/verb-table-v1.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/sessions/2026-12-13-reader-minimum.md",
+      "how": "uses"
+    },
+    {
+      "ref": "lab:2026-12-13-gen-spec-kernel-prototype-strict-legal-default-own-effect-fold-end-state-2-digests-in-rule-c-and-auto-accept-scope-ported-vectors-reliability-claude",
+      "how": "uses"
+    },
+    {
+      "ref": "lab:2026-12-15-codex-113-f1-fixtures-against-the-gen-spec-kernel-prototype-legal-executions-illegal-probe-verdicts-centre-versus-annotation-digests-unmodelled-shapes-check-discipline-claude",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/outside-comparisons/suggested-work.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/reader-semantic-topology/test_topology.py",
+      "how": "tests"
+    },
+    {
+      "ref": "file:experiments/reader-semantic-topology/HANDOFF.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/reader-semantic-topology/README.md",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/reader-semantic-topology/render.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/reader-semantic-topology/test_topology.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/reader-semantic-topology/topology.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
