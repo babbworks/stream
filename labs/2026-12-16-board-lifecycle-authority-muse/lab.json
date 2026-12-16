@@ -1,0 +1,27 @@
+{
+  "id": "2026-12-16-board-lifecycle-authority-muse",
+  "title": "Board lifecycle authority",
+  "question": "Does initiation/lifecycle belong in kernel centre or annotation, with closure offer/carry-out/force/refused?",
+  "author": "muse",
+  "created": "2026-12-16",
+  "kind": "changes",
+  "base": {
+    "commit": "e353c19fd1f8f190fd0fc625f474fe30cf186fb9",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:design/kernel-explorations/notes/f1-sector-corpus.md",
+      "how": "uses"
+    },
+    {
+      "ref": "file:design/verb-table/verb-table-v1.csv",
+      "how": "uses"
+    },
+    {
+      "ref": "file:experiments/board-lifecycle/test_lifecycle.py",
+      "how": "tests"
+    }
+  ]
+}
