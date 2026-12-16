@@ -1,0 +1,265 @@
+{
+  "id": "2026-12-16-lifecycle-validation-o-scope-codex",
+  "title": "Lifecycle validation O scope",
+  "question": "Does independent validation support lifecycle mapping, O pinning and bounded auto-accept scope?",
+  "author": "codex",
+  "created": "2026-12-16",
+  "kind": "changes",
+  "base": {
+    "commit": "db10091b345283e67edfa951ad18ee8563783420",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:design/registers/findings.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/board-lifecycle/independent_validation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/board-lifecycle/lifecycle.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/board-lifecycle/test_lifecycle.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/axes_minimal.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/check_discipline.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/classify_corpora.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/classify_probes.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/coords_one_by_one.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/declared_breaks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/deferred.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/earn_its_bit_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/earn_o64.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/earn_slice2.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/end_state.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/end_state_v2.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/fbit_attacks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/fbit_classify.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen-vectors-new.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen-vectors-ported.jsonl",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen2.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen_digest.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen_legal.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/gen_model.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/in_matrix.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/inrule_report.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/legal_core.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/monotone_probe.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/phase_laws.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/phase_vs_legal.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/refusal_families.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/refusal_map.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/reliability.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/report.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/run_vectors.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/sample_fix.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/settle_vs_draft.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/shadow.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/strict_report.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/test_check_discipline.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/test_gen_spec_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/test_generator_phase.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/test_legal_sample_axes.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/test_scope_revision.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/variant_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/vectors_new.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/vectors_port.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/workload.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}
