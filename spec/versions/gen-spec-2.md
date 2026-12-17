@@ -1,7 +1,8 @@
 # STREAM gen-spec-2 — draft proposal, 2026-12-17
 
 Status: **proposal, not adopted.** Drafted best-effort from Morgen's
-consolidation answers Q1–Q34 (2026-12-16/17), decisions d-094..d-113,
+consolidation answers Q1–Q34 (2026-12-16/17), profile answers
+Q35–Q41 (2026-12-17), decisions d-094..d-113,
 gen-spec-1, v0.1d-alpha, v0.1d-beta-one, v0.1d-beta-two, Verb Table v1,
 fuse statements, Reader minimum, notification-parameters proposal, and
 lab evidence through PR #137 / draft PR #138. Adoption is gated on the
@@ -37,8 +38,9 @@ what refuses, and settling vectors. Declared-loss bridge records are
 the only restatement records required; DC1 as a general convention
 stays parked. Fixture shorthand never becomes an invented kernel verb.
 
-1.5 **Precedence (Q21).** Where texts conflict: Q1–Q34 consolidation
-answers, then adopted owner decisions, then candidate/proposal text.
+1.5 **Precedence (Q21).** Where texts conflict: Q1–Q41 consolidation
+and profile answers, then adopted owner decisions, then
+candidate/proposal text.
 Contradictions found by census are findings, never silent preference.
 Unmarked claims are findings.
 
@@ -252,15 +254,92 @@ and gap objects, on a stated corpus and bound. Anything less is
 partial equivalence with denominator stated. Unmodelled is never
 agreement.
 
-## 11. Variant boards and profiles (Q14)
+## 11. Variant boards and profiles (Q14, Q35–Q41)
 
-A variant board is legitimate only with a homomorphism to base 128
-preserving composition, conservation, refusal, and incomparability.
-No map means fork: it refuses at contact. A profile may add legality
-inside the profile; it never removes a base refusal silently.
-Profile promotions (purpose/pace, freshness, consent parameters,
-authored thresholds) are declared in the opening and priced in checks,
-bytes, and state.
+11.1 **Variant homomorphism (Q14).** A variant board is legitimate
+only with a homomorphism to base 128 preserving composition,
+conservation, refusal, and incomparability. No map means fork: it
+refuses at contact. A profile is a named, declared set of extra
+rules for a sector or kind of board, layered on the base kernel. It
+may add legality inside the profile; it never removes a base refusal
+silently, and base-kernel legality is judged before profile legality.
+
+11.2 **Identity (Q35).** Profile identity is the content hash of the
+canonical profile document, carried with a human name/version label.
+Identity is declared in the board opening, digest-bound, and final
+for that board: no mid-life profile change. Upgrade is a new
+initiation citing the parent board, with books and genealogy handled
+as in closure-continue (§4). Superseded profiles stay resolvable
+forever; old boards replay under their opening hash. A name→hash
+registry is Reader-side convenience, never legality: where registry
+and hash disagree, the hash governs and the disagreement is a
+finding. Profile documents are canonical-or-refused (§10.1), so the
+hash is well-defined.
+
+11.3 **Composition (Q36).** One profile per board; the kernel never
+stacks profiles and has no strictest-wins or precedence rule.
+Composition is authored: a composed profile is a new profile
+document citing each parent by hash, with conflicts resolved in its
+text and discriminated by its vectors. Tooling may emit composed
+profiles; emission is not kernel law. This is C006 no-supremum in
+profile form: composition only by authored move, no invented join.
+
+11.4 **Inheritance (Q37).** A child board carries the same profile
+as its parent, or a declared-narrower profile: the child profile
+cites the parent hash and only adds refusals or tightens parameters
+within parent bounds, shown by its conformance vectors. A child may
+not escape parent rules by opening under a laxer profile. Moving to
+a different sector is severance, an explicit act: books transfer
+(not copy), genealogy is declared, and the parent profile stops
+applying because the board has visibly left, not because it was
+quietly dropped. "Narrower" is author-asserted and vector-checked;
+the kernel checks the citation, the audit checks the truth
+(AUD-02 profile cells).
+
+11.5 **Parameters (Q38).** A profile declares a typed parameter
+schema: each parameter's name, type, unit where applicable, and
+allowed range. Board opening supplies every parameter value
+explicitly, or an explicit-open typed value where the schema permits
+one (§7.1); omission refuses, and an out-of-range value refuses.
+There are no legality defaults: a value the opener did not state
+never enters legality from the profile author's choice. Tooling may
+pre-fill values, but the opening record shows them, so the opening
+is self-contained evidence and replay needs no default resolution.
+Consent numerics (§5.5), freshness (§9), pace bounds, and authored
+thresholds (C044) are parameters in this sense.
+
+11.6 **Promotion (Q39).** Purpose and pace are annotation in the
+base kernel (§3.2); a profile may promote either — or freshness,
+consent parameters, authored thresholds — to legality-bearing inside
+that profile only. Promotion requires, in the profile document: the
+bridge rule compiling the promoted field to discipline acts, the
+declared loss, discriminating vectors (an act legal without the
+field or bound, refused with it, refusal clause named), and a cost
+statement in checks, bytes, and state. Declaration alone promotes
+nothing. A promotion that proves general across profiles triggers
+the centre revisit gate (§3.2); equivalence claims for a promotion
+follow §10.4 with denominator stated.
+
+11.7 **Contact (Q40).** Contact between boards under different
+profiles requires a homomorphism or refuses (§11.1). The contact act
+carries the sender profile hash and, where a map is used, the map
+citation and its declared loss. The receiver folds at base
+resolution and admits only if the act is also legal under the
+receiver's profile, or the declared map translates it with loss
+stated. Base-kernel legality alone never launders an act from a lax
+profile into a stricter board. Profile promotions are trusted only
+within their profile (§16.2).
+
+11.8 **Governance (Q41).** Anyone may author a profile; no central
+approval gates use, and no approver is a legality dependency. A
+profile document must carry: authorship, supersession pointer where
+it replaces an earlier profile, typed parameter schema (§11.5), and
+conformance vectors discriminating every added refusal, parameter
+bound, narrowing claim (§11.4), and promotion (§11.6). The registry
+indexes name→hash, records deprecation, and never deletes, so every
+hash ever opened under stays resolvable. Trust is the opener's act
+of choosing a hash; the Reader labels provenance, deprecation, and
+declared loss (§12).
 
 ## 12. Reader (Q12)
 
@@ -347,7 +426,8 @@ direction.
 
 ## 17. Open items, named
 
-Centre empirical settlement; notification numeric values per profile;
+Centre empirical settlement; notification numeric values per profile
+(values remain profile-declared under §11.5, none adopted);
 axis minimality; O step-9 doubling; views-compose algebra (parked);
 C006 reconciliation; C040 (parked); DC1 (parked); Naibo Q2 statement
 shape (Q1 trusted checker and Q3 equivalence answered §16.2/§10.4);
@@ -367,7 +447,10 @@ Q16 naming §2.4; Q17 causality §7.2; Q18 axes §2.3; Q19 migration
 Q23 omission §5.4; Q24 interleavings §7.3; Q25 probes §8.3/§16.2;
 Q26 trace §16.1; Q27 parity §13; Q28 independence §16.2; Q29 gates
 §16.3; Q30 lanes §16.4; Q31 name/title; Q32 equivalence §10.4;
-Q33 fuse §14; Q34 draft locally, repo bulk PR when owner watching.
+Q33 fuse §14; Q34 draft locally, repo bulk PR when owner watching;
+Q35 profile identity §11.2; Q36 composition §11.3; Q37 inheritance
+§11.4; Q38 parameters §11.5; Q39 promotion §11.6; Q40 contact
+§11.7; Q41 governance §11.8.
 
 Prior decisions carried: cards 1–16 (d-094..d-110), in-rule C,
 auto-acceptance d-112, F-bit d-111, anchor authority, d-093 seals,
