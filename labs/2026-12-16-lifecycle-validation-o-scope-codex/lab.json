@@ -212,6 +212,26 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/gen-spec-kernel/o-control-results.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/o-declared-break.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/o_controls.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/o_matrix.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/gen-spec-kernel/o_pinning.py",
       "how": "changes",
       "auto": true
@@ -293,6 +313,11 @@
     },
     {
       "ref": "file:experiments/gen-spec-kernel/test_legal_sample_axes.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/test_o_controls.py",
       "how": "changes",
       "auto": true
     },

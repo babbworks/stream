@@ -1,0 +1,2 @@
+id,baseline,candidate,rule,counterexample,status,limits
+O-D113-01,v0.1c and PR128 derive O from subject ownership relative to acting principal,gen-spec-2 proposes O from relation-specific beneficiary relative to genesis owner,d-113; gen-spec-2 2.5,"grant owner=self, for=self, recipient=other: O0 refused 500; O1 accepted by both old kernels",proposed declared break; not implemented or adopted,"explicit for tested; missing for semantics, mixed in boundary/member, and non-O authority require separate disposition"

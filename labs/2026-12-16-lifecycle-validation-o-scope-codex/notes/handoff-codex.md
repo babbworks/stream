@@ -19,3 +19,19 @@
   unmodelled as complete acts; it is not a lifecycle execution.
 - The grant-over-own-book O twin gives O=0 refused and O=1 accepted on both
   prototypes; FND-159. Other requested O controls remain open.
+
+## Narrowed scope outcome (supersedes earlier open-work wording)
+
+- `o-control-results.csv` has 38 O-twin rows and the actual PR128 and v0.1c
+  verdicts. `o-declared-break.csv` records proposed O-D113-01. The lab is
+  based at db10091; d-113 comparison uses unadopted gen-spec-2 at a2ca11b.
+- FND-159's original missing `for` does not by itself pin the beneficiary.
+  Explicit `for` controls show a proposed d-113 break from both old kernels.
+  They do not establish a bug against the older rule or an adopted change.
+- Eight in controls, including four with mixed ownership, leave boundary/member semantics unresolved; two
+  unknown-for controls refuse at O/authority rather than an explicit unknown
+  principal guard. Reported-is twins have different Verb Table names at O=0
+  and O=1.
+- Owner parked F1 mapping (157 centre / 488 all-form proxy entries), 17-probe
+  crosswalk and six mapping positions in AUD-05; full trace/check coverage and
+  its denominator in AUD-06. Broader corpus denominator is not established.

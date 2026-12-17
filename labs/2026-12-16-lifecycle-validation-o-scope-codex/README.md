@@ -63,6 +63,63 @@ Recorded runs: `20261217T041732293362Z` regenerated vectors (216 intents met);
 `20261217T043810154828Z` replayed 74/74; `20261217T050326021480Z` inventories
 the original fixtures; `20261217T050634624466Z` runs the O twin. All exited 0.
 
+### Scoped O validation on main `a2ca11b`
+
+Scope narrowed by the owner: the sole remaining work in this PR is O controls
+and a declared-break row. The lab's experimental code is still based on
+`db10091`; the interpretation below compares it with the unadopted proposal
+`gen-spec-2` §2.5 on `a2ca11b`. Nothing is adopted. DC1 is parked.
+
+`files/experiments/gen-spec-kernel/o-control-results.csv` lists all **38**
+vectors, expected O where resolvable, both prototype verdicts and reasons,
+and whether the O guard agrees. There are 16 grants (2 book owners × 2
+explicit `for` beneficiaries × 2 recipients × 2 stored bits), 16 to/is/in/
+reported-is controls, four mixed-owner `in` twins, and 2 unknown-beneficiary cases. Self means the GENESIS
+root/owner in these synthetic worlds. All constructed setup entries pass.
+The same-owner `in` controls do not settle mixed boundary/member ownership:
+the proposal says “boundary/member” without a composition rule, so their
+expected O is left unresolved. For reported `is`, flipping O also flips the
+Verb Table coordinate: c74 NOTE is O=1 and c66 is O=0. The twins exercise the
+same reported reading shape; they do not assert that both coordinates are
+named NOTE. Unknown `for` is refused by both old kernels, but at O or authority
+guards rather than a dedicated unresolved-principal check.
+
+**FND-159 is evidence for a proposed d-113 declared break, not proof that the
+existing PR128 or v0.1c implementation violates its own older rule.** The
+original FND-159 vector did not explicitly name `for`, so its beneficiary is
+not pinned by that vector alone. The explicit discriminator does: with owner
+and `for` equal to GENESIS and recipient other, gen-spec-2 expects O=0; both
+old kernels refuse O=0 (prototype clause 1 / rule 2.3; v0.1c 500) and accept
+O=1. Conversely, with owner, `for`, and recipient all other, the proposed
+beneficiary comparison expects O=1 while both old kernels accept O=0 and refuse
+O=1 at those same checks. `o-declared-break.csv` row O-D113-01 records the
+proposed migration break; no successor implementation or owner adoption is
+claimed. The 34-row table has 15 guard agreements, 11 direct contradictions,
+one later authority refusal after an agreeing O guard, one mismatched O that
+reaches later authority, and ten unresolved rows (eight `in`, two unknown).
+
+Recorded O runs: `20261217T065309279507Z` prints the vectors;
+`20261217T135237071147Z` passes 2 tests; `20261217T134854583728Z` writes the
+38-row comparison and declared-break row. An earlier
+`20261217T134212422397Z` failed because the generator was written in the
+wrong directory; the corrected run is retained. All other O runs are
+observations, not adoption or implementation conformance evidence.
+
+### Parked audit follow-ups
+
+- **AUD-05:** F1 executable replay / event-level mapping: 157 centre entries
+  across S1/S2/S3 (54/53/50); 488 entries across all three representations.
+  The inventory labels all 488 pricing proxies unmodelled as complete acts;
+  no legal-replay verdicts or opening-preserving digests are claimed.
+- **AUD-05:** Full 17-probe crosswalk and phase/role/authority mapping attacks
+  for the six named positions OPEN/NEST/SUSPEND/RESUME/SEAL/OFFER; broader
+  compatibility corpus beyond the 74-vector regression has no fixed count in
+  this lab. The seven FND-157 counterexamples remain unchanged.
+- **AUD-06:** Complete trace/check-discipline coverage and every claimed
+  mapping need a mechanically checked denominator. The 14 PR128 checks and
+  two candidate scope checks are known starting inventories, not a claim that
+  all required guards have been counted or tested.
+
 ## Check discipline (candidate, not shippable)
 
 | Check | Statement / decision | Counterexample | Cost | Removed |

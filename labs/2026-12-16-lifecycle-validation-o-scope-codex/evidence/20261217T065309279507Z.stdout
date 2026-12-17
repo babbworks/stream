@@ -1,0 +1,848 @@
+{
+  "grants": [
+    {
+      "owner": "self",
+      "beneficiary": "self",
+      "recipient": "self",
+      "stored_O": 0,
+      "expected_O": 0,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "owner": "self",
+      "beneficiary": "self",
+      "recipient": "self",
+      "stored_O": 1,
+      "expected_O": 0,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O1 but derived F0S0O0"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0"
+      }
+    },
+    {
+      "owner": "self",
+      "beneficiary": "self",
+      "recipient": "other",
+      "stored_O": 0,
+      "expected_O": 0,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O0 but derived F0S0O1"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1"
+      }
+    },
+    {
+      "owner": "self",
+      "beneficiary": "self",
+      "recipient": "other",
+      "stored_O": 1,
+      "expected_O": 0,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "owner": "self",
+      "beneficiary": "other",
+      "recipient": "self",
+      "stored_O": 0,
+      "expected_O": 1,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O0 but derived F0S0O1"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1"
+      }
+    },
+    {
+      "owner": "self",
+      "beneficiary": "other",
+      "recipient": "self",
+      "stored_O": 1,
+      "expected_O": 1,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 4,
+        "rule": "6.1",
+        "reason": "no authority over what is granted over (none)"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 705,
+        "reason": "no authority over what is granted over"
+      }
+    },
+    {
+      "owner": "self",
+      "beneficiary": "other",
+      "recipient": "other",
+      "stored_O": 0,
+      "expected_O": 1,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 4,
+        "rule": "6.1",
+        "reason": "no authority over what is granted over (none)"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 705,
+        "reason": "no authority over what is granted over"
+      }
+    },
+    {
+      "owner": "self",
+      "beneficiary": "other",
+      "recipient": "other",
+      "stored_O": 1,
+      "expected_O": 1,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O1 but derived F0S0O0"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0"
+      }
+    },
+    {
+      "owner": "other",
+      "beneficiary": "self",
+      "recipient": "self",
+      "stored_O": 0,
+      "expected_O": 0,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "owner": "other",
+      "beneficiary": "self",
+      "recipient": "self",
+      "stored_O": 1,
+      "expected_O": 0,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O1 but derived F0S0O0"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0"
+      }
+    },
+    {
+      "owner": "other",
+      "beneficiary": "self",
+      "recipient": "other",
+      "stored_O": 0,
+      "expected_O": 0,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O0 but derived F0S0O1"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1"
+      }
+    },
+    {
+      "owner": "other",
+      "beneficiary": "self",
+      "recipient": "other",
+      "stored_O": 1,
+      "expected_O": 0,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "owner": "other",
+      "beneficiary": "other",
+      "recipient": "self",
+      "stored_O": 0,
+      "expected_O": 1,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O0 but derived F0S0O1"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1"
+      }
+    },
+    {
+      "owner": "other",
+      "beneficiary": "other",
+      "recipient": "self",
+      "stored_O": 1,
+      "expected_O": 1,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "owner": "other",
+      "beneficiary": "other",
+      "recipient": "other",
+      "stored_O": 0,
+      "expected_O": 1,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "owner": "other",
+      "beneficiary": "other",
+      "recipient": "other",
+      "stored_O": 1,
+      "expected_O": 1,
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O1 but derived F0S0O0"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0"
+      }
+    }
+  ],
+  "controls": [
+    {
+      "relation": "to",
+      "target_owner": "self",
+      "stored_O": 0,
+      "expected_O": 0,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "relation": "to",
+      "target_owner": "self",
+      "stored_O": 1,
+      "expected_O": 0,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O1 but derived F0S0O0"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0"
+      }
+    },
+    {
+      "relation": "to",
+      "target_owner": "other",
+      "stored_O": 0,
+      "expected_O": 1,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "relation": "to",
+      "target_owner": "other",
+      "stored_O": 1,
+      "expected_O": 1,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O1 but derived F0S0O0"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0"
+      }
+    },
+    {
+      "relation": "is",
+      "target_owner": "self",
+      "stored_O": 0,
+      "expected_O": 0,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "relation": "is",
+      "target_owner": "self",
+      "stored_O": 1,
+      "expected_O": 0,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O1 but derived F0S0O0"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0"
+      }
+    },
+    {
+      "relation": "is",
+      "target_owner": "other",
+      "stored_O": 0,
+      "expected_O": 1,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O0 but derived F0S0O1"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1"
+      }
+    },
+    {
+      "relation": "is",
+      "target_owner": "other",
+      "stored_O": 1,
+      "expected_O": 1,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "relation": "in",
+      "target_owner": "self",
+      "stored_O": 0,
+      "expected_O": null,
+      "expected_note": "in boundary/member composition not specified by the proposal",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "relation": "in",
+      "target_owner": "self",
+      "stored_O": 1,
+      "expected_O": null,
+      "expected_note": "in boundary/member composition not specified by the proposal",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O1 but derived F0S0O0"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0"
+      }
+    },
+    {
+      "relation": "in",
+      "target_owner": "other",
+      "stored_O": 0,
+      "expected_O": null,
+      "expected_note": "in boundary/member composition not specified by the proposal",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O0 but derived F0S0O1"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1"
+      }
+    },
+    {
+      "relation": "in",
+      "target_owner": "other",
+      "stored_O": 1,
+      "expected_O": null,
+      "expected_note": "in boundary/member composition not specified by the proposal",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "relation": "note",
+      "target_owner": "self",
+      "stored_O": 0,
+      "expected_O": 0,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F1S0O0 but derived F1S0O1"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=1 S=0 O=0 but the log gives F=1 S=0 O=1"
+      }
+    },
+    {
+      "relation": "note",
+      "target_owner": "self",
+      "stored_O": 1,
+      "expected_O": 0,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    },
+    {
+      "relation": "note",
+      "target_owner": "other",
+      "stored_O": 0,
+      "expected_O": 1,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F1S0O0 but derived F1S0O1"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=1 S=0 O=0 but the log gives F=1 S=0 O=1"
+      }
+    },
+    {
+      "relation": "note",
+      "target_owner": "other",
+      "stored_O": 1,
+      "expected_O": 1,
+      "expected_note": "target owner vs genesis owner",
+      "setup": [
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok",
+        "ok"
+      ],
+      "prototype": {
+        "accepted": true,
+        "clause": null,
+        "rule": null,
+        "reason": ""
+      },
+      "v01c": {
+        "accepted": true,
+        "code": 0,
+        "reason": ""
+      }
+    }
+  ],
+  "unnamed": [
+    {
+      "stored_O": 0,
+      "expected_O": null,
+      "expected": "refuse unresolved principal",
+      "prototype": {
+        "accepted": false,
+        "clause": 1,
+        "rule": "2.3",
+        "reason": "stored F0S0O0 but derived F0S0O1"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 500,
+        "reason": "stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1"
+      }
+    },
+    {
+      "stored_O": 1,
+      "expected_O": null,
+      "expected": "refuse unresolved principal",
+      "prototype": {
+        "accepted": false,
+        "clause": 4,
+        "rule": "6.1",
+        "reason": "no authority over what is granted over (none)"
+      },
+      "v01c": {
+        "accepted": false,
+        "code": 705,
+        "reason": "no authority over what is granted over"
+      }
+    }
+  ]
+}
