@@ -192,9 +192,9 @@ def vectors():
     mp, bp = s.place(p, note="P owns BP")
     _mp2, bp2 = s.place(p, note="P owns a second boundary BP2")
     act = cell(0, 0, 0, 0, 0, 1)
-    s.add("ok", "consent: a grant to P over MQ naming the admit cell, 1 use", cell(0, 0, 0, 2, 0, 1), "sok", {"s": {"reg": p}, "o": {"reg": mq}, "k": [act]}, extras={"uses": 1})
+    s.add("ok", "consent: a grant to P over MQ naming the admit cell, 1 use", cell(0, 0, 0, 2, 0, 1), "sok", {"s": {"reg": p}, "o": {"reg": mq}, "k": [act]}, extras={"uses": 1, "scope": {"counterparty": p, "kind": THING, "boundary": bp}})
     s.add("ok", "P admits MQ into BP under the consent", act, "so", {"s": {"reg": mq}, "o": {"reg": bp}}, rec=p)
-    s.add("refused:4", "P admits MQ into BP2: the consent's one use is gone", act, "so", {"s": {"reg": mq}, "o": {"reg": bp2}}, rec=p)
+    s.add("refused:4", "P admits MQ into BP again: the consent's one use is gone", act, "so", {"s": {"reg": mq}, "o": {"reg": bp}}, rec=p)
     out.append(s)
 
     s = Scn("C03", "Revocation: a completed admission stands; a later admission is refused (d-112)", ["d-112"])
@@ -203,10 +203,10 @@ def vectors():
     mp, bp = s.place(p, note="P owns BP")
     _, bp2 = s.place(p, note="P owns BP2")
     act = cell(0, 0, 0, 0, 0, 1)
-    g = s.add("ok", "consent grant to P over MQ, 5 uses", cell(0, 0, 0, 2, 0, 1), "sok", {"s": {"reg": p}, "o": {"reg": mq}, "k": [act]}, extras={"uses": 5})
+    g = s.add("ok", "consent grant to P over MQ, 5 uses", cell(0, 0, 0, 2, 0, 1), "sok", {"s": {"reg": p}, "o": {"reg": mq}, "k": [act]}, extras={"uses": 5, "scope": {"counterparty": p, "kind": THING, "boundary": bp}})
     s.add("ok", "admission under the consent", act, "so", {"s": {"reg": mq}, "o": {"reg": bp}}, rec=p)
     s.add("ok", "the consent is revoked", cell(0, 0, 0, 2, 1, 1), "sok", {"s": {"reg": p}, "o": {"reg": mq}, "k": [act]}, links=s.cites(g))
-    s.add("refused:4", "a later admission into BP2 is refused", act, "so", {"s": {"reg": mq}, "o": {"reg": bp2}}, rec=p)
+    s.add("refused:4", "a later admission into BP is refused", act, "so", {"s": {"reg": mq}, "o": {"reg": bp}}, rec=p)
     out.append(s)
 
     # ---------- scoped auto-acceptance (d-112) ----------
@@ -267,7 +267,7 @@ def vectors():
     mq, _ = s.place(q, note="Q places a thing")
     _, bp = s.place(p, note="P owns BP")
     req, settle = cell(0, 0, 1, 0, 0, 1), cell(0, 0, 0, 0, 0, 1)
-    g = s.add("ok", "consent naming both the pending and the settling cell", cell(0, 0, 0, 2, 0, 1), "sok", {"s": {"reg": p}, "o": {"reg": mq}, "k": [req, settle]}, extras={"uses": 5})
+    g = s.add("ok", "consent naming both the pending and the settling cell", cell(0, 0, 0, 2, 0, 1), "sok", {"s": {"reg": p}, "o": {"reg": mq}, "k": [req, settle]}, extras={"uses": 5, "scope": {"counterparty": p, "kind": THING, "boundary": bp}})
     pend = s.add("ok", "P requests the admission (pending)", req, "so", {"s": {"reg": mq}, "o": {"reg": bp}}, rec=p)
     s.add("ok", "the consent is revoked before settlement", cell(0, 0, 0, 2, 1, 1), "sok", {"s": {"reg": p}, "o": {"reg": mq}, "k": [req, settle]}, links=s.cites(g))
     s.add("refused:4", "the settlement is refused: the pending request lost its consent", settle, "so", {"s": {"reg": mq}, "o": {"reg": bp}}, rec=p, links=s.cites(pend))

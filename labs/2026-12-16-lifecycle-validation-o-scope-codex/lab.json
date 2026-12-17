@@ -32,6 +32,61 @@
       "auto": true
     },
     {
+      "ref": "file:experiments/f1-fixtures/as_written_inventory.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1-fixtures/declared_breaks.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1-fixtures/f1_run.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1-fixtures/gen_digest.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1-fixtures/gen_kernel.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1-fixtures/gen_legal.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1-fixtures/gen_model.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1-fixtures/phase_laws.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1-fixtures/phase_relation.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1-fixtures/test_f1_fixtures.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/f1-fixtures/vectors_new.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
       "ref": "file:experiments/gen-spec-kernel/axes_minimal.py",
       "how": "changes",
       "auto": true
@@ -153,6 +208,11 @@
     },
     {
       "ref": "file:experiments/gen-spec-kernel/monotone_probe.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen-spec-kernel/o_pinning.py",
       "how": "changes",
       "auto": true
     },

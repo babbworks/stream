@@ -12,3 +12,10 @@
   failing. See FND-158. The unscoped-standing compatibility question remains.
 - O pinning vectors, declared-break row, full probe crosswalk, corpus rerun,
   and a complete check-discipline assessment remain open.
+- C02, C03 and A06 have explicitly scoped grants; C02 and C03 retry in the
+  same scope to test exhaustion and revocation. Regenerated vectors meet 216
+  intents and pass 74/74 replay. Older results remain recorded.
+- The original pricing-proxy inventory has 54/53/50 centre entries, all
+  unmodelled as complete acts; it is not a lifecycle execution.
+- The grant-over-own-book O twin gives O=0 refused and O=1 accepted on both
+  prototypes; FND-159. Other requested O controls remain open.

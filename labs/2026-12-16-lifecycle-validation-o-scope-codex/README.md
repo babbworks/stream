@@ -33,6 +33,36 @@ complete until explicit open vs absent scope and the in-rule C controls are
 reconciled and corpora rerun. O-pinning vectors and declared-break comparison
 are not yet built. No DC1 implementation was made.
 
+### Continuation, 2026-12-17
+
+The C02 and C03 controls now name counterparty, kind and boundary; their
+exhaustion and revocation probes use the same boundary so that scope mismatch
+does not mask the intended condition. A06 is likewise explicitly scoped.
+Regenerated A07 expects 1 acceptance and 26 refusals; 216 generated intents
+match and all 74 regenerated/frozen vectors replay. The old 71/74 run remains
+above as the declared change against the earlier vectors. This is a candidate
+fail-closed scope interpretation, not a standard amendment or a complete
+corpus compatibility assessment.
+
+An as-written inventory decodes the PR113 pricing proxies without inventing
+roles or grants. All entries are unmodelled as complete executable acts:
+centre S1/S2/S3 54/53/50, separate 59/61/54, inline 54/53/50; none are
+claimed accepted or refused by a lifecycle kernel. For the fixture's F1P1
+framed varint encoding, centre bytes are 1075/1299/994, separate 1145/1417/1047,
+and inline 1075/1299/994; author-step proxy equals entry count. This is an
+inventory, not a replay or digest discriminator. Full execution and mapping
+remain open because the proxy does not encode complete decoded 128 roles and
+authority.
+
+FND-159 records the grant-over-own-book O twin: O=0 refused and O=1 accepted in
+both PR128 and v0.1c. It exposes the present derivation, not a completed d-113
+implementation. Named-owner refusal, reported NOTE and to/is/in controls and
+the declared-break row remain open.
+
+Recorded runs: `20261217T041732293362Z` regenerated vectors (216 intents met);
+`20261217T043810154828Z` replayed 74/74; `20261217T050326021480Z` inventories
+the original fixtures; `20261217T050634624466Z` runs the O twin. All exited 0.
+
 ## Check discipline (candidate, not shippable)
 
 | Check | Statement / decision | Counterexample | Cost | Removed |
