@@ -30,7 +30,7 @@ page, and its hash is its identity. Every log starts with
 [`spec/conformance/`](spec/conformance/) holds sample logs that every
 implementation must judge the same way.
 
-Every spec version, from the v0a kernel descriptor to the v0.1b draft, is listed in
+Every spec version, from the v0a kernel descriptor to the adopted gen-spec-2 (2026-12-18, amended secondary-reachable; default in the index), is listed in
 [`spec/versions/`](spec/versions/); its README explains versions, subversions and
 revisions, and how lab findings are promoted into the next revision. Readers live in
 [`reader/`](reader/), each with its own register, tests and recorded runs. The [lens register](spec/lenses/)

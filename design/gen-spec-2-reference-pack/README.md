@@ -6,8 +6,7 @@ Adopted spec as amended `spec/gen-spec-2.md`, 1,596 lines,
 SHA-256 `f28e99225fbb25204a5960a39fb8066322f2742609204b7bbc0399c9e014cdab`
 (pre-amendment: 1,340 lines, `e413ed95…`; declared break SEC-01);
 adoption/amendment record, evidence, and named residual waivers in
-FREEZE.md. Staged copy only — original pack/repo not yet replaced,
-no push.
+FREEZE.md. Landed PR #144/#145, main c0ea5e2.
 - spec/ adopted spec as amended (`gen-spec-2.md`; constitution, §2.8 secondary-reachable, Appendix B verb table + signatures, refusal table)
 - decisions/ Q1-Q57 answers as recorded; F1-F6/G1-G3 in spec Appendix A + audit READMEs
 - reference/ census, pairs, premier notes, category, deep analysis, companion skeleton, audit program/hunt

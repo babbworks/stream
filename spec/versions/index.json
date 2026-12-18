@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "default": "v0.1b",
+  "default": "gen-spec-2",
   "versions": [
     {
       "id": "v0a",
@@ -11,9 +11,18 @@
       "format": "text",
       "source": "spec/kernel.descriptor",
       "related": [
-        {"label": "Conformance logs", "path": "spec/conformance/"},
-        {"label": "Loom pack format", "path": "spec/loom/LOOM-PACK-FORMAT.md"},
-        {"label": "Loom run form", "path": "spec/loom/LOOM-RUN-FORM.md"}
+        {
+          "label": "Conformance logs",
+          "path": "spec/conformance/"
+        },
+        {
+          "label": "Loom pack format",
+          "path": "spec/loom/LOOM-PACK-FORMAT.md"
+        },
+        {
+          "label": "Loom run form",
+          "path": "spec/loom/LOOM-RUN-FORM.md"
+        }
       ],
       "status": "adopted",
       "labs": [],
@@ -51,11 +60,19 @@
       "format": "markdown",
       "source": "spec/versions/v0.1c.md",
       "related": [
-        {"label": "Wire codec (reference)", "path": "kernel/v0.1c/wire/stream_wire.py"},
-        {"label": "Wire vectors", "path": "kernel/v0.1c/vectors/wire-v0.1c.jsonl"}
+        {
+          "label": "Wire codec (reference)",
+          "path": "kernel/v0.1c/wire/stream_wire.py"
+        },
+        {
+          "label": "Wire vectors",
+          "path": "kernel/v0.1c/vectors/wire-v0.1c.jsonl"
+        }
       ],
       "status": "draft",
-      "labs": ["2026-12-08-v0-1c-prerequisites-claude"],
+      "labs": [
+        "2026-12-08-v0-1c-prerequisites-claude"
+      ],
       "release": null,
       "issues": [],
       "discussions": [],
@@ -70,14 +87,123 @@
       "format": "markdown",
       "source": "spec/versions/v0.1c2.md",
       "related": [
-        {"label": "Main iteration (v0.1c)", "path": "spec/versions/v0.1c.md"}
+        {
+          "label": "Main iteration (v0.1c)",
+          "path": "spec/versions/v0.1c.md"
+        }
       ],
       "status": "draft",
-      "labs": ["2026-12-08-v0-1c2-seed-math-claude"],
+      "labs": [
+        "2026-12-08-v0-1c2-seed-math-claude"
+      ],
       "release": null,
       "issues": [],
       "discussions": [],
       "supersedes": null
+    },
+    {
+      "id": "v0.1d-alpha",
+      "label": "v0.1d-alpha",
+      "title": "STREAM v0.1d-alpha (proposal)",
+      "date": "2026-12-12",
+      "summary": "Gen-spec line proposal; evidence, not adopted.",
+      "format": "markdown",
+      "source": "spec/versions/v0.1d-alpha.md",
+      "related": [
+        {
+          "label": "Companion",
+          "path": "spec/versions/v0.1d-alpha-companion.md"
+        }
+      ],
+      "status": "draft",
+      "labs": [],
+      "release": null,
+      "issues": [],
+      "discussions": [],
+      "supersedes": "v0.1c"
+    },
+    {
+      "id": "v0.1d-beta-one",
+      "label": "v0.1d-beta-one",
+      "title": "STREAM v0.1d-beta-one (proposal)",
+      "date": "2026-12-12",
+      "summary": "Gen-spec line proposal; evidence, not adopted.",
+      "format": "markdown",
+      "source": "spec/versions/v0.1d-beta-one.md",
+      "related": [
+        {
+          "label": "Companion",
+          "path": "spec/versions/v0.1d-beta-one-companion.md"
+        }
+      ],
+      "status": "draft",
+      "labs": [],
+      "release": null,
+      "issues": [],
+      "discussions": [],
+      "supersedes": "v0.1d-alpha"
+    },
+    {
+      "id": "v0.1d-beta-two",
+      "label": "v0.1d-beta-two",
+      "title": "STREAM v0.1d-beta-two (free-spec proposal)",
+      "date": "2026-12-12",
+      "summary": "Free-spec exemplar; purpose/horizon/spawning source for gen-spec-2 purpose layer. Not adopted.",
+      "format": "markdown",
+      "source": "spec/versions/v0.1d-beta-two.md",
+      "related": [
+        {
+          "label": "Companion",
+          "path": "spec/versions/v0.1d-beta-two-companion.md"
+        }
+      ],
+      "status": "draft",
+      "labs": [],
+      "release": null,
+      "issues": [],
+      "discussions": [],
+      "supersedes": null
+    },
+    {
+      "id": "gen-spec-1",
+      "label": "gen-spec-1",
+      "title": "STREAM gen-spec-1 (draft proposal)",
+      "date": "2026-12-12",
+      "summary": "Geometry-first constitution sketch with d-094..d-110. Proposal, superseded as consolidation target by gen-spec-2.",
+      "format": "markdown",
+      "source": "spec/versions/gen-spec-1.md",
+      "related": [],
+      "status": "draft",
+      "labs": [],
+      "release": null,
+      "issues": [],
+      "discussions": [],
+      "supersedes": null
+    },
+    {
+      "id": "gen-spec-2",
+      "label": "gen-spec-2",
+      "title": "STREAM gen-spec-2 (adopted 2026-12-18, amended secondary-reachable)",
+      "date": "2026-12-18",
+      "summary": "Two-layer constitution: discipline 128/monoid + purpose initiation/horizon/spawning, declared-loss bridge. 1,596 lines, SHA-256 f28e9922. 96 initiable + 32 secondary-reachable positions. Residual waivers in reference pack FREEZE.md.",
+      "format": "markdown",
+      "source": "spec/versions/gen-spec-2.md",
+      "related": [
+        {
+          "label": "Reference pack",
+          "path": "design/gen-spec-2-reference-pack/"
+        },
+        {
+          "label": "Freeze/adoption record",
+          "path": "design/gen-spec-2-reference-pack/FREEZE.md"
+        }
+      ],
+      "status": "adopted",
+      "labs": [],
+      "release": null,
+      "issues": [],
+      "discussions": [],
+      "supersedes": "gen-spec-1"
     }
   ]
 }
