@@ -1,12 +1,24 @@
-# Freeze / adoption record — gen-spec-2 reference pack v2026-12-18
+# Freeze / adoption record — gen-spec-2 reference pack v2026-12-18, amended 2026-12-18 (secondary-reachable)
 
-Status: **ADOPTED by Morgen, 2026-12-18.** Morgen adopted the frozen
-version for Assembly/Codex design and as the gen-spec-2 constitution.
-No push was made as part of this adoption record; any repo push is a
-separate step while Morgen is watching.
+Status: **ADOPTED by Morgen, 2026-12-18, as amended 2026-12-18
+(secondary-reachable).** Morgen adopted the frozen
+version for Assembly/Codex design and as the gen-spec-2 constitution;
+the dated amendment amends that same gen-spec-2 in place (spec §2.8),
+it is not a separate version. No push was made as part of this
+adoption/amendment record; any repo push is a separate step while
+Morgen is watching. This staged pack copy has not replaced the
+original pack or repo files.
 
-Adopted spec: `spec/gen-spec-2-frozen-candidate.md`, **1,340 lines**,
-SHA-256 `e413ed955484d6c42d0ba86cb311c7b64eb73af6397e7d1fc0424b22049850e4`.
+Adopted spec as amended: `spec/gen-spec-2.md`, **1,596 lines**,
+SHA-256 `f28e99225fbb25204a5960a39fb8066322f2742609204b7bbc0399c9e014cdab`.
+Pre-amendment adopted spec: `spec/gen-spec-2-frozen-candidate.md`,
+1,340 lines, SHA-256
+`e413ed955484d6c42d0ba86cb311c7b64eb73af6397e7d1fc0424b22049850e4`;
+the amendment is a declared break against it (declared-breaks
+SEC-01, spec §15). Appendix B canonical table hash as amended:
+`9c68d02c1add031c877b5beb35655cb4e0632921589d7e9b9ccdfb002c006e99`
+(reachability `cont-only` -> `secondary` on the 32 M=1,D=1 rows
+only; census CSV updated in step).
 The pre-adoption frozen candidate Morgen tapped on was 1,339 lines,
 SHA-256 `000284f43ff6233ee5e8d1b9e26d2e689424374a099ecabb70d7bd56e8a6ff97`;
 the adopted file differs by the adoption status/header record and
@@ -56,15 +68,26 @@ other gate):
    and no gen-spec-2 benchmark gate pass; Reader remains derived,
    disposable, and labelled, never truth. Revisit before production
    Reader or performance claims.
-8. **32 M=1,D=1 positions** — tentative, based on existing
-   situations, not directly reachable from scratch. No continuation
-   path is defined yet; all 32 refuse 600 today. Names/census are
-   retained for completeness. Making any continuation-legal is a
-   future spec change with citation/phase rules, vectors, a declared
-   break, and reruns.
+8. **32 M=1,D=1 positions — SUPERSEDED by amendment 2026-12-18.**
+   Was: tentative, not directly reachable, no continuation path
+   defined, all 32 refuse 600. Now (spec §2.8): secondary-reachable,
+   never initiable — direct initiation still refuses 600; generic
+   act/begin/end citing a live pending antecedent at c−1 may close
+   the pending situation, single-use, verb/OPEN grant + standing,
+   record-only outside enacted F=0. Declared break SEC-01.
+   Replacement open item: implementation evidence is owed —
+   discriminating vectors per relation/phase, kernel and
+   second-implementation agreement, Phase 2/3-style reruns
+   (spec §16.3). Existing kernels still refuse all 32 with 600;
+   that is pre-amendment behaviour until implemented and rerun.
 
 Assembly use: design against `spec/` + `conformance/`; bridge every
 Assembly operation to coordinate+phase+roles+grant or refuse by name;
 name traps QUESTION/COMPLETE/CANCEL/UNASSIGN/BUDGET are M=1,D=1
-tentative positions. New Assembly conformance vectors should carry
-ADMIT facts and state verdict+clause.
+secondary positions: never initiate them, and use them only in
+generic secondary form citing a live c−1 antecedent (spec §2.8) —
+no purpose-kind bridge to a secondary position exists yet. New
+Assembly conformance vectors should carry ADMIT facts and state
+verdict+clause; secondary vectors additionally state the
+antecedent digest, pair identity, and expected 600/601/602/603/
+611/702 clause where refusing.
