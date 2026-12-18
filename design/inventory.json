@@ -10,7 +10,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "a83807a20de2c089eac4f5627d71c1a4ee997a03421cd5f853e584c8cf6bd0cf",
+      "sha256": "fd41424bd6d5a6c3183ccf0a9120849f858502df5eea6f3d11e1a6eab2bbe7b2",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -1212,8 +1212,13 @@
     {
       "path": "docs/lenses/bundy/technical-overview.md",
       "sha256": "4092b2d9800616b9f842ff291b01dde7d12e24829a6d2c00d549c6cad2b72959",
-      "status": "classified-not-published",
-      "posts": [],
+      "status": "published",
+      "posts": [
+        {
+          "id": "bn-d8f3cda34261",
+          "url": "https://telegra.ph/Bundy-Lens-Technical-Overview-12-08"
+        }
+      ],
       "disposition": {
         "action": "publish-verbatim",
         "reason": "Reader-facing technical synthesis for Bundy; intended for verbatim Telegraph publication while retaining its exploratory status."
@@ -13498,14 +13503,14 @@
     },
     {
       "path": "spec/decisions/decisions.csv",
-      "sha256": "2f22a0799fd2af2730ec041adb48382ca37314dcf19c7c34b7b403a509b511a5",
+      "sha256": "299a835e88d454272cd40dc470f3e5bfdb970081ac129bc4fa4be2c2b8b6eb41",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "spec/decisions/options.csv",
-      "sha256": "82e19211d349643f60428a947fbf5c04faee6f81065c762006bb32a23ace9918",
+      "sha256": "a08da6fb6ad2db0303bbe70c15e81601718d7be9cd5ae8352476b11bee2a9d44",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -13588,14 +13593,14 @@
     },
     {
       "path": "spec/versions/gen-spec-1.md",
-      "sha256": "c95917599660b317fc697b62114ac814f1ba7ccb4422178ffadb27eb57dc720c",
+      "sha256": "f9d2d44754b4141bf773355025ac630d43166b7620a8a54889779473a1101f25",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "spec/versions/gen-spec-2.md",
-      "sha256": "62dc001a445face43abf75fe7adbe591653d151f79f72ccba049e27fe126c607",
+      "sha256": "db4640db00b7e466d7d21e531b430ad9633b3606fb87e73739026f572c5af2c8",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
