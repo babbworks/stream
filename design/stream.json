@@ -1,6 +1,6 @@
 {
   "repo": "https://github.com/babbworks/stream",
-  "current": "v0a",
+  "current": "gen-spec-2",
   "versions": [
     {
       "id": "v0a",
@@ -37,6 +37,20 @@
         {
           "path": "docs/creation/analysis/",
           "role": "supporting"
+        }
+      ]
+    },
+    {
+      "id": "gen-spec-2",
+      "label": "gen-spec-2",
+      "documents": [
+        {
+          "path": "spec/versions/gen-spec-2.md",
+          "role": "critical"
+        },
+        {
+          "path": "design/gen-spec-2-reference-pack/FREEZE.md",
+          "role": "critical"
         }
       ]
     }
@@ -321,7 +335,7 @@
       "state": "open",
       "basis": {
         "source": "docs/compact-header/bitpack-header-draft-v0.1.md",
-        "quote": "Status: working draft, adopted 27 November 2026 — not frozen."
+        "quote": "Status: working draft, adopted 27 November 2026 \u2014 not frozen."
       },
       "published": true,
       "reviewed": "",

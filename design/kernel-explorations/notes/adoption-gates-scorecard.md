@@ -17,3 +17,7 @@ AUD-01..09 or named waiver (Q20/Q29). Consolidation answers Q1–Q34 on main.
 
 Next evidence: Codex O controls, Claude census + second implementation,
 AUD-02 matrices, profile design.
+
+## Addendum 2026-12-18
+
+Owner adoption: DONE. Gen-spec-2 adopted by Morgen 2026-12-18, PR #144 main bd009cd; secondary-reachable amendment PR #145 main c0ea5e2. Phase 2 9,720/9,720, Phase 3 independent 55,000/55,000, kernel 180 tests. Residual waivers named in reference-pack FREEZE.md (vector F4, sequential cascade, clause identity, centre pilot, parity/benchmark, Reader). Gates 2,6,9 remain open as waivers, not passes.

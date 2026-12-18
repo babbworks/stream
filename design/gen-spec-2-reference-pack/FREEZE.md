@@ -4,10 +4,8 @@ Status: **ADOPTED by Morgen, 2026-12-18, as amended 2026-12-18
 (secondary-reachable).** Morgen adopted the frozen
 version for Assembly/Codex design and as the gen-spec-2 constitution;
 the dated amendment amends that same gen-spec-2 in place (spec §2.8),
-it is not a separate version. No push was made as part of this
-adoption/amendment record; any repo push is a separate step while
-Morgen is watching. This staged pack copy has not replaced the
-original pack or repo files.
+it is not a separate version. Landed: PR #144 merged main bd009cd (adoption);
+PR #145 merged main c0ea5e2 (secondary-reachable amendment).
 
 Adopted spec as amended: `spec/gen-spec-2.md`, **1,596 lines**,
 SHA-256 `f28e99225fbb25204a5960a39fb8066322f2742609204b7bbc0399c9e014cdab`.
@@ -36,7 +34,7 @@ Evidence at adoption:
 - Phase 3 exit met on the independent primary metric: second
   implementation from spec text, 55,000 entries, agree 100.00%,
   divergent 0. Census references resolve; Q1–Q57 traced.
-- Reference kernel: 176 tests OK; mutant sets killed as recorded
+- Reference kernel: 180 tests OK (176 at adoption, +4 secondary32); mutant sets killed as recorded
   in `audit/rerun-G1G3-README.md`.
 
 Named residual waivers / open items at adoption (Q20/Q29: named item,
