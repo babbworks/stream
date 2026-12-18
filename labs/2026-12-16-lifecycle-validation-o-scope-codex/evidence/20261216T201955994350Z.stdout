@@ -1,0 +1,602 @@
+{
+  "attacks": {
+    "act_without_grant": "accepted",
+    "child_without_grant": "accepted",
+    "close_accept_without_offer": "accepted",
+    "force_untyped_reason": "accepted",
+    "grant_by_stranger": "accepted",
+    "grant_omitted_scope": "accepted",
+    "offer_by_stranger": "accepted"
+  },
+  "mapping": {
+    "act": {
+      "coordinate": 96,
+      "coordinate_name_matches": true,
+      "phase": "11",
+      "reported": "ACT",
+      "table": "ACT"
+    },
+    "admit": {
+      "coordinate": 8,
+      "coordinate_name_matches": true,
+      "phase": "11",
+      "reported": "ADMIT",
+      "table": "ADMIT"
+    },
+    "begin": {
+      "coordinate": 98,
+      "coordinate_name_matches": true,
+      "phase": "10",
+      "reported": "START",
+      "table": "START"
+    },
+    "cite": {
+      "coordinate": 66,
+      "coordinate_name_matches": true,
+      "phase": "11",
+      "reported": "JOURNAL",
+      "table": "JOURNAL"
+    },
+    "close": {
+      "coordinate": 1,
+      "coordinate_name_matches": true,
+      "phase": "01",
+      "reported": "SEAL",
+      "table": "SEAL"
+    },
+    "close_accept": {
+      "coordinate": 6,
+      "coordinate_name_matches": true,
+      "phase": "01",
+      "reported": "ACCEPT",
+      "table": "ACCEPT"
+    },
+    "close_offer": {
+      "coordinate": 60,
+      "coordinate_name_matches": true,
+      "phase": "10",
+      "reported": "OFFER",
+      "table": "OFFER"
+    },
+    "complete": {
+      "coordinate": 99,
+      "coordinate_name_matches": true,
+      "phase": "01",
+      "reported": "FINISH",
+      "table": "FINISH"
+    },
+    "contact": {
+      "coordinate": 79,
+      "coordinate_name_matches": true,
+      "phase": "11",
+      "reported": "SEND",
+      "table": "SEND"
+    },
+    "grant": {
+      "coordinate": 12,
+      "coordinate_name_matches": true,
+      "phase": "11",
+      "reported": "GRANT",
+      "table": "GRANT"
+    },
+    "hold": {
+      "coordinate": 37,
+      "coordinate_name_matches": true,
+      "phase": "10",
+      "reported": "LOCK",
+      "table": "LOCK"
+    },
+    "initiate": {
+      "coordinate": 0,
+      "coordinate_name_matches": true,
+      "phase": "10",
+      "reported": "OPEN",
+      "table": "OPEN"
+    },
+    "observe": {
+      "coordinate": 74,
+      "coordinate_name_matches": true,
+      "phase": "00",
+      "reported": "NOTE",
+      "table": "NOTE"
+    },
+    "place": {
+      "coordinate": 30,
+      "coordinate_name_matches": true,
+      "phase": "10",
+      "reported": "PLEDGE",
+      "table": "PLEDGE"
+    },
+    "promote": {
+      "coordinate": 10,
+      "coordinate_name_matches": true,
+      "phase": "11",
+      "reported": "ATTEST",
+      "table": "ATTEST"
+    },
+    "publish": {
+      "coordinate": 71,
+      "coordinate_name_matches": true,
+      "phase": "11",
+      "reported": "GIVE",
+      "table": "GIVE"
+    },
+    "reserve": {
+      "coordinate": 22,
+      "coordinate_name_matches": true,
+      "phase": "10",
+      "reported": "RESERVE",
+      "table": "RESERVE"
+    },
+    "resume": {
+      "coordinate": 32,
+      "coordinate_name_matches": true,
+      "phase": "01",
+      "reported": "RESUME",
+      "table": "RESUME"
+    },
+    "retry": {
+      "coordinate": 96,
+      "coordinate_name_matches": true,
+      "phase": "11",
+      "reported": "ACT",
+      "table": "ACT"
+    },
+    "reversal": {
+      "coordinate": 15,
+      "coordinate_name_matches": true,
+      "phase": "11",
+      "reported": "DISBURSE",
+      "table": "DISBURSE"
+    },
+    "sample": {
+      "coordinate": 106,
+      "coordinate_name_matches": true,
+      "phase": "00",
+      "reported": "INSPECT",
+      "table": "INSPECT"
+    },
+    "spawn": {
+      "coordinate": 16,
+      "coordinate_name_matches": true,
+      "phase": "10",
+      "reported": "NEST",
+      "table": "NEST"
+    },
+    "suspend": {
+      "coordinate": 33,
+      "coordinate_name_matches": true,
+      "phase": "10",
+      "reported": "SUSPEND",
+      "table": "SUSPEND"
+    },
+    "transfer": {
+      "coordinate": 15,
+      "coordinate_name_matches": true,
+      "phase": "11",
+      "reported": "DISBURSE",
+      "table": "DISBURSE"
+    }
+  },
+  "probes": {
+    "act-after-horizon": "refused:horizon-expired",
+    "act-while-suspended": "refused:suspended",
+    "child-grant-exceeds-parent": "refused:grant-limit",
+    "close-no-authority": "refused:grant-holder",
+    "double-settlement": "refused:identical-retry",
+    "exceed-manifest": "refused:grant-limit",
+    "force-close-no-scope": "refused:grant-holder",
+    "force-close-scoped": "accepted",
+    "identical-retry": "refused:identical-retry",
+    "negative-book": "refused:negative-book",
+    "offer-does-not-close": "accepted",
+    "publish-reported": "refused:reported-cannot-enact",
+    "reopen-closed": "refused:closed-no-resurrection",
+    "reported-moves-stock": "refused:reported-cannot-enact",
+    "resume-after-consuming-expiry": "refused:horizon-expired",
+    "rival-merge-unmappable": "unmappable:no-supremum is Reader annotation, no act merges rivals",
+    "sample-takes-reserve": "refused:sample-effect-free",
+    "silent-wildcard-scope": "refused:scope-silent-wildcard"
+  },
+  "scenarios": {
+    "S1": {
+      "annotation": {
+        "digest": {
+          "checks": 133,
+          "effect": "5176668e76105b84d0c2ad2e89dbd3ab8eba1364ff5d421c4c8657f98c8ddc38",
+          "entries": 18,
+          "history": "dc80fde9ea6e9fdcee29c72d280b164680a3d4dd2c4e85eadabfc9c0bb1196b0"
+        },
+        "steps": [
+          [
+            "initiate-root",
+            "accepted"
+          ],
+          [
+            "spawn-machining",
+            "accepted"
+          ],
+          [
+            "spawn-inspection",
+            "accepted"
+          ],
+          [
+            "spawn-rework",
+            "accepted"
+          ],
+          [
+            "grant-operator",
+            "accepted"
+          ],
+          [
+            "reserve",
+            "accepted"
+          ],
+          [
+            "begin",
+            "accepted"
+          ],
+          [
+            "sample",
+            "accepted"
+          ],
+          [
+            "complete",
+            "accepted"
+          ],
+          [
+            "hold",
+            "accepted"
+          ],
+          [
+            "promote",
+            "accepted"
+          ],
+          [
+            "suspend-consuming",
+            "accepted"
+          ],
+          [
+            "resume",
+            "accepted"
+          ],
+          [
+            "transfer",
+            "accepted"
+          ],
+          [
+            "close-inspection-carryout",
+            "accepted"
+          ],
+          [
+            "close-offer-rework",
+            "accepted"
+          ],
+          [
+            "close-accept-rework",
+            "accepted"
+          ]
+        ]
+      },
+      "centre": {
+        "digest": {
+          "checks": 156,
+          "effect": "5176668e76105b84d0c2ad2e89dbd3ab8eba1364ff5d421c4c8657f98c8ddc38",
+          "entries": 18,
+          "history": "dc80fde9ea6e9fdcee29c72d280b164680a3d4dd2c4e85eadabfc9c0bb1196b0"
+        },
+        "steps": [
+          [
+            "initiate-root",
+            "accepted"
+          ],
+          [
+            "spawn-machining",
+            "accepted"
+          ],
+          [
+            "spawn-inspection",
+            "accepted"
+          ],
+          [
+            "spawn-rework",
+            "accepted"
+          ],
+          [
+            "grant-operator",
+            "accepted"
+          ],
+          [
+            "reserve",
+            "accepted"
+          ],
+          [
+            "begin",
+            "accepted"
+          ],
+          [
+            "sample",
+            "accepted"
+          ],
+          [
+            "complete",
+            "accepted"
+          ],
+          [
+            "hold",
+            "accepted"
+          ],
+          [
+            "promote",
+            "accepted"
+          ],
+          [
+            "suspend-consuming",
+            "accepted"
+          ],
+          [
+            "resume",
+            "accepted"
+          ],
+          [
+            "transfer",
+            "accepted"
+          ],
+          [
+            "close-inspection-carryout",
+            "accepted"
+          ],
+          [
+            "close-offer-rework",
+            "accepted"
+          ],
+          [
+            "close-accept-rework",
+            "accepted"
+          ]
+        ]
+      }
+    },
+    "S2": {
+      "annotation": {
+        "digest": {
+          "checks": 79,
+          "effect": "306e3748ed74a8de2fd0ddc4313f884b7bd5262e6d9c23ea468b6e1e409289cd",
+          "entries": 13,
+          "history": "dd8ea2004a9e7563c0b533834feb63aa1e596fee744a6937b8777d32a8ccb0f1"
+        },
+        "steps": [
+          [
+            "initiate-root",
+            "accepted"
+          ],
+          [
+            "spawn-a",
+            "accepted"
+          ],
+          [
+            "spawn-b",
+            "accepted"
+          ],
+          [
+            "spawn-review",
+            "accepted"
+          ],
+          [
+            "grant-manifest",
+            "accepted"
+          ],
+          [
+            "observe-reported",
+            "accepted"
+          ],
+          [
+            "contact",
+            "accepted"
+          ],
+          [
+            "promote",
+            "accepted"
+          ],
+          [
+            "suspend-holding",
+            "accepted"
+          ],
+          [
+            "resume-holding",
+            "accepted"
+          ],
+          [
+            "spawn-correction",
+            "accepted"
+          ],
+          [
+            "close-scan-a",
+            "accepted"
+          ],
+          [
+            "cite",
+            "accepted"
+          ]
+        ]
+      },
+      "centre": {
+        "digest": {
+          "checks": 99,
+          "effect": "306e3748ed74a8de2fd0ddc4313f884b7bd5262e6d9c23ea468b6e1e409289cd",
+          "entries": 13,
+          "history": "dd8ea2004a9e7563c0b533834feb63aa1e596fee744a6937b8777d32a8ccb0f1"
+        },
+        "steps": [
+          [
+            "initiate-root",
+            "accepted"
+          ],
+          [
+            "spawn-a",
+            "accepted"
+          ],
+          [
+            "spawn-b",
+            "accepted"
+          ],
+          [
+            "spawn-review",
+            "accepted"
+          ],
+          [
+            "grant-manifest",
+            "accepted"
+          ],
+          [
+            "observe-reported",
+            "accepted"
+          ],
+          [
+            "contact",
+            "accepted"
+          ],
+          [
+            "promote",
+            "accepted"
+          ],
+          [
+            "suspend-holding",
+            "accepted"
+          ],
+          [
+            "resume-holding",
+            "accepted"
+          ],
+          [
+            "spawn-correction",
+            "accepted"
+          ],
+          [
+            "close-scan-a",
+            "accepted"
+          ],
+          [
+            "cite",
+            "accepted"
+          ]
+        ]
+      }
+    },
+    "S3": {
+      "annotation": {
+        "digest": {
+          "checks": 92,
+          "effect": "8d9d64f6187a998ca5ac0b3d754898dabdc5b7870464265ff7841ef605823aab",
+          "entries": 11,
+          "history": "041a791fec94878425ef9d06f4701e219fe7c1de33fb71f442ec98523a93c065"
+        },
+        "steps": [
+          [
+            "initiate-root",
+            "accepted"
+          ],
+          [
+            "spawn-escrow",
+            "accepted"
+          ],
+          [
+            "spawn-party-a",
+            "accepted"
+          ],
+          [
+            "spawn-party-b",
+            "accepted"
+          ],
+          [
+            "grant-release",
+            "accepted"
+          ],
+          [
+            "place",
+            "accepted"
+          ],
+          [
+            "sample-balance",
+            "accepted"
+          ],
+          [
+            "transfer",
+            "accepted"
+          ],
+          [
+            "partial-reversal",
+            "accepted"
+          ],
+          [
+            "transfer-rest",
+            "accepted"
+          ],
+          [
+            "close-escrow",
+            "accepted"
+          ]
+        ]
+      },
+      "centre": {
+        "digest": {
+          "checks": 108,
+          "effect": "8d9d64f6187a998ca5ac0b3d754898dabdc5b7870464265ff7841ef605823aab",
+          "entries": 11,
+          "history": "041a791fec94878425ef9d06f4701e219fe7c1de33fb71f442ec98523a93c065"
+        },
+        "steps": [
+          [
+            "initiate-root",
+            "accepted"
+          ],
+          [
+            "spawn-escrow",
+            "accepted"
+          ],
+          [
+            "spawn-party-a",
+            "accepted"
+          ],
+          [
+            "spawn-party-b",
+            "accepted"
+          ],
+          [
+            "grant-release",
+            "accepted"
+          ],
+          [
+            "place",
+            "accepted"
+          ],
+          [
+            "sample-balance",
+            "accepted"
+          ],
+          [
+            "transfer",
+            "accepted"
+          ],
+          [
+            "partial-reversal",
+            "accepted"
+          ],
+          [
+            "transfer-rest",
+            "accepted"
+          ],
+          [
+            "close-escrow",
+            "accepted"
+          ]
+        ]
+      }
+    }
+  },
+  "unmappable": {
+    "balance_check": "derived Reader check, not an act",
+    "books_zero": "derived fold predicate",
+    "genealogy": "derived view over cite acts"
+  }
+}

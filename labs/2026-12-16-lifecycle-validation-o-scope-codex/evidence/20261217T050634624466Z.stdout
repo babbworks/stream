@@ -1,0 +1,18 @@
+[
+  {
+    "O": 0,
+    "prototype": "refused",
+    "rule": "2.3",
+    "reason": "stored F0S0O0 but derived F0S0O1",
+    "v01c": "refused 500",
+    "v01c_reason": "stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1"
+  },
+  {
+    "O": 1,
+    "prototype": "accepted",
+    "rule": null,
+    "reason": "",
+    "v01c": "accepted",
+    "v01c_reason": ""
+  }
+]

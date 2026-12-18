@@ -1,0 +1,4 @@
+74 vectors replayed on the prototype alone; 71 pass; v0.1c kernel imported: False
+ FAIL new/C02 ['entry 8: replay refused clause 4 family authority/in-act-standing; frozen accepted', 'digest conformance differs', 'digest effect differs']
+ FAIL new/C03 ['entry 8: replay refused clause 4 family authority/in-act-standing; frozen accepted', 'digest conformance differs', 'digest effect differs']
+ FAIL new/A07 ['entry 7: replay refused clause 4 family authority/in-act-standing; frozen accepted', 'entry 10: replay refused clause 4 family authority/in-act-standing; frozen accepted', 'entry 16: replay refused clause 4 family authority/in-act-standing; frozen accepted']

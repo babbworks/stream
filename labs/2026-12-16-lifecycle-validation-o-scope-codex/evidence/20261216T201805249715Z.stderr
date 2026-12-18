@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "<work>/experiments/board-lifecycle/independent_validation.py", line 4, in <module>
+    import lifecycle as lc
+ModuleNotFoundError: No module named 'lifecycle'

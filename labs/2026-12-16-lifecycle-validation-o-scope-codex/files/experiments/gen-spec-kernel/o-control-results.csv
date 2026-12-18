@@ -1,0 +1,39 @@
+vector,stored_O,d113_expected_O,prototype_accepted,prototype_clause,prototype_rule,prototype_reason,v01c_accepted,v01c_code,v01c_reason,comparison
+grant owner=self; for=self; recipient=self,0,0,True,,,,True,0,,O guard agrees
+grant owner=self; for=self; recipient=self,1,0,False,1,2.3,stored F0S0O1 but derived F0S0O0,False,500,stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0,O guard agrees
+grant owner=self; for=self; recipient=other,0,0,False,1,2.3,stored F0S0O0 but derived F0S0O1,False,500,stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1,O guard contradicts proposed O
+grant owner=self; for=self; recipient=other,1,0,True,,,,True,0,,O guard contradicts proposed O
+grant owner=self; for=other; recipient=self,0,1,False,1,2.3,stored F0S0O0 but derived F0S0O1,False,500,stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1,O guard agrees
+grant owner=self; for=other; recipient=self,1,1,False,4,6.1,no authority over what is granted over (none),False,705,no authority over what is granted over,O guard passed; later 6.1 refusal
+grant owner=self; for=other; recipient=other,0,1,False,4,6.1,no authority over what is granted over (none),False,705,no authority over what is granted over,contradiction: mismatched O reached later guard
+grant owner=self; for=other; recipient=other,1,1,False,1,2.3,stored F0S0O1 but derived F0S0O0,False,500,stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0,O guard contradicts proposed O
+grant owner=other; for=self; recipient=self,0,0,True,,,,True,0,,O guard agrees
+grant owner=other; for=self; recipient=self,1,0,False,1,2.3,stored F0S0O1 but derived F0S0O0,False,500,stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0,O guard agrees
+grant owner=other; for=self; recipient=other,0,0,False,1,2.3,stored F0S0O0 but derived F0S0O1,False,500,stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1,O guard contradicts proposed O
+grant owner=other; for=self; recipient=other,1,0,True,,,,True,0,,O guard contradicts proposed O
+grant owner=other; for=other; recipient=self,0,1,False,1,2.3,stored F0S0O0 but derived F0S0O1,False,500,stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1,O guard agrees
+grant owner=other; for=other; recipient=self,1,1,True,,,,True,0,,O guard agrees
+grant owner=other; for=other; recipient=other,0,1,True,,,,True,0,,O guard contradicts proposed O
+grant owner=other; for=other; recipient=other,1,1,False,1,2.3,stored F0S0O1 but derived F0S0O0,False,500,stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0,O guard contradicts proposed O
+to target-owner=self,0,0,True,,,,True,0,,O guard agrees
+to target-owner=self,1,0,False,1,2.3,stored F0S0O1 but derived F0S0O0,False,500,stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0,O guard agrees
+to target-owner=other,0,1,True,,,,True,0,,O guard contradicts proposed O
+to target-owner=other,1,1,False,1,2.3,stored F0S0O1 but derived F0S0O0,False,500,stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0,O guard contradicts proposed O
+is target-owner=self,0,0,True,,,,True,0,,O guard agrees
+is target-owner=self,1,0,False,1,2.3,stored F0S0O1 but derived F0S0O0,False,500,stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0,O guard agrees
+is target-owner=other,0,1,False,1,2.3,stored F0S0O0 but derived F0S0O1,False,500,stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1,O guard agrees
+is target-owner=other,1,1,True,,,,True,0,,O guard agrees
+in target-owner=self,0,unresolved,True,,,,True,0,,unresolved: in boundary/member composition not specified by the proposal
+in target-owner=self,1,unresolved,False,1,2.3,stored F0S0O1 but derived F0S0O0,False,500,stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0,unresolved: in boundary/member composition not specified by the proposal
+in target-owner=other,0,unresolved,False,1,2.3,stored F0S0O0 but derived F0S0O1,False,500,stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1,unresolved: in boundary/member composition not specified by the proposal
+in target-owner=other,1,unresolved,True,,,,True,0,,unresolved: in boundary/member composition not specified by the proposal
+note target-owner=self,0,0,False,1,2.3,stored F1S0O0 but derived F1S0O1,False,500,stored F=1 S=0 O=0 but the log gives F=1 S=0 O=1,O guard contradicts proposed O
+note target-owner=self,1,0,True,,,,True,0,,O guard contradicts proposed O
+note target-owner=other,0,1,False,1,2.3,stored F1S0O0 but derived F1S0O1,False,500,stored F=1 S=0 O=0 but the log gives F=1 S=0 O=1,O guard agrees
+note target-owner=other,1,1,True,,,,True,0,,O guard agrees
+in member=self; boundary=other,0,unresolved,True,,,,True,0,,unresolved: mixed boundary/member O composition unspecified
+in member=self; boundary=other,1,unresolved,False,1,2.3,stored F0S0O1 but derived F0S0O0,False,500,stored F=0 S=0 O=1 but the log gives F=0 S=0 O=0,unresolved: mixed boundary/member O composition unspecified
+in member=other; boundary=self,0,unresolved,False,1,2.3,stored F0S0O0 but derived F0S0O1,False,500,stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1,unresolved: mixed boundary/member O composition unspecified
+in member=other; boundary=self,1,unresolved,True,,,,True,0,,unresolved: mixed boundary/member O composition unspecified
+grant unknown for,0,unresolved,False,1,2.3,stored F0S0O0 but derived F0S0O1,False,500,stored F=0 S=0 O=0 but the log gives F=0 S=0 O=1,unresolved: refuse unresolved principal
+grant unknown for,1,unresolved,False,4,6.1,no authority over what is granted over (none),False,705,no authority over what is granted over,unresolved: refuse unresolved principal
