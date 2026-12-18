@@ -32,9 +32,14 @@ class K:
         self.history='0'*64; self.count=0; self.offers=set(); self.begun=set(); self.reserves={}
         self.consent={}  # (boundary,member)->scope dict
         self.seen=set()  # canonical accepted acts, duplicate identity clause2 F3
+        self.acts_by_cite={}; self.secondary_consumed=set()
     # helpers
     def ref(self,clause,detail,code=None): return (False,clause,code or CODE.get(clause,700+clause),detail)
     def ok(self,act):
+        if act.get('cite'): self.acts_by_cite[act['cite']]=copy.deepcopy(act)
+        _d=act.get('data') or {}
+        if _d.get('secondary_cite') and act.get('phase','instant') in ('instant','end') and act.get('stratum','enacted')=='enacted':
+            self.secondary_consumed.add(_d['secondary_cite'])
         self.seen.add(canon({k:v for k,v in act.items() if k!='idempotent_retry'}))
         self.history=hashlib.sha256((self.history+canon(act)).encode()).hexdigest(); self.count+=1
         return (True,None,None,'accepted')
@@ -80,7 +85,7 @@ class K:
         if coord is not None:
             if not isinstance(coord,int) or isinstance(coord,bool) or not 0<=coord<=127: return self.ref(3,'coordinate range')
             F,S,M,O,R,D=(coord>>6)&1,(coord>>5)&1,(coord>>4)&1,(coord>>3)&1,(coord>>1)&3,coord&1
-            if M==1 and D==1: return self.ref(3,'unreachable M=1,D=1')
+            if M==1 and D==1 and not (act.get('data') or {}).get('secondary_cite'): return self.ref(3,'secondary direct initiation refuses 600',600)
             # F/stratum consistency checked clause5; relation from R
             rel=['in','is','may','to'][R]
         else:
@@ -88,7 +93,7 @@ class K:
             F=0
             if kind=='act':
                 coord,F,M,rel,D=VERBS[data['verb'].upper()]
-                if M==1 and D==1: return self.ref(3,'continuation-only not initiable Appendix B',600)
+                if M==1 and D==1 and not data.get('secondary_cite'): return self.ref(3,'secondary direct initiation refuses; cite live c-1 antecedent',600)
         # 4 roles/typed shape/absence (never wildcard: missing != explicit_open)
         if kind=='post':
             legs=data.get('legs')
@@ -183,6 +188,23 @@ class K:
         if phase=='end' and (board,item) not in self.begun: return self.ref(7,'end without live begin, strict phase G1',603)
         # sample: posts nothing, consumes no grant (checked by early accept after authority? spec 2.2: consumes none)
         if kind=='post' and phase!='instant': return self.ref(7,'bridge phase mismatch: post compiles instant',600)
+        # 7 secondary citation law (2026-12-18 amendment)
+        if kind=='act' and coord is not None and ((coord>>4)&1)==1 and (coord&1)==1:
+            sc=data.get('secondary_cite'); tgt=self.acts_by_cite.get(sc)
+            if tgt is None: return self.ref(7,'secondary citation unresolved',603)
+            td=tgt.get('data') or {}; tv=(td.get('verb') or '').upper()
+            tc=VERBS[tv][0] if tv in VERBS else tgt.get('coord')
+            if tc!=coord-1: return self.ref(7,'secondary identity mismatch: antecedent c-1',601)
+            if tgt.get('board','root')!=board: return self.ref(7,'secondary antecedent another board',601)
+            if tgt.get('phase','instant')=='sample': return self.ref(7,'sample antecedent no live situation',603)
+            if tgt.get('stratum','enacted')!=stratum: return self.ref(7,'secondary stratum mismatch',701)
+            if sc in self.secondary_consumed and phase!='sample' and stratum=='enacted':
+                return self.ref(7,'secondary citation single-use',602)
+            if stratum=='enacted' and phase=='end' and not any(a.get('phase')=='begin' and (a.get('data') or {}).get('secondary_cite')==sc for a in self.acts_by_cite.values()):
+                return self.ref(7,'secondary end without live secondary begin',603)
+            for role in ('s','o','k'):
+                if tgt.get(role) is not None and act.get(role)!=tgt.get(role):
+                    return self.ref(7,'secondary role identity mismatch',601)
         # 7 record-only exit: sample / non-enacted generic act passing 1-7
         if phase=='sample' or (kind=='act' and stratum!='enacted'):
             if cite: self.cites[cite]=ident

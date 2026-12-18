@@ -1,8 +1,25 @@
-# STREAM gen-spec-2 — ADOPTED, 2026-12-18
+# STREAM gen-spec-2 — ADOPTED, 2026-12-18; amended 2026-12-18 (secondary-reachable)
 
-Status: **ADOPTED by Morgen, 2026-12-18** (frozen version; adoption
-record, evidence, and named residual waivers in the reference pack
-FREEZE.md). F1–F6 and G1–G3 owner decisions (2026-12-18) are
+Status: **ADOPTED by Morgen, 2026-12-18, as amended 2026-12-18**
+(adoption record, evidence, and named residual waivers in the
+reference pack FREEZE.md). This is the same gen-spec-2, amended in
+place — not a separate version. **Amendment 2026-12-18
+(secondary-reachable):** the 32 M=1,D=1 positions, previously
+continuation-only/not initiable with no continuation path defined
+(pre-amendment adopted text: 1,340 lines, SHA-256
+`e413ed955484d6c42d0ba86cb311c7b64eb73af6397e7d1fc0424b22049850e4`),
+become secondary-reachable under §2.8 only: never directly
+initiable, usable only by generic act citing a live pending
+antecedent at c−1. The amendment is a **declared break** against
+the pre-amendment adopted text (§15, declared-breaks SEC-01): acts
+at the 32 positions that refused 600 unconditionally may now accept
+in the §2.8 form, and accepted M=1,D=0 acts now derive a pending
+situation in the fold. It supersedes FREEZE residual waiver 8
+("no continuation path defined yet"); it waives no other gate.
+Kernel, second-implementation, and conformance-vector evidence for
+§2.8 is owed (§16.3, §17) — this text is the law to implement
+against, not evidence that any kernel implements it yet.
+F1–F6 and G1–G3 owner decisions (2026-12-18) are
 applied in this text (Appendix A trace); residual waivers are named
 in FREEZE.md and waive no other gate. Drafted best-effort from
 Morgen's consolidation answers Q1–Q34 (2026-12-16/17), profile answers
@@ -63,12 +80,15 @@ as given, §0.1). The grade is part of the claim.
   (§2.3), and axis minimality is unproved.
 - **128 [FORCED given the axes].** Coordinate
   `c = 64F + 32S + 16M + 8O + 2R + D` (§2.1): 128 positions, of
-  which M=1,D=1 (32) are not initiable — continuation-only
-  positions, named and censused in Appendix B, at which no act may
-  initiate (direct enactment refuses 600 at clause 3, §1.6) — and 96
-  are initiable/live. "Continuation-only" is not a licence to enact
-  there; it records that the position exists in the geometry and
-  naming, not that it is simply absent/unreachable. Bit weights
+  which M=1,D=1 (32) are not initiable — secondary-reachable
+  positions (amendment 2026-12-18, §2.8), named and censused in
+  Appendix B, at which no act may initiate directly (direct
+  initiation refuses 600 at clause 3, §1.6) and which are usable
+  only secondarily, by generic act citing a live pending antecedent
+  at c−1 — and 96 are initiable/live. "Secondary-reachable" is not
+  a licence to enact there from scratch; the position is reachable
+  only through its antecedent situation, never simply by naming
+  the verb. Bit weights
   are CHOSEN once, then constitutional. Names are CHOSEN labels;
   coordinate is identity (§2.4).
 - **Phase [CHOSEN].** Sample/end/begin/instant as a separate 2-bit
@@ -161,13 +181,26 @@ makes is judged at its own clause.
    idempotent-retry flag/citation is an accepted no-op: it records
    nothing, consumes no grant use, and never double-produces
    (§7.2). The same identical act without that flag, and a distinct
-   act reusing a spent citation, refuse here, 611. A legitimate
+   act reusing a spent citation, refuse here, 611 — with one named
+   exception: a *distinct* secondary act (§2.8) reusing a consumed
+   or claimed `secondary_cite` is not a clause-2 duplicate but a
+   clause-7 single-use breach, 602; an identical secondary retry
+   without the idempotent-retry flag still refuses here, 611, and
+   a flagged identical secondary retry is the accepted no-op above
+   and never re-consumes its antecedent. A legitimate
    repeat of identical content must carry a distinguishing field;
    identical content is one act.
 3. Coordinate: supplied verb folds to the bridge-compiled
-   coordinate (§2.4, Appendix B), position in 0–127, initiable
-   (not M=1,D=1 continuation-only, §0.2), signature census row
-   exists (Appendix B, §2.7); failure refuses 600.
+   coordinate (§2.4, Appendix B), position in 0–127, signature
+   census row exists (Appendix B, §2.7); and either initiable, or
+   secondary-reachable in §2.8 form — M=1,D=1 (§0.2) only as a
+   generic kind (`act`, `begin`, or `end`) carrying
+   `data.secondary_cite` present and listed in `cites`. Direct
+   initiation at M=1,D=1, a purpose kind compiling to M=1,D=1, a
+   generic secondary act with no `secondary_cite`, or a
+   `secondary_cite` absent from `cites` refuses here, 600.
+   Whether the citation resolves and pairs correctly is clause 7,
+   not this clause; failure of the rest of this clause refuses 600.
 4. Roles, typed shape, and identity form: bridge role sources and
    required s/o/k/m present or explicit-open where the Appendix B
    row permits (§8.6); typed value well-formed (§8.4); absence
@@ -181,7 +214,13 @@ makes is judged at its own clause.
    or projected stratum (§6.1–§6.2), 701; F/stratum tag derived
    from the coordinate and checked (d-111) in every stratum, 500
    on mismatch. O is judged at clause 6, where its comparator
-   exists.
+   exists. Secondary acts (§2.8): only enacted stratum at F=0 can
+   claim, close, consume, release, or revoke; a reported secondary
+   act (F=1) and a projected secondary act (F=0) are record-only
+   in every phase and effect nothing. F and stratum must match the
+   antecedent exactly — that pair check is clause 7, 601, because
+   the antecedent is resolved there; the F/stratum tag itself is
+   judged here, 500.
 6. Board, state, and O derivation: board exists at its monoid
    address (§2.6) — for GENESIS, does not yet exist; state admits
    the act, no resurrection (§4.1), suspended-board exempt kinds
@@ -199,7 +238,19 @@ makes is judged at its own clause.
    Record-only acts (sample phase, non-enacted generic act) that
    pass clauses 1–7 accept here as records: clauses 8–13 are not
    evaluated, nothing posts, no grant use is consumed (§2.2).
-   **Strict phase in every stratum (G1):** record-only form is no
+   Secondary citation and phase (§2.8) are judged here: the
+   `secondary_cite` digest resolves to a prior accepted act or
+   refuses 603; a resolved citation that is the wrong pair —
+   coordinate not c−1, F/S/O/R mismatch, different board, stratum,
+   or frame, s/o/k mismatch, `m` outside its relation bound,
+   antecedent not a live pending situation, or cross-stratum
+   citation — refuses 601; a distinct enacted secondary act citing
+   an antecedent already claimed by a live secondary begin or
+   already consumed refuses 602 (the completing end of that same
+   secondary begin is the same use, not reuse). Record-only
+   secondary form (sample phase, reported, projected) is no
+   exemption from citation, pair, or phase law, and consumes
+   nothing. **Strict phase in every stratum (G1):** record-only form is no
    exemption from phase law. An end-phase act with no live begin
    for its interval key refuses here, 603, in enacted, reported,
    and projected stratum alike; a reported or projected end is
@@ -226,12 +277,24 @@ makes is judged at its own clause.
     both sides (§5.3), self-consent and anchor scope (§5.4, §5.6),
     posting boundary admitted and posting grant covering (§8.7,
     F4), owner under grants with no bypass (§5.7), outside
-    issuance grant-scoped (§8.5); expiry last — an
+    issuance grant-scoped (§8.5); secondary authority (§2.8) —
+    an enacted secondary act requires a live covering grant whose
+    action names the secondary verb or is explicit-open (OPEN),
+    and standing: the actor is the antecedent's actor, the board
+    owner, or the holder of that verb/OPEN grant; standing is not
+    a bypass, the first two still require the grant (§5.7), and a
+    `may` secondary act naming `data.target_grant` additionally
+    requires that grant inside the covering grant's scope and
+    revoke standing under §5.2; expiry last — an
     otherwise-covering grant (own or ancestor) expired at the
     effect moment refuses 705, and only then. Citing a grant by
     id never changes the clause, and no handler may rewrap an
     authority refusal into a different code.
-11. Books, category, and closure disposition: canonical unit
+11. Books, category, and closure disposition: a secondary act
+    (§2.8) posts no book leg, births no book, and derives no pair
+    or category record in any relation; a `to` secondary act only
+    releases recorded pending quantity (§2.8), and a claimed pair/
+    category code on a secondary act refuses here, 712. Canonical unit
     declared and matching (§8.5); category law where declared
     (§8.8) — kind defined, axes triple legal, claimed pair or
     category equal to the derived record, no kind redefinition,
@@ -262,7 +325,12 @@ settles nothing, consumes no grant use, in any stratum (Q7).
 Phase law is strict in every stratum (G1): end closes a live
 begin or refuses 603 at clause 7, including record-only
 (reported/projected/sample-adjacent) form; no stratum mints an
-interval by closing it.
+interval by closing it. Secondary phase (§2.8): instant closes
+the pending situation at once; begin opens a secondary interval
+only by claiming a live antecedent and applies no relation effect
+yet; end closes that secondary interval, applies the relation
+effect, and consumes the antecedent; sample cites the antecedent
+as a record only and claims and consumes nothing.
 
 2.3 Axes are **stipulated**. Generator gen-2 derives 128 positions,
 768 continuations, 16 stems matching the draft table; axis minimality
@@ -334,7 +402,8 @@ tax is declared per level, never hidden.
 
 2.7 **Signature census (Q54, F1).** Appendix B is the normative
 census: one generated, hash-bound row for every one of the 128
-positions — M=1,D=1 rows marked continuation-only/not initiable,
+positions — M=1,D=1 rows marked secondary (secondary-reachable,
+not initiable, §2.8; amendment 2026-12-18),
 not omitted — stating coordinate, verb, F/S/M/O/R/D bits,
 reachability, required/optional shape of s, o, k, m (§8.6), and
 typed-value class (§8.4). A position with no Appendix B row, or a
@@ -350,6 +419,140 @@ initiable positions force m, a quarter post quantity) are evidence
 about the census, never a substitute for it. Discriminating
 vectors per row remain an adoption gate (§16.3); F1 puts the table
 in the spec, it does not manufacture that evidence.
+2.8 **Secondary-reachable positions (amendment 2026-12-18).** The
+32 M=1,D=1 positions are secondary-reachable, never initiable.
+This section is the whole law for them; verb connotation adds no
+effect beyond the relation rules below, and no per-verb exception
+is evidenced (§2.7).
+
+- **Form.** A secondary act is usable only as a generic kind —
+  `act`, `begin`, or `end` — with the secondary verb supplied and
+  folding to coordinate c (M=1,D=1). Direct initiation, and any
+  purpose kind compiling to c, refuse 600 at clause 3 (§1.6); a
+  future purpose-kind bridge to a secondary position requires a
+  further declared amendment with vectors. `kind=begin` carries
+  begin phase, `kind=end` end phase, `kind=act` any phase; a
+  kind/phase mismatch is a bridge phase mismatch, 600 at clause 7.
+- **Citation.** The act states `data.secondary_cite`, the digest
+  of its antecedent act, and that digest is listed in `cites`.
+  Absent `secondary_cite`, or a digest not in `cites`, refuses 600
+  at clause 3. A digest in `cites` that resolves to no prior
+  accepted act in the fold refuses 603 at clause 7. The citation
+  is digest-bound in the canonical form like every citation
+  (§10.1); naming a verb, board, or interval key is not a citation.
+- **Antecedent and pending situation.** The antecedent is a prior
+  accepted act at coordinate c−1 — same F, S, O, and R, M=1, D=0 —
+  on the same board, in the same stratum and frame. An accepted
+  M=1,D=0 act in instant or begin phase derives a *pending
+  situation* in the fold, keyed by its digest and carrying its
+  actor, board, stratum, roles, and (for `to`) pending quantity;
+  sample phase derives none, end phase derives none (it closes
+  its own interval), and a refused act derives none. A pending
+  situation is *live* until an enacted secondary act consumes it,
+  a live secondary begin claims it, its own begin interval ends,
+  existing relation law closes it (e.g. the grant it names is
+  revoked), or its board closes/severs/exhausts with the pending
+  item dispositioned (§4.4). No pending TTL is invented here;
+  horizon and anchor law (§9) apply as to any act. A resolved
+  citation that is not exactly this antecedent — wrong coordinate,
+  F/S/O/R mismatch, different board, stratum, or frame, or not a
+  live pending situation — refuses 601 at clause 7. Cross-stratum
+  citation is a wrong pair, 601, never a promotion (§6.2).
+- **Roles.** `s`, `o`, and `k` match the antecedent's roles
+  exactly, canonical equality including typed absence or
+  explicit-open form where the Appendix B row permits it; identity
+  roles are never explicit-open (§1.6 clause 4). `m` follows its
+  relation (§8.6) against the antecedent: `in` — if stated, equal
+  to the antecedent's location reference, else the row's
+  optional/explicit-open shape; `is` — typed value required and
+  canonically equal to the antecedent's typed value (void equals
+  void); `may` — limit optional/explicit-open as the row permits,
+  and a stated finite limit does not exceed a stated finite
+  antecedent limit (narrowing an explicit-open antecedent limit
+  to a finite limit is allowed; widening a finite one refuses);
+  `to` — quantity required, integer ≥ 1, and not greater than the
+  antecedent's pending quantity. Any role or `m` mismatch against
+  the antecedent refuses 601 at clause 7; `m` malformed in itself
+  (typed zero where quantity ≥ 1 is required, dummy quantity for a
+  typed value) refuses at clause 4 as before (§8.6).
+- **Phase and single use.** Enacted instant: claims, applies the
+  relation effect, and consumes the antecedent in one act.
+  Enacted begin: claims the antecedent and opens a secondary
+  interval keyed by the `secondary_cite` digest; it applies no
+  relation effect yet, and no other secondary act may cite that
+  antecedent while the interval is live. Enacted end: closes that
+  live secondary interval — citing the same antecedent, with the
+  same roles — applies the relation effect, and consumes the
+  antecedent; it is the completing half of the same secondary
+  use, not reuse. An enacted end with no live secondary begin for
+  its citation refuses 603 at clause 7 (G1); it does not fall back
+  to instant form. Sample phase, in any stratum, cites a live
+  antecedent as a record only: it claims nothing, consumes
+  nothing, applies no effect, and consumes no grant use. Enacted
+  secondary citation is single-use: a distinct enacted secondary
+  act citing an antecedent already claimed or consumed refuses
+  602 at clause 7. Duplicate law (§7.2) is unchanged around it:
+  an identical secondary retry without the idempotent-retry flag
+  refuses 611 at clause 2; a flagged identical retry is an
+  accepted no-op and never re-consumes.
+- **Strata.** F must match the antecedent and stratum must match
+  exactly. Only enacted stratum at F=0 claims, closes, consumes,
+  releases, or revokes. A reported secondary act (F=1) is
+  record-only in every phase, citing a reported antecedent; a
+  projected secondary act (F=0) is record-only in every phase,
+  citing a projected antecedent, and never crosses (§6.2).
+  Record-only secondary acts still pass clauses 1–7 in full —
+  citation, pair, roles, and phase included — then accept as
+  records under the clause-7 exit: clauses 8–13 are not
+  evaluated, nothing effects, no grant use is consumed, and the
+  antecedent remains live and unconsumed in its stratum.
+- **Authority (clause 10).** An enacted secondary act requires a
+  live covering grant at the effect moment whose action names the
+  secondary verb (case-folded, §2.4) or is explicit-open (OPEN),
+  with scope, counterparty, kind, amount, nesting, and expiry
+  judged as for any act (§5, §1.6 clause 10); grant uses count
+  once per enacted secondary act, begin and its completing end
+  each counting as the acts they are. Standing: the actor is the
+  antecedent's actor, the board owner, or the holder of that
+  verb/OPEN grant. Standing confers no authority by itself —
+  antecedent actor and board owner alike still require the
+  covering grant; there is no owner or antecedent bypass (§5.7).
+  No covering grant, or no standing, refuses 702 at clause 10.
+- **Effect, by relation.** The effect closes the pending
+  situation; the antecedent act remains in the log and history
+  digest, marked closed-by the secondary act in the Reader (§12).
+  Nothing is edited, deleted, or undone (§7.3). `in`: the pending
+  membership/boundary situation ends; the secondary act does not
+  itself admit or remove a member, close or sever a board, or
+  move books — those remain their own bridge acts. `is`: the
+  pending assertion/declaration situation ends; a kind, unit, or
+  category definition made by the antecedent is not un-defined,
+  and born books stand (§8.7). `may`: the pending
+  permission/request/allowance situation ends; if
+  `data.target_grant` names a grant, that grant is revoked at the
+  effect moment — descendants die with it, completed acts stand,
+  pending consent under it dies (§5.2) — provided the named grant
+  is live, on the same board, inside the covering grant's scope,
+  and the actor holds revoke standing under §5.2 (granter or
+  root); an unresolved `target_grant` refuses 603 at clause 7, a
+  resolved grant on another board or already revoked/exhausted
+  refuses 601 at clause 7, and absent `target_grant` revokes
+  nothing. `to`: the recorded pending quantity is released by the
+  secondary act's quantity — the pending/reserve-like record is
+  decremented and closed, and any unreleased remainder
+  (antecedent quantity minus released quantity) is recorded
+  explicitly in the fold as returned remainder, never silently
+  absorbed and not re-citable under the consumed antecedent. A
+  secondary act in any relation posts no book leg, births no
+  book, takes no reserve, and derives no pair/category record
+  (§8.7–§8.8); release of pending quantity is not a posting, and
+  moving quantity in the books remains a posting act under F4.
+- **Closure disposition.** A live pending situation and a live
+  secondary interval are pending items for §4.4: a closing act
+  dispositions each by name (settle, transfer, or typed gap), and
+  a claimed-but-unended secondary interval is never silently
+  dropped or completed by closure.
+
 ## 3. Initiation, boards, centre (Q3, Q4)
 
 3.1 Opening moves create scaffolds. INITIATE brings a new board —
@@ -451,7 +654,9 @@ gap naming the amount. Reserves are released explicitly: each
 outstanding reserve states its release — returned to the reserving
 boundary, transferred with its book, or converted to a typed gap —
 and the release is part of the closing act, not a later cleanup.
-Pending items likewise settle, transfer, or become typed gaps.
+Pending items likewise settle, transfer, or become typed gaps —
+including live pending situations and claimed secondary intervals
+(§2.8), which closure neither completes nor silently drops.
 Never silent absorption. Disposition is checked before the state
 flip and commits atomically with it (§1.6); a closure with any
 undispositioned book or unreleased reserve refuses and the board
@@ -478,7 +683,10 @@ Amend raising grant uses is a declared break against this law.
 uses = 0 refuses at creation, clause 4 (§1.6), code 710 — it is
 not a born-exhausted grant and not a zero `may` limit (§8.6).
 **Revoke addressing:** only the granter or root may revoke a
-grant; a revoke by anyone else refuses at clause 10. Revocation
+grant; a revoke by anyone else refuses at clause 10. A `may`
+secondary act revoking via `data.target_grant` (§2.8) is under
+this same rule, plus its verb/OPEN covering grant; secondary form
+widens revoke standing for no one. Revocation
 kills the grant and every descendant grant minted under it at the
 effect moment; completed acts under any of them stand (§7.3), and
 pending consent under a revoked grant dies with it (§5.4).
@@ -569,7 +777,10 @@ Strict sample purity in any stratum; strict phase in any stratum
 record-only form, and a begin/end pair is one interval in one
 stratum unless a bridge record (§1.4) states the crossing.
 Sample rows r4b/r5b and strict Legal() default are carried as
-declared breaks against v0.1c.
+declared breaks against v0.1c. Secondary acts (§2.8) follow the
+same strata law: enacted F=0 effects, reported F=1 and projected
+F=0 record-only, F and stratum matching the antecedent exactly,
+cross-stratum citation refusing 601 at clause 7.
 
 ## 7. Absence, causality, concurrency (Q8, Q17)
 
@@ -585,7 +796,11 @@ identity is the act as submitted (clause 2, §1.6); an identical
 retry carrying the explicit idempotent-retry flag/citation is an
 accepted no-op — records nothing, consumes no grant use, never
 double-produces — while the same identical act without the flag,
-or a distinct act reusing a spent citation, refuses 611. A
+or a distinct act reusing a spent citation, refuses 611 — except
+a distinct secondary act reusing a claimed/consumed
+`secondary_cite`, which refuses 602 at clause 7 (§2.8); an
+identical secondary retry is under this duplicate law, 611
+unflagged, accepted no-op flagged. A
 legitimate repeat of identical content must carry a distinguishing
 field; identical content is one act. Rival acts
 claiming the same effect never silently win — no-supremum, Reader
@@ -666,6 +881,9 @@ states the `m` shape for its relation, and the shape is checked at
 clause 4 (§1.6):
 - **`to`** — quantity required, integer ≥ 1 in the canonical unit
   (§8.5); this is the posting relation. Zero does not post (below).
+  The one non-posting `to` form is the secondary act (§2.8):
+  quantity ≥ 1 and ≤ the antecedent's pending quantity, releasing
+  recorded pending quantity only, posting no leg.
 - **`may`** — limit optional: a stated limit bounds the grant or
   allowance; explicit-open (§7.1) states no bound, typed and
   digest-bound; omission refuses.
@@ -705,7 +923,10 @@ posting and no book birth into an unadmitted boundary. The sole
 exception in form is `outside:<source>`, which is not admitted as
 a member: issuance from outside is instead grant-scoped, requiring
 the issuance grant naming source, kind, canonical unit, maximum
-amount, and expiry (§8.5), checked at the same clause. Sample-phase legs post nothing and birth nothing.
+amount, and expiry (§8.5), checked at the same clause. Sample-phase legs post nothing and birth nothing. A secondary
+`to` act (§2.8) likewise posts nothing and births nothing: it
+releases recorded pending quantity, and the F4 posting rule
+neither applies to it nor is satisfied by it.
 Kind defined and boundary admitted without a posting: no book
 exists, nothing to disposition at closure (§4.4 applies to born
 books, including zero/negative balances). Replay re-proves birth
@@ -815,13 +1036,13 @@ grepped only to list codes and check for any the texts miss —
 | code | clause(s) §1.6 | meaning |
 |---|---|---|
 | 500 | 5, 6 | derivation mismatch: F tag (clause 5); O mismatch/unresolvable (clause 6) |
-| 600 | 1, 3, 7 | unlisted/unmappable purpose kind or unknown verb (1); verb≠compiled coordinate, M=1,D=1 not initiable, no census row (3); bridge phase mismatch (7) |
-| 601 | 1, 7 | seal reversal / cross-frame undo (1); settlement identity already sealed/single-use breach (7) |
-| 602 | 7 | settlement/records citation already recorded or reversed |
-| 603 | 7 | end without live begin; unresolved citation |
-| 611 | 2 | duplicate: identical act without idempotent-retry flag, or spent-citation reuse (F3) |
+| 600 | 1, 3, 7 | unlisted/unmappable purpose kind or unknown verb (1); verb≠compiled coordinate, M=1,D=1 direct initiation / purpose-kind compilation / generic form without `secondary_cite` in `cites`, no census row (3); bridge phase mismatch, incl. secondary kind/phase mismatch (7) |
+| 601 | 1, 7 | seal reversal / cross-frame undo (1); settlement identity already sealed/single-use breach (7); secondary wrong pair — antecedent not c−1 same F/S/O/R, different board/stratum/frame, s/o/k or `m` mismatch, antecedent not live pending, cross-stratum citation, `target_grant` wrong board or already revoked/exhausted (7) |
+| 602 | 7 | settlement/records citation already recorded or reversed; distinct enacted secondary act reusing a claimed/consumed `secondary_cite` (§2.8) |
+| 603 | 7 | end without live begin; unresolved citation, incl. unresolved `secondary_cite` or `data.target_grant`, and enacted secondary end with no live secondary begin |
+| 611 | 2 | duplicate: identical act without idempotent-retry flag, incl. identical secondary retry, or spent-citation reuse (F3; distinct secondary reuse is 602 at clause 7) |
 | 701 | 5, 7 | stratum guard: reported/projected as enacted (5); projection citation not a projection (7) |
-| 702 | 10 | authority: no live covering grant at effect moment, incl. unadmitted posting boundary / no posting grant (F4), revoke by non-granter/non-root (F6) |
+| 702 | 10 | authority: no live covering grant at effect moment, incl. unadmitted posting boundary / no posting grant (F4), revoke by non-granter/non-root (F6), secondary act without verb/OPEN-action covering grant or without standing (§2.8) |
 | 703 | 11 | insufficient book balance / reserve; one-place placement breach |
 | 704 | 4, 11 | absent required role / omission where explicit required, identity explicit-open, centre vocabulary/deadline form (4); closure disposition incomplete (11) |
 | 705 | 9, 10 | board time: horizon/anchor validity/freshness (9); otherwise-covering grant expired, judged last (10) |
@@ -1044,7 +1265,15 @@ unchanged on the Phase 2 matrix corpus, refusal clause/code
 changes recorded there); duplicate classes F3 (unflagged identical
 retry refuses 611 — changes which retries refuse, separate from
 B7); posting admission F4; centre vocabularies F5; self-consent/
-anchor/revoke/uses=0 F6. Migration from v0.1c/alpha/beta produces a
+anchor/revoke/uses=0 F6; secondary-reachable amendment
+2026-12-18 (§2.8, declared-breaks SEC-01) — the 32 M=1,D=1
+positions move from unconditional 600 to secondary-reachable in
+generic cited form only, accepted M=1,D=0 acts derive pending
+situations, and Appendix B reachability and its table hash change
+with it; logs containing no M=1,D=1 act and no secondary citation
+replay unchanged in verdict, clause, code, and digests, and the
+pending-situation derivation is fold state, not a log edit.
+Migration from v0.1c/alpha/beta produces a
 loss report naming every unmodelled shape; unmodelled ≠ agreement.
 v0.1c is evidence, not oracle: a successor diverges exactly where
 its breaks are declared, nowhere else.
@@ -1091,7 +1320,17 @@ is synthetic/proxy and the centre pilot with discriminating
 probes (§3.2) is still owed. Legal executable, benchmark,
 serialisation parity, Reader implementation, and owner adoption
 remain open; generator partial. F1–F6 settle spec text; they are
-not audit evidence and waive nothing.
+not audit evidence and waive nothing. Amendment 2026-12-18
+(§2.8) likewise settles text, not evidence: discriminating
+vectors per secondary relation and phase (positive and refusal:
+600 direct/no-cite, 603 unresolved, 601 wrong pair, 602 reuse,
+611 identical retry, 702 authority/standing, record-only strata,
+`to` quantity bound and remainder, `may` target-grant revocation),
+kernel and second-implementation agreement on those vectors, and
+a Phase 2/3-style rerun are owed before any implementation claims
+secondary conformance; until then the 32 positions refuse 600 in
+every existing kernel, which is the pre-amendment behaviour, not
+a finding against this text.
 
 16.4 **Lanes (Q30).** Codex: PR #138 continuation — authority guards,
 scope, F1, O vectors. Claude: census, second implementation (must
@@ -1109,7 +1348,10 @@ vectors per Appendix B row; centre empirical settlement / centre
 pilot (§3.2, §16.3); sample/record-only scope per purpose kind
 beyond the clause-7 exit (§1.6; phase law inside the exit is
 settled by G1); severance disposition detail in
-the closure spectrum; category debit-positive convention, compound
+the closure spectrum; secondary-reachable implementation evidence
+(§2.8 vectors, kernel + second implementation, reruns, §16.3) and
+any future purpose-kind bridge to a secondary position (none
+exists in this amendment); category debit-positive convention, compound
 class, and mode-in-log; book-birth §8.7 / category §8.8
 adopted inserts (2026-12-18, premier notes + labs
 PR #142/#143); notification numeric values per profile
@@ -1173,6 +1415,13 @@ at clause 6 (§2.5); G3 self-post net zero with gross legs
 recorded, balance judged net per (boundary, kind), Reader
 marks it (§8.1).
 
+Amendment 2026-12-18 (secondary-reachable, in place, no new
+version): §0.2, §1.6 clauses 2/3/5/7/10/11, §2.2, §2.7, §2.8,
+§4.4, §5.2, §6.3, §7.2, §8.6–§8.7, §10.4 refusal table, §15,
+§16.3, §17, Appendix B legend/rows/hash. Declared break SEC-01
+against the pre-amendment adopted text; supersedes FREEZE waiver
+8. Implementation evidence owed (§16.3).
+
 Prior decisions carried: cards 1–16 (d-094..d-110), in-rule C,
 auto-acceptance d-112, F-bit d-111, anchor authority, d-093 seals,
 O rule d-113, Verb Table v1, check discipline, adoption gates.
@@ -1186,16 +1435,23 @@ regenerated companion verb table, same 128 rows) by mapping each
 CSV row to one table row below — c, verb, F/S/M/O/R/D bits,
 reachability, s/o/k/m shape, typed-value class — with only the
 abbreviations in the legend; no row added, dropped, renamed, or
-re-shaped by hand. Canonical appendix table = the header line,
+re-shaped by hand. Amendment 2026-12-18 (secondary-reachable)
+changes reachability only: the 32 M=1,D=1 rows read `secondary`
+in place of `cont-only`, in this table and in
+`signature-census-128.csv` together; no coordinate, verb, bit,
+shape, or typed class changes, and the table hash below is
+restated in the same amendment. Canonical appendix table = the header line,
 separator line, and 128 data lines below, exactly as printed,
 joined with LF and one trailing LF. SHA-256 of that canonical
-table: `b9e71ed52288219db24d2fa651b15554eea7c8f3c7a40b138f1049dc2f4ad7b4`. Any change to any row requires regenerating the
+table: `9c68d02c1add031c877b5beb35655cb4e0632921589d7e9b9ccdfb002c006e99`. Any change to any row requires regenerating the
 table and restating this hash in the same amendment; a table
 whose hash does not match this value is not Appendix B.
 
-Legend: reach `live` = initiable; `cont-only` = M=1,D=1,
-continuation-only/not initiable (§0.2) — named and censused, direct
-enactment refuses 600 at clause 3. Shapes: `req` required, `opt`
+Legend: reach `live` = initiable; `secondary` = M=1,D=1,
+secondary-reachable/not initiable (§0.2, §2.8; amendment
+2026-12-18) — named and censused, direct initiation refuses 600
+at clause 3, usable only as a generic act citing a live pending
+antecedent at c−1 (§2.8). Shapes: `req` required, `opt`
 optional, `opt/open` optional-or-explicit-open, `lim/open`
 optional-limit-or-explicit-open, `req-typed` required typed value,
 `req-qty` required quantity. Typed classes: `IN-OPT` =
@@ -1227,21 +1483,21 @@ exceptions: none evidenced (§2.7).
 | 14 | CREDIT | 0 0 0 1 to 0 | live | req | req | req | req-qty | TO-QTY |
 | 15 | DISBURSE | 0 0 0 1 to 1 | live | req | req | req | req-qty | TO-QTY |
 | 16 | NEST | 0 0 1 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
-| 17 | UNNEST | 0 0 1 0 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 17 | UNNEST | 0 0 1 0 in 1 | secondary | req | req | opt | opt/open | IN-OPT |
 | 18 | DECLARE | 0 0 1 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
-| 19 | RETRACT | 0 0 1 0 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 19 | RETRACT | 0 0 1 0 is 1 | secondary | req | req | opt | req-typed | IS-TYPED |
 | 20 | REQUEST | 0 0 1 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
-| 21 | EXPIRE | 0 0 1 0 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 21 | EXPIRE | 0 0 1 0 may 1 | secondary | req | req | req | lim/open | MAY-LIM |
 | 22 | RESERVE | 0 0 1 0 to 0 | live | req | req | req | req-qty | TO-QTY |
-| 23 | BUDGET | 0 0 1 0 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 23 | BUDGET | 0 0 1 0 to 1 | secondary | req | req | req | req-qty | TO-QTY |
 | 24 | INVITE | 0 0 1 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
-| 25 | SPLIT | 0 0 1 1 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 25 | SPLIT | 0 0 1 1 in 1 | secondary | req | req | opt | opt/open | IN-OPT |
 | 26 | ALLEGE | 0 0 1 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
-| 27 | DISAVOW | 0 0 1 1 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 27 | DISAVOW | 0 0 1 1 is 1 | secondary | req | req | opt | req-typed | IS-TYPED |
 | 28 | DELEGATE | 0 0 1 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
-| 29 | RECALL | 0 0 1 1 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 29 | RECALL | 0 0 1 1 may 1 | secondary | req | req | req | lim/open | MAY-LIM |
 | 30 | PLEDGE | 0 0 1 1 to 0 | live | req | req | req | req-qty | TO-QTY |
-| 31 | ALLOT | 0 0 1 1 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 31 | ALLOT | 0 0 1 1 to 1 | secondary | req | req | req | req-qty | TO-QTY |
 | 32 | RESUME | 0 1 0 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
 | 33 | SUSPEND | 0 1 0 0 in 1 | live | req | req | opt | opt/open | IN-OPT |
 | 34 | CONFIGURE | 0 1 0 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
@@ -1259,21 +1515,21 @@ exceptions: none evidenced (§2.7).
 | 46 | DRAW | 0 1 0 1 to 0 | live | req | req | req | req-qty | TO-QTY |
 | 47 | TAP | 0 1 0 1 to 1 | live | req | req | req | req-qty | TO-QTY |
 | 48 | REHEARSE | 0 1 1 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
-| 49 | MOTHBALL | 0 1 1 0 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 49 | MOTHBALL | 0 1 1 0 in 1 | secondary | req | req | opt | opt/open | IN-OPT |
 | 50 | AUTOMATE | 0 1 1 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
-| 51 | DEPRECATE | 0 1 1 0 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 51 | DEPRECATE | 0 1 1 0 is 1 | secondary | req | req | opt | req-typed | IS-TYPED |
 | 52 | APPLY | 0 1 1 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
-| 53 | LAPSE | 0 1 1 0 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 53 | LAPSE | 0 1 1 0 may 1 | secondary | req | req | req | lim/open | MAY-LIM |
 | 54 | ORDER | 0 1 1 0 to 0 | live | req | req | req | req-qty | TO-QTY |
-| 55 | PROJECT | 0 1 1 0 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 55 | PROJECT | 0 1 1 0 to 1 | secondary | req | req | req | req-qty | TO-QTY |
 | 56 | TRIAL | 0 1 1 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
-| 57 | RECLAIM | 0 1 1 1 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 57 | RECLAIM | 0 1 1 1 in 1 | secondary | req | req | opt | opt/open | IN-OPT |
 | 58 | SPECIFY | 0 1 1 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
-| 59 | WAIVE | 0 1 1 1 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 59 | WAIVE | 0 1 1 1 is 1 | secondary | req | req | opt | req-typed | IS-TYPED |
 | 60 | OFFER | 0 1 1 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
-| 61 | WARN | 0 1 1 1 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 61 | WARN | 0 1 1 1 may 1 | secondary | req | req | req | lim/open | MAY-LIM |
 | 62 | TENDER | 0 1 1 1 to 0 | live | req | req | req | req-qty | TO-QTY |
-| 63 | BILL | 0 1 1 1 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 63 | BILL | 0 1 1 1 to 1 | secondary | req | req | req | req-qty | TO-QTY |
 | 64 | CAPTURE | 1 0 0 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
 | 65 | DISCARD | 1 0 0 0 in 1 | live | req | req | opt | opt/open | IN-OPT |
 | 66 | JOURNAL | 1 0 0 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
@@ -1291,21 +1547,21 @@ exceptions: none evidenced (§2.7).
 | 78 | RECEIVE | 1 0 0 1 to 0 | live | req | req | req | req-qty | TO-QTY |
 | 79 | SEND | 1 0 0 1 to 1 | live | req | req | req | req-qty | TO-QTY |
 | 80 | STAGE | 1 0 1 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
-| 81 | PACK | 1 0 1 0 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 81 | PACK | 1 0 1 0 in 1 | secondary | req | req | opt | opt/open | IN-OPT |
 | 82 | ESTIMATE | 1 0 1 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
-| 83 | QUESTION | 1 0 1 0 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 83 | QUESTION | 1 0 1 0 is 1 | secondary | req | req | opt | req-typed | IS-TYPED |
 | 84 | ASK | 1 0 1 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
-| 85 | VOID | 1 0 1 0 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 85 | VOID | 1 0 1 0 may 1 | secondary | req | req | req | lim/open | MAY-LIM |
 | 86 | EARMARK | 1 0 1 0 to 0 | live | req | req | req | req-qty | TO-QTY |
-| 87 | SAVE | 1 0 1 0 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 87 | SAVE | 1 0 1 0 to 1 | secondary | req | req | req | req-qty | TO-QTY |
 | 88 | SCHEDULE | 1 0 1 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
-| 89 | CANCEL | 1 0 1 1 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 89 | CANCEL | 1 0 1 1 in 1 | secondary | req | req | opt | opt/open | IN-OPT |
 | 90 | RECOMMEND | 1 0 1 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
-| 91 | RESCHEDULE | 1 0 1 1 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 91 | RESCHEDULE | 1 0 1 1 is 1 | secondary | req | req | opt | req-typed | IS-TYPED |
 | 92 | DEPUTISE | 1 0 1 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
-| 93 | DEFER | 1 0 1 1 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 93 | DEFER | 1 0 1 1 may 1 | secondary | req | req | req | lim/open | MAY-LIM |
 | 94 | QUERY | 1 0 1 1 to 0 | live | req | req | req | req-qty | TO-QTY |
-| 95 | REMIND | 1 0 1 1 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 95 | REMIND | 1 0 1 1 to 1 | secondary | req | req | req | req-qty | TO-QTY |
 | 96 | ACT | 1 1 0 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
 | 97 | PAUSE | 1 1 0 0 in 1 | live | req | req | opt | opt/open | IN-OPT |
 | 98 | START | 1 1 0 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
@@ -1323,18 +1579,18 @@ exceptions: none evidenced (§2.7).
 | 110 | DELIVER | 1 1 0 1 to 0 | live | req | req | req | req-qty | TO-QTY |
 | 111 | PAY | 1 1 0 1 to 1 | live | req | req | req | req-qty | TO-QTY |
 | 112 | TRY | 1 1 1 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
-| 113 | PARK | 1 1 1 0 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 113 | PARK | 1 1 1 0 in 1 | secondary | req | req | opt | opt/open | IN-OPT |
 | 114 | AIM | 1 1 1 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
-| 115 | CONDEMN | 1 1 1 0 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 115 | CONDEMN | 1 1 1 0 is 1 | secondary | req | req | opt | req-typed | IS-TYPED |
 | 116 | PETITION | 1 1 1 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
-| 117 | UNPETITION | 1 1 1 0 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 117 | UNPETITION | 1 1 1 0 may 1 | secondary | req | req | req | lim/open | MAY-LIM |
 | 118 | FETCH | 1 1 1 0 to 0 | live | req | req | req | req-qty | TO-QTY |
-| 119 | FORECAST | 1 1 1 0 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 119 | FORECAST | 1 1 1 0 to 1 | secondary | req | req | req | req-qty | TO-QTY |
 | 120 | BOOK | 1 1 1 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
-| 121 | RELINQUISH | 1 1 1 1 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 121 | RELINQUISH | 1 1 1 1 in 1 | secondary | req | req | opt | opt/open | IN-OPT |
 | 122 | AGREE | 1 1 1 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
-| 123 | COMPLETE | 1 1 1 1 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 123 | COMPLETE | 1 1 1 1 is 1 | secondary | req | req | opt | req-typed | IS-TYPED |
 | 124 | ASSIGN | 1 1 1 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
-| 125 | UNASSIGN | 1 1 1 1 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 125 | UNASSIGN | 1 1 1 1 may 1 | secondary | req | req | req | lim/open | MAY-LIM |
 | 126 | INVOICE | 1 1 1 1 to 0 | live | req | req | req | req-qty | TO-QTY |
-| 127 | QUOTE | 1 1 1 1 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 127 | QUOTE | 1 1 1 1 to 1 | secondary | req | req | req | req-qty | TO-QTY |

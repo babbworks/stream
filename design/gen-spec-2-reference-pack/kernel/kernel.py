@@ -1,4 +1,8 @@
-"""STREAM gen-spec-2 v2 lab kernel (stdlib only, proposal only).
+"""STREAM gen-spec-2.1 candidate kernel: 32 M=1,D=1 secondary-reachable (local, not adopted).
+Secondary law: direct initiation refuses 600; kind=act citing live pending
+antecedent c-1 via data.secondary_cite (in cites) closes/reverses it.
+
+STREAM gen-spec-2 v2 lab kernel (stdlib only, proposal only).
 
 Phase1 (2026-12-18, local, no adoption): amount-limited grants +
 grant nesting, amend standing/clipping, multi-root initial grants,
@@ -75,8 +79,17 @@ class Coord:
         return VERBS[self.c]
 
     @property
+    def secondary(self) -> bool:
+        return self.m == 1 and self.d == 1
+
+    @property
+    def initiable(self) -> bool:
+        return not self.secondary
+
+    @property
     def reachable(self) -> bool:
-        return not (self.m == 1 and self.d == 1)
+        # All 128 reachable: 96 initiable, 32 secondary-reachable.
+        return True
 
 
 def coord_of(c: int) -> Coord:
@@ -156,11 +169,11 @@ CODES = {
 PRECEDENCE = (
     "1 form (711 canonical/types, 600 unlisted/unmappable kind or verb, 601 seal-reverse)",
     "2 duplicate (611 exact duplicate; flagged identical retry idempotent no-op)",
-    "3 coordinate (600 verb/bridge mismatch, M=1,D=1 not initiable)",
+    "3 coordinate (600 verb/bridge mismatch, M=1,D=1 direct initiation without secondary_cite)",
     "4 roles/typed-values/identity form (704 omission/identity, 710 typed/quantity/unit, 706 centre vocabulary, 705 anchor-jump form, 702/706 identity positions)",
     "5 stratum/derivation (701 strata leak, 500 F-tag/declared-O/GENESIS O=bottom)",
     "6 board/state (706 unknown/closed/suspended/no-resurrection/offer not live)",
-    "7 phase/interval/citation (600 bridge phase mismatch, 603 end-without-begin/citation, 602 single-use citation, 601 settlement identity)",
+    "7 phase/interval/citation (600 bridge/secondary phase mismatch, 603 end-without-begin/unresolved secondary citation, 602 single-use secondary/settlement citation, 601 secondary/settlement identity mismatch)",
     "8 bridge (compiles-or-refuses; existence at 1, phase at 7, roles at 4)",
     "9 time (705 horizon deadline; grant expiry judged in authority at effect moment)",
     "10 authority (702 no live covering grant incl. ancestor chain, 705 grant expired; in-rule C incl. F4 admitted-boundary posting; F6 revoke standing granter/root; placement; issuance)",
@@ -752,6 +765,8 @@ class Board:
     horizon_deadline: Any = None     # int tick or OPEN, explicit at opening
     forced_close: bool = False
     genealogy: tuple = ()
+    assertions: dict = field(default_factory=dict)  # (s,k)->m, is-relation pending
+    pending: dict = field(default_factory=dict)     # antecedent digest -> situation
 
     @property
     def path(self):
@@ -809,7 +824,7 @@ class Kernel:
                 "horizon_deadline": b.horizon_deadline,
                 "forced_close": b.forced_close,
                 "gaps": [_lower(g) for g in b.gaps],
-                "genealogy": list(b.genealogy),
+                "genealogy": list(b.genealogy), "assertions": {f"{k[0]}|{k[1]}": _lower(v) for k, v in sorted(b.assertions.items(), key=lambda x: str(x[0]))}, "pending": sorted(b.pending),
             }
         out["$grants"] = {g: {"holder": gr.holder, "board": gr.board,
                               "granter": gr.granter,
@@ -1101,9 +1116,13 @@ class Kernel:
                                   f"{act.kind} compiles to {bridge.verb}")
         c = compiled_coordinate(act)
         co = coord_of(c)
-        if not co.reachable:
-            return Verdict.refuse(600, "M=1,D=1 not initiable position "
-                                       "(continuation-only)", VERBS[c])
+        if co.secondary and not (act.kind in ("act", "begin", "end")
+                                 and isinstance(act.data.get("secondary_cite"), str)
+                                 and act.data.get("secondary_cite")):
+            return Verdict.refuse(600, "M=1,D=1 secondary position: direct "
+                                       "initiation refuses; cite live pending "
+                                       "antecedent via data.secondary_cite",
+                                  VERBS[c])
         # Clause 4: roles / typed values / identity form
         bad = self._form_checks(act, bridge, co)
         if bad:
@@ -1588,8 +1607,89 @@ class Kernel:
         return None
 
     # -- stage 9 ---------------------------------------------------------
+    def _secondary_antecedent(self, act):
+        cite = act.data.get("secondary_cite")
+        by_digest = {act_digest(a): a for a in self.history}
+        return cite, by_digest.get(cite) if isinstance(cite, str) else None
+
+    def _secondary_consumed(self, cite):
+        for a in self.history:
+            if a.data.get("secondary_cite") == cite and a.phase in (Phase.INSTANT, Phase.END) \
+                    and a.stratum == Stratum.ENACTED:
+                return True
+        return False
+
+    def _secondary_checks(self, act, board):
+        c = compiled_coordinate(act)
+        if c is None or not coord_of(c).secondary:
+            return None
+        if act.kind not in ("act", "begin", "end"):
+            return Verdict.refuse(600, "secondary position compiles only as generic act/begin/end")
+        cite, target = self._secondary_antecedent(act)
+        if cite not in act.cites:
+            return Verdict.refuse(603, "secondary_cite must be in cites", str(cite)[:12])
+        if target is None:
+            return Verdict.refuse(603, "secondary citation unresolved", cite[:12])
+        tc = compiled_coordinate(target)
+        if tc != c - 1 or target.kind not in ("act", "begin"):
+            return Verdict.refuse(601, "secondary identity mismatch: antecedent "
+                                       "must be pending twin c-1 (M=1,D=0)",
+                                  f"{VERBS[c]} cites c{tc}")
+        if target.board != act.board:
+            return Verdict.refuse(601, "secondary antecedent on another board")
+        if target.phase == Phase.SAMPLE:
+            return Verdict.refuse(603, "sample antecedent creates no live situation")
+        if target.stratum != act.stratum:
+            return Verdict.refuse(701, "secondary stratum must match antecedent; "
+                                       "crossing needs fresh enacted act")
+        claimed = any(a.data.get("secondary_cite") == cite
+                      and a.phase == Phase.BEGIN and a.stratum == Stratum.ENACTED
+                      for a in self.history)
+        if act.stratum == Stratum.ENACTED and act.phase != Phase.SAMPLE:
+            if self._secondary_consumed(cite):
+                return Verdict.refuse(602, "secondary citation single-use: "
+                                           "pending situation already closed")
+            if claimed and act.phase != Phase.END:
+                return Verdict.refuse(602, "secondary citation claimed by live secondary begin")
+            if act.phase == Phase.END and not claimed:
+                return Verdict.refuse(603, "secondary end without live secondary begin (G1)")
+        # Role identity: s/o (and k when antecedent names it) must match.
+        for role in ("s", "o", "k"):
+            if target.roles.get(role) is not None and act.roles.get(role) != target.roles.get(role):
+                return Verdict.refuse(601, "secondary role identity mismatch", role)
+        rel = RELATIONS[coord_of(c).r]
+        if rel == "is" and act.roles.get("m") != target.roles.get("m"):
+            return Verdict.refuse(601, "secondary is typed value must equal antecedent")
+        if rel == "may":
+            tv, av = target.roles.get("m"), act.roles.get("m")
+            tv = tv.get("value") if isinstance(tv, dict) else tv
+            av = av.get("value") if isinstance(av, dict) else av
+            if _is_int(tv) and _is_int(av) and av > tv:
+                return Verdict.refuse(601, "secondary may limit widens antecedent")
+        if rel == "may" and act.data.get("target_grant") is not None:
+            tg = self.grants.get(act.data["target_grant"])
+            if tg is None:
+                return Verdict.refuse(603, "secondary may target_grant unresolved")
+            if tg.board != act.board or tg.revoked:
+                return Verdict.refuse(601, "secondary may target grant other board/revoked")
+        if rel == "to":
+            tq = target.roles.get("m"); aq = act.roles.get("m")
+            tv = tq.get("value") if isinstance(tq, dict) else tq
+            av = aq.get("value") if isinstance(aq, dict) else aq
+            if _is_int(tv) and _is_int(av) and av > tv:
+                return Verdict.refuse(601, "secondary to quantity exceeds pending quantity")
+        return None
+
     def _interval_citation_checks(self, act, board):
-        if board is not None and (act.kind in ("begin", "end") or
+        bad = self._secondary_checks(act, board)
+        if bad:
+            return bad
+        _c = compiled_coordinate(act)
+        if _c is not None and coord_of(_c).secondary:
+            # Secondary interval handled in _secondary_checks; generic
+            # end-without-begin key (actor,c) does not apply.
+            pass
+        elif board is not None and (act.kind in ("begin", "end") or
                 (act.kind == "act"
                  and act.phase in (Phase.BEGIN, Phase.END))):
             # G1: strict phase every stratum; record-only end
@@ -2004,6 +2104,8 @@ class Kernel:
     # -- generic enacted act / intervals ---------------------------------
     def _do_act(self, act, b):
         c = compiled_coordinate(act)
+        if coord_of(c).secondary:
+            return self._do_secondary(act, b)
         action = act.data.get("action") or VERBS[c].lower()
         # Phase1 (P01/P02 c20): REQUEST is consent-seeking (spec 5.5);
         # a record grant or a request grant authorises asking. It
@@ -2046,10 +2148,69 @@ class Kernel:
                                     "index": len(self.history)}
             else:
                 b.intervals.pop(key, None)
+        if coord_of(c).m == 1 and coord_of(c).d == 0 and act.phase in (Phase.INSTANT, Phase.BEGIN):
+            b.pending[act_digest(act)] = {"c": c, "actor": act.actor,
+                                          "roles": copy.deepcopy(act.roles)}
+            if RELATIONS[coord_of(c).r] == "is":
+                b.assertions[(act.roles.get("s"), act.roles.get("k"))] = copy.deepcopy(act.roles.get("m"))
         self._consume_grant(grant)
         return Verdict.ok("act under grant")
 
+    def _do_secondary(self, act, b):
+        c = compiled_coordinate(act)
+        cite, target = self._secondary_antecedent(act)
+        action = act.data.get("action") or VERBS[c].lower()
+        bad, grant = self._authority(act, b, action,
+                                     act.data.get("counterparty"),
+                                     act.data.get("kind"))
+        if bad:
+            return bad
+        # Standing: antecedent actor, owner, or holder of verb/OPEN
+        # grant (authority above already proved the grant).
+        if b.profile:
+            bad = b.profile.pace_refusal(act.data.get("pace"))
+            if bad:
+                return bad
+        rel = RELATIONS[coord_of(c).r]
+        # Validate may-effect before commit.
+        tgt_grant = None
+        if rel == "may" and act.data.get("target_grant") is not None:
+            tgt_grant = self.grants.get(act.data["target_grant"])
+            if tgt_grant is None or tgt_grant.board != b.bid:
+                return Verdict.refuse(702, "secondary may: unknown target grant")
+            if act.actor not in (tgt_grant.granter, b.owner) and act.actor not in b.initial_holders:
+                return Verdict.refuse(702, "secondary may: revoke standing granter/root only")
+        if act.phase == Phase.BEGIN:
+            b.intervals[cite] = {"actor": act.actor, "index": len(self.history),
+                                 "secondary": True}
+            self._consume_grant(grant)
+            return Verdict.ok(f"secondary {VERBS[c]} begin claims pending {VERBS[c-1]}")
+        # Commit effect per relation: close pending situation, never
+        # rewrite antecedent, never post books (to releases pending qty).
+        pend = b.pending.pop(cite, None)
+        b.intervals.pop(cite, None)
+        if rel == "to":
+            tq = target.roles.get("m"); aq = act.roles.get("m")
+            tv = tq.get("value") if isinstance(tq, dict) else tq
+            av = aq.get("value") if isinstance(aq, dict) else aq
+            if _is_int(tv) and _is_int(av) and tv > av:
+                b.gaps.append(Absence("secondary-remainder", filler=f"{cite}:{tv-av}"))
+        if rel == "in":
+            res, where = act.roles.get("s"), act.roles.get("o")
+            if b.placements.get(res) == where:
+                del b.placements[res]
+            # in: pending situation ends; membership itself unchanged
+        elif rel == "is":
+            b.assertions.pop((act.roles.get("s"), act.roles.get("k")), None)
+        elif rel == "may" and tgt_grant is not None:
+            tgt_grant.revoked = True
+        # to: pending quantity released; books unchanged, conservation held.
+        self._consume_grant(grant)
+        return Verdict.ok(f"secondary {VERBS[c]} closes pending {VERBS[c-1]} ({rel})")
+
     def _do_begin(self, act, b):
+        if coord_of(compiled_coordinate(act)).secondary:
+            return self._do_secondary(act, b)
         bad, grant = self._authority(act, b, act.data.get("action", "begin"))
         if bad:
             return bad
@@ -2067,6 +2228,8 @@ class Kernel:
         return Verdict.ok("begin")
 
     def _do_end(self, act, b):
+        if coord_of(compiled_coordinate(act)).secondary:
+            return self._do_secondary(act, b)
         bad, grant = self._authority(act, b, act.data.get("action", "end"))
         if bad:
             return bad
