@@ -1,0 +1,11 @@
+id,vector_or_rule,old_behaviour,new_behaviour,reason,status
+P1-01,KG04 pos7 root widens grant (not-modelled),v0.1c accepted root widening in place,amend never widens for anyone incl. root/owner; refuses 702,spec 5.2 + 15 amend-never-widens already declared,declared-break (pre-existing)
+P1-02,Scope canonical form,scope serialised 5 fields,scope serialised 8 fields (amount_limit/unit/kind); grant act digests change,amount limit must be digest-bound (8.6),declared-break
+P1-03,P02 settlement identity,equal-amount transfer could settle a permission request (amount-only check),continuation kind must match cited kind; refuses 601,identity-mismatch family; amount equality is not identity,declared-break
+P1-04,grant minting,bounded grant-action holder could mint OPEN/unbounded grant,minted grant must nest inside covering grant; widening refuses 702,authority only narrows (5.2),bug-fix (no vector relied on widening)
+P1-05,amend standing,any amend_grant holder could amend any grant,granter/holder/owner only; stranger refuses 702,KG05 standing,bug-fix
+P1-06,batch verdicts KB01,entries judged individually (pos3 accepted),all-or-nothing: every entry refused and rolled back,batch law A8 proposal,declared-break vs per-act-only reading
+P1-07,one-place R01,resource could be placed in a second place,second place refuses 703,conservation/one-place; spec-silent A7,declared-break vs candidate silence
+P1-08,multi-root KR01,GENESIS minted one owner grant only,declared initial_grants minted at GENESIS,5.7 initial grants plural,extension (single-root logs unchanged)
+P1-09,records E01,double-record refused only via settles single-use side effect,records citation single-use 602 in kernel,link-kind semantics,bug-fix
+P1-10,under-grant H03,cited-under grant ignored; first covering grant used,specified grant must cover; wrong-scope under-grant refuses 702,cited grant spends/bypasses nothing,bug-fix

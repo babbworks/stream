@@ -1,0 +1,7 @@
+# Adoption plan Phase 1-3 run — 2026-12-18, local, no push, NO adoption claim
+Phase1 EXIT MET (residual family): purpose vector 173/173, 52/52 full, 126 tests, mutants 12/12+6/6+11/11. Caveat adapter stipulations S1-S7.
+Phase2 EXIT NOT MET: matrix 9720/9720 verdicts, omission 278 (39 divergences,17 raises), interleavings 32768, mutants 12/12. Bugs B1 authority nesting/revoke, B2 duplicate, B3 totality raises, B4 explicit-open identity, B5 may-m omission, B6 clause, B7 precedence, B8 minor.
+Phase3 EXIT NOT MET: second impl statements-only, fuzz 55000 agree 80.84% divergent 10539, census findings F1-F7.
+Spec corrections proposed: phase1/spec-amendment-proposal.md A1-A9; phase2 README fix order; phase3 README (code table, duplicate classes, boundary admission, centre vocab, self-consent/anchor/revoke/uses0, sample scope, signature census+verb table).
+Note Phase1 kernel fixes grant nesting etc in phase1/kernel copy; Phase2 tested pre-Phase1 kernel-fixed, so B1 partly addressed there — rerun Phase2 against phase1/kernel owed. Phase3 fuzzed kernel-fixed likewise.
+Rerun 2026-12-18 after B1-B4/B7 fixes in phase1/kernel: Phase2 EXIT MET (matrix 9720/9720, omission 278/278, probes 27/27, interleavings clean, mutants 12/12); Phase3 EXIT NOT MET (55k agree 79.22%, divergent 11429 all classified spec-silent/second-impl, clause-mapped agree up to 74.1%). Detail: rerun/README.md; B7 spec amendment proposal rerun/spec-amendment-b7.md. No push, no adoption.
