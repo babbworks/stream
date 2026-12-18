@@ -1,0 +1,117 @@
+from_layer,from_id,to_layer,to_id,relation,status,evidence
+workbook28,X01,pairs14+controls,0000,"op_expense / asset (exchange); U asset->op_expense, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X01-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X02,pairs14+controls,0001,"op_expense / liability (exchange); U liability->op_expense, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X02-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X03,pairs14+controls,0010,"nonop_expense / asset (exchange); U asset->nonop_expense, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X03-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X04,pairs14+controls,0011,"nonop_expense / liability (exchange); U liability->nonop_expense, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X04-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X05,pairs14+controls,0100,"op_income / asset (exchange); U op_income->asset, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X05-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X06,pairs14+controls,0101,"op_income / liability (exchange); U liability->op_income, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X06-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X07,pairs14+controls,0110,"nonop_income / asset (exchange); U nonop_income->asset, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X07-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X08,pairs14+controls,0111,"nonop_income / liability (exchange); U liability->nonop_income, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X08-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X09,pairs14+controls,1000,"asset / liability (exchange); U liability->asset, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X09-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X10,pairs14+controls,1001,"asset / equity (exchange); U equity->asset, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X10-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X11,pairs14+controls,1010,"liability / equity (exchange); U liability->equity, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X11-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X12,pairs14+controls,1011,"asset / asset (exchange); U asset->asset, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X12-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X13,pairs14+controls,1100,"liability / liability (exchange); U liability->liability, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X13-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,X14,pairs14+controls,1101,"equity / equity (exchange); U equity->equity, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,X14-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,C01,pairs14+controls,UNMAPPED,"op_income / equity (closing); U equity->op_income, D reversed",unmapped: closing has no BitLedger code,crosswalk 2026-12-09 §3
+workbook28,C01-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,C02,pairs14+controls,UNMAPPED,"nonop_income / equity (closing); U equity->nonop_income, D reversed",unmapped: closing has no BitLedger code,crosswalk 2026-12-09 §3
+workbook28,C02-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,C03,pairs14+controls,UNMAPPED,"op_expense / equity (closing); U equity->op_expense, D reversed",unmapped: closing has no BitLedger code,crosswalk 2026-12-09 §3
+workbook28,C03-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,C04,pairs14+controls,UNMAPPED,"nonop_expense / equity (closing); U equity->nonop_expense, D reversed",unmapped: closing has no BitLedger code,crosswalk 2026-12-09 §3
+workbook28,C04-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,B01,pairs14+controls,1110,"op_income / op_expense (barter-netting); U op_income->op_expense, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,B01-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,B02,pairs14+controls,1110,"op_income / nonop_expense (barter-netting); U op_income->nonop_expense, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,B02-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,B03,pairs14+controls,1110,"nonop_income / op_expense (barter-netting); U nonop_income->op_expense, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,B03-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,B04,pairs14+controls,1110,"nonop_income / nonop_expense (barter-netting); U nonop_income->nonop_expense, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,B04-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,R01,pairs14+controls,1110,"op_expense / op_expense (reclassification); U op_expense->op_expense, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,R01-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,R02,pairs14+controls,1110,"nonop_expense / nonop_expense (reclassification); U nonop_expense->nonop_expense, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,R02-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,R03,pairs14+controls,1110,"op_expense / nonop_expense (reclassification); U nonop_expense->op_expense, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,R03-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,R04,pairs14+controls,1110,"op_income / op_income (reclassification); U op_income->op_income, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,R04-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,R05,pairs14+controls,1110,"nonop_income / nonop_income (reclassification); U nonop_income->nonop_income, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,R05-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+workbook28,R06,pairs14+controls,1110,"op_income / nonop_income (reclassification); U op_income->nonop_income, D reversed",candidate,crosswalk 2026-12-09 §3
+workbook28,R06-U/D,stream-to,to s=credit-book o=debit-book k=currency m=quantity,signed-posting candidate; D reverses endpoints,"candidate, adapter not kernel",crosswalk §3; balance convention undecided
+pairs14,0000 normal,workbook56,directional phrase,Pay operating expense from bank,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0000 reversal,workbook56,opposite directional phrase,Supplier refund received,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0000 edge,stream,"named profile event, never derived",Prepaid expense reclassification,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,0001 normal,workbook56,directional phrase,Expense incurred on credit,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0001 reversal,workbook56,opposite directional phrase,Credit card charge reversed,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0001 edge,stream,"named profile event, never derived",Accrued expense adjustment,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,0010 normal,workbook56,directional phrase,Amortization or non-core expense,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0010 reversal,workbook56,opposite directional phrase,Non-op expense reversal,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0010 edge,stream,"named profile event, never derived",Asset impairment write-down,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,0011 normal,workbook56,directional phrase,Interest expense on loan,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0011 reversal,workbook56,opposite directional phrase,Interest adjustment/reversal,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0011 edge,stream,"named profile event, never derived",Penalty accrued on debt,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,0100 normal,workbook56,directional phrase,Revenue received as cash/deposit,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0100 reversal,workbook56,opposite directional phrase,Client refund issued,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0100 edge,stream,"named profile event, never derived",Barter or trade exchange,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,0101 normal,workbook56,directional phrase,"Revenue earned, not yet received",UNMAPPED/conflict: app normal vs workbook phrase,pairs.py PAIRS; crosswalk §4
+pairs14,0101 reversal,workbook56,opposite directional phrase,Accrued revenue reversed,UNMAPPED/conflict (with normal),pairs.py PAIRS; crosswalk §4
+pairs14,0101 edge,stream,"named profile event, never derived",Deferred revenue recognition,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,0110 normal,workbook56,directional phrase,One-time income received,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0110 reversal,workbook56,opposite directional phrase,One-time income reversed,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,0110 edge,stream,"named profile event, never derived",Gain on sale of asset,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,0111 normal,workbook56,directional phrase,Non-op income on credit,UNMAPPED/conflict: app normal vs workbook phrase,pairs.py PAIRS; crosswalk §4
+pairs14,0111 reversal,workbook56,opposite directional phrase,Credit income reversed,UNMAPPED/conflict (with normal),pairs.py PAIRS; crosswalk §4
+pairs14,0111 edge,stream,"named profile event, never derived",Debt forgiveness as income,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,1000 normal,workbook56,directional phrase,Asset acquired on credit (loan),candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1000 reversal,workbook56,opposite directional phrase,Loan payment from bank,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1000 edge,stream,"named profile event, never derived",Refinancing existing debt,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,1001 normal,workbook56,directional phrase,Owner invests into business,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1001 reversal,workbook56,opposite directional phrase,Owner draws from business,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1001 edge,stream,"named profile event, never derived",Dividend or distribution,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,1010 normal,workbook56,directional phrase,Equity converts to liability,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1010 reversal,workbook56,opposite directional phrase,Liability converts to equity,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1010 edge,stream,"named profile event, never derived",Shareholder loan reclassification,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,1011 normal,workbook56,directional phrase,Internal transfer between assets,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1011 reversal,workbook56,opposite directional phrase,Reverse internal transfer,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1011 edge,stream,"named profile event, never derived",Deposit to savings or investment,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,1100 normal,workbook56,directional phrase,Liability assumed/transferred in,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1100 reversal,workbook56,opposite directional phrase,Liability transferred out,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1100 edge,stream,"named profile event, never derived",Refinance one loan with another,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+pairs14,1101 normal,workbook56,directional phrase,Equity reallocated in,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1101 reversal,workbook56,opposite directional phrase,Equity reallocated out,candidate,pairs.py PAIRS; crosswalk §4
+pairs14,1101 edge,stream,"named profile event, never derived",Retained earnings closing entry,unmapped as derivation; named only,crosswalk §4: must not infer edge from account types
+controls,1110,stream,"1110 correction/netting rows B01-B04,R01-R06",correction/netting (inference suspended),candidate; two 1110 meanings (netting vs correction) need separate named operations,"crosswalk §§3,5"
+controls,1111,stream,compound entry / linked cites,compound continuation,candidate; two 1110 meanings (netting vs correction) need separate named operations,"crosswalk §§3,5"
+archetypes16,0000 Source to Sink,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,candidate,crosswalk §5
+archetypes16,0001 Parent to Child,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,partial,crosswalk §5
+archetypes16,0010 Debtor to Creditor,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,partial,crosswalk §5
+archetypes16,0011 Mutual Exchange,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,candidate,crosswalk §5
+archetypes16,0100 Loss / Dissipation,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,partial,crosswalk §5
+archetypes16,0101 Generation / Input,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,candidate,crosswalk §5
+archetypes16,0110 Reservation / Escrow,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,partial,crosswalk §5
+archetypes16,0111 Repayment / Return,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,partial,crosswalk §5
+archetypes16,1000 Transformation,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,partial,crosswalk §5
+archetypes16,1001 Distribution,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,candidate,crosswalk §5
+archetypes16,1010 Aggregation,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,candidate,crosswalk §5
+archetypes16,1011 Internal Transfer,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,candidate,crosswalk §5
+archetypes16,1100 Obligation Transfer,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,partial,crosswalk §5
+archetypes16,1101 State Commit,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,partial,crosswalk §5
+archetypes16,1110 Correction / Void,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,partial,crosswalk §5
+archetypes16,1111 Compound Continuation,stream,see crosswalk §5 construction,separate layer; no pair-code equivalence,no-direct-equivalent,crosswalk §5
