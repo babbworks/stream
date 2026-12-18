@@ -1,14 +1,20 @@
-# STREAM gen-spec-2 — draft proposal, 2026-12-17
+# STREAM gen-spec-2 — ADOPTED, 2026-12-18
 
-Status: **proposal, not adopted.** Drafted best-effort from Morgen's
-consolidation answers Q1–Q34 (2026-12-16/17), profile answers
+Status: **ADOPTED by Morgen, 2026-12-18** (frozen version; adoption
+record, evidence, and named residual waivers in the reference pack
+FREEZE.md). F1–F6 and G1–G3 owner decisions (2026-12-18) are
+applied in this text (Appendix A trace); residual waivers are named
+in FREEZE.md and waive no other gate. Drafted best-effort from
+Morgen's consolidation answers Q1–Q34 (2026-12-16/17), profile answers
 Q35–Q41 (2026-12-17), deep-analysis answers Q42–Q57 (2026-12-17),
 decisions d-094..d-113,
 gen-spec-1, v0.1d-alpha, v0.1d-beta-one, v0.1d-beta-two, Verb Table v1,
 fuse statements, Reader minimum, notification-parameters proposal, and
-lab evidence through PR #137 / draft PR #138. Adoption is gated on the
-systematic audit program AUD-01..09 or a named waiver (Q20, Q29).
-Registration, lab merges, and this draft adopt nothing by themselves.
+lab evidence through PR #137 / draft PR #138. Adoption was gated on
+the systematic audit program AUD-01..09 or a named waiver (Q20, Q29);
+the audit evidence and named residual waivers are recorded in the
+reference pack FREEZE.md. Registration and lab merges alone adopted
+nothing; Morgen's explicit adoption tap adopted this frozen text.
 
 STREAM supports acting and the unfoldment of systems for actions:
 goal/purpose-driven initiations of action sets, with varying time
@@ -57,7 +63,12 @@ as given, §0.1). The grade is part of the claim.
   (§2.3), and axis minimality is unproved.
 - **128 [FORCED given the axes].** Coordinate
   `c = 64F + 32S + 16M + 8O + 2R + D` (§2.1): 128 positions, of
-  which M=1,D=1 (32) are unreachable and 96 are live. Bit weights
+  which M=1,D=1 (32) are not initiable — continuation-only
+  positions, named and censused in Appendix B, at which no act may
+  initiate (direct enactment refuses 600 at clause 3, §1.6) — and 96
+  are initiable/live. "Continuation-only" is not a licence to enact
+  there; it records that the position exists in the geometry and
+  naming, not that it is simply absent/unreachable. Bit weights
   are CHOSEN once, then constitutional. Names are CHOSEN labels;
   coordinate is identity (§2.4).
 - **Phase [CHOSEN].** Sample/end/begin/instant as a separate 2-bit
@@ -67,7 +78,7 @@ as given, §0.1). The grade is part of the claim.
   object (`s`, `o`) and at least one of kind (`k`) or measure (`m`);
   there is no pure s/o signature. The per-position signature —
   which of k/m is required, optional, explicit-open, or typed-void —
-  is fixed by the full census (§2.7), relation by relation (§8.6).
+  is fixed by the full census (Appendix B, §2.7), relation by relation (§8.6).
 - **Kind trees [CHOSEN].** Kinds form declared trees under a
   canonical unit (§8.5): a kind refines its parent, never widens it,
   and an undeclared kind refuses. Books key on (boundary, kind)
@@ -114,6 +125,10 @@ and settling vectors. Declared-loss bridge records are the only
 restatement records required; DC1 as a general convention stays
 parked. Fixture shorthand never becomes an invented kernel verb: an
 invented kind string with no coordinate is a refusal, not a verb.
+Compilation is judged across §1.6 clauses 1, 3, 4, 7, and 8:
+clause 8 judges declared-loss completeness and promotion, not
+discovery of the coordinate, because coordinate, roles, and the
+canonical digest are outputs of compilation and cannot precede it.
 
 1.5 **Precedence (Q21).** Where texts conflict: Q1–Q57 consolidation,
 profile, and deep-analysis answers, then adopted owner decisions,
@@ -121,50 +136,119 @@ then candidate/proposal text.
 Contradictions found by census are findings, never silent preference.
 Unmarked claims are findings.
 
-1.6 **Clause precedence (Q45).** Refusal is total and ordered. Every
-act is checked against the following clauses in exactly this order;
-the first failing clause is the refusal clause, and later clauses
-are not evaluated for the verdict (a Reader may show later failures
-only as labelled non-normative diagnostics). Equivalence (§10.4)
-compares this clause, so the order is spec law, not implementation
+1.6 **Clause precedence (Q45, amended B7/F2).** Refusal is total and
+ordered. Every act is checked against the following clauses in
+exactly this order; the first failing clause is the refusal clause,
+and later clauses are not evaluated for the verdict (a Reader may
+show later failures only as labelled non-normative diagnostics).
+Equivalence (§10.4) compares verdict, refusal clause, and refusal
+code (§10.4 table), so the order is spec law, not implementation
 habit; changing it is a declared break (§15). AUD-02 pre-derives
-expected verdict and clause from this list before any model runs.
-1. Form: canonical encoding (§10.1), decode bounds, header parity.
-2. Duplicate: identical retry is idempotent, never double-produces
-   (§7.2); a distinct act reusing a spent citation refuses here.
-3. Coordinate: position in 0–127, reachable (not M=1,D=1), name
-   folds to that coordinate (§2.4), signature census row exists
-   (§2.7).
-4. Roles and typed shape: required s/o/k/m present or explicit-open
-   where the signature permits (§8.6); typed value well-formed
-   (§8.4); absence typed, never wildcard (§7.1).
-5. Stratum and derivation: F/stratum tag consistent (§6.1); F, S, O
-   derived from roles and checked (§2.5), O unresolvable refuses.
-6. Board and state: board exists at its monoid address (§2.6),
-   state admits the act, no resurrection (§4.1), profile identity
-   is the opening hash (§11.2).
-7. Phase: sample purity, end-without-begin, interval state (§6.3);
-   a sample posts nothing in any stratum.
-8. Bridge: purpose kind compiles fully or refuses (§1.4); profile
-   promotion bridge present where claimed (§11.6).
-9. Time: anchor scope and validity, horizon/review state,
-   freshness bound (§9) — checked before authority so expiry is
-   judged at the effect moment.
-10. Authority at the effect moment: grant exists, covers actor,
-    act, board, and uses; in-rule C both sides (§5.3); scope
-    explicit (§5.4); owner under grants, no bypass (§5.7);
-    outside issuance grant-scoped (§8.5).
-11. Books: conservation, canonical unit, reserve discipline,
-    placement within authority (§8.1–§8.2); closure disposition
-    complete where the act closes (§4.4).
+expected verdict, clause, and code from this list before any model
+runs. Bridge compilation (§1.4) is judged across clauses 1, 3, 4, 7,
+and 8: identity lookup is form, and each assertion the compilation
+makes is judged at its own clause.
+1. Form and bridge identity: canonical encoding (§10.1), decode
+   bounds, header parity, field types; purpose kind listed and
+   mappable (§1.4), verb present and known where the act supplies
+   it; seal reversal refuses here, 601 (d-093). Derived records
+   (pair, category) bind into the canonical form here; claims about
+   them are judged at clause 11. Compilation lookup only — no
+   phase, state, or authority is judged at this clause.
+2. Duplicate (F3): identity is the act as submitted; no check may
+   mutate the act before this clause in a way that changes its
+   digest identity. An identical retry carrying the explicit
+   idempotent-retry flag/citation is an accepted no-op: it records
+   nothing, consumes no grant use, and never double-produces
+   (§7.2). The same identical act without that flag, and a distinct
+   act reusing a spent citation, refuse here, 611. A legitimate
+   repeat of identical content must carry a distinguishing field;
+   identical content is one act.
+3. Coordinate: supplied verb folds to the bridge-compiled
+   coordinate (§2.4, Appendix B), position in 0–127, initiable
+   (not M=1,D=1 continuation-only, §0.2), signature census row
+   exists (Appendix B, §2.7); failure refuses 600.
+4. Roles, typed shape, and identity form: bridge role sources and
+   required s/o/k/m present or explicit-open where the Appendix B
+   row permits (§8.6); typed value well-formed (§8.4); absence
+   typed, never wildcard (§7.1); identity fields (holder, member,
+   boundary, owner, genealogy, offer and interval keys) are never
+   explicit-open; opening centre fields and their closed
+   vocabularies (§3.2–§3.3, §4.2), grant scope shape including
+   uses ≥ 1 at creation (§5.2, §8.6), and posting field form are
+   judged here.
+5. Stratum and F derivation: enacted-only kinds refuse in reported
+   or projected stratum (§6.1–§6.2), 701; F/stratum tag derived
+   from the coordinate and checked (d-111) in every stratum, 500
+   on mismatch. O is judged at clause 6, where its comparator
+   exists.
+6. Board, state, and O derivation: board exists at its monoid
+   address (§2.6) — for GENESIS, does not yet exist; state admits
+   the act, no resurrection (§4.1), suspended-board exempt kinds
+   named; successor and sender boards exist and admit the act;
+   close-offer liveness is board state and is judged here;
+   profile identity is the opening hash (§11.2). Then O derived
+   from roles against the board owner boundary and checked
+   (d-113), GENESIS O=⊥, unresolvable principal or mismatch
+   refuses 500 at this clause.
+7. Phase, interval, and citation: bridge phase match, sample
+   purity, end-without-begin, interval state (§6.3); citations
+   resolve, settlement and records citations are single-use and
+   kind-matched, projection citation resolves to a projection on
+   the same board (§6.2). A sample posts nothing in any stratum.
+   Record-only acts (sample phase, non-enacted generic act) that
+   pass clauses 1–7 accept here as records: clauses 8–13 are not
+   evaluated, nothing posts, no grant use is consumed (§2.2).
+   **Strict phase in every stratum (G1):** record-only form is no
+   exemption from phase law. An end-phase act with no live begin
+   for its interval key refuses here, 603, in enacted, reported,
+   and projected stratum alike; a reported or projected end is
+   not a way to record a closure that never began. A fact that
+   something ended, reported without its begin, is stated as a
+   sample or instant record (NOTE), never as end phase. Which
+   purpose kinds may take sample/record-only form beyond this
+   exit stays named open (§17); the phase law inside the exit
+   does not.
+8. Bridge effect: declared-loss bridge record present and complete
+   for the purpose kind (§1.4); profile promotion bridge present
+   where claimed (§11.6). For base kinds with a complete bridge
+   record nothing can fail at this clause; it exists so promotion
+   and future kinds refuse here rather than silently.
+9. Board time: horizon deadline and review state, anchor validity,
+   freshness bound (§9), horizon-exempt kinds named. Grant expiry
+   is not judged here; it is judged inside clause 10, because
+   expiry is a property of a covering grant.
+10. Authority at the effect moment, in this sub-order: grant held
+    by the actor on this board, ancestor grants live and still
+    nesting (§5.2); revoked and exhausted grants are final;
+    coverage — action, scope explicit (§5.4), counterparty, kind,
+    placement, amount, nesting of any grant minted, in-rule C
+    both sides (§5.3), self-consent and anchor scope (§5.4, §5.6),
+    posting boundary admitted and posting grant covering (§8.7,
+    F4), owner under grants with no bypass (§5.7), outside
+    issuance grant-scoped (§8.5); expiry last — an
+    otherwise-covering grant (own or ancestor) expired at the
+    effect moment refuses 705, and only then. Citing a grant by
+    id never changes the clause, and no handler may rewrap an
+    authority refusal into a different code.
+11. Books, category, and closure disposition: canonical unit
+    declared and matching (§8.5); category law where declared
+    (§8.8) — kind defined, axes triple legal, claimed pair or
+    category equal to the derived record, no kind redefinition,
+    refusal 712; conservation, balance, reserve discipline,
+    one-place placement; closure disposition complete where the
+    act closes (§4.4), reserves released explicitly. A kernel
+    without the category layer refuses category kinds here, after
+    authority, never before it.
 12. Profile: added refusals, parameter bounds, narrowing claims,
-    promoted fields (§11.4–§11.6), judged after base legality.
+    promoted fields (§11.4–§11.6), severance successor continuity,
+    judged after base legality.
 13. Contact: homomorphism or refusal, receiver admission under the
-    receiver's profile (§11.7).
-An act passing all thirteen is legal in both layers (§1.3) and
-commits atomically; a refused act consumes no grant uses, posts
-nothing, and changes no state (§7.3).
-
+    receiver's profile (§11.7), unit mismatch at contact (§8.5).
+An act passing all applicable clauses is legal in both layers
+(§1.3) and commits atomically; a refused act consumes no grant
+uses, posts nothing, and changes no state, including the submitted
+act's digest identity (§7.3).
 ## 2. Geometry: the 128 (Q10, Q16, Q18)
 
 2.1 Coordinate `c = 64F + 32S + 16M + 8O + 2R + D`: F frame/world,
@@ -175,6 +259,10 @@ S sign/substance, M fact/possible, O self/other, R relation
 2.2 Phase: sample 00, end 01, begin 10, instant 11. Sample is gauge
 reading, distinct in kind: it posts nothing, takes no reserve,
 settles nothing, consumes no grant use, in any stratum (Q7).
+Phase law is strict in every stratum (G1): end closes a live
+begin or refuses 603 at clause 7, including record-only
+(reported/projected/sample-adjacent) form; no stratum mints an
+interval by closing it.
 
 2.3 Axes are **stipulated**. Generator gen-2 derives 128 positions,
 768 continuations, 16 stems matching the draft table; axis minimality
@@ -185,18 +273,37 @@ evidence (AUD-07), not spec changes. Keep F and O; test S hardest.
 name ↔ one coordinate; name is never identity without coordinate.
 Names fold case-insensitively at parse, except units, whose case is
 meaning. Header alphabet case is unaffected. This closes d-039.
-c117 UNPETITION, c125 UNASSIGN stand.
+c117 UNPETITION, c125 UNASSIGN stand. The normative table is
+Appendix B (F1): generated, hash-bound, all 128 rows; a name or
+coordinate not in Appendix B refuses at clause 1/3 (§1.6).
 
 2.5 **Derivation.** F, S, O are derived from roles and checked, not
 trusted from the wire. F is stored and checked (d-111): dropping or
 deriving it would accept a src-stripped reported grant as enacted
-authority and saves no bytes. O rule (d-113): O tracks where effect
-lands; the O-relevant principal is destination for `to`, beneficiary
-`for` for a grant, named thing's owner for `is`, noted work's owner
-for NOTE, boundary/member for `in`; comparator is the owner boundary
-declared in GENESIS; GENESIS itself O=⊥; unresolvable principal
-refuses; mismatch refuses 500. The beneficiary choice is a stipulated
-semantic commitment; step-9 O doubling remains unproven.
+authority and saves no bytes. O rule (d-113, role sources pinned G2): O tracks where effect
+lands. The O-relevant principal is read from exactly one named
+role source per relation — never from the actor by default, and
+never guessed from a generic principal field:
+- `to` — the destination boundary's owner (`destination_owner`
+  role; for a posting act, the owner of the `to_boundary`);
+- `may` / grant — the beneficiary (`for` role, else the grant
+  holder named in the act);
+- `is` — the named thing's owner (`owner` role);
+- NOTE — the noted work's owner (`noted_owner` role);
+- `in` — the member being admitted/enclosed (`member` role);
+  where no member is named, the boundary's owner
+  (`boundary_owner` role). The member is first because the
+  effect lands on the member's standing; the boundary owner is
+  the fallback only when the act names no member.
+Comparator is the owner boundary declared in GENESIS; derived
+O = 0 iff the O-relevant principal is that owner boundary,
+else 1. GENESIS itself O=⊥. If the named role source is absent
+or does not resolve to a principal, O is unresolvable and the
+act refuses 500 at clause 6 (§1.6), where the board owner
+comparator exists; a declared O disagreeing with the derived O
+refuses 500 at the same clause. F derivation is clause 5. The
+beneficiary choice is a stipulated semantic commitment; step-9
+O doubling remains unproven.
 
 2.6 **Addresses and the monoid (Q10, Q43).** Addresses are computed,
 never assigned, and managed by a monoid defined here, not asserted.
@@ -225,19 +332,24 @@ selects exactly one target; otherwise fallback forms are priced, not
 assumed, and only under the population bounds of §13. Board-depth
 tax is declared per level, never hidden.
 
-2.7 **Signature census (Q54).** The spec carries a census row for
-every one of the 128 positions — unreachable positions marked
-unreachable, not omitted — stating: coordinate and name, relation,
-required/optional/explicit-open/typed-void shape of s, o, k, and m
-(§8.6), typed-value type where m is a value (§8.4), admitted phases
-and strata, authority required, and books effect (posts, reserves,
-settles, or none). A position with no census row refuses at clause 3
-(§1.6). The full census, with discriminating vectors per row, is an
-adoption gate (§16.3): no adoption claim while any row is missing,
-extrapolated from relation pattern, or unmodelled. Relation-pattern
-counts (half the reachable positions force m, a quarter post
-quantity) are evidence about the census, never a substitute for it.
-
+2.7 **Signature census (Q54, F1).** Appendix B is the normative
+census: one generated, hash-bound row for every one of the 128
+positions — M=1,D=1 rows marked continuation-only/not initiable,
+not omitted — stating coordinate, verb, F/S/M/O/R/D bits,
+reachability, required/optional shape of s, o, k, m (§8.6), and
+typed-value class (§8.4). A position with no Appendix B row, or a
+supplied verb folding to a different coordinate, refuses at
+clause 3 (§1.6). The census as applied is relation-level: shape
+is fixed by relation (in/is/may/to), and **per-verb exceptions are
+none evidenced** — no row claims a per-verb exception, and adding
+one requires a discriminating vector and a regenerated,
+re-hashed Appendix B. Admitted phases/strata, authority required,
+and books effect are stated by §2.2/§6, §5, and §8.6–§8.8
+respectively, not per row. Relation-pattern counts (half the
+initiable positions force m, a quarter post quantity) are evidence
+about the census, never a substitute for it. Discriminating
+vectors per row remain an adoption gate (§16.3); F1 puts the table
+in the spec, it does not manufacture that evidence.
 ## 3. Initiation, boards, centre (Q3, Q4)
 
 3.1 Opening moves create scaffolds. INITIATE brings a new board —
@@ -263,23 +375,59 @@ discriminating probe, pilot evidence containing such probes, or
 general promotion by owner decision. Centre evidence to date is
 synthetic/proxy; this disposition is optimal-under-uncertainty, not
 an empirical settlement, and the centre gate remains open (Q29).
+**Closed centre vocabularies (F5).** Horizon takes exactly one of
+`instant`, `bounded`, `standing-with-review`, `generational`,
+`parked` (§3.3); reason-relation takes exactly one of `serves`,
+`refines`, `replaces`, `contests`, `watches`; suspension mode
+takes exactly one of `suspend-while-consuming`,
+`suspend-while-holding` (§4.2). A value outside its closed set,
+omission, or explicit-open in place of a centre value refuses at
+clause 4 (§1.6); profiles may narrow, never extend, these sets
+(§11.4). Purpose and pace remain typed declared annotation (§3.2
+above): present, digest-bound, never silently absent, and not
+legality-bearing in the base kernel unless promoted (§11.6).
+**GENESIS / opening field list (F5).** A GENESIS (and, mutatis
+mutandis, a board opening) states explicitly: owner principal and
+owner boundary (identity fields, never explicit-open, §1.6
+clause 4); parent board citation (GENESIS: none, O=⊥, §2.5);
+profile identity hash and every profile parameter value or
+permitted explicit-open (§11.2, §11.5); centre fields — horizon,
+reason-relation, purpose, pace, suspension mode — from the closed
+vocabularies above; deadline where §3.3 requires one; placement
+of books/registers (§8.2); kind-tree roots with canonical units
+declared or cited (§8.5); and the initial grants explicitly —
+holder, scope, uses (≥ 1, §5.2), expiry — which are the whole of
+the owner's starting authority (§5.7). No field on this list is
+supplied by default; omission refuses at clause 4.
 
-3.3 Horizon is a time-shape declared at initiation: instant, bounded,
-standing-with-review, generational, parked. Horizon expiry/review is
-legality-bearing in the purpose layer and compiles through the bridge.
+3.3 **Horizon (F5).** Horizon is a time-shape declared at
+initiation, exactly one of the closed set `instant`, `bounded`,
+`standing-with-review`, `generational`, `parked`. A `bounded`
+horizon **requires a deadline**: omission or explicit-open in
+place of the deadline refuses at clause 4 (§1.6), and acts after
+the deadline refuse at clause 9 (board time), horizon-exempt
+kinds named in the bridge record. `instant` names its instant as
+its deadline; `standing-with-review` states its review point;
+`generational` and `parked` require no deadline, and a deadline
+stated for them is typed and digest-bound, never silently ignored.
+Horizon expiry/review is legality-bearing in the purpose layer and
+compiles through the bridge (§1.4).
 
 ## 4. Lifecycle (Q4)
 
-4.1 States: open, suspended, closed, exhausted. Suspension is
+4.1 States: open, suspended, closed, exhausted, severed
+(terminal; books transferred to successor, genealogy declared). Suspension is
 distinct from closure and exhaustion. **No resurrection:** exhausted
 or closed never returns; continuation is a new initiation citing the
 closed system as parent, books inherited by transfer, genealogy
 declared. Either it never died, or it is born again with parentage.
 
-4.2 Suspension mode is declared at opening and unchangeable by amend:
-suspend-while-consuming (clock/horizon keeps running; resume may
-become illegal) or suspend-while-holding (horizon pauses; parent
-bears holding cost, declared).
+4.2 **Suspension mode (F5)** is declared at opening, from the
+closed set of exactly two values, and unchangeable by amend:
+`suspend-while-consuming` (clock/horizon keeps running; resume may
+become illegal, judged at clause 9) or `suspend-while-holding`
+(horizon pauses; parent bears holding cost, declared). Any other
+value, omission, or explicit-open refuses at clause 4 (§1.6).
 
 4.3 Closure spectrum, all compiling through the bridge, same end
 phase, different authority path:
@@ -307,7 +455,10 @@ Pending items likewise settle, transfer, or become typed gaps.
 Never silent absorption. Disposition is checked before the state
 flip and commits atomically with it (§1.6); a closure with any
 undispositioned book or unreleased reserve refuses and the board
-stays open. The seven authority cases from draft PR #138 (including
+stays open. Close-offer liveness (accept/refuse without a live offer,
+duplicate live offer) is board state judged at clause 6 (§1.6);
+disposition completeness is clause 11, after authority. The seven
+authority cases from draft PR #138 (including
 acceptance without offer, grant creation by stranger) are mandatory
 settling vectors before any kernel claim.
 
@@ -319,10 +470,18 @@ Unlisted cells refuse. Expected verdict and refusal clause are
 pre-derived before any model runs (AUD-02). Authority is checked at
 the effect moment, never assumed from earlier state.
 
-5.2 Authority only narrows. Amend re-runs creation guards, never
-widens, never resurrects; validity nests inside the granter; uses
-count once per act; revoke and exhaust are final. Amend raising
-grant uses is a declared break against this law.
+5.2 **Authority only narrows (F6).** Amend re-runs creation
+guards, never widens, never resurrects; validity nests inside the
+granter; uses count once per act; revoke and exhaust are final.
+Amend raising grant uses is a declared break against this law.
+**Grant creation requires uses ≥ 1:** a grant minted with
+uses = 0 refuses at creation, clause 4 (§1.6), code 710 — it is
+not a born-exhausted grant and not a zero `may` limit (§8.6).
+**Revoke addressing:** only the granter or root may revoke a
+grant; a revoke by anyone else refuses at clause 10. Revocation
+kills the grant and every descendant grant minted under it at the
+effect moment; completed acts under any of them stand (§7.3), and
+pending consent under a revoked grant dies with it (§5.4).
 
 5.3 **In-rule C (d-110).** An `in` act requires both boundary and
 member authority. Cross-owner cases cost a second grant; that cost
@@ -335,7 +494,15 @@ value; omission or null refuses; absence is never wildcard. Legacy
 unscoped forms (A07, C02, C03) are declared breaks. Revocation kills
 pending consent; completed admissions stand. Reader distinguishes
 auto from manual provenance. Broad scope is a silent-absorption back
-door and is labelled as such.
+door and is labelled as such. **Self-consent (F6)** — pre-consent
+where consenter and beneficiary/member are the same principal — is
+allowed only scoped, on the same terms as any auto-acceptance:
+counterparty, kind, boundary, uses, and expiry stated explicitly,
+minted under a covering grant at clause 10 (§1.6), and **never
+unbounded**: at least one finite bound (uses or expiry) is
+required, so explicit-open on every dimension refuses at clause 4.
+Self-consent creates no authority the consenter did not already
+hold under grant; it is consent mechanics, not a mint.
 
 5.5 **Consent mechanics** are kernel: consent-seeking is a log act,
 pending-consent composition is first-class, partial consent is
@@ -345,10 +512,17 @@ depth, offline behaviour, channel — are profile-level, declared in
 the opening, fail-closed by default (Q13). Notification parameters
 proposal supplies candidate values, none adopted by this draft.
 
-5.6 Anchor authority: anchor grant is delegable, root is default
-holder, scoped by board/rate/max jump/validity, revocable; same
-mechanism for single authorities and shared groups; reversal by
-root/granter only; Reader marks unsupported after reversal (Q15).
+5.6 **Anchor authority (F6, Q15).** Anchor authority is
+grant-scoped like every other authority: root is the default
+holder, the anchor grant is delegable only within its scope —
+board, rate, maximum jump, validity — and revocable; delegation
+narrows, never widens (§5.2), and a delegated anchor grant nests
+inside its granter. Same mechanism for single authorities and
+shared groups. Reversal/revoke is by root or granter only (§5.2);
+descendant anchor grants die on revoke, completed acts stand, and
+the Reader marks entries after a reversed anchor unsupported (§9,
+§12). Anchor validity/freshness is board time, clause 9; the
+anchor act's own grant coverage and expiry are clause 10 (§1.6).
 
 5.7 **Owner under grants (Q47).** The owner is a principal, not a
 bypass. Every owner act cites a grant like any other act and is
@@ -390,8 +564,12 @@ a defect (AUD-05); a projected act producing enacted effect is a
 defect at clause 5.
 
 6.3 Two-axis phase: phase opens/closes separate from item state.
-Strict sample purity in any stratum; sample rows r4b/r5b and strict
-Legal() default are carried as declared breaks against v0.1c.
+Strict sample purity in any stratum; strict phase in any stratum
+(G1) — end without a live begin refuses 603 at clause 7 even in
+record-only form, and a begin/end pair is one interval in one
+stratum unless a bridge record (§1.4) states the crossing.
+Sample rows r4b/r5b and strict Legal() default are carried as
+declared breaks against v0.1c.
 
 ## 7. Absence, causality, concurrency (Q8, Q17)
 
@@ -402,8 +580,14 @@ per-counterparty, `outside:<source>`, never `outside:credit`.
 Gap objects are typed and digest-bound. Approximants are labelled.
 
 7.2 Causality is explicit citation. Co-caused acts form a co-cause
-set jointly producing one effect; identical retry is idempotent and
-must not double-produce (distinct from refusal 611 cases); rival acts
+set jointly producing one effect. **Duplicate classes (F3):**
+identity is the act as submitted (clause 2, §1.6); an identical
+retry carrying the explicit idempotent-retry flag/citation is an
+accepted no-op — records nothing, consumes no grant use, never
+double-produces — while the same identical act without the flag,
+or a distinct act reusing a spent citation, refuses 611. A
+legitimate repeat of identical content must carry a distinguishing
+field; identical content is one act. Rival acts
 claiming the same effect never silently win — no-supremum, Reader
 shows rivalry. Contact-history is a derived Reader view, not kernel.
 
@@ -417,7 +601,20 @@ undone by later revoke/expire/amend; refused acts consume no uses.
 
 8.1 Conservation is kernel. Books are keyed (boundary, kind) in
 canonical units. Reserves are declared, taken only by posting acts,
-never by samples.
+never by samples. **Self-post (G3):** a posting whose legs name
+the same (boundary, kind) on both sides is legal where authority
+and admission otherwise pass: the gross legs are recorded in the
+log and digest exactly as submitted, the net effect on that book
+is zero, and the balance is unchanged. Balance/overdraw is judged
+on the net per (boundary, kind) over the whole act, never leg by
+leg in submission order — a self-post does not refuse for
+insufficient balance merely because its debit leg is read before
+its credit leg. A self-post is not a no-op record: it consumes
+grant uses like any posting, births the book if it is the first
+committed leg naming the pair (§8.7), and the Reader marks it a
+self-post. Reclassification within one boundary is the ordinary
+use; a reserve move to the same boundary's reserve book is a
+different (boundary, kind) key and is judged on its own balance.
 
 8.2 **Placement is declared:** books and registers may live at main
 level, at an ancestor board, or at the board itself. Placement is
@@ -484,7 +681,79 @@ as zero, is distinct from omission and from explicit-open, posts
 nothing, takes no reserve, and settles nothing; where a row
 requires quantity ≥ 1, a typed zero refuses at clause 4 rather than
 posting a silent nothing. A zero limit under `may` is a real bound
-(no allowance), distinct from explicit-open (no bound stated).
+(no allowance), distinct from explicit-open (no bound stated) and
+distinct from grant uses: uses = 0 refuses at grant creation
+(§5.2, F6), while a zero `may` limit is a stated bound that
+permits nothing. Omission of `may` `m` refuses at clause 4;
+explicit-open is the only way to state no bound.
+
+8.7 **Book birth.** A book is not an entry and not an object in the
+log. Books is one map keyed (boundary, kind), derived by fold over
+`to` legs; balance is the sum of legs, never stored truth. A book
+is born at the first committed `to` leg naming its (boundary, kind)
+pair. Preconditions checked at admission in clause-precedence order
+(§1.6): kind defined by prior `is` (canonical unit §8.5, category
+axes §8.8 if declared); boundary admitted by `in`; posting grant
+(`may`) whose scope covers boundary, kind, and placement level —
+absence of scope refuses, explicit-open typed only (§5.4, §7.1).
+**Posting rule (F4), every `to` leg, not only book birth:**
+posting requires an admitted boundary **and** a covering posting
+grant; a leg naming a boundary never admitted by `in`, or with no
+grant covering boundary/kind/placement/amount, refuses at
+clause 10 (§1.6), code 702 — there is no implicit admission by
+posting and no book birth into an unadmitted boundary. The sole
+exception in form is `outside:<source>`, which is not admitted as
+a member: issuance from outside is instead grant-scoped, requiring
+the issuance grant naming source, kind, canonical unit, maximum
+amount, and expiry (§8.5), checked at the same clause. Sample-phase legs post nothing and birth nothing.
+Kind defined and boundary admitted without a posting: no book
+exists, nothing to disposition at closure (§4.4 applies to born
+books, including zero/negative balances). Replay re-proves birth
+under grants in force at that position; failure reports verdict +
+clause. Revocation kills future births and postings; born books and
+balances stand. Correction is by later entry, never edit. A profile
+may list expected (boundary, kind) pairs in the opening scaffold as
+annotation + grant scopes; the book still births only at first leg.
+Counting needs a kind and a book, never a whole board; a board is
+for purpose, horizon, carved authority, closure, or severance.
+
+8.8 **Category algebra (opt-in).** Classical accounting is kernel
+law where declared, never costume forced on non-financial boards.
+A kind may declare at definition (`is`) three axes: stock/flow;
+normal sign (debit-normal / credit-normal); claim direction —
+held by boundary / owed to outside / residual (stock), in / out
+(flow). The five categories asset, liability, equity, income,
+expense are the five legal triples, derived not stipulated; flipped
+sign with same claim is a named contra category; other triples
+refuse at definition in every profile mode. Operating/non-operating
+is profile refinement, not kernel. Where both endpoints of a
+two-leg `to` posting are categorized, pair class is computed from
+endpoints, never stored as a verb: 28 unordered workbook pairs =
+14 exchange (≥1 stock endpoint) + 4 closing (flow↔equity, codeless,
+E' = E + I − X) + 4 barter/netting (expense↔income) + 6
+reclassification (same-side flow↔flow); flow↔flow carries code
+1110, compound requires 1111 continuation. The 4-bit code assignment
+is a stipulated table; classification is the theorem. A claimed code
+disagreeing with the computed class refuses. Equation
+A = L + E + I − X is checked at seal over categorized kinds;
+uncategorized balance is reported separately, never absorbed, and
+uncategorized kinds remain legal under conservation alone (§8.1).
+Category refusals are clause 11 (§1.6), after authority, code 712.
+Profile declares category law enforced (seal refuses) / reported
+(warning) / absent (no category law); a child profile may narrow
+absent→reported→enforced, never loosen (§11.4). Sign anomaly
+(e.g. negative cash) is a named warning, not refusal. Evidence:
+category-algebra lab 12 tests, 6/6 mutants; kernel v3 wiring lab
+81 tests (59 v2 + 12 + 10), 4/4 mutants, pair computed on posting,
+authority via post grants. Named gaps, not hidden: `post_pair` bridge
+compilation (Q46) and pair-record presence in log/digest must be
+re-evidenced against the current kernel before any adoption claim
+— this text settles neither; compound
+>2 legs has no pair class; debit-positive convention assumed,
+crosswalk convention undecided; contra equation untested against a
+real chart. Factory transformation accounting (Petri/recipes) is
+profile/sector discipline, not this section.
+
 
 ## 9. Time (Q15)
 
@@ -492,7 +761,10 @@ Anchors-only clock. Wall-clock is never truth. Anchor grants are
 scoped and revocable (§5.6). Entries after a reversed anchor are
 marked unsupported at view build; kernel verdicts stand. Freshness
 requirements are profile-level, declared, fail-closed. Clock shrink
-is a named probe family (AUD-02/04), not an assumption.
+is a named probe family (AUD-02/04), not an assumption. Board
+time (horizon, anchor validity, freshness) is clause 9 (§1.6);
+grant expiry is judged inside clause 10, last, for an
+otherwise-covering grant only.
 
 ## 10. Canonical form, seals, equivalence (Q11, Q32)
 
@@ -504,7 +776,7 @@ from effect digest (stream-end-state/2); both are carried.
 incrementally, never recomputed over history. The history digest is
 a hash chain over accepted acts in fold order: H₀ is the digest of
 the canonical GENESIS act, and Hᵢ = hash(Hᵢ₋₁ ‖ canonical act i ‖
-its clause-13 acceptance), so appending an act costs one hash of
+its acceptance under §1.6), so appending an act costs one hash of
 one act — O(1) amortised per act at any history length. A seal
 (§10.2) records the current chain head, the act count, and the
 effect digest; sealing never re-hashes the sealed prefix, and seal
@@ -527,12 +799,43 @@ keep refusing 601.
 rename, board-path prefix, F-flip outside sealed segment — as proved,
 tested with denominator, or untested. Untested is never implied.
 
-10.4 **Equivalence (Q32).** Two implementations, variants, or a
-profile promotion are equivalent only on: same verdict, same refusal
-clause/code, same split history/effect digests, same declared-loss
-and gap objects, on a stated corpus and bound. Anything less is
-partial equivalence with denominator stated. Unmodelled is never
-agreement.
+10.4 **Equivalence and refusal codes (Q32, F2).** Two
+implementations, variants, or a profile promotion are equivalent
+only on: same verdict, same refusal clause, same refusal code,
+same split history/effect digests, same declared-loss and gap
+objects, on a stated corpus and bound. Anything less is partial
+equivalence with denominator stated. Unmodelled is never
+agreement. Codes do not identify clauses — several codes span
+clauses — so equivalence compares clause and code separately.
+The normative code table (codes actually in use; derived from
+the B7 amendment and this spec, with the kernel `CODES` dict
+grepped only to list codes and check for any the texts miss —
+602 is in use but absent from that dict, and no 709 is assigned):
+
+| code | clause(s) §1.6 | meaning |
+|---|---|---|
+| 500 | 5, 6 | derivation mismatch: F tag (clause 5); O mismatch/unresolvable (clause 6) |
+| 600 | 1, 3, 7 | unlisted/unmappable purpose kind or unknown verb (1); verb≠compiled coordinate, M=1,D=1 not initiable, no census row (3); bridge phase mismatch (7) |
+| 601 | 1, 7 | seal reversal / cross-frame undo (1); settlement identity already sealed/single-use breach (7) |
+| 602 | 7 | settlement/records citation already recorded or reversed |
+| 603 | 7 | end without live begin; unresolved citation |
+| 611 | 2 | duplicate: identical act without idempotent-retry flag, or spent-citation reuse (F3) |
+| 701 | 5, 7 | stratum guard: reported/projected as enacted (5); projection citation not a projection (7) |
+| 702 | 10 | authority: no live covering grant at effect moment, incl. unadmitted posting boundary / no posting grant (F4), revoke by non-granter/non-root (F6) |
+| 703 | 11 | insufficient book balance / reserve; one-place placement breach |
+| 704 | 4, 11 | absent required role / omission where explicit required, identity explicit-open, centre vocabulary/deadline form (4); closure disposition incomplete (11) |
+| 705 | 9, 10 | board time: horizon/anchor validity/freshness (9); otherwise-covering grant expired, judged last (10) |
+| 706 | 6, 11 | lifecycle state: unknown/closed/suspended board, no resurrection, offer not live (6); disposition state breach (11) |
+| 707 | 12 | profile legality: added refusal, parameter bound, narrowing/promotion claim |
+| 708 | 13 | contact: homomorphism absent/refused, receiver admission, unit mismatch |
+| 710 | 4, 11 | quantity/unit/typed-value form, incl. grant uses = 0 at creation (4); canonical unit undeclared/mismatched (11) |
+| 711 | 1 | canonical form: non-canonical encoding, decode bounds, field types |
+| 712 | 11 | category law: axes triple, claimed pair/category, seal equation (§8.8) |
+
+No other code is normative. A refusal with an unlisted code, or a
+listed code at an unlisted clause, is a finding against the
+implementation, not a new code by usage; adding a code is a
+declared break (§15).
 
 ## 11. Variant boards and profiles (Q14, Q35–Q41)
 
@@ -734,7 +1037,14 @@ approval is not adoption.
 Declared breaks are rule-level rows in a register: strict sample
 purity, r4b/r5b, in-rule C, scope explicit-open (A07/C02/C03),
 amend-never-widens, case-folding, O derivation, closure spectrum,
-placement declaration. Migration from v0.1c/alpha/beta produces a
+placement declaration; clause precedence B7/F2 (bridge phase after
+stratum/board, O at clause 6, grant expiry inside clause 10 last,
+offer liveness clause 6, disposition/category clause 11 — verdicts
+unchanged on the Phase 2 matrix corpus, refusal clause/code
+changes recorded there); duplicate classes F3 (unflagged identical
+retry refuses 611 — changes which retries refuse, separate from
+B7); posting admission F4; centre vocabularies F5; self-consent/
+anchor/revoke/uses=0 F6. Migration from v0.1c/alpha/beta produces a
 loss report naming every unmodelled shape; unmodelled ≠ agreement.
 v0.1c is evidence, not oracle: a successor diverges exactly where
 its breaks are declared, nowhere else.
@@ -770,10 +1080,18 @@ Q42–Q57: the **signature census gate** — the full 128-row census
 (§2.7) complete with discriminating vectors, no extrapolated rows —
 must pass before adoption, and the **centre gate** passes only on
 discrimination evidence (§3.2), never on pricing or synthetic
-proxies. Current standing: decisions and naming done; centre,
-signature census, Legal executable, benchmark, serialisation
-parity, Reader implementation, owner adoption open; generator
-partial.
+proxies. Current standing, after F1–F6 text application (2026-12-18):
+decisions and naming done; the signature census is now in the
+spec as Appendix B, generated and hash-bound — but it is
+relation-level, per-verb exceptions are none evidenced, and
+discriminating vectors per row are still owed, so the census
+gate is **not** passed by F1 alone. Centre vocabularies are now
+closed in text (F5), but the centre gate remains open: evidence
+is synthetic/proxy and the centre pilot with discriminating
+probes (§3.2) is still owed. Legal executable, benchmark,
+serialisation parity, Reader implementation, and owner adoption
+remain open; generator partial. F1–F6 settle spec text; they are
+not audit evidence and waive nothing.
 
 16.4 **Lanes (Q30).** Codex: PR #138 continuation — authority guards,
 scope, F1, O vectors. Claude: census, second implementation (must
@@ -784,7 +1102,17 @@ direction.
 
 ## 17. Open items, named
 
-Centre empirical settlement; notification numeric values per profile
+F1–F6 are applied in this adopted text (Appendix A) and are no
+longer open as text decisions; what remains open is evidence:
+per-verb signature exceptions (none evidenced) and discriminating
+vectors per Appendix B row; centre empirical settlement / centre
+pilot (§3.2, §16.3); sample/record-only scope per purpose kind
+beyond the clause-7 exit (§1.6; phase law inside the exit is
+settled by G1); severance disposition detail in
+the closure spectrum; category debit-positive convention, compound
+class, and mode-in-log; book-birth §8.7 / category §8.8
+adopted inserts (2026-12-18, premier notes + labs
+PR #142/#143); notification numeric values per profile
 (values remain profile-declared under §11.5, none adopted);
 axis minimality; O step-9 doubling; views-compose algebra (parked);
 C006 reconciliation; C040 (parked); DC1 (parked); Naibo Q2 statement
@@ -820,6 +1148,193 @@ gate §2.7/§16.3; Q55 outside issuance grant-scoped, canonical unit
 §8.5; Q56 closure disposition all books, reserve release §4.4; Q57
 `m` explicit-open per relation, zero typed §8.6.
 
+F1–F6 (owner decisions 2026-12-18, in this adopted text): F1 Verb Table + signature census into
+Appendix B, normative, generated and hash-bound, relation-level,
+per-verb exceptions none evidenced (§2.4, §2.7); F2 refusal-code
+table (§10.4) + amended clause order (§1.6, B7 hybrid) normative;
+F3 duplicate refuses 611, flagged idempotent retry accepted
+no-op, legitimate repeat needs a distinguishing field (§1.6
+clause 2, §7.2); F4 posting requires admitted boundary + covering
+grant, else refuse 702 at clause 10, outside issuance grant-scoped
+(§8.7); F5 closed centre vocabularies — horizon
+instant/bounded/standing-with-review/generational/parked, reason
+serves/refines/replaces/contests/watches, suspension modes —
+bounded requires deadline, GENESIS/opening field list (§3.2,
+§3.3, §4.2); F6 self-consent allowed scoped, never unbounded;
+anchor grant-scoped, root default, delegable, scoped, revocable;
+uses = 0 refuses at creation; revoke granter/root only,
+descendants die, completed acts stand (§5.2, §5.4, §5.6, §8.6).
+
+G1–G3 (owner decisions 2026-12-18, in this adopted text): G1 record-only end without begin refuses
+603, strict phase in every stratum (§1.6 clause 7, §2.2, §6.3);
+G2 O principal read from the d-113 effect-location role source
+per relation, member-first for `in`, unresolvable refuses 500
+at clause 6 (§2.5); G3 self-post net zero with gross legs
+recorded, balance judged net per (boundary, kind), Reader
+marks it (§8.1).
+
 Prior decisions carried: cards 1–16 (d-094..d-110), in-rule C,
 auto-acceptance d-112, F-bit d-111, anchor authority, d-093 seals,
 O rule d-113, Verb Table v1, check discipline, adoption gates.
+
+## Appendix B — Verb Table and signature census (F1, normative)
+
+This appendix is normative spec text, not a companion extract.
+Generation: mechanically generated 2026-12-18 from
+`signature-census-128.csv` (128 rows; cross-checked against the
+regenerated companion verb table, same 128 rows) by mapping each
+CSV row to one table row below — c, verb, F/S/M/O/R/D bits,
+reachability, s/o/k/m shape, typed-value class — with only the
+abbreviations in the legend; no row added, dropped, renamed, or
+re-shaped by hand. Canonical appendix table = the header line,
+separator line, and 128 data lines below, exactly as printed,
+joined with LF and one trailing LF. SHA-256 of that canonical
+table: `b9e71ed52288219db24d2fa651b15554eea7c8f3c7a40b138f1049dc2f4ad7b4`. Any change to any row requires regenerating the
+table and restating this hash in the same amendment; a table
+whose hash does not match this value is not Appendix B.
+
+Legend: reach `live` = initiable; `cont-only` = M=1,D=1,
+continuation-only/not initiable (§0.2) — named and censused, direct
+enactment refuses 600 at clause 3. Shapes: `req` required, `opt`
+optional, `opt/open` optional-or-explicit-open, `lim/open`
+optional-limit-or-explicit-open, `req-typed` required typed value,
+`req-qty` required quantity. Typed classes: `IN-OPT` =
+text|digest|enum|ordinal|void|quantity if present; `IS-TYPED` =
+text|digest|enum|ordinal|void, explicit-open refuses, void is the
+shape; `MAY-LIM` = ordinal|quantity|void limit if present;
+`TO-QTY` = quantity integer ≥ 1, or typed quantity including typed
+zero, explicit-open refuses (§8.6); `to` rows additionally carry
+declared s/o book-endpoint categories, pair code computed, claimed
+code must match (§8.8). Census is relation-level; per-verb
+exceptions: none evidenced (§2.7).
+
+| c | verb | F S M O R D | reach | s | o | k | m | typed |
+|---|---|---|---|---|---|---|---|---|
+| 0 | OPEN | 0 0 0 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 1 | SEAL | 0 0 0 0 in 1 | live | req | req | opt | opt/open | IN-OPT |
+| 2 | CREATE | 0 0 0 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 3 | SUPERSEDE | 0 0 0 0 is 1 | live | req | req | opt | req-typed | IS-TYPED |
+| 4 | AUTHORISE | 0 0 0 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 5 | SURRENDER | 0 0 0 0 may 1 | live | req | req | req | lim/open | MAY-LIM |
+| 6 | ACCEPT | 0 0 0 0 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 7 | SPEND | 0 0 0 0 to 1 | live | req | req | req | req-qty | TO-QTY |
+| 8 | ADMIT | 0 0 0 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 9 | RELEASE | 0 0 0 1 in 1 | live | req | req | opt | opt/open | IN-OPT |
+| 10 | ATTEST | 0 0 0 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 11 | DISPUTE | 0 0 0 1 is 1 | live | req | req | opt | req-typed | IS-TYPED |
+| 12 | GRANT | 0 0 0 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 13 | REVOKE | 0 0 0 1 may 1 | live | req | req | req | lim/open | MAY-LIM |
+| 14 | CREDIT | 0 0 0 1 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 15 | DISBURSE | 0 0 0 1 to 1 | live | req | req | req | req-qty | TO-QTY |
+| 16 | NEST | 0 0 1 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 17 | UNNEST | 0 0 1 0 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 18 | DECLARE | 0 0 1 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 19 | RETRACT | 0 0 1 0 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 20 | REQUEST | 0 0 1 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 21 | EXPIRE | 0 0 1 0 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 22 | RESERVE | 0 0 1 0 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 23 | BUDGET | 0 0 1 0 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 24 | INVITE | 0 0 1 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 25 | SPLIT | 0 0 1 1 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 26 | ALLEGE | 0 0 1 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 27 | DISAVOW | 0 0 1 1 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 28 | DELEGATE | 0 0 1 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 29 | RECALL | 0 0 1 1 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 30 | PLEDGE | 0 0 1 1 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 31 | ALLOT | 0 0 1 1 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 32 | RESUME | 0 1 0 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 33 | SUSPEND | 0 1 0 0 in 1 | live | req | req | opt | opt/open | IN-OPT |
+| 34 | CONFIGURE | 0 1 0 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 35 | UNSET | 0 1 0 0 is 1 | live | req | req | opt | req-typed | IS-TYPED |
+| 36 | REINSTATE | 0 1 0 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 37 | LOCK | 0 1 0 0 may 1 | live | req | req | req | lim/open | MAY-LIM |
+| 38 | CHARGE | 0 1 0 0 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 39 | DISCHARGE | 0 1 0 0 to 1 | live | req | req | req | req-qty | TO-QTY |
+| 40 | INTAKE | 0 1 0 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 41 | RETURN | 0 1 0 1 in 1 | live | req | req | opt | opt/open | IN-OPT |
+| 42 | GRADE | 0 1 0 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 43 | DEGRADE | 0 1 0 1 is 1 | live | req | req | opt | req-typed | IS-TYPED |
+| 44 | LICENCE | 0 1 0 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 45 | FORBID | 0 1 0 1 may 1 | live | req | req | req | lim/open | MAY-LIM |
+| 46 | DRAW | 0 1 0 1 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 47 | TAP | 0 1 0 1 to 1 | live | req | req | req | req-qty | TO-QTY |
+| 48 | REHEARSE | 0 1 1 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 49 | MOTHBALL | 0 1 1 0 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 50 | AUTOMATE | 0 1 1 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 51 | DEPRECATE | 0 1 1 0 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 52 | APPLY | 0 1 1 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 53 | LAPSE | 0 1 1 0 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 54 | ORDER | 0 1 1 0 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 55 | PROJECT | 0 1 1 0 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 56 | TRIAL | 0 1 1 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 57 | RECLAIM | 0 1 1 1 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 58 | SPECIFY | 0 1 1 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 59 | WAIVE | 0 1 1 1 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 60 | OFFER | 0 1 1 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 61 | WARN | 0 1 1 1 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 62 | TENDER | 0 1 1 1 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 63 | BILL | 0 1 1 1 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 64 | CAPTURE | 1 0 0 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 65 | DISCARD | 1 0 0 0 in 1 | live | req | req | opt | opt/open | IN-OPT |
+| 66 | JOURNAL | 1 0 0 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 67 | STRIKE | 1 0 0 0 is 1 | live | req | req | opt | req-typed | IS-TYPED |
+| 68 | SHARE | 1 0 0 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 69 | RESTRICT | 1 0 0 0 may 1 | live | req | req | req | lim/open | MAY-LIM |
+| 70 | LEARN | 1 0 0 0 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 71 | GIVE | 1 0 0 0 to 1 | live | req | req | req | req-qty | TO-QTY |
+| 72 | JOIN | 1 0 0 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 73 | LEAVE | 1 0 0 1 in 1 | live | req | req | opt | opt/open | IN-OPT |
+| 74 | NOTE | 1 0 0 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 75 | WITHDRAW | 1 0 0 1 is 1 | live | req | req | opt | req-typed | IS-TYPED |
+| 76 | ALLOW | 1 0 0 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 77 | BAR | 1 0 0 1 may 1 | live | req | req | req | lim/open | MAY-LIM |
+| 78 | RECEIVE | 1 0 0 1 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 79 | SEND | 1 0 0 1 to 1 | live | req | req | req | req-qty | TO-QTY |
+| 80 | STAGE | 1 0 1 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 81 | PACK | 1 0 1 0 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 82 | ESTIMATE | 1 0 1 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 83 | QUESTION | 1 0 1 0 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 84 | ASK | 1 0 1 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 85 | VOID | 1 0 1 0 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 86 | EARMARK | 1 0 1 0 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 87 | SAVE | 1 0 1 0 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 88 | SCHEDULE | 1 0 1 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 89 | CANCEL | 1 0 1 1 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 90 | RECOMMEND | 1 0 1 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 91 | RESCHEDULE | 1 0 1 1 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 92 | DEPUTISE | 1 0 1 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 93 | DEFER | 1 0 1 1 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 94 | QUERY | 1 0 1 1 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 95 | REMIND | 1 0 1 1 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 96 | ACT | 1 1 0 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 97 | PAUSE | 1 1 0 0 in 1 | live | req | req | opt | opt/open | IN-OPT |
+| 98 | START | 1 1 0 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 99 | FINISH | 1 1 0 0 is 1 | live | req | req | opt | req-typed | IS-TYPED |
+| 100 | UNLOCK | 1 1 0 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 101 | TRIP | 1 1 0 0 may 1 | live | req | req | req | lim/open | MAY-LIM |
+| 102 | LOAD | 1 1 0 0 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 103 | EXPENSE | 1 1 0 0 to 1 | live | req | req | req | req-qty | TO-QTY |
+| 104 | ATTEND | 1 1 0 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 105 | DEPART | 1 1 0 1 in 1 | live | req | req | opt | opt/open | IN-OPT |
+| 106 | INSPECT | 1 1 0 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 107 | REJECT | 1 1 0 1 is 1 | live | req | req | opt | req-typed | IS-TYPED |
+| 108 | CLEAR | 1 1 0 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 109 | DENY | 1 1 0 1 may 1 | live | req | req | req | lim/open | MAY-LIM |
+| 110 | DELIVER | 1 1 0 1 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 111 | PAY | 1 1 0 1 to 1 | live | req | req | req | req-qty | TO-QTY |
+| 112 | TRY | 1 1 1 0 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 113 | PARK | 1 1 1 0 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 114 | AIM | 1 1 1 0 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 115 | CONDEMN | 1 1 1 0 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 116 | PETITION | 1 1 1 0 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 117 | UNPETITION | 1 1 1 0 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 118 | FETCH | 1 1 1 0 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 119 | FORECAST | 1 1 1 0 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
+| 120 | BOOK | 1 1 1 1 in 0 | live | req | req | opt | opt/open | IN-OPT |
+| 121 | RELINQUISH | 1 1 1 1 in 1 | cont-only | req | req | opt | opt/open | IN-OPT |
+| 122 | AGREE | 1 1 1 1 is 0 | live | req | req | opt | req-typed | IS-TYPED |
+| 123 | COMPLETE | 1 1 1 1 is 1 | cont-only | req | req | opt | req-typed | IS-TYPED |
+| 124 | ASSIGN | 1 1 1 1 may 0 | live | req | req | req | lim/open | MAY-LIM |
+| 125 | UNASSIGN | 1 1 1 1 may 1 | cont-only | req | req | req | lim/open | MAY-LIM |
+| 126 | INVOICE | 1 1 1 1 to 0 | live | req | req | req | req-qty | TO-QTY |
+| 127 | QUOTE | 1 1 1 1 to 1 | cont-only | req | req | req | req-qty | TO-QTY |
