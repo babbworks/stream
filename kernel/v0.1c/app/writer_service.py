@@ -9,7 +9,12 @@ docs/WRITER-PROCESS-BOUNDARY.md):
   http        this file with --port: POST /api/writer/<op>, token auth
 
 Auth: STREAM_WRITER_TOKEN (falls back to STREAM_READER_TOKEN) bearer/
-X-Stream-Token header, checked before census. Bonjour signed claims
+X-Stream-Token header, checked before census (401
+missing-or-invalid-stream-token). The token names no viewer:
+receipt lookup for private material additionally requires an
+authenticated board-owner viewer_envelope in the body (see
+viewer_auth); public/internal receipts keep token-only behaviour.
+Bonjour signed claims
 verify inside writer_boundary.validate_envelope against
 STREAM_BONJOUR_TRUSTED_KEYS — the verification point does not move
 with deployment mode. No token configured in http mode = refuse to
@@ -28,6 +33,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import gen2_adapter  # noqa: E402
 import namefold  # noqa: E402
+import viewer_auth  # noqa: E402
 import writer_boundary  # noqa: E402
 
 OPS = ("preview", "confirm", "submit", "submit-batch", "receipt",
@@ -76,8 +82,16 @@ def dispatch(writer: writer_boundary.Writer, path: str, body: dict) -> dict:
                    "unknown" if "unknown" in statuses else "refused")
         return {"status": overall, "receipts": receipts}
     if op == "receipt":
-        return {"receipt": writer.receipt(body["board"],
-                                          body["request_key"])}
+        receipt = writer.receipt(body["board"], body["request_key"])
+        is_private, owner = viewer_auth.receipt_private_owner(
+            writer, body["board"], receipt)
+        if is_private:
+            viewer_auth.authorize_private(
+                writer, body, {owner}, "receipt",
+                {"board": namefold.fold_name(body["board"], "board"),
+                 "request_key": namefold.fold_request_key(
+                     body["request_key"])})
+        return {"receipt": receipt}
     if op in ("status", "verify"):
         board = writer.board(body.get("board", "babb-work"))
         result = board.verify()
@@ -95,6 +109,8 @@ def serve_stdio(writer) -> int:
         try:
             req = json.loads(line)
             out = dispatch(writer, req["path"], req.get("body") or {})
+        except viewer_auth.ViewerRefusal as exc:
+            out = {**exc.body(), "status_code": exc.status}
         except writer_boundary.EnvelopeError as exc:
             out = {"error": str(exc), "census": True}
         except Exception as exc:  # outcome uncertain, never fake success
@@ -114,11 +130,15 @@ def serve_http(writer, port: int, token: str) -> int:
                      or self.headers.get("Authorization", "")
                      .removeprefix("Bearer "))
             if not hmac.compare_digest(given, token):
-                return self._send(401, {"error": "unauthorized"})
+                return self._send(401, {
+                    "error": "unauthenticated",
+                    "reason": "missing-or-invalid-stream-token"})
             try:
                 body = json.loads(self.rfile.read(
                     int(self.headers.get("Content-Length", 0))) or b"{}")
                 return self._send(200, dispatch(writer, self.path, body))
+            except viewer_auth.ViewerRefusal as exc:
+                return self._send(exc.status, exc.body())
             except writer_boundary.EnvelopeError as exc:
                 return self._send(400, {"error": str(exc), "census": True})
             except Exception as exc:
