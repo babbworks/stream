@@ -1,0 +1,36 @@
+{
+ "exhaustive": {
+  "label": "all length-5 over {P post-delegatee,R revoke-parent,A anchor+6,S suspend,U resume,O close_offer,F close_force,V sever} = 8^5",
+  "sequences": 32768,
+  "steps": 163840,
+  "checks": {
+   "accepted_posts": 6717,
+   "refused_steps": 86427
+  },
+  "violation_step_counts": {},
+  "violation_sequence_counts": {},
+  "violation_examples": {}
+ },
+ "seeded": {
+  "label": "seeded length-12 x2000, seed 20261218, same alphabet",
+  "sequences": 2000,
+  "steps": 24000,
+  "checks": {
+   "refused_steps": 18188,
+   "accepted_posts": 388
+  },
+  "violation_step_counts": {},
+  "violation_sequence_counts": {},
+  "violation_examples": {}
+ },
+ "invariants": [
+  "refused mutates nothing (full snapshot)",
+  "post only under live child grant + open + in-horizon",
+  "post only while parent grant live (s5.2 nested validity)",
+  "closed/severed terminal, accept nothing",
+  "uses never negative/increasing",
+  "conservation plant+peer sum zero per kind",
+  "no live offer on closed/severed",
+  "severed board retains no books"
+ ]
+}

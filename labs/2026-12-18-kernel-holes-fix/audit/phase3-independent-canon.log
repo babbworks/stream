@@ -1,0 +1,16 @@
+{
+ "mode": "independent-entry fresh common prefix (genesis+define_kind coin+seed post 20 outside:bank->alice)",
+ "seed": 20261219,
+ "entries": 55000,
+ "verdict_agree": 55000,
+ "verdict_agree_pct": 100.0,
+ "both_refused": 51639,
+ "both_refused_clause_mapped_agree": 43911,
+ "verdict_pairs": {
+  "(False, False)": 51639,
+  "(True, True)": 3361
+ },
+ "divergent_total": 0,
+ "secondary_emitted": 1992,
+ "divergences": []
+}

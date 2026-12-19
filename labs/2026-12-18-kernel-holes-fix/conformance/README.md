@@ -1,0 +1,3 @@
+# Conformance jump-off
+Existing vectors/tests only. Ported vectors predate F4 admitted-boundary (46 declared-break divergences, see ../audit/rerun-G1G3-README.md). New Assembly vectors: one positive + one refusal per operation, cite coordinate/phase/roles/grant, ADMIT facts included, expected verdict+clause.
+Amendment 2026-12-18 (secondary-reachable, spec §2.8, declared-breaks SEC-01): `secondary32-vectors.jsonl` 96 rows (32 × direct 600 / cite-live accept / reuse) executed by `tests/test_secondary_vectors.py`. Holes fix 2026-12-18 (HOLE-01..06): secondary matrix 768 cells in audit, attack+legal tests in `tests/test_holes_fix.py`; record-only clause-7 exit, data.action never authority, coordinate O checked where principal resolves.

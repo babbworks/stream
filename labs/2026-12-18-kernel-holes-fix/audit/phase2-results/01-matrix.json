@@ -1,0 +1,30 @@
+{
+ "cells": 9720,
+ "dimensions": {
+  "acts": 27,
+  "actors": 6,
+  "states": 5,
+  "strata": 3,
+  "phases": 4
+ },
+ "accepted": 164,
+ "refused": 9556,
+ "raised": 0,
+ "verdict_code_matches": 9720,
+ "verdict_mismatches": 0,
+ "code_only_mismatches": 0,
+ "mismatches": [],
+ "refusal_codes": {
+  "706": 1896,
+  "701": 6240,
+  "600": 1026,
+  "705": 155,
+  "702": 89,
+  "603": 24,
+  "500": 120,
+  "712": 6
+ },
+ "precedence_divergent_cells": 0,
+ "precedence_families": {},
+ "scope_note": "plain Kernel (post_pair/define_kind refuse 712 named, authority not checked first); fresh deepcopy of a per-state base per cell; prerequisites pre-set (live offer, victim grant, reserve book, live interval k1, peer board); clock=10 in all states so expired-actor grant (expiry5) is expired everywhere; expired state = bounded deadline7 passed"
+}
