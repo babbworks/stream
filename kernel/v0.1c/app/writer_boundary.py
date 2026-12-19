@@ -38,6 +38,7 @@ import hashlib
 import json
 import os
 import pathlib
+import tempfile
 import threading
 import time
 from dataclasses import dataclass, field
@@ -139,26 +140,71 @@ def validate_envelope(env: dict, trusted_identity_keys: dict | None = None,
 
 
 class CasStore:
-    """Content-addressed material store; exact original bytes preserved."""
+    """Content-addressed material store; exact original bytes preserved.
+
+    Log is authority for existence/provenance/digest; CAS is authority
+    only for bytes matching that digest. Digest knowledge grants no
+    access. Writes are temp-file, fsync, rename, fsync-dir; reads
+    verify before returning bytes. States are substantiated only:
+    present-verified, missing, corrupt."""
 
     def __init__(self, root: pathlib.Path):
         self.root = root
         root.mkdir(parents=True, exist_ok=True)
 
+    def _path(self, digest: str) -> pathlib.Path:
+        if not (isinstance(digest, str) and digest.startswith("sha256:")
+                and len(digest) == 71
+                and all(c in "0123456789abcdef" for c in digest[7:])):
+            raise EnvelopeError("material digest must be sha256:<64 hex>")
+        return self.root / digest[7:]
+
     def put(self, data: bytes) -> str:
         digest = tagged_digest(data)
-        path = self.root / digest[7:]
-        if not path.exists():
-            tmp = path.with_suffix(".tmp")
-            tmp.write_bytes(data)
-            os.replace(tmp, path)
+        path = self._path(digest)
+        if self.status(digest) == "present-verified":
+            return digest
+        fd, tmp_name = tempfile.mkstemp(dir=self.root, prefix=".tmp-")
+        try:
+            with os.fdopen(fd, "wb") as f:
+                f.write(data)
+                f.flush()
+                os.fsync(f.fileno())
+            os.chmod(tmp_name, 0o600)
+            os.replace(tmp_name, path)
+            dir_fd = os.open(self.root, os.O_DIRECTORY)
+            try:
+                os.fsync(dir_fd)
+            finally:
+                os.close(dir_fd)
+        finally:
+            if os.path.exists(tmp_name):
+                os.unlink(tmp_name)
         return digest
 
+    def status(self, digest: str) -> str:
+        path = self._path(digest)
+        if not path.exists():
+            return "missing"
+        return ("present-verified"
+                if tagged_digest(path.read_bytes()) == digest
+                else "corrupt")
+
     def get(self, digest: str) -> bytes:
-        return (self.root / digest[7:]).read_bytes()
+        state = self.status(digest)
+        if state != "present-verified":
+            raise EnvelopeError(f"material {state}: {digest}")
+        return self._path(digest).read_bytes()
 
     def has(self, digest: str) -> bool:
-        return (self.root / digest[7:]).exists()
+        return self.status(digest) == "present-verified"
+
+    def orphans(self, referenced: set) -> list:
+        """CAS objects no log record references: refusal leftovers,
+        GC-able, never silently deleted here."""
+        return sorted("sha256:" + p.name for p in self.root.iterdir()
+                      if p.is_file() and len(p.name) == 64
+                      and "sha256:" + p.name not in referenced)
 
 
 class BoardLog:
@@ -329,7 +375,7 @@ class Writer:
             for ref in env.get("material") or []:
                 if not self.cas.has(ref["digest"]):
                     return self._refuse(board, env, None,
-                                        "material digest not in CAS",
+                                        f"material {self.cas.status(ref['digest'])} in CAS",
                                         authentication)
             verdict = self.judge({**env["act"], "actor": env["principal"], "board": env["board"]}, [{**r["envelope"]["act"],
                                                "actor": r["envelope"]["principal"],

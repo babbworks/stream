@@ -2,7 +2,8 @@
 
 One short question is one capture act in the board log: JOURNAL c66
 when the principal owns the board, NOTE c74 otherwise, reported
-stratum, exact text inline under the provisional 1,024-byte rule.
+stratum, exact text inline under the provisional 1,024-byte rule; longer
+text goes to CAS first and the capture act references its digest.
 QUESTION c83 is secondary-only and never captures. Topic, service
 and sensitivity are later facet-assertion acts citing the capture
 by its canonical digest; the capture act never changes. Partial
@@ -100,10 +101,13 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
             sensitivity="private", request_key=None, identity=None):
     if not isinstance(text, str) or not text.strip():
         raise QuestionsError("question text must be non-empty")
-    if len(text.encode()) > MAX_INLINE_BYTES:
-        raise QuestionsError(
-            "question text exceeds 1024-byte inline rule; "
-            "exact original belongs in CAS (not yet wired)")
+    raw = text.encode()
+    material = None
+    if len(raw) > MAX_INLINE_BYTES:
+        digest = writer.cas.put(raw)  # exact bytes before the act
+        material = {"digest": digest,
+                    "media_type": "text/plain;charset=utf-8",
+                    "bytes": len(raw)}
     if topic not in TOPICS:
         raise QuestionsError(f"undeclared topic {topic!r}")
     if sensitivity not in SENSITIVITIES:
@@ -117,16 +121,20 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
     coordinate = 66 if principal == owner else 74  # JOURNAL / NOTE
     act = {"kind": "act", "c": coordinate, "phase": "instant",
            "stratum": "reported", "s": principal, "o": board,
-           "m": {"type": "text", "value": text},
+           "m": {"type": "text",
+                 "value": material["digest"] if material else text},
            "src": "questions-capture",
            "data": {"kernel": {},
                     "bridge": {"question": {
-                        "text": text, "topic": topic,
+                        "text": None if material else text,
+                        "material": material, "topic": topic,
                         "service": "questions",
                         "sensitivity": sensitivity}},
                     "provenance": {"source": "questions"}}}
     env = _envelope(board, principal, recorder, operator_stance,
                     request_key, BRIDGE_ID, facets, act, identity)
+    if material:
+        env["material"] = [material]
     receipt = writer.submit(env)
     result = {"status": receipt["status"], "board": board,
               "request_key": request_key, "capture": receipt,
@@ -163,7 +171,12 @@ def _fold(writer, board):
             questions[rec.get("act_digest")] = {
                 "digest": rec.get("act_digest"),
                 "position": rec.get("position"), "board": board,
-                "text": q.get("text"), "topic": q.get("topic"),
+                "text": q.get("text"),
+                "material": q.get("material"),
+                "material_state": (
+                    writer.cas.status(q["material"]["digest"])
+                    if q.get("material") else "inline"),
+                "topic": q.get("topic"),
                 "service": q.get("service", "questions"),
                 "sensitivity": q.get("sensitivity", "private"),
                 "principal": env.get("principal"),
@@ -198,6 +211,12 @@ def list_questions(writer, board="babb-work", topic=None,
 def read_question(writer, board, digest):
     for q in _fold(writer, board):
         if q["digest"] == digest:
+            if q.get("material"):
+                if q["material_state"] == "present-verified":
+                    q = {**q, "text": writer.cas.get(
+                        q["material"]["digest"]).decode()}
+                else:
+                    q = {**q, "text": None}
             return q
     return None
 
@@ -215,4 +234,7 @@ def writer_status(writer, board="babb-work"):
             "refusals": len(log.refusals()), "verify": log.verify(),
             "authentication": auth,
             "declared_kinds": sorted(_declared_kinds(writer, board)),
+            "cas_orphans": writer.cas.orphans({
+                ref["digest"] for rec in records
+                for ref in rec["envelope"].get("material") or []}),
             "questions": len(_fold(writer, board))}

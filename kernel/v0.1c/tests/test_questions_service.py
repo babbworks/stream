@@ -57,11 +57,36 @@ class QuestionsService(unittest.TestCase):
                          again["capture"]["position"])
         self.assertEqual(qs.list_questions(self.writer)["count"], 1)
         with self.assertRaises(qs.QuestionsError):
-            qs.capture(self.writer, text="x" * 2000)
-        with self.assertRaises(qs.QuestionsError):
             qs.capture(self.writer, text="Bad topic?", topic="nope")
         with self.assertRaises(qs.QuestionsError):
             qs.capture(self.writer, text="  ")
+
+    def test_long_question_cas_exact_original(self):
+        text = "Why? " * 600  # 3000 bytes, over inline rule
+        result = qs.capture(self.writer, text=text, request_key="q-long")
+        self.assertEqual(result["status"], "accepted", result)
+        q = result["question"]
+        self.assertEqual(q["text"], text)
+        self.assertEqual(q["material_state"], "present-verified")
+        self.assertEqual(q["material"]["bytes"], len(text.encode()))
+        listed = qs.list_questions(self.writer)["questions"][0]
+        self.assertIsNone(listed["text"])  # list does not inline CAS text
+        digest = q["material"]["digest"]
+        path = self.writer.cas.root / digest[7:]
+        original = path.read_bytes()
+        path.write_bytes(b"corrupt")
+        read = qs.read_question(self.writer, "babb-work", q["digest"])
+        self.assertEqual(read["material_state"], "corrupt")
+        self.assertIsNone(read["text"])
+        path.unlink()
+        read = qs.read_question(self.writer, "babb-work", q["digest"])
+        self.assertEqual(read["material_state"], "missing")
+        self.writer.cas.put(original)
+        read = qs.read_question(self.writer, "babb-work", q["digest"])
+        self.assertEqual(read["text"], text)
+        orphan = self.writer.cas.put(b"refusal leftover")
+        self.assertEqual(qs.writer_status(self.writer)["cas_orphans"],
+                         [orphan])
 
     def test_reader_views_wired(self):
         html = (APP / "index.html").read_text()

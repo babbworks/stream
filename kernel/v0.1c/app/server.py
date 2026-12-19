@@ -186,7 +186,7 @@ def handler(app):
                 return self.send_data(403, {"error": "forbidden"})
             try:
                 size = int(self.headers.get("Content-Length", "0"))
-                if size < 0 or size > 65536:
+                if size < 0 or size > 1114112:  # room for CAS-bound long questions
                     raise ValueError("request too large")
                 body = json.loads(self.rfile.read(size))
                 if not isinstance(body, dict):
