@@ -21,6 +21,15 @@ travels in
 the frame as "envelope" without duplicating the act, bound to act
 identity by envelope_digest over context+act_digest. Assemble
 history_digest has no Reader home and is recomputed by replay.
+
+Case folding (§2.4): canonical act bytes are already folded by
+whoever canonicalised them and are NEVER refolded here — refolding
+would change act identity. Envelope context travels exact and its
+digest binds the exact context; name identity folds on the Writer
+side (board directory, receipt index) when the record is read.
+An exporting side that canonicalised mixed-case names produced a
+different act; that is the declared-break boundary, not something
+import can repair.
 """
 from __future__ import annotations
 

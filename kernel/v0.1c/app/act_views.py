@@ -31,6 +31,8 @@ def effective_sensitivity(item, owner):
     cannot lower it. A lowering counts only when the board owner or the capturing
     principal made it AND it was verified."""
     level = item.get("captured_sensitivity") or item.get("sensitivity") or "private"
+    if level not in RANK:
+        level = "private"
     for a in (item.get("facet_history") or {}).get("sensitivity", []):
         v = a.get("value")
         if v not in RANK:
@@ -42,18 +44,10 @@ def effective_sensitivity(item, owner):
 
 
 def reveal_decision(item, owner):
-    """Private text is revealed only for a verified entry by the board owner.
-
-    This judges the entry's author, not the viewer: the app has one loopback session
-    and no per-viewer identity yet. Viewer authentication is an open owner decision."""
+    """Fail closed until the viewer, not merely the act author, is authenticated."""
     if effective_sensitivity(item, owner) != "private":
         return {"allowed": True, "reason": "not private"}
-    status = (item.get("authentication") or {}).get("status")
-    if status != "verified":
-        return {"allowed": False, "reason": f"authentication is {status}; only verified entries reveal"}
-    if item.get("principal") != owner:
-        return {"allowed": False, "reason": "only the board owner may reveal private text"}
-    return {"allowed": True, "reason": "verified owner"}
+    return {"allowed": False, "reason": "private reveal unavailable: viewer authentication is not implemented"}
 
 
 def redact_private(item, owner=None):

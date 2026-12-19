@@ -10,7 +10,7 @@ come from one source. Markers record standing for later reference —
 Concepts remain canonical in `concept-register.csv`, findings in
 `design/registers/findings.csv`, fuse decisions in `fuse-tracking.csv`.
 
-356 statements: 16 adopted, 111 adopted-in-part, 101 candidate, 47 not-adopted, 44 parked, 37 rejected.
+356 statements: 17 adopted, 110 adopted-in-part, 101 candidate, 47 not-adopted, 44 parked, 37 rejected.
 
 Hierarchy: `primary` quintessential law, `secondary` supporting rule,
 `tertiary` detail/variant. Type: `mechanics` how it operates,
@@ -57,12 +57,12 @@ could remove the need for a new element.
     - Earlier principle: Child board / scaffold recursion. Adjustment: Compose board paths instead of widening the 128 field. Cost: path bytes on cross-board citation; local acts inherit path.
     - Test/falsifier: Deep board act addressed without new coordinate bits
     - History: 2026-12-12 backfill
-- **Names do not decide identity, and names are not case-sensitive.** `[adopted-in-part; primary; mechanics]` (STMT-006)
-  - Formal: `fold(name) at parse; identity by birth/path`
-  - Source: owner case decision 2026-12-03; gen-spec-1 §1 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §1
-  - Earlier principle: Case sensitivity is a trap for names. Adjustment: Fold names at parse; header alphabet case unaffected. Cost: parse-time fold; 0/act after.
-  - Test/falsifier: book:Ops and book:ops resolve to one name; header symbols unchanged
-  - History: 2026-12-12 backfill; mechanism open until freeze
+- **Names do not decide identity, and names are not case-sensitive: folding is part of canonicalisation, before digest, under a closed lowercase ASCII grammar; units stay exact.** `[adopted; primary; mechanics]` (STMT-006)
+  - Formal: `fold A-Z(name) in canonicalisation; core [a-z][a-z0-9]*([-_][a-z0-9]+)* 1-32, composition outside:/path-id/request-key<=64, exact units/header/digests/generated/OPEN-typed; case twins one act (611/no-op); outside-grammar refuses 711 clause 1`
+  - Source: owner case decision 2026-12-03; Q16 2026-12-16; d-131 mechanism cards 2026-12-19; gen-spec-1 §1 (owner decisions + adopted spec §2.4 amendment 2026-12-19; marker records standing); spec: gen-spec-2 §2.4; §10.1; §15 CASE-01; joins: FND-175
+  - Earlier principle: Case sensitivity is a trap for names. Adjustment: Fold before canonicalisation/digest; units exception by field position (kind name unit folds, unit value exact); header alphabet exact; human names in display annotation. Cost: parse-time fold; declared break for mixed-case logs; 0/act after.
+  - Test/falsifier: book:Ops and book:ops one book; case-twin resubmission 611 unflagged / no-op flagged; KG vs declared kg still mismatches; seed:item, * grant action, non-ASCII name refuse 711; header symbols unchanged
+  - History: 2026-12-12 backfill; mechanism open until freeze (superseded); Q16 fold-at-parse-except-units 2026-12-16; d-131 cards 2026-12-19 fold-before-digest + closed ASCII + two-tier grammar + full surfaces; staged local batch 2026-12-19, push watching
 - **Recursion is a least fixed point over an ordered space of strategies; a seed generating its own tables is the same shape, readiness still open.** `[parked; tertiary; mechanics]` (STMT-223)
   - Formal: `mu x. t = least fixed point; Ready(B,K,L,contracts)=?`
   - Source: winskel §1,§2 C12 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C048

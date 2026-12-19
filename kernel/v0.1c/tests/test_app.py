@@ -329,7 +329,7 @@ class ReaderApp(unittest.TestCase):
         self.assertEqual(self.request("POST", "/api/inspect", {"name": "preview", "label_pack": "{}"})[0], 400)
 
     def test_requests_need_token_and_valid_origin(self):
-        self.assertEqual(self.request("GET", "/api/start", token=False)[0], 403)
+        self.assertEqual(self.request("GET", "/api/start", token=False)[0], 401)
         self.assertEqual(self.request("POST", "/api/create", {}, extra={"Origin": "http://evil.example"})[0], 403)
         self.assertEqual(self.request("GET", "/", extra={"Host": "evil.example"})[0], 403)
 

@@ -15,7 +15,7 @@ def genesis():
     k = Kernel()
     d = {"horizon": "standing-with-review", "reason_relation": "serves",
          "purpose": "p", "pace": "slow", "suspension_mode": "holding",
-         "owner": "root", "horizon_deadline": OPEN, "units": {"work":"text","credit":"unit","material":"kg","delivery":"unit","post":"text","x":"unit","cash":"usd","hours":"h","unit":"unit","thing":"unit","seed:item":"item","parcel":"unit"}, 
+         "owner": "root", "horizon_deadline": OPEN, "units": {"work":"text","credit":"unit","material":"kg","delivery":"unit","post":"text","x":"unit","cash":"usd","hours":"h","unit":"unit","thing":"unit","seed-item":"item","parcel":"unit"}, 
          "owner_grant": {"actions": {OPEN},
                          "scope": Scope(OPEN, OPEN, "plant", OPEN, OPEN),
                          "placement": OPEN}}
@@ -125,7 +125,7 @@ class BornEmpty(unittest.TestCase):
                       "data": {"owner": "alice", "horizon": "standing-with-review",
                                "reason": "serves", "purpose": "p", "pace": "slow",
                                "suspension_mode": "holding",
-                               "grants": [{"holder": "alice", "actions": ["*"],
+                               "grants": [{"holder": "alice", "actions": ["explicit_open"],
                                            "scope": "explicit_open",
                                            "granter": "alice"}]}})
         self.assertTrue(v[0], v)

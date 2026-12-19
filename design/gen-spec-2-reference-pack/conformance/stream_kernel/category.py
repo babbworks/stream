@@ -5,8 +5,28 @@ claim held/owed/residual (stock) or in/out (flow). Five categories
 derived; contra triples named; other triples illegal.
 Operating/non-operating is profile refinement, not kernel axis.
 """
+import copy
+import re
 from dataclasses import dataclass, field
 from enum import Enum
+
+# Case-folding law (2026-12-19): kind/boundary names fold A-Z and
+# must match the closed core grammar; unit strings stay exact.
+_CORE_RE=re.compile(r"^[a-z][a-z0-9]*([-_][a-z0-9]+)*$")
+def _fold_name(value,form="core"):
+    if not isinstance(value,str):
+        raise Refusal("category/name-form",repr(value))
+    folded=value.translate(str.maketrans(
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz"))
+    if folded=="open":
+        raise Refusal("category/name-form",repr(value))
+    if form=="boundary" and folded.startswith("outside:"):
+        rest=folded[len("outside:"):]
+        if len(rest)<=32 and _CORE_RE.match(rest): return folded
+        raise Refusal("category/name-form",repr(value))
+    if len(folded)>32 or not _CORE_RE.match(folded):
+        raise Refusal("category/name-form",repr(value))
+    return folded
 
 class Refusal(Exception):
     def __init__(self, clause, msg=""):
@@ -96,9 +116,12 @@ class Ledger:
         self.mode=mode; self.kinds={}; self.books={}; self.warnings=[]
     def define(self,kind):
         if kind.axes is not None: category_of(kind.axes)  # illegal refuses always
+        kind=copy.deepcopy(kind); kind.name=_fold_name(kind.name)
         self.kinds[kind.name]=kind
     def post(self,boundary,legs):
         """legs: list (kind, signed_qty debit+) must sum zero per unit."""
+        boundary=_fold_name(boundary,"boundary")
+        legs=[(_fold_name(name),q) for name,q in legs]
         by_unit={}
         for name,q in legs:
             if name not in self.kinds: raise Refusal("book/unknown-kind",name)
@@ -128,6 +151,7 @@ class Ledger:
                 if self.mode=="enforced": self.warnings.append(msg)  # named, not refused: overdraft real
                 elif self.mode=="reported": self.warnings.append(msg)
     def equation(self,boundary):
+        boundary=_fold_name(boundary,"boundary")
         """A = L+E+I-X over categorized kinds; returns (lhs,rhs,uncategorized)."""
         tot={"asset":0,"liability":0,"equity":0,"income":0,"expense":0}
         uncat=0
@@ -141,6 +165,7 @@ class Ledger:
         lhs=tot["asset"]; rhs=tot["liability"]+tot["equity"]+tot["income"]-tot["expense"]
         return lhs,rhs,uncat
     def seal(self,boundary):
+        boundary=_fold_name(boundary,"boundary")
         lhs,rhs,uncat=self.equation(boundary)
         ok=(lhs==rhs)
         if not ok and self.mode=="enforced":
@@ -149,6 +174,8 @@ class Ledger:
             self.warnings.append(f"equation A={lhs} rhs={rhs}")
         return ok,uncat
     def close_flows(self,boundary,equity_kind):
+        boundary=_fold_name(boundary,"boundary")
+        equity_kind=_fold_name(equity_kind)
         """Flow balances disposition into equity; returns closing legs posted."""
         legs=[]
         for (b,name),bal in list(self.books.items()):

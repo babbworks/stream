@@ -23,6 +23,203 @@ STRATA={'enacted','reported','projected'}
 CODE={2:611,5:500,6:706,9:705,10:702,11:703,12:712}
 # Appendix B (F1) verb->(c,F,M,R,D), generated from amended spec text only
 VERBS={'OPEN': [0, 0, 0, 'in', 0], 'SEAL': [1, 0, 0, 'in', 1], 'CREATE': [2, 0, 0, 'is', 0], 'SUPERSEDE': [3, 0, 0, 'is', 1], 'AUTHORISE': [4, 0, 0, 'may', 0], 'SURRENDER': [5, 0, 0, 'may', 1], 'ACCEPT': [6, 0, 0, 'to', 0], 'SPEND': [7, 0, 0, 'to', 1], 'ADMIT': [8, 0, 0, 'in', 0], 'RELEASE': [9, 0, 0, 'in', 1], 'ATTEST': [10, 0, 0, 'is', 0], 'DISPUTE': [11, 0, 0, 'is', 1], 'GRANT': [12, 0, 0, 'may', 0], 'REVOKE': [13, 0, 0, 'may', 1], 'CREDIT': [14, 0, 0, 'to', 0], 'DISBURSE': [15, 0, 0, 'to', 1], 'NEST': [16, 0, 1, 'in', 0], 'UNNEST': [17, 0, 1, 'in', 1], 'DECLARE': [18, 0, 1, 'is', 0], 'RETRACT': [19, 0, 1, 'is', 1], 'REQUEST': [20, 0, 1, 'may', 0], 'EXPIRE': [21, 0, 1, 'may', 1], 'RESERVE': [22, 0, 1, 'to', 0], 'BUDGET': [23, 0, 1, 'to', 1], 'INVITE': [24, 0, 1, 'in', 0], 'SPLIT': [25, 0, 1, 'in', 1], 'ALLEGE': [26, 0, 1, 'is', 0], 'DISAVOW': [27, 0, 1, 'is', 1], 'DELEGATE': [28, 0, 1, 'may', 0], 'RECALL': [29, 0, 1, 'may', 1], 'PLEDGE': [30, 0, 1, 'to', 0], 'ALLOT': [31, 0, 1, 'to', 1], 'RESUME': [32, 0, 0, 'in', 0], 'SUSPEND': [33, 0, 0, 'in', 1], 'CONFIGURE': [34, 0, 0, 'is', 0], 'UNSET': [35, 0, 0, 'is', 1], 'REINSTATE': [36, 0, 0, 'may', 0], 'LOCK': [37, 0, 0, 'may', 1], 'CHARGE': [38, 0, 0, 'to', 0], 'DISCHARGE': [39, 0, 0, 'to', 1], 'INTAKE': [40, 0, 0, 'in', 0], 'RETURN': [41, 0, 0, 'in', 1], 'GRADE': [42, 0, 0, 'is', 0], 'DEGRADE': [43, 0, 0, 'is', 1], 'LICENCE': [44, 0, 0, 'may', 0], 'FORBID': [45, 0, 0, 'may', 1], 'DRAW': [46, 0, 0, 'to', 0], 'TAP': [47, 0, 0, 'to', 1], 'REHEARSE': [48, 0, 1, 'in', 0], 'MOTHBALL': [49, 0, 1, 'in', 1], 'AUTOMATE': [50, 0, 1, 'is', 0], 'DEPRECATE': [51, 0, 1, 'is', 1], 'APPLY': [52, 0, 1, 'may', 0], 'LAPSE': [53, 0, 1, 'may', 1], 'ORDER': [54, 0, 1, 'to', 0], 'PROJECT': [55, 0, 1, 'to', 1], 'TRIAL': [56, 0, 1, 'in', 0], 'RECLAIM': [57, 0, 1, 'in', 1], 'SPECIFY': [58, 0, 1, 'is', 0], 'WAIVE': [59, 0, 1, 'is', 1], 'OFFER': [60, 0, 1, 'may', 0], 'WARN': [61, 0, 1, 'may', 1], 'TENDER': [62, 0, 1, 'to', 0], 'BILL': [63, 0, 1, 'to', 1], 'CAPTURE': [64, 1, 0, 'in', 0], 'DISCARD': [65, 1, 0, 'in', 1], 'JOURNAL': [66, 1, 0, 'is', 0], 'STRIKE': [67, 1, 0, 'is', 1], 'SHARE': [68, 1, 0, 'may', 0], 'RESTRICT': [69, 1, 0, 'may', 1], 'LEARN': [70, 1, 0, 'to', 0], 'GIVE': [71, 1, 0, 'to', 1], 'JOIN': [72, 1, 0, 'in', 0], 'LEAVE': [73, 1, 0, 'in', 1], 'NOTE': [74, 1, 0, 'is', 0], 'WITHDRAW': [75, 1, 0, 'is', 1], 'ALLOW': [76, 1, 0, 'may', 0], 'BAR': [77, 1, 0, 'may', 1], 'RECEIVE': [78, 1, 0, 'to', 0], 'SEND': [79, 1, 0, 'to', 1], 'STAGE': [80, 1, 1, 'in', 0], 'PACK': [81, 1, 1, 'in', 1], 'ESTIMATE': [82, 1, 1, 'is', 0], 'QUESTION': [83, 1, 1, 'is', 1], 'ASK': [84, 1, 1, 'may', 0], 'VOID': [85, 1, 1, 'may', 1], 'EARMARK': [86, 1, 1, 'to', 0], 'SAVE': [87, 1, 1, 'to', 1], 'SCHEDULE': [88, 1, 1, 'in', 0], 'CANCEL': [89, 1, 1, 'in', 1], 'RECOMMEND': [90, 1, 1, 'is', 0], 'RESCHEDULE': [91, 1, 1, 'is', 1], 'DEPUTISE': [92, 1, 1, 'may', 0], 'DEFER': [93, 1, 1, 'may', 1], 'QUERY': [94, 1, 1, 'to', 0], 'REMIND': [95, 1, 1, 'to', 1], 'ACT': [96, 1, 0, 'in', 0], 'PAUSE': [97, 1, 0, 'in', 1], 'START': [98, 1, 0, 'is', 0], 'FINISH': [99, 1, 0, 'is', 1], 'UNLOCK': [100, 1, 0, 'may', 0], 'TRIP': [101, 1, 0, 'may', 1], 'LOAD': [102, 1, 0, 'to', 0], 'EXPENSE': [103, 1, 0, 'to', 1], 'ATTEND': [104, 1, 0, 'in', 0], 'DEPART': [105, 1, 0, 'in', 1], 'INSPECT': [106, 1, 0, 'is', 0], 'REJECT': [107, 1, 0, 'is', 1], 'CLEAR': [108, 1, 0, 'may', 0], 'DENY': [109, 1, 0, 'may', 1], 'DELIVER': [110, 1, 0, 'to', 0], 'PAY': [111, 1, 0, 'to', 1], 'TRY': [112, 1, 1, 'in', 0], 'PARK': [113, 1, 1, 'in', 1], 'AIM': [114, 1, 1, 'is', 0], 'CONDEMN': [115, 1, 1, 'is', 1], 'PETITION': [116, 1, 1, 'may', 0], 'UNPETITION': [117, 1, 1, 'may', 1], 'FETCH': [118, 1, 1, 'to', 0], 'FORECAST': [119, 1, 1, 'to', 1], 'BOOK': [120, 1, 1, 'in', 0], 'RELINQUISH': [121, 1, 1, 'in', 1], 'AGREE': [122, 1, 1, 'is', 0], 'COMPLETE': [123, 1, 1, 'is', 1], 'ASSIGN': [124, 1, 1, 'may', 0], 'UNASSIGN': [125, 1, 1, 'may', 1], 'INVOICE': [126, 1, 1, 'to', 0], 'QUOTE': [127, 1, 1, 'to', 1]}
+
+# Case-folding law (owner cards, 2026-12-19; issue #185): names fold
+# A-Z before canonicalisation/digest (case twins same act, 611 /
+# flagged-retry no-op; declared break mixed-case logs); closed
+# lowercase ASCII core [a-z][a-z0-9]*([-_][a-z0-9]+)* 1-32, colon/
+# slash composition only (outside:<name>, path-ids); non-ASCII /
+# outside-grammar / reserved "open" / wildcard "*" grant action
+# refuse 711 canonical form clause 1. Units, cites/digests, grant
+# ids and text exact. This kernel's typed-open spelling is
+# "explicit_open" (scope/actions), replacing the old "*" wildcard.
+_CORE_RE=re.compile(r"^[a-z][a-z0-9]*([-_][a-z0-9]+)*$")
+_VER_RE=re.compile(r"^v?[0-9]+$")
+def _fa(v):
+    return v.translate(str.maketrans(
+        "ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")) \
+        if isinstance(v,str) else v
+class _NameRefusal(Exception): pass
+def _fold_name(v,form="core"):
+    if not isinstance(v,str) or not v:
+        raise _NameRefusal(f"name outside grammar: {v!r}")
+    f=_fa(v)
+    if f=="open" and form in ("core","boundary"):
+        raise _NameRefusal(f"name outside grammar: {v!r}")
+    if form=="vocab": return f
+    if form=="boundary" and f.startswith("outside:"):
+        rest=f[8:]
+        if len(rest)<=32 and _CORE_RE.match(rest): return f
+        raise _NameRefusal(f"boundary outside grammar: {v!r}")
+    if form=="path":
+        parts=f.split("/")
+        if len(f)<=64 and parts and all(
+                len(x)<=32 and (_CORE_RE.match(x) or _VER_RE.match(x))
+                for x in parts): return f
+        raise _NameRefusal(f"path-id outside grammar: {v!r}")
+    if len(f)>32 or not _CORE_RE.match(f):
+        raise _NameRefusal(f"name outside grammar: {v!r}")
+    return f
+def _fv(v,form="core",validate=True):
+    if not isinstance(v,str) or not v: return v
+    if not validate: return v if v=="OPEN" else _fa(v)
+    return _fold_name(v,form)
+def _fold_actions2(actions,validate=True):
+    if isinstance(actions,(list,tuple,set,frozenset)):
+        out=[a if a=="explicit_open" or _fa(a)=="explicit_open"
+             and isinstance(a,str) else _fv(a,"core",validate)
+             for a in actions]
+        # normalise the typed-open spelling itself
+        out=["explicit_open" if isinstance(a,str)
+             and _fa(a)=="explicit_open" else a for a in out]
+        return type(actions)(out)
+    return actions
+def _fold_scope2(sc,validate=True):
+    if isinstance(sc,str): return _fv(sc,"vocab",validate)
+    if isinstance(sc,dict):
+        sc=dict(sc)
+        for f,form in (("counterparty","boundary"),("kind","core"),
+                       ("boundary","boundary"),("amount_kind","core")):
+            if f in sc: sc[f]=_fv(sc[f],form,validate)
+        if isinstance(sc.get("kinds"),(list,tuple,set)):
+            sc["kinds"]=type(sc["kinds"])(
+                _fv(x,"core",validate) for x in sc["kinds"])
+        if isinstance(sc.get("boundaries"),(list,tuple,set)):
+            sc["boundaries"]=type(sc["boundaries"])(
+                _fv(x,"boundary",validate) for x in sc["boundaries"])
+        # amount_unit exact: units exception
+    return sc
+def _fold_grant2(g,validate=True):
+    if isinstance(g,dict):
+        g=dict(g)
+        for f in ("holder","granter","board"):
+            if f in g: g[f]=_fv(g[f],"core",validate)
+        if "actions" in g: g["actions"]=_fold_actions2(g["actions"],validate)
+        if "scope" in g: g["scope"]=_fold_scope2(g["scope"],validate)
+    return g
+def _fold_profile2(pr,validate=True):
+    if isinstance(pr,dict):
+        pr=dict(pr)
+        if "name" in pr: pr["name"]=_fv(pr["name"],"path",validate)
+        if "author" in pr: pr["author"]=_fv(pr["author"],"core",validate)
+        if isinstance(pr.get("schema"),dict):
+            schema={}
+            for k,spec in pr["schema"].items():
+                fk=_fv(k,"core",validate)
+                if validate and fk in schema:
+                    raise _NameRefusal(f"duplicate schema name after fold: {k!r}")
+                if isinstance(spec,dict) and "type" in spec:
+                    spec=dict(spec); spec["type"]=_fv(spec["type"],"vocab",validate)
+                schema[fk]=spec
+            pr["schema"]=schema
+        if "added_refusals" in pr:
+            pr["added_refusals"]=type(pr["added_refusals"])(
+                _fv(x,"core",validate) for x in pr["added_refusals"])
+        if isinstance(pr.get("promotions"),(list,tuple)):
+            promos=[]
+            for promo in pr["promotions"]:
+                if isinstance(promo,dict) and "field" in promo:
+                    promo=dict(promo)
+                    promo["field"]=_fv(promo["field"],"core",validate)
+                promos.append(promo)
+            pr["promotions"]=type(pr["promotions"])(promos)
+    return pr
+_DATA_CORE2=frozenset({"holder","member","owner","granter","kind","name",
+    "action","key","item","offer_id","parent","successor","sender_board",
+    "new_board","amount_kind","category","pace","facet","topic",
+    "sensitivity","sector","profile_name","src","destination_owner",
+    "to_owner","noted_owner","beneficiary","for","boundary_owner"})
+_DATA_BOUNDARY2=frozenset({"boundary","from_boundary","to_boundary",
+    "counterparty"})
+_DATA_VOCAB2=frozenset({"horizon","reason","reason_relation",
+    "suspension_mode","mode"})
+def _fold_data2(data,validate=True):
+    if not isinstance(data,dict): return data
+    data=dict(data)
+    for f in list(data):
+        v=data[f]
+        if f in _DATA_CORE2: data[f]=_fv(v,"core",validate)
+        elif f in _DATA_BOUNDARY2: data[f]=_fv(v,"boundary",validate)
+        elif f in _DATA_VOCAB2: data[f]=_fv(v,"vocab",validate)
+        elif f=="service": data[f]=_fv(v,"path",validate)
+        elif f=="verb" and isinstance(v,str): data[f]=_fa(v).upper()
+        elif f=="actions": data[f]=_fold_actions2(v,validate)
+        elif f=="scope": data[f]=_fold_scope2(v,validate)
+        elif f=="grants" and isinstance(v,(list,tuple)):
+            data[f]=[_fold_grant2(g,validate) for g in v]
+        elif f=="profile": data[f]=_fold_profile2(v,validate)
+        elif f in ("units","params") and isinstance(v,dict):
+            out={}
+            for k,val in v.items():
+                fk=_fv(k,"core",validate)
+                if validate and fk in out:
+                    raise _NameRefusal(f"duplicate name after fold: {k!r}")
+                out[fk]=val  # unit values / param values exact
+            data[f]=out
+        elif f=="placement":
+            if isinstance(v,dict):
+                data[f]={_fv(k,"core",validate):_fv(val,"vocab",validate)
+                         for k,val in v.items()}
+            elif isinstance(v,(list,tuple,set,frozenset)):
+                data[f]=type(v)(_fv(x,"vocab",validate) for x in v)
+        elif f=="genealogy":
+            if isinstance(v,str): data[f]=_fv(v,"core",validate)
+            elif isinstance(v,(list,tuple)):
+                data[f]=type(v)(_fv(x,"core",validate) for x in v)
+        elif f=="legs" and isinstance(v,(list,tuple)):
+            legs=[]
+            for leg in v:
+                if isinstance(leg,dict):
+                    leg=dict(leg)
+                    if "boundary" in leg:
+                        leg["boundary"]=_fv(leg["boundary"],"boundary",validate)
+                    if "kind" in leg: leg["kind"]=_fv(leg["kind"],"core",validate)
+                    # leg unit exact
+                elif isinstance(leg,(list,tuple)) and leg:
+                    leg=[_fv(leg[0],"core",validate)]+list(leg[1:])
+                legs.append(leg)
+            data[f]=legs
+        elif f=="disposition" and isinstance(v,(list,tuple)):
+            disp=[]
+            for x in v:
+                if isinstance(x,dict):
+                    x=dict(x)
+                    if "boundary" in x:
+                        b=x["boundary"]; reserve=isinstance(b,str) and _fa(b).endswith(":reserve")
+                        if reserve: b=b[:-len(":reserve")]
+                        x["boundary"]=_fv(b,"boundary",validate)+(":reserve" if reserve else "")
+                    if "kind" in x: x["kind"]=_fv(x["kind"],"core",validate)
+                    if "mode" in x: x["mode"]=_fv(x["mode"],"vocab",validate)
+                    if "to" in x: x["to"]=_fv(x["to"],"boundary",validate)
+                disp.append(x)
+            data[f]=disp
+        elif f=="axes" and isinstance(v,dict):
+            data[f]={k:_fv(val,"vocab",validate)
+                     if k in ("persistence","sign","claim") else val
+                     for k,val in v.items()}
+        elif f=="facets" and isinstance(v,dict):
+            data[f]={_fv(k,"core",validate):_fv(val,"core",validate)
+                     for k,val in v.items()}
+    return data
+def _fold_act2(act,validate=True):
+    act=copy.deepcopy(act)
+    for f in ("kind","actor","board","k","destination_owner","for",
+              "owner","member","boundary_owner","noted_owner",
+              "beneficiary","to_owner"):
+        if f in act: act[f]=_fv(act[f],"core",validate)
+    for f in ("s","o"):
+        # Digest subject (facet-assertion) is exact tier, not a name.
+        if f in act and not (isinstance(act[f],str) and re.fullmatch(r"(sha256:)?[0-9a-f]{64}",act[f])):
+            act[f]=_fv(act[f],"boundary",validate)
+    for f in ("phase","stratum"):
+        if f in act: act[f]=_fv(act[f],"vocab",validate)
+    if isinstance(act.get("m"),dict) and "type" in act["m"]:
+        act["m"]=dict(act["m"])
+        act["m"]["type"]=_fv(act["m"]["type"],"vocab",validate)
+    if "data" in act: act["data"]=_fold_data2(act["data"],validate)
+    # cite / coord / declared_o exact ids and coordinates
+    return act
+
 def canon(x): return json.dumps(x,sort_keys=True,separators=(',',':'),default=str)
 def H(x): return hashlib.sha256(canon(x).encode()).hexdigest()
 def narrower_than(child,parent):
@@ -30,19 +227,19 @@ def narrower_than(child,parent):
     keys, type/unit same, open_ok only if parent, parent bounds never
     omitted/widened, added refusals superset, promotions retained."""
     if parent.get('hash') not in child.get('parents',()): return False
-    if not set(parent.get('added_refusals',()))<=set(child.get('added_refusals',())): return False
-    cs,ps=child.get('schema',{}),parent.get('schema',{})
+    if not {_fa(x) for x in parent.get('added_refusals',())}<={_fa(x) for x in child.get('added_refusals',())}: return False
+    cs={_fa(k):v for k,v in child.get('schema',{}).items()}; ps={_fa(k):v for k,v in parent.get('schema',{}).items()}
     if set(cs)!=set(ps): return False
     for name,p in ps.items():
         c=cs[name]
-        if c.get('type','int')!=p.get('type','int') or c.get('unit')!=p.get('unit'): return False
+        if _fa(c.get('type','int'))!=_fa(p.get('type','int')) or c.get('unit')!=p.get('unit'): return False
         if c.get('open_ok') and not p.get('open_ok'): return False
         if 'min' in p and ('min' not in c or c['min']<p['min']): return False
         if 'max' in p and ('max' not in c or c['max']>p['max']): return False
         for k in set(p)|set(c):
             if k not in ('type','unit','open_ok','min','max') and c.get(k)!=p.get(k): return False
     for pp in parent.get('promotions',()):
-        m=[cp for cp in child.get('promotions',()) if cp.get('field')==pp.get('field')]
+        m=[cp for cp in child.get('promotions',()) if _fa(cp.get('field'))==_fa(pp.get('field'))]
         if not m: return False
         pb,cb=pp.get('bound'),m[0].get('bound')
         if isinstance(pb,(int,float)) and not isinstance(pb,bool):
@@ -62,7 +259,7 @@ def narrower_than(child,parent):
 _CANON_APPEND2=frozenset({'history-all','bookkeys','member'})
 def _ctx2(history):
     boards={}; grants=[]
-    for a in history:
+    for a in [_fold_act2(x,validate=False) for x in history]:
         d=a.get('data') or {}; k=a.get('kind'); b=a.get('board','root')
         if k in ('genesis','initiate'):
             boards[b]=d.get('expires_tick')
@@ -73,6 +270,7 @@ def _ctx2(history):
     return boards,grants
 def act_footprint2(act,ctx=None):
     boards,grants=ctx if ctx else ({},[])
+    act=_fold_act2(act,validate=False)
     R=set(); W=set(); k=act.get('kind'); actor=act.get('actor'); b=act.get('board','root')
     d=act.get('data') or {}; phase=act.get('phase','instant'); stratum=act.get('stratum','enacted')
     dig=hashlib.sha256(canon(act).encode()).hexdigest()
@@ -101,7 +299,7 @@ def act_footprint2(act,ctx=None):
     if record_only: return R,W
     if k!='genesis':
         R.add(('registry',b,actor))
-        mine=[g for g in grants if g[0]==actor and g[1] in (b,'*')]
+        mine=[g for g in grants if g[0]==actor and g[1]==b]
         if boards.get(b,'unknown')=='unknown' or boards.get(b) is not None or any(g[3] is not None for g in mine) or not mine:
             R.add(('clock',))
         if not mine or any(g[2] is not None for g in mine):
@@ -208,8 +406,8 @@ class K:
     def grant_ok(self,actor,action,board,kind=None,boundary=None):
         for g in self.grants:
             if g['revoked'] or g['holder']!=actor: continue
-            if action not in g['actions'] and '*' not in g['actions']: continue
-            if g['board'] not in (board,'*'): continue
+            if action not in g['actions'] and 'explicit_open' not in g['actions']: continue
+            if g['board']!=board: continue
             if kind is not None and g['kinds'] is not None and kind not in g['kinds']: continue
             if boundary is not None and g['boundaries'] is not None and boundary not in g['boundaries']: continue
             if g['uses_left'] is not None and g['uses_left']<=0: continue
@@ -221,6 +419,10 @@ class K:
     def apply(self,act):
         if not isinstance(act,dict) or 'kind' not in act or 'actor' not in act:
             return self.ref(1,'form: kind/actor required')
+        try:
+            act=_fold_act2(act,validate=True)
+        except _NameRefusal as e:
+            return self.ref(1,f'canonical form: name grammar (case-folding law): {e}',711)
         kind,actor,board=act['kind'],act['actor'],act.get('board','root')
         phase,stratum=act.get('phase','instant'),act.get('stratum','enacted')
         data=act.get('data') or {}
@@ -313,7 +515,7 @@ class K:
             self.boundaries.add(self.owner); self.boundaries.add('root')
             _u=data.get('units') or {}
             for _kn in (_u.keys() if isinstance(_u,dict) else _u): self.declared_kinds.add(('root',_kn))
-            for g in data.get('grants',[{'holder':self.owner,'actions':['*'],'scope':'explicit_open'}]):
+            for g in data.get('grants',[{'holder':self.owner,'actions':['explicit_open'],'scope':'explicit_open'}]):
                 self._add_grant(g,'root')
             if cite: self.cites[cite]=canon({k:v for k,v in act.items() if k!='idempotent_retry'})
             return self.ok(act)
@@ -432,7 +634,7 @@ class K:
                     if not g: return self.ref(10,'authority: no post grant covering leg (702)')
                     if leg['boundary'].startswith('outside:'):
                         if not self.grant_ok(actor,'issue',board,leg['kind'],leg['boundary']):
-                            # issue may be same grant if actions include issue; '*' covers
+                            # issue may be same grant if actions include issue; explicit_open covers
                             return self.ref(10,'outside issuance grant-scoped (8.5)')
             elif kind=='admit':
                 # in-rule C: both boundary and member authority
@@ -449,22 +651,22 @@ class K:
                 if actor!=self.owner and not any(gg.get('granter')==actor for gg in targets):
                     return self.ref(10,'revoke granter/root only F6',702)
                 g=self.grant_ok(actor,'revoke',board) or self.grant_ok(actor,'grant',board)
-                if actor==self.owner and not g: g=self.grant_ok(actor,'*',board)
+                if actor==self.owner and not g: g=self.grant_ok(actor,'explicit_open',board)
                 if not g: return self.ref(10,'revoke grant required',702)
             elif kind=='tick':
-                g=self.grant_ok(actor,'anchor',board) or self.grant_ok(actor,'tick',board) or self.grant_ok(actor,'*',board)
+                g=self.grant_ok(actor,'anchor',board) or self.grant_ok(actor,'tick',board) or self.grant_ok(actor,'explicit_open',board)
                 if not g: return self.ref(10,'anchor grant-scoped F6',702)
             elif kind=='consent':
-                g=self.grant_ok(actor,'consent',board) or self.grant_ok(actor,'admit',board) or self.grant_ok(actor,'*',board)
+                g=self.grant_ok(actor,'consent',board) or self.grant_ok(actor,'admit',board) or self.grant_ok(actor,'explicit_open',board)
                 if not g: return self.ref(10,'self-consent minted under covering grant F6',702)
             elif kind=='act':
                 verb=(data.get('verb') or '').lower()
                 secondary=coord is not None and ((coord>>4)&1)==1 and (coord&1)==1
                 # data.action never authority; secondary verb/OPEN only,
-                # generic verb or bridge 'act' or OPEN('*')
-                g=self.grant_ok(actor,verb,board) or self.grant_ok(actor,'*',board)
+                # generic verb or bridge 'act' or explicit_open
+                g=self.grant_ok(actor,verb,board) or self.grant_ok(actor,'explicit_open',board)
                 if not g and not secondary: g=self.grant_ok(actor,'act',board)
-                if not g: return self.ref(10,f'authority: no {verb}/OPEN grant (702, data.action never authority)')
+                if not g: return self.ref(10,f'authority: no {verb}/explicit_open grant (702, data.action never authority)')
                 if any(k in data for k in ('claimed_pair','pair','category')) and secondary:
                     return self.ref(11,'secondary derives no pair/category, claimed refuses',712)
             else:
@@ -472,12 +674,12 @@ class K:
                 if not g: return self.ref(10,f'authority: no {action} grant (702, owner no bypass)')
                 _sc=data.get('scope') if isinstance(data.get('scope'),dict) else {}
                 _bottom=not (data.get('actions') or []) or _sc.get('uses')==0 or data.get('uses')==0
-                if kind=='grant' and '*' not in g['actions'] and not _bottom:  # born-empty bottom narrows inside every parent
+                if kind=='grant' and 'explicit_open' not in g['actions'] and not _bottom:  # born-empty bottom narrows inside every parent
                     # 5.2 nesting, boundary pinned to board (2026-12-18):
                     # new actions/kinds subset of covering grant; boundary
                     # not compared; no syntactic join of grants.
                     na=set(data.get('actions') or [])
-                    if '*' in na or not na<=set(g['actions']): return self.ref(10,'authority only narrows: minted actions widen covering grant')
+                    if 'explicit_open' in na or not na<=set(g['actions']): return self.ref(10,'authority only narrows: minted actions widen covering grant')
                     sc=data.get('scope') if isinstance(data.get('scope'),dict) else {}
                     nk=sc.get('kinds')
                     if g['kinds'] is not None and (nk is None or not set(nk)<=set(g['kinds'])):
@@ -563,6 +765,6 @@ class K:
             kinds=sc.get('kinds'); boundaries=sc.get('boundaries')
             if 'uses' in sc: uses=sc['uses']
             if 'expiry_tick' in sc: expiry=sc['expiry_tick']
-        self.grants.append({'holder':data['holder'],'actions':list(data.get('actions',['*'])),
+        self.grants.append({'holder':data['holder'],'actions':list(data.get('actions',['explicit_open'])),
             'board':data.get('board',board),'kinds':kinds,'boundaries':boundaries,
             'uses_left':uses,'expiry_tick':expiry,'revoked':False,'granter':data.get('granter')})

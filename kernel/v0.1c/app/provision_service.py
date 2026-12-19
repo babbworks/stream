@@ -12,10 +12,12 @@ from __future__ import annotations
 
 try:
     import gen2_adapter
+    import namefold
     import questions_service as qs
     import registry_service as rs
 except ImportError:  # package-style import in tests
     from . import gen2_adapter  # type: ignore
+    from . import namefold  # type: ignore
     from . import questions_service as qs  # type: ignore
     from . import registry_service as rs  # type: ignore
 
@@ -51,6 +53,12 @@ def _act(kind, c, kernel, bridge=None, **kw):
 
 
 def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS):
+    try:
+        board = namefold.fold_name(board, "board")
+        owner = namefold.fold_name(owner, "owner")
+        agents = tuple(namefold.fold_name(a, "agent") for a in agents)
+    except namefold.NameFoldError as exc:
+        raise ProvisionError(str(exc)) from exc
     existing = writer.board(board).acts()
     if existing:
         nature_owner = qs._board_owner(writer, board)
@@ -60,7 +68,7 @@ def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS):
                 f"{nature_owner!r}; refusing to reprovision")
     receipts = []
     sector_profile = {
-        "id": "sector_profile/babb-work/1",
+        "id": f"sector_profile/{board}/1",
         "facet_vocabularies": rs.load()["facet_vocabularies"],
         "kind_tree": {"capture": ["question", "activity"],
                       "facet": ["topic", "service", "sensitivity"]},

@@ -30,6 +30,11 @@ from __future__ import annotations
 import hashlib
 import json
 
+try:
+    import namefold
+except ImportError:  # package-style import in tests
+    from . import namefold  # type: ignore
+
 FORMAT = "bonjour-identity/v1"
 AUTHENTICATION = "bonjour-signed-session"
 AGENTS = {"claude", "codex", "muse"}
@@ -216,14 +221,22 @@ def make_claim(envelope: dict, *, operator: str, agent: str | None,
     """Bonjour side: build and sign the identity claim for one envelope.
     Principal/recorder are taken from the envelope so the claim cannot
     name a different submitter than the act it travels with."""
+    # Claim name fields are the folded forms (§2.4): the claim names
+    # the same operator/agent/principal whatever case was typed.
+    # The signature still binds the exact submitted envelope bytes;
+    # Bonjour signing the folded envelope form is the bonjour-repo
+    # follow (seam), not claimed here.
     claim = {
         "format": FORMAT,
-        "operator": operator,
-        "agent": agent,
-        "principal": envelope["principal"],
-        "recorder": envelope["recorder"],
-        "operator_stance": operator_stance,
-        "scope_pin": scope_pin,
+        "operator": namefold.fold_name(operator, "operator"),
+        "agent": (namefold.fold_name(agent, "agent")
+                  if agent is not None else None),
+        "principal": namefold.fold_name(envelope["principal"],
+                                        "principal"),
+        "recorder": namefold.fold_name(envelope["recorder"], "recorder"),
+        "operator_stance": namefold.fold_name(operator_stance,
+                                              "operator_stance"),
+        "scope_pin": namefold.fold_scope_pin(scope_pin),
         "session_id": session_id,
         "issued_at": issued_at,
         "expires_at": expires_at,
@@ -264,7 +277,17 @@ def verify_claim(envelope: dict, trusted_keys: dict, now: int) -> dict:
                  "operator_stance", "session_id"):
         if not isinstance(claim[name], str) or not claim[name]:
             raise IdentityError(f"identity {name} must be a non-empty label")
-    if claim["agent"] is not None and claim["agent"] not in AGENTS:
+    try:
+        operator = namefold.fold_name(claim["operator"], "operator")
+        agent = (namefold.fold_name(claim["agent"], "agent")
+                 if claim["agent"] is not None else None)
+        principal = namefold.fold_name(claim["principal"], "principal")
+        recorder = namefold.fold_name(claim["recorder"], "recorder")
+        stance = namefold.fold_name(claim["operator_stance"],
+                                    "operator_stance")
+    except namefold.NameFoldError as exc:
+        raise IdentityError(str(exc)) from exc
+    if agent is not None and agent not in AGENTS:
         raise IdentityError(
             f"named agent must be one of {sorted(AGENTS)} or null")
     if not isinstance(claim["scope_pin"], dict):
@@ -281,22 +304,34 @@ def verify_claim(envelope: dict, trusted_keys: dict, now: int) -> dict:
         raise IdentityError("identity session lifetime out of bounds")
     if now < issued - CLOCK_SKEW_SECONDS or now > expires:
         raise IdentityError("identity session expired or not yet valid")
-    # Consistency: the claim must describe this envelope, not another.
-    if claim["principal"] != envelope.get("principal"):
+    # Consistency: the claim must describe this envelope, not
+    # another. Name fields compare folded (§2.4); the signature
+    # below still binds the exact submitted claim+envelope bytes.
+    def _folded(value, what):
+        return namefold.try_fold(lambda v: namefold.fold_name(v, what),
+                                 value)
+    if principal != _folded(envelope.get("principal"), "principal"):
         raise IdentityError("identity principal does not match envelope")
-    if claim["recorder"] != envelope.get("recorder"):
+    if recorder != _folded(envelope.get("recorder"), "recorder"):
         raise IdentityError("identity recorder does not match envelope")
-    if claim["operator_stance"] != envelope.get("operator_stance"):
+    if stance != _folded(envelope.get("operator_stance"),
+                         "operator_stance"):
         raise IdentityError("identity operator_stance does not match envelope")
-    if claim["scope_pin"] != (envelope.get("scope_pin") or {}):
+    if namefold.fold_scope_pin(claim["scope_pin"]) != \
+            namefold.fold_scope_pin(envelope.get("scope_pin") or {}):
         raise IdentityError("identity scope_pin does not match envelope")
-    if claim["scope_pin"].get("board") not in (None, envelope.get("board")):
+    pin_board = claim["scope_pin"].get("board")
+    if pin_board is not None and _folded(pin_board, "scope_pin board") != \
+            _folded(envelope.get("board"), "board"):
         raise IdentityError("identity scope_pin board does not match envelope")
     if not _is_hex(claim["public_key"], 64):
         raise IdentityError("identity public_key must be 64 lowercase hex")
     if not _is_hex(claim["signature"], 128):
         raise IdentityError("identity signature must be 128 lowercase hex")
-    trusted = (trusted_keys or {}).get(claim["operator"])
+    trusted_by_operator = {
+        namefold.try_fold(lambda v: namefold.fold_name(v, "operator"), k): v
+        for k, v in (trusted_keys or {}).items()}
+    trusted = trusted_by_operator.get(operator)
     if trusted is None:
         raise IdentityError(
             f"no trusted Bonjour key for operator {claim['operator']!r}")
@@ -308,7 +343,8 @@ def verify_claim(envelope: dict, trusted_keys: dict, now: int) -> dict:
         raise IdentityError(
             "identity signature does not bind claim to this envelope")
     return {"status": "verified", "kind": AUTHENTICATION,
-            "operator": claim["operator"], "agent": claim["agent"],
+            "operator": operator, "agent": agent,
             "session_id": claim["session_id"],
-            "operator_stance": claim["operator_stance"],
-            "scope_pin": claim["scope_pin"], "verified_at": now}
+            "operator_stance": stance,
+            "scope_pin": namefold.fold_scope_pin(claim["scope_pin"]),
+            "verified_at": now}

@@ -91,7 +91,7 @@ class BoundaryPin(unittest.TestCase):
                       "data": {"owner": "alice", "horizon": "standing-with-review",
                                "reason": "serves", "purpose": "p", "pace": "slow",
                                "suspension_mode": "holding",
-                               "grants": [{"holder": "alice", "actions": ["*"],
+                               "grants": [{"holder": "alice", "actions": ["explicit_open"],
                                            "scope": "explicit_open",
                                            "granter": "alice"}]}})
         self.assertTrue(v[0], v)

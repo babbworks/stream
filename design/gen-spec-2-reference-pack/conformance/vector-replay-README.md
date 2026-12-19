@@ -1,3 +1,32 @@
+# Case-folding addendum (2026-12-19, d-131 / CASE-01) — supersedes results below
+
+Replay regenerated against the case-folding kernel (main b862ca4 +
+CASE-01) with the Phase1 adapter (S1-S7), two adapter corrections
+declared here: register slot ids (`1.0.rec`, `seed:item`,
+`kernel:time`) map deterministically to core names (`n1-0-rec`,
+`seed-item`, `kernel-time`) because slot ids are register ids, not
+names, and the closed grammar refuses them as names; a dict-shaped
+`extras.src` maps by its id instead of stringifying. Both corrections
+verified verdict-neutral on the pre-CASE-01 kernel (identical counts
+and divergences, mapped vs unmapped). Vector file sha256
+`04d42475e49d7896bb43c712b3a179a5aafeaf8494657f7d2d0a3b4270311d3a`
+(N01 retitled, pos3 expectation flipped to accepted under CASE-01;
+entry/end digests remain the PR #128 prototype's, not compared, as
+below). Results: purpose 126/173 modelled, 17/52 full; coordinate
+83/173, 9/52. Against the same adapter on the pre-CASE-01 kernel
+(purpose 127/173, coordinate 84/173) the only delta is N01 pos3:
+expectation now accepted, verdict still refused — purpose F4 702
+(boundary not admitted; the vector carries no ADMIT fact) and
+coordinate 712 (kind undeclared; coordinate mode declares no units).
+The replay adapter therefore does not demonstrate N01 acceptance;
+that is covered by conformance tests/test_case_folding.py. Note the
+pre-CASE-01 numbers also moved since the F1-F6 addendum below
+(coordinate 134 -> 84) because KIND-01 kind-declaration enforcement
+landed after those results were generated; that is not a CASE-01
+effect. No adoption claim.
+
+---
+
 # F1-F6 addendum (2026-12-18) — supersedes results below
 
 F4 admitted-boundary posting is a declared break vs these vectors

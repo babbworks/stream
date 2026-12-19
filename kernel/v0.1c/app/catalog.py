@@ -9,6 +9,11 @@ from pathlib import Path
 import seed
 import labels
 
+try:
+    import namefold
+except ImportError:  # package-style import in tests
+    from . import namefold  # type: ignore
+
 
 def table_document():
     return {"artifact": "stream/reader-coordinate-table", "version": 1,
@@ -36,8 +41,18 @@ def catalog():
     ]
 
 
+def _fold_key(key):
+    """Catalog ids fold (§2.4): pk01 is PK01, coordinate-view folds
+    as a core name. Outside-grammar keys are unknown items."""
+    try:
+        return namefold.fold_name(key, "catalog id")
+    except namefold.NameFoldError as exc:
+        raise ValueError("unknown catalog item") from exc
+
+
 def reference_document(key):
-    if key == "PK01":
+    key = _fold_key(key)
+    if key == "pk01":
         path = Path(__file__).resolve().parents[3] / "packs" / "si-units@1.pack"
         raw = path.read_bytes()
         lines = raw.decode("utf-8").splitlines()
@@ -52,37 +67,39 @@ def reference_document(key):
                           "v01c_step": None, "note": "v0.1c step not supplied by this reference"})
         return {"schema": "stream/reader-legacy-units-reference/1", "status": "legacy reference; not a v0.1c unit pack",
                 "source": "packs/si-units@1.pack", "source_sha256": hashlib.sha256(raw).hexdigest(), "units": units}
-    if key == "PK05":
+    if key == "pk05":
         return {"schema": "stream/reader-starter-kinds-reference/1", "status": "proposed names; no kind definitions or classes adopted",
                 "source": "design/registers/stream-spec-register.ods#Packs:PK05",
                 "names": ["person", "organisation", "item", "place", "document"]}
-    if key == "PK06":
+    if key == "pk06":
         return {"schema": "stream/reader-clock-reference/1", "status": "GENESIS starter fields; not a calendar pack",
                 "source": "kernel/v0.1c/cli/stream.py",
                 "clock": "ntp", "time_unit": "1s", "timezone": "UTC",
                 "note": "These are current init options; they do not declare a calendar or timezone database."}
-    if key == "PK07":
+    if key == "pk07":
         import stream
         return {"policy": "stream/0.1c", "values": dict(stream.STARTER)}
     raise ValueError("no reference document for this item")
 
 
 def inspect(key):
-    if key in ("PK01", "PK05", "PK06", "PK07"):
+    key = _fold_key(key)
+    if key in ("pk01", "pk05", "pk06", "pk07"):
         content = reference_document(key)
         return {"content": content, "sha256": hashlib.sha256(canonical(content)).hexdigest(),
-                "status": "local reference; not an adopted pack" if key != "PK07" else "GENESIS starter policy"}
-    if key == "PK02":
+                "status": "local reference; not an adopted pack" if key != "pk07" else "GENESIS starter policy"}
+    if key == "pk02":
         return {"content": labels.PACK, "sha256": labels.HASH, "status": "available for local preview"}
-    if key in ("PK03", "PK04"):
-        filename = "accounting-pairs.json" if key == "PK03" else "flow-archetypes.json"
+    if key in ("pk03", "pk04"):
+        filename = "accounting-pairs.json" if key == "pk03" else "flow-archetypes.json"
         raw = (Path(__file__).resolve().parent / "data" / filename).read_bytes()
         return {"content": json.loads(raw), "sha256": hashlib.sha256(raw).hexdigest(),
                 "status": "proposed reference; no domain profile or log inference"}
     if key == "coordinate-view":
         content = table_document()
         return {"content": content, "sha256": hashlib.sha256(canonical(content)).hexdigest(), "status": "proposed local artifact"}
-    item = next((entry for entry in catalog() if entry["id"] == key), None)
+    item = next((entry for entry in catalog()
+                 if namefold.ascii_fold(entry["id"]) == key), None)
     if item is None:
         raise ValueError("unknown catalog item")
     return {"content": None, "item": item, "status": "no complete preview artifact"}

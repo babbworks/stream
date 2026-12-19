@@ -44,6 +44,6 @@ console.log('Index is an include/exclude filter with live counts');
 /* A registry declaration is not an app provider connection. */
 {const missing=ctx.serviceStatus('publishing');assert.match(missing,/unmapped/);
  vm.runInContext(`serviceDeclarations={'service/dispatch':{status:'available',operations:[{name:'assign',status:'available',bridge:'bridge/dispatch-assign/1'}],notes:'reported'}}`,ctx);
- const declared=ctx.serviceStatus('dispatch');assert.match(declared,/App connection: unmapped/);assert.match(declared,/provider declaration: available/);assert.match(declared,/bridge\/dispatch-assign\/1/);
- const seam=new Element();ctx.renderServiceSeam(seam,'dispatch');assert.match(seam.children[0].textContent,/not connected/);assert.match(seam.children[1].textContent,/request keys/);
+ const declared=ctx.serviceStatus('dispatch');assert.match(declared,/App connection: unmapped/);vm.runInContext('providerConfigured=true',ctx);const connected=ctx.serviceStatus('dispatch');assert.match(connected,/App connection: partial/);assert.match(connected,/provider declaration: available/);assert.match(connected,/bridge\/dispatch-assign\/1/);
+ const seam=new Element();ctx.renderServiceSeam(seam,'dispatch');assert.match(seam.children[0].textContent,/not connected/);assert.match(seam.children[1].textContent,/Configure the Assemble provider/);
  console.log('Declared service does not imply a connected app');}

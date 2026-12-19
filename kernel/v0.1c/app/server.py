@@ -25,9 +25,11 @@ import frame_bridge
 import gen2_adapter  # noqa: E402
 import act_views  # noqa: E402
 import logger_service  # noqa: E402
+import namefold  # noqa: E402
 import questions_service  # noqa: E402
 import provision_service  # noqa: E402
 import registry_service  # noqa: E402
+import viewer_auth  # noqa: E402
 import writer_boundary  # noqa: E402
 
 
@@ -110,7 +112,9 @@ class App:
                     "STREAM_BONJOUR_TRUSTED_KEYS", "").split(","):
                 if "=" in pair:
                     name, key = pair.split("=", 1)
-                    trusted[name.strip()] = key.strip()
+                    trusted[namefold.try_fold(
+                        lambda v: namefold.fold_name(v, "operator"),
+                        name.strip())] = key.strip()
             self._writer = writer_boundary.Writer(
                 self.workspace / ".writer", gen2_adapter.judge,
                 canonicalize=gen2_adapter.canonical_act,
@@ -194,6 +198,80 @@ def run_reader_command(app, body):
             "output": output[:limit], "truncated": len(output) > limit}
 
 
+def _reveal_for_board(app, body, board_name, records):
+    """(allowed, reason) for private material on one board. List/read
+    surfaces hide private rows instead of refusing outright; the raw
+    CAS/export/receipt routes refuse with the same named reasons."""
+    owner = viewer_auth.board_owner(records)
+    if not viewer_auth.board_is_private(records, owner):
+        return True, "not private"
+    try:
+        viewer_auth.authorize_private(
+            app.writer, body, {owner}, "board-read",
+            {"board": namefold.fold_name(board_name, "board")})
+        return True, "owner authenticated"
+    except viewer_auth.ViewerRefusal as exc:
+        return False, exc.reason
+
+
+def _gate_items(app, body, board_name, items, filter_active=False):
+    """Redact private list/read items unless the viewer is the
+    authenticated board owner. A topic/search filter is an oracle
+    for hidden facet/text, so private rows drop out of filtered
+    lists entirely when not revealed."""
+    records = app.writer.board(board_name).acts()
+    owner = viewer_auth.board_owner(records)
+    sens = viewer_auth.sensitivity_by_digest(records, owner)
+    allowed, reason = _reveal_for_board(app, body, board_name, records)
+    out = []
+    for item in items:
+        level = sens.get(item.get("digest"), "private")
+        if level == "private" and not allowed:
+            if filter_active:
+                continue
+            item = viewer_auth.redact_item(
+                {**item, "sensitivity": "private"}, "private")
+            item["reveal"] = {"allowed": False, "reason": reason}
+        out.append(item)
+    return out, {"allowed": allowed, "reason": reason}
+
+
+
+ASSEMBLE_ROUTES = frozenset({
+    "/api/dispatch/assign", "/api/dispatch/list", "/api/returns/submit",
+    "/api/returns/list", "/api/review/accept", "/api/review/refuse",
+    "/api/review/join", "/api/publishing/publish", "/api/publishing/retract",
+    "/api/publishing/list", "/api/filing/file", "/api/filing/move",
+    "/api/filing/list",
+})
+
+
+def assemble_provider(request, app):
+    """One-shot provider contract. Never hold the app lock: its HTTP
+    backend must be able to call this Writer while the provider runs."""
+    path, body = request.get("path"), request.get("body")
+    if path not in ASSEMBLE_ROUTES or not isinstance(body, dict):
+        return {"status": "refused", "layer": "app", "reason": "unmapped provider route or invalid body"}
+    provider = os.environ.get("STREAM_ASSEMBLE_PROVIDER", "")
+    if not provider or not Path(provider).is_file():
+        return {"status": "unmapped", "layer": "app", "reason": "Assemble provider is not configured"}
+    env = {**os.environ, "ASSEMBLE_BACKEND_URL": f"http://127.0.0.1:{app.port}",
+           "ASSEMBLE_BACKEND_TOKEN": app.token,
+           "ASSEMBLE_WRITER_WORKSPACE": str(app.workspace)}
+    try:
+        result = subprocess.run([sys.executable, "-I", provider],
+            input=json.dumps({"path": path, "body": body}), text=True,
+            capture_output=True, timeout=60, env=env, check=False)
+        if result.returncode:
+            return {"status": "unknown", "layer": "transport", "reason": "provider failed; reconcile with the same request key"}
+        response = json.loads(result.stdout)
+        if not isinstance(response, (dict, list)):
+            raise ValueError("invalid provider response")
+        return response
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        return {"status": "unknown", "layer": "transport", "reason": "provider response unavailable; reconcile with the same request key"}
+
+
 def handler(app):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -210,21 +288,29 @@ def handler(app):
             self.end_headers()
             self.wfile.write(raw)
 
-        def allowed(self, api):
+        def host_origin_ok(self):
             hosts = {f"127.0.0.1:{app.port}", f"localhost:{app.port}"}
             if self.headers.get("Host") not in hosts:
                 return False
             origin = self.headers.get("Origin")
-            if origin and origin not in {f"http://{host}" for host in hosts}:
-                return False
-            if api and not hmac.compare_digest(self.headers.get("X-Stream-Token", ""), app.token):
-                return False
-            return True
+            return not origin or origin in {
+                f"http://{host}" for host in hosts}
+
+        def token_ok(self):
+            return hmac.compare_digest(
+                self.headers.get("X-Stream-Token", ""), app.token)
+
+        def allowed(self, api):
+            return self.host_origin_ok() and (not api or self.token_ok())
 
         def do_GET(self):
             path = urlsplit(self.path).path
-            if not self.allowed(path.startswith("/api/")):
+            if not self.host_origin_ok():
                 return self.send_data(403, {"error": "forbidden"})
+            if path.startswith("/api/") and not self.token_ok():
+                return self.send_data(401, {
+                    "error": "unauthenticated",
+                    "reason": "missing-or-invalid-stream-token"})
             if path == "/":
                 return self.send_data(200, render_page(app.page or HERE / "index.html", app.token).encode(), "text/html; charset=utf-8")
             if path.startswith("/v/"):
@@ -252,7 +338,13 @@ def handler(app):
             return self.send_data(404, {"error": "not found"})
 
         def do_POST(self):
-            if not self.allowed(True) or not self.headers.get("Content-Type", "").startswith("application/json"):
+            if not self.host_origin_ok():
+                return self.send_data(403, {"error": "forbidden"})
+            if not self.token_ok():
+                return self.send_data(401, {
+                    "error": "unauthenticated",
+                    "reason": "missing-or-invalid-stream-token"})
+            if not self.headers.get("Content-Type", "").startswith("application/json"):
                 return self.send_data(403, {"error": "forbidden"})
             try:
                 size = int(self.headers.get("Content-Length", "0"))
@@ -262,12 +354,17 @@ def handler(app):
                 if not isinstance(body, dict):
                     raise ValueError("request must be an object")
                 path = urlsplit(self.path).path
+                if path == "/api/assemble/status":
+                    provider = os.environ.get("STREAM_ASSEMBLE_PROVIDER", "")
+                    return self.send_data(200, {"configured": bool(provider and Path(provider).is_file()),
+                        "standing": "partial", "discovery_grants": "nothing"})
+                if path == "/api/assemble/call":
+                    return self.send_data(200, assemble_provider(body, app))
                 with app.lock:
                     if path in ("/api/writer/cas/put",
                                 "/api/writer/cas/read"):
-                        # Same allowed()/token gate as every writer
-                        # route (do_POST header). Digest knowledge
-                        # grants no access beyond this gate.
+                        # Token gate in do_POST header, plus the
+                        # viewer boundary on read below.
                         if path.endswith("/put"):
                             text = body.get("text")
                             if not isinstance(text, str):
@@ -278,6 +375,23 @@ def handler(app):
                                 "digest": digest, "bytes": len(data),
                                 "state": "present-verified"})
                         digest = body.get("digest", "")
+                        # Viewer boundary: private CAS material is
+                        # owner-only authenticated reveal. The token
+                        # gate above names no viewer; digest
+                        # knowledge grants nothing. Public/internal
+                        # references keep token-gated behaviour; an
+                        # unreferenced object is private with no
+                        # resolvable owner and never reveals here.
+                        owners = viewer_auth.cas_private_owners(
+                            app.writer, digest)
+                        if owners is not None:
+                            try:
+                                viewer_auth.authorize_private(
+                                    app.writer, body, owners, "cas-read",
+                                    {"digest": digest})
+                            except viewer_auth.ViewerRefusal as exc:
+                                return self.send_data(
+                                    exc.status, exc.body())
                         state = app.writer.cas.status(digest)
                         if state != "present-verified":
                             return self.send_data(200, {
@@ -337,14 +451,23 @@ def handler(app):
                                     topic=body.get("topic"),
                                     sensitivity=body.get("sensitivity"),
                                     search=body.get("search"))
-                                owner = act_views.board_owner(app.writer.board(body.get("board", "babb-work")).acts())
-                                d["notes"] = [act_views.redact_private(n, owner) for n in d["notes"]]
+                                d["notes"], d["reveal"] = _gate_items(
+                                    app, body,
+                                    body.get("board", "babb-work"),
+                                    d["notes"],
+                                    filter_active=bool(
+                                        body.get("topic")
+                                        or body.get("search")))
+                                d["count"] = len(d["notes"])
                                 return self.send_data(200, d)
                             note = logger_service.read_note(
                                 app.writer, body.get("board", "babb-work"),
                                 body.get("digest", ""))
-                            note = act_views.gate_read(note, act_views.board_owner(
-                                app.writer.board(body.get("board", "babb-work")).acts()))
+                            if note:
+                                gated, _ = _gate_items(
+                                    app, body,
+                                    body.get("board", "babb-work"), [note])
+                                note = gated[0]
                             return self.send_data(
                                 200 if note else 404,
                                 note or {"error": "log note not found"})
@@ -376,29 +499,56 @@ def handler(app):
                                     app.writer, body.get("board", "babb-work"),
                                     topic=body.get("topic"),
                                     sensitivity=body.get("sensitivity"))
-                                owner = act_views.board_owner(app.writer.board(body.get("board", "babb-work")).acts())
-                                d["questions"] = [act_views.redact_private(q, owner) for q in d["questions"]]
+                                d["questions"], d["reveal"] = _gate_items(
+                                    app, body,
+                                    body.get("board", "babb-work"),
+                                    d["questions"],
+                                    filter_active=bool(body.get("topic")))
+                                d["count"] = len(d["questions"])
                                 return self.send_data(200, d)
                             if path.endswith("/read"):
                                 q = questions_service.read_question(
                                     app.writer, body.get("board", "babb-work"),
                                     body.get("digest", ""))
-                                q = act_views.gate_read(q, act_views.board_owner(
-                                    app.writer.board(body.get("board", "babb-work")).acts()))
+                                if q:
+                                    gated, _ = _gate_items(
+                                        app, body,
+                                        body.get("board", "babb-work"),
+                                        [q])
+                                    q = gated[0]
                                 return self.send_data(
                                     200 if q else 404,
                                     q or {"error": "question not found"})
-                            return self.send_data(200, questions_service.writer_status(
-                                app.writer, body.get("board", "babb-work")))
+                            status = questions_service.writer_status(
+                                app.writer, body.get("board", "babb-work"))
+                            # Orphan CAS digests are private material
+                            # identifiers (missing sensitivity, no
+                            # owner): count only, never the digests.
+                            status["cas_orphan_count"] = len(
+                                status.get("cas_orphans") or [])
+                            status["cas_orphans"] = []
+                            return self.send_data(200, status)
                         except (questions_service.QuestionsError,
                                 writer_boundary.EnvelopeError) as exc:
                             return self.send_data(400, {"error": str(exc),
                                 "census": True})
-                    if path == "/api/writer/act":
-                        detail = act_views.act_detail(app.writer, body.get("board", "babb-work"), int(body.get("position", 0)))
-                        return self.send_data(200 if detail else 404, detail or {"error": "no act at that position"})
-                    if path == "/api/writer/refusals":
-                        return self.send_data(200, act_views.refusal_rows(app.writer, body.get("board", "babb-work")))
+                    if path in ("/api/writer/act", "/api/writer/refusals"):
+                        board_name = body.get("board", "babb-work")
+                        records = app.writer.board(board_name).acts()
+                        # These polish-branch routes expose canonical acts and
+                        # an operator-only journal. Require the same bound,
+                        # authenticated owner used for raw board reads.
+                        try:
+                            viewer_auth.authorize_private(
+                                app.writer, body,
+                                {viewer_auth.board_owner(records)}, "board-read",
+                                {"board": namefold.fold_name(board_name, "board")})
+                        except viewer_auth.ViewerRefusal as exc:
+                            return self.send_data(exc.status, exc.body())
+                        if path.endswith("/act"):
+                            detail = act_views.act_detail(app.writer, board_name, int(body.get("position", 0)))
+                            return self.send_data(200 if detail else 404, detail or {"error": "no act at that position"})
+                        return self.send_data(200, act_views.refusal_rows(app.writer, board_name))
                     if path == "/api/writer/board-nature":
                         board = app.writer.board(body.get("board", "babb-work"))
                         acts = [{**r["envelope"]["act"],
@@ -453,12 +603,32 @@ def handler(app):
                         return self.send_data(200, {
                             "status": "imported", "acts": len(records),
                             "verify": board.verify(),
-                            "rows": gen2_adapter.row_model(acts),
+                            "rows": viewer_auth.redact_rows(
+                                gen2_adapter.row_model(acts),
+                                board.acts()),
                             "state": gen2_adapter.derived_state(acts)})
                     if path == "/api/writer/export-assemble":
-                        board = app.writer.board(body.get("board", "babb-work"))
+                        board_name = body.get("board", "babb-work")
+                        board = app.writer.board(board_name)
+                        records = board.acts()
+                        # The journal carries canonical acts and
+                        # envelope context (facets, material
+                        # digests, identity claims): a board with
+                        # any private record exports only to its
+                        # authenticated owner.
+                        if viewer_auth.board_is_private(records):
+                            try:
+                                viewer_auth.authorize_private(
+                                    app.writer, body,
+                                    {viewer_auth.board_owner(records)},
+                                    "export-assemble",
+                                    {"board": namefold.fold_name(
+                                        board_name, "board")})
+                            except viewer_auth.ViewerRefusal as exc:
+                                return self.send_data(
+                                    exc.status, exc.body())
                         journal = frame_bridge.reader_log_to_assemble_journal(
-                            board.acts())
+                            records)
                         return self.send_data(200, {
                             "format": frame_bridge.FORMAT,
                             "acts_log": journal.decode()})
@@ -476,7 +646,9 @@ def handler(app):
                             for r in board.acts()]
                         return self.send_data(200, {"law": gen2_adapter.LAW,
                             "receipts": receipts,
-                            "rows": gen2_adapter.row_model(acts),
+                            "rows": viewer_auth.redact_rows(
+                                gen2_adapter.row_model(acts),
+                                board.acts()),
                             "state": gen2_adapter.derived_state(acts)})
                     if path in ("/api/writer/preview", "/api/writer/confirm",
                                 "/api/writer/submit", "/api/writer/receipt",
@@ -490,15 +662,36 @@ def handler(app):
                             if path.endswith("/submit"):
                                 return self.send_data(200, app.writer.submit(body["envelope"]))
                             if path.endswith("/receipt"):
-                                return self.send_data(200, {"receipt": app.writer.receipt(
-                                    body["board"], body["request_key"])})
+                                receipt = app.writer.receipt(
+                                    body["board"], body["request_key"])
+                                is_private, owner = \
+                                    viewer_auth.receipt_private_owner(
+                                        app.writer, body["board"], receipt)
+                                if is_private:
+                                    try:
+                                        viewer_auth.authorize_private(
+                                            app.writer, body, {owner},
+                                            "receipt",
+                                            {"board": namefold.fold_name(
+                                                body["board"], "board"),
+                                             "request_key":
+                                                 namefold.fold_request_key(
+                                                     body["request_key"])})
+                                    except viewer_auth.ViewerRefusal as exc:
+                                        return self.send_data(
+                                            exc.status, exc.body())
+                                return self.send_data(
+                                    200, {"receipt": receipt})
                             board = app.writer.board(body["board"])
+                            records = board.acts()
                             acts = [r["envelope"]["act"] | {
                                 "actor": r["envelope"]["principal"],
                                 "board": r["envelope"]["board"]}
-                                for r in board.acts()]
+                                for r in records]
                             return self.send_data(200, {"law": gen2_adapter.LAW,
-                                "rows": gen2_adapter.row_model(acts)})
+                                "rows": viewer_auth.redact_rows(
+                                    gen2_adapter.row_model(acts),
+                                    records)})
                         except writer_boundary.EnvelopeError as exc:
                             return self.send_data(400, {"error": str(exc),
                                 "census": True})
