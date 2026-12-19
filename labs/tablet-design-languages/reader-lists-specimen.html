@@ -1,0 +1,65 @@
+<style>
+*{box-sizing:border-box}.w{font-family:inherit;color:var(--hatch-widget-text);padding:6px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--hatch-widget-muted);font-weight:700}
+h2{margin:4px 0 2px;font-size:20px}.sub{color:var(--hatch-widget-muted);font-size:13px;line-height:1.5;margin-bottom:12px}
+.card{border:1px solid var(--hatch-widget-border);border-radius:14px;padding:14px;margin-bottom:12px;background:var(--hatch-widget-surface)}
+.card h3{margin:0 0 4px;font-size:15px}.meta{font-size:12px;color:var(--hatch-widget-muted);line-height:1.55}
+.mono{font-family:monospace}.row{display:flex;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid var(--hatch-widget-border);font-size:13px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:3px 8px;font:500 12px monospace;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.b-work{background:#e8effb;color:#17181a}.b-work i{background:#2f6fd6}
+.b-exchange{background:#e6f3ec;color:#17181a}.b-exchange i{background:#2e8b57}
+.b-observe{background:#e3f2f2;color:#17181a}.b-observe i{background:#138a8a}
+.b-identity{background:#efeaf9;color:#17181a}.b-identity i{background:#7a5ac8}
+.addr{font-size:12px;color:var(--hatch-widget-muted);min-width:36px}
+code{font-size:12px;overflow-wrap:anywhere}.strike{text-decoration:line-through}
+.badge{border-radius:6px;padding:1px 8px;font-size:12px;font-weight:600}
+.ok{background:#e6f3ec;color:#1e5e3a}.bad{background:#f7e3e3;color:#8a2323}.dup{background:#e8effb;color:#1f4e99}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{text-align:left;font-size:11px;color:var(--hatch-widget-muted);text-transform:uppercase;letter-spacing:.04em;padding:5px 6px;border-bottom:1px solid var(--hatch-widget-border)}
+td{padding:6px;border-bottom:1px solid var(--hatch-widget-border);vertical-align:top}
+.cells{font-size:20px;letter-spacing:.05em;white-space:nowrap}.glyph{white-space:nowrap}
+.pill{display:inline-block;padding:0 7px;border-radius:999px;font-size:11px;border:1px solid var(--hatch-widget-border);white-space:nowrap}
+.pill.ok{color:#2d6a3e;border-color:#2d6a3e;background:none}.pill.bad{color:#9b2b1f;border-color:#9b2b1f;background:none}
+.pill.pend{color:#6b4fa0;border-color:#6b4fa0}
+.note{font-size:12.5px;line-height:1.6;color:var(--hatch-widget-muted);margin-top:9px}
+</style>
+<div class="w">
+<div class="eyebrow">Reader app · logs in lists · specimen</div>
+<h2>How the lists actually look today</h2>
+<div class="sub">Recreated from the code in the stream repo clone (web/ Now app + reader/python v0.1b web reader). Sample rows, faithful anatomy.</div>
+
+<div class="card">
+<h3>Now app (web/) — “The log” list</h3>
+<div class="meta">Newest 14 entries, exactly as stored. Address · verb chip coloured by 8-verb block · raw canonical line in mono. Superseded struck through.</div>
+<div class="row"><span class="addr mono">s1:42</span><span class="chip b-work"><i></i>R:ACT(</span><code>1766123400 R:ACT( task-1 {"actor":"agent:claude-07","ps":42,"run":"r8f3k"}</code></div>
+<div class="row"><span class="addr mono">s1:41</span><span class="chip b-observe"><i></i>MEASURE*</span><code>1766123392 MEASURE* meter:pdu-4 {"actor":"host:build-01","ps":41,"q":"812"}</code></div>
+<div class="row"><span class="addr mono">s1:40</span><span class="chip b-exchange"><i></i>PAY</span><code>1766123380 PAY pool:host {"actor":"ops:lead","legs":[…]}</code></div>
+<div class="row"><span class="addr mono">s1:39</span><span class="chip b-identity"><i></i>GRANT</span><code class="strike">1766123300 GRANT agent:* {…}</code></div>
+<div class="note">Visual system: 8 block colours (system / identity / structural / exchange / work / observe / schedule / learning), chip = coloured square + verb token including phase punctuation <span class="mono">( ) *</span>. No glyphs, no coordinate, no relation marks — the line itself is the display.</div>
+</div>
+
+<div class="card">
+<h3>Now app — Running / Attention / Closed / Receipts lists</h3>
+<div class="row"><span class="chip b-work"><i></i>R:QUERY(</span><b>Review the scan returns</b><span class="meta">agent:claude-07 · recorded by host:build-01 · run r8f3k · begun s1:38</span><span class="mono">4:12</span><span class="meta">so far 812 J · 2 closed below</span></div>
+<div class="row"><b>Refused</b><span class="addr mono">s1:37</span><span class="meta">operator:ben: may not record for agent:claude-07. Journaled; a retry gets the same answer.</span></div>
+<div class="row"><span class="chip b-work"><i></i>R:ACT)</span><span>Classify visual archive</span><span class="addr mono">s1:36</span><span class="meta">184 s wall · 1,240 J · from pool:host</span></div>
+<div class="row"><span class="badge ok">accepted</span><span class="addr mono">s1:42</span><span>host:build-01 · R:ACT( task-1</span></div>
+<div class="row"><span class="badge dup">duplicate</span><span class="addr mono">s1:42</span><span>host:build-01 · R:ACT( task-1 — retry, same answer</span></div>
+<div class="row"><span class="badge bad">rejected</span><span class="addr mono">—</span><span>operator:ben · R:QUERY( probe<br><span class="meta">no grant to record for agent</span></span></div>
+<div class="note">Running is a tree list (depth indent by parent run), elapsed clock ticking, use-so-far folded live. Attention merges refusals + sequence gaps + pairing anomalies into one list, capped at 8. Receipts are session-local, capped at 30, retry re-sends the identical line.</div>
+</div>
+
+<div class="card">
+<h3>Python Reader (reader/python) — Entries table</h3>
+<div class="meta">Filters above (relation / result / phase / M / F / D / text). Row click opens detail. Braille cells are the header’s two bytes; each raised dot is a 1 bit.</div>
+<table>
+<tr><th>#</th><th>cells</th><th>glyph</th><th>entry</th><th>actor</th><th>state</th></tr>
+<tr><td class="mono">14</td><td class="cells">⢏⠁</td><td class="glyph">⌜→†⌟</td><td>DISBURSE · transfer · another’s<br><span class="meta mono">north-workshop → ada-machining-cell · 24 kg</span></td><td class="mono">morgen</td><td><span class="pill ok">live</span></td></tr>
+<tr><td class="mono">13</td><td class="cells">⠦⠔</td><td class="glyph">⌜⊢⌟</td><td>GRANT · allow<br><span class="meta mono">ada-machining-cell may [14] over steel-store ≤ 100</span></td><td class="mono">morgen</td><td><span class="pill ok">live</span></td></tr>
+<tr><td class="mono">12</td><td class="cells">⣴⠂</td><td class="glyph">∶⟨→⟩</td><td>NOTE · reported transfer<br><span class="meta mono">ada-machining-cell → north-workshop · ? text</span></td><td class="mono">ada</td><td><span class="pill pend">pending · live</span></td></tr>
+<tr><td class="mono">11</td><td class="cells">✕</td><td class="glyph"></td><td>refused 702<br><span class="meta mono">beyond grant limit</span></td><td class="mono"></td><td><span class="pill bad">refused 702</span></td></tr>
+</table>
+<div class="note">This one already speaks our design languages: Braille Set B cells, Set A glyph (∈ ≡ ⊢ → with ⟨⟩ reported, † another’s, ⌜⌟ phase brackets, ∶ sample), idiom + plain reading, slot line per relation, state pill. Detail pane adds seven-bits diagram, c arithmetic, slots with typed absence, links, effects, and all header views (stored / compact / complete / Braille / glyph).</div>
+</div>
+</div>
