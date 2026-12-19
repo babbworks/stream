@@ -90,14 +90,16 @@ function renderCompose(node){
     try{const n=await api('/api/writer/board-nature',{board:document.getElementById('cmp-board').value.trim()||'babb-work'});
       let card=document.getElementById('board-nature');
       if(!card){card=el('div');card.id='board-nature';card.className='compose';box.after(card)}
-      card.innerHTML=`<div class="compose-head">Board nature · derived by replay · gen-spec-2</div>
-      <span><b>${n.board}</b> · ${n.state||'unknown'} · owner ${n.owner||'—'}</span>
-      <span>purpose ${n.purpose||'—'} · horizon ${n.horizon||'—'} · pace ${n.pace||'—'}</span>
-      <span>members ${(n.members||[]).join(', ')||'—'}</span>
-      <span>units ${Object.entries(n.units||{}).map(([k,v])=>k+' '+v).join(', ')||'—'}</span>
-      <span>books ${Object.entries(n.books||{}).map(([k,v])=>k+' '+v).join(' · ')||'—'}</span>
-      <span>grants ${Object.values(n.grants||{}).map(g=>g.holder+(g.live?' live':' dead')).join(', ')||'—'}</span>
-      <span class="hint">${n.history_acts} acts · ${String(n.history_digest).slice(0,19)}…</span>`;
+      const line=(text,cls)=>{const x=el('span',text);if(cls)x.className=cls;return x};
+      const head=el('div','Board nature · derived by replay · gen-spec-2');head.className='compose-head';
+      const strong=el('b',String(n.board));const first=el('span');first.append(strong,document.createTextNode(` · ${n.state||'unknown'} · owner ${n.owner||'—'}`));
+      card.replaceChildren(head,first,
+        line(`purpose ${n.purpose||'—'} · horizon ${n.horizon||'—'} · pace ${n.pace||'—'}`),
+        line(`members ${(n.members||[]).join(', ')||'—'}`),
+        line(`units ${Object.entries(n.units||{}).map(([k,v])=>k+' '+v).join(', ')||'—'}`),
+        line(`books ${Object.entries(n.books||{}).map(([k,v])=>k+' '+v).join(' · ')||'—'}`),
+        line(`grants ${Object.values(n.grants||{}).map(g=>g.holder+(g.live?' live':' dead')).join(', ')||'—'}`),
+        line(`${n.history_acts} acts · ${String(n.history_digest).slice(0,19)}…`,'hint'));
     }catch(e){result.textContent=e.message;result.className='error'}
   };
   box.querySelector('#cmp-seed').onclick=async()=>{
