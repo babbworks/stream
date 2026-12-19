@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""Writer boundary prototype for the Stream Reader (Phase 2 lane).
+
+Stdlib only. The Writer is the one submission boundary shared by the
+Reader compose surface and Assemble services. It does NOT implement
+gen-spec-2 law: the main lane supplies a `judge` callable.
+
+Judge interface (main lane fills this):
+    judge(act: dict, log_acts: list[dict]) -> Verdict
+`act` is the kernel-checked bucket plus coordinate fields; `log_acts`
+is every committed act in order. Return Verdict(True) to accept or
+Verdict(False, code=<gen-spec-2 refusal code>, reason="...") to refuse.
+The judge must be pure: same act + same log => same verdict. Preview
+and confirm both call it; confirm re-judges against the log as it
+stands under the board lock.
+
+Semantics (Assemble Priority 0, Codex 9f78a19; Cards 1-12):
+- Log is authority. Receipts index and refusal journal are rebuildable
+  projections, except refusals/unknowns which are durable records of
+  their own (a refused act never enters the log).
+- Request key idempotency: retry with same key returns same receipt,
+  never a second act. Same key + different envelope is an error.
+- Uncertain write (append may or may not have landed) => receipt
+  `unknown`, durable; retry resolves by scanning the log for the
+  request key embedded in the committed act envelope.
+- One writer per board: threading lock + advisory file lock.
+- Batch frame expands to separate acts; partial outcomes honest by
+  default, atomic only when declared.
+- Material bytes live in a content-addressed store; acts carry
+  `sha256:<hex>` tagged digest references only (Card 1).
+- `data` three-way split enforced at bridge census: kernel / bridge /
+  provenance buckets; undeclared fields refuse before judging (Card 3).
+"""
+from __future__ import annotations
+
+import fcntl
+import hashlib
+import json
+import os
+import pathlib
+import threading
+from dataclasses import dataclass, field
+
+DATA_BUCKETS = ("kernel", "bridge", "provenance")
+FACET_VOCAB = {  # Card 7: declared vocabularies, extend by declaration
+    "topic": None,        # open vocabulary, declared per board later
+    "service": None,
+    "sensitivity": {"public", "internal", "private"},
+}
+ENVELOPE_FIELDS = {"request_key", "board", "principal", "recorder",
+                   "operator_stance", "scope_pin", "bridge", "act",
+                   "facets", "material"}
+ACT_FIELDS = {"c", "verb", "kind", "phase", "stratum", "s", "o", "k", "m",
+              "for", "src", "grant", "cites", "data"}
+
+
+class EnvelopeError(ValueError):
+    pass
+
+
+@dataclass
+class Verdict:
+    accepted: bool
+    code: int | None = None
+    reason: str = ""
+    effects: dict = field(default_factory=dict)
+
+
+def canonical(obj) -> bytes:
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"),
+                      ensure_ascii=False).encode()
+
+
+def tagged_digest(data: bytes) -> str:
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def validate_envelope(env: dict) -> None:
+    """Bridge census: shape, buckets, facets, digest form. No law here."""
+    if not isinstance(env, dict):
+        raise EnvelopeError("envelope must be an object")
+    unknown = set(env) - ENVELOPE_FIELDS
+    if unknown:
+        raise EnvelopeError(f"undeclared envelope fields: {sorted(unknown)}")
+    for req in ("request_key", "board", "principal", "recorder", "act"):
+        if not env.get(req):
+            raise EnvelopeError(f"missing {req}")
+    # Scope pin grants nothing by itself; it only names intended scope.
+    pin = env.get("scope_pin") or {}
+    if pin and pin.get("board") not in (None, env["board"]):
+        raise EnvelopeError("scope_pin board does not match envelope board")
+    bridge = env.get("bridge") or {}
+    if bridge and not bridge.get("id"):
+        raise EnvelopeError("bridge record requires an id")
+    act = env["act"]
+    if not isinstance(act, dict):
+        raise EnvelopeError("act must be an object")
+    unknown = set(act) - ACT_FIELDS
+    if unknown:
+        raise EnvelopeError(f"undeclared act fields: {sorted(unknown)}")
+    if act.get("kind") == "genesis":
+        act.setdefault("c", 0)
+    if not isinstance(act.get("c"), int) or not 0 <= act["c"] <= 127:
+        raise EnvelopeError("act.c must be a coordinate 0..127")
+    data = act.get("data") or {}
+    unknown = set(data) - set(DATA_BUCKETS)
+    if unknown:
+        raise EnvelopeError(
+            f"data buckets must be {DATA_BUCKETS}; got {sorted(unknown)}")
+    for name, value in (env.get("facets") or {}).items():
+        if name not in FACET_VOCAB:
+            raise EnvelopeError(f"undeclared facet {name!r}")
+        vocab = FACET_VOCAB[name]
+        if vocab is not None and value not in vocab:
+            raise EnvelopeError(f"facet {name}={value!r} not in vocabulary")
+    for ref in env.get("material") or []:
+        d = ref.get("digest", "")
+        if not (d.startswith("sha256:") and len(d) == 71):
+            raise EnvelopeError("material digest must be sha256:<64 hex>")
+
+
+class CasStore:
+    """Content-addressed material store; exact original bytes preserved."""
+
+    def __init__(self, root: pathlib.Path):
+        self.root = root
+        root.mkdir(parents=True, exist_ok=True)
+
+    def put(self, data: bytes) -> str:
+        digest = tagged_digest(data)
+        path = self.root / digest[7:]
+        if not path.exists():
+            tmp = path.with_suffix(".tmp")
+            tmp.write_bytes(data)
+            os.replace(tmp, path)
+        return digest
+
+    def get(self, digest: str) -> bytes:
+        return (self.root / digest[7:]).read_bytes()
+
+    def has(self, digest: str) -> bool:
+        return (self.root / digest[7:]).exists()
+
+
+class BoardLog:
+    """Append-only JSONL act log for one board. The log is authority."""
+
+    def __init__(self, directory: pathlib.Path):
+        self.dir = directory
+        directory.mkdir(parents=True, exist_ok=True)
+        self.log_path = directory / "log.jsonl"
+        self.refusal_path = directory / "refusals.jsonl"
+        self.lock_path = directory / ".writer.lock"
+        self._thread_lock = threading.Lock()
+
+    def acts(self) -> list[dict]:
+        if not self.log_path.exists():
+            return []
+        return [json.loads(l) for l in
+                self.log_path.read_text().splitlines() if l.strip()]
+
+    def refusals(self) -> list[dict]:
+        if not self.refusal_path.exists():
+            return []
+        return [json.loads(l) for l in
+                self.refusal_path.read_text().splitlines() if l.strip()]
+
+    def base_digest(self) -> str:
+        data = self.log_path.read_bytes() if self.log_path.exists() else b""
+        return tagged_digest(data)
+
+    def _append(self, path: pathlib.Path, record: dict) -> None:
+        with open(path, "a") as f:
+            f.write(json.dumps(record, sort_keys=True) + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+
+    def append_act(self, record: dict) -> int:
+        position = len(self.acts()) + 1
+        self._append(self.log_path, {"position": position, **record})
+        return position
+
+    def append_refusal(self, record: dict) -> None:
+        self._append(self.refusal_path, record)
+
+    def lock(self):
+        """Context manager: one writer per board, thread + process."""
+        board = self
+
+        class _Lock:
+            def __enter__(self):
+                board._thread_lock.acquire()
+                self.f = open(board.lock_path, "a+")
+                fcntl.flock(self.f.fileno(), fcntl.LOCK_EX)
+                return board
+
+            def __exit__(self, *exc):
+                fcntl.flock(self.f.fileno(), fcntl.LOCK_UN)
+                self.f.close()
+                board._thread_lock.release()
+        return _Lock()
+
+
+class Writer:
+    def __init__(self, workspace: pathlib.Path, judge, cas=None):
+        self.workspace = workspace
+        self.judge = judge
+        self.cas = cas or CasStore(workspace / "cas")
+        self._boards: dict[str, BoardLog] = {}
+        # Fault-injection hook for tests: called after append, may raise
+        # to simulate a lost response / uncertain write.
+        self.after_append_hook = None
+
+    def board(self, name: str) -> BoardLog:
+        if name not in self._boards:
+            self._boards[name] = BoardLog(self.workspace / name)
+        return self._boards[name]
+
+    # -- receipts -----------------------------------------------------
+    def _receipt_index(self, board: BoardLog) -> dict[str, dict]:
+        """Rebuilt from log + refusal journal; never stored as truth."""
+        index = {}
+        for rec in board.acts():
+            env = rec["envelope"]
+            index[env["request_key"]] = {
+                "status": "accepted", "request_key": env["request_key"],
+                "board": env["board"], "position": rec["position"],
+                "envelope_digest": tagged_digest(canonical(env))}
+        for rec in board.refusals():
+            index.setdefault(rec["request_key"], rec)
+        return index
+
+    def receipt(self, board_name: str, request_key: str) -> dict | None:
+        return self._receipt_index(self.board(board_name)).get(request_key)
+
+    # -- preview / confirm ---------------------------------------------
+    def preview(self, env: dict) -> dict:
+        validate_envelope(env)
+        board = self.board(env["board"])
+        verdict = self.judge({**env["act"], "actor": env["principal"], "board": env["board"]}, [r["envelope"]["act"]
+                                          for r in board.acts()])
+        review_id = tagged_digest(canonical(
+            {"base": board.base_digest(), "envelope": env}))
+        return {"review_id": review_id, "accepted": verdict.accepted,
+                "code": verdict.code, "reason": verdict.reason,
+                "effects": verdict.effects, "base": board.base_digest()}
+
+    def confirm(self, env: dict, review_id: str) -> dict:
+        validate_envelope(env)
+        board = self.board(env["board"])
+        with board.lock():
+            prior = self._receipt_index(board).get(env["request_key"])
+            if prior is not None:
+                if prior.get("envelope_digest") not in (
+                        None, tagged_digest(canonical(env))):
+                    raise EnvelopeError(
+                        "request_key reused with a different envelope")
+                if prior["status"] != "unknown":
+                    return prior  # retry returns the same answer
+                # unknown: resolve against the log (index already did);
+                # not in log => it never landed, fall through to retry.
+            expected = tagged_digest(canonical(
+                {"base": board.base_digest(), "envelope": env}))
+            if review_id != expected:
+                return {"status": "stale", "request_key": env["request_key"],
+                        "board": env["board"],
+                        "reason": "log moved since preview; re-preview"}
+            for ref in env.get("material") or []:
+                if not self.cas.has(ref["digest"]):
+                    return self._refuse(board, env, None,
+                                        "material digest not in CAS")
+            verdict = self.judge({**env["act"], "actor": env["principal"], "board": env["board"]}, [r["envelope"]["act"]
+                                              for r in board.acts()])
+            if not verdict.accepted:
+                return self._refuse(board, env, verdict.code, verdict.reason)
+            try:
+                position = board.append_act({"envelope": env})
+                if self.after_append_hook:
+                    self.after_append_hook()
+            except Exception:
+                receipt = {"status": "unknown",
+                           "request_key": env["request_key"],
+                           "board": env["board"],
+                           "envelope_digest": tagged_digest(canonical(env)),
+                           "reason": "write outcome uncertain; retry with "
+                                     "same request_key to resolve"}
+                board.append_refusal(receipt)
+                return receipt
+            return {"status": "accepted", "request_key": env["request_key"],
+                    "board": env["board"], "position": position,
+                    "envelope_digest": tagged_digest(canonical(env))}
+
+    def _refuse(self, board, env, code, reason) -> dict:
+        receipt = {"status": "refused", "request_key": env["request_key"],
+                   "board": env["board"], "code": code, "reason": reason,
+                   "envelope_digest": tagged_digest(canonical(env))}
+        board.append_refusal(receipt)
+        return receipt
+
+    def submit(self, env: dict) -> dict:
+        """Preview+confirm in one call (Assemble services path)."""
+        return self.confirm(env, self.preview(env)["review_id"])
+
+    def submit_batch(self, envelopes: list[dict],
+                     atomic: bool = False) -> list[dict]:
+        """JSON batch frame expands to separate acts. Partial outcomes
+        honest by default; atomic only when declared (Card 9)."""
+        if atomic:
+            board = self.board(envelopes[0]["board"]) if envelopes else None
+            acts = [r["envelope"]["act"] for r in board.acts()] if board else []
+            for env in envelopes:  # judge the whole frame first
+                validate_envelope(env)
+                v = self.judge(env["act"], acts)
+                if not v.accepted:
+                    return [{"status": "refused",
+                             "request_key": e["request_key"],
+                             "board": e["board"], "code": v.code,
+                             "reason": "atomic batch refused: " + v.reason}
+                            for e in envelopes]
+                acts = acts + [env["act"]]
+        return [self.submit(env) for env in envelopes]
