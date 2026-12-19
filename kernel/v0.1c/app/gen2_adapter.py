@@ -222,6 +222,20 @@ def judge(act: dict, log_acts: list) -> WriterVerdict:
             return WriterVerdict(False, 603,
                 "facet law: target digest names no recorded act", (), False)
         candidate.cites = (mapping[fa["target_digest"]],)
+    # Canonical digest wins (owner decision 2026-12-19): citations may
+    # name acts by canonical/receipt digest, tagged or bare; translate
+    # to kernel history identity for resolution only. Identity outside
+    # the kernel is canonical everywhere.
+    if candidate.cites:
+        replayed = _replay(log_acts)
+        mapping = {}
+        for raw, hist in zip(log_acts, replayed.history):
+            a = raw if isinstance(raw, K.Act) else act_from_dict(raw)
+            mapping[K.act_digest(a)] = K.act_digest(hist)
+            mapping[K.act_digest(hist)] = K.act_digest(hist)
+        candidate.cites = tuple(
+            mapping.get(c.removeprefix("sha256:"), c)
+            for c in candidate.cites)
     k = _replay(log_acts)
     v = k.apply(candidate)
     effects = ()
@@ -423,7 +437,10 @@ def grant_demo_envelopes(board="babb-work"):
 
 
 def canonical_act(act_dict: dict) -> tuple[bytes, str]:
-    """Canonical act serialization: the kernel's own canonical form
+    """Canonical act serialization, the one act identity everywhere
+    (owner decision 2026-12-19: canonical digest wins). Kernel history
+    digest is a replay artefact (derived fields, filled grant_id) and
+    never act identity outside the kernel. The kernel's canonical form
     (sorted keys, tight separators, OPEN/Absence lowered, idempotent_retry
     excluded from identity), UTF-8 bytes, and its sha256:-tagged digest.
     This is the byte identity citations and the log chain bind to."""
