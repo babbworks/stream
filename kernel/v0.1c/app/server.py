@@ -39,7 +39,8 @@ class App:
     def writer(self):
         if self._writer is None:
             self._writer = writer_boundary.Writer(
-                self.workspace / ".writer", gen2_adapter.judge)
+                self.workspace / ".writer", gen2_adapter.judge,
+                canonicalize=gen2_adapter.canonical_act)
         return self._writer
         self.port = None
 
@@ -178,6 +179,9 @@ def handler(app):
                     raise ValueError("request must be an object")
                 path = urlsplit(self.path).path
                 with app.lock:
+                    if path == "/api/writer/verify":
+                        board = app.writer.board(body.get("board", "babb-work"))
+                        return self.send_data(200, board.verify())
                     if path == "/api/writer/demo-seed":
                         receipts = [app.writer.submit(e) for e in
                                     gen2_adapter.grant_demo_envelopes(

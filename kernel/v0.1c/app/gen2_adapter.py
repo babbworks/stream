@@ -17,6 +17,7 @@ stored state). Refusals are first-class rows.
 from __future__ import annotations
 
 import copy
+import hashlib
 import dataclasses
 import os
 import sys
@@ -313,3 +314,13 @@ def grant_demo_envelopes(board="babb-work"):
             env("demo-grant-ada", grant),
             env("demo-post-24", post(24), "ada"),
             env("demo-post-30", post(30), "ada")]
+
+
+def canonical_act(act_dict: dict) -> tuple[bytes, str]:
+    """Canonical act serialization: the kernel's own canonical form
+    (sorted keys, tight separators, OPEN/Absence lowered, idempotent_retry
+    excluded from identity), UTF-8 bytes, and its sha256:-tagged digest.
+    This is the byte identity citations and the log chain bind to."""
+    act = act_from_dict(act_dict)
+    data = K.canonical_bytes(act.canonical())
+    return data, "sha256:" + hashlib.sha256(data).hexdigest()
