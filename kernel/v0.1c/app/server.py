@@ -1,4 +1,4 @@
-"""Local v0.1c Reader app. Run: python3 -I kernel/v0.1c/app/server.py WORKSPACE"""
+"""Stream app. Run: python3 -I kernel/v0.1c/app/server.py [WORKSPACE] [--port N] [--doctor]"""
 import argparse
 import hmac
 import hashlib
@@ -540,7 +540,7 @@ def serve(workspace, port=8765):
     app = App(workspace)
     server = ThreadingHTTPServer(("127.0.0.1", port), handler(app))
     app.port = server.server_address[1]
-    print(f"STREAM Reader: http://127.0.0.1:{app.port}/  workspace: {app.workspace}", flush=True)
+    print(f"Stream: http://127.0.0.1:{app.port}/  workspace: {app.workspace}  head: {head()}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -549,13 +549,41 @@ def serve(workspace, port=8765):
         server.server_close()
 
 
+def head():
+    try:
+        out = subprocess.run(["git", "-C", str(HERE), "rev-parse", "--short", "HEAD"],
+                             capture_output=True, text=True, timeout=5)
+        return out.stdout.strip() or "unknown"
+    except Exception:
+        return "unknown"
+
+
+def doctor(workspace):
+    ws = Path(workspace).expanduser()
+    print(f"stream head: {head()}")
+    print(f"workspace: {ws} ({'exists' if ws.is_dir() else 'will be created on serve'})")
+    if ws.is_dir():
+        logs = sorted(p.name for p in ws.iterdir() if p.is_dir() and (p / "log.stream").is_file())
+        print(f"logs: {', '.join(logs) or 'none'}")
+        print(f"writer boards: {sorted(p.name for p in (ws / '.writer').iterdir()) if (ws / '.writer').is_dir() else 'none yet'}")
+    print("provider token: " + ("set (STREAM_READER_TOKEN)" if os.environ.get("STREAM_READER_TOKEN") else "unset; per-run token generated, Bonjour needs matching token"))
+    print("trusted keys: " + ("set (STREAM_BONJOUR_TRUSTED_KEYS)" if os.environ.get("STREAM_BONJOUR_TRUSTED_KEYS") else "unset; signed Bonjour claims will refuse, label-only compose works"))
+    print("bind: 127.0.0.1 loopback only")
+    return 0
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Local STREAM v0.1c Reader")
-    parser.add_argument("workspace", help="directory whose immediate children hold logs")
+    parser = argparse.ArgumentParser(description="Stream: Views and bridged services over Stream logs")
+    parser.add_argument("workspace", nargs="?", default="~/stream-workspace",
+                        help="directory whose immediate children hold logs (default ~/stream-workspace, created if missing)")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--doctor", action="store_true", help="print workspace/board/provider checks and exit")
     args = parser.parse_args()
+    if args.doctor:
+        return doctor(args.workspace)
+    Path(args.workspace).expanduser().mkdir(parents=True, exist_ok=True)
     serve(args.workspace, args.port)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

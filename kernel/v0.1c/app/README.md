@@ -7,10 +7,14 @@ boundary. Built on the experimental v0.1c Reader foundations lab app. It
 uses the v0.1c wire codec and reference kernel. It does not declare a new
 standard version or adopt the proposed pack formats.
 
-From the repository root, start the app for a local workspace:
+From the repository root, one command (workspace defaults to
+`~/stream-workspace`, created if missing; loopback only):
 
 ```sh
-kernel/v0.1c/cli/stream serve ~/making
+python3 -I kernel/v0.1c/app/server.py
+# open http://127.0.0.1:8765/  tabs: Free Form / Questions / Logger / Registry
+python3 -I kernel/v0.1c/app/server.py ~/making --port 8766
+python3 -I kernel/v0.1c/app/server.py --doctor   # workspace/board/provider checks
 ```
 
 Open the printed local address in a browser. The workspace lists log directories
