@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-17-aud-fuzz",
+  "title": "AUD fuzz lane",
+  "question": "Does differential fuzzing hold conservation and equation-seal invariants over random pair postings?",
+  "author": "muse",
+  "created": "2026-12-17",
+  "kind": "changes",
+  "base": {
+    "commit": "99d43f17b0376b901fc9408f0d4fedd6e8c6d607",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/gen-spec-2.md",
+      "how": "tests"
+    }
+  ]
+}
