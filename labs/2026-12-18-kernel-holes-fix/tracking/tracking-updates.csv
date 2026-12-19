@@ -1,0 +1,18 @@
+sheet,row,update
+declared-breaks,HOLE-01..06,appended bug-fix rows
+statements-additions,5 rows,candidate marker holes-fix-2026-12-18 IDs owed at landing
+findings,FND-HOLE-01..06,proposed IDs deduplicate vs FND-OC at landing
+conformance,secondary32-vectors,96 rows now executed by runner test
+support-docs,FREEZE/README/test-count,regenerate at landing push watching
+declared-breaks,PIN-01,appended boundary-pin declared break
+findings,FND-168,appended; decision d-116 in bundle spec/decisions/decisions.csv
+statements,STMT-451/452,appended adopted marker card 1A
+owner-card,1B born-empty,"recommendation prepared, undecided"
+declared-breaks,EMPTY-01,appended born-empty declared break
+findings,FND-169,appended; decision d-117 in bundle spec/decisions/decisions.csv
+statements,STMT-453/454,appended adopted marker sub-card 1B
+owner-card,2 canonical reorder,"recommendation prepared, undecided (tracking/next-card-canonical-reorder.md)"
+declared-breaks,CANON-01,appended canonical-reorder declared break
+findings,FND-170,appended; decision d-118 in bundle spec/decisions/decisions.csv
+statements,STMT-455/456/457,appended adopted marker card 2
+owner-card,3 Bonjour registry,"recommendation prepared, undecided (tracking/next-card-bonjour-registry.md)"

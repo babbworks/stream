@@ -1,4 +1,4 @@
-"""STREAM gen-spec-2.1 candidate kernel: 32 M=1,D=1 secondary-reachable (local, not adopted).
+"""STREAM gen-spec-2.1 candidate kernel. Cards 1-12 amendment 2026-12-19 staged: DIGEST-01 tagged typed digest (Card 1); sector_profile/operator_stance naming (Card 5, schemas/docs; kernel Profile class = sector profile).: 32 M=1,D=1 secondary-reachable (local, not adopted).
 Secondary law: direct initiation refuses 600; kind=act citing live pending
 antecedent c-1 via data.secondary_cite (in cites) closes/reverses it.
 
@@ -37,7 +37,9 @@ F3 duplicate 611 / flagged retry no-op (B2, retained); F4 posting
 requires admitted boundary + grant (authority clause); F5 closed
 centre vocabularies + bounded/instant deadline + genesis field list
 (kernel side, retained); F6 self-consent scoped (admit-only actions,
-never unbounded), anchor grant-scoped, uses=0 refuses, revoke
+never unbounded), anchor grant-scoped, born-empty grant bottom
+(amendment 2026-12-18 sub-card 1B: empty actions and/or uses=0
+mint, authorise nothing), revoke
 standing granter/root (self-consent holder-granter may revoke own).
 """
 from __future__ import annotations
@@ -57,7 +59,8 @@ __all__ = [
     "parse_canonical", "derive_o", "CODES", "BRIDGE", "UNMAPPABLE",
     "PRECEDENCE", "compiled_coordinate", "act_digest",
     "validate_typed_value", "compose_address", "ADDRESS_IDENTITY",
-    "EMPTY_HISTORY_DIGEST",
+    "EMPTY_HISTORY_DIGEST", "act_footprint", "acts_conflict",
+    "canonical_order", "canonical_history_digest",
 ]
 
 VERBS = ['OPEN', 'SEAL', 'CREATE', 'SUPERSEDE', 'AUTHORISE', 'SURRENDER', 'ACCEPT', 'SPEND', 'ADMIT', 'RELEASE', 'ATTEST', 'DISPUTE', 'GRANT', 'REVOKE', 'CREDIT', 'DISBURSE', 'NEST', 'UNNEST', 'DECLARE', 'RETRACT', 'REQUEST', 'EXPIRE', 'RESERVE', 'BUDGET', 'INVITE', 'SPLIT', 'ALLEGE', 'DISAVOW', 'DELEGATE', 'RECALL', 'PLEDGE', 'ALLOT', 'RESUME', 'SUSPEND', 'CONFIGURE', 'UNSET', 'REINSTATE', 'LOCK', 'CHARGE', 'DISCHARGE', 'INTAKE', 'RETURN', 'GRADE', 'DEGRADE', 'LICENCE', 'FORBID', 'DRAW', 'TAP', 'REHEARSE', 'MOTHBALL', 'AUTOMATE', 'DEPRECATE', 'APPLY', 'LAPSE', 'ORDER', 'PROJECT', 'TRIAL', 'RECLAIM', 'SPECIFY', 'WAIVE', 'OFFER', 'WARN', 'TENDER', 'BILL', 'CAPTURE', 'DISCARD', 'JOURNAL', 'STRIKE', 'SHARE', 'RESTRICT', 'LEARN', 'GIVE', 'JOIN', 'LEAVE', 'NOTE', 'WITHDRAW', 'ALLOW', 'BAR', 'RECEIVE', 'SEND', 'STAGE', 'PACK', 'ESTIMATE', 'QUESTION', 'ASK', 'VOID', 'EARMARK', 'SAVE', 'SCHEDULE', 'CANCEL', 'RECOMMEND', 'RESCHEDULE', 'DEPUTISE', 'DEFER', 'QUERY', 'REMIND', 'ACT', 'PAUSE', 'START', 'FINISH', 'UNLOCK', 'TRIP', 'LOAD', 'EXPENSE', 'ATTEND', 'DEPART', 'INSPECT', 'REJECT', 'CLEAR', 'DENY', 'DELIVER', 'PAY', 'TRY', 'PARK', 'AIM', 'CONDEMN', 'PETITION', 'UNPETITION', 'FETCH', 'FORECAST', 'BOOK', 'RELINQUISH', 'AGREE', 'COMPLETE', 'ASSIGN', 'UNASSIGN', 'INVOICE', 'QUOTE']
@@ -241,7 +244,10 @@ def _is_int(v) -> bool:
     return isinstance(v, int) and not isinstance(v, bool)
 
 
-_DIGEST_RE = re.compile(r"^[0-9a-f]{64}$")
+# Card 1 (2026-12-19, DIGEST-01): spec wins -- typed digest value is
+# algorithm-tagged sha256:<64 lowercase hex>; bare hex refuses 710.
+# No silent normalisation: bare and tagged never compare equal.
+_DIGEST_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 TYPED_KINDS = ("text", "digest", "enum", "ordinal", "void", "quantity")
 
 
@@ -260,7 +266,7 @@ def validate_typed_value(m) -> Optional[Verdict]:
             return Verdict.refuse(710, "Q53 text value non-empty string")
     elif t == "digest":
         if not isinstance(v, str) or not _DIGEST_RE.match(v):
-            return Verdict.refuse(710, "Q53 digest value is 64 lowercase hex")
+            return Verdict.refuse(710, "Q53/DIGEST-01 digest value is sha256:<64 lowercase hex>; bare hex refuses")
     elif t == "enum":
         values = m.get("values")
         if not isinstance(values, (list, tuple)) or not values or v not in values:
@@ -364,8 +370,9 @@ class Scope:
                 return Verdict.refuse(704, "scope identity field explicit "
                                            "string or OPEN", name)
         if not isinstance(self.uses, ExplicitOpen) and \
-                not (_is_int(self.uses) and self.uses >= 1):
-            return Verdict.refuse(710, "scope.uses int >= 1 or OPEN")
+                not (_is_int(self.uses) and self.uses >= 0):
+            return Verdict.refuse(710, "scope.uses int >= 0 or OPEN; "
+                                       "zero is born-empty bottom (5.2)")
         if not isinstance(self.expiry, ExplicitOpen) and \
                 not (_is_int(self.expiry) and self.expiry >= 0):
             return Verdict.refuse(710, "scope.expiry int tick >= 0 or OPEN")
@@ -410,7 +417,11 @@ class Grant:
 
     @property
     def live(self):
-        return not self.revoked and (self.uses_left is None or self.uses_left > 0)
+        # Born-empty bottom (5.2, amendment 2026-12-18): empty actions
+        # or uses_left 0 authorises nothing and is not live standing
+        # for delegate/amend-by-holder either.
+        return not self.revoked and bool(self.actions) and \
+            (self.uses_left is None or self.uses_left > 0)
 
     def covers(self, action, counterparty=None, kind=None, boundary=None,
                clock=None, ignore_expiry=False):
@@ -497,18 +508,51 @@ class Profile:
         return None
 
     def narrower_than(self, parent: "Profile") -> bool:
-        """Q37 author-asserted narrowing, mechanically checked subset."""
+        """Q37 same-or-narrower, mechanically sound subset (2026-12-18
+        holes fix): child schema keys exactly parent's (a new dimension
+        accepts openings parent refuses as undeclared); per parameter
+        type/unit identical, open_ok only if parent permits, a parent
+        bound may only tighten and may never be omitted, a child may
+        add a bound where parent had none; added refusals superset;
+        every parent promotion retained with bound no wider (pace)."""
         if parent.hash not in self.parents:
             return False
         if not set(parent.added_refusals) <= set(self.added_refusals):
             return False
+        if set(self.schema) != set(parent.schema):
+            return False
         for name, ps in parent.schema.items():
             cs = self.schema.get(name)
-            if cs is None:
+            if not isinstance(cs, dict) or not isinstance(ps, dict):
                 return False
-            if "min" in ps and cs.get("min", ps["min"]) < ps["min"]:
+            if cs.get("type", "int") != ps.get("type", "int"):
                 return False
-            if "max" in ps and cs.get("max", ps["max"]) > ps["max"]:
+            if cs.get("unit") != ps.get("unit"):
+                return False
+            if cs.get("open_ok") and not ps.get("open_ok"):
+                return False
+            if "min" in ps and ("min" not in cs or cs["min"] < ps["min"]):
+                return False
+            if "max" in ps and ("max" not in cs or cs["max"] > ps["max"]):
+                return False
+            # unknown schema keys must match exactly: an unrecognised
+            # key is not a tightening the kernel can verify.
+            for key in set(ps) | set(cs):
+                if key in ("type", "unit", "open_ok", "min", "max"):
+                    continue
+                if cs.get(key) != ps.get(key):
+                    return False
+        for pp in parent.promotions:
+            match = [cp for cp in self.promotions
+                     if cp.get("field") == pp.get("field")]
+            if not match:
+                return False
+            pb, cb = pp.get("bound"), match[0].get("bound")
+            if isinstance(pb, (int, float)) and not isinstance(pb, bool):
+                if not isinstance(cb, (int, float)) or isinstance(cb, bool) \
+                        or cb > pb:
+                    return False
+            elif cb != pb:
                 return False
         return True
 
@@ -737,6 +781,360 @@ def derive_o(act: Act, owner_boundary: str) -> Optional[int]:
     return 0 if principal == owner_boundary else 1
 
 
+# -- canonical reorder / history digest (amendment 2026-12-18, card 2) --
+# Owner ruling: canonical reorder of independent acts is LAW; the
+# history digest is computed over the canonical order, not arrival
+# order. Definitions (spec 10.1a, normative):
+#
+# Footprint: each RECORDED act has a read set and a write set over
+# named resources, derived only from the recorded history itself
+# (the act's canonical form plus the opening/mint acts in the same
+# history that fix board deadlines and grant uses/expiry/parentage).
+# No wall clock, no arrival index, no implementation state enters.
+# Unknown/unresolvable context degrades conservatively (finite uses,
+# clock read, sentinel conflict), never optimistically.
+#
+# Conflict: acts conflict iff one writes a resource the other reads
+# or writes, with "*" matching any component. Write/write on
+# append/set-add resources (history-all, bookkeys, member, clock)
+# commutes and is not a conflict; a READ of one of those against a
+# write still conflicts (seal reads history-all; closure reads
+# bookkeys; posting reads member admission; expiry/horizon read
+# clock). Independent = no conflict. The criterion is sufficient,
+# not necessary: some conflicting pairs commute in fact and are
+# nevertheless ordered (declared loss, CANON-01).
+#
+# Dependency DAG: edge earlier->later (arrival) for every conflicting
+# pair. Canonical order = lexicographically smallest topological
+# order, tie-break (act_digest, canonical_bytes). Histories related
+# by independent adjacent swaps have the same nodes and the same
+# conflict edges, hence the same canonical order and digest.
+# Dependent relative order is never changed by the sort.
+#
+# Digest: H0 = sha256(b"stream:canonical-history:v1:empty");
+# Hi = sha256(bytes.fromhex(H(i-1)) + canonical_bytes(act_i)) over
+# canonical order. Arrival order of independent acts is therefore
+# NOT attested by the digest (owner-accepted cost, card 2 option A);
+# the log itself still records arrival sequence for replay/audit.
+_CANON_APPEND = frozenset({"history-all", "bookkeys", "member", "clock"})
+_LIFECYCLE_WRITE = frozenset({"suspend", "resume", "close_accept",
+                              "close_carry_out", "close_force", "sever"})
+
+
+def _canon_context(history):
+    """Board deadlines + grant uses/expiry/parentage from the recorded
+    opening/mint acts in `history` itself. Deterministic in the set
+    of recorded acts; arrival order does not change the result
+    (a gid/board is minted/opened by exactly one recorded act)."""
+    boards, grants = {}, {}
+    for a in history:
+        d = a.data if isinstance(a.data, dict) else {}
+        if a.kind in ("genesis", "initiate"):
+            boards[a.board] = d.get("horizon_deadline")
+            og = d.get("owner_grant") or {}
+            gid = d.get("owner_grant_created")
+            if gid:
+                sc = og.get("scope")
+                grants[gid] = {"uses": getattr(sc, "uses", None),
+                               "expiry": getattr(sc, "expiry", None),
+                               "parent": None}
+            created = d.get("initial_grants_created") or []
+            for ig, igid in zip(d.get("initial_grants", []) or [], created):
+                sc = ig.get("scope")
+                grants[igid] = {"uses": getattr(sc, "uses", None),
+                                "expiry": getattr(sc, "expiry", None),
+                                "parent": None}
+        elif a.kind in ("grant", "delegate", "auto_accept"):
+            gid = d.get("grant_created")
+            if gid:
+                sc = d.get("scope")
+                grants[gid] = {"uses": getattr(sc, "uses", None),
+                               "expiry": getattr(sc, "expiry", None),
+                               "parent": a.grant_id}
+    return {"boards": boards, "grants": grants}
+
+
+def _grant_chain(gid, ctx):
+    out, seen = [], set()
+    while gid is not None and gid not in seen:
+        seen.add(gid)
+        out.append(gid)
+        info = ctx["grants"].get(gid)
+        gid = info.get("parent") if info else None
+    return out
+
+
+def act_footprint(act, ctx=None):
+    """(reads, writes) resource sets for a recorded act (spec 10.1a).
+    `ctx` from _canon_context(history); without it, conservative."""
+    if ctx is None:
+        ctx = {"boards": {}, "grants": {}}
+    R, W = set(), set()
+    b = act.board
+    d = act.data if isinstance(act.data, dict) else {}
+    roles = act.roles if isinstance(act.roles, dict) else {}
+    try:
+        dig = act_digest(act)
+    except Exception:
+        return {("*",)}, {("*",)}
+    R.add(("seen", dig)); W.add(("seen", dig))
+    W.add(("history", dig)); W.add(("history-all",))
+    if act.kind not in BRIDGE:
+        R.add(("*",)); W.add(("*",))
+        return R, W
+    record_only = act.kind in ("act", "begin", "end") and (
+        act.phase == Phase.SAMPLE or act.stratum != Stratum.ENACTED)
+    for cite in act.cites or ():
+        R.add(("history", cite))
+    for key in ("secondary_cite", "settles", "records", "projection_cite"):
+        tgt = d.get(key)
+        if isinstance(tgt, str):
+            R.add(("history", tgt))
+            if key != "projection_cite" and not record_only:
+                W.add(("claim", tgt))
+            if key == "secondary_cite":
+                R.add(("pending", b, tgt))
+                if not record_only:
+                    W.add(("pending", b, tgt))
+    if act.kind in ("genesis", "initiate"):
+        if act.kind == "initiate":
+            parent = d.get("parent")
+            R |= {("board-state", parent), ("profile", parent)}
+        owner = d.get("owner", act.actor)
+        W |= {("board-state", b), ("profile", b), ("clock", b),
+              ("registry", b, owner), ("member", b, owner),
+              ("gid-counter",)}
+        if d.get("owner_grant_created"):
+            W.add(("grant", d["owner_grant_created"]))
+        for ig in d.get("initial_grants", []) or []:
+            W.add(("registry", b, ig.get("holder")))
+            W.add(("member", b, ig.get("holder")))
+        for igid in d.get("initial_grants_created", []) or []:
+            W.add(("grant", igid))
+    else:
+        R |= {("board-state", b), ("profile", b)}
+    if record_only:
+        # Clause-7 exit: judged on form/coordinate/phase/citation and
+        # board existence; effects nothing, consumes no use.
+        c = compiled_coordinate(act)
+        if c is not None and coord_of(c).secondary and \
+                act.phase == Phase.END:
+            R.add(("interval", b, d.get("secondary_cite")))
+        return R, W
+    # Authority (enacted, non-genesis): registry search, covering grant
+    # + ancestors, finite-use consumption, clock via deadline/expiry.
+    if act.kind != "genesis":
+        auth_board = d.get("parent") if act.kind == "initiate" else b
+        R.add(("registry", auth_board, act.actor))
+        deadline = ctx["boards"].get(auth_board, "unknown")
+        if deadline == "unknown" or _is_int(deadline):
+            R.add(("clock", auth_board))
+        if act.grant_id is not None:
+            for gid in _grant_chain(act.grant_id, ctx):
+                R.add(("grant", gid)); R.add(("grant-subtree", gid))
+                info = ctx["grants"].get(gid)
+                if info is None or _is_int(info.get("expiry")):
+                    R.add(("clock", auth_board))
+            info = ctx["grants"].get(act.grant_id)
+            if info is None or _is_int(info.get("uses")):
+                W.add(("uses", act.grant_id))
+        else:
+            # No recorded covering grant (e.g. self-consent revoke,
+            # member-side auto-accept): authority search outcome is
+            # registry-dependent; clock conservatively read.
+            R.add(("clock", auth_board))
+    k = act.kind
+    if k in ("grant", "delegate", "auto_accept"):
+        holder = d.get("holder") or roles.get("holder") or roles.get("for")
+        if k == "auto_accept":
+            holder = d.get("auto_accept_member") or holder or \
+                d.get("member") or act.actor
+        W |= {("registry", b, holder), ("gid-counter",)}
+        if d.get("grant_created"):
+            W.add(("grant", d["grant_created"]))
+    elif k == "revoke":
+        W.add(("grant", d.get("target_grant")))
+        R.add(("grant", d.get("target_grant")))
+    elif k == "amend_grant":
+        tgt = d.get("target_grant")
+        R.add(("grant", tgt)); W.add(("grant", tgt))
+        W.add(("uses", tgt)); W.add(("grant-subtree", tgt))
+    elif k == "admit":
+        member = d.get("member") or roles.get("member") or roles.get("s")
+        W.add(("member", b, member))
+        R.add(("registry", b, member))  # auto-accept search
+        prov = d.get("admission_provenance")
+        if isinstance(prov, str) and prov.startswith("auto:"):
+            auto_gid = prov[5:]
+            R.add(("grant", auto_gid))
+            info = ctx["grants"].get(auto_gid)
+            if info is None or _is_int(info.get("uses")):
+                W.add(("uses", auto_gid))
+    elif k in ("post", "reserve"):
+        frm, to, kind = d.get("from_boundary"), d.get("to_boundary"), d.get("kind")
+        W.add(("book", b, frm, kind))
+        W.add(("book", b, (to + ":reserve") if k == "reserve"
+               and isinstance(to, str) else to, kind))
+        if k == "reserve":
+            W.add(("book", b, to, kind))
+        W.add(("bookkeys", b))
+        R.add(("kind", b, kind)); R.add(("placement-level", b, kind))
+        for bd in (frm, to):
+            if isinstance(bd, str) and not bd.startswith("outside:"):
+                R.add(("member", b, bd))
+    elif k == "reserve_release":
+        W.add(("book", b, str(d.get("boundary")) + ":reserve", d.get("kind")))
+        W.add(("book", b, d.get("boundary"), d.get("kind")))
+        R.add(("kind", b, d.get("kind")))
+        if isinstance(d.get("boundary"), str):
+            R.add(("member", b, d["boundary"]))
+    elif k == "post_pair":
+        for leg in d.get("legs", []) or []:
+            if isinstance(leg, (list, tuple)) and len(leg) == 2:
+                W.add(("book", b, d.get("boundary"), leg[0]))
+                R.add(("kind", b, leg[0]))
+        W.add(("bookkeys", b))
+        if isinstance(d.get("boundary"), str):
+            R.add(("member", b, d["boundary"]))
+    elif k == "define_kind":
+        W.add(("kind", b, d.get("name")))
+    elif k == "anchor":
+        W.add(("clock", b))
+    elif k == "seal":
+        R.add(("history-all",))  # seal_digest binds whole prefix
+    elif k == "contact":
+        R.add(("board-state", d.get("sender_board")))
+        R.add(("profile", d.get("sender_board")))
+    elif k in _LIFECYCLE_WRITE:
+        W.add(("board-state", b))
+        if k.startswith("close_") or k == "sever":
+            R.add(("bookkeys", b)); R.add(("book", b, "*", "*"))
+            R.add(("pending", b, "*")); W.add(("pending", b, "*"))
+            W.add(("gaps", b)); W.add(("offer", b, "*"))
+        if k == "sever":
+            succ = d.get("successor")
+            R.add(("board-state", succ))
+            W.add(("book", succ, "*", "*")); W.add(("bookkeys", succ))
+            W.add(("grant", "*"))  # admit grants revoked board-wide
+    elif k == "close_offer":
+        W.add(("offer", b, d.get("offer_id", "offer-1")))
+    elif k == "close_refuse":
+        R.add(("offer", b, d.get("offer_id", "offer-1")))
+        W.add(("offer", b, d.get("offer_id", "offer-1")))
+    elif k in ("act", "begin", "end"):
+        c = compiled_coordinate(act)
+        if c is not None:
+            co = coord_of(c)
+            rel = RELATIONS[co.r]
+            if co.secondary:
+                if act.phase == Phase.BEGIN:
+                    W.add(("interval", b, d.get("secondary_cite")))
+                elif act.phase == Phase.END:
+                    R.add(("interval", b, d.get("secondary_cite")))
+                    W.add(("interval", b, d.get("secondary_cite")))
+                    W.add(("pending", b, "*"))
+                else:
+                    W.add(("pending", b, "*"))
+                if rel == "to" and act.phase != Phase.BEGIN:
+                    W.add(("gaps", b))
+                if rel == "may" and d.get("target_grant"):
+                    R.add(("grant", d["target_grant"]))
+                    W.add(("grant", d["target_grant"]))
+            else:
+                if co.m == 1 and co.d == 0 and act.phase in (
+                        Phase.INSTANT, Phase.BEGIN):
+                    W.add(("pending", b, dig))
+                    if rel == "is":
+                        W.add(("assertion", b, roles.get("s"),
+                               roles.get("k")))
+                if rel == "in" and roles.get("k") is not None:
+                    R.add(("placement", b, roles.get("s")))
+                    W.add(("placement", b, roles.get("s")))
+                if act.phase in (Phase.BEGIN, Phase.END):
+                    key = d.get("key") or (act.actor, c)
+                    R.add(("interval", b, str(key)))
+                    W.add(("interval", b, str(key)))
+                    if act.phase == Phase.END:
+                        W.add(("pending", b, "*"))
+    return R, W
+
+
+def _res_match(x, y):
+    return len(x) == len(y) and all(
+        a == b or a == "*" or b == "*" for a, b in zip(x, y))
+
+
+def _footprints_conflict(fa, fb):
+    ra, wa = fa; rb, wb = fb
+    if ("*",) in wa | wb:
+        return True
+    for w in wa:
+        for r in rb:
+            if _res_match(w, r):
+                return True
+    for w in wb:
+        for r in ra:
+            if _res_match(w, r):
+                return True
+    for w in wa:
+        if w[0] in _CANON_APPEND:
+            continue
+        for w2 in wb:
+            if w2[0] not in _CANON_APPEND and _res_match(w, w2):
+                return True
+    return False
+
+
+def acts_conflict(a, b, ctx=None):
+    """True iff recorded acts a, b are dependent (spec 10.1a)."""
+    return _footprints_conflict(act_footprint(a, ctx),
+                                 act_footprint(b, ctx))
+
+
+def canonical_order(history):
+    """Lexicographically smallest topological order of the dependency
+    DAG (edges earlier->later for conflicting pairs), tie-break
+    (act_digest, canonical_bytes). Pure function of the recorded
+    history; independent permutations yield the same order."""
+    import heapq
+    acts = list(history)
+    ctx = _canon_context(acts)
+    fps = [act_footprint(a, ctx) for a in acts]
+    n = len(acts)
+    succ = [[] for _ in range(n)]
+    indeg = [0] * n
+    for i in range(n):
+        for j in range(i + 1, n):
+            if _footprints_conflict(fps[i], fps[j]):
+                succ[i].append(j); indeg[j] += 1
+    keys = [(act_digest(a), canonical_bytes(a.canonical()))
+            for a in acts]
+    heap = [(keys[i], i) for i in range(n) if indeg[i] == 0]
+    heapq.heapify(heap)
+    out = []
+    while heap:
+        _, i = heapq.heappop(heap)
+        out.append(acts[i])
+        for j in succ[i]:
+            indeg[j] -= 1
+            if indeg[j] == 0:
+                heapq.heappush(heap, (keys[j], j))
+    if len(out) != n:  # DAG by construction (edges go forward)
+        raise ValueError("canonical order: dependency cycle")
+    return out
+
+
+EMPTY_HISTORY_DIGEST = _sha(b"stream:canonical-history:v1:empty")
+
+
+def canonical_history_digest(history):
+    """History digest over canonical order (spec 10.1a, CANON-01)."""
+    h = EMPTY_HISTORY_DIGEST
+    for a in canonical_order(history):
+        h = _sha(bytes.fromhex(h) + canonical_bytes(a.canonical()))
+    return h
+
+
 @dataclass
 class Board:
     bid: str
@@ -773,16 +1171,17 @@ class Board:
         return "/".join(self.address) if self.address else self.bid
 
 
-EMPTY_HISTORY_DIGEST = _sha(b"stream:empty-history:v2")
 
 
 class Kernel:
     """Replay-as-fold kernel (d-099). State derived from accepted acts.
 
-    History digest (Q48) is an incremental hash chain, O(act) per
-    accepted act, O(1) to read/seal:
-      h0 = sha256(b"stream:empty-history:v2")
-      hn = sha256(bytes.fromhex(h(n-1)) + canonical_bytes(act_n))
+    History digest (amendment 2026-12-18 card 2, CANON-01) is a
+    hash chain over the CANONICAL order of independent acts
+    (spec 10.1a), not arrival order; computed lazily and cached,
+    invalidated on append. Recompute is O(n^2) footprint pairs in
+    this reference kernel -- a declared cost, not O(1) (Q48
+    incremental construction superseded for history digest).
     Effect digest is cached and invalidated on mutation (recompute is
     O(state) on query after a change; not claimed incremental)."""
 
@@ -793,19 +1192,18 @@ class Kernel:
         self.verdicts: list[Verdict] = []
         self._seen: set = set()
         self._gid = 0
-        self._history_digest = EMPTY_HISTORY_DIGEST
+        self._history_digest = None  # canonical digest cache
         self._effect_digest: Optional[str] = None
 
     # -- digests -------------------------------------------------------
     def history_digest(self):
+        if self._history_digest is None:
+            self._history_digest = canonical_history_digest(self.history)
         return self._history_digest
 
     def recompute_history_digest(self):
-        """Independent from-scratch chain, for verification/snapshot."""
-        h = EMPTY_HISTORY_DIGEST
-        for a in self.history:
-            h = _sha(bytes.fromhex(h) + canonical_bytes(a.canonical()))
-        return h
+        """From-scratch canonical-order digest, verification/snapshot."""
+        return canonical_history_digest(self.history)
 
     def effect_state(self):
         out = {}
@@ -856,7 +1254,7 @@ class Kernel:
                 "history": copy.deepcopy(self.history),
                 "verdicts": list(self.verdicts),
                 "seen": set(self._seen), "gid": self._gid,
-                "history_digest": self._history_digest}
+                "history_digest": self.history_digest()}
 
     @classmethod
     def restore(cls, snap):
@@ -1010,9 +1408,7 @@ class Kernel:
             if submitted is not None:
                 self._seen.add(submitted)
             self._seen.add(act_digest(act))
-            self._history_digest = _sha(
-                bytes.fromhex(self._history_digest)
-                + canonical_bytes(act.canonical()))
+            self._history_digest = None  # canonical cache dirty
             self._effect_digest = None
         return v
 
@@ -1130,7 +1526,8 @@ class Kernel:
         # Clause 5: stratum / derivation. Board may not exist yet;
         # O derivation then compares against the actor (owner
         # fallback) and board existence is clause 6.
-        if act.stratum != Stratum.ENACTED and act.kind in ENACTED_ONLY:
+        if act.stratum != Stratum.ENACTED and act.kind in ENACTED_ONLY and not (
+                act.kind in ("begin", "end") and co.secondary):
             return Verdict.refuse(701, "strata never leak: reported/projected "
                                        "cannot effect enacted state", act.kind)
         board_hint = self.boards.get(act.board) \
@@ -1146,6 +1543,9 @@ class Kernel:
         board, bad = self._board_state_checks(act)
         if bad:
             return bad
+        bad = self._o_checks(act, co, board)
+        if bad:
+            return bad
         if act.kind in ("close_accept", "close_refuse") and board is not None:
             _offer, bad = self._live_offer(act, board)
             if bad:
@@ -1158,18 +1558,23 @@ class Kernel:
         bad = self._interval_citation_checks(act, board)
         if bad:
             return bad
+        # Clause-7 record-only exit (spec 1.6): sample / non-enacted
+        # generic acts passing clauses 1-7 accept here; clauses 8-13
+        # (bridge effect, board time/horizon, authority, books,
+        # profile, contact) are NOT evaluated. Secondary begin/end
+        # in reported/projected stratum are record-only every phase.
+        if act.kind in ("act", "begin", "end") and (
+                act.phase == Phase.SAMPLE
+                or act.stratum != Stratum.ENACTED) and (
+                act.kind == "act" or co.secondary):
+            return Verdict.ok("clause-7 record only (Q7/Q44/G1, spec 2.8): "
+                              "posts nothing, consumes no use, mints nothing")
         # Clause 8: bridge -- compilation existence was clause 1,
         # roles clause 4, phase clause 7; nothing remains generic.
         # Clause 9: time (horizon deadline at effect moment)
         bad = self._time_checks(act, board)
         if bad:
             return bad
-        # Record-only paths: sample purity and non-enacted act effect
-        # nothing, consume no use, need no grant (Q7, Q44).
-        if act.kind == "act" and (act.phase == Phase.SAMPLE
-                                  or act.stratum != Stratum.ENACTED):
-            return Verdict.ok("Q7/Q44/G1 record only (phase law passed): posts nothing, "
-                              "consumes no use, mints nothing")
         # Clauses 10-13 in the handler: authority, books, profile,
         # contact, in that order within each handler.
         handler = getattr(self, "_do_" + act.kind)
@@ -1441,8 +1846,10 @@ class Kernel:
     def _grant_spec_form(self, actions, scope, placement):
         if actions is None:
             return Verdict.refuse(704, "Q23 grant actions explicit or OPEN")
-        if not isinstance(actions, (set, frozenset, tuple, list)) or not actions:
-            return Verdict.refuse(704, "grant actions non-empty explicit set")
+        if not isinstance(actions, (set, frozenset, tuple, list)):
+            return Verdict.refuse(704, "grant actions explicit set; "
+                                       "empty set is born-empty bottom (5.2), "
+                                       "omission/null still refuses")
         if not all(isinstance(a, str) or isinstance(a, ExplicitOpen)
                    for a in actions):
             return Verdict.refuse(704, "grant actions are strings or OPEN")
@@ -1582,10 +1989,7 @@ class Kernel:
 
     # -- clause 5 stratum/derivation -----------------------------------
     def _derivation_checks(self, act, co, board):
-        if act.kind == "genesis":
-            if act.declared_o is not None:
-                return Verdict.refuse(500, "d-113 GENESIS O is bottom")
-            return None
+        """Clause 5: F/stratum tag only. O is clause 6 (spec 1.6/2.5)."""
         if act.kind == "act":
             if co.f == 1 and act.stratum == Stratum.ENACTED:
                 return Verdict.refuse(500, "d-111 F stratum tag mismatch")
@@ -1594,16 +1998,42 @@ class Kernel:
             if co.f == 1 and act.stratum == Stratum.PROJECTED:
                 return Verdict.refuse(500, "d-111 F=1 is reported frame; "
                                            "projection is F=0 plan record")
-        if act.declared_o is not None:
-            if act.declared_o not in (0, 1) or isinstance(act.declared_o, bool):
-                return Verdict.refuse(500, "d-113 declared O is 0 or 1")
-            owner = board.owner if board is not None else act.actor
-            derived = derive_o(act, owner)
-            if derived is None:
+        return None
+
+    def _o_checks(self, act, co, board):
+        """Clause 6 O derivation (d-113/G2, holes fix): declared O and,
+        for generic acts where the verb/coordinate is supplied, the
+        coordinate O bit itself are checked against derived O whenever
+        the named principal source resolves. S has no derivation rule
+        in adopted text (identity/pairing only: secondary c-1 pairing
+        enforces S equality); no S rule is invented here -- residual
+        spec gap documented in holes-fix report. Unresolvable
+        principal with declared O refuses 500; without declared O the
+        Appendix B role shape does not require principal fields, so
+        coordinate O cannot be derived -- residual, not silent pass
+        claimed as proof."""
+        if act.kind == "genesis":
+            if act.declared_o is not None:
+                return Verdict.refuse(500, "d-113 GENESIS O is bottom")
+            return None
+        if act.declared_o is not None and (
+                act.declared_o not in (0, 1)
+                or isinstance(act.declared_o, bool)):
+            return Verdict.refuse(500, "d-113 declared O is 0 or 1")
+        owner = board.owner if board is not None else act.actor
+        # initiate: board is parent; comparator parent owner
+        derived = derive_o(act, owner)
+        if derived is None:
+            if act.declared_o is not None:
                 return Verdict.refuse(500, "d-113 unresolvable O principal")
-            if derived != act.declared_o:
-                return Verdict.refuse(500, "d-113 O effect-location mismatch",
-                                      f"derived {derived} declared {act.declared_o}")
+            return None
+        if act.declared_o is not None and derived != act.declared_o:
+            return Verdict.refuse(500, "d-113 O effect-location mismatch",
+                                  f"derived {derived} declared {act.declared_o}")
+        if act.kind in ("act", "begin", "end") and derived != co.o:
+            return Verdict.refuse(500, "coordinate O contradicts derived O "
+                                       "(spec 2.5 F/S/O derived and checked)",
+                                  f"derived {derived} coordinate {co.o} {VERBS[co.c]}")
         return None
 
     # -- stage 9 ---------------------------------------------------------
@@ -1637,45 +2067,91 @@ class Kernel:
                                   f"{VERBS[c]} cites c{tc}")
         if target.board != act.board:
             return Verdict.refuse(601, "secondary antecedent on another board")
-        if target.phase == Phase.SAMPLE:
-            return Verdict.refuse(603, "sample antecedent creates no live situation")
+        if target.phase in (Phase.SAMPLE, Phase.END):
+            return Verdict.refuse(601, "antecedent not a live pending situation "
+                                       "(sample/end derives none, spec 2.8)")
         if target.stratum != act.stratum:
-            return Verdict.refuse(701, "secondary stratum must match antecedent; "
-                                       "crossing needs fresh enacted act")
+            return Verdict.refuse(601, "secondary stratum/frame must match antecedent; "
+                                       "cross-stratum is wrong pair (spec 2.8 clause 7)")
         claimed = any(a.data.get("secondary_cite") == cite
                       and a.phase == Phase.BEGIN and a.stratum == Stratum.ENACTED
-                      for a in self.history)
+                      for a in self.history) and not self._secondary_consumed(cite)
+        consumed = self._secondary_consumed(cite)
+        if consumed and not (act.stratum == Stratum.ENACTED
+                             and act.phase != Phase.SAMPLE):
+            return Verdict.refuse(601, "antecedent not live: already consumed; "
+                                       "record-only form cites live pending only")
         if act.stratum == Stratum.ENACTED and act.phase != Phase.SAMPLE:
-            if self._secondary_consumed(cite):
+            if consumed:
                 return Verdict.refuse(602, "secondary citation single-use: "
                                            "pending situation already closed")
             if claimed and act.phase != Phase.END:
                 return Verdict.refuse(602, "secondary citation claimed by live secondary begin")
-            if act.phase == Phase.END and not claimed:
+        # G1 strict phase every stratum: secondary end needs a live
+        # secondary begin in the same stratum (record-only included).
+        if act.phase == Phase.END:
+            begun = any(a.data.get("secondary_cite") == cite
+                        and a.phase == Phase.BEGIN
+                        and a.stratum == act.stratum
+                        for a in self.history)
+            if not begun:
                 return Verdict.refuse(603, "secondary end without live secondary begin (G1)")
-        # Role identity: s/o (and k when antecedent names it) must match.
+        # Liveness (spec 2.8): own begin interval ended, or pending
+        # fold entry gone (relation-law close / disposition), means
+        # not live -- except completing end of a claimed secondary.
+        completing = claimed and act.phase == Phase.END
+        if target.phase == Phase.BEGIN and not completing:
+            tkey = target.data.get("key") or (target.actor, tc)
+            ended = False
+            seen_target = False
+            for a in self.history:
+                if a is target or act_digest(a) == cite:
+                    seen_target = True
+                    continue
+                if seen_target and a.phase == Phase.END \
+                        and a.stratum == Stratum.ENACTED \
+                        and compiled_coordinate(a) == tc \
+                        and (a.data.get("key") or (a.actor, tc)) == tkey \
+                        and not a.data.get("secondary_cite"):
+                    ended = True
+            if ended:
+                return Verdict.refuse(601, "antecedent not live: its own "
+                                           "begin interval ended (spec 2.8)")
+        if act.stratum == Stratum.ENACTED and board is not None \
+                and cite not in board.pending and not completing:
+            return Verdict.refuse(601, "antecedent not a live pending "
+                                       "situation in the fold (spec 2.8)")
+        # Role identity exact incl. typed absence: an absent
+        # antecedent role may not be filled by the secondary act.
         for role in ("s", "o", "k"):
-            if target.roles.get(role) is not None and act.roles.get(role) != target.roles.get(role):
+            if act.roles.get(role) != target.roles.get(role):
                 return Verdict.refuse(601, "secondary role identity mismatch", role)
         rel = RELATIONS[coord_of(c).r]
+        if rel == "in" and act.roles.get("m") is not None \
+                and act.roles.get("m") != target.roles.get("m"):
+            return Verdict.refuse(601, "secondary in m must equal antecedent location")
         if rel == "is" and act.roles.get("m") != target.roles.get("m"):
             return Verdict.refuse(601, "secondary is typed value must equal antecedent")
         if rel == "may":
             tv, av = target.roles.get("m"), act.roles.get("m")
             tv = tv.get("value") if isinstance(tv, dict) else tv
             av = av.get("value") if isinstance(av, dict) else av
+            if _is_int(tv) and isinstance(act.roles.get("m"), ExplicitOpen):
+                return Verdict.refuse(601, "secondary may explicit-open widens finite antecedent limit")
             if _is_int(tv) and _is_int(av) and av > tv:
                 return Verdict.refuse(601, "secondary may limit widens antecedent")
         if rel == "may" and act.data.get("target_grant") is not None:
             tg = self.grants.get(act.data["target_grant"])
             if tg is None:
                 return Verdict.refuse(603, "secondary may target_grant unresolved")
-            if tg.board != act.board or tg.revoked:
+            if tg.board != act.board or tg.revoked or (tg.uses_left is not None and tg.uses_left <= 0):
                 return Verdict.refuse(601, "secondary may target grant other board/revoked")
         if rel == "to":
             tq = target.roles.get("m"); aq = act.roles.get("m")
             tv = tq.get("value") if isinstance(tq, dict) else tq
             av = aq.get("value") if isinstance(aq, dict) else aq
+            if _is_int(av) and av < 1:
+                return Verdict.refuse(601, "secondary to quantity >= 1 (spec 2.8)")
             if _is_int(tv) and _is_int(av) and av > tv:
                 return Verdict.refuse(601, "secondary to quantity exceeds pending quantity")
         return None
@@ -1879,10 +2355,17 @@ class Kernel:
 
     @staticmethod
     def _narrows(parent, actions, scope, placement, check_uses=True):
-        """Authority only narrows (spec 5.2): a minted grant must nest
-        inside the covering grant -- actions, scope fields, uses,
+        """Authority only narrows (spec 5.2, boundary pin 2026-12-18):
+        a minted grant must nest inside the covering grant --
+        actions, scope counterparty/kind (boundary pinned to board,
+        not compared), uses,
         expiry, amount limit, placement. OPEN parent nests anything;
-        OPEN child under a bounded parent widens and refuses."""
+        OPEN child under a bounded parent widens and refuses.
+        Born-empty bottom (5.2): empty actions or uses=0 authorises
+        nothing, so it narrows inside every parent whatever its
+        stated scope dimensions say."""
+        if not set(actions) or scope.uses == 0:
+            return None
         if OPEN not in parent.actions and \
                 (OPEN in actions or not set(actions) <= set(parent.actions)):
             return "actions"
@@ -1891,13 +2374,14 @@ class Kernel:
             if not isinstance(pv, ExplicitOpen) and \
                     (isinstance(cv, ExplicitOpen) or cv != pv):
                 return f"scope.{name}"
-        # scope.boundary: the grant itself is board-bound at mint, so
-        # explicit-open boundary cannot widen effect beyond that
-        # board; a different named boundary is a mismatch, refused.
-        pv, cv = parent.scope.boundary, scope.boundary
-        if not isinstance(pv, ExplicitOpen) and \
-                not isinstance(cv, ExplicitOpen) and cv != pv:
-            return "scope.boundary"
+        # scope.boundary is NOT a dimension of the permission order
+        # (amendment 2026-12-18, boundary pin): grant comparison is
+        # pinned to the board, so boundary differences neither narrow
+        # nor widen. Boundary still governs where acts land --
+        # admission, placement, posting destination scope (F4) are
+        # judged at effect, untouched here. No syntactic join: each
+        # act is authorised by one named grant alone (see _authority
+        # single-grant search); grants are never merged.
         if check_uses and parent.uses_left is not None and \
                 (isinstance(scope.uses, ExplicitOpen)
                  or scope.uses > parent.uses_left):
@@ -2032,6 +2516,13 @@ class Kernel:
             return Verdict.refuse(702, "amend standing: granter, holder, "
                                        "or board owner only")
         grant = None
+        if act.actor == g.holder and act.actor not in (g.granter, b.owner) \
+                and not g.live:
+            # Holder standing derives from the grant itself; a
+            # born-empty/exhausted bottom authorises no holder act.
+            # Granter/owner amend under their own amend_grant below.
+            return Verdict.refuse(702, "born-empty grant authorises "
+                                       "nothing: no holder amend standing")
         if act.actor != g.holder:
             bad, grant = self._authority(act, b, "amend_grant")
             if bad:
@@ -2106,21 +2597,23 @@ class Kernel:
         c = compiled_coordinate(act)
         if coord_of(c).secondary:
             return self._do_secondary(act, b)
-        action = act.data.get("action") or VERBS[c].lower()
+        action = VERBS[c].lower()  # data.action is record data, never authority (holes fix)
         # Phase1 (P01/P02 c20): REQUEST is consent-seeking (spec 5.5);
         # a record grant or a request grant authorises asking. It
         # effects nothing over the target -- the answering grant is
         # the authority act. Other generic acts still need their
         # verb action (record is not a universal act grant).
-        if action == "request" and act.data.get("action") is None:
+        if action == "request":
             bad, grant = self._authority(
                 act, b, ("request", "record"),
                 act.data.get("counterparty"), act.data.get("kind"),
                 any_action=True)
         else:
-            bad, grant = self._authority(act, b, action,
+            # Bridge action "act" or the verb itself; never data.action.
+            bad, grant = self._authority(act, b, (action, "act"),
                                          act.data.get("counterparty"),
-                                         act.data.get("kind"))
+                                         act.data.get("kind"),
+                                         any_action=True)
         if bad:
             return bad
         if b.profile:
@@ -2147,7 +2640,10 @@ class Kernel:
                 b.intervals[key] = {"actor": act.actor,
                                     "index": len(self.history)}
             else:
-                b.intervals.pop(key, None)
+                opened = b.intervals.pop(key, None)
+                if opened is not None and opened.get("index") is not None \
+                        and opened["index"] < len(self.history):
+                    b.pending.pop(act_digest(self.history[opened["index"]]), None)
         if coord_of(c).m == 1 and coord_of(c).d == 0 and act.phase in (Phase.INSTANT, Phase.BEGIN):
             b.pending[act_digest(act)] = {"c": c, "actor": act.actor,
                                           "roles": copy.deepcopy(act.roles)}
@@ -2159,7 +2655,7 @@ class Kernel:
     def _do_secondary(self, act, b):
         c = compiled_coordinate(act)
         cite, target = self._secondary_antecedent(act)
-        action = act.data.get("action") or VERBS[c].lower()
+        action = VERBS[c].lower()  # grant must name verb or OPEN (2.8)
         bad, grant = self._authority(act, b, action,
                                      act.data.get("counterparty"),
                                      act.data.get("kind"))
@@ -2172,6 +2668,14 @@ class Kernel:
             if bad:
                 return bad
         rel = RELATIONS[coord_of(c).r]
+        if any(k in act.data for k in ("claimed_pair", "pair", "category",
+                                       "claimed_category")):
+            return Verdict.refuse(712, "secondary act derives no pair/category "
+                                       "record; claimed pair refuses clause 11")
+        # Standing (spec 2.8): antecedent actor, owner, or verb/OPEN
+        # grant holder -- authority above proved grant held by actor.
+        if act.actor not in (target.actor, b.owner) and grant.holder != act.actor:
+            return Verdict.refuse(702, "secondary standing required")
         # Validate may-effect before commit.
         tgt_grant = None
         if rel == "may" and act.data.get("target_grant") is not None:
@@ -2180,6 +2684,9 @@ class Kernel:
                 return Verdict.refuse(702, "secondary may: unknown target grant")
             if act.actor not in (tgt_grant.granter, b.owner) and act.actor not in b.initial_holders:
                 return Verdict.refuse(702, "secondary may: revoke standing granter/root only")
+            if not grant.scope.matches(tgt_grant.holder,
+                                       act.roles.get("k"), b.bid):
+                return Verdict.refuse(702, "secondary may: target grant outside covering grant scope")
         if act.phase == Phase.BEGIN:
             b.intervals[cite] = {"actor": act.actor, "index": len(self.history),
                                  "secondary": True}
@@ -2195,13 +2702,8 @@ class Kernel:
             av = aq.get("value") if isinstance(aq, dict) else aq
             if _is_int(tv) and _is_int(av) and tv > av:
                 b.gaps.append(Absence("secondary-remainder", filler=f"{cite}:{tv-av}"))
-        if rel == "in":
-            res, where = act.roles.get("s"), act.roles.get("o")
-            if b.placements.get(res) == where:
-                del b.placements[res]
-            # in: pending situation ends; membership itself unchanged
-        elif rel == "is":
-            b.assertions.pop((act.roles.get("s"), act.roles.get("k")), None)
+        if rel in ("in", "is"):
+            pass  # pending situation ends only; membership/assertion stand
         elif rel == "may" and tgt_grant is not None:
             tgt_grant.revoked = True
         # to: pending quantity released; books unchanged, conservation held.
@@ -2211,7 +2713,7 @@ class Kernel:
     def _do_begin(self, act, b):
         if coord_of(compiled_coordinate(act)).secondary:
             return self._do_secondary(act, b)
-        bad, grant = self._authority(act, b, act.data.get("action", "begin"))
+        bad, grant = self._authority(act, b, (VERBS[compiled_coordinate(act)].lower(), "begin"), any_action=True)
         if bad:
             return bad
         key = act.data.get("key") or (act.actor, compiled_coordinate(act))
@@ -2224,13 +2726,16 @@ class Kernel:
                                       f"{res} in {b.placements[res]}")
             b.placements[res] = where
         b.intervals[key] = {"actor": act.actor, "index": len(self.history)}
+        if coord_of(c).m == 1 and coord_of(c).d == 0:
+            b.pending[act_digest(act)] = {"c": c, "actor": act.actor,
+                                          "roles": copy.deepcopy(act.roles)}
         self._consume_grant(grant)
         return Verdict.ok("begin")
 
     def _do_end(self, act, b):
         if coord_of(compiled_coordinate(act)).secondary:
             return self._do_secondary(act, b)
-        bad, grant = self._authority(act, b, act.data.get("action", "end"))
+        bad, grant = self._authority(act, b, (VERBS[compiled_coordinate(act)].lower(), "end"), any_action=True)
         if bad:
             return bad
         key = act.data.get("key") or (act.actor, compiled_coordinate(act))
@@ -2238,7 +2743,10 @@ class Kernel:
         if act.actor != opener and OPEN not in grant.actions \
                 and "end" not in grant.actions:
             return Verdict.refuse(702, "end by interval opener or end-grant only")
+        opener_index = b.intervals[key].get("index")
         del b.intervals[key]
+        if opener_index is not None and opener_index < len(self.history):
+            b.pending.pop(act_digest(self.history[opener_index]), None)
         c = compiled_coordinate(act)
         if RELATIONS[coord_of(c).r] == "in" and act.roles.get("k") is not None:
             res, where = act.roles.get("s"), act.roles.get("o")
@@ -2376,12 +2884,35 @@ class Kernel:
                     g.scope.amount_kind != d["kind"]:
                 return False
             return d["quantity"] <= g.scope.amount_limit
-        bad, grant = self._authority(act, b, actions, d["from_boundary"],
-                                     d["kind"], predicate=within_amount)
+        def f4_scope(g):
+            # Every leg boundary covered (holes fix): a non-board,
+            # non-outside boundary must be the grant counterparty
+            # (or OPEN counterparty); judging from_boundary only let
+            # plant->bob pass under a counterparty=plant grant.
+            if not within_amount(g):
+                return False
+            # Counterparty scope names the destination boundary
+            # (issuance: the outside source, checked in covers).
+            dest = d["to_boundary"]
+            if not issuing and dest != b.bid and \
+                    not isinstance(g.scope.counterparty, ExplicitOpen) \
+                    and g.scope.counterparty != dest:
+                return False
+            # Residual (documented): Q55 issuance grant naming
+            # unit/maximum/expiry vs OPEN owner grant is a broader
+            # declared break (34 fixtures); not silently widened here
+            # beyond source/kind/post+issue coverage already checked.
+            return True
+        bad, grant = self._authority(
+            act, b, actions,
+            d["from_boundary"] if issuing else d["to_boundary"],
+            d["kind"], predicate=f4_scope)
         if bad:
             probe = Act("act", act.actor, b.bid, grant_id=act.grant_id)
-            bad2, covering = self._authority(probe, b, actions,
-                                             d["from_boundary"], d["kind"])
+            bad2, covering = self._authority(
+                probe, b, actions,
+                d["from_boundary"] if issuing else d["to_boundary"],
+                d["kind"])
             if covering is not None:
                 return Verdict.refuse(
                     702, "grant amount limit: quantity exceeds the "
@@ -2516,6 +3047,11 @@ class Kernel:
         covering exactly the book keys; how in settle/transfer/
         typed-gap, plus release for reserve books (stated release).
         With no books, a bare label or empty dict suffices."""
+        # Pending situations / secondary intervals are pending items
+        # (spec 2.8/4.4): disposition each by digest, never silently
+        # drop or complete. data.pending_disposition {digest: how}.
+        # (Checked by caller via _pending_disposition_refusal; here
+        # books only.)
         if not b.books:
             if disp is None or disp == {} or \
                     disp in ("settle", "transfer", "typed-gap"):
@@ -2542,6 +3078,22 @@ class Kernel:
                                       f"{key}={how}")
         return None
 
+    def _pending_disposition_refusal(self, act, b):
+        want = set(b.pending) | {k for k, v in b.intervals.items()
+                                 if isinstance(v, dict) and v.get("secondary")}
+        if not want:
+            return None
+        disp = act.data.get("pending_disposition")
+        if not isinstance(disp, dict) or set(disp) != want or any(
+                v not in ("settle", "transfer", "typed-gap")
+                for v in disp.values()):
+            return Verdict.refuse(
+                704, "closure disposition must cover every live pending "
+                     "situation/secondary interval by digest "
+                     "(spec 2.8/4.4 settle/transfer/typed-gap)",
+                f"pending {sorted(want)}")
+        return None
+
     def _commit_close(self, act, b, forced=False):
         disp = act.data.get("disposition")
         if isinstance(disp, dict):
@@ -2557,6 +3109,14 @@ class Kernel:
         elif disp == "typed-gap":
             b.gaps.append(Absence("closure-gap",
                                   filler=act.data.get("gap_filler")))
+        pdisp = act.data.get("pending_disposition") or {}
+        for digest in sorted(pdisp):
+            if pdisp[digest] == "typed-gap":
+                b.gaps.append(Absence("pending-closure-gap", filler=digest))
+        b.pending.clear()
+        for key in [k for k, v in b.intervals.items()
+                    if isinstance(v, dict) and v.get("secondary")]:
+            del b.intervals[key]
         for offer in b.offers.values():
             if offer["state"] == "live":
                 offer["state"] = "void-closed"
@@ -2571,7 +3131,8 @@ class Kernel:
         bad, grant = self._authority(act, b, action)
         if bad:
             return bad
-        bad = self._validate_disposition(b, act.data.get("disposition"))
+        bad = self._validate_disposition(b, act.data.get("disposition")) \
+            or self._pending_disposition_refusal(act, b)
         if bad:
             return bad
         v = self._commit_close(act, b, forced)
@@ -2603,7 +3164,8 @@ class Kernel:
         offer, bad = self._live_offer(act, b)
         if bad:
             return bad
-        bad = self._validate_disposition(b, act.data.get("disposition"))
+        bad = self._validate_disposition(b, act.data.get("disposition")) \
+            or self._pending_disposition_refusal(act, b)
         if bad:
             return bad  # offer stays live; no half-apply
         offer["state"] = "accepted"
@@ -2642,6 +3204,16 @@ class Kernel:
                 return Verdict.refuse(707, "severance successor same-or-"
                                            "narrower profile, or declare "
                                            "profile_severance")
+        bad = self._pending_disposition_refusal(act, b)
+        if bad:
+            return bad
+        pdisp = act.data.get("pending_disposition") or {}
+        for digest, how in pdisp.items():
+            if how == "transfer" and digest in b.pending:
+                successor.pending[digest] = b.pending[digest]
+            elif how == "typed-gap":
+                b.gaps.append(Absence("pending-severance-gap", filler=digest))
+        b.pending.clear()
         for k, v in list(b.books.items()):
             successor.books[k] = successor.books.get(k, 0) + v
         b.books.clear()
@@ -2661,9 +3233,9 @@ class Kernel:
         bad, grant = self._authority(act, b, "seal")
         if bad:
             return bad
-        act.data["seal_digest"] = self.history_digest()  # O(1), Q48
+        act.data["seal_digest"] = self.history_digest()  # canonical prefix digest, 10.1a
         self._consume_grant(grant)
-        return Verdict.ok("seal prefix integrity (incremental chain)")
+        return Verdict.ok("seal prefix integrity (canonical-order digest)")
 
     def _do_contact(self, act, b):
         sender = self.boards[act.data["sender_board"]]

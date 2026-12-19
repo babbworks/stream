@@ -1,0 +1,448 @@
+{
+ "baseline_probes": [
+  [
+   "projected post",
+   false,
+   701
+  ],
+  [
+   "post on closed",
+   false,
+   706
+  ],
+  [
+   "post on suspended",
+   false,
+   706
+  ],
+  [
+   "post past horizon",
+   false,
+   705
+  ],
+  [
+   "stranger post",
+   false,
+   702
+  ],
+  [
+   "grant scope counterparty omitted",
+   false,
+   704
+  ],
+  [
+   "grant scope counterparty identity type",
+   false,
+   704
+  ],
+  [
+   "post with expired grant",
+   false,
+   705
+  ],
+  [
+   "post with revoked grant",
+   false,
+   702
+  ],
+  [
+   "exact duplicate post (explicit grant_id)",
+   false,
+   611
+  ],
+  [
+   "delegate widens actions",
+   false,
+   702
+  ],
+  [
+   "post insufficient balance",
+   false,
+   703
+  ],
+  [
+   "sample by grantee (accepted,uses_left)",
+   true,
+   1
+  ],
+  [
+   "secondary reuse distinct",
+   false,
+   602
+  ],
+  [
+   "data.action spoof generic",
+   false,
+   702
+  ],
+  [
+   "narrower omit min",
+   false,
+   null
+  ],
+  [
+   "coordinate O contradiction",
+   false,
+   500
+  ],
+  [
+   "born-empty post",
+   false,
+   702
+  ],
+  [
+   "uses-zero post",
+   false,
+   702
+  ],
+  [
+   "canonical independent digest-equal",
+   true,
+   null
+  ]
+ ],
+ "mutants": [
+  {
+   "mutant": "M1 strata guard removed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "projected post",
+     "original": [
+      false,
+      701
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m1_kernel.py"
+  },
+  {
+   "mutant": "M2 terminal-state guard removed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "post on closed",
+     "original": [
+      false,
+      706
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m2_kernel.py"
+  },
+  {
+   "mutant": "M3 suspended guard removed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "post on suspended",
+     "original": [
+      false,
+      706
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m3_kernel.py"
+  },
+  {
+   "mutant": "M4 horizon expiry guard removed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "post past horizon",
+     "original": [
+      false,
+      705
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m4_kernel.py"
+  },
+  {
+   "mutant": "M5 authority check bypassed",
+   "status": "KILLED (suite raised)",
+   "diffs": [
+    {
+     "probe": "suite",
+     "mutant": "RAISED IndexError: list index out of range"
+    }
+   ],
+   "file": "phase2-mutants-src/m5_kernel.py"
+  },
+  {
+   "mutant": "M6 scope identity guard removed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "grant scope counterparty identity type",
+     "original": [
+      false,
+      704
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m6_kernel.py"
+  },
+  {
+   "mutant": "M7 grant expiry ignored",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "post with expired grant",
+     "original": [
+      false,
+      705
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m7_kernel.py"
+  },
+  {
+   "mutant": "M8 revoked grant still live",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "post with revoked grant",
+     "original": [
+      false,
+      702
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m8_kernel.py"
+  },
+  {
+   "mutant": "M9 duplicate guard removed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "exact duplicate post (explicit grant_id)",
+     "original": [
+      false,
+      611
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m9_kernel.py"
+  },
+  {
+   "mutant": "M10 delegate widening (actions) guard removed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "delegate widens actions",
+     "original": [
+      false,
+      702
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m10_kernel.py"
+  },
+  {
+   "mutant": "M11 books balance guard removed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "post insufficient balance",
+     "original": [
+      false,
+      703
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m11_kernel.py"
+  },
+  {
+   "mutant": "M12 sample/record-only path removed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "sample by grantee (accepted,uses_left)",
+     "original": [
+      true,
+      1
+     ],
+     "mutant": [
+      true,
+      0
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m12_kernel.py"
+  },
+  {
+   "mutant": "M13 secondary single-use removed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "secondary reuse distinct",
+     "original": [
+      false,
+      602
+     ],
+     "mutant": [
+      false,
+      601
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m13_kernel.py"
+  },
+  {
+   "mutant": "M14 data.action authority restored (generic)",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "data.action spoof generic",
+     "original": [
+      false,
+      702
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m14_kernel.py"
+  },
+  {
+   "mutant": "M15 narrower bound omission allowed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "narrower omit min",
+     "original": [
+      false,
+      null
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m15_kernel.py"
+  },
+  {
+   "mutant": "M17 born-empty grant as wildcard",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "post with revoked grant",
+     "original": [
+      false,
+      702
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    },
+    {
+     "probe": "born-empty post",
+     "original": [
+      false,
+      702
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    },
+    {
+     "probe": "uses-zero post",
+     "original": [
+      false,
+      702
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m17_kernel.py"
+  },
+  {
+   "mutant": "M18 canonical reorder removed (arrival-order digest)",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "canonical independent digest-equal",
+     "original": [
+      true,
+      null
+     ],
+     "mutant": [
+      false,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m18_kernel.py"
+  },
+  {
+   "mutant": "M16 coordinate O check removed",
+   "status": "KILLED",
+   "diffs": [
+    {
+     "probe": "coordinate O contradiction",
+     "original": [
+      false,
+      500
+     ],
+     "mutant": [
+      true,
+      null
+     ]
+    }
+   ],
+   "file": "phase2-mutants-src/m16_kernel.py"
+  }
+ ],
+ "killed": 18,
+ "total": 18,
+ "method": "source copies under mutants-src/, guard removed textually; kernel-fixed never written"
+}

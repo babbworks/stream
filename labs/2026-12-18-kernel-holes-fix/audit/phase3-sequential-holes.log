@@ -1,0 +1,199 @@
+{
+ "seed": 20261218,
+ "sequences": 500,
+ "entries": 63716,
+ "verdict_agree": 63579,
+ "verdict_agree_pct": 99.78,
+ "both_refused": 58779,
+ "both_refused_clause_mapped_agree": 51055,
+ "verdict_pairs": {
+  "(True, True)": 4800,
+  "(False, False)": 58779,
+  "(False, True)": 95,
+  "(True, False)": 42
+ },
+ "divergences": [
+  {
+   "class": "other/define_kind",
+   "kind": "define_kind",
+   "mine_acc": false,
+   "mine_code": 702,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 19
+  },
+  {
+   "class": "grant scope/uses0 F6/nesting",
+   "kind": "grant",
+   "mine_acc": false,
+   "mine_code": 702,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 17
+  },
+  {
+   "class": "other/admit",
+   "kind": "admit",
+   "mine_acc": true,
+   "mine_code": null,
+   "kern_acc": false,
+   "kern_code": 702,
+   "n": 13
+  },
+  {
+   "class": "anchor F6 / clock shrink",
+   "kind": "tick",
+   "mine_acc": false,
+   "mine_code": 702,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 13
+  },
+  {
+   "class": "grant scope/uses0 F6/nesting",
+   "kind": "grant",
+   "mine_acc": true,
+   "mine_code": null,
+   "kern_acc": false,
+   "kern_code": 702,
+   "n": 12
+  },
+  {
+   "class": "centre F5 vocab/deadline/genesis fields",
+   "kind": "initiate",
+   "mine_acc": false,
+   "mine_code": 702,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 12
+  },
+  {
+   "class": "other/suspend",
+   "kind": "suspend",
+   "mine_acc": false,
+   "mine_code": 702,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 7
+  },
+  {
+   "class": "other/close_offer",
+   "kind": "close_offer",
+   "mine_acc": false,
+   "mine_code": 702,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 6
+  },
+  {
+   "class": "other/admit",
+   "kind": "admit",
+   "mine_acc": true,
+   "mine_code": null,
+   "kern_acc": false,
+   "kern_code": 611,
+   "n": 6
+  },
+  {
+   "class": "other/admit",
+   "kind": "admit",
+   "mine_acc": false,
+   "mine_code": 702,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 5
+  },
+  {
+   "class": "post F4 boundary/grant/books/strata/sample",
+   "kind": "post",
+   "mine_acc": true,
+   "mine_code": null,
+   "kern_acc": false,
+   "kern_code": 702,
+   "n": 5
+  },
+  {
+   "class": "other/close",
+   "kind": "close",
+   "mine_acc": false,
+   "mine_code": 702,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 4
+  },
+  {
+   "class": "act AppendixB shape/F-O/strata/record-only",
+   "kind": "act",
+   "mine_acc": true,
+   "mine_code": null,
+   "kern_acc": false,
+   "kern_code": 703,
+   "n": 4
+  },
+  {
+   "class": "post F4 boundary/grant/books/strata/sample",
+   "kind": "post",
+   "mine_acc": false,
+   "mine_code": 703,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 3
+  },
+  {
+   "class": "other/suspend",
+   "kind": "suspend",
+   "mine_acc": false,
+   "mine_code": 706,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 3
+  },
+  {
+   "class": "act AppendixB shape/F-O/strata/record-only",
+   "kind": "act",
+   "mine_acc": false,
+   "mine_code": 702,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 2
+  },
+  {
+   "class": "grant scope/uses0 F6/nesting",
+   "kind": "grant",
+   "mine_acc": false,
+   "mine_code": 706,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 2
+  },
+  {
+   "class": "anchor F6 / clock shrink",
+   "kind": "tick",
+   "mine_acc": false,
+   "mine_code": 706,
+   "kern_acc": true,
+   "kern_code": null,
+   "n": 2
+  },
+  {
+   "class": "grant scope/uses0 F6/nesting",
+   "kind": "grant",
+   "mine_acc": true,
+   "mine_code": null,
+   "kern_acc": false,
+   "kern_code": 611,
+   "n": 1
+  },
+  {
+   "class": "duplicate F3 (both should 611 unflagged)",
+   "kind": "grant",
+   "mine_acc": true,
+   "mine_code": null,
+   "kern_acc": false,
+   "kern_code": 702,
+   "n": 1
+  }
+ ],
+ "divergent_total": 137,
+ "secondary_emitted": 2316
+}

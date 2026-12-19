@@ -1,0 +1,7 @@
+id,title,status,evidence
+FND-HOLE-01,data.action authority spoof,fixed-staged-local,"tests/test_holes_fix.py DataActionSpoof; mutant M14 killed"
+FND-HOLE-02,profile narrower_than unsound 6/6,fixed-staged-local,"tests/test_holes_fix.py NarrowerThan; mutant M15 killed"
+FND-HOLE-03,secondary pending liveness/closure/m-bound,fixed-staged-local,"secondary matrix 768/768; mutant M13 killed"
+FND-HOLE-04,coordinate O unchecked; S derivation absent spec,O fixed / S residual,"mutant M16 killed; S identity/pairing only"
+FND-HOLE-05,F4 destination scope unchecked,fixed-staged-local,"tests/test_holes_fix.py F4Scope"
+FND-HOLE-06,record-only exit after clause 9,fixed-staged-local,"sample past horizon accepts; enacted 705"

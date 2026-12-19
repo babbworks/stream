@@ -1,9 +1,9 @@
-"""Statements-only second implementation, updated 2026-12-18 from amended
+"""Statements-only second implementation, holes-fix + boundary-pin aligned 2026-12-18: data.action never authority, secondary verb/OPEN, liveness/roles/m bounds, coordinate O, record-only clause7. Updated from amended
 spec candidate text only (F1-F6+G1-G3, 1339 lines): G1 strict phase
 record-only end 603 clause7, G2 O role-source table 2.5 clause6,
 G3 self-post net-zero gross recorded 8.1; plus Appendix B verbs/shapes,
 refusal codes 10.4, clause order 1.6, duplicate F3, boundary F4,
-centre F5, self-consent/anchor/uses0/revoke F6. Kernel code not read
+centre F5, self-consent/anchor/revoke F6, born-empty bottom 2026-12-18. Kernel code not read
 for this update; changes documented in ../rerun/README-F1F6.md.
 Original: gen-spec-2 adoption candidate.
 Act = dict(kind, actor, board='root', cite, phase='instant', stratum='enacted',
@@ -12,10 +12,10 @@ Act = dict(kind, actor, board='root', cite, phase='instant', stratum='enacted',
 Returns (accepted:bool, clause:int|None, code:int|None, detail)
 Clause order = spec 1.6 (1..13). Codes: spec-named 500/601/602/611 else 700+clause-ish
 declared local mapping (see README): clause->code {2:611,5:500,6:706,9:705,10:702,11:703,12:712}
-others 700+clause. Digest: sha256 chain H_i=hash(H_{i-1}||canonical act) 10.1a;
+others 700+clause. Digest: canonical-order hash chain (10.1a amendment 2026-12-18 card 2, CANON-01);
 effect digest over sorted books/boards/grants state.
 """
-import hashlib, json, copy
+import hashlib, re, json, copy
 REASONS={'serves','refines','replaces','contests','watches'}
 HORIZONS={'instant','bounded','standing-with-review','generational','parked'}
 PHASES={'sample','end','begin','instant'}
@@ -25,11 +25,161 @@ CODE={2:611,5:500,6:706,9:705,10:702,11:703,12:712}
 VERBS={'OPEN': [0, 0, 0, 'in', 0], 'SEAL': [1, 0, 0, 'in', 1], 'CREATE': [2, 0, 0, 'is', 0], 'SUPERSEDE': [3, 0, 0, 'is', 1], 'AUTHORISE': [4, 0, 0, 'may', 0], 'SURRENDER': [5, 0, 0, 'may', 1], 'ACCEPT': [6, 0, 0, 'to', 0], 'SPEND': [7, 0, 0, 'to', 1], 'ADMIT': [8, 0, 0, 'in', 0], 'RELEASE': [9, 0, 0, 'in', 1], 'ATTEST': [10, 0, 0, 'is', 0], 'DISPUTE': [11, 0, 0, 'is', 1], 'GRANT': [12, 0, 0, 'may', 0], 'REVOKE': [13, 0, 0, 'may', 1], 'CREDIT': [14, 0, 0, 'to', 0], 'DISBURSE': [15, 0, 0, 'to', 1], 'NEST': [16, 0, 1, 'in', 0], 'UNNEST': [17, 0, 1, 'in', 1], 'DECLARE': [18, 0, 1, 'is', 0], 'RETRACT': [19, 0, 1, 'is', 1], 'REQUEST': [20, 0, 1, 'may', 0], 'EXPIRE': [21, 0, 1, 'may', 1], 'RESERVE': [22, 0, 1, 'to', 0], 'BUDGET': [23, 0, 1, 'to', 1], 'INVITE': [24, 0, 1, 'in', 0], 'SPLIT': [25, 0, 1, 'in', 1], 'ALLEGE': [26, 0, 1, 'is', 0], 'DISAVOW': [27, 0, 1, 'is', 1], 'DELEGATE': [28, 0, 1, 'may', 0], 'RECALL': [29, 0, 1, 'may', 1], 'PLEDGE': [30, 0, 1, 'to', 0], 'ALLOT': [31, 0, 1, 'to', 1], 'RESUME': [32, 0, 0, 'in', 0], 'SUSPEND': [33, 0, 0, 'in', 1], 'CONFIGURE': [34, 0, 0, 'is', 0], 'UNSET': [35, 0, 0, 'is', 1], 'REINSTATE': [36, 0, 0, 'may', 0], 'LOCK': [37, 0, 0, 'may', 1], 'CHARGE': [38, 0, 0, 'to', 0], 'DISCHARGE': [39, 0, 0, 'to', 1], 'INTAKE': [40, 0, 0, 'in', 0], 'RETURN': [41, 0, 0, 'in', 1], 'GRADE': [42, 0, 0, 'is', 0], 'DEGRADE': [43, 0, 0, 'is', 1], 'LICENCE': [44, 0, 0, 'may', 0], 'FORBID': [45, 0, 0, 'may', 1], 'DRAW': [46, 0, 0, 'to', 0], 'TAP': [47, 0, 0, 'to', 1], 'REHEARSE': [48, 0, 1, 'in', 0], 'MOTHBALL': [49, 0, 1, 'in', 1], 'AUTOMATE': [50, 0, 1, 'is', 0], 'DEPRECATE': [51, 0, 1, 'is', 1], 'APPLY': [52, 0, 1, 'may', 0], 'LAPSE': [53, 0, 1, 'may', 1], 'ORDER': [54, 0, 1, 'to', 0], 'PROJECT': [55, 0, 1, 'to', 1], 'TRIAL': [56, 0, 1, 'in', 0], 'RECLAIM': [57, 0, 1, 'in', 1], 'SPECIFY': [58, 0, 1, 'is', 0], 'WAIVE': [59, 0, 1, 'is', 1], 'OFFER': [60, 0, 1, 'may', 0], 'WARN': [61, 0, 1, 'may', 1], 'TENDER': [62, 0, 1, 'to', 0], 'BILL': [63, 0, 1, 'to', 1], 'CAPTURE': [64, 1, 0, 'in', 0], 'DISCARD': [65, 1, 0, 'in', 1], 'JOURNAL': [66, 1, 0, 'is', 0], 'STRIKE': [67, 1, 0, 'is', 1], 'SHARE': [68, 1, 0, 'may', 0], 'RESTRICT': [69, 1, 0, 'may', 1], 'LEARN': [70, 1, 0, 'to', 0], 'GIVE': [71, 1, 0, 'to', 1], 'JOIN': [72, 1, 0, 'in', 0], 'LEAVE': [73, 1, 0, 'in', 1], 'NOTE': [74, 1, 0, 'is', 0], 'WITHDRAW': [75, 1, 0, 'is', 1], 'ALLOW': [76, 1, 0, 'may', 0], 'BAR': [77, 1, 0, 'may', 1], 'RECEIVE': [78, 1, 0, 'to', 0], 'SEND': [79, 1, 0, 'to', 1], 'STAGE': [80, 1, 1, 'in', 0], 'PACK': [81, 1, 1, 'in', 1], 'ESTIMATE': [82, 1, 1, 'is', 0], 'QUESTION': [83, 1, 1, 'is', 1], 'ASK': [84, 1, 1, 'may', 0], 'VOID': [85, 1, 1, 'may', 1], 'EARMARK': [86, 1, 1, 'to', 0], 'SAVE': [87, 1, 1, 'to', 1], 'SCHEDULE': [88, 1, 1, 'in', 0], 'CANCEL': [89, 1, 1, 'in', 1], 'RECOMMEND': [90, 1, 1, 'is', 0], 'RESCHEDULE': [91, 1, 1, 'is', 1], 'DEPUTISE': [92, 1, 1, 'may', 0], 'DEFER': [93, 1, 1, 'may', 1], 'QUERY': [94, 1, 1, 'to', 0], 'REMIND': [95, 1, 1, 'to', 1], 'ACT': [96, 1, 0, 'in', 0], 'PAUSE': [97, 1, 0, 'in', 1], 'START': [98, 1, 0, 'is', 0], 'FINISH': [99, 1, 0, 'is', 1], 'UNLOCK': [100, 1, 0, 'may', 0], 'TRIP': [101, 1, 0, 'may', 1], 'LOAD': [102, 1, 0, 'to', 0], 'EXPENSE': [103, 1, 0, 'to', 1], 'ATTEND': [104, 1, 0, 'in', 0], 'DEPART': [105, 1, 0, 'in', 1], 'INSPECT': [106, 1, 0, 'is', 0], 'REJECT': [107, 1, 0, 'is', 1], 'CLEAR': [108, 1, 0, 'may', 0], 'DENY': [109, 1, 0, 'may', 1], 'DELIVER': [110, 1, 0, 'to', 0], 'PAY': [111, 1, 0, 'to', 1], 'TRY': [112, 1, 1, 'in', 0], 'PARK': [113, 1, 1, 'in', 1], 'AIM': [114, 1, 1, 'is', 0], 'CONDEMN': [115, 1, 1, 'is', 1], 'PETITION': [116, 1, 1, 'may', 0], 'UNPETITION': [117, 1, 1, 'may', 1], 'FETCH': [118, 1, 1, 'to', 0], 'FORECAST': [119, 1, 1, 'to', 1], 'BOOK': [120, 1, 1, 'in', 0], 'RELINQUISH': [121, 1, 1, 'in', 1], 'AGREE': [122, 1, 1, 'is', 0], 'COMPLETE': [123, 1, 1, 'is', 1], 'ASSIGN': [124, 1, 1, 'may', 0], 'UNASSIGN': [125, 1, 1, 'may', 1], 'INVOICE': [126, 1, 1, 'to', 0], 'QUOTE': [127, 1, 1, 'to', 1]}
 def canon(x): return json.dumps(x,sort_keys=True,separators=(',',':'),default=str)
 def H(x): return hashlib.sha256(canon(x).encode()).hexdigest()
+def narrower_than(child,parent):
+    """Q37 sound narrowing for dict profiles (holes fix): exact schema
+    keys, type/unit same, open_ok only if parent, parent bounds never
+    omitted/widened, added refusals superset, promotions retained."""
+    if parent.get('hash') not in child.get('parents',()): return False
+    if not set(parent.get('added_refusals',()))<=set(child.get('added_refusals',())): return False
+    cs,ps=child.get('schema',{}),parent.get('schema',{})
+    if set(cs)!=set(ps): return False
+    for name,p in ps.items():
+        c=cs[name]
+        if c.get('type','int')!=p.get('type','int') or c.get('unit')!=p.get('unit'): return False
+        if c.get('open_ok') and not p.get('open_ok'): return False
+        if 'min' in p and ('min' not in c or c['min']<p['min']): return False
+        if 'max' in p and ('max' not in c or c['max']>p['max']): return False
+        for k in set(p)|set(c):
+            if k not in ('type','unit','open_ok','min','max') and c.get(k)!=p.get(k): return False
+    for pp in parent.get('promotions',()):
+        m=[cp for cp in child.get('promotions',()) if cp.get('field')==pp.get('field')]
+        if not m: return False
+        pb,cb=pp.get('bound'),m[0].get('bound')
+        if isinstance(pb,(int,float)) and not isinstance(pb,bool):
+            if not isinstance(cb,(int,float)) or isinstance(cb,bool) or cb>pb: return False
+        elif cb!=pb: return False
+    return True
+# Canonical reorder / history digest (amendment 2026-12-18 card 2,
+# CANON-01), statements-only restatement of spec 10.1a for dict acts:
+# footprint read/write resources from the recorded act + opening/mint
+# acts in the same history; conflict = write vs read/write ("*"
+# wildcard), write/write on append/set-add resources excepted;
+# dependency DAG edges earlier->later for conflicting pairs;
+# canonical order = lexicographically smallest topological order,
+# tie-break (act hash, canonical form); digest = hash chain over
+# canonical order from H0=sha256(b"stream:canonical-history:v1:empty").
+# Independent permutations digest-equal; dependent order preserved.
+_CANON_APPEND2=frozenset({'history-all','bookkeys','member'})
+def _ctx2(history):
+    boards={}; grants=[]
+    for a in history:
+        d=a.get('data') or {}; k=a.get('kind'); b=a.get('board','root')
+        if k in ('genesis','initiate'):
+            boards[b]=d.get('expires_tick')
+            for g in d.get('grants',[{'holder':d.get('owner',a.get('actor')),'scope':'explicit_open'}]) if k=='genesis' else []:
+                sc=g.get('scope'); grants.append((g.get('holder'),b,g.get('uses',sc.get('uses') if isinstance(sc,dict) else None),g.get('expiry_tick',sc.get('expiry_tick') if isinstance(sc,dict) else None)))
+        elif k=='grant':
+            sc=d.get('scope'); grants.append((d.get('holder'),b,d.get('uses',sc.get('uses') if isinstance(sc,dict) else None),d.get('expiry_tick',sc.get('expiry_tick') if isinstance(sc,dict) else None)))
+    return boards,grants
+def act_footprint2(act,ctx=None):
+    boards,grants=ctx if ctx else ({},[])
+    R=set(); W=set(); k=act.get('kind'); actor=act.get('actor'); b=act.get('board','root')
+    d=act.get('data') or {}; phase=act.get('phase','instant'); stratum=act.get('stratum','enacted')
+    dig=hashlib.sha256(canon(act).encode()).hexdigest()
+    R.add(('seen',dig)); W.add(('seen',dig)); W.add(('history',dig)); W.add(('history-all',))
+    if act.get('cite'): R.add(('history',act['cite']))
+    for key in ('secondary_cite','settles','records','projection_cite'):
+        t=d.get(key)
+        if isinstance(t,str):
+            R.add(('history',t))
+            if key!='projection_cite' and phase!='sample' and stratum=='enacted': W.add(('claim',t))
+            if key=='secondary_cite':
+                R.add(('pending',b,t))
+                if phase!='sample' and stratum=='enacted': W.add(('pending',b,t))
+    record_only=(k=='act' and (phase=='sample' or stratum!='enacted'))
+    if k in ('genesis','initiate'):
+        if k=='initiate': R.add(('board-state',b)); R.add(('profile',b))
+        nb=d.get('board',b) if k=='initiate' else 'root'
+        W|={('board-state',nb),('profile',nb),('clock',),('registry',nb,d.get('owner',actor)),('member',nb,d.get('owner',actor)),('gid-counter',)}
+        if k=='genesis':
+            for g in d.get('grants',[]) or []:
+                W.add(('registry','root',g.get('holder'))); W.add(('member','root',g.get('holder')))
+    else:
+        R.add(('board-state',b)); R.add(('profile',b))
+    if record_only: return R,W
+    if k!='genesis':
+        R.add(('registry',b,actor))
+        mine=[g for g in grants if g[0]==actor and g[1] in (b,'*')]
+        if boards.get(b,'unknown')=='unknown' or boards.get(b) is not None or any(g[3] is not None for g in mine) or not mine:
+            R.add(('clock',))
+        if not mine or any(g[2] is not None for g in mine):
+            W.add(('uses-by',b,actor))
+    if k=='grant':
+        W|={('registry',b,d.get('holder')),('gid-counter',)}
+    elif k=='consent':
+        W.add(('consent',d.get('boundary'),d.get('member'))); W.add(('registry',b,d.get('member')))
+    elif k=='admit':
+        W.add(('member',b,d.get('member'))); R.add(('registry',b,d.get('member')))
+        R.add(('consent',d.get('boundary',b),d.get('member')))
+    elif k=='post':
+        for leg in d.get('legs',[]) or []:
+            if isinstance(leg,dict):
+                W.add(('book',leg.get('boundary'),leg.get('kind'))); R.add(('kind',leg.get('kind')))
+                if isinstance(leg.get('boundary'),str) and not leg['boundary'].startswith('outside:'):
+                    R.add(('member',b,leg['boundary']))
+        W.add(('bookkeys',b))
+    elif k=='define_kind': W.add(('kind',d.get('kind')))
+    elif k=='tick': W.add(('clock',))
+    elif k=='seal': R.add(('history-all',))
+    elif k=='revoke': R.add(('grant-target',d.get('target_grant'))); W.add(('grant-target',d.get('target_grant'))); W.add(('registry',b,'*'))
+    elif k=='close_offer': W.add(('offer',b))
+    elif k in ('suspend','resume'): W.add(('board-state',b))
+    elif k in ('close','sever','exhaust'):
+        W.add(('board-state',b)); R.add(('bookkeys',b)); R.add(('book','*','*')); W.add(('offer',b)); W.add(('pending',b,'*'))
+    elif k=='act':
+        coord=act.get('coord'); verb=(d.get('verb') or '').upper()
+        if coord is None and verb in VERBS:
+            vv=VERBS[verb]; coord=None; M=vv[2]; D=vv[4]; rel=vv[3]
+        elif isinstance(coord,int):
+            M=(coord>>4)&1; D=coord&1; rel=['in','is','may','to'][(coord>>1)&3]
+        else:
+            M=D=None; rel=None
+        if M==1 and D==1:
+            if phase=='begin': W.add(('interval',b,d.get('secondary_cite')))
+            else: W.add(('pending',b,'*'))
+            if rel=='may' and d.get('target_grant'): W.add(('grant-target',d['target_grant']))
+        else:
+            if M==1 and D==0 and phase in ('instant','begin'):
+                W.add(('pending',b,dig))
+                if rel=='is': W.add(('assertion',b,act.get('s'),act.get('k')))
+            if rel=='in' and act.get('k') is not None:
+                R.add(('placement',b,act.get('s'))); W.add(('placement',b,act.get('s')))
+            if phase in ('begin','end'):
+                key=d.get('key') or (actor,verb,coord)
+                R.add(('interval',b,str(key))); W.add(('interval',b,str(key)))
+                if phase=='end': W.add(('pending',b,'*'))
+    return R,W
+def _match2(x,y): return len(x)==len(y) and all(a==b or a=='*' or b=='*' for a,b in zip(x,y))
+def _conflict2(fa,fb):
+    ra,wa=fa; rb,wb=fb
+    if any(_match2(w,r) for w in wa for r in rb): return True
+    if any(_match2(w,r) for w in wb for r in ra): return True
+    return any(w[0] not in _CANON_APPEND2 and w2[0] not in _CANON_APPEND2 and _match2(w,w2) for w in wa for w2 in wb)
+def canonical_order2(history):
+    import heapq
+    acts=list(history); ctx=_ctx2(acts); fps=[act_footprint2(a,ctx) for a in acts]; n=len(acts)
+    succ=[[] for _ in range(n)]; indeg=[0]*n
+    for i in range(n):
+        for j in range(i+1,n):
+            if _conflict2(fps[i],fps[j]): succ[i].append(j); indeg[j]+=1
+    keys=[(hashlib.sha256(canon(a).encode()).hexdigest(),canon(a)) for a in acts]
+    heap=[(keys[i],i) for i in range(n) if indeg[i]==0]; heapq.heapify(heap); out=[]
+    while heap:
+        _,i=heapq.heappop(heap); out.append(acts[i])
+        for j in succ[i]:
+            indeg[j]-=1
+            if indeg[j]==0: heapq.heappush(heap,(keys[j],j))
+    return out
+def canonical_history_digest2(history):
+    h=hashlib.sha256(b'stream:canonical-history:v1:empty').hexdigest()
+    for a in canonical_order2(history):
+        h=hashlib.sha256(bytes.fromhex(h)+canon(a).encode()).hexdigest()
+    return h
 class K:
     def __init__(self):
         self.genesis=None; self.owner=None; self.boards={}; self.grants=[]  # dict holder,actions,board,kinds,boundaries,uses_left,expiry_tick,revoked,scope_explicit
         self.books={}; self.kinds={}; self.boundaries=set(); self.cites={}; self.tick=0
-        self.history='0'*64; self.count=0; self.offers=set(); self.begun=set(); self.reserves={}
+        self.acts=[]; self._hist_cache=None; self.count=0; self.offers=set(); self.begun=set(); self.reserves={}
         self.consent={}  # (boundary,member)->scope dict
         self.seen=set()  # canonical accepted acts, duplicate identity clause2 F3
         self.acts_by_cite={}; self.secondary_consumed=set()
@@ -41,8 +191,13 @@ class K:
         if _d.get('secondary_cite') and act.get('phase','instant') in ('instant','end') and act.get('stratum','enacted')=='enacted':
             self.secondary_consumed.add(_d['secondary_cite'])
         self.seen.add(canon({k:v for k,v in act.items() if k!='idempotent_retry'}))
-        self.history=hashlib.sha256((self.history+canon(act)).encode()).hexdigest(); self.count+=1
+        self.acts.append(copy.deepcopy(act)); self._hist_cache=None; self.count+=1
         return (True,None,None,'accepted')
+    def history_digest(self):
+        if self._hist_cache is None: self._hist_cache=canonical_history_digest2(self.acts)
+        return self._hist_cache
+    @property
+    def history(self): return self.history_digest()
     def effect_digest(self):
         return H({'books':sorted([list(k)+[v] for k,v in self.books.items()]),
                   'boards':{b:[v['state'],v['horizon'],v['reason']] for b,v in sorted(self.boards.items())},
@@ -109,14 +264,14 @@ class K:
             if sc is None: return self.ref(4,'null scope refuses')
             if not (sc=='explicit_open' or isinstance(sc,dict)): return self.ref(4,'scope typed')
             uses=data.get('uses', sc.get('uses') if isinstance(sc,dict) else None)
-            if uses is not None and (not isinstance(uses,int) or isinstance(uses,bool) or uses<1):
-                return self.ref(4,'grant uses>=1 at creation F6',710)
+            if uses is not None and (not isinstance(uses,int) or isinstance(uses,bool) or uses<0):
+                return self.ref(4,'grant uses>=0; zero born-empty bottom 5.2',710)
         if kind=='consent':
             # F6 self/auto-consent: scoped, never unbounded, finite bound required
             sc=data.get('scope')
-            if not isinstance(sc,dict) or not (sc.get('uses') or sc.get('expiry_tick') is not None):
+            if not isinstance(sc,dict) or not (sc.get('uses') is not None or sc.get('expiry_tick') is not None):
                 return self.ref(4,'self-consent scoped never unbounded, finite bound F6',704)
-            if sc.get('uses') is not None and sc['uses']<1: return self.ref(4,'consent uses>=1 F6',710)
+            if sc.get('uses') is not None and (not isinstance(sc['uses'],int) or isinstance(sc['uses'],bool) or sc['uses']<0): return self.ref(4,'consent uses>=0; zero authorises no admission',710)
         if kind=='initiate':
             for f in ('horizon','reason','purpose','pace'):
                 if f not in data: return self.ref(4,f'centre {f} never silently absent (3.2)')
@@ -131,7 +286,9 @@ class K:
         if kind=='act':
             m=act.get('m','__absent__')
             typed=isinstance(m,dict) and m.get('type') in ('text','digest','enum','ordinal','void','quantity')
-            if rel=='to' and (not isinstance(m,int) or isinstance(m,bool) or m<1): return self.ref(4,'to quantity int>=1 Appendix B',710)
+            # DIGEST-01 (Card 1): tagged sha256: only, bare refuses 710
+            if isinstance(m,dict) and m.get('type')=='digest' and not (isinstance(m.get('value'),str) and re.fullmatch(r'sha256:[0-9a-f]{64}',m['value'])): return self.ref(4,'DIGEST-01 digest sha256:<64hex>',710)
+            if rel=='to' and not ((isinstance(m,int) and not isinstance(m,bool) and m>=1) or (isinstance(m,dict) and m.get('type')=='quantity' and isinstance(m.get('value'),int) and m['value']>=1)): return self.ref(4,'to quantity int>=1 Appendix B',710)
             if rel=='is' and not typed: return self.ref(4,'is typed value required, dummy quantity refuses',710)
             if rel=='may' and m=='__absent__': return self.ref(4,'may omission refuses, explicit_open typed only',704)
             if rel=='may' and not (m=='explicit_open' or (isinstance(m,int) and not isinstance(m,bool)) or (isinstance(m,dict) and m.get('type') in ('ordinal','quantity','void'))):
@@ -161,30 +318,34 @@ class K:
         b=self.boards[board]
         if kind=='initiate':
             parent=board
-            if b['state'] in ('exhausted','severed'): return self.ref(6,'no resurrection / initiate from terminal')
+            if b['state'] in ('exhausted','severed','suspended'): return self.ref(6,'no resurrection / initiate from terminal or suspended')
             # closed parent continuation legal (new initiation citing closed); expired open parent checked clause9
-        elif b['state'] in ('closed','exhausted','severed') and kind not in ('act',):
+        elif b['state'] in ('closed','exhausted','severed'):
             return self.ref(6,f'board {b["state"]} admits no {kind} (no resurrection)')
-        elif b['state']=='suspended' and kind in ('post','grant','initiate','suspend'):
-            return self.ref(6,'suspended admits no post/grant/initiate/re-suspend')
+        elif b['state']=='suspended' and kind not in ('resume','tick','close_offer','close','sever'):
+            return self.ref(6,'board suspended admits resume/anchor/closure only')
         if kind=='resume' and b['state']!='suspended': return self.ref(6,'resume only from suspended')
         if kind=='suspend' and b['state']!='open': return self.ref(6,'suspend only from open')
         # 6 O derivation (G2, spec 2.5): principal from named role
         # source per relation only; generic principal/actor never
         # guessed; unresolvable or mismatch refuses 500 clause 6.
-        if 'declared_o' in act:
+        if kind=='act' or 'declared_o' in act:
             verb=(data.get('verb') or '').upper() if kind=='act' else None
             if verb=='NOTE': principal=data.get('noted_owner')
-            elif rel=='to': principal=data.get('destination_owner') or data.get('to_owner')
-            elif rel=='may': principal=data.get('for') or data.get('beneficiary') or data.get('holder')
-            elif rel=='is': principal=data.get('owner')
-            elif rel=='in': principal=data.get('member') or data.get('boundary_owner')
+            elif rel=='to': principal=data.get('destination_owner') or act.get('destination_owner') or data.get('to_owner')
+            elif rel=='may': principal=data.get('for') or act.get('for') or data.get('beneficiary') or data.get('holder')
+            elif rel=='is': principal=data.get('owner') or act.get('owner')
+            elif rel=='in': principal=data.get('member') or act.get('member') or data.get('boundary_owner') or act.get('boundary_owner')
             else: principal=None
-            if principal is None: return self.ref(6,'O unresolvable: named role source absent (d-113/G2)',500)
-            derived=0 if principal==self.owner else 1
-            if act['declared_o']!=derived: return self.ref(6,'O effect-location mismatch (d-113/G2)',500)
+            if principal is None:
+                if 'declared_o' in act: return self.ref(6,'O unresolvable: named role source absent (d-113/G2)',500)
+            else:
+                derived=0 if principal==self.owner else 1
+                if 'declared_o' in act and act['declared_o']!=derived: return self.ref(6,'O effect-location mismatch (d-113/G2)',500)
+                if kind=='act' and coord is not None and derived!=((coord>>3)&1):
+                    return self.ref(6,'coordinate O contradicts derived O (2.5)',500)
         # 7 phase (G1 strict every stratum, record-only included)
-        item=data.get('item') or (actor,kind,data.get('verb'))
+        item=(actor,kind,(data.get('verb') or '').upper(),data.get('item'))
         if phase=='end' and (board,item) not in self.begun: return self.ref(7,'end without live begin, strict phase G1',603)
         # sample: posts nothing, consumes no grant (checked by early accept after authority? spec 2.2: consumes none)
         if kind=='post' and phase!='instant': return self.ref(7,'bridge phase mismatch: post compiles instant',600)
@@ -196,15 +357,30 @@ class K:
             tc=VERBS[tv][0] if tv in VERBS else tgt.get('coord')
             if tc!=coord-1: return self.ref(7,'secondary identity mismatch: antecedent c-1',601)
             if tgt.get('board','root')!=board: return self.ref(7,'secondary antecedent another board',601)
-            if tgt.get('phase','instant')=='sample': return self.ref(7,'sample antecedent no live situation',603)
-            if tgt.get('stratum','enacted')!=stratum: return self.ref(7,'secondary stratum mismatch',701)
-            if sc in self.secondary_consumed and phase!='sample' and stratum=='enacted':
-                return self.ref(7,'secondary citation single-use',602)
-            if stratum=='enacted' and phase=='end' and not any(a.get('phase')=='begin' and (a.get('data') or {}).get('secondary_cite')==sc for a in self.acts_by_cite.values()):
+            if tgt.get('phase','instant') in ('sample','end'): return self.ref(7,'antecedent not live pending (2.8)',601)
+            if tgt.get('stratum','enacted')!=stratum: return self.ref(7,'secondary stratum mismatch wrong pair',601)
+            claimed=any(a.get('phase')=='begin' and (a.get('data') or {}).get('secondary_cite')==sc and a.get('stratum','enacted')=='enacted' for a in self.acts_by_cite.values()) and sc not in self.secondary_consumed
+            if sc in self.secondary_consumed:
+                if stratum=='enacted' and phase!='sample': return self.ref(7,'secondary citation single-use',602)
+                return self.ref(7,'antecedent not live: consumed, record-only cites live only',601)
+            if claimed and stratum=='enacted' and phase!='end':
+                return self.ref(7,'secondary claimed by live begin',602)
+            if phase=='end' and not any(a.get('phase')=='begin' and a.get('stratum','enacted')==stratum and (a.get('data') or {}).get('secondary_cite')==sc for a in self.acts_by_cite.values()):
                 return self.ref(7,'secondary end without live secondary begin',603)
             for role in ('s','o','k'):
-                if tgt.get(role) is not None and act.get(role)!=tgt.get(role):
-                    return self.ref(7,'secondary role identity mismatch',601)
+                if act.get(role)!=tgt.get(role):
+                    return self.ref(7,'secondary role identity exact mismatch',601)
+            # m bounds per relation (2.8)
+            tm,am=tgt.get('m'),act.get('m')
+            def _v(x): return x.get('value') if isinstance(x,dict) and 'value' in x else x
+            if rel=='in' and am is not None and am!=tm: return self.ref(7,'secondary in m equal antecedent',601)
+            if rel=='is' and am!=tm: return self.ref(7,'secondary is m equal antecedent',601)
+            if rel=='may':
+                if isinstance(_v(tm),int) and am=='explicit_open': return self.ref(7,'secondary may open widens finite',601)
+                if isinstance(_v(tm),int) and isinstance(_v(am),int) and _v(am)>_v(tm): return self.ref(7,'secondary may limit widens',601)
+            if rel=='to':
+                if not isinstance(_v(am),int) or _v(am)<1: return self.ref(7,'secondary to quantity>=1',601)
+                if isinstance(_v(tm),int) and _v(am)>_v(tm): return self.ref(7,'secondary to exceeds pending',601)
         # 7 record-only exit: sample / non-enacted generic act passing 1-7
         if phase=='sample' or (kind=='act' and stratum!='enacted'):
             if cite: self.cites[cite]=ident
@@ -254,10 +430,31 @@ class K:
             elif kind=='consent':
                 g=self.grant_ok(actor,'consent',board) or self.grant_ok(actor,'admit',board) or self.grant_ok(actor,'*',board)
                 if not g: return self.ref(10,'self-consent minted under covering grant F6',702)
+            elif kind=='act':
+                verb=(data.get('verb') or '').lower()
+                secondary=coord is not None and ((coord>>4)&1)==1 and (coord&1)==1
+                # data.action never authority; secondary verb/OPEN only,
+                # generic verb or bridge 'act' or OPEN('*')
+                g=self.grant_ok(actor,verb,board) or self.grant_ok(actor,'*',board)
+                if not g and not secondary: g=self.grant_ok(actor,'act',board)
+                if not g: return self.ref(10,f'authority: no {verb}/OPEN grant (702, data.action never authority)')
+                if any(k in data for k in ('claimed_pair','pair','category')) and secondary:
+                    return self.ref(11,'secondary derives no pair/category, claimed refuses',712)
             else:
                 g=self.grant_ok(actor,action,board,data.get('kind') if kind=='define_kind' else None)
-                if not g and kind=='act': g=self.grant_ok(actor,'*',board)
                 if not g: return self.ref(10,f'authority: no {action} grant (702, owner no bypass)')
+                _sc=data.get('scope') if isinstance(data.get('scope'),dict) else {}
+                _bottom=not (data.get('actions') or []) or _sc.get('uses')==0 or data.get('uses')==0
+                if kind=='grant' and '*' not in g['actions'] and not _bottom:  # born-empty bottom narrows inside every parent
+                    # 5.2 nesting, boundary pinned to board (2026-12-18):
+                    # new actions/kinds subset of covering grant; boundary
+                    # not compared; no syntactic join of grants.
+                    na=set(data.get('actions') or [])
+                    if '*' in na or not na<=set(g['actions']): return self.ref(10,'authority only narrows: minted actions widen covering grant')
+                    sc=data.get('scope') if isinstance(data.get('scope'),dict) else {}
+                    nk=sc.get('kinds')
+                    if g['kinds'] is not None and (nk is None or not set(nk)<=set(g['kinds'])):
+                        return self.ref(10,'authority only narrows: minted kind scope widens covering grant')
         # 11 books/conservation/closure disposition
         if kind=='post' and phase!='sample':
             # legs are signed deltas? Convention: legs qty positive, direction +1/-1 (default: first - , rest +?) Require explicit dir or pair from/to

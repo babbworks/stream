@@ -12,7 +12,7 @@ def roles_for(c):
     rel=RELATIONS[coord_of(c).r]; r={"s":"root","o":"plant","k":"work"}
     if rel=="to": r["m"]={"type":"quantity","value":5}
     elif rel=="is": r["m"]={"type":"text","value":"x"}
-    elif rel=="may": r.update({"m":OPEN,"for":"root"})
+    elif rel=="may": r.update({"m":OPEN,"for":"root" if coord_of(c).o==0 else "bob"})
     else: r["m"]={"type":"void"}
     if coord_of(c).f==1: r["src"]="root"
     return r
@@ -54,9 +54,10 @@ class Secondary32(unittest.TestCase):
         self.assertTrue(v.accepted,v)
         v=k.apply(Act("act","root","plant",verb="RETRACT",phase=Phase.END,roles=roles_for(19),cites=(dig,),data={"secondary_cite":dig}))
         self.assertTrue(v.accepted,v)
-        # sample record-only does not consume
+        # sample after consumption: antecedent not live, refuses 601
+        # (holes fix 2026-12-18; sample cites live pending only, 2.8)
         v=k.apply(Act("act","root","plant",verb="RETRACT",phase=Phase.SAMPLE,roles=roles_for(19),cites=(dig,),data={"secondary_cite":dig}))
-        self.assertTrue(v.accepted,v)
+        self.assertEqual(v.code,601)
         v=k.apply(Act("act","root","plant",verb="RETRACT",roles=roles_for(19),cites=(dig,),data={"secondary_cite":dig}))
         self.assertEqual(v.code,602)
     def test_begin_end_pairing_and_stranger(self):

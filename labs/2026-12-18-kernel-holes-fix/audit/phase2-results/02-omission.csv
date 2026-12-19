@@ -1,0 +1,279 @@
+case,field,mutation,expected,accepted,code,clause,match,rule
+post.Act.kind,kind,omitted,600,False,600,Q5/Q46 unlisted purpose kind refuses,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.kind,kind,null,600,False,600,Q5/Q46 unlisted purpose kind refuses,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.kind,kind,explicit-open,600,False,600,Q5/Q46 unlisted purpose kind refuses,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.actor,actor,omitted,702,False,702,actor identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.actor,actor,null,702,False,702,actor identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.actor,actor,explicit-open,702,False,702,actor identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.board,board,omitted,706,False,706,board identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.board,board,null,706,False,706,board identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.board,board,explicit-open,706,False,706,board identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.verb,verb,omitted,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.verb,verb,null,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.verb,verb,explicit-open,600,False,600,verb form,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.phase,phase,omitted,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.phase,phase,null,600,False,600,phase form: sample/begin/end/instant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.phase,phase,explicit-open,600,False,600,phase form: sample/begin/end/instant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.stratum,stratum,omitted,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.stratum,stratum,null,701,False,701,stratum form: enacted/reported/projected,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.stratum,stratum,explicit-open,701,False,701,stratum form: enacted/reported/projected,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.roles,roles,omitted,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.roles,roles,null,711,False,711,roles/data must be objects,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.roles,roles,explicit-open,711,False,711,roles/data must be objects,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.grant_id,grant_id,omitted,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.grant_id,grant_id,null,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.grant_id,grant_id,explicit-open,702,False,702,Q55 outside issuance grant-scoped: grant must cover post+issue for this source/kind,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.cites,cites,omitted,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.cites,cites,null,711,False,711,cites must be act digests,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.cites,cites,explicit-open,711,False,711,cites must be act digests,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.declared_o,declared_o,omitted,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.declared_o,declared_o,null,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.declared_o,declared_o,explicit-open,500,False,500,d-113 declared O is 0 or 1,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.reason,reason,omitted,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.reason,reason,null,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.reason,reason,explicit-open,True,True,,conservation posting (issuance),True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.data,data,omitted,704,False,704,Q46 bridge role absent,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.data,data,null,711,False,711,roles/data must be objects,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+post.Act.data,data,explicit-open,711,False,711,roles/data must be objects,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.kind,kind,omitted,600,False,600,Q5/Q46 unlisted purpose kind refuses,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.kind,kind,null,600,False,600,Q5/Q46 unlisted purpose kind refuses,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.kind,kind,explicit-open,600,False,600,Q5/Q46 unlisted purpose kind refuses,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.actor,actor,omitted,702,False,702,actor identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.actor,actor,null,702,False,702,actor identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.actor,actor,explicit-open,702,False,702,actor identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.board,board,omitted,706,False,706,board identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.board,board,null,706,False,706,board identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.board,board,explicit-open,706,False,706,board identity explicit string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.verb,verb,omitted,600,False,600,Q46 verb required to compile,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.verb,verb,null,600,False,600,Q46 verb required to compile,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.verb,verb,explicit-open,600,False,600,verb form,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.phase,phase,omitted,True,True,,act under grant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.phase,phase,null,False,False,600,phase form: sample/begin/end/instant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.phase,phase,explicit-open,False,False,600,phase form: sample/begin/end/instant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.stratum,stratum,omitted,True,True,,act under grant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.stratum,stratum,null,False,False,701,stratum form: enacted/reported/projected,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.stratum,stratum,explicit-open,False,False,701,stratum form: enacted/reported/projected,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.roles,roles,omitted,704,False,704,Q8 missing required role,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.roles,roles,null,711,False,711,roles/data must be objects,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.roles,roles,explicit-open,711,False,711,roles/data must be objects,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.grant_id,grant_id,omitted,True,True,,act under grant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.grant_id,grant_id,null,True,True,,act under grant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.grant_id,grant_id,explicit-open,702,False,702,grant_id identity is a string,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.cites,cites,omitted,True,True,,act under grant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.cites,cites,null,711,False,711,cites must be act digests,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.cites,cites,explicit-open,711,False,711,cites must be act digests,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.declared_o,declared_o,omitted,True,True,,act under grant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.declared_o,declared_o,null,True,True,,act under grant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.declared_o,declared_o,explicit-open,500,False,500,d-113 declared O is 0 or 1,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.reason,reason,omitted,True,True,,act under grant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.reason,reason,null,True,True,,act under grant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.reason,reason,explicit-open,True,True,,act under grant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.data,data,omitted,True,True,,act under grant,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.data,data,null,711,False,711,roles/data must be objects,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.data,data,explicit-open,711,False,711,roles/data must be objects,True,s5.4/s7.1 explicit-or-refuse; totality never raises
+act.Act.phase='instant',phase,wrong-type,False,False,600,phase form: sample/begin/end/instant,True,s10.1 canonical-or-refused; totality
+act.Act.stratum='enacted',stratum,wrong-type,False,False,701,stratum form: enacted/reported/projected,True,s10.1 canonical-or-refused; totality
+act.Act.phase=3,phase,wrong-type,False,False,600,phase form: sample/begin/end/instant,True,s10.1 canonical-or-refused; totality
+act.Act.stratum=0,stratum,wrong-type,False,False,701,stratum form: enacted/reported/projected,True,s10.1 canonical-or-refused; totality
+post.data.from_boundary,from_boundary,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.from_boundary,from_boundary,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.from_boundary,from_boundary,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.to_boundary,to_boundary,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.to_boundary,to_boundary,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.to_boundary,to_boundary,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.kind,kind,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.kind,kind,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.kind,kind,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.quantity,quantity,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.quantity,quantity,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.quantity,quantity,explicit-open,710,False,710,quantity steps >= 1 (bool is not int),True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.unit,unit,omitted,704,False,704,posting roles explicit,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.unit,unit,null,704,False,704,posting roles explicit,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post.data.unit,unit,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+grant.data.holder,holder,omitted,True,True,,"grant under grant (Q47), nested in covering grant",True,holder via roles.for (bridge alt)
+grant.data.holder,holder,null,True,True,,"grant under grant (Q47), nested in covering grant",True,holder via roles.for (bridge alt)
+grant.data.holder,holder,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+grant.data.actions,actions,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+grant.data.actions,actions,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+grant.data.actions,actions,explicit-open,704,False,704,"grant actions explicit set; empty set is born-empty bottom (5.2), omission/null still refuses",True,s7.1/s8.6 explicit value; OPEN only where permitted
+grant.data.placement,placement,omitted,704,False,704,grant placement explicit or OPEN,True,s7.1/s8.6 explicit value; OPEN only where permitted
+grant.data.placement,placement,null,704,False,704,grant placement explicit or OPEN,True,s7.1/s8.6 explicit value; OPEN only where permitted
+grant.data.placement,placement,explicit-open,True,True,,"grant under grant (Q47), nested in covering grant",True,s7.1/s8.6 explicit value; OPEN only where permitted
+grant.data.scope,scope,omitted,704,False,704,d-112 scope must be explicit Scope,True,s7.1/s8.6 explicit value; OPEN only where permitted
+grant.data.scope,scope,null,704,False,704,d-112 scope must be explicit Scope,True,s7.1/s8.6 explicit value; OPEN only where permitted
+grant.data.scope,scope,explicit-open,704,False,704,d-112 scope must be explicit Scope,True,s7.1/s8.6 explicit value; OPEN only where permitted
+admit.data.member,member,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+admit.data.member,member,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+admit.data.member,member,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+admit.data.member_consent,member_consent,omitted,False,False,702,d-110 in-rule C: member authority required (consent or auto-accept),True,s7.1/s8.6 explicit value; OPEN only where permitted
+admit.data.member_consent,member_consent,null,False,False,702,d-110 in-rule C: member authority required (consent or auto-accept),True,s7.1/s8.6 explicit value; OPEN only where permitted
+admit.data.member_consent,member_consent,explicit-open,True,True,,admit (in-rule C),True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.member,member,omitted,False,False,704,grant requires holder/beneficiary,True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.member,member,null,False,False,704,grant requires holder/beneficiary,True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.member,member,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.actions,actions,omitted,True,True,,auto-accept standing consent (d-112),True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.actions,actions,null,False,False,704,Q23 grant actions explicit or OPEN,True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.actions,actions,explicit-open,False,False,704,"grant actions explicit set; empty set is born-empty bottom (5.2), omission/null still refuses",True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.placement,placement,omitted,True,True,,auto-accept standing consent (d-112),True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.placement,placement,null,False,False,704,grant placement explicit or OPEN,True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.placement,placement,explicit-open,True,True,,auto-accept standing consent (d-112),True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.scope,scope,omitted,704,False,704,d-112 scope must be explicit Scope,True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.scope,scope,null,704,False,704,d-112 scope must be explicit Scope,True,s7.1/s8.6 explicit value; OPEN only where permitted
+auto_accept.data.scope,scope,explicit-open,704,False,704,d-112 scope must be explicit Scope,True,s7.1/s8.6 explicit value; OPEN only where permitted
+sever.data.successor,successor,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+sever.data.successor,successor,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+sever.data.successor,successor,explicit-open,706,False,706,severance successor board identity,True,s7.1/s8.6 explicit value; OPEN only where permitted
+sever.data.genealogy,genealogy,omitted,704,False,704,Q37 severance declares genealogy,True,s7.1/s8.6 explicit value; OPEN only where permitted
+sever.data.genealogy,genealogy,null,704,False,704,Q37 severance declares genealogy,True,s7.1/s8.6 explicit value; OPEN only where permitted
+sever.data.genealogy,genealogy,explicit-open,False,False,704,genealogy is a name or list of names,True,s7.1/s8.6 explicit value; OPEN only where permitted
+contact.data.sender_board,sender_board,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+contact.data.sender_board,sender_board,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+contact.data.sender_board,sender_board,explicit-open,706,False,706,contact sender board identity,True,s7.1/s8.6 explicit value; OPEN only where permitted
+contact.data.homomorphism,homomorphism,omitted,True,True,,contact admitted under receiver profile,True,s7.1/s8.6 explicit value; OPEN only where permitted
+contact.data.homomorphism,homomorphism,null,True,True,,contact admitted under receiver profile,True,s7.1/s8.6 explicit value; OPEN only where permitted
+contact.data.homomorphism,homomorphism,explicit-open,True,True,,contact admitted under receiver profile,True,s7.1/s8.6 explicit value; OPEN only where permitted
+contact.data.sender_profile_hash,sender_profile_hash,omitted,True,True,,contact admitted under receiver profile,True,s7.1/s8.6 explicit value; OPEN only where permitted
+contact.data.sender_profile_hash,sender_profile_hash,null,True,True,,contact admitted under receiver profile,True,s7.1/s8.6 explicit value; OPEN only where permitted
+contact.data.sender_profile_hash,sender_profile_hash,explicit-open,False,False,708,Q40 sender profile hash mismatch,True,s7.1/s8.6 explicit value; OPEN only where permitted
+anchor.data.jump,jump,omitted,True,True,,anchor: anchors-only clock,True,s7.1/s8.6 explicit value; OPEN only where permitted
+anchor.data.jump,jump,null,705,False,705,anchor jump form,True,s7.1/s8.6 explicit value; OPEN only where permitted
+anchor.data.jump,jump,explicit-open,705,False,705,anchor jump form,True,s7.1/s8.6 explicit value; OPEN only where permitted
+close_force.data.disposition,disposition,omitted,704,False,704,Q56 closure disposition must cover every book (dict boundary|kind -> how),True,s7.1/s8.6 explicit value; OPEN only where permitted
+close_force.data.disposition,disposition,null,704,False,704,Q56 closure disposition must cover every book (dict boundary|kind -> how),True,s7.1/s8.6 explicit value; OPEN only where permitted
+close_force.data.disposition,disposition,explicit-open,704,False,704,Q56 closure disposition must cover every book (dict boundary|kind -> how),True,s7.1/s8.6 explicit value; OPEN only where permitted
+close_offer.data.offer_id,offer_id,omitted,True,True,,offer alone does not close,True,s7.1/s8.6 explicit value; OPEN only where permitted
+close_offer.data.offer_id,offer_id,null,False,False,704,offer_id identity explicit string,True,s7.1/s8.6 explicit value; OPEN only where permitted
+close_offer.data.offer_id,offer_id,explicit-open,False,False,704,offer_id identity explicit string,True,s7.1/s8.6 explicit value; OPEN only where permitted
+revoke.data.target_grant,target_grant,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+revoke.data.target_grant,target_grant,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+revoke.data.target_grant,target_grant,explicit-open,702,False,702,target_grant identity string,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.boundary,boundary,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.boundary,boundary,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.boundary,boundary,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.kind,kind,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.kind,kind,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.kind,kind,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.quantity,quantity,omitted,704,False,704,reserve release explicit,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.quantity,quantity,null,704,False,704,reserve release explicit,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.quantity,quantity,explicit-open,710,False,710,quantity steps >= 1,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.unit,unit,omitted,704,False,704,reserve release explicit,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.unit,unit,null,704,False,704,reserve release explicit,True,s7.1/s8.6 explicit value; OPEN only where permitted
+reserve_release.data.unit,unit,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+begin.data.key,key,omitted,True,True,,begin,True,s7.1/s8.6 explicit value; OPEN only where permitted
+begin.data.key,key,null,True,True,,begin,True,s7.1/s8.6 explicit value; OPEN only where permitted
+begin.data.key,key,explicit-open,False,False,704,interval key identity string,True,s7.1/s8.6 explicit value; OPEN only where permitted
+begin.data.action,action,omitted,True,True,,begin,True,s7.1/s8.6 explicit value; OPEN only where permitted
+begin.data.action,action,null,False,False,704,begin/end action explicit string,True,s7.1/s8.6 explicit value; OPEN only where permitted
+begin.data.action,action,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+grant.scope.counterparty,counterparty,omitted,704,False,704,Q23 absence-never-wildcard,True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.counterparty,counterparty,null,704,False,704,Q23 absence-never-wildcard,True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.counterparty,counterparty,explicit-open,True,True,,"grant under grant (Q47), nested in covering grant",True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.kind,kind,omitted,704,False,704,Q23 absence-never-wildcard,True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.kind,kind,null,704,False,704,Q23 absence-never-wildcard,True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.kind,kind,explicit-open,True,True,,"grant under grant (Q47), nested in covering grant",True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.boundary,boundary,omitted,704,False,704,Q23 absence-never-wildcard,True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.boundary,boundary,null,704,False,704,Q23 absence-never-wildcard,True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.boundary,boundary,explicit-open,True,True,,"grant under grant (Q47), nested in covering grant",True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.uses,uses,omitted,704,False,704,Q23 absence-never-wildcard,True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.uses,uses,null,704,False,704,Q23 absence-never-wildcard,True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.uses,uses,explicit-open,True,True,,"grant under grant (Q47), nested in covering grant",True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.expiry,expiry,omitted,704,False,704,Q23 absence-never-wildcard,True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.expiry,expiry,null,704,False,704,Q23 absence-never-wildcard,True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+grant.scope.expiry,expiry,explicit-open,True,True,,"grant under grant (Q47), nested in covering grant",True,"d-112/Q23 scope explicit-or-OPEN, omission refuses"
+genesis.opening.horizon,horizon,omitted,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.horizon,horizon,null,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.horizon,horizon,explicit-open,706,False,706,horizon shape,True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.reason_relation,reason_relation,omitted,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.reason_relation,reason_relation,null,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.reason_relation,reason_relation,explicit-open,706,False,706,reason-relation vocabulary serves/refines/replaces/contests/watches,True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.purpose,purpose,omitted,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.purpose,purpose,null,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.purpose,purpose,explicit-open,True,True,,"initiation: purpose at INITIATE (Q42), owner grant minted (Q47)",True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.pace,pace,omitted,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.pace,pace,null,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.pace,pace,explicit-open,True,True,,"initiation: purpose at INITIATE (Q42), owner grant minted (Q47)",True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.suspension_mode,suspension_mode,omitted,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.suspension_mode,suspension_mode,null,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.suspension_mode,suspension_mode,explicit-open,706,False,706,suspension mode declared,True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.horizon_deadline,horizon_deadline,omitted,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.horizon_deadline,horizon_deadline,null,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.horizon_deadline,horizon_deadline,explicit-open,True,True,,"initiation: purpose at INITIATE (Q42), owner grant minted (Q47)",True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.owner_grant,owner_grant,omitted,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.owner_grant,owner_grant,null,704,False,704,opening declares centre fields explicitly (Q42/Q47),True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.owner_grant,owner_grant,explicit-open,704,False,704,Q47 owner_grant declaration required,True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.owner,owner,omitted,True,True,,"initiation: purpose at INITIATE (Q42), owner grant minted (Q47)",True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.owner,owner,null,False,False,704,opening owner identity explicit string,True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.opening.owner,owner,explicit-open,False,False,704,identity field explicit string; explicit-open is not a name,True,Q42/Q47 opening declares centre+owner grant explicitly
+genesis.owner_grant.actions,actions,omitted,704,False,704,Q23 grant actions explicit or OPEN,True,Q47 owner grant declaration explicit
+genesis.owner_grant.actions,actions,null,704,False,704,Q23 grant actions explicit or OPEN,True,Q47 owner grant declaration explicit
+genesis.owner_grant.actions,actions,explicit-open,704,False,704,"grant actions explicit set; empty set is born-empty bottom (5.2), omission/null still refuses",True,Q47 owner grant declaration explicit
+genesis.owner_grant.scope,scope,omitted,704,False,704,d-112 scope must be explicit Scope,True,Q47 owner grant declaration explicit
+genesis.owner_grant.scope,scope,null,704,False,704,d-112 scope must be explicit Scope,True,Q47 owner grant declaration explicit
+genesis.owner_grant.scope,scope,explicit-open,704,False,704,d-112 scope must be explicit Scope,True,Q47 owner grant declaration explicit
+genesis.owner_grant.placement,placement,omitted,704,False,704,grant placement explicit or OPEN,True,Q47 owner grant declaration explicit
+genesis.owner_grant.placement,placement,null,704,False,704,grant placement explicit or OPEN,True,Q47 owner grant declaration explicit
+genesis.owner_grant.placement,placement,explicit-open,True,True,,"initiation: purpose at INITIATE (Q42), owner grant minted (Q47)",True,Q47 owner grant declaration explicit
+genesis.bounded+OPEN-deadline,horizon_deadline,explicit-open,704,False,704,bounded/instant horizon needs a deadline; OPEN deadline is omission-as-wildcard,True,bounded horizon needs deadline
+act-is CREATE.roles.s,s,omitted,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-is CREATE.roles.s,s,null,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-is CREATE.roles.s,s,explicit-open,False,False,704,identity role explicit string; explicit-open is not a name,True,s8.6 m shape per relation; identity roles explicit
+act-is CREATE.roles.o,o,omitted,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-is CREATE.roles.o,o,null,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-is CREATE.roles.o,o,explicit-open,False,False,704,identity role explicit string; explicit-open is not a name,True,s8.6 m shape per relation; identity roles explicit
+act-is CREATE.roles.m,m,omitted,704,False,704,Q57 is-relation m required (typed value),True,s8.6 m shape per relation; identity roles explicit
+act-is CREATE.roles.m,m,null,704,False,704,Q57 is-relation m required (typed value),True,s8.6 m shape per relation; identity roles explicit
+act-is CREATE.roles.m,m,explicit-open,704,False,704,Q57 is m explicit-open refuses; use void,True,s8.6 m shape per relation; identity roles explicit
+act-is CREATE.roles.src,src,omitted,True,True,,act under grant,True,s8.6 m shape per relation; identity roles explicit
+act-is CREATE.roles.src,src,null,True,True,,act under grant,True,s8.6 m shape per relation; identity roles explicit
+act-is CREATE.roles.src,src,explicit-open,False,False,704,identity role explicit string; explicit-open is not a name,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.s,s,omitted,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.s,s,null,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.s,s,explicit-open,False,False,704,identity role explicit string; explicit-open is not a name,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.o,o,omitted,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.o,o,null,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.o,o,explicit-open,False,False,704,identity role explicit string; explicit-open is not a name,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.k,k,omitted,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.k,k,null,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.k,k,explicit-open,False,False,704,k identity explicit; explicit-open is not a kind,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.m,m,omitted,704,False,704,Q57 to-relation m quantity required,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.m,m,null,704,False,704,Q57 to-relation m quantity required,True,s8.6 m shape per relation; identity roles explicit
+act-to CREDIT.roles.m,m,explicit-open,704,False,704,Q57 to m explicit-open refuses; use typed zero,True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.s,s,omitted,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.s,s,null,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.s,s,explicit-open,False,False,704,identity role explicit string; explicit-open is not a name,True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.o,o,omitted,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.o,o,null,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.o,o,explicit-open,False,False,704,identity role explicit string; explicit-open is not a name,True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.k,k,omitted,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.k,k,null,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.k,k,explicit-open,False,False,704,k identity explicit; explicit-open is not a kind,True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.m,m,omitted,704,False,704,"Q57 may m required: explicit-open states no bound, omission refuses",True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.m,m,null,704,False,704,"Q57 may m required: explicit-open states no bound, omission refuses",True,s8.6 m shape per relation; identity roles explicit
+act-may GRANT.roles.m,m,explicit-open,True,True,,act under grant,True,s8.6 m shape per relation; identity roles explicit
+act-in ADMIT-verb.roles.s,s,omitted,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-in ADMIT-verb.roles.s,s,null,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-in ADMIT-verb.roles.s,s,explicit-open,False,False,704,identity role explicit string; explicit-open is not a name,True,s8.6 m shape per relation; identity roles explicit
+act-in ADMIT-verb.roles.o,o,omitted,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-in ADMIT-verb.roles.o,o,null,704,False,704,Q8 missing required role,True,s8.6 m shape per relation; identity roles explicit
+act-in ADMIT-verb.roles.o,o,explicit-open,False,False,704,identity role explicit string; explicit-open is not a name,True,s8.6 m shape per relation; identity roles explicit
+act-in ADMIT-verb.roles.m,m,omitted,True,True,,act under grant,True,s8.6 m shape per relation; identity roles explicit
+act-in ADMIT-verb.roles.m,m,null,True,True,,act under grant,True,s8.6 m shape per relation; identity roles explicit
+act-in ADMIT-verb.roles.m,m,explicit-open,True,True,,act under grant,True,s8.6 m shape per relation; identity roles explicit
+define_kind(cat).data.name,name,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+define_kind(cat).data.name,name,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+define_kind(cat).data.name,name,explicit-open,704,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+define_kind(cat).data.unit,unit,omitted,704,False,704,define_kind name/unit explicit,True,s7.1/s8.6 explicit value; OPEN only where permitted
+define_kind(cat).data.unit,unit,null,704,False,704,define_kind name/unit explicit,True,s7.1/s8.6 explicit value; OPEN only where permitted
+define_kind(cat).data.unit,unit,explicit-open,704,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+define_kind(cat).data.axes,axes,omitted,704,False,704,"define_kind axes explicit: object, or null for uncategorized (absence is not a wildcard)",True,s7.1/s8.6 explicit value; OPEN only where permitted
+define_kind(cat).data.axes,axes,null,True,True,,kind defined uncategorized,True,s7.1/s8.6 explicit value; OPEN only where permitted
+define_kind(cat).data.axes,axes,explicit-open,704,False,704,"define_kind axes {persistence, sign, claim, operating} explicit",True,s7.1/s8.6 explicit value; OPEN only where permitted
+post_pair(cat).data.boundary,boundary,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post_pair(cat).data.boundary,boundary,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post_pair(cat).data.boundary,boundary,explicit-open,704,False,704,identity field explicit string; explicit-open is not a name,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post_pair(cat).data.legs,legs,omitted,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post_pair(cat).data.legs,legs,null,704,False,704,Q46 bridge role absent,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post_pair(cat).data.legs,legs,explicit-open,704,False,704,"post_pair legs explicit, two or more",True,s7.1/s8.6 explicit value; OPEN only where permitted
+post_pair(cat).data.claimed_pair,claimed_pair,omitted,True,True,,pair posting exchange code=0100,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post_pair(cat).data.claimed_pair,claimed_pair,null,True,True,,pair posting exchange code=0100,True,s7.1/s8.6 explicit value; OPEN only where permitted
+post_pair(cat).data.claimed_pair,claimed_pair,explicit-open,False,False,704,claimed_pair states class and code explicitly (code may be null),True,s7.1/s8.6 explicit value; OPEN only where permitted

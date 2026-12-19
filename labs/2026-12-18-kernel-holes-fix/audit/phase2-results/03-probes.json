@@ -1,0 +1,286 @@
+{
+ "probes": 27,
+ "divergences": [],
+ "all": [
+  {
+   "probe": "P1 grantee mints OPEN-actions/OPEN-uses grant, newbie posts",
+   "expected": false,
+   "observed": false,
+   "detail": "grant=False/702 newbie_post=False/702 (lead grant uses=50, actions enumerated)",
+   "rule": "s5.2 authority only narrows; validity nests in granter",
+   "divergence": false
+  },
+  {
+   "probe": "P2 delegate widens placement {board}->OPEN, posts at main",
+   "expected": false,
+   "observed": false,
+   "detail": "lead own post main-placement=False/702; delegate placement OPEN=False/702; delegatee post=False/702",
+   "rule": "s5.2 narrowing incl. placement (s8.2 matrix cell)",
+   "divergence": false
+  },
+  {
+   "probe": "P3 delegated grant survives parent revocation",
+   "expected": false,
+   "observed": false,
+   "detail": "delegatee post after parent revoke=False/702",
+   "rule": "s5.2 validity nests inside granter; s7.3 no act on dead authority",
+   "divergence": false
+  },
+  {
+   "probe": "P4 delegated grant survives parent exhaustion by amend",
+   "expected": false,
+   "observed": false,
+   "detail": "delegatee post after parent uses=0: False/702",
+   "rule": "s5.2 validity nests; exhaust final",
+   "divergence": false
+  },
+  {
+   "probe": "P5 identical retry with idempotent_retry flag: balance",
+   "expected": 3,
+   "observed": 3,
+   "detail": "v1=True v2=True/None balance=3",
+   "rule": "s7.2 identical retry idempotent, never double-produces",
+   "divergence": false
+  },
+  {
+   "probe": "P6 same Act object resubmitted: balance",
+   "expected": 1,
+   "observed": 1,
+   "detail": "v1=True v2 same-object=False/611 balance=1 grant_id now g2",
+   "rule": "s7.2 identical retry idempotent; s1.6 duplicate clause",
+   "divergence": false
+  },
+  {
+   "probe": "P6c control fresh identical act refuses duplicate",
+   "expected": 611,
+   "observed": 611,
+   "detail": "fresh identical retry v2=False/611",
+   "rule": "s1.6 clause2 duplicate",
+   "divergence": false
+  },
+  {
+   "probe": "P7 projected act with F=1 (reported-frame) verb",
+   "expected": false,
+   "observed": false,
+   "detail": "NOTE(F=1) projected=False/500 d-111 F=1 is reported frame; projection is F=0 plan record",
+   "rule": "s6.1 F/stratum tag stored and checked (d-111)",
+   "divergence": false
+  },
+  {
+   "probe": "P7c control enacted F=1 verb refuses",
+   "expected": 500,
+   "observed": 500,
+   "detail": "NOTE enacted=False/500",
+   "rule": "d-111",
+   "divergence": false
+  },
+  {
+   "probe": "P8 kind=act END without begin refuses, BEGIN opens, end closes",
+   "expected": [
+    603,
+    true,
+    true
+   ],
+   "observed": [
+    603,
+    true,
+    true
+   ],
+   "detail": "act END no begin=False/603; act BEGIN=True/None opens interval; end kind after=True/None",
+   "rule": "s6.3 phase opens/closes; s1.6 clause7",
+   "divergence": false
+  },
+  {
+   "probe": "P9 re-revoking revoked grant",
+   "expected": false,
+   "observed": false,
+   "detail": "second revoke=False/706",
+   "rule": "s5.2 revoke final (minor: idempotent-revoke reading possible)",
+   "divergence": false
+  },
+  {
+   "probe": "P10 live pending-consent grant recorded on closed board",
+   "expected": false,
+   "observed": false,
+   "detail": "auto grant live on closed board=False; revoke after close=False/706; admit after close=False/706 (inert)",
+   "rule": "s5.4 revocation kills pending consent; cf. offer-void fix",
+   "divergence": false
+  },
+  {
+   "probe": "C1 grant expiry inclusive boundary",
+   "expected": [
+    true,
+    705
+   ],
+   "observed": [
+    true,
+    705
+   ],
+   "detail": "clock==expiry accept=True; clock=expiry+1 code=705",
+   "rule": "scope expiry last valid tick",
+   "divergence": false
+  },
+  {
+   "probe": "C2 horizon deadline inclusive boundary",
+   "expected": [
+    true,
+    705
+   ],
+   "observed": [
+    true,
+    705
+   ],
+   "detail": "at deadline=True; past=705",
+   "rule": "s3.3 horizon expiry legality-bearing",
+   "divergence": false
+  },
+  {
+   "probe": "C3 uses exhaustion final",
+   "expected": [
+    true,
+    702
+   ],
+   "observed": [
+    true,
+    702
+   ],
+   "detail": "uses1: first=True second=702",
+   "rule": "s5.2",
+   "divergence": false
+  },
+  {
+   "probe": "C4 stranger grant creation refuses (PR138 case)",
+   "expected": 702,
+   "observed": 702,
+   "detail": "stranger grant=False/702",
+   "rule": "s4.4 mandatory settling vectors",
+   "divergence": false
+  },
+  {
+   "probe": "C5 close_accept without live offer refuses (PR138 case)",
+   "expected": 706,
+   "observed": 706,
+   "detail": "close_accept no offer=False/706",
+   "rule": "s4.3 offer+accept",
+   "divergence": false
+  },
+  {
+   "probe": "C6 delegate widening attempts (actions/uses; kind narrows, expiry vs OPEN parent narrows)",
+   "expected": [
+    "actions=False/702",
+    "scope-kind=True/None",
+    "uses=False/702",
+    "expiry=True/None"
+   ],
+   "observed": [
+    "actions=False/702",
+    "scope-kind=True/None",
+    "uses=False/702",
+    "expiry=True/None"
+   ],
+   "detail": "actions=False/702; scope-kind=True/None; uses=False/702; expiry=True/None",
+   "rule": "s5.2 delegation narrows",
+   "divergence": false
+  },
+  {
+   "probe": "C7 in-rule C: no-consent / auto-accept / revoked auto",
+   "expected": [
+    702,
+    true,
+    702
+   ],
+   "observed": [
+    702,
+    true,
+    702
+   ],
+   "detail": "no consent=702; auto=True; revoked auto=702",
+   "rule": "s5.3/s5.4",
+   "divergence": false
+  },
+  {
+   "probe": "C8 books: insufficient / unit mismatch / undeclared kind",
+   "expected": [
+    703,
+    710,
+    710
+   ],
+   "observed": [
+    703,
+    710,
+    710
+   ],
+   "detail": "insufficient=703 unit=710 undeclared-kind=710",
+   "rule": "s8.1/s8.5",
+   "divergence": false
+  },
+  {
+   "probe": "C9 canonical NaN refuses",
+   "expected": 711,
+   "observed": 711,
+   "detail": "NaN in data=False/711",
+   "rule": "s10.1",
+   "divergence": false
+  },
+  {
+   "probe": "C10 history act immutable against caller mutation",
+   "expected": true,
+   "observed": true,
+   "detail": "caller mutates history act data; recompute==stored?",
+   "rule": "s7.3 replay fold; digest binds log (API trust)",
+   "divergence": false
+  },
+  {
+   "probe": "C11 sample by stranger on live board, consumes nothing",
+   "expected": [
+    true,
+    true
+   ],
+   "observed": [
+    true,
+    true
+   ],
+   "detail": "stranger sample live=True/None uses unchanged",
+   "rule": "s2.2/Q7",
+   "divergence": false
+  },
+  {
+   "probe": "C12 declared-O mismatch / unresolvable refuse",
+   "expected": [
+    500,
+    500
+   ],
+   "observed": [
+    500,
+    500
+   ],
+   "detail": "O mismatch=500 unresolvable=500",
+   "rule": "d-113 s2.5",
+   "divergence": false
+  },
+  {
+   "probe": "P6d duplicate with explicit grant_id refuses",
+   "expected": 611,
+   "observed": 611,
+   "detail": "explicit grant_id retry v1=True v2=False/611",
+   "rule": "s1.6 clause2 duplicate (discriminates guard; cf P6c)",
+   "divergence": false
+  },
+  {
+   "probe": "P6e identical grant act retry mints once",
+   "expected": 1,
+   "observed": 1,
+   "detail": "identical grant retry v1=True v2=False/611 newbie grants=1",
+   "rule": "s7.2 identical retry never double-produces",
+   "divergence": false
+  },
+  {
+   "probe": "P11 malformed phase: refuse verdict, no side effects",
+   "expected": true,
+   "observed": true,
+   "detail": "phase=None refused cleanly",
+   "rule": "kernel totality: never raises, never half-applies",
+   "divergence": false
+  }
+ ]
+}

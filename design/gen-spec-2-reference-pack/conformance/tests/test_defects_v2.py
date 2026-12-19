@@ -366,12 +366,12 @@ class ClausePrecedence(unittest.TestCase):
                         data={"holder": "lead", "actions": {"act"},
                               "placement": {"board"}, "scope": scope()}))
         self.assertEqual(v.code, 701)
-        # derivation (500, clause 5) before board/state (706, clause 6)
-        # under spec s1.6 order (B7); m explicit-open so clause 4 passes
+        # O derivation is clause 6 after board/state (spec 1.6, holes
+        # fix): unknown board refuses 706 before O can be judged
         v = k.apply(Act("act", "root", "nowhere", verb="GRANT", declared_o=1,
                         roles={"s": "a", "o": "b", "k": "x", "for": "root",
                                "m": OPEN}))
-        self.assertEqual(v.code, 500)
+        self.assertEqual(v.code, 706)
         # derivation (500) before authority (702)
         v = k.apply(Act("act", "stranger", "plant", verb="GRANT", declared_o=1,
                         roles={"s": "a", "o": "b", "k": "x", "for": "root",
@@ -463,7 +463,7 @@ class TypedValues(unittest.TestCase):
         # NOTE (F1 is): text workhorse, recorded stratum
         self.assertTrue(self.act(k, "NOTE", {"type": "text", "value": "weld ok"},
                                  Stratum.REPORTED, src="op",
-                                 noted_owner="root").accepted)
+                                 noted_owner="bob").accepted)  # NOTE O=1: other owner
         self.assertEqual(self.act(k, "NOTE", "weld ok", Stratum.REPORTED,
                                   src="op").code, 710)   # bare scalar
         self.assertEqual(self.act(k, "NOTE", OPEN, Stratum.REPORTED,
@@ -472,7 +472,9 @@ class TypedValues(unittest.TestCase):
         self.assertEqual(self.act(k, "GRADE", {"type": "ordinal", "value": -1}).code, 710)
         self.assertTrue(self.act(k, "CREATE", VOID).accepted)
         self.assertTrue(self.act(k, "CREATE",
-                                 {"type": "digest", "value": "a" * 64}).accepted)
+                                 {"type": "digest", "value": "sha256:" + "a" * 64}).accepted)
+        self.assertEqual(self.act(k, "CREATE",
+                                  {"type": "digest", "value": "a" * 64}).code, 710)  # DIGEST-01 bare refuses
         self.assertEqual(self.act(k, "CREATE",
                                   {"type": "digest", "value": "xyz"}).code, 710)
         self.assertTrue(self.act(k, "CREATE",

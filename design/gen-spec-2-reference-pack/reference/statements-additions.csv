@@ -16,3 +16,8 @@ statement,marker,source
 "Only enacted F=0 secondary effects; reported and projected secondary are record-only and never consume",amendment-2026-12-18,gen-spec-2-secondary-reachable-spec-2.8
 "Secondary authority is a verb-or-OPEN grant at clause 10 plus standing; standing is never a bypass",amendment-2026-12-18,gen-spec-2-secondary-reachable-spec-2.8
 "Secondary effect closes the pending situation by relation and posts no book leg; to releases recorded pending quantity with remainder explicit, may revokes only a named target grant under revoke law",amendment-2026-12-18,gen-spec-2-secondary-reachable-spec-2.8
+"data.action is record data, never authority; the verb or OPEN authorises",candidate,holes-fix-2026-12-18
+"A child profile that omits a parent bound is wider, not narrower",candidate,holes-fix-2026-12-18
+"Record-only acts exit at clause 7; clauses 8-13 are not evaluated and must not be claimed",candidate,holes-fix-2026-12-18
+"Secondary continuation cites a live pending antecedent or refuses; consumed antecedents are not live for record-only forms",candidate,holes-fix-2026-12-18
+"Closure dispositions enumerate books and pending situations alike",candidate,holes-fix-2026-12-18

@@ -53,7 +53,7 @@ class G2(unittest.TestCase):
         self.assertFalse(v.accepted); self.assertEqual(v.code,500)
     def test_boundary_owner_fallback_and_generic_principal_refuses(self):
         k=genesis()
-        v=k.apply(self.admit_act({"s":"root","o":"plant","m":VOID,"boundary_owner":"root"},0,3))
+        v=k.apply(self.admit_act({"s":"root","o":"plant","m":VOID,"boundary_owner":"bob"},1,3))  # ADMIT O=1
         self.assertTrue(v.accepted,v)
         a=self.admit_act({"s":"root","o":"plant","m":VOID},1,4); a.data["principal"]="bob"
         v=k.apply(a); self.assertFalse(v.accepted); self.assertEqual(v.code,500)

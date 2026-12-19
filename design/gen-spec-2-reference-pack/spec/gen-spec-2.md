@@ -1,4 +1,4 @@
-# STREAM gen-spec-2 — ADOPTED, 2026-12-18; amended 2026-12-18 (secondary-reachable)
+# STREAM gen-spec-2 — ADOPTED, 2026-12-18; amended 2026-12-18 (secondary-reachable; boundary pin + no syntactic join)
 
 Status: **ADOPTED by Morgen, 2026-12-18, as amended 2026-12-18**
 (adoption record, evidence, and named residual waivers in the
@@ -208,7 +208,8 @@ makes is judged at its own clause.
    boundary, owner, genealogy, offer and interval keys) are never
    explicit-open; opening centre fields and their closed
    vocabularies (§3.2–§3.3, §4.2), grant scope shape including
-   uses ≥ 1 at creation (§5.2, §8.6), and posting field form are
+   uses ≥ 0 at creation (zero is the born-empty bottom, §5.2),
+   and posting field form are
    judged here.
 5. Stratum and F derivation: enacted-only kinds refuse in reported
    or projected stratum (§6.1–§6.2), 701; F/stratum tag derived
@@ -599,7 +600,8 @@ reason-relation, purpose, pace, suspension mode — from the closed
 vocabularies above; deadline where §3.3 requires one; placement
 of books/registers (§8.2); kind-tree roots with canonical units
 declared or cited (§8.5); and the initial grants explicitly —
-holder, scope, uses (≥ 1, §5.2), expiry — which are the whole of
+holder, scope, uses (≥ 0, §5.2; zero states a born-empty bottom
+owner grant authorising nothing), expiry — which are the whole of
 the owner's starting authority (§5.7). No field on this list is
 supplied by default; omission refuses at clause 4.
 
@@ -679,9 +681,59 @@ the effect moment, never assumed from earlier state.
 guards, never widens, never resurrects; validity nests inside the
 granter; uses count once per act; revoke and exhaust are final.
 Amend raising grant uses is a declared break against this law.
-**Grant creation requires uses ≥ 1:** a grant minted with
-uses = 0 refuses at creation, clause 4 (§1.6), code 710 — it is
-not a born-exhausted grant and not a zero `may` limit (§8.6).
+**Boundary pin and no syntactic join (amendment 2026-12-18,
+owner decision, card 1A).** Grant comparison — "narrower than",
+the relation delegation, attenuation, and child-no-wider checks
+depend on — is pinned to the board: a grant's boundary is not a
+dimension of the permission order, so boundary differences neither
+narrow nor widen, and chained narrowing is transitive over the
+remaining dimensions (actions, counterparty/kind scope, uses,
+expiry, amount limit, placement). Boundary still governs where
+acts land: admission (§5.3), placement, and posting destination
+scope (§8.7, F4) are judged at effect as before. **No operation
+may combine two grants by syntactic join** (field-by-field union):
+holding two grants means each act is authorised by one named grant
+alone, never by a merged cross-term combination neither grant
+authorises. A presentation of everything a principal can do is a
+list of grants, never a merged grant. Meet (greatest common
+narrower grant) may be computed where it exists and must refuse
+where it does not; disjoint scopes have no common narrower grant
+and none is invented. Evidence: EXT-WORK-022 probe — boundary in
+the order gave 1,568/1,259,712 transitivity violations and 144
+mutually-narrowing pairs; pinned, 46,656/46,656 triples pass;
+syntactic join authorised a cross-term in 2,659/4,000 sampled
+pairs. Declared break PIN-01 (§15): a minted grant naming a
+different boundary than its covering grant, previously refused as
+widening, may now mint if it narrows on every compared dimension;
+its acts still land only where admission and destination scope
+allow.
+**Born-empty grant (amendment 2026-12-18, owner decision,
+sub-card 1B; supersedes the F6 uses ≥ 1 creation rule).** A grant
+may be minted authorising nothing: explicit empty actions and/or
+uses = 0. It is the recorded bottom of the permission order —
+narrower than every grant, whatever its stated scope dimensions,
+so attenuation to nothing and "granted nothing, on the record" are
+sayable without spelling them revocation. The bottom authorises
+nothing: every act standing on it refuses 702 at clause 10 —
+posting, granting, delegating, admitting, anchoring, generic acts,
+and holder amend/delegate standing derived from the grant itself;
+absence is never wildcard, and empty is not explicit-open.
+Omission or null actions/scope still refuses 704 at clause 4;
+negative uses still refuses 710. Minting a bottom grant is itself
+an act judged under the granter's own covering grant; the bottom
+confers no minting authority on its holder. Amend narrowing a live
+grant to empty actions or zero uses is legal; amend widening a
+bottom back up refuses, and revoke/exhaust remain final — no
+resurrection. Granter/root revoke of a bottom grant stands on
+granter standing, not on the bottom grant. Self-consent stays
+admit-only (§5.4); a consent stated with uses = 0 is recorded and
+admits nobody. Meet of disjoint scopes may be represented by the
+bottom where a meet operation is defined; no meet operation is
+invented by this amendment, and where none is defined meet still
+refuses rather than inventing a grant. Declared break EMPTY-01
+(§15): empty-actions mint previously refused 704 and uses = 0 mint
+previously refused 710; both now accept as bottom, and no act
+under either is authorised.
 **Revoke addressing:** only the granter or root may revoke a
 grant; a revoke by anyone else refuses at clause 10. A `may`
 secondary act revoking via `data.target_grant` (§2.8) is under
@@ -848,6 +900,16 @@ act to evade a bound:
   qualitative workhorse (NOTE). Text posts nothing.
 - **digest** — algorithm-tagged digest of material held outside the
   log; the kernel checks shape and citation, never the material.
+  **Amendment 2026-12-19 (Card 1, declared break DIGEST-01):** the
+  tagged form is exactly `sha256:<64 lowercase hex>`; a bare 64-hex
+  typed digest value refuses 710 at clause 4. No silent
+  normalisation — bare and tagged forms never compare equal;
+  conversion of a pre-amendment log is an explicit declared-break
+  migration. Digest fields are qualified by subject
+  (`material_digest`, `act_digest`, `history_digest`,
+  `sector_profile_hash`); bare "digest" names no field in schemas
+  (Card 2 qualified vocabulary). Internal act/history digest
+  constructions (§10.1a) are unchanged by this amendment.
 - **enum** — one value from a closed set declared in the census row
   or profile; a value outside the set refuses at clause 4.
 - **ordinal** — a rank in a declared order (GRADE). Ordinals
@@ -900,9 +962,9 @@ nothing, takes no reserve, and settles nothing; where a row
 requires quantity ≥ 1, a typed zero refuses at clause 4 rather than
 posting a silent nothing. A zero limit under `may` is a real bound
 (no allowance), distinct from explicit-open (no bound stated) and
-distinct from grant uses: uses = 0 refuses at grant creation
-(§5.2, F6), while a zero `may` limit is a stated bound that
-permits nothing. Omission of `may` `m` refuses at clause 4;
+distinct from grant uses: uses = 0 mints the born-empty bottom
+grant (§5.2, amendment 2026-12-18), while a zero `may` limit is a
+stated bound that permits nothing under a live grant. Omission of `may` `m` refuses at clause 4;
 explicit-open is the only way to state no bound.
 
 8.7 **Book birth.** A book is not an entry and not an object in the
@@ -993,24 +1055,75 @@ otherwise-covering grant only.
 than normalizes silently. End-state identity splits history digest
 from effect digest (stream-end-state/2); both are carried.
 
-10.1a **Incremental digest construction (Q48).** Digests are built
-incrementally, never recomputed over history. The history digest is
-a hash chain over accepted acts in fold order: H₀ is the digest of
-the canonical GENESIS act, and Hᵢ = hash(Hᵢ₋₁ ‖ canonical act i ‖
-its acceptance under §1.6), so appending an act costs one hash of
-one act — O(1) amortised per act at any history length. A seal
-(§10.2) records the current chain head, the act count, and the
-effect digest; sealing never re-hashes the sealed prefix, and seal
-cadence therefore cannot make replay quadratic. The effect digest
-is maintained over current effect state and updated from the
-entries an act changes, not by re-serialising all state per act;
-its construction (entry encoding, ordering, hash) is versioned with
-the end-state tag, and two implementations agree on digests only
-under the same construction version (§10.4). Refused acts enter
-neither digest; they are recorded as refusals with their clause
-(§1.6) outside the accepted chain. A snapshot (§11.9) carries chain
-head, act count, and effect digest, so suffix replay continues the
-chain without the prefix.
+10.1a **Canonical reorder and history digest (Q48, amendment
+2026-12-18, owner card 2; declared break CANON-01).** Canonical
+reorder of independent acts is law: the history digest is computed
+over the canonical order defined here, not over arrival order.
+Two histories differing only by permutation of independent acts
+are the same history, digest-equal. Arrival order of independent
+acts is not attested by the digest; the log still records arrival
+sequence for replay and audit, and dependent relative order is
+never changed by the canonical sort. This supersedes the Q48
+incremental fold-order chain: appending is no longer O(1) by
+construction, and every pre-amendment history/seal digest changes
+meaning (CANON-01).
+
+Definitions, normative. Each recorded act has a **footprint**: a
+read set and a write set over named resources, derived only from
+the recorded history itself — the act's canonical form plus the
+opening/mint acts in the same history fixing board deadlines and
+grant uses/expiry/parentage. No wall clock, arrival index, or
+implementation state enters; unresolvable context degrades
+conservatively (finite uses assumed, clock read, sentinel
+conflict), never optimistically. Resources include: seen/history
+identity and citations; history-all (written by every act, read by
+seal); board-state and profile per board; clock; grant registry
+per (board, holder), grant and grant-subtree per grant id, finite
+uses per grant, grant naming counter; member admission per
+(board, member); book per (boundary, kind), book-key set, kind
+declaration, placement level and one-place placement; claim,
+pending situation, assertion, interval, offer, gaps, consent.
+Record-only acts (clause-7 exit) read board/citation/interval
+state and write only their own identity. The footprint table per
+purpose kind is the reference-kernel `act_footprint` construction
+restated in the conformance pack; an implementation whose
+footprint differs is a different construction version (§10.4).
+
+Acts **conflict** iff one writes a resource the other reads or
+writes, `*` matching any component. Write/write on append/set-add
+resources (history-all, book-key set, member, clock) commutes and
+is not a conflict; a read of such a resource against a write still
+conflicts (seal reads history-all; closure reads book-keys;
+posting reads member admission; horizon/expiry read clock).
+**Independent** means no conflict. The criterion is sufficient,
+not necessary: some conflicting pairs commute in fact (disjoint
+additions to one book, grant mints whose only coupling is naming)
+and are nevertheless ordered — a declared loss of the ruling, not
+a licence to reorder them.
+
+The **dependency DAG** has an edge earlier→later, by arrival, for
+every conflicting pair. **Canonical order** is the
+lexicographically smallest topological order of that DAG,
+tie-break (act digest, canonical bytes). Histories related by
+independent adjacent swaps have the same acts and the same
+conflict edges, hence the same canonical order. The **history
+digest** is the hash chain over canonical order:
+H₀ = sha256("stream:canonical-history:v1:empty"),
+Hᵢ = sha256(Hᵢ₋₁ ‖ canonical act i). A seal (§10.2) records the
+canonical digest of its prefix, the act count, and the effect
+digest; a seal conflicts with every other act, so it is a barrier
+in canonical order and a sealed prefix is a lower set. The effect
+digest is maintained over current effect state; its construction
+is versioned with the end-state tag, and two implementations
+agree on digests only under the same construction version
+(§10.4). Refused acts enter neither digest; they are recorded as
+refusals with their clause (§1.6) outside the accepted history.
+A snapshot (§11.9) cannot continue the canonical digest from
+chain head alone — suffix acts independent of the prefix may
+canonically interleave into it — so it carries the canonical
+prefix acts (or their digests with footprints) and the footprint
+context, except across a seal barrier, where the sealed prefix
+digest plus context suffices.
 
 10.2 Seals are irreversible (d-093): pack binds and peer pins are
 seals, never reversible; correction is a later bind or pin; kernels
@@ -1019,6 +1132,9 @@ keep refusing 601.
 10.3 Invariance status is listed per transformation — interleaving,
 rename, board-path prefix, F-flip outside sealed segment — as proved,
 tested with denominator, or untested. Untested is never implied.
+Interleaving of independent acts (§10.1a) is digest-invariant by
+law from amendment 2026-12-18 (CANON-01); rename, board-path
+prefix, and F-flip remain as listed, not implied by it.
 
 10.4 **Equivalence and refusal codes (Q32, F2).** Two
 implementations, variants, or a profile promotion are equivalent
@@ -1049,7 +1165,7 @@ grepped only to list codes and check for any the texts miss —
 | 706 | 6, 11 | lifecycle state: unknown/closed/suspended board, no resurrection, offer not live (6); disposition state breach (11) |
 | 707 | 12 | profile legality: added refusal, parameter bound, narrowing/promotion claim |
 | 708 | 13 | contact: homomorphism absent/refused, receiver admission, unit mismatch |
-| 710 | 4, 11 | quantity/unit/typed-value form, incl. grant uses = 0 at creation (4); canonical unit undeclared/mismatched (11) |
+| 710 | 4, 11 | quantity/unit/typed-value form, incl. negative grant uses at creation (4; uses = 0 is born-empty bottom, §5.2); canonical unit undeclared/mismatched (11) |
 | 711 | 1 | canonical form: non-canonical encoding, decode bounds, field types |
 | 712 | 11 | category law: axes triple, claimed pair/category, seal equation (§8.8) |
 
@@ -1154,7 +1270,7 @@ profile and its hash keyed by hash, computed once at opening or
 first resolution; re-hashing per act is an implementation defect,
 not spec behaviour, and cached content is verified against the hash
 on load. Replay is bounded by snapshots: a snapshot records fold
-state, history chain head and act count (§10.1a), effect digest,
+state, canonical history digest and act count (§10.1a), effect digest,
 and every live board's profile hash. **Snapshot equivalence:** for
 any split of a log, restoring the snapshot at the split and folding
 the suffix yields the same verdicts, refusal clauses, and split
@@ -1162,7 +1278,7 @@ digests as folding the whole log (§10.4). A snapshot is a cache,
 never authority: where snapshot and full replay disagree, the full
 fold wins and the disagreement is a finding. Pruning is permitted
 only over a sealed prefix whose seal (§10.2) and snapshot are both
-retained, so pruned history remains verifiable from the chain head.
+retained, so pruned history remains verifiable from the sealed canonical digest (seal barrier, §10.1a).
 
 ## 12. Reader (Q12)
 
@@ -1265,14 +1381,29 @@ unchanged on the Phase 2 matrix corpus, refusal clause/code
 changes recorded there); duplicate classes F3 (unflagged identical
 retry refuses 611 — changes which retries refuse, separate from
 B7); posting admission F4; centre vocabularies F5; self-consent/
-anchor/revoke/uses=0 F6; secondary-reachable amendment
+anchor/revoke F6 (uses=0 creation refusal superseded by
+born-empty amendment 2026-12-18, EMPTY-01); secondary-reachable amendment
 2026-12-18 (§2.8, declared-breaks SEC-01) — the 32 M=1,D=1
 positions move from unconditional 600 to secondary-reachable in
 generic cited form only, accepted M=1,D=0 acts derive pending
 situations, and Appendix B reachability and its table hash change
 with it; logs containing no M=1,D=1 act and no secondary citation
 replay unchanged in verdict, clause, code, and digests, and the
-pending-situation derivation is fold state, not a log edit.
+pending-situation derivation is fold state, not a log edit. Canonical-reorder amendment
+2026-12-18 (§10.1a, declared-breaks CANON-01): verdicts, clauses,
+codes, and effect digests replay unchanged; history and seal
+digests change for every log (new H0 and canonical order), and
+arrival order of independent acts is no longer digest-attested.
+Tagged-digest amendment 2026-12-19 (§8.4, declared-breaks
+DIGEST-01, Card 1): typed digest values carrying bare 64-hex
+refuse 710; `sha256:`-tagged values accept. Logs with no typed
+digest `m` replay unchanged in verdict, clause, code, and
+digests; act digests of acts carrying a typed digest change
+with the value form. Cards 2-12 (2026-12-19) are recorded in
+the reference pack FREEZE and decision register d-119..d-130;
+they bind schemas, bridges, registry, facets, frame, outcomes,
+sensitivity policy, and board granularity at the
+bridge/service layer and add no kernel clause.
 Migration from v0.1c/alpha/beta produces a
 loss report naming every unmodelled shape; unmodelled ≠ agreement.
 v0.1c is evidence, not oracle: a successor diverges exactly where
@@ -1382,7 +1513,7 @@ Q35 profile identity §11.2; Q36 composition §11.3; Q37 inheritance
 purpose at INITIATE §0.2/§3.1; Q43 monoid formal §2.6; Q44
 projected permanent, fresh-act crossing §6.2; Q45 clause precedence
 §1.6; Q46 bridge compiles-or-refuses §1.4; Q47 owner under grants
-§5.7; Q48 incremental digests §10.1a; Q49 population bounds and
+§5.7; Q48 digests §10.1a (incremental fold-order chain superseded by canonical-reorder amendment 2026-12-18, CANON-01); Q49 population bounds and
 distribution §13.1; Q50 profile frozen/cached, snapshot equivalence
 §11.9; Q51 centre discrimination-only §3.2/§16.3; Q52 Genero outside
 kernel, contracts §12.1; Q53 typed values §8.4; Q54 signature census
@@ -1404,7 +1535,10 @@ serves/refines/replaces/contests/watches, suspension modes —
 bounded requires deadline, GENESIS/opening field list (§3.2,
 §3.3, §4.2); F6 self-consent allowed scoped, never unbounded;
 anchor grant-scoped, root default, delegable, scoped, revocable;
-uses = 0 refuses at creation; revoke granter/root only,
+uses = 0 refused at creation under F6 as adopted, superseded
+same day by born-empty amendment (sub-card 1B, EMPTY-01: empty
+actions and/or uses = 0 mint the bottom, authorising nothing);
+revoke granter/root only,
 descendants die, completed acts stand (§5.2, §5.4, §5.6, §8.6).
 
 G1–G3 (owner decisions 2026-12-18, in this adopted text): G1 record-only end without begin refuses
@@ -1414,6 +1548,26 @@ per relation, member-first for `in`, unresolvable refuses 500
 at clause 6 (§2.5); G3 self-post net zero with gross legs
 recorded, balance judged net per (boundary, kind), Reader
 marks it (§8.1).
+
+Amendment 2026-12-18 (boundary pin + no syntactic join, in
+place, no new version; owner card 1A): §5.2 grant comparison
+pinned to board, syntactic join forbidden, meet refuse-where-absent.
+Declared break PIN-01.
+
+Amendment 2026-12-18 (born-empty grant, in place, no new version;
+owner sub-card 1B): §5.2 bottom of the permission order — explicit
+empty actions and/or uses = 0 mint, authorise nothing, narrower
+than every grant; omission/null still 704, negative uses 710.
+Declared break EMPTY-01.
+
+Amendment 2026-12-18 (canonical reorder law, in place, no new
+version; owner card 2, contrary to the Reader-view
+recommendation): §10.1a history digest over canonical order of
+independent acts (footprint/conflict/DAG/tie-break defined there),
+§10.3 interleaving digest-invariant, §11.9 snapshot carries
+canonical prefix except across a seal barrier. Declared break
+CANON-01; supersedes Q48 incremental fold-order chain and every
+pre-amendment history/seal digest meaning.
 
 Amendment 2026-12-18 (secondary-reachable, in place, no new
 version): §0.2, §1.6 clauses 2/3/5/7/10/11, §2.2, §2.7, §2.8,

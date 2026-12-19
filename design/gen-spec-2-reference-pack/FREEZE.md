@@ -1,14 +1,19 @@
-# Freeze / adoption record — gen-spec-2 reference pack v2026-12-18, amended 2026-12-18 (secondary-reachable)
+# Freeze / adoption record — gen-spec-2 reference pack v2026-12-18, amended 2026-12-18 (secondary-reachable);
+kernel holes fix 2026-12-18 (HOLE-01..06); boundary pin + no syntactic join amendment 2026-12-18 (PIN-01, card 1A);
+born-empty grant amendment 2026-12-18 (EMPTY-01, sub-card 1B);
+canonical reorder amendment 2026-12-18 (CANON-01, card 2);
+Cards 1-12 amendment 2026-12-19 (DIGEST-01 tagged digest, d-119..d-130)
 
 Status: **ADOPTED by Morgen, 2026-12-18, as amended 2026-12-18
-(secondary-reachable).** Morgen adopted the frozen
+(secondary-reachable; boundary pin + no syntactic join; born-empty grant; canonical reorder).** Morgen adopted the frozen
 version for Assembly/Codex design and as the gen-spec-2 constitution;
 the dated amendment amends that same gen-spec-2 in place (spec §2.8),
 it is not a separate version. Landed: PR #144 merged main bd009cd (adoption);
-PR #145 merged main c0ea5e2 (secondary-reachable amendment).
+PR #145 merged main c0ea5e2 (secondary-reachable amendment);
+PR #146 merged main ddc0655 (support-docs consistency).
 
-Adopted spec as amended: `spec/gen-spec-2.md`, **1,596 lines**,
-SHA-256 `f28e99225fbb25204a5960a39fb8066322f2742609204b7bbc0399c9e014cdab`.
+Adopted spec as amended: `spec/gen-spec-2.md`, **1750 lines**,
+SHA-256 `e1e5531a5dbb10b68623958faaa9998921537c0b9a1b2bb5879ccf2123758ef7` (1730 lines / 30bb829c… before Cards 1-12 amendment).
 Pre-amendment adopted spec: `spec/gen-spec-2-frozen-candidate.md`,
 1,340 lines, SHA-256
 `e413ed955484d6c42d0ba86cb311c7b64eb73af6397e7d1fc0424b22049850e4`;
@@ -34,8 +39,67 @@ Evidence at adoption:
 - Phase 3 exit met on the independent primary metric: second
   implementation from spec text, 55,000 entries, agree 100.00%,
   divergent 0. Census references resolve; Q1–Q57 traced.
-- Reference kernel: 180 tests OK (176 at adoption, +4 secondary32); mutant sets killed as recorded
-  in `audit/rerun-G1G3-README.md`.
+- Reference kernel: **205 tests OK** (176 at adoption, +4 secondary32,
+  +9 holes-fix attack/legal, +1 secondary-vector runner executing all
+  96 secondary vectors, +4 boundary-pin attack/legal, +5 born-empty
+  attack/legal, +6 canonical-reorder).
+- Holes fix 2026-12-18 (HOLE-01..06, FND-162..167, declared-breaks
+  HOLE-01..06; `audit/README-HOLES-FIX.md`): data.action authority
+  spoof, profile narrower_than 6/6 widenings, secondary
+  liveness/closure/m-bound, coordinate O unchecked, F4 destination
+  scope, record-only clause-7 exit — all fixed kernel-to-spec.
+  Phase 2 rerun generators extended: matrix 9,720/9,720, omission
+  278/278, probes 27/27, interleavings 32,768 + 2,000 seeded clean,
+  secondary matrix 768/768, mutants 16/16. Phase 3 rerun emitting
+  cited secondary pairs: independent 55,000/55,000 agree (1,992
+  secondary emitted), clause-mapped 85.1%; sequential
+  63,579/63,716 (99.78%, 137 authority-cascade divergences, 2,316
+  secondary emitted; denominator grew with antecedents).
+
+- Boundary pin + no syntactic join amendment 2026-12-18 (PIN-01,
+  FND-168, STMT-451/452; owner card 1A): grant comparison pinned
+  to board, syntactic join forbidden, meet refuses where absent;
+  spec §5.2 dated amendment, kernel/second aligned, 4 attack/legal
+  tests (chained widening + cross-term refuse 702, boundary-different
+  mint legal, transitivity property). Phase 2 rerun 9,720/9,720,
+  secondary 768/768, mutants 16/16. Phase 3 rerun independent
+  55,000/55,000; sequential 63,589/63,716 (127 cascade, was 137).
+  Staged local with holes-fix bundle, not yet pushed/merged.
+- Born-empty grant amendment 2026-12-18 (EMPTY-01, FND-169,
+  STMT-453/454, d-117; owner sub-card 1B): explicit empty actions
+  and/or uses=0 mint the recorded bottom of the permission order,
+  narrower than every grant, authorising nothing (every act under
+  it refuses 702; omission/null still 704, negative uses 710);
+  spec §5.2 dated amendment superseding F6 uses>=1 creation rule,
+  kernel/second aligned, 5 attack/legal tests incl. empty-as-
+  wildcard. Phase 2 rerun 9,720/9,720, omission 278/278, probes
+  27/27, interleavings clean, secondary 768/768, mutants 17/17
+  (M17 born-empty wildcard killed). Phase 3 rerun independent
+  55,000/55,000 (1,992 secondary emitted), clause-mapped
+  43,911/51,639 (85.0%, waiver stands); sequential
+  63,587/63,716 (99.80%, 129 cascade). Staged local, not pushed.
+
+- Canonical reorder amendment 2026-12-18 (CANON-01, FND-170,
+  STMT-455/456/457, d-118; owner card 2, contrary to the
+  Reader-view recommendation): history digest over canonical
+  order of independent acts (footprint/conflict/dependency DAG/
+  lexicographically smallest topological order, spec §10.1a);
+  arrival order of independent acts not digest-attested; dependent
+  order preserved; seal binds canonical prefix, seal is a barrier;
+  snapshot carries canonical prefix except across a seal. Kernel/
+  second aligned, 6 tests (24 independent permutations
+  digest-equal, dependent same-book order preserved, mints/finite
+  uses conflict, seal prefix, snapshot, second agrees); suite
+  **205 tests OK**. Phase 2 rerun 9,720/9,720, omission 278/278,
+  probes 27/27, interleavings clean, secondary 768/768, mutants
+  18/18 (M18 arrival-order digest killed). Phase 3 rerun
+  independent 55,000/55,000 (1,992 secondary), clause-mapped
+  43,911/51,639 (85.0%, waiver stands); sequential
+  63,587/63,716 (99.80%, 129 cascade — unchanged: verdict fuzz,
+  canonical digest does not retire the cascade waiver). Costs
+  named: Q48 O(1) append superseded (reference recompute O(n^2)
+  footprint pairs, cached), footprint table is normative
+  construction version, snapshot/pruning heavier. Staged, not pushed.
 
 Named residual waivers / open items at adoption (Q20/Q29: named item,
 reason, revisit; a waiver is not an evidence pass and waives no
@@ -45,18 +109,21 @@ other gate):
    because the vectors carry no ADMIT facts. Revisit: add ADMIT-bearing
    vectors or rewrite the corpus under a new hash; do not tune an
    adapter to invent admission facts.
-2. **Sequential cascade** — sequential differential run agrees
-   99.56% with 272 cascade divergences; not the Phase 3 exit metric.
-   Revisit when sequential/stateful conformance is claimed.
+2. **Sequential cascade** — canonical-reorder sequential run agrees 99.80%
+   with 129 authority-cascade divergences (denominator 63,716 with
+   secondary antecedents; earlier 272/61,500); not the Phase 3 exit
+   metric. Revisit when sequential/stateful conformance is claimed.
 3. **Clause identity** — both-refused clause-mapped agreement is
-   85.2%; verdict equivalence is exact on the independent run, clause
+   85.0% on the canonical-reorder rerun (85.2% at adoption); verdict equivalence is exact on the independent run, clause
    identity is not. Revisit before claiming verdict+clause equivalence
    across implementations generally.
 4. **Centre pilot** — horizon+reason kernel standing is Q3/Q51 law;
    empirical discrimination remains synthetic/lab evidence. Revisit
    at a real pilot board / discriminating probe corpus.
 5. **Parity / benchmark** — no matched-corpus parity rerun against
-   the final kernel; no speed or byte-size claim stands. Revisit
+   the final kernel; no speed or byte-size claim stands. Canonical
+   digest recompute is O(n^2) footprint pairs in the reference
+   kernel (cached); no incremental-digest claim stands (CANON-01). Revisit
    before any performance or two-byte-encoding claim.
 6. **Category conventions** — debit-positive convention is assumed,
    compound entries over two legs have no pair class, and category
@@ -73,11 +140,12 @@ other gate):
    act/begin/end citing a live pending antecedent at c−1 may close
    the pending situation, single-use, verb/OPEN grant + standing,
    record-only outside enacted F=0. Declared break SEC-01.
-   Replacement open item: implementation evidence is owed —
-   discriminating vectors per relation/phase, kernel and
-   second-implementation agreement, Phase 2/3-style reruns
-   (spec §16.3). Existing kernels still refuse all 32 with 600;
-   that is pre-amendment behaviour until implemented and rerun.
+   Implementation evidence now supplied (holes-fix rerun):
+   96 secondary vectors executed by runner, secondary matrix
+   768/768, Phase 3 generators emit cited secondary pairs and
+   agree 55,000/55,000 independent. Residual: S has no derivation
+   rule in adopted text (identity/pairing only, HOLE-04/FND-165);
+   coordinate O checked where the principal resolves.
 
 Assembly use: design against `spec/` + `conformance/`; bridge every
 Assembly operation to coordinate+phase+roles+grant or refuse by name;
@@ -89,3 +157,24 @@ Assembly conformance vectors should carry ADMIT facts and state
 verdict+clause; secondary vectors additionally state the
 antecedent digest, pair identity, and expected 600/601/602/603/
 611/702 clause where refusing.
+
+- Cards 1-12 amendment 2026-12-19 (d-119..d-130, FND-171..173,
+  STMT-458..462; owner taps 2026-12-18 22:14 + 2026-12-19
+  00:07-00:18 EST): Card 1 spec-wins tagged digest DIGEST-01
+  (spec 8.4/15; kernel+second adjusted, bare refuses 710, vectors
+  test_cards1_12); salvaged Codex clause-7 5 probes reconstructed
+  FND-171; Cards 2-12 bind schema/bridge/service layer (standing
+  test/qualified vocab, data buckets, kind/facet/frame,
+  sector_profile/operator_stance, hybrid registry, facet v1,
+  JSON frame, partial outcomes, snapshot redact, sensitivity
+  policy, shared board) — no new kernel clause. Suite **214 tests
+  OK** in lab layout and pack conformance layout (denominator
+  repaired FND-173; earlier 180 claim retired). Phase 2 rerun
+  matrix 9,720/9,720, omission 278/278, probes 27/27,
+  interleavings clean, secondary 768/768, mutants 18/18. Phase 3
+  independent 55,000/55,000 (1,992 secondary), clause-mapped
+  43,911/51,639 (85.0%, waiver stands); sequential
+  63,587/63,716 (99.80%, 129 cascade, waiver stands).
+  Consistency checker audit/check_consistency.py — run at every
+  landing. Staged local, NOT pushed; landing vs main ddc0655
+  only while Morgen watching.
