@@ -175,9 +175,10 @@ makes is judged at its own clause.
    (pair, category) bind into the canonical form here; claims about
    them are judged at clause 11. Compilation lookup only — no
    phase, state, or authority is judged at this clause.
-2. Duplicate (F3): identity is the act as submitted; no check may
-   mutate the act before this clause in a way that changes its
-   digest identity. An identical retry carrying the explicit
+2. Duplicate (F3): identity is the act as submitted — the
+   canonical submitted act, name folding included (§2.4); no
+   check may mutate the act before this clause in a way that
+   changes its digest identity. An identical retry carrying the explicit
    idempotent-retry flag/citation is an accepted no-op: it records
    nothing, consumes no grant use, and never double-produces
    (§7.2). The same identical act without that flag, and a distinct
@@ -338,13 +339,127 @@ as a record only and claims and consumes nothing.
 is unproved (96 live positions). Axis-deletion probes are gated
 evidence (AUD-07), not spec changes. Keep F and O; test S hardest.
 
-2.4 **Naming.** Verb Table v1 verbatim, 128/128 unique names, one
+2.4 **Naming (amendment 2026-12-19, d-131; declared break
+CASE-01).** Verb Table v1 verbatim, 128/128 unique names, one
 name ↔ one coordinate; name is never identity without coordinate.
-Names fold case-insensitively at parse, except units, whose case is
-meaning. Header alphabet case is unaffected. This closes d-039.
 c117 UNPETITION, c125 UNASSIGN stand. The normative table is
 Appendix B (F1): generated, hash-bound, all 128 rows; a name or
 coordinate not in Appendix B refuses at clause 1/3 (§1.6).
+Names must not be case-sensitive: case is presentation, never a
+distinction the log can strand value or authority behind (owner
+rule 2026-12-03; Q16; mechanism cards 2026-12-19, d-131). The
+pre-amendment text cited d-039 here in error: d-039 is the
+2026-12-08 v0.1c scope decision, not a case decision; the
+case-folding decision is d-131, appended forward-only, and no
+decision id renumbers.
+
+**Fold point.** Folding is part of canonicalisation (§10.1): at
+parse, before canonical encoding and digest, every name position
+(below) folds ASCII `A`–`Z` to `a`–`z`, and the folded spelling
+is the canonical act. Act digest, receipt, log chain, frame,
+citation, history and seal digests, and any envelope signature
+(Writer/Bonjour sign the folded form) are computed over the
+canonical act, so two submissions differing only in name case
+are the same act: unflagged, the second refuses 611 at clause 2;
+flagged idempotent retry is the accepted no-op (§1.6 clause 2,
+§7.2). This is definition, not mutation: "the act as submitted"
+(clause 2, §7.2) and the gross legs "exactly as submitted"
+(§8.1) mean the canonical submitted act, and no check folds,
+normalises, or rewrites anything after submission identity is
+fixed (§10.1b). A name that cannot fold into the grammar below
+refuses rather than being normalised into a different name:
+canonical-or-refused (§10.1).
+
+**Closed grammar, two tiers.** Canonical names are closed
+lowercase ASCII. There is no Unicode casefold and no
+normalisation: a non-ASCII character in a name position refuses,
+it does not fold. Full human names — case, accents, non-Latin
+scripts — live in display annotation, never in identity.
+- **Core tier.** One segment:
+  `[a-z][a-z0-9]*([-_][a-z0-9]+)*`, 1–32 chars after folding:
+  starts with a letter, separators single and internal, never
+  leading, trailing, or doubled. Core positions: verb names and
+  grant actions naming verbs; purpose-kind names (`POST` folds
+  to `post`, then must still be listed/mappable or refuse 600);
+  board names; boundaries and book keys; substance kinds and
+  amount kind, including kind declaration and reference (§8.5a:
+  declaring `Coin` where `coin` is declared is redefinition of
+  the same kind, and `Material` references declared `material`);
+  principals in every role (actor, holder, member, owner,
+  beneficiary, counterparty); grant scope name fields
+  (counterparty, boundary, kind); interval and offer ids;
+  genealogy references; facet names and facet values;
+  profile/sector names; identity role values; and closed
+  vocabulary words (horizon, reason-relation, suspension mode,
+  pace, placement, phase, stratum — `Bounded` folds to
+  `bounded` and is then judged against the closed set, §3.2).
+- **Composition tier.** Colon and slash are composition syntax
+  only, never free separators inside a core name. A boundary is
+  a core name or `outside:<name>`: the `outside:` prefix is
+  reserved composition owned by this section, folds with the
+  name (`Outside:Stores` is `outside:stores`), and is the only
+  colon form a boundary may take; the source name is core tier.
+  Path ids (registry, bridge, schema, profile) are
+  `segment(/segment|/version)+` with version `[0-9]+` or
+  `v[0-9]+`, each segment core tier, whole id ≤64 chars. Request
+  keys are composition of core/hex segments joined by `-` or
+  `:` (including generated and facet-subkey forms), ≤64 chars
+  whole, folded before any idempotency or directory use. The
+  derived reserve book key `<boundary>:reserve` is kernel-owned
+  composition: it is derived from the folded boundary, is never
+  a submittable or admissible boundary name, and a submitted
+  boundary `ops:reserve` refuses under this section instead of
+  colliding with the reserve book of `ops` (§8.1).
+- **Exact tier — never folded.** Unit values (below); the
+  header alphabet, whose case is code; typed digests and
+  citations (`sha256:<64 lowercase hex>` exactly, §8.4 — no
+  silent normalisation; a facet-assertion subject digest in the
+  `s` role position is this exact tier, not a boundary name);
+  generated ids (minted grant ids and
+  their kin match exactly; a case variant is a different,
+  unknown id, not a fold); and explicit-open, which is a typed
+  value, never a name string: `OPEN` submitted in a name
+  position refuses, and `open` is reserved in name positions so
+  that case never decides legality.
+- **Not names.** Purpose, note, and question text, and display
+  annotation, are untouched by folding and by the grammar;
+  they remain digest-bound text (§8.4).
+
+**Units, by field position.** The units exception is positional,
+not lexical. A unit *value* — canonical unit in a kind
+declaration or opening unit table, unit in a posting leg, grant
+scope, or issuance grant (§8.5, §8.7) — is exact: case is
+meaning, `KG` does not match declared `kg`, and mismatch
+refuses as before (710/708 by clause, §10.4). The kind *name*
+`unit` is an ordinary core name and folds (`Unit` is `unit`);
+what it names does not make its values names. No other position
+inherits the exception by spelling.
+
+**Refusal.** A value in a name position that, after `A`–`Z`
+folding, is outside its tier's grammar — non-ASCII, leading
+digit or separator, doubled/trailing separator, over length,
+free colon/slash, `*` wildcard, reserved `open`, a colon form
+other than `outside:<name>` in a boundary — refuses **711 at
+clause 1** (canonical form, §10.4), before duplicate identity
+is judged. Grammar-valid but unknown or unlisted names keep
+their existing refusals (unknown verb/purpose kind 600,
+undeclared kind 712, closed-vocabulary outsider clause 4);
+folding never mints vocabulary and never widens authority: a
+grant action `POST` folds to `post` and authorises exactly
+`post`, and `*` authorises nothing because it refuses.
+
+**Declared break CASE-01 (§15).** Against exact case-sensitive
+comparison (v0.1b §5.1) and against every log already written:
+acts differing only in name case merge into one act and one
+book/boundary/kind/principal; digests, citations, history, and
+seals change for mixed-case logs only — a log already wholly
+canonical replays unchanged in verdict, clause, code, and
+digests; previously accepted outside-grammar names (for
+example a colon-bearing kind such as `seed:item`, a `*` grant
+action, a non-ASCII or over-length name) now refuse 711.
+Migration of a mixed-case log is an explicit declared-break
+conversion that folds names and re-derives digests; it is never
+a silent rewrite of recorded acts.
 
 2.5 **Derivation.** F, S, O are derived from roles and checked, not
 trusted from the wire. F is stored and checked (d-111): dropping or
@@ -1052,7 +1167,10 @@ otherwise-covering grant only.
 ## 10. Canonical form, seals, equivalence (Q11, Q32)
 
 10.1 Canonical-or-refused: a non-canonical encoding refuses rather
-than normalizes silently. End-state identity splits history digest
+than normalizes silently. Name folding (§2.4) is part of the
+canonical encoding, defined before digest; a name outside the
+closed grammar refuses 711 at clause 1 and is never normalised
+into a different name. End-state identity splits history digest
 from effect digest (stream-end-state/2); both are carried.
 
 10.1a **Canonical reorder and history digest (Q48, amendment
@@ -1166,7 +1284,7 @@ grepped only to list codes and check for any the texts miss —
 | 707 | 12 | profile legality: added refusal, parameter bound, narrowing/promotion claim |
 | 708 | 13 | contact: homomorphism absent/refused, receiver admission, unit mismatch |
 | 710 | 4, 11 | quantity/unit/typed-value form, incl. negative grant uses at creation (4; uses = 0 is born-empty bottom, §5.2); canonical unit undeclared/mismatched (11) |
-| 711 | 1 | canonical form: non-canonical encoding, decode bounds, field types |
+| 711 | 1 | canonical form: non-canonical encoding, decode bounds, field types; name outside the closed grammar / reserved `open` / `OPEN` as a name string (§2.4, CASE-01) |
 | 712 | 11 | category law: axes triple, claimed pair/category, seal equation (§8.8) |
 
 No other code is normative. A refusal with an unlisted code, or a
@@ -1404,6 +1522,19 @@ the reference pack FREEZE and decision register d-119..d-130;
 they bind schemas, bridges, registry, facets, frame, outcomes,
 sensitivity policy, and board granularity at the
 bridge/service layer and add no kernel clause.
+Case-folding amendment 2026-12-19 (§2.4, declared-breaks
+CASE-01, d-131): names fold `A`–`Z` before canonicalisation
+and digest under a closed lowercase ASCII two-tier grammar;
+case twins are the same act (611 unflagged, flagged retry
+no-op); units, header alphabet, digests/citations, generated
+ids, and typed explicit-open stay exact; outside-grammar names
+refuse 711 at clause 1. Logs already wholly canonical replay
+unchanged; mixed-case logs change digests/citations/history/
+seals and merge case-twin books, boundaries, kinds, and
+principals, and convert only by explicit declared-break
+migration. The pre-amendment §2.4 citation of d-039 was an
+error (d-039 is the 2026-12-08 v0.1c scope decision); the
+case-folding decision is d-131 and nothing renumbers.
 Migration from v0.1c/alpha/beta produces a
 loss report naming every unmodelled shape; unmodelled ≠ agreement.
 v0.1c is evidence, not oracle: a successor diverges exactly where
@@ -1575,6 +1706,16 @@ version): §0.2, §1.6 clauses 2/3/5/7/10/11, §2.2, §2.7, §2.8,
 §16.3, §17, Appendix B legend/rows/hash. Declared break SEC-01
 against the pre-amendment adopted text; supersedes FREEZE waiver
 8. Implementation evidence owed (§16.3).
+
+Amendment 2026-12-19 (case-folding, in place, no new version;
+owner rule 2026-12-03, Q16, mechanism cards 2026-12-19,
+d-131): §2.4 closed lowercase ASCII two-tier name grammar,
+fold `A`–`Z` before canonicalisation/digest, enumerated core/
+composition/exact surfaces, units exact by field position,
+outside-grammar names refuse 711 clause 1; §1.6 clause 2,
+§10.1, §10.4, §15 reconciled. Declared break CASE-01;
+corrects the erroneous d-039 citation in pre-amendment §2.4
+(d-039 is the 2026-12-08 v0.1c scope decision).
 
 Prior decisions carried: cards 1–16 (d-094..d-110), in-rule C,
 auto-acceptance d-112, F-bit d-111, anchor authority, d-093 seals,

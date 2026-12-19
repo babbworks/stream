@@ -1,19 +1,26 @@
 {
  "source": "https://raw.githubusercontent.com/babbworks/stream/main/labs/2026-12-13-gen-spec-kernel-prototype-strict-legal-default-own-effect-fold-end-state-2-digests-in-rule-c-and-auto-scope-ported-vectors-reliability-claude/files/experiments/gen-spec-kernel/gen-vectors-ported.jsonl",
- "sha256": "cb1dd027b4ed7187e3782b978625ea7b513da53e902d45d8d09713065e050ba5",
+ "sha256": "04d42475e49d7896bb43c712b3a179a5aafeaf8494657f7d2d0a3b4270311d3a",
  "vectors": 52,
  "modes": {
   "coordinate": {
    "counts": {
     "entries": 214,
     "modelled": 173,
-    "pass": 134,
-    "diverge": 39,
+    "pass": 83,
+    "diverge": 90,
     "not_modelled": 41,
-    "vectors_full_pass": 30,
-    "not_modelled_v01c_agree": 20
+    "vectors_full_pass": 9,
+    "not_modelled_v01c_agree": 16
    },
    "divergence_by_clause": [
+    {
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+     "n": 58
+    },
     {
      "expect": "accepted",
      "got": "refused",
@@ -26,42 +33,199 @@
      "got": "refused",
      "code": 702,
      "clause": "Q5 fail-closed matrix: act without grant",
-     "n": 8
+     "n": 7
     },
     {
-     "expect": "refused",
-     "got": "accepted",
-     "code": null,
-     "clause": "act under grant",
-     "n": 7
+     "expect": "accepted",
+     "got": "refused",
+     "code": 603,
+     "clause": "end without live begin",
+     "n": 1
     }
    ],
    "divergence_by_family": {
-    "(accepted-expected)": 32,
-    "conservation/balance": 4,
-    "batch/all-or-nothing": 2,
-    "phase/identity-mismatch": 1
+    "(accepted-expected)": 90
    },
    "divergences": [
+    {
+     "id": "ported/G01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/B01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 2,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/B02",
+     "pos": 2,
+     "path": "2.0",
+     "c": 2,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/N01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
     {
      "id": "ported/N01",
      "pos": 3,
      "path": "3.0",
      "c": 6,
-     "expect": "refused",
-     "got": "accepted",
-     "code": null,
-     "clause": "act under grant"
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
-     "id": "ported/T02",
+     "id": "ported/T01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T01",
      "pos": 3,
      "path": "3.0",
      "c": 6,
-     "expect": "refused",
-     "got": "accepted",
-     "code": null,
-     "clause": "act under grant"
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T02",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T03",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T03",
+     "pos": 3,
+     "path": "3.0",
+     "c": 22,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T03",
+     "pos": 4,
+     "path": "4.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T04",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T04",
+     "pos": 3,
+     "path": "3.0",
+     "c": 22,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T04",
+     "pos": 4,
+     "path": "4.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T05",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T05",
+     "pos": 3,
+     "path": "3.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T05",
+     "pos": 4,
+     "path": "4.0",
+     "c": 7,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/T06",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/T06",
@@ -72,6 +236,26 @@
      "got": "refused",
      "code": 704,
      "clause": "Q57 may m required: explicit-open states no bound, omission refuses"
+    },
+    {
+     "id": "ported/T07",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/D01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/P01",
@@ -92,6 +276,16 @@
      "got": "refused",
      "code": 702,
      "clause": "Q5 fail-closed matrix: act without grant"
+    },
+    {
+     "id": "ported/P02",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/P02",
@@ -114,14 +308,14 @@
      "clause": "Q5 fail-closed matrix: act without grant"
     },
     {
-     "id": "ported/P02",
-     "pos": 5,
-     "path": "5.0",
+     "id": "ported/P03",
+     "pos": 2,
+     "path": "2.0",
      "c": 6,
-     "expect": "refused",
-     "got": "accepted",
-     "code": null,
-     "clause": "act under grant"
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/P03",
@@ -135,6 +329,76 @@
     },
     {
      "id": "ported/H01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 32,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/H01",
+     "pos": 3,
+     "path": "3.0",
+     "c": 32,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 603,
+     "clause": "end without live begin"
+    },
+    {
+     "id": "ported/E01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 70,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/E01",
+     "pos": 3,
+     "path": "3.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/R01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 32,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/X01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/H01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/H01",
      "pos": 3,
      "path": "3.0",
      "c": 12,
@@ -142,6 +406,16 @@
      "got": "refused",
      "code": 704,
      "clause": "Q57 may m required: explicit-open states no bound, omission refuses"
+    },
+    {
+     "id": "ported/H01",
+     "pos": 4,
+     "path": "4.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/H02",
@@ -152,6 +426,16 @@
      "got": "refused",
      "code": 704,
      "clause": "Q57 may m required: explicit-open states no bound, omission refuses"
+    },
+    {
+     "id": "ported/H03",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/H03",
@@ -194,6 +478,26 @@
      "clause": "Q57 may m required: explicit-open states no bound, omission refuses"
     },
     {
+     "id": "ported/KA04",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KG01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
      "id": "ported/KG01",
      "pos": 3,
      "path": "3.0",
@@ -222,6 +526,16 @@
      "got": "refused",
      "code": 702,
      "clause": "Q5 fail-closed matrix: act without grant"
+    },
+    {
+     "id": "ported/KG02",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/KG02",
@@ -255,6 +569,16 @@
     },
     {
      "id": "ported/KG03",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KG03",
      "pos": 3,
      "path": "3.0",
      "c": 12,
@@ -285,6 +609,16 @@
     },
     {
      "id": "ported/KG04",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KG04",
      "pos": 3,
      "path": "3.0",
      "c": 12,
@@ -312,6 +646,16 @@
      "got": "refused",
      "code": 702,
      "clause": "Q5 fail-closed matrix: act without grant"
+    },
+    {
+     "id": "ported/KG05",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/KG05",
@@ -345,6 +689,16 @@
     },
     {
      "id": "ported/KD01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KD01",
      "pos": 3,
      "path": "3.0",
      "c": 12,
@@ -354,34 +708,114 @@
      "clause": "Q57 may m required: explicit-open states no bound, omission refuses"
     },
     {
-     "id": "ported/KB01",
-     "pos": 3,
-     "path": "3.0",
+     "id": "ported/KD01",
+     "pos": 5,
+     "path": "5.0",
      "c": 6,
-     "expect": "refused",
-     "got": "accepted",
-     "code": null,
-     "clause": "act under grant"
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KC01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/KB01",
-     "pos": 4,
-     "path": "4.0",
+     "pos": 2,
+     "path": "2.0",
      "c": 6,
-     "expect": "refused",
-     "got": "accepted",
-     "code": null,
-     "clause": "act under grant"
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/KB02",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KB02",
+     "pos": 3,
+     "path": "3.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KP01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KP01",
+     "pos": 3,
+     "path": "3.0",
+     "c": 22,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KP01",
      "pos": 4,
      "path": "4.0",
      "c": 6,
-     "expect": "refused",
-     "got": "accepted",
-     "code": null,
-     "clause": "act under grant"
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KP02",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KP02",
+     "pos": 3,
+     "path": "3.0",
+     "c": 22,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KU01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/KU01",
@@ -400,8 +834,38 @@
      "c": 14,
      "expect": "accepted",
      "got": "refused",
-     "code": 702,
-     "clause": "Q5 fail-closed matrix: act without grant"
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KU02",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KI01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KI02",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     },
     {
      "id": "ported/KI02",
@@ -425,13 +889,63 @@
     },
     {
      "id": "ported/KV01",
-     "pos": 4,
-     "path": "4.0",
+     "pos": 2,
+     "path": "2.0",
      "c": 6,
-     "expect": "refused",
-     "got": "accepted",
-     "code": null,
-     "clause": "act under grant"
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KV01",
+     "pos": 3,
+     "path": "3.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KM01",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KM01",
+     "pos": 3,
+     "path": "3.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KM02",
+     "pos": 2,
+     "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
+    },
+    {
+     "id": "ported/KM02",
+     "pos": 3,
+     "path": "3.0",
+     "c": 22,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 712,
+     "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)"
     }
    ],
    "per_vector": [
@@ -462,10 +976,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -570,10 +1084,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -604,16 +1118,16 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "refused 401",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
     {
      "id": "ported/N01",
-     "title": "Names are case-sensitive: book:Ops is a different, empty book",
+     "title": "Names fold case-insensitively: book:Ops is the same book as book:ops (declared break)",
      "rows": [
       {
        "pos": 1,
@@ -638,24 +1152,24 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
        "path": "3.0",
        "c": 6,
        "kind": "act",
-       "expect": "refused",
-       "family": "conservation/balance",
-       "bucket": "same",
+       "expect": "accepted",
+       "family": null,
+       "bucket": "declared break",
        "v01c": "refused 703",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -686,10 +1200,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -700,10 +1214,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -734,10 +1248,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -748,10 +1262,10 @@
        "family": "conservation/balance",
        "bucket": "same",
        "v01c": "refused 703",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -782,10 +1296,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -796,10 +1310,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -810,10 +1324,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -844,10 +1358,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -858,10 +1372,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -872,10 +1386,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 5,
@@ -887,9 +1401,9 @@
        "bucket": "same",
        "v01c": "refused 602",
        "got": "refused",
-       "code": 611,
-       "clause": "exact duplicate",
-       "detail": ""
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -920,10 +1434,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -934,10 +1448,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -948,10 +1462,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 5,
@@ -963,9 +1477,9 @@
        "bucket": "same",
        "v01c": "refused 602",
        "got": "refused",
-       "code": 611,
-       "clause": "exact duplicate",
-       "detail": ""
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -996,10 +1510,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -1025,9 +1539,9 @@
        "bucket": "same",
        "v01c": "refused 705",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('credit',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -1058,10 +1572,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -1092,10 +1606,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -1157,7 +1671,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "2.0.s holds no grant for ('request', 'record')"
+       "detail": "n2-0-s holds no grant for ('request', 'record')"
       },
       {
        "pos": 4,
@@ -1202,10 +1716,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -1233,7 +1747,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('request', 'record')"
+       "detail": "n3-0-s holds no grant for ('request', 'record')"
       },
       {
        "pos": 5,
@@ -1244,10 +1758,10 @@
        "family": "phase/identity-mismatch",
        "bucket": "same",
        "v01c": "refused 601",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -1278,10 +1792,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -1323,7 +1837,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('grant',)"
+       "detail": "n3-0-s holds no grant for ('grant', 'act')"
       }
      ]
     },
@@ -1354,10 +1868,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "begin",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "seed-item"
       },
       {
        "pos": 3,
@@ -1368,9 +1882,9 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "end",
+       "got": "refused",
+       "code": 603,
+       "clause": "end without live begin",
        "detail": ""
       }
      ]
@@ -1422,10 +1936,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "Q7/Q44/G1 record only (phase law passed): posts nothing, consumes no use, mints nothing",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -1436,10 +1950,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -1451,9 +1965,9 @@
        "bucket": "same verdict, other clause",
        "v01c": "refused 611",
        "got": "refused",
-       "code": 611,
-       "clause": "exact duplicate",
-       "detail": ""
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -1518,10 +2032,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "seed-item"
       },
       {
        "pos": 3,
@@ -1533,9 +2047,9 @@
        "bucket": "same",
        "v01c": "refused 702",
        "got": "refused",
-       "code": 703,
-       "clause": "conservation/one-place: resource already placed",
-       "detail": "2.0.s in 2.0.o"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "seed-item"
       }
      ]
     },
@@ -1566,10 +2080,10 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "refused 302",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -1600,10 +2114,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -1628,10 +2142,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 5,
@@ -1707,7 +2221,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "2.0.s holds no grant for ('attest',)"
+       "detail": "n2-0-s holds no grant for ('attest', 'act')"
       }
      ]
     },
@@ -1738,10 +2252,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -1795,9 +2309,9 @@
        "bucket": "same",
        "v01c": "refused 705",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('credit',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 7,
@@ -1809,9 +2323,9 @@
        "bucket": "not modelled",
        "v01c": "accepted",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('credit',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 8,
@@ -1823,9 +2337,9 @@
        "bucket": "not modelled",
        "v01c": "refused 705",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('credit',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -2028,10 +2542,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -2062,10 +2576,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -2121,7 +2635,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('grant',)"
+       "detail": "n3-0-s holds no grant for ('grant', 'act')"
       },
       {
        "pos": 7,
@@ -2147,9 +2661,9 @@
        "bucket": "not modelled",
        "v01c": "refused 705",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "5.0.s holds no grant for ('credit',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 9,
@@ -2161,9 +2675,9 @@
        "bucket": "not modelled",
        "v01c": "accepted",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "5.0.s holds no grant for ('credit',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -2194,10 +2708,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -2253,7 +2767,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('grant',)"
+       "detail": "n3-0-s holds no grant for ('grant', 'act')"
       },
       {
        "pos": 7,
@@ -2298,10 +2812,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -2357,7 +2871,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('grant',)"
+       "detail": "n3-0-s holds no grant for ('grant', 'act')"
       },
       {
        "pos": 7,
@@ -2402,10 +2916,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -2461,7 +2975,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('grant',)"
+       "detail": "n3-0-s holds no grant for ('grant', 'act')"
       },
       {
        "pos": 7,
@@ -2487,9 +3001,9 @@
        "bucket": "not modelled",
        "v01c": "accepted",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "5.0.s holds no grant for ('credit',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -2520,10 +3034,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -2579,7 +3093,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('grant',)"
+       "detail": "n3-0-s holds no grant for ('grant', 'act')"
       },
       {
        "pos": 7,
@@ -2624,10 +3138,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -2666,10 +3180,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -2700,10 +3214,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -2714,10 +3228,10 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -2729,9 +3243,9 @@
        "bucket": "not modelled",
        "v01c": "accepted",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "2.0.o holds no grant for ('accept',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 5,
@@ -2743,9 +3257,9 @@
        "bucket": "not modelled",
        "v01c": "accepted",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "2.0.o holds no grant for ('accept',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 6,
@@ -2757,9 +3271,9 @@
        "bucket": "not modelled",
        "v01c": "accepted",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "2.0.o holds no grant for ('accept',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -2790,10 +3304,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -2804,10 +3318,10 @@
        "family": "batch/all-or-nothing",
        "bucket": "same",
        "v01c": "refused 703",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -2818,10 +3332,10 @@
        "family": "batch/all-or-nothing",
        "bucket": "same",
        "v01c": "refused 703",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -2852,10 +3366,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -2866,10 +3380,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -2880,10 +3394,10 @@
        "family": "conservation/balance",
        "bucket": "same",
        "v01c": "refused 703",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -2914,10 +3428,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -2928,10 +3442,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -2942,10 +3456,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -2976,10 +3490,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -2990,10 +3504,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -3005,9 +3519,9 @@
        "bucket": "same",
        "v01c": "refused 601",
        "got": "refused",
-       "code": 601,
-       "clause": "settlement amount differs from cited act without reason",
-       "detail": ""
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -3038,10 +3552,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -3081,9 +3595,9 @@
        "bucket": "same",
        "v01c": "accepted",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('credit',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 6,
@@ -3095,9 +3609,9 @@
        "bucket": "same",
        "v01c": "refused 705",
        "got": "refused",
-       "code": 702,
-       "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('credit',)"
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -3128,10 +3642,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -3176,10 +3690,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -3204,10 +3718,10 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -3238,10 +3752,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -3280,10 +3794,10 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "refused 703",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -3362,10 +3876,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -3376,10 +3890,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -3390,10 +3904,10 @@
        "family": "conservation/balance",
        "bucket": "same",
        "v01c": "refused 703",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -3427,7 +3941,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "2.0.rec holds no grant for ('create',)"
+       "detail": "n2-0-rec holds no grant for ('create', 'act')"
       }
      ]
     },
@@ -3458,10 +3972,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -3472,10 +3986,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -3486,10 +4000,10 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 5,
@@ -3501,9 +4015,9 @@
        "bucket": "not modelled",
        "v01c": "refused 602",
        "got": "refused",
-       "code": 611,
-       "clause": "exact duplicate",
-       "detail": ""
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -3534,10 +4048,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 3,
@@ -3548,10 +4062,10 @@
        "family": null,
        "bucket": "same",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 4,
@@ -3562,10 +4076,10 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 5,
@@ -3576,10 +4090,10 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 6,
@@ -3590,10 +4104,10 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "refused 601",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       },
       {
        "pos": 7,
@@ -3604,10 +4118,10 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "act under grant",
-       "detail": ""
+       "got": "refused",
+       "code": 712,
+       "clause": "kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)",
+       "detail": "n2-0-k"
       }
      ]
     },
@@ -3749,11 +4263,11 @@
    "counts": {
     "entries": 214,
     "modelled": 173,
-    "pass": 127,
-    "diverge": 46,
+    "pass": 126,
+    "diverge": 47,
     "not_modelled": 41,
     "vectors_full_pass": 17,
-    "not_modelled_v01c_agree": 22
+    "not_modelled_v01c_agree": 20
    },
    "divergence_by_clause": [
     {
@@ -3762,10 +4276,17 @@
      "code": 702,
      "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
      "n": 46
+    },
+    {
+     "expect": "accepted",
+     "got": "refused",
+     "code": 702,
+     "clause": "Q5 fail-closed matrix: act without grant",
+     "n": 1
     }
    ],
    "divergence_by_family": {
-    "(accepted-expected)": 46
+    "(accepted-expected)": 47
    },
    "divergences": [
     {
@@ -3782,6 +4303,16 @@
      "id": "ported/N01",
      "pos": 2,
      "path": "2.0",
+     "c": 6,
+     "expect": "accepted",
+     "got": "refused",
+     "code": 702,
+     "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted"
+    },
+    {
+     "id": "ported/N01",
+     "pos": 3,
+     "path": "3.0",
      "c": 6,
      "expect": "accepted",
      "got": "refused",
@@ -4146,7 +4677,7 @@
      "expect": "accepted",
      "got": "refused",
      "code": 702,
-     "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted"
+     "clause": "Q5 fail-closed matrix: act without grant"
     },
     {
      "id": "ported/KU02",
@@ -4260,7 +4791,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -4408,7 +4939,7 @@
     },
     {
      "id": "ported/N01",
-     "title": "Names are case-sensitive: book:Ops is a different, empty book",
+     "title": "Names fold case-insensitively: book:Ops is the same book as book:ops (declared break)",
      "rows": [
       {
        "pos": 1,
@@ -4436,21 +4967,21 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
        "path": "3.0",
        "c": 6,
        "kind": "post",
-       "expect": "refused",
-       "family": "conservation/balance",
-       "bucket": "same",
+       "expect": "accepted",
+       "family": null,
+       "bucket": "declared break",
        "v01c": "refused 703",
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "3.0.s"
+       "detail": "n3-0-s"
       }
      ]
     },
@@ -4484,7 +5015,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -4498,7 +5029,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -4532,7 +5063,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -4546,7 +5077,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -4580,7 +5111,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -4608,7 +5139,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -4642,7 +5173,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -4670,7 +5201,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 5,
@@ -4684,7 +5215,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -4718,7 +5249,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -4732,7 +5263,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 4,
@@ -4794,7 +5325,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -4822,7 +5353,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('post',)"
+       "detail": "n3-0-s holds no grant for ('post',)"
       }
      ]
     },
@@ -4856,7 +5387,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -4890,7 +5421,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -5000,7 +5531,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -5076,7 +5607,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -5118,7 +5649,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "3.0.s holds no grant for ('grant',)"
+       "detail": "n3-0-s holds no grant for ('grant',)"
       }
      ]
     },
@@ -5219,7 +5750,7 @@
        "v01c": "accepted",
        "got": "accepted",
        "code": null,
-       "clause": "Q7/Q44/G1 record only (phase law passed): posts nothing, consumes no use, mints nothing",
+       "clause": "clause-7 record only (Q7/Q44/G1, spec 2.8): posts nothing, consumes no use, mints nothing",
        "detail": ""
       },
       {
@@ -5234,7 +5765,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 4,
@@ -5248,7 +5779,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -5330,7 +5861,7 @@
        "got": "refused",
        "code": 703,
        "clause": "conservation/one-place: resource already placed",
-       "detail": "2.0.s in 2.0.o"
+       "detail": "n2-0-s in n2-0-o"
       }
      ]
     },
@@ -5364,7 +5895,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -5398,7 +5929,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -5426,7 +5957,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 5,
@@ -5502,7 +6033,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "2.0.s holds no grant for ('attest',)"
+       "detail": "n2-0-s holds no grant for ('attest', 'act')"
       }
      ]
     },
@@ -5536,7 +6067,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -5591,7 +6122,7 @@
        "v01c": "refused 705",
        "got": "refused",
        "code": 702,
-       "clause": "Q5 grant does not cover action/scope",
+       "clause": "Q5 grant not held by actor",
        "detail": ""
       },
       {
@@ -5605,8 +6136,8 @@
        "v01c": "accepted",
        "got": "refused",
        "code": 702,
-       "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "clause": "Q5 grant not held by actor",
+       "detail": ""
       },
       {
        "pos": 8,
@@ -5619,8 +6150,8 @@
        "v01c": "refused 705",
        "got": "refused",
        "code": 702,
-       "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "clause": "Q5 grant not held by actor",
+       "detail": ""
       }
      ]
     },
@@ -5826,7 +6357,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -5860,7 +6391,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -5927,9 +6458,9 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "amend narrows (standing checked, descendants clipped)",
+       "got": "refused",
+       "code": 702,
+       "clause": "amend unknown grant",
        "detail": ""
       },
       {
@@ -5943,8 +6474,8 @@
        "v01c": "refused 705",
        "got": "refused",
        "code": 702,
-       "clause": "grant amount limit: quantity exceeds the limit the grant names",
-       "detail": "4000 > 3000 unit"
+       "clause": "Q5 fail-closed matrix: act without grant",
+       "detail": "n5-0-s holds no grant for ('post',)"
       },
       {
        "pos": 9,
@@ -5957,8 +6488,8 @@
        "v01c": "accepted",
        "got": "refused",
        "code": 702,
-       "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "clause": "Q5 fail-closed matrix: act without grant",
+       "detail": "n5-0-s holds no grant for ('post',)"
       }
      ]
     },
@@ -5992,7 +6523,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6059,9 +6590,9 @@
        "family": null,
        "bucket": "not modelled",
        "v01c": "accepted",
-       "got": "accepted",
-       "code": null,
-       "clause": "amend narrows (standing checked, descendants clipped)",
+       "got": "refused",
+       "code": 702,
+       "clause": "amend unknown grant",
        "detail": ""
       }
      ]
@@ -6096,7 +6627,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6165,7 +6696,7 @@
        "v01c": "refused 707",
        "got": "refused",
        "code": 702,
-       "clause": "d-096 amend never widens (amount_limit)",
+       "clause": "amend unknown grant",
        "detail": ""
       }
      ]
@@ -6200,7 +6731,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6269,7 +6800,7 @@
        "v01c": "accepted",
        "got": "refused",
        "code": 702,
-       "clause": "d-096 amend never widens (amount_limit)",
+       "clause": "amend unknown grant",
        "detail": ""
       },
       {
@@ -6283,8 +6814,8 @@
        "v01c": "accepted",
        "got": "refused",
        "code": 702,
-       "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "clause": "Q5 fail-closed matrix: act without grant",
+       "detail": "n5-0-s holds no grant for ('post',)"
       }
      ]
     },
@@ -6318,7 +6849,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6387,7 +6918,7 @@
        "v01c": "refused 705",
        "got": "refused",
        "code": 702,
-       "clause": "amend standing: granter, holder, or board owner only",
+       "clause": "amend unknown grant",
        "detail": ""
       }
      ]
@@ -6422,7 +6953,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6464,7 +6995,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -6498,7 +7029,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6512,7 +7043,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 4,
@@ -6526,7 +7057,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "2.0.o holds no grant for ('post',)"
+       "detail": "n2-0-o holds no grant for ('post',)"
       },
       {
        "pos": 5,
@@ -6540,7 +7071,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "2.0.o holds no grant for ('post',)"
+       "detail": "n2-0-o holds no grant for ('post',)"
       },
       {
        "pos": 6,
@@ -6554,7 +7085,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "2.0.o holds no grant for ('post',)"
+       "detail": "n2-0-o holds no grant for ('post',)"
       }
      ]
     },
@@ -6588,7 +7119,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6602,7 +7133,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 4,
@@ -6616,7 +7147,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -6650,7 +7181,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6664,7 +7195,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 4,
@@ -6678,7 +7209,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -6712,7 +7243,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6740,7 +7271,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -6774,7 +7305,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6836,7 +7367,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6877,8 +7408,8 @@
        "v01c": "accepted",
        "got": "refused",
        "code": 702,
-       "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "clause": "Q5 fail-closed matrix: act without grant",
+       "detail": "n3-0-s holds no grant for ('post',)"
       },
       {
        "pos": 6,
@@ -6891,8 +7422,8 @@
        "v01c": "refused 705",
        "got": "refused",
        "code": 702,
-       "clause": "grant amount limit: quantity exceeds the limit the grant names",
-       "detail": "6000 > 5000 unit"
+       "clause": "Q5 fail-closed matrix: act without grant",
+       "detail": "n3-0-s holds no grant for ('post',)"
       }
      ]
     },
@@ -6926,7 +7457,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -6974,7 +7505,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -7002,7 +7533,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -7036,7 +7567,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -7078,7 +7609,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -7160,7 +7691,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -7174,7 +7705,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 4,
@@ -7188,7 +7719,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },
@@ -7222,7 +7753,7 @@
        "got": "refused",
        "code": 702,
        "clause": "Q5 fail-closed matrix: act without grant",
-       "detail": "2.0.rec holds no grant for ('create',)"
+       "detail": "n2-0-rec holds no grant for ('create', 'act')"
       }
      ]
     },
@@ -7256,7 +7787,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -7270,7 +7801,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 4,
@@ -7332,7 +7863,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 3,
@@ -7360,7 +7891,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 5,
@@ -7388,7 +7919,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       },
       {
        "pos": 7,
@@ -7402,7 +7933,7 @@
        "got": "refused",
        "code": 702,
        "clause": "F4 posting requires admitted boundary + grant (in-rule C): boundary not admitted",
-       "detail": "2.0.o"
+       "detail": "n2-0-o"
       }
      ]
     },

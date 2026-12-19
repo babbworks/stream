@@ -35,7 +35,14 @@ macro_rules! verbs {
                 match self { $(Verb::$v => stringify!($v)),* }
             }
             pub fn from_name(s: &str) -> Option<Verb> {
-                match s { $(stringify!($v) => Some(Verb::$v),)* _ => None }
+                // Name folding (§2.4): ASCII A-Z fold before lookup,
+                // so "attend"/"Attend" are ATTEND. Non-ASCII never
+                // folds (eq_ignore_ascii_case is ASCII-only) and an
+                // unknown name stays unknown.
+                $(if s.eq_ignore_ascii_case(stringify!($v)) {
+                    return Some(Verb::$v);
+                })*
+                None
             }
         }
     };
@@ -131,5 +138,12 @@ mod tests {
         let t = Type::from_byte(0xBA);
         assert_eq!((t.verb(), t.phase()), (Verb::ACT, Phase::End));
         assert_eq!(Verb::ALL.iter().filter(|v| v.is_bootstrap()).count(), 8);
+        // Case folding: lowercase/mixed verb names are the same verb.
+        assert_eq!(Verb::from_name("attend"), Some(Verb::ATTEND));
+        assert_eq!(Verb::from_name("Attend"), Some(Verb::ATTEND));
+        assert_eq!(Verb::from_name("delegate_event"),
+                   Some(Verb::DELEGATE_EVENT));
+        assert_eq!(Verb::from_name("nope"), None);
+        assert_eq!(Verb::from_name("atténd"), None);
     }
 }

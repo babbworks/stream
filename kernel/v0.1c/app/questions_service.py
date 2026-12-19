@@ -23,29 +23,27 @@ import uuid
 
 try:
     import gen2_adapter
+    import namefold
 except ImportError:  # package-style import in tests
     from . import gen2_adapter  # type: ignore
+    from . import namefold  # type: ignore
 
 BRIDGE_ID = "bridge/questions-capture/1"
 FACET_BRIDGE_ID = "bridge/questions-facet/1"
 MAX_INLINE_BYTES = 1024
-TOPICS = {
-    "stream", "bonjour", "assemble", "genero", "reader", "writer",
-    "questions", "logger", "registry", "identity", "authority",
-    "accounting", "factory-math", "manufacturing", "machine-shop",
-    "heavymap", "make", "dispatch", "returns", "digests", "review",
-    "join", "publishing", "filing", "tracking", "site", "babb-home",
-    "telecomms", "telux", "outstack", "security", "privacy", "legal",
-    "finance", "operations", "research", "design", "product",
-    "infrastructure", "agents", "claude", "codex", "muse", "niagara",
-    "ontario", "new-york", "industrial-art", "training",
-    "peer-education",
-}
-SENSITIVITIES = {"private", "internal", "public"}
+TOPICS = namefold.TOPICS            # single source: namefold
+SENSITIVITIES = namefold.SENSITIVITIES
 
 
 class QuestionsError(ValueError):
     pass
+
+
+def _name(value, what):
+    try:
+        return namefold.fold_name(value, what)
+    except namefold.NameFoldError as exc:
+        raise QuestionsError(str(exc)) from exc
 
 
 def _records(writer, board):
@@ -55,9 +53,12 @@ def _records(writer, board):
 def _board_owner(writer, board):
     for rec in _records(writer, board):
         act = rec["envelope"]["act"]
-        if act.get("kind") == "genesis":
+        if namefold.try_fold(lambda v: namefold.fold_name(v, "kind"),
+                             act.get("kind")) == "genesis":
             kernel = (act.get("data") or {}).get("kernel") or {}
-            return kernel.get("owner") or rec["envelope"].get("principal")
+            owner = kernel.get("owner") or rec["envelope"].get("principal")
+            return namefold.try_fold(
+                lambda v: namefold.fold_name(v, "owner"), owner)
     return None
 
 
@@ -66,20 +67,34 @@ def _declared_kinds(writer, board):
     for rec in _records(writer, board):
         act = rec["envelope"]["act"]
         kernel = (act.get("data") or {}).get("kernel") or {}
-        if act.get("kind") == "genesis":
-            kinds |= set((kernel.get("units") or {}).keys())
-        if act.get("kind") == "define_kind" and kernel.get("name"):
-            kinds.add(kernel["name"])
+        kind = namefold.try_fold(lambda v: namefold.fold_name(v, "kind"),
+                                 act.get("kind"))
+        if kind == "genesis":
+            kinds |= {namefold.try_fold(
+                lambda v: namefold.fold_name(v, "kind"), k)
+                for k in (kernel.get("units") or {})}
+        if kind == "define_kind" and kernel.get("name"):
+            kinds.add(namefold.try_fold(
+                lambda v: namefold.fold_name(v, "kind"), kernel["name"]))
     return kinds
 
 
 def _envelope(board, principal, recorder, stance, request_key,
               bridge_id, facets, act, identity=None):
-    env = {"request_key": request_key, "board": board,
-           "principal": principal, "recorder": recorder or principal,
-           "operator_stance": stance,
+    # Envelope names are built folded (§2.4), so an identity factory
+    # signing this envelope signs the folded form.
+    board = _name(board, "board")
+    principal = _name(principal, "principal")
+    env = {"request_key": namefold.fold_request_key(request_key),
+           "board": board,
+           "principal": principal,
+           "recorder": _name(recorder or principal, "recorder"),
+           "operator_stance": _name(stance, "operator_stance"),
            "scope_pin": {"board": board, "service": "questions"},
-           "bridge": {"id": bridge_id}, "facets": facets, "act": act}
+           "bridge": {"id": namefold.fold_path_id(bridge_id, "bridge id")},
+           "facets": {_name(k, "facet name"): _name(v, "facet value")
+                      for k, v in facets.items()},
+           "act": act}
     if identity is not None:
         env["identity"] = identity
     return env
@@ -106,6 +121,12 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
             identity_factory=None):
     if not isinstance(text, str) or not text.strip():
         raise QuestionsError("question text must be non-empty")
+    board = _name(board, "board")
+    principal = _name(principal, "principal")
+    recorder = _name(recorder, "recorder") if recorder else None
+    operator_stance = _name(operator_stance, "operator_stance")
+    topic = _name(topic, "topic")
+    sensitivity = _name(sensitivity, "sensitivity")
     if topic not in TOPICS:
         raise QuestionsError(f"undeclared topic {topic!r}")
     if sensitivity not in SENSITIVITIES:
@@ -117,7 +138,11 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
         material = {"digest": digest,
                     "media_type": "text/plain;charset=utf-8",
                     "bytes": len(raw)}
-    request_key = request_key or f"question-{uuid.uuid4().hex}"
+    try:
+        request_key = namefold.fold_request_key(
+            request_key or f"question-{uuid.uuid4().hex}")
+    except namefold.NameFoldError as exc:
+        raise QuestionsError(str(exc)) from exc
     facets = {"topic": topic, "service": "questions",
               "sensitivity": sensitivity}
     declare_receipt = _ensure_facet_kind(
@@ -169,6 +194,7 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
 
 
 def _fold(writer, board):
+    board = _name(board, "board")
     questions, assertions = {}, []
     for rec in _records(writer, board):
         env, act = rec["envelope"], rec["envelope"]["act"]
@@ -184,12 +210,23 @@ def _fold(writer, board):
                 "material_state": (
                     writer.cas.status(q["material"]["digest"])
                     if q.get("material") else "inline"),
-                "topic": q.get("topic"),
-                "service": q.get("service", "questions"),
-                "sensitivity": q.get("sensitivity", "private"),
-                "principal": env.get("principal"),
-                "recorder": env.get("recorder"),
-                "operator_stance": env.get("operator_stance"),
+                "topic": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "topic"), q.get("topic")),
+                "service": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "service"),
+                    q.get("service", "questions")),
+                "sensitivity": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "sensitivity"),
+                    q.get("sensitivity", "private")),
+                "principal": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "principal"),
+                    env.get("principal")),
+                "recorder": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "recorder"),
+                    env.get("recorder")),
+                "operator_stance": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "operator_stance"),
+                    env.get("operator_stance")),
                 "authentication": rec.get("identity_verification") or {
                     "status": "unverified-import" if env.get("identity")
                     else "label-only"},
@@ -199,19 +236,26 @@ def _fold(writer, board):
             assertions.append(fa)
     for fa in assertions:  # latest assertion predominates in the fold
         q = questions.get(fa.get("target_digest"))
+        facet = namefold.try_fold(
+            lambda v: namefold.fold_name(v, "facet name"), fa.get("facet"))
+        value = namefold.try_fold(
+            lambda v: namefold.fold_name(v, "facet value"), fa.get("value"))
         if q is not None:
-            q["facets"][fa.get("facet")] = fa.get("value")
-            if fa.get("facet") in ("topic", "service", "sensitivity"):
-                q[fa["facet"]] = fa.get("value")
+            q["facets"][facet] = value
+            if facet in ("topic", "service", "sensitivity"):
+                q[facet] = value
     return sorted(questions.values(), key=lambda q: q["position"] or 0)
 
 
 def list_questions(writer, board="babb-work", topic=None,
                    sensitivity=None):
+    board = _name(board, "board")
     rows = _fold(writer, board)
     if topic:
+        topic = _name(topic, "topic")
         rows = [q for q in rows if q["topic"] == topic]
     if sensitivity:
+        sensitivity = _name(sensitivity, "sensitivity")
         rows = [q for q in rows if q["sensitivity"] == sensitivity]
     return {"board": board, "questions": rows, "count": len(rows)}
 
@@ -230,6 +274,7 @@ def read_question(writer, board, digest):
 
 
 def writer_status(writer, board="babb-work"):
+    board = _name(board, "board")
     log = writer.board(board)
     records = log.acts()
     auth = {}

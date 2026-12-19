@@ -16,9 +16,11 @@ import uuid
 
 try:
     import gen2_adapter
+    import namefold
     import questions_service as qs
 except ImportError:  # package-style import in tests
     from . import gen2_adapter  # type: ignore
+    from . import namefold  # type: ignore
     from . import questions_service as qs  # type: ignore
 
 BRIDGE_ID = "bridge/logger-capture/1"
@@ -35,11 +37,23 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
             identity_factory=None):
     if not isinstance(text, str) or not text.strip():
         raise LoggerError("log note text must be non-empty")
+    try:
+        board = namefold.fold_name(board, "board")
+        principal = namefold.fold_name(principal, "principal")
+        recorder = (namefold.fold_name(recorder, "recorder")
+                    if recorder else None)
+        operator_stance = namefold.fold_name(operator_stance,
+                                             "operator_stance")
+        topic = namefold.fold_name(topic, "topic")
+        sensitivity = namefold.fold_name(sensitivity, "sensitivity")
+        request_key = namefold.fold_request_key(
+            request_key or f"log-note-{uuid.uuid4().hex}")
+    except namefold.NameFoldError as exc:
+        raise LoggerError(str(exc)) from exc
     if topic not in qs.TOPICS:
         raise LoggerError(f"undeclared topic {topic!r}")
     if sensitivity not in qs.SENSITIVITIES:
         raise LoggerError(f"undeclared sensitivity {sensitivity!r}")
-    request_key = request_key or f"log-note-{uuid.uuid4().hex}"
     facets = {"topic": topic, "service": "logger",
               "sensitivity": sensitivity}
     raw = text.encode()
@@ -101,6 +115,7 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
 
 
 def _fold(writer, board):
+    board = namefold.fold_name(board, "board")
     notes, assertions = {}, []
     for rec in writer.board(board).acts():
         env, act = rec["envelope"], rec["envelope"]["act"]
@@ -115,12 +130,23 @@ def _fold(writer, board):
                 "material_state": (
                     writer.cas.status(n["material"]["digest"])
                     if n.get("material") else "inline"),
-                "topic": n.get("topic"),
-                "service": n.get("service", "logger"),
-                "sensitivity": n.get("sensitivity", "private"),
-                "principal": env.get("principal"),
-                "recorder": env.get("recorder"),
-                "operator_stance": env.get("operator_stance"),
+                "topic": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "topic"), n.get("topic")),
+                "service": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "service"),
+                    n.get("service", "logger")),
+                "sensitivity": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "sensitivity"),
+                    n.get("sensitivity", "private")),
+                "principal": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "principal"),
+                    env.get("principal")),
+                "recorder": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "recorder"),
+                    env.get("recorder")),
+                "operator_stance": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "operator_stance"),
+                    env.get("operator_stance")),
                 "authentication": rec.get("identity_verification") or {
                     "status": "unverified-import" if env.get("identity")
                     else "label-only"},
@@ -130,25 +156,32 @@ def _fold(writer, board):
             assertions.append(fa)
     for fa in assertions:
         note = notes.get(fa.get("target_digest"))
+        facet = namefold.try_fold(
+            lambda v: namefold.fold_name(v, "facet name"), fa.get("facet"))
+        value = namefold.try_fold(
+            lambda v: namefold.fold_name(v, "facet value"), fa.get("value"))
         if note is not None:
-            note["facets"][fa.get("facet")] = fa.get("value")
-            if fa.get("facet") in ("topic", "service", "sensitivity"):
-                note[fa["facet"]] = fa.get("value")
+            note["facets"][facet] = value
+            if facet in ("topic", "service", "sensitivity"):
+                note[facet] = value
     return sorted(notes.values(), key=lambda n: n["position"] or 0)
 
 
 def list_notes(writer, board="babb-work", topic=None, sensitivity=None,
                search=None):
+    board = namefold.fold_name(board, "board")
     rows = _fold(writer, board)
     if topic:
+        topic = namefold.fold_name(topic, "topic")
         rows = [n for n in rows if n["topic"] == topic]
     if sensitivity:
+        sensitivity = namefold.fold_name(sensitivity, "sensitivity")
         rows = [n for n in rows if n["sensitivity"] == sensitivity]
     if search:
         needle = search.lower()
         rows = [n for n in rows
                 if needle in (n["text"] or "").lower()
-                or needle in (n["topic"] or "")]
+                or needle in (n["topic"] or "").lower()]
     return {"board": board, "notes": rows, "count": len(rows)}
 
 

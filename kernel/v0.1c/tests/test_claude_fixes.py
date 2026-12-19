@@ -21,8 +21,14 @@ class BoardName(unittest.TestCase):
                 wb.validate_board_name(bad)
 
     def test_accepts_plain_names(self):
-        for ok in ("babb-work", "board_1", "Board.2"):
-            self.assertEqual(wb.validate_board_name(ok), ok)
+        # CASE-01: board names fold to the closed lowercase grammar;
+        # "Board.2" (dot) now refuses instead of naming a directory.
+        for given, folded in (("babb-work", "babb-work"),
+                              ("board_1", "board_1"),
+                              ("Babb-Work", "babb-work")):
+            self.assertEqual(wb.validate_board_name(given), folded)
+        with self.assertRaises(wb.EnvelopeError):
+            wb.validate_board_name("Board.2")
 
     def test_writer_board_creates_nothing_outside(self):
         with tempfile.TemporaryDirectory() as td:

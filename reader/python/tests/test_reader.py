@@ -41,9 +41,18 @@ class Names(unittest.TestCase):
     def test_names(self):
         self.assertEqual(names.canonical("acme", "book"), "book:acme")
         self.assertEqual(names.canonical("book:acme:ops", "thing"), "book:acme:ops")
-        self.assertEqual(names.canonical("Book:Ops", "book"), "book:Book:Ops")  # not a kind prefix
-        for bad in ("", "a b", "x\ty"):
-            with self.assertRaises(names.NameError_):
+        # CASE-01: kind prefix and local fold; case twins are one name.
+        self.assertEqual(names.canonical("Book:Ops", "book"), "book:ops")
+        self.assertEqual(names.canonical("book:Ops", "thing"), "book:ops")
+        self.assertEqual(names.canonical("ACME", "book"), "book:acme")
+        # Units are exact by position, never folded.
+        self.assertEqual(names.canonical("EUR", "unit"), "unit:EUR")
+        self.assertEqual(names.canonical("Unit:EUR", "book"), "unit:EUR")
+        self.assertNotEqual(names.canonical("eur", "unit"),
+                            names.canonical("EUR", "unit"))
+        for bad in ("", "a b", "x\ty", "book:Åcme", "book:open",
+                    "book:-ops", "book:ops-", "book:op.s"):
+            with self.assertRaises(names.NameError_, msg=bad):
                 names.split(bad)
 
 

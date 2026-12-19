@@ -2,7 +2,8 @@
 kernel holes fix 2026-12-18 (HOLE-01..06); boundary pin + no syntactic join amendment 2026-12-18 (PIN-01, card 1A);
 born-empty grant amendment 2026-12-18 (EMPTY-01, sub-card 1B);
 canonical reorder amendment 2026-12-18 (CANON-01, card 2);
-Cards 1-12 amendment 2026-12-19 (DIGEST-01 tagged digest, d-119..d-130)
+Cards 1-12 amendment 2026-12-19 (DIGEST-01 tagged digest, d-119..d-130);
+case-folding amendment 2026-12-19 (CASE-01, d-131)
 
 Status: **ADOPTED by Morgen, 2026-12-18, as amended 2026-12-18
 (secondary-reachable; boundary pin + no syntactic join; born-empty grant; canonical reorder).** Morgen adopted the frozen
@@ -12,8 +13,16 @@ it is not a separate version. Landed: PR #144 merged main bd009cd (adoption);
 PR #145 merged main c0ea5e2 (secondary-reachable amendment);
 PR #146 merged main ddc0655 (support-docs consistency).
 
-Adopted spec as amended: `spec/gen-spec-2.md`, **1785 lines**,
-SHA-256 `e1e5531a5dbb10b68623958faaa9998921537c0b9a1b2bb5879ccf2123758ef7` (1730 lines / 30bb829c… before Cards 1-12 amendment).
+Adopted spec as amended: `spec/gen-spec-2.md`, **1929 lines**,
+SHA-256 `799f9d67cd0334a8e624b538f09ae83a9b3f37f332d86bb430abda48943a76bd` (pack copy, canonical; 1785 lines /
+6ff3b0f8… before case-folding amendment; 1730 lines / 30bb829c…
+before Cards 1-12 amendment). The `spec/versions/gen-spec-2.md`
+copy carries the same §2.4 case-folding amendment at
+1891 lines, SHA-256 `1bedab51884260a6f64abec6cbb7a9ff5ba8d786e8c5da9430931f13136b14a2`, and still lags the
+pack copy by §8.5a (kind declaration) and §10.1b (act
+immutability) plus the clause-1 derived-records wording — lag
+recorded here, not silently repaired in the case-folding batch;
+the consistency checker pins this versions-copy SHA.
 Pre-amendment adopted spec: `spec/gen-spec-2-frozen-candidate.md`,
 1,340 lines, SHA-256
 `e413ed955484d6c42d0ba86cb311c7b64eb73af6397e7d1fc0424b22049850e4`;
@@ -105,7 +114,10 @@ Named residual waivers / open items at adoption (Q20/Q29: named item,
 reason, revisit; a waiver is not an evidence pass and waives no
 other gate):
 1. **Vector F4 declared break** — old ported vectors replay purpose
-   127/173; all 46 misses are F4 admitted-boundary refusals (702)
+   126/173 (regenerated 2026-12-19 under CASE-01; see
+   conformance/vector-replay-README.md addendum); 46 of 47 misses
+   are F4 admitted-boundary refusals (702), incl. N01 pos3 whose
+   expectation flipped to accepted under CASE-01
    because the vectors carry no ADMIT facts. Revisit: add ADMIT-bearing
    vectors or rewrite the corpus under a new hash; do not tune an
    adapter to invent admission facts.
@@ -197,3 +209,47 @@ antecedent digest, pair identity, and expected 600/601/602/603/
   kernel-native enforcement landed 2026-12-19 (check before
   clause-7 record-only exit; zero-declaration softness closed
   same day, fixtures declare kinds in genesis units).
+
+- Case-folding amendment 2026-12-19 (spec §2.4, §1.6 clause 2,
+  §10.1, §10.1b, §10.4, §15, Appendix A; declared break
+  CASE-01; decision d-131; FND-175; STMT-006): names fold
+  `A`–`Z` as part of canonicalisation, before encoding/digest,
+  under a closed lowercase ASCII two-tier grammar — core
+  `[a-z][a-z0-9]*([-_][a-z0-9]+)*` 1–32 chars (boards,
+  boundaries/book keys, kinds, principals, grant actions and
+  scope fields, amount kind, interval/offer ids, genealogy
+  refs, facet names/values, profile/sector names, identity
+  role values, purpose-kind names, closed vocabulary words);
+  composition only `outside:<name>` (prefix folds), path ids,
+  request keys ≤64; derived `<boundary>:reserve` kernel-owned
+  and never submittable. Exact, never folded: unit values by
+  field position (kind name `unit` folds, unit value does
+  not), header alphabet, digests/citations, generated ids,
+  typed explicit-open (`open` reserved in name positions).
+  Purpose/note/question text and display annotation untouched.
+  Case twins are the same act (611 unflagged, flagged retry
+  no-op); outside-grammar names refuse 711 at clause 1
+  (canonical form). Wholly canonical logs replay unchanged;
+  mixed-case logs change digests/citations/history/seals and
+  merge case-twin books/boundaries/kinds/principals, converting
+  only by explicit declared-break migration. Owner basis: rule
+  2026-12-03, Q16, mechanism cards 2026-12-19 (d-131).
+  **Erratum:** pre-amendment §2.4 in both live copies and in
+  the frozen candidate `spec/gen-spec-2-frozen-candidate.md`
+  cited d-039 as the case decision; d-039 is the 2026-12-08
+  v0.1c scope decision and is unchanged. The frozen candidate
+  text is not edited; this entry is its erratum record. Live
+  copies and the Q16 answer line now cite d-131; nothing
+  renumbers. Register state at this entry: CASE-01 row added
+  to declared-breaks; KIND-01 and IMMUT-01 rows are still
+  absent from that register (verified 2026-12-19) and are owed,
+  not invented here. Reference docs
+  `reference/adversarial-hunt.md` and
+  `reference/systematic-audit-program.md` (AUD-03) still call
+  case-folding/d-039 renumbering open — correction owed
+  outside this batch's paths. N01 ported vector still asserts
+  the pre-break case-sensitive refusal — rework owed in the
+  vector lane (waiver 1 denominator). Spec/paper lane staged
+  local 2026-12-19, not pushed; kernel/adapter/app/Rust/vector
+  implementation in sibling lanes; MANIFEST.sha256 re-pin by
+  integrator after all lanes.
