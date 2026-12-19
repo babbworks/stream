@@ -43,6 +43,7 @@ SHOTS = [
     ("free-form", "closePanel(), document.querySelector('[data-writer-tab=writer]').click(), true"),
     ("questions", "document.querySelector('[data-writer-tab=questions]').click(), true"),
     ("logger", "document.querySelector('[data-writer-tab=logger]').click(), true"),
+    ("act-panel", "document.querySelector('#entries .position.piece').click(), true"),
     ("registry", "document.querySelector('[data-writer-tab=registry]').click(), true"),
 ]
 

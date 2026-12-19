@@ -23,6 +23,7 @@ import table_view  # noqa: E402
 import catalog  # noqa: E402
 import frame_bridge
 import gen2_adapter  # noqa: E402
+import act_views  # noqa: E402
 import logger_service  # noqa: E402
 import questions_service  # noqa: E402
 import provision_service  # noqa: E402
@@ -331,14 +332,18 @@ def handler(app):
                                     request_key=body.get("request_key"),
                                     identity=body.get("identity")))
                             if path.endswith("/list"):
-                                return self.send_data(200, logger_service.list_notes(
+                                d = logger_service.list_notes(
                                     app.writer, body.get("board", "babb-work"),
                                     topic=body.get("topic"),
                                     sensitivity=body.get("sensitivity"),
-                                    search=body.get("search")))
+                                    search=body.get("search"))
+                                d["notes"] = [act_views.redact_private(n) for n in d["notes"]]
+                                return self.send_data(200, d)
                             note = logger_service.read_note(
                                 app.writer, body.get("board", "babb-work"),
                                 body.get("digest", ""))
+                            note = act_views.gate_read(note, act_views.board_owner(
+                                app.writer.board(body.get("board", "babb-work")).acts()))
                             return self.send_data(
                                 200 if note else 404,
                                 note or {"error": "log note not found"})
@@ -366,14 +371,18 @@ def handler(app):
                                     request_key=body.get("request_key"),
                                     identity=body.get("identity")))
                             if path.endswith("/list"):
-                                return self.send_data(200, questions_service.list_questions(
+                                d = questions_service.list_questions(
                                     app.writer, body.get("board", "babb-work"),
                                     topic=body.get("topic"),
-                                    sensitivity=body.get("sensitivity")))
+                                    sensitivity=body.get("sensitivity"))
+                                d["questions"] = [act_views.redact_private(q) for q in d["questions"]]
+                                return self.send_data(200, d)
                             if path.endswith("/read"):
                                 q = questions_service.read_question(
                                     app.writer, body.get("board", "babb-work"),
                                     body.get("digest", ""))
+                                q = act_views.gate_read(q, act_views.board_owner(
+                                    app.writer.board(body.get("board", "babb-work")).acts()))
                                 return self.send_data(
                                     200 if q else 404,
                                     q or {"error": "question not found"})
@@ -383,6 +392,11 @@ def handler(app):
                                 writer_boundary.EnvelopeError) as exc:
                             return self.send_data(400, {"error": str(exc),
                                 "census": True})
+                    if path == "/api/writer/act":
+                        detail = act_views.act_detail(app.writer, body.get("board", "babb-work"), int(body.get("position", 0)))
+                        return self.send_data(200 if detail else 404, detail or {"error": "no act at that position"})
+                    if path == "/api/writer/refusals":
+                        return self.send_data(200, act_views.refusal_rows(app.writer, body.get("board", "babb-work")))
                     if path == "/api/writer/board-nature":
                         board = app.writer.board(body.get("board", "babb-work"))
                         acts = [{**r["envelope"]["act"],

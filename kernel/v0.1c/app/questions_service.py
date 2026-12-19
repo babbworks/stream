@@ -196,10 +196,12 @@ def _fold(writer, board):
                 "status": "open", "facets": {}}
         fa = kernel.get("facet_assertion")
         if isinstance(fa, dict):
-            assertions.append(fa)
+            assertions.append({**fa, "assertor": env.get("principal"), "at": rec.get("position")})
     for fa in assertions:  # latest assertion predominates in the fold
         q = questions.get(fa.get("target_digest"))
         if q is not None:
+            q.setdefault("facet_history", {}).setdefault(fa.get("facet"), []).append(
+                {"value": fa.get("value"), "assertor": fa.get("assertor"), "position": fa.get("at")})
             q["facets"][fa.get("facet")] = fa.get("value")
             if fa.get("facet") in ("topic", "service", "sensitivity"):
                 q[fa["facet"]] = fa.get("value")

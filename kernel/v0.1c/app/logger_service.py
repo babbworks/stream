@@ -127,10 +127,12 @@ def _fold(writer, board):
                 "facets": {}}
         fa = kernel.get("facet_assertion")
         if isinstance(fa, dict):
-            assertions.append(fa)
+            assertions.append({**fa, "assertor": env.get("principal"), "at": rec.get("position")})
     for fa in assertions:
         note = notes.get(fa.get("target_digest"))
         if note is not None:
+            note.setdefault("facet_history", {}).setdefault(fa.get("facet"), []).append(
+                {"value": fa.get("value"), "assertor": fa.get("assertor"), "position": fa.get("at")})
             note["facets"][fa.get("facet")] = fa.get("value")
             if fa.get("facet") in ("topic", "service", "sensitivity"):
                 note[fa["facet"]] = fa.get("value")
