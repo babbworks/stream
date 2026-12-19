@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-17-gen-spec-2-kernel-v2",
+  "title": "STREAM gen-spec-2 lab kernel v2",
+  "question": "Does the gen-spec-2 kernel v2 fix the deep-analysis defects (stratum leak, owner bypass, expiry, profile escape) with attack/legal pairs?",
+  "author": "muse",
+  "created": "2026-12-17",
+  "kind": "changes",
+  "base": {
+    "commit": "19d174c25c7cdc686eb1c7955ec403cedfce5fb5",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/gen-spec-2.md",
+      "how": "tests"
+    }
+  ]
+}

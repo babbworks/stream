@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-17-category-algebra",
+  "title": "Category algebra lab",
+  "question": "Can the five accounting categories be derived from small opt-in axes without forcing non-financial boards into accounting?",
+  "author": "muse",
+  "created": "2026-12-17",
+  "kind": "changes",
+  "base": {
+    "commit": "b6549e4f29674fbc08228b173750e19f99ed12db",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/gen-spec-2.md",
+      "how": "tests"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "2026-12-17-signature-census-pairs",
+  "title": "Signature census lab with pairs crosswalk",
+  "question": "What are the 128 positions' signatures, and do pairs/archetype codes work as an optional profile layer beside kernel v2?",
+  "author": "muse",
+  "created": "2026-12-17",
+  "kind": "changes",
+  "base": {
+    "commit": "19d174c25c7cdc686eb1c7955ec403cedfce5fb5",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:spec/versions/gen-spec-2.md",
+      "how": "tests"
+    }
+  ]
+}
