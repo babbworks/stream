@@ -67,7 +67,8 @@ class TestSurfacesFold(unittest.TestCase):
     def test_kind_declared_and_referenced(self):
         k = genesis(units={"Credit": "unit", "Material": "kg"})
         self.assertEqual(set(k.boards["plant"].units),
-                         {"credit", "material"})
+                         {"credit", "material", "grant", "admit",
+                          "category-pair", "close", "clock"})
         self.assertTrue(post(k, "outside:src", "plant", qty=2,
                              kind="CREDIT").accepted)
         self.assertTrue(post(k, "outside:src", "plant", qty=2,
