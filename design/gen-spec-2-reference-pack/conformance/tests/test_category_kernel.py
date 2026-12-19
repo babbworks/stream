@@ -9,7 +9,7 @@ def genesis(mode="enforced"):
     k = CategoryKernel(mode=mode)
     d = {"horizon":"standing-review","reason_relation":"serves","purpose":"books",
          "pace":"per-shift","suspension_mode":"holding","owner":"root",
-         "horizon_deadline":OPEN,
+         "horizon_deadline":OPEN,"units":{"work":"text","credit":"unit","material":"kg","delivery":"unit","post":"text","x":"unit","cash":"usd","hours":"h","unit":"unit","thing":"unit","seed:item":"item","parcel":"unit"},
          "owner_grant":{"actions":{OPEN},"scope":Scope(OPEN,OPEN,"plant",OPEN,OPEN),"placement":OPEN}}
     v = k.apply(Act("genesis","root","plant",data=d)); assert v.accepted, v
     k.define_kind("plant","cash","EUR",Axes(P.STOCK,S.DEBIT,C.HELD))

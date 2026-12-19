@@ -24,7 +24,7 @@ def genesis(mode="enforced", sales_axes=SALES, cash_axes=CASH,
     d = {"horizon": "standing-review", "reason_relation": "serves",
          "purpose": "books", "pace": "per-shift",
          "suspension_mode": "holding", "owner": "root",
-         "horizon_deadline": OPEN,
+         "horizon_deadline": OPEN, "units": {"work":"text","credit":"unit","material":"kg","delivery":"unit","post":"text","x":"unit","cash":"usd","hours":"h","unit":"unit","thing":"unit","seed:item":"item","parcel":"unit"}, 
          "owner_grant": {"actions": {OPEN},
                          "scope": Scope(OPEN, OPEN, "plant", OPEN, OPEN),
                          "placement": OPEN}}
@@ -117,7 +117,7 @@ class BridgeCompilation(unittest.TestCase):
         d = {"horizon": "standing-review", "reason_relation": "serves",
              "purpose": "books", "pace": "per-shift",
              "suspension_mode": "holding", "owner": "root",
-             "horizon_deadline": OPEN,
+             "horizon_deadline": OPEN, "units": {"work":"text","credit":"unit","material":"kg","delivery":"unit","post":"text","x":"unit","cash":"usd","hours":"h","unit":"unit","thing":"unit","seed:item":"item","parcel":"unit","sales":"usd","rent":"usd"}, 
              "owner_grant": {"actions": {OPEN},
                              "scope": Scope(OPEN, OPEN, "plant", OPEN, OPEN),
                              "placement": OPEN}}

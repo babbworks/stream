@@ -1620,7 +1620,7 @@ class Kernel:
                     if isinstance(leg, (list, tuple)) and leg:
                         refs.append(leg[0])
             for ref in refs:
-                if isinstance(ref, str) and declared and \
+                if isinstance(ref, str) and \
                         ref not in declared:
                     return Verdict.refuse(
                         712, "kind/undeclared unknown-kind: declare via opening "
