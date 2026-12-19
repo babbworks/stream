@@ -29,7 +29,8 @@ class LoggerError(ValueError):
 
 def capture(writer, *, board="babb-work", principal="root", recorder=None,
             operator_stance="operator", text, topic="stream",
-            sensitivity="private", request_key=None, identity=None):
+            sensitivity="private", request_key=None, identity=None,
+            identity_factory=None):
     if not isinstance(text, str) or not text.strip():
         raise LoggerError("log note text must be non-empty")
     if topic not in qs.TOPICS:
@@ -66,6 +67,8 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
     env["scope_pin"] = {"board": board, "service": "logger"}
     if material:
         env["material"] = [material]
+    if identity_factory is not None:
+        env["identity"] = identity_factory(env)
     receipt = writer.submit(env)
     result = {"status": receipt["status"], "board": board,
               "request_key": request_key, "capture": receipt,
@@ -82,6 +85,8 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
                             f"{request_key}:facet:{facet}",
                             FACET_BRIDGE_ID, facets, fact)
         fenv["scope_pin"] = {"board": board, "service": "logger"}
+        if identity_factory is not None:
+            fenv["identity"] = identity_factory(fenv)
         result["facets"].append(
             {"facet": facet, "value": value,
              "receipt": writer.submit(fenv)})
