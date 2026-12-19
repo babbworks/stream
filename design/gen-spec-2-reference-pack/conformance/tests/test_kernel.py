@@ -17,7 +17,7 @@ def opening(board="plant", **over):
     d = {"horizon": "standing-review", "reason_relation": "serves",
          "purpose": "run brackets", "pace": "per-shift",
          "suspension_mode": "holding", "owner": "root",
-         "horizon_deadline": OPEN,
+         "horizon_deadline": OPEN, "units": {"work":"text","credit":"unit","material":"kg","delivery":"unit","post":"text","x":"unit","cash":"usd","hours":"h","unit":"unit","thing":"unit","seed:item":"item","parcel":"unit"}, 
          "owner_grant": {"actions": {OPEN},
                          "scope": Scope(OPEN, OPEN, board, OPEN, OPEN),
                          "placement": OPEN}}

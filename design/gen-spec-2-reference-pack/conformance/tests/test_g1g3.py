@@ -14,7 +14,7 @@ def genesis():
     k=Kernel(); v=k.apply(Act("genesis","root","plant",data={
         "horizon":"standing-with-review","reason_relation":"serves",
         "purpose":"p","pace":"slow","suspension_mode":"holding",
-        "owner":"root","horizon_deadline":OPEN,
+        "owner":"root","horizon_deadline":OPEN,"units":{"work":"text","credit":"unit","material":"kg","delivery":"unit","post":"text","x":"unit","cash":"usd","hours":"h","unit":"unit","thing":"unit","seed:item":"item","parcel":"unit"},
         "owner_grant":{"actions":{OPEN},"scope":Scope(OPEN,OPEN,"plant",OPEN,OPEN),"placement":OPEN}}))
     assert v.accepted, v; return k
 def post(frm,to,qty,kind="post"):
