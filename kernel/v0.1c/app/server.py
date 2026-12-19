@@ -24,6 +24,7 @@ import frame_bridge
 import gen2_adapter  # noqa: E402
 import logger_service  # noqa: E402
 import questions_service  # noqa: E402
+import registry_service  # noqa: E402
 import writer_boundary  # noqa: E402
 
 
@@ -194,6 +195,20 @@ def handler(app):
                     raise ValueError("request must be an object")
                 path = urlsplit(self.path).path
                 with app.lock:
+                    if path in ("/api/registry/list",
+                                "/api/registry/describe",
+                                "/api/registry/verify"):
+                        try:
+                            if path.endswith("/list"):
+                                return self.send_data(
+                                    200, registry_service.list_declarations())
+                            if path.endswith("/verify"):
+                                return self.send_data(
+                                    200, registry_service.verify())
+                            return self.send_data(200, registry_service.describe(
+                                body.get("id", "")))
+                        except registry_service.RegistryError as exc:
+                            return self.send_data(400, {"error": str(exc)})
                     if path in ("/api/logger/capture",
                                 "/api/logger/list",
                                 "/api/logger/read"):
