@@ -172,8 +172,8 @@ makes is judged at its own clause.
    bounds, header parity, field types; purpose kind listed and
    mappable (§1.4), verb present and known where the act supplies
    it; seal reversal refuses here, 601 (d-093). Derived records
-   (pair, category) bind into the canonical form here; claims about
-   them are judged at clause 11. Compilation lookup only — no
+   (pair, category) are derived here and held separately (§10.1b);
+   claims about them are judged at clause 11. Compilation lookup only — no
    phase, state, or authority is judged at this clause.
 2. Duplicate (F3): identity is the act as submitted; no check may
    mutate the act before this clause in a way that changes its
@@ -1054,6 +1054,26 @@ otherwise-covering grant only.
 10.1 Canonical-or-refused: a non-canonical encoding refuses rather
 than normalizes silently. End-state identity splits history digest
 from effect digest (stream-end-state/2); both are carried.
+
+10.1b **Act immutability (amendment 2026-12-19, owner decision
+canonical digest wins; declared break IMMUT-01).** An act's
+canonical bytes are fixed at submission. No kernel process inserts,
+fills, normalises, or removes fields after judging; the recorded
+act is the submitted act, and the caller's act is restored
+unchanged. Act identity is the canonical digest, identical at
+submission, receipt, log chain, frame, citation, and replay.
+Everything replay derives — covering grant, created grant,
+admission provenance, category pair/category, seal digest,
+normalised horizon — lives in a derived record keyed by canonical
+digest, recomputable by replaying the submitted acts, disposable
+like every view, never authority and never part of act identity.
+Pending situations and citations key by canonical digest.
+Footprints (§10.1a) derive from recorded acts plus their derived
+records, themselves recomputed by replay. History digests change
+where mutation previously entered identity (IMMUT-01); canonical
+act identity is unchanged. Category mode is configuration, not
+bound in act identity: wrong-mode replay diverges in derived
+records, detected by derived comparison, not refusal.
 
 10.1a **Canonical reorder and history digest (Q48, amendment
 2026-12-18, owner card 2; declared break CANON-01).** Canonical
