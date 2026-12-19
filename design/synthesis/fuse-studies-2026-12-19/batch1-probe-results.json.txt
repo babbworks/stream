@@ -1,0 +1,184 @@
+{
+  "fixture_acts": 8,
+  "C007_partial_order": {
+    "explicit_edges": [
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "R1"
+      ],
+      [
+        "D",
+        "E"
+      ],
+      [
+        "G",
+        "A"
+      ],
+      [
+        "G",
+        "B"
+      ]
+    ],
+    "causal_pairs": 10,
+    "log_order_pairs": 28,
+    "concurrent_pairs": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "D"
+      ],
+      [
+        "A",
+        "E"
+      ],
+      [
+        "A",
+        "F"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "E"
+      ],
+      [
+        "B",
+        "F"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "C",
+        "F"
+      ],
+      [
+        "D",
+        "F"
+      ],
+      [
+        "D",
+        "R1"
+      ],
+      [
+        "E",
+        "F"
+      ],
+      [
+        "E",
+        "R1"
+      ],
+      [
+        "F",
+        "R1"
+      ],
+      [
+        "G",
+        "D"
+      ],
+      [
+        "G",
+        "E"
+      ],
+      [
+        "G",
+        "F"
+      ]
+    ],
+    "adds_distinction_over_log_order": true,
+    "example": "A and B are concurrent although A precedes B in the log; C is co-caused by both"
+  },
+  "C011_contact_history": {
+    "explicit_contact_edges": [
+      [
+        "beta",
+        "alpha"
+      ]
+    ],
+    "hub_degree": {
+      "beta": 1,
+      "alpha": 1
+    },
+    "inferred_candidates_kept_separate": [
+      [
+        "C",
+        "D"
+      ],
+      [
+        "E",
+        "F"
+      ]
+    ],
+    "inferred_promoted_to_edges": false
+  },
+  "C012_path_dependence": {
+    "snapshot_route_spend_refund": {
+      "grant_live": true,
+      "balance": 0
+    },
+    "snapshot_route_idle": {
+      "grant_live": true,
+      "balance": 0
+    },
+    "snapshots_identical": true,
+    "next_verdict_spend_refund": "refuse (grant exhausted)",
+    "next_verdict_idle": "accept",
+    "route_changes_admissibility": true
+  },
+  "C017_differentiation": {
+    "counts": {
+      "alpha": {
+        "births": 1,
+        "acts": 5,
+        "refusals": 1,
+        "shared_cites": 0
+      },
+      "beta": {
+        "births": 1,
+        "acts": 2,
+        "refusals": 0,
+        "shared_cites": 0
+      },
+      "gamma": {
+        "births": 1,
+        "acts": 1,
+        "refusals": 0,
+        "shared_cites": 0
+      }
+    },
+    "zero_shared_board_defined": true,
+    "interpolation": "none; counts are per log position"
+  },
+  "C030_unfolding_folding": {
+    "unfolded_keys": [
+      "acts",
+      "causal_edges",
+      "contacts"
+    ],
+    "folded_keys": [
+      "boards",
+      "counts",
+      "live_grants"
+    ],
+    "new_distinction_beyond_C007_C011_and_ordinary_fold": []
+  }
+}
+ALL PROBE ASSERTIONS PASS
