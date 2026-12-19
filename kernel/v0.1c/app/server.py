@@ -19,6 +19,8 @@ import seed  # noqa: E402
 import labels as seed_labels  # noqa: E402
 import table_view  # noqa: E402
 import catalog  # noqa: E402
+import gen2_adapter  # noqa: E402
+import writer_boundary  # noqa: E402
 
 
 class App:
@@ -28,6 +30,17 @@ class App:
             raise ValueError("workspace must be a directory")
         self.token = secrets.token_urlsafe(32)
         self.lock = threading.Lock()
+        # Writer boundary: one serialized lane per board, law-blind,
+        # judged by gen-spec-2. Storage under workspace/.writer,
+        # created lazily on first Writer use.
+        self._writer = None
+
+    @property
+    def writer(self):
+        if self._writer is None:
+            self._writer = writer_boundary.Writer(
+                self.workspace / ".writer", gen2_adapter.judge)
+        return self._writer
         self.port = None
 
     def child(self, name):
@@ -142,7 +155,8 @@ def handler(app):
                 return self.send_data(200, page.encode(), "text/html; charset=utf-8")
             if path == "/api/start":
                 with app.lock:
-                    return self.send_data(200, {"logs": app.logs(), "workspace": str(app.workspace),
+                    return self.send_data(200, {"law": gen2_adapter.LAW,
+                        "logs": app.logs(), "workspace": str(app.workspace),
                         "pending": [name for name in app.logs() if (app.child(name) / ".stream-anchor-pending.json").exists()],
                         "trace": seed.TRACE, "stipulations": seed.STIPULATIONS,
                         "seed_axes": seed.AXES, "seed_positions": seed.POSITIONS,
@@ -164,6 +178,62 @@ def handler(app):
                     raise ValueError("request must be an object")
                 path = urlsplit(self.path).path
                 with app.lock:
+                    if path in ("/api/writer/preview", "/api/writer/confirm",
+                                "/api/writer/submit", "/api/writer/receipt",
+                                "/api/writer/rows"):
+                        try:
+                            if path.endswith("/preview"):
+                                return self.send_data(200, app.writer.preview(body["envelope"]))
+                            if path.endswith("/confirm"):
+                                return self.send_data(200, app.writer.confirm(
+                                    body["envelope"], body["review_id"]))
+                            if path.endswith("/submit"):
+                                return self.send_data(200, app.writer.submit(body["envelope"]))
+                            if path.endswith("/receipt"):
+                                return self.send_data(200, {"receipt": app.writer.receipt(
+                                    body["board"], body["request_key"])})
+                            board = app.writer.board(body["board"])
+                            acts = [r["envelope"]["act"] | {
+                                "actor": r["envelope"]["principal"],
+                                "board": r["envelope"]["board"]}
+                                for r in board.acts()]
+                            return self.send_data(200, {"law": gen2_adapter.LAW,
+                                "rows": gen2_adapter.row_model(acts)})
+                        except writer_boundary.EnvelopeError as exc:
+                            return self.send_data(400, {"error": str(exc),
+                                "census": True})
+                    if path == "/api/gen2/log":
+                        log = app.child(body.get("name"))
+                        if body.get("name") not in app.logs():
+                            raise ValueError("open an available local log first")
+                        _, _, _, verdicts, _ = stream.decoded_log(log)
+                        import view as reader_view
+                        records = reader_view.View(
+                            (log / "log.stream").read_bytes(), {}).records(verdicts, {})
+                        rows = gen2_adapter.rejudge_view(records, board=body["name"])
+                        return self.send_data(200, {"law": gen2_adapter.LAW,
+                            "rows": rows,
+                            "note": "open log rejudged under gen-spec-2; "
+                                    "mapping lossy by declaration, legacy "
+                                    "verdict shown beside gen-spec-2 verdict"})
+                    if path == "/api/gen2/demo":
+                        return self.send_data(200, {"law": gen2_adapter.LAW,
+                            "rows": gen2_adapter.row_model(gen2_adapter.demo_acts()),
+                            "note": "demonstration acts judged live; nothing stored"})
+                    if path in ("/api/gen2/judge", "/api/gen2/rows", "/api/gen2/state"):
+                        acts = body.get("acts", [])
+                        if not isinstance(acts, list) or len(acts) > 1000:
+                            raise ValueError("acts must be a list of at most 1000")
+                        if path.endswith("/judge"):
+                            v = gen2_adapter.judge(body.get("act", {}), acts)
+                            return self.send_data(200, {"law": gen2_adapter.LAW,
+                                "accepted": v.accepted, "code": v.code,
+                                "reason": v.reason, "effects": list(v.effects),
+                                "noop": v.noop})
+                        if path.endswith("/rows"):
+                            return self.send_data(200, {"law": gen2_adapter.LAW,
+                                "rows": gen2_adapter.row_model(acts)})
+                        return self.send_data(200, gen2_adapter.derived_state(acts))
                     if path == "/api/command":
                         return self.send_data(200, run_reader_command(app, body))
                     if path == "/api/inspect":
