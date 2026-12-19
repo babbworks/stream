@@ -1,0 +1,3 @@
+{"fixture":"TR-serial-scale-001","adapter":"AD-001","standing":"synthetic","board_setup":"job board JOB-EX open; lot LOT-EX admitted; operator holds weigh grant","expect":[{"act":"weigh lot","verdict":"accept"},{"act":"weigh lot","verdict":"refuse","reason":"unstable reading, no stable flag"}]}
+{"t_ms":0,"port":"ttyS1 scale","bytes":"ST,+0012.450kg\r\n","note":"stable reading"}
+{"t_ms":4200,"port":"ttyS1 scale","bytes":"US,+0012.448kg\r\n","note":"unstable reading, must refuse"}
