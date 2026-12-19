@@ -432,7 +432,7 @@ class IncrementalDigestSnapshot(unittest.TestCase):
         self.assertEqual(k.history_digest(), before)  # refusal appends nothing
         seal = Act("seal", "root", "plant")
         self.assertTrue(k.apply(seal).accepted)
-        self.assertEqual(seal.data["seal_digest"], before)
+        self.assertEqual(k.derived_record(seal)["seal_digest"], before)
 
     def test_snapshot_tail_equals_full_replay(self):
         acts = [Act("genesis", "root", "plant", data=opening())]

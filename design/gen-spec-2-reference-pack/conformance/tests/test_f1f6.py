@@ -435,9 +435,9 @@ class F6AuthorityScope(unittest.TestCase):
     def test_revoke_granter_or_root_only(self):
         k = genesis()
         assert grant(k, "lead", {"revoke", "grant"}).accepted
-        lead_gid = k.history[-1].data["grant_created"]
+        lead_gid = k.derived_record(k.history[-1])["grant_created"]
         assert grant(k, "other", {"post"}).accepted
-        other_gid = k.history[-1].data["grant_created"]
+        other_gid = k.derived_record(k.history[-1])["grant_created"]
         owner_gid = list(k.grants)[0]
         # attack: revoke-action holder, neither granter nor root
         v = k.apply(Act("revoke", "lead", "plant",
@@ -460,7 +460,7 @@ class F6AuthorityScope(unittest.TestCase):
             "holder": "delegatee", "actions": {"revoke"},
             "placement": OPEN, "scope": scope(uses=5)}))
         self.assertTrue(v.accepted, v)
-        del_gid = k.history[-1].data["grant_created"]
+        del_gid = k.derived_record(k.history[-1])["grant_created"]
         self.assertTrue(k.apply(Act("revoke", "lead", "plant",
                                     data={"target_grant": del_gid})).accepted)
         # legal: root revokes a grant minted by lead (root standing)
@@ -468,7 +468,7 @@ class F6AuthorityScope(unittest.TestCase):
             "holder": "delegatee2", "actions": {"revoke"},
             "placement": OPEN, "scope": scope(uses=5), "n": 1}))
         self.assertTrue(v.accepted, v)
-        del2_gid = k.history[-1].data["grant_created"]
+        del2_gid = k.derived_record(k.history[-1])["grant_created"]
         self.assertTrue(k.apply(Act("revoke", "root", "plant",
                                     data={"target_grant": del2_gid})).accepted)
         self.assertFalse(k.grants[lead_gid].revoked)
@@ -478,7 +478,7 @@ class F6AuthorityScope(unittest.TestCase):
         v = k.apply(Act("auto_accept", "bob", "plant", data={
             "member": "bob", "scope": scope(counterparty="bob", uses=5)}))
         self.assertTrue(v.accepted, v)
-        gid = k.history[-1].data["grant_created"]
+        gid = k.derived_record(k.history[-1])["grant_created"]
         # bob holds no revoke grant; consent is revocable by its maker
         self.assertTrue(k.apply(Act("revoke", "bob", "plant",
                                     data={"target_grant": gid})).accepted)
