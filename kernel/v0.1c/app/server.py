@@ -178,6 +178,19 @@ def handler(app):
                     raise ValueError("request must be an object")
                 path = urlsplit(self.path).path
                 with app.lock:
+                    if path == "/api/writer/demo-seed":
+                        receipts = [app.writer.submit(e) for e in
+                                    gen2_adapter.grant_demo_envelopes(
+                                        body.get("board", "babb-work"))]
+                        board = app.writer.board(body.get("board", "babb-work"))
+                        acts = [r["envelope"]["act"] | {
+                            "actor": r["envelope"]["principal"],
+                            "board": r["envelope"]["board"]}
+                            for r in board.acts()]
+                        return self.send_data(200, {"law": gen2_adapter.LAW,
+                            "receipts": receipts,
+                            "rows": gen2_adapter.row_model(acts),
+                            "state": gen2_adapter.derived_state(acts)})
                     if path in ("/api/writer/preview", "/api/writer/confirm",
                                 "/api/writer/submit", "/api/writer/receipt",
                                 "/api/writer/rows"):

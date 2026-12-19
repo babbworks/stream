@@ -81,11 +81,17 @@ function renderCompose(node){
   <label>m <input id="cmp-m"></label>
   <label>src <input id="cmp-src" value="note"></label>
   <label>grant <input id="cmp-grant"></label>
-  <button id="cmp-preview" class="action">Preview</button>
+  <button id="cmp-seed" class="action">Seed grant demo</button><button id="cmp-preview" class="action">Preview</button>
   <button id="cmp-confirm" class="action" disabled>Confirm</button>
   <span id="cmp-result" class="hint"></span>`;
   node.append(box);
   const result=box.querySelector('#cmp-result'),confirm=box.querySelector('#cmp-confirm');
+  box.querySelector('#cmp-seed').onclick=async()=>{
+    try{const d=await api('/api/writer/demo-seed',{board:document.getElementById('cmp-board').value.trim()||'babb-work'});
+      result.textContent='demo receipts: '+d.receipts.map(r=>r.status).join(', ')+' · books '+JSON.stringify(Object.values(d.state.boards)[0].books);
+      result.className='hint';
+    }catch(e){result.textContent=e.message;result.className='error'}
+  };
   box.querySelector('#cmp-preview').onclick=async()=>{
     composeState.envelope=composeEnvelope();
     try{const pv=await api('/api/writer/preview',{envelope:composeState.envelope});
