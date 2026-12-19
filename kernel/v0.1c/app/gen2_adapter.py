@@ -61,6 +61,16 @@ def act_from_dict(d: dict) -> K.Act:
     data = d.get("data") or {}
     if isinstance(data, dict) and set(data) <= {"kernel", "bridge", "provenance"}:
         data = dict(data.get("kernel") or {})
+    if isinstance(data, dict) and isinstance(data.get("scope"), dict):
+        data = dict(data)
+        sc = data["scope"]
+        data["scope"] = K.Scope(*[K.OPEN if sc.get(k) == "OPEN" else sc.get(k)
+                                  for k in ("counterparty", "kind", "boundary",
+                                            "uses", "expiry")])
+        if isinstance(data.get("actions"), list):
+            data["actions"] = set(data["actions"])
+        if data.get("placement") == "OPEN":
+            data["placement"] = K.OPEN
     if d.get("kind") == "genesis" and isinstance(data, dict):
         data = dict(data)
         if data.get("horizon_deadline") == "OPEN":
@@ -260,3 +270,46 @@ def rejudge_view(records, board="plant", owner="root"):
         row["legacy_verdict"] = leg["verdict"]
         row["diverges"] = bool(leg["verdict"] == "accepted") != row["accepted"]
     return rows
+
+
+def grant_demo_envelopes(board="babb-work"):
+    """Grant-carrying demo sequence as Writer envelopes: genesis (unit
+    declared), admit ada, grant post+issue, post 24 kg, post 30 kg.
+    Books fold to +54 / -54. Idempotent request keys: reseeding returns
+    the same receipts."""
+    def env(key, act, principal="root"):
+        return {"request_key": key, "board": board, "principal": principal,
+                "recorder": principal, "operator_stance": "operator",
+                "scope_pin": {"board": board, "service": "reader-compose"},
+                "bridge": {"id": "bridge/reader-compose/1"},
+                "facets": {"topic": "steel", "sensitivity": "internal"},
+                "act": act}
+    def act(kind, kernel, **kw):
+        return {"kind": kind,
+                "c": {"genesis": 0, "admit": 8, "grant": 12, "post": 14}[kind], "data": {"kernel": kernel, "bridge": {},
+                                       "provenance": {"source": "grant-demo"}},
+                **kw}
+    genesis = act("genesis", {
+        "horizon": "standing-review", "reason_relation": "serves",
+        "purpose": "work", "pace": "daily", "suspension_mode": "holding",
+        "owner": "root", "horizon_deadline": "OPEN",
+        "units": {"steel-bar-4140": "kg"},
+        "owner_grant": {"actions": ["OPEN"], "placement": "OPEN",
+                        "scope": {"counterparty": "OPEN", "kind": "OPEN",
+                                  "boundary": board, "uses": "OPEN",
+                                  "expiry": "OPEN"}}})
+    admit = act("admit", {"member": "ada", "member_consent": True})
+    grant = act("grant", {"holder": "ada", "actions": ["post", "issue"],
+                          "placement": "OPEN",
+                          "scope": {"counterparty": "OPEN", "kind": "OPEN",
+                                    "boundary": board, "uses": 10,
+                                    "expiry": "OPEN"}},
+                roles={"for": "ada"})
+    def post(qty):
+        return act("post", {"from_boundary": "outside:steel",
+                            "to_boundary": board, "kind": "steel-bar-4140",
+                            "quantity": qty, "unit": "kg"})
+    return [env("demo-genesis", genesis), env("demo-admit-ada", admit),
+            env("demo-grant-ada", grant),
+            env("demo-post-24", post(24), "ada"),
+            env("demo-post-30", post(30), "ada")]

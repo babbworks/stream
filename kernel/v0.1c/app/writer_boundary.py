@@ -51,7 +51,7 @@ ENVELOPE_FIELDS = {"request_key", "board", "principal", "recorder",
                    "operator_stance", "scope_pin", "bridge", "act",
                    "facets", "material"}
 ACT_FIELDS = {"c", "verb", "kind", "phase", "stratum", "s", "o", "k", "m",
-              "for", "src", "grant", "cites", "data"}
+              "for", "src", "grant", "cites", "data", "roles"}
 
 
 class EnvelopeError(ValueError):
@@ -237,7 +237,9 @@ class Writer:
     def preview(self, env: dict) -> dict:
         validate_envelope(env)
         board = self.board(env["board"])
-        verdict = self.judge({**env["act"], "actor": env["principal"], "board": env["board"]}, [r["envelope"]["act"]
+        verdict = self.judge({**env["act"], "actor": env["principal"], "board": env["board"]}, [{**r["envelope"]["act"],
+                                           "actor": r["envelope"]["principal"],
+                                           "board": r["envelope"]["board"]}
                                           for r in board.acts()])
         review_id = tagged_digest(canonical(
             {"base": board.base_digest(), "envelope": env}))
@@ -269,7 +271,9 @@ class Writer:
                 if not self.cas.has(ref["digest"]):
                     return self._refuse(board, env, None,
                                         "material digest not in CAS")
-            verdict = self.judge({**env["act"], "actor": env["principal"], "board": env["board"]}, [r["envelope"]["act"]
+            verdict = self.judge({**env["act"], "actor": env["principal"], "board": env["board"]}, [{**r["envelope"]["act"],
+                                               "actor": r["envelope"]["principal"],
+                                               "board": r["envelope"]["board"]}
                                               for r in board.acts()])
             if not verdict.accepted:
                 return self._refuse(board, env, verdict.code, verdict.reason)
