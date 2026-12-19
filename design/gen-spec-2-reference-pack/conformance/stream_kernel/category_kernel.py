@@ -200,7 +200,8 @@ class CategoryKernel(Kernel):
                      "derived from axes", f"claimed {d.get('category')!r} "
                      f"derived {category!r}")
         existing = self.kinds.get((act.board, d["name"]))
-        if existing is not None:
+        if existing is not None or d["name"] in (b.units or {}):
+            # opening-table declarations count (KIND-01 audit fix)
             return Verdict.refuse(
                 712, "category/kind-redefinition refuses: chart is "
                      "log-bound, redefine would orphan pair records",

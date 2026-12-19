@@ -87,6 +87,8 @@ def act_footprint2(act,ctx=None):
                 R.add(('pending',b,t))
                 if phase!='sample' and stratum=='enacted': W.add(('pending',b,t))
     record_only=(k=='act' and (phase=='sample' or stratum!='enacted'))
+    for _ref in [act.get('k'), d.get('kind')]:
+        if _ref and not (k=='define_kind' and _ref in (d.get('kind'),d.get('name'))): R.add(('kind',_ref))
     if k in ('genesis','initiate'):
         if k=='initiate': R.add(('board-state',b)); R.add(('profile',b))
         nb=d.get('board',b) if k=='initiate' else 'root'
@@ -182,7 +184,7 @@ class K:
         self.acts=[]; self._hist_cache=None; self.count=0; self.offers=set(); self.begun=set(); self.reserves={}
         self.consent={}  # (boundary,member)->scope dict
         self.seen=set()  # canonical accepted acts, duplicate identity clause2 F3
-        self.acts_by_cite={}; self.secondary_consumed=set()
+        self.acts_by_cite={}; self.secondary_consumed=set(); self.declared_kinds=set()  # (board,kind) KIND-01
     # helpers
     def ref(self,clause,detail,code=None): return (False,clause,code or CODE.get(clause,700+clause),detail)
     def ok(self,act):
@@ -309,6 +311,8 @@ class K:
             self.genesis=act; self.owner=data.get('owner',actor)
             self.boards['root']={'state':'open','horizon':data.get('horizon','standing-with-review'),'reason':data.get('reason','serves'),'parent':None,'expires_tick':data.get('expires_tick')}
             self.boundaries.add(self.owner); self.boundaries.add('root')
+            _u=data.get('units') or {}
+            for _kn in (_u.keys() if isinstance(_u,dict) else _u): self.declared_kinds.add(('root',_kn))
             for g in data.get('grants',[{'holder':self.owner,'actions':['*'],'scope':'explicit_open'}]):
                 self._add_grant(g,'root')
             if cite: self.cites[cite]=canon({k:v for k,v in act.items() if k!='idempotent_retry'})
@@ -381,6 +385,29 @@ class K:
             if rel=='to':
                 if not isinstance(_v(am),int) or _v(am)<1: return self.ref(7,'secondary to quantity>=1',601)
                 if isinstance(_v(tm),int) and _v(am)>_v(tm): return self.ref(7,'secondary to exceeds pending',601)
+        # KIND-01 (8.5a): undeclared kind reference refuses 712 clause
+        # 11 every phase/stratum, before record-only exit. define_kind
+        # exempt only for the kind it declares. Grant scope kinds and
+        # synthesized labels: owner question, preserved not checked.
+        if kind not in ('genesis','initiate'):
+            _refs=[]
+            if act.get('k'): _refs.append(act['k'])
+            if data.get('kind'): _refs.append(data['kind'])
+            for _leg in data.get('legs') or []:
+                if isinstance(_leg,dict) and _leg.get('kind'): _refs.append(_leg['kind'])
+            for _ref in _refs:
+                if kind=='define_kind' and _ref in (data.get('kind'),data.get('name')): continue
+                if isinstance(_ref,str) and (board,_ref) not in self.declared_kinds:
+                    return self.ref(11,'kind/undeclared unknown-kind: declare via opening units or define_kind (spec 8.5a)',712)
+            # facet binding
+            if act.get('k')=='facet-assertion' or data.get('kind')=='facet-assertion':
+                _subj=act.get('s'); _norm=_subj[7:] if isinstance(_subj,str) and _subj.startswith('sha256:') else _subj
+                _cites=set()
+                for _c in ([act.get('cite')] if act.get('cite') else [])+(act.get('cites') or []):
+                    _cites.add(_c[7:] if isinstance(_c,str) and _c.startswith('sha256:') else _c)
+                _hist={hashlib.sha256(canon(a).encode()).hexdigest() for a in self.acts}
+                if not isinstance(_subj,str) or (_norm not in _hist and _norm not in self.acts_by_cite) or _norm not in _cites:
+                    return self.ref(11,'facet/subject-citation binding: s must be recorded capture digest cited by this act',712)
         # 7 record-only exit: sample / non-enacted generic act passing 1-7
         if phase=='sample' or (kind=='act' and stratum!='enacted'):
             if cite: self.cites[cite]=ident
@@ -511,9 +538,9 @@ class K:
             for gg in self.grants:
                 if gg['holder']==data.get('holder'): gg['revoked']=True
         elif kind=='define_kind':
-            kd=data.get('kind')
-            if kd in self.kinds: return self.ref(6,'kind redefinition refuses')
-            self.kinds[kd]={'unit':data.get('unit','unit'),'axes':data.get('axes')}
+            kd=data.get('kind') or data.get('name')
+            if kd in self.kinds or (board,kd) in self.declared_kinds: return self.ref(11,'kind redefinition refuses (8.5a)',712)
+            self.kinds[kd]={'unit':data.get('unit','unit'),'axes':data.get('axes')}; self.declared_kinds.add((board,kd))
         elif kind=='admit': self.boundaries.add(data.get('member'))
         elif kind=='consent': self.consent[(data.get('boundary'),data.get('member'))]=data.get('scope','explicit_open')
         elif kind=='post':

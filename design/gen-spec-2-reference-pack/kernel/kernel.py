@@ -917,8 +917,27 @@ def act_footprint(act, ctx=None, derived_record=None):
             W.add(("member", b, ig.get("holder")))
         for igid in d.get("initial_grants_created", []) or []:
             W.add(("grant", igid))
+        units = d.get("units") or {}
+        if isinstance(units, dict):
+            for _kn in units:
+                W.add(("kind", b, _kn))
     else:
         R |= {("board-state", b), ("profile", b)}
+    # KIND-01 audit fix: any explicit kind reference reads the
+    # declaration resource, record-only included, so canonical
+    # order never puts a use before its define_kind/opening.
+    _refs = []
+    if roles.get("k"):
+        _refs.append(roles["k"])
+    if d.get("kind"):
+        _refs.append(d["kind"])
+    for _leg in d.get("legs") or []:
+        if isinstance(_leg, (list, tuple)) and _leg:
+            _refs.append(_leg[0])
+    for _ref in _refs:
+        if act.kind == "define_kind" and _ref == d.get("name"):
+            continue
+        R.add(("kind", b, _ref))
     if record_only:
         # Clause-7 exit: judged on form/coordinate/phase/citation and
         # board existence; effects nothing, consumes no use.
@@ -1605,7 +1624,7 @@ class Kernel:
         # reference refuses 712 every phase/stratum, before the
         # record-only exit. Declared = opening units + define_kind.
         if board is not None and act.kind not in (
-                "genesis", "initiate", "define_kind"):
+                "genesis", "initiate"):
             declared = set(board.units or {})
             for h in self.history:
                 if h.kind == "define_kind" and h.board == act.board:
@@ -1620,11 +1639,35 @@ class Kernel:
                     if isinstance(leg, (list, tuple)) and leg:
                         refs.append(leg[0])
             for ref in refs:
+                if act.kind == "define_kind" and isinstance(act.data, dict) \
+                        and ref == act.data.get("name"):
+                    continue  # exempt only the kind it declares (8.5a)
                 if isinstance(ref, str) and \
                         ref not in declared:
                     return Verdict.refuse(
                         712, "kind/undeclared unknown-kind: declare via opening "
                         "units or define_kind (spec 8.5a)", ref)
+        # Facet binding (audit fix): facet-assertion subject is the
+        # capture digest and cites that same digest; ghost subject
+        # or mismatched/absent citation refuses.
+        _is_facet = (isinstance(act.roles, dict)
+                     and act.roles.get("k") == "facet-assertion") or \
+            (isinstance(act.data, dict)
+             and act.data.get("kind") == "facet-assertion")
+        if _is_facet and board is not None:
+            _subj = act.roles.get("s") if isinstance(act.roles, dict) else None
+            _norm = _subj[7:] if isinstance(_subj, str) and \
+                _subj.startswith("sha256:") else _subj
+            _hist = {act_digest(h) for h in self.history}
+            _cites = {c[7:] if isinstance(c, str) and
+                      c.startswith("sha256:") else c
+                      for c in (act.cites or ())}
+            if not isinstance(_subj, str) or _norm not in _hist \
+                    or _norm not in _cites:
+                return Verdict.refuse(
+                    712, "facet/subject-citation binding: s must be a "
+                         "recorded capture digest cited by this act",
+                    str(_subj))
         # Clause-7 record-only exit (spec 1.6): sample / non-enacted
         # generic acts passing clauses 1-7 accept here; clauses 8-13
         # (bridge effect, board time/horizon, authority, books,
