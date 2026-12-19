@@ -2,8 +2,9 @@
 
 Genesis owner is Morgen; named agents Claude, Codex and Muse are
 admitted members with explicit board-pinned grants. Scope pin
-grants nothing; these GRANT acts are the authority basis. Capture
-and facet-assertion kinds are declared in the log. Idempotent:
+grants nothing; these GRANT acts are the authority basis. Capture,
+facet-assertion, dispatch, return, review and join kinds are
+declared in the genesis opening unit table. Idempotent:
 re-provisioning returns the same receipts, never a second genesis.
 Provisioning onto a board owned by someone else refuses.
 """
@@ -23,6 +24,8 @@ OWNER = "morgen"
 AGENTS = ("claude", "codex", "muse")
 BRIDGE_ID = "bridge/board-provision/1"
 GRANT_ACTIONS = ["note", "journal", "declare", "post", "issue"]
+DECLARED_KINDS = ("capture", "facet-assertion", "dispatch",
+                  "return", "review", "join")
 
 
 class ProvisionError(ValueError):
@@ -68,7 +71,8 @@ def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS):
         "horizon": "standing-review", "reason_relation": "serves",
         "purpose": "work", "pace": "daily",
         "suspension_mode": "holding", "owner": owner,
-        "horizon_deadline": "OPEN", "units": {},
+        "horizon_deadline": "OPEN",
+        "units": {k: "assertion" for k in DECLARED_KINDS},
         "owner_grant": {"actions": ["OPEN"], "placement": "OPEN",
                         "scope": {"counterparty": "OPEN",
                                   "kind": "OPEN", "boundary": board,
@@ -90,7 +94,7 @@ def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS):
                             "boundary": board, "uses": "OPEN",
                             "expiry": "OPEN"}},
                  roles={"for": agent}))))
-    for kind in ("capture", "facet-assertion"):
+    for kind in DECLARED_KINDS:
         if kind not in qs._declared_kinds(writer, board):
             receipts.append(writer.submit(_env(
                 board, owner, f"provision-{board}-define-{kind}",
