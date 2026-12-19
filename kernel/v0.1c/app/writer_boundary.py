@@ -180,6 +180,27 @@ class BoardLog:
         self._append(self.log_path, {"position": position, **record})
         return position
 
+    def verify(self) -> dict:
+        """Recompute the canonical chain: seq order, prev linkage, and
+        sha256 over each record's canonical act bytes. Legacy records
+        without canonical bytes are counted, not silently passed."""
+        prev = "sha256:" + "0" * 64
+        legacy = 0
+        for i, rec in enumerate(self.acts(), 1):
+            if "canonical" not in rec:
+                legacy += 1
+                continue
+            if rec.get("position") != i:
+                return {"ok": False, "at": i, "why": "sequence gap"}
+            if rec.get("prev") != prev:
+                return {"ok": False, "at": i, "why": "prev linkage broken"}
+            digest = tagged_digest(rec["canonical"].encode())
+            if digest != rec.get("act_digest"):
+                return {"ok": False, "at": i, "why": "act digest mismatch"}
+            prev = digest
+        return {"ok": True, "acts": len(self.acts()), "legacy": legacy,
+                "head": prev}
+
     def append_refusal(self, record: dict) -> None:
         self._append(self.refusal_path, record)
 
@@ -202,9 +223,13 @@ class BoardLog:
 
 
 class Writer:
-    def __init__(self, workspace: pathlib.Path, judge, cas=None):
+    def __init__(self, workspace: pathlib.Path, judge, cas=None,
+                 canonicalize=None):
         self.workspace = workspace
         self.judge = judge
+        # canonicalize(act_dict) -> (bytes, tagged digest); the kernel's
+        # canonical form when wired. Without it, records stay legacy.
+        self.canonicalize = canonicalize
         self.cas = cas or CasStore(workspace / "cas")
         self._boards: dict[str, BoardLog] = {}
         # Fault-injection hook for tests: called after append, may raise
@@ -225,6 +250,7 @@ class Writer:
             index[env["request_key"]] = {
                 "status": "accepted", "request_key": env["request_key"],
                 "board": env["board"], "position": rec["position"],
+                "act_digest": rec.get("act_digest"),
                 "envelope_digest": tagged_digest(canonical(env))}
         for rec in board.refusals():
             index.setdefault(rec["request_key"], rec)
@@ -277,8 +303,19 @@ class Writer:
                                               for r in board.acts()])
             if not verdict.accepted:
                 return self._refuse(board, env, verdict.code, verdict.reason)
+            record = {"envelope": env}
+            if self.canonicalize is not None:
+                data, digest = self.canonicalize(
+                    {**env["act"], "actor": env["principal"],
+                     "board": env["board"]})
+                acts = board.acts()
+                record.update({
+                    "prev": acts[-1].get("act_digest") if acts else
+                            "sha256:" + "0" * 64,
+                    "act_digest": digest,
+                    "canonical": data.decode()})
             try:
-                position = board.append_act({"envelope": env})
+                position = board.append_act(record)
                 if self.after_append_hook:
                     self.after_append_hook()
             except Exception:
@@ -292,6 +329,7 @@ class Writer:
                 return receipt
             return {"status": "accepted", "request_key": env["request_key"],
                     "board": env["board"], "position": position,
+                    "act_digest": record.get("act_digest"),
                     "envelope_digest": tagged_digest(canonical(env))}
 
     def _refuse(self, board, env, code, reason) -> dict:
