@@ -61,6 +61,18 @@ ACT_FIELDS = {"c", "verb", "kind", "phase", "stratum", "s", "o", "k", "m",
               "for", "src", "grant", "cites", "data", "roles"}
 
 
+def validate_board_name(name) -> str:
+    """Board names are single path components under the workspace.
+    Traversal, separators, empty, dot-names and control characters
+    refuse at census, before any directory is created."""
+    if not isinstance(name, str) or not name or name in (".", ".."):
+        raise EnvelopeError(f"invalid board name: {name!r}")
+    if any(c in name for c in "/\\") or any(ord(c) < 32 or ord(c) == 127
+                                            for c in name):
+        raise EnvelopeError(f"invalid board name: {name!r}")
+    return name
+
+
 class EnvelopeError(ValueError):
     pass
 
@@ -97,6 +109,7 @@ def validate_envelope(env: dict, trusted_identity_keys: dict | None = None,
     for req in ("request_key", "board", "principal", "recorder", "act"):
         if not env.get(req):
             raise EnvelopeError(f"missing {req}")
+    validate_board_name(env["board"])
     # Scope pin grants nothing by itself; it only names intended scope.
     pin = env.get("scope_pin") or {}
     if pin and pin.get("board") not in (None, env["board"]):
@@ -307,6 +320,7 @@ class Writer:
         self.after_append_hook = None
 
     def board(self, name: str) -> BoardLog:
+        validate_board_name(name)
         if name not in self._boards:
             self._boards[name] = BoardLog(self.workspace / name)
         return self._boards[name]

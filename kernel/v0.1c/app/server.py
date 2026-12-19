@@ -196,12 +196,40 @@ def handler(app):
                     raise ValueError("request must be an object")
                 path = urlsplit(self.path).path
                 with app.lock:
+                    if path in ("/api/writer/cas/put",
+                                "/api/writer/cas/read"):
+                        # Same allowed()/token gate as every writer
+                        # route (do_POST header). Digest knowledge
+                        # grants no access beyond this gate.
+                        if path.endswith("/put"):
+                            text = body.get("text")
+                            if not isinstance(text, str):
+                                raise ValueError("text must be a string")
+                            data = text.encode("utf-8")
+                            digest = app.writer.cas.put(data)
+                            return self.send_data(200, {
+                                "digest": digest, "bytes": len(data),
+                                "state": "present-verified"})
+                        digest = body.get("digest", "")
+                        state = app.writer.cas.status(digest)
+                        if state != "present-verified":
+                            return self.send_data(200, {
+                                "digest": digest, "state": state,
+                                "text": None})
+                        data = app.writer.cas.get(digest)
+                        return self.send_data(200, {
+                            "digest": digest, "state": state,
+                            "bytes": len(data),
+                            "text": data.decode("utf-8")})
                     if path == "/api/writer/provision":
                         try:
                             return self.send_data(200, provision_service.provision(
                                 app.writer,
                                 board=body.get("board", "babb-work"),
                                 owner=body.get("owner", "morgen")))
+                        except writer_boundary.EnvelopeError as exc:
+                            return self.send_data(400, {"error": str(exc),
+                                "census": True})
                         except provision_service.ProvisionError as exc:
                             return self.send_data(409, {"error": str(exc)})
                     if path in ("/api/registry/list",
