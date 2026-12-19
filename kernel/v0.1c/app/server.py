@@ -47,6 +47,42 @@ def resolve_app(name):
     return page
 
 
+VARIANT_NAME = re.compile(r"(\d{3})([a-z]?)-([0-9A-Za-z._-]+)")
+
+# Injected into every served page, so frozen variants stay byte-identical on disk
+# yet can still navigate. Colours fall back so it works on any variant's palette.
+VARIANT_MENU = """<style>#variant-menu{position:fixed;left:clamp(1rem,3.5vw,3rem);top:.9rem;z-index:30;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;color:var(--ink,#182d42)}#variant-menu summary{cursor:pointer;list-style:none;opacity:.7}#variant-menu summary::-webkit-details-marker{display:none}#variant-menu[open] summary,#variant-menu summary:hover,#variant-menu summary:focus-visible{opacity:1}#variant-menu summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}#variant-menu .vm-body{margin-top:.4rem;min-width:16rem;max-height:70vh;overflow:auto;padding:.4rem 0;background:var(--paper,var(--bg,#fafbf9));border:1px solid var(--rule,#b6c5ca)}#variant-menu a{display:block;padding:.25rem .9rem;color:inherit;text-decoration:none;white-space:nowrap}#variant-menu a:hover,#variant-menu a:focus-visible{background:var(--wash,#edf2f3);text-decoration:underline}#variant-menu a.sub{padding-left:1.9rem}#variant-menu a[aria-current=page]{font-weight:700}#variant-menu a[aria-current=page]::before{content:'\\25cf ';}#variant-menu .vm-note{padding:.2rem .9rem;opacity:.65}</style>
+<details id="variant-menu" data-current="__CURRENT__"><summary aria-label="Design variants" title="Design variants">variants</summary><div class="vm-body" role="navigation" aria-label="Design variants"><span class="vm-note">loading…</span></div></details>
+<script>(async()=>{const m=document.getElementById('variant-menu'),body=m.querySelector('.vm-body'),cur=m.dataset.current;try{const r=await fetch('/api/variants',{headers:{'X-Stream-Token':'__STREAM_TOKEN__'}}),d=await r.json();body.replaceChildren();const add=(href,text,title,sub)=>{const a=document.createElement('a');a.href=href;a.textContent=text;if(title)a.title=title;if(sub)a.className='sub';if((cur===''&&href==='/')||href==='/v/'+cur+'/')a.setAttribute('aria-current','page');body.append(a)};add('/','working copy','The file being edited now');for(const v of d.variants)add('/v/'+v.name+'/',(v.sub?v.sub+' ':v.number+' ')+v.slug,v.what,v.sub)}catch(e){body.textContent='variants unavailable: '+e.message}document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})})()</script>"""
+
+
+def list_variants():
+    """Frozen variants found on disk, with 'what changed' read from variants/INDEX.md."""
+    root = HERE / "variants"
+    notes = {}
+    try:
+        for line in (root / "INDEX.md").read_text(encoding="utf-8").splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 5 and re.fullmatch(r"\d{3}[a-z]?", cells[0]):
+                notes[f"{cells[0]}-{cells[1]}"] = cells[4]
+    except OSError:
+        pass
+    out = []
+    if root.is_dir():
+        for d in sorted(root.iterdir()):
+            m = VARIANT_NAME.fullmatch(d.name)
+            if m and (d / "index.html").is_file():
+                out.append({"name": d.name, "number": m[1], "sub": m[2], "slug": m[3], "what": notes.get(d.name, "")})
+    return out
+
+
+def render_page(path, token, current=""):
+    html = path.read_text(encoding="utf-8")
+    menu = VARIANT_MENU.replace("__CURRENT__", current)
+    html = html.replace("</body>", menu + "</body>", 1) if "</body>" in html else html + menu
+    return html.replace("__STREAM_TOKEN__", token)
+
+
 class App:
     page = None  # set by serve(); None serves the working index.html
 
@@ -189,8 +225,18 @@ def handler(app):
             if not self.allowed(path.startswith("/api/")):
                 return self.send_data(403, {"error": "forbidden"})
             if path == "/":
-                page = (app.page or HERE / "index.html").read_text(encoding="utf-8").replace("__STREAM_TOKEN__", app.token)
-                return self.send_data(200, page.encode(), "text/html; charset=utf-8")
+                return self.send_data(200, render_page(app.page or HERE / "index.html", app.token).encode(), "text/html; charset=utf-8")
+            if path.startswith("/v/"):
+                name = path[3:].rstrip("/")
+                try:
+                    page = resolve_app(name)
+                except ValueError:
+                    return self.send_data(404, {"error": "not found"})
+                if path == f"/v/{name}":  # keep relative URLs stable
+                    return self.send_data(404, {"error": "not found"})
+                return self.send_data(200, render_page(page, app.token, name).encode(), "text/html; charset=utf-8")
+            if path == "/api/variants":
+                return self.send_data(200, {"variants": list_variants()})
             if path == "/api/start":
                 with app.lock:
                     return self.send_data(200, {"law": gen2_adapter.LAW,
