@@ -19,6 +19,7 @@ import seed  # noqa: E402
 import labels as seed_labels  # noqa: E402
 import table_view  # noqa: E402
 import catalog  # noqa: E402
+import frame_bridge
 import gen2_adapter  # noqa: E402
 import writer_boundary  # noqa: E402
 
@@ -179,6 +180,13 @@ def handler(app):
                     raise ValueError("request must be an object")
                 path = urlsplit(self.path).path
                 with app.lock:
+                    if path == "/api/writer/export-assemble":
+                        board = app.writer.board(body.get("board", "babb-work"))
+                        journal = frame_bridge.reader_log_to_assemble_journal(
+                            board.acts())
+                        return self.send_data(200, {
+                            "format": frame_bridge.FORMAT,
+                            "acts_log": journal.decode()})
                     if path == "/api/writer/verify":
                         board = app.writer.board(body.get("board", "babb-work"))
                         return self.send_data(200, board.verify())
