@@ -47,47 +47,66 @@ class WriterVerdict:
 def _phase(v):
     if isinstance(v, K.Phase):
         return v
+    if isinstance(v, int):
+        return K.Phase(v)
     return K.Phase[str(v).upper()]
 
 
 def _stratum(v):
     if isinstance(v, K.Stratum):
         return v
+    if isinstance(v, int):
+        return K.Stratum(v)
     return K.Stratum[str(v).upper()]
+
+
+def _raise(obj):
+    """Inverse of kernel canonical lowering: {"$open": true} -> OPEN,
+    {"$absence": ...} -> Absence. Lets canonical act bytes re-enter
+    the kernel (Assemble journal import)."""
+    if isinstance(obj, dict):
+        if obj == {"$open": True}:
+            return K.OPEN
+        if set(obj) == {"$absence", "filler", "expires"}:
+            return K.Absence(obj["$absence"], obj["filler"], obj["expires"])
+        return {k: _raise(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_raise(v) for v in obj]
+    return obj
 
 
 def act_from_dict(d: dict) -> K.Act:
     """Envelope act dict -> kernel Act. data buckets: only the kernel
     bucket reaches the kernel; bridge/provenance stay in the envelope."""
-    data = d.get("data") or {}
+    data = _raise(d.get("data") or {})
     if isinstance(data, dict) and set(data) <= {"kernel", "bridge", "provenance"}:
         data = dict(data.get("kernel") or {})
     if isinstance(data, dict) and isinstance(data.get("scope"), dict):
         data = dict(data)
         sc = data["scope"]
-        data["scope"] = K.Scope(*[K.OPEN if sc.get(k) == "OPEN" else sc.get(k)
+        data["scope"] = K.Scope(*[K.OPEN if sc.get(k) in ("OPEN", K.OPEN) else sc.get(k)
                                   for k in ("counterparty", "kind", "boundary",
                                             "uses", "expiry")])
         if isinstance(data.get("actions"), list):
             data["actions"] = set(data["actions"])
-        if data.get("placement") == "OPEN":
+        if data.get("placement") in ("OPEN", K.OPEN):
             data["placement"] = K.OPEN
     if d.get("kind") == "genesis" and isinstance(data, dict):
         data = dict(data)
-        if data.get("horizon_deadline") == "OPEN":
+        if data.get("horizon_deadline") in ("OPEN", K.OPEN):
             data["horizon_deadline"] = K.OPEN
         og = data.get("owner_grant")
         if isinstance(og, dict):
             og = dict(og)
-            og["actions"] = {K.OPEN if a == "OPEN" else a
+            og["actions"] = {K.OPEN if a in ("OPEN", K.OPEN) else a
                              for a in og.get("actions", [])}
             sc = og.get("scope")
             if isinstance(sc, dict):
-                og["scope"] = K.Scope(*[K.OPEN if sc.get(k) == "OPEN"
+                og["scope"] = K.Scope(*[K.OPEN if sc.get(k) in ("OPEN", K.OPEN)
                                         else sc.get(k) for k in
                                         ("counterparty", "kind", "boundary",
                                          "uses", "expiry")])
-            if og.get("placement") == "OPEN":
+            if og.get("placement") in ("OPEN", K.OPEN):
                 og["placement"] = K.OPEN
             data["owner_grant"] = og
     return K.Act(
@@ -324,3 +343,32 @@ def canonical_act(act_dict: dict) -> tuple[bytes, str]:
     act = act_from_dict(act_dict)
     data = K.canonical_bytes(act.canonical())
     return data, "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def board_nature(log_acts: list, board_name: str) -> dict:
+    """Board nature/scope card, derived by replay: purpose, horizon,
+    pace and units declared at genesis; owner, members, grants and
+    books folded from the log. Disposable view, labelled derived."""
+    state = derived_state(log_acts)
+    genesis = {}
+    for raw in log_acts:
+        a = raw if isinstance(raw, K.Act) else act_from_dict(raw)
+        if a.kind == "genesis" and a.board == board_name:
+            genesis = a.data if isinstance(a.data, dict) else {}
+            break
+    board = state["boards"].get(board_name, {})
+    return {
+        "law": LAW, "derived": True, "board": board_name,
+        "purpose": genesis.get("purpose"),
+        "horizon": genesis.get("horizon"),
+        "reason_relation": genesis.get("reason_relation"),
+        "pace": genesis.get("pace"),
+        "suspension_mode": genesis.get("suspension_mode"),
+        "units": genesis.get("units", {}),
+        "owner": board.get("owner"), "state": board.get("state"),
+        "members": board.get("members", []),
+        "books": board.get("books", {}),
+        "grants": state["grants"],
+        "history_acts": state["history_acts"],
+        "history_digest": state["history_digest"],
+    }

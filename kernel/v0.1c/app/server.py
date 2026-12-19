@@ -180,6 +180,62 @@ def handler(app):
                     raise ValueError("request must be an object")
                 path = urlsplit(self.path).path
                 with app.lock:
+                    if path == "/api/writer/board-nature":
+                        board = app.writer.board(body.get("board", "babb-work"))
+                        acts = [{**r["envelope"]["act"],
+                                 "actor": r["envelope"].get("principal"),
+                                 "board": r["envelope"].get("board")}
+                                for r in board.acts()]
+                        # imported acts are canonical-shaped already
+                        acts = [a if "kind" in a else a for a in acts]
+                        return self.send_data(200, gen2_adapter.board_nature(
+                            acts, body.get("board", "babb-work")))
+                    if path == "/api/writer/import-assemble":
+                        import json as _json
+                        board_name = body.get("board", "babb-work")
+                        board = app.writer.board(board_name)
+                        try:
+                            records = frame_bridge.assemble_journal_to_reader_records(
+                                body["acts_log"].encode())
+                        except (ValueError, KeyError) as e:
+                            return self.send_data(400, {"error": str(e)})
+                        existing = board.acts()
+                        if existing:
+                            same = ([r.get("act_digest") for r in existing] ==
+                                    [r["act_digest"] for r in records])
+                            if not same:
+                                return self.send_data(409, {
+                                    "error": "board already has a different log; "
+                                             "import refused, nothing written"})
+                            return self.send_data(200, {
+                                "status": "already-imported",
+                                "verify": board.verify()})
+                        acts = []
+                        for rec in records:
+                            act = _json.loads(rec["canonical"])
+                            verdict = gen2_adapter.judge(act, acts)
+                            if not verdict.accepted:
+                                return self.send_data(422, {
+                                    "error": "kernel refuses imported act",
+                                    "position": rec["position"],
+                                    "code": verdict.code,
+                                    "reason": verdict.reason})
+                            acts.append(act)
+                        with board.lock():
+                            for rec, act in zip(records, acts):
+                                env = dict(rec["envelope"] or {})
+                                env.pop("act_canonical_digest", None)
+                                env["act"] = act
+                                board.append_act({
+                                    "prev": rec["prev"],
+                                    "act_digest": rec["act_digest"],
+                                    "canonical": rec["canonical"],
+                                    "envelope": env})
+                        return self.send_data(200, {
+                            "status": "imported", "acts": len(records),
+                            "verify": board.verify(),
+                            "rows": gen2_adapter.row_model(acts),
+                            "state": gen2_adapter.derived_state(acts)})
                     if path == "/api/writer/export-assemble":
                         board = app.writer.board(body.get("board", "babb-work"))
                         journal = frame_bridge.reader_log_to_assemble_journal(
