@@ -10,7 +10,7 @@ def genesis():
     k = Kernel()
     d = {"horizon": "standing-with-review", "reason_relation": "serves",
          "purpose": "p", "pace": "slow", "suspension_mode": "holding",
-         "owner": "root", "horizon_deadline": OPEN, "units": {"cash": "usd"},
+         "owner": "root", "horizon_deadline": OPEN, "units": {"cash": "usd", "steel": "kg"},
          "owner_grant": {"actions": {OPEN},
                          "scope": Scope(OPEN, OPEN, "plant", OPEN, OPEN),
                          "placement": OPEN}}
@@ -90,7 +90,7 @@ class BoundaryPin(unittest.TestCase):
         v = k2.apply({"kind": "genesis", "actor": "alice", "board": "root",
                       "data": {"owner": "alice", "horizon": "standing-with-review",
                                "reason": "serves", "purpose": "p", "pace": "slow",
-                               "suspension_mode": "holding",
+                               "suspension_mode": "holding", "units": {"cash": "usd"},
                                "grants": [{"holder": "alice", "actions": ["explicit_open"],
                                            "scope": "explicit_open",
                                            "granter": "alice"}]}})

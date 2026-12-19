@@ -210,6 +210,16 @@ antecedent digest, pair identity, and expected 600/601/602/603/
   clause-7 record-only exit; zero-declaration softness closed
   same day, fixtures declare kinds in genesis units).
 
+- Kind owner-decisions amendment 2026-12-19 (spec §8.5a,
+  declared break KIND-02): grant scope.kind/amount_kind must
+  name a declared kind or refuse 712 (opening grants included);
+  kernel built-ins grant/admit/category-pair/close/clock
+  auto-declared in genesis/initiate opening units; service
+  kinds opt-in by board template (plain/work/factory), never
+  default-populated. Stream not deployed: no deployed-log
+  migration owed; pre-amendment logs with prospective scope
+  kinds or redefined built-ins replay-refuse under new kernel.
+
 - Case-folding amendment 2026-12-19 (spec §2.4, §1.6 clause 2,
   §10.1, §10.1b, §10.4, §15, Appendix A; declared break
   CASE-01; decision d-131; FND-175; STMT-006): names fold

@@ -45,6 +45,22 @@ class ProvisionService(unittest.TestCase):
         with self.assertRaises(ps.ProvisionError):
             ps.provision(self.writer)
 
+    def test_templates_plain_work_factory(self):
+        plain = ps.provision(self.writer, board="plain-board",
+                             template="plain")
+        self.assertEqual(plain["status"], "accepted", plain)
+        self.assertEqual(plain["declared_kinds"], [])
+        self.assertNotIn("capture",
+                         qs._declared_kinds(self.writer, "plain-board"))
+        factory = ps.provision(self.writer, board="factory-board",
+                               template="factory")
+        self.assertEqual(factory["status"], "accepted", factory)
+        for kind in ("capture", "dispatch", "route", "publication"):
+            self.assertIn(kind, factory["declared_kinds"])
+        with self.assertRaises(ps.ProvisionError):
+            ps.provision(self.writer, board="x-board",
+                         template="everything")
+
 
 if __name__ == "__main__":
     unittest.main()

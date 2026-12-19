@@ -1068,6 +1068,26 @@ log-bound. Facet assertions (§10.1b derived records aside) ride
 this route: `facet-assertion` is an ordinary declared kind, and an
 assertion on an undeclared facet kind refuses 712 like any other.
 
+**Amendment 2026-12-19 (owner decisions, declared break KIND-02;
+Stream not deployed, no deployed-log migration owed).** Grant
+scope is a kind reference: `scope.kind` (and `amount_kind`)
+naming an undeclared kind refuses 712, in opening owner/initial
+grants and in later grant/delegate/auto-accept acts alike;
+prospective permission for a nonexistent kind is not admitted —
+declare the kind first, then grant. Kernel built-in kinds
+synthesized by bridge compilation — `grant` (revoke/amend),
+`admit` (auto-accept), `category-pair` (post_pair), `close`
+(closure offers/acceptance/carry-out/force), `clock` (anchor) —
+are auto-declared in every genesis/initiate opening unit table:
+declared kinds, visible in board units, redefinition refuses,
+no board-creation friction and no hidden exemption. Service
+kinds (capture, dispatch, publication, …) are not built-ins;
+they enter only by board template/profile opening table or
+`define_kind`, so simple boards carry no unused services.
+Census of remaining synthesized `k` sources, not kind
+references: grant/delegate `k` is the action vocabulary
+(set-valued), initiate `k` is the parent board identity.
+
 8.6 **The `m` shape per relation (Q57).** Each census row (§2.7)
 states the `m` shape for its relation, and the shape is checked at
 clause 4 (§1.6):
