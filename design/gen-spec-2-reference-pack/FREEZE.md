@@ -12,7 +12,7 @@ it is not a separate version. Landed: PR #144 merged main bd009cd (adoption);
 PR #145 merged main c0ea5e2 (secondary-reachable amendment);
 PR #146 merged main ddc0655 (support-docs consistency).
 
-Adopted spec as amended: `spec/gen-spec-2.md`, **1750 lines**,
+Adopted spec as amended: `spec/gen-spec-2.md`, **1770 lines**,
 SHA-256 `e1e5531a5dbb10b68623958faaa9998921537c0b9a1b2bb5879ccf2123758ef7` (1730 lines / 30bb829c… before Cards 1-12 amendment).
 Pre-amendment adopted spec: `spec/gen-spec-2-frozen-candidate.md`,
 1,340 lines, SHA-256
