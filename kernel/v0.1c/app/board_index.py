@@ -215,6 +215,10 @@ def discover(workspace: Path):
 
 # --- D1 awaiting-me (derived, owner-verified) and snapshot freshness -----------
 
+def _cited_list(act):
+    return ['sha256:' + str(c).removeprefix('sha256:') for c in act.get('cites') or []]
+
+
 def _cited(act):
     return {'sha256:' + str(c).removeprefix('sha256:') for c in act.get('cites') or []}
 
@@ -241,13 +245,23 @@ def awaiting_review(records, visible_digests):
     by_digest = {r.get('act_digest'): r for r in records}
     owner = _fold(viewer_auth.board_owner(records), 'principal')
     principal = lambda rec: _fold(rec['envelope'].get('principal'), 'principal')
-    dispatch_of = lambda rec: next((by_digest[d] for d in _cited(rec['envelope']['act'])
-                                    if d in by_digest and _kind(by_digest[d]) == 'dispatch'), None)
+    def dispatch_of(rec):
+        """The one dispatch a return cites; none when it cites zero or several (ambiguous)."""
+        found = [by_digest[c] for c in dict.fromkeys(_cited_list(rec['envelope']['act']))
+                 if c in by_digest and _kind(by_digest[c]) == 'dispatch']
+        return found[0] if len(found) == 1 else None
     latest = {}
     for rec in records:
-        if _kind(rec) == 'return':
-            d = dispatch_of(rec)
-            latest[d['act_digest'] if d else rec['act_digest']] = rec
+        if _kind(rec) != 'return':
+            continue
+        d = dispatch_of(rec)
+        key = rec['act_digest']
+        if d is not None:
+            info = ((d['envelope']['act'].get('data') or {}).get('bridge') or {}).get('dispatch') or {}
+            earlier = latest.get(d['act_digest'])
+            if earlier is None or principal(rec) in (_fold(info.get('assignee'), 'principal'), principal(earlier)):
+                key = d['act_digest']
+        latest[key] = rec
     authors = {r['act_digest']: principal(r) for r in latest.values()}
     decided = set()
     for rec in records:

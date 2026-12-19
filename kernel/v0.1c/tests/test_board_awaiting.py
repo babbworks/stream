@@ -140,3 +140,17 @@ class ReviewAuthority(unittest.TestCase):
         self_return = self.rec(6, 'return', 'morgen', [d['act_digest']])
         selfrev = self.rec(7, 'review', 'morgen', [self_return['act_digest']])
         self.assertEqual(len(board_index.awaiting_review([g, d, self_return, selfrev], vis)), 1)
+
+    def test_stranger_return_cannot_displace_assignee_return_and_multi_cite_is_ambiguous(self):
+        g = self.rec(1, 'genesis', 'morgen')
+        d = self.rec(2, 'dispatch', 'morgen'); d['envelope']['act']['data'] = {'bridge': {'dispatch': {'assignee': 'codex', 'slug': 's'}}}
+        real = self.rec(3, 'return', 'codex', [d['act_digest']])
+        fake = self.rec(4, 'return', 'ada', [d['act_digest']])
+        vis = {x['act_digest'] for x in (g, d, real, fake)}
+        owner = self.rec(5, 'review', 'morgen', [real['act_digest']])
+        got = board_index.awaiting_review([g, d, real, fake, owner], vis)
+        self.assertEqual([i['return_position'] for i in got], [4])
+        d2 = self.rec(6, 'dispatch', 'morgen')
+        multi = self.rec(7, 'return', 'codex', [d['act_digest'], d2['act_digest']])
+        got = board_index.awaiting_review([g, d, d2, multi], vis | {d2['act_digest'], multi['act_digest']})
+        self.assertEqual([i['return_position'] for i in got], [7])
