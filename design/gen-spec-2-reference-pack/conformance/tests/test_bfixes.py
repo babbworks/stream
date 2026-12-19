@@ -357,7 +357,7 @@ class ExtrasB5B6B8(unittest.TestCase):
                        data={"member": "newbie",
                              "scope": scope(counterparty="newbie",
                                             uses=5)})).accepted
-        ag = k.history[-1].data["grant_created"]
+        ag = k.derived_record(k.history[-1])["grant_created"]
         assert k.apply(Act("close_carry_out", "root", "plant",
                            data={"disposition": "settle"})).accepted
         self.assertFalse(k.grants[ag].live)

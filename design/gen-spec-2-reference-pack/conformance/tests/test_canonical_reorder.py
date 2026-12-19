@@ -114,7 +114,7 @@ class CanonicalReorder(unittest.TestCase):
             prefix = k.history_digest()
             seal = Act("seal", "root", "plant")
             v = k.apply(seal); assert v.accepted, v
-            self.assertEqual(seal.data["seal_digest"], prefix)
+            self.assertEqual(k.derived_record(seal)["seal_digest"], prefix)
             seals.append((prefix, k.history_digest()))
         # independent prefix order: same seal_digest, same final digest
         self.assertEqual(seals[0], seals[1])

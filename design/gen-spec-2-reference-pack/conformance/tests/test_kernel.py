@@ -210,7 +210,7 @@ class ScopeAbsence(unittest.TestCase):
         act = Act("admit", "root", "plant",
                   data={"member": "op", "counterparty": "op", "kind": "delivery"})
         self.assertTrue(k.apply(act).accepted)
-        self.assertTrue(act.data["admission_provenance"].startswith("auto:"))
+        self.assertTrue(k.derived_record(act)["admission_provenance"].startswith("auto:"))
 
 
 class Lifecycle(unittest.TestCase):

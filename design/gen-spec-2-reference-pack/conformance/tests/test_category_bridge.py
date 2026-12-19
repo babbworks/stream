@@ -54,7 +54,7 @@ def grant_post(k, holder, kind_scope, uses=OPEN, placement=OPEN):
         "scope": Scope("plant", kind_scope, "plant", uses, OPEN),
         "placement": placement}))
     assert v.accepted, v
-    return k.history[-1].data["grant_created"]
+    return k.derived_record(k.history[-1])["grant_created"]
 
 
 class BridgeCompilation(unittest.TestCase):
@@ -139,7 +139,7 @@ class PostPairInLog(unittest.TestCase):
         self.assertEqual(len(k.history), n + 1)
         logged = k.history[-1]
         self.assertEqual(logged.kind, "post_pair")
-        rec = logged.data["pair"]
+        rec = k.derived_record(logged)["pair"]
         self.assertEqual((rec["class"], rec["code"]),
                          ("exchange", "0100"))
         self.assertEqual(rec["categories"], ["asset", "income"])
@@ -161,36 +161,36 @@ class PostPairInLog(unittest.TestCase):
         self.assertTrue(v.accepted, v)
         self.assertEqual(len(k.history), n + 1)
         self.assertNotEqual(k.history_digest(), h)
-        self.assertEqual(k.history[-1].data["pair"]["code"], "0100")
+        self.assertEqual(k.derived_record(k.history[-1])["pair"]["code"], "0100")
 
     def test_closing_barter_compound_uncategorized_absent_records(self):
         k = genesis()
         k.post_pair("root", "plant", "plant", [("cash", 100), ("sales", -100)])
         k.post_pair("root", "plant", "plant", [("sales", 100), ("equity", -100)])
-        rec = k.history[-1].data["pair"]
+        rec = k.derived_record(k.history[-1])["pair"]
         self.assertEqual((rec["class"], rec["code"]), ("closing", None))
         k.post_pair("root", "plant", "plant", [("rent", 30), ("sales", -30)])
-        rec = k.history[-1].data["pair"]
+        rec = k.derived_record(k.history[-1])["pair"]
         self.assertEqual((rec["class"], rec["code"]),
                          ("barter-netting", "1110"))
         pairs_before = list(k.pairs)
         v = k.post_pair("root", "plant", "plant",
                         [("cash", 50), ("rent", 20), ("sales", -70)])
         self.assertTrue(v.accepted, v)
-        rec = k.history[-1].data["pair"]
+        rec = k.derived_record(k.history[-1])["pair"]
         self.assertEqual((rec["class"], rec["code"], rec["reason"]),
                          (None, None, "compound-no-pair-class"))
         self.assertEqual(k.pairs, pairs_before)  # no invented class
         v = k.post_pair("root", "plant", "plant",
                         [("samples", 5), ("samples", -5)])
         self.assertTrue(v.accepted, v)
-        self.assertEqual(k.history[-1].data["pair"]["reason"],
+        self.assertEqual(k.derived_record(k.history[-1])["pair"]["reason"],
                          "uncategorized")
         k2 = genesis(mode="absent")
         self.assertTrue(k2.post_pair(
             "root", "plant", "plant",
             [("cash", 1), ("sales", -1)]).accepted)
-        rec = k2.history[-1].data["pair"]
+        rec = k2.derived_record(k2.history[-1])["pair"]
         self.assertEqual((rec["class"], rec["reason"], rec["mode"]),
                          (None, "absent-mode", "absent"))
         self.assertEqual(k2.pairs, [])
@@ -219,7 +219,7 @@ class PostPairInLog(unittest.TestCase):
                         [("cash", 100), ("sales", -100)],
                         claimed_pair={"class": "exchange", "code": "0100"})
         self.assertTrue(v.accepted, v)
-        self.assertEqual(k.history[-1].data["pair"]["code"], "0100")
+        self.assertEqual(k.derived_record(k.history[-1])["pair"]["code"], "0100")
 
     def test_unbalanced_unknown_and_operating_refuse_no_commit(self):
         k = genesis()
@@ -318,13 +318,13 @@ class DefineKindInLog(unittest.TestCase):
         logged = [a for a in k.history if a.kind == "define_kind"]
         self.assertEqual(len(logged), 5)
         cash = [a for a in logged if a.data["name"] == "cash"][0]
-        self.assertEqual(cash.data["category"], "asset")
+        self.assertEqual(k.derived_record(cash)["category"], "asset")
         self.assertEqual(cash.data["axes"],
                          {"persistence": "stock", "sign": "debit",
                           "claim": "held", "operating": None})
         samples = [a for a in logged if a.data["name"] == "samples"][0]
         self.assertIsNone(samples.data["axes"])       # explicit null
-        self.assertIsNone(samples.data["category"])   # uncategorized
+        self.assertIsNone(k.derived_record(samples)["category"])   # uncategorized
 
     def test_define_kind_authority_illegal_and_redefinition(self):
         k = genesis()
@@ -364,9 +364,9 @@ class DigestAndReplay(unittest.TestCase):
         k = self.build()
         logged = copy.deepcopy(k.history[-2])  # exchange 0100
         tampered = copy.deepcopy(logged)
-        tampered.data["pair"] = dict(tampered.data["pair"], code="1000")
+        tampered.data["pair"] = dict(k.derived_record(logged)["pair"], code="1000")
         self.assertNotEqual(act_digest(logged), act_digest(tampered))
-        tampered.data["pair"] = dict(tampered.data["pair"],
+        tampered.data["pair"] = dict(k.derived_record(logged)["pair"],
                                      **{"class": "closing", "code": None})
         self.assertNotEqual(act_digest(logged), act_digest(tampered))
         # kernel-level: same legs, endpoint axes give code 1000
@@ -399,8 +399,8 @@ class DigestAndReplay(unittest.TestCase):
         self.assertEqual(r.pairs, k.pairs)
         self.assertEqual(r.boards["plant"].books, k.boards["plant"].books)
         self.assertEqual(set(r.kinds), set(k.kinds))
-        self.assertEqual(r.history[-1].data["pair"],
-                         k.history[-1].data["pair"])
+        self.assertEqual(r.derived_record(r.history[-1])["pair"],
+                         k.derived_record(k.history[-1])["pair"])
         # effect digest binds pair class/code, not only books/kinds
         self.assertEqual(
             k.effect_state()["$category"]["pairs"],
@@ -412,7 +412,7 @@ class DigestAndReplay(unittest.TestCase):
         acts = copy.deepcopy(k.history)
         for a in acts:
             if a.kind == "post_pair":
-                a.data["pair"] = dict(a.data["pair"], code="9999")
+                a.data["pair"] = dict(k.derived_record(a)["pair"], code="9999")
                 break
         r = CategoryKernel.replay(acts)
         self.assertFalse(r.verdicts[-2].accepted)
@@ -420,10 +420,14 @@ class DigestAndReplay(unittest.TestCase):
         self.assertNotEqual(r.history_digest(), k.history_digest())
 
     def test_replay_wrong_mode_refuses_not_diverges(self):
+        # Immutability amendment: pair/mode are derived, not in act
+        # identity; wrong-mode replay diverges in derived records,
+        # detected by derived comparison, not refusal.
         k = self.build(mode="enforced")
         r = CategoryKernel.replay(k.history, mode="absent")
-        self.assertTrue(any(not v.accepted and v.code == 712
-                            for v in r.verdicts))
+        self.assertNotEqual(
+            [r.derived_record(a).get("pair") for a in r.history],
+            [k.derived_record(a).get("pair") for a in k.history])
         r2 = CategoryKernel.replay(k.history, mode="enforced")
         self.assertEqual(r2.equivalence_key(), k.equivalence_key())
 

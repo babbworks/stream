@@ -821,14 +821,17 @@ _LIFECYCLE_WRITE = frozenset({"suspend", "resume", "close_accept",
                               "close_carry_out", "close_force", "sever"})
 
 
-def _canon_context(history):
+def _canon_context(history, derived=None):
     """Board deadlines + grant uses/expiry/parentage from the recorded
     opening/mint acts in `history` itself. Deterministic in the set
     of recorded acts; arrival order does not change the result
     (a gid/board is minted/opened by exactly one recorded act)."""
     boards, grants = {}, {}
+    derived = derived or {}
     for a in history:
-        d = a.data if isinstance(a.data, dict) else {}
+        d = dict(a.data) if isinstance(a.data, dict) else {}
+        rec = derived.get(act_digest(a), {})
+        d.update({k: v for k, v in rec.items() if k != "covering_grant"})
         if a.kind in ("genesis", "initiate"):
             boards[a.board] = d.get("horizon_deadline")
             og = d.get("owner_grant") or {}
@@ -850,7 +853,7 @@ def _canon_context(history):
                 sc = d.get("scope")
                 grants[gid] = {"uses": getattr(sc, "uses", None),
                                "expiry": getattr(sc, "expiry", None),
-                               "parent": a.grant_id}
+                               "parent": rec.get("covering_grant", a.grant_id)}
     return {"boards": boards, "grants": grants}
 
 
@@ -864,14 +867,17 @@ def _grant_chain(gid, ctx):
     return out
 
 
-def act_footprint(act, ctx=None):
+def act_footprint(act, ctx=None, derived_record=None):
     """(reads, writes) resource sets for a recorded act (spec 10.1a).
     `ctx` from _canon_context(history); without it, conservative."""
     if ctx is None:
         ctx = {"boards": {}, "grants": {}}
     R, W = set(), set()
     b = act.board
-    d = act.data if isinstance(act.data, dict) else {}
+    d = dict(act.data) if isinstance(act.data, dict) else {}
+    if derived_record:
+        d.update({k: v for k, v in derived_record.items()
+                  if k != "covering_grant"})
     roles = act.roles if isinstance(act.roles, dict) else {}
     try:
         dig = act_digest(act)
@@ -929,15 +935,17 @@ def act_footprint(act, ctx=None):
         deadline = ctx["boards"].get(auth_board, "unknown")
         if deadline == "unknown" or _is_int(deadline):
             R.add(("clock", auth_board))
-        if act.grant_id is not None:
-            for gid in _grant_chain(act.grant_id, ctx):
+        covering = (derived_record or {}).get("covering_grant",
+                                              act.grant_id)
+        if covering is not None:
+            for gid in _grant_chain(covering, ctx):
                 R.add(("grant", gid)); R.add(("grant-subtree", gid))
                 info = ctx["grants"].get(gid)
                 if info is None or _is_int(info.get("expiry")):
                     R.add(("clock", auth_board))
-            info = ctx["grants"].get(act.grant_id)
+            info = ctx["grants"].get(covering)
             if info is None or _is_int(info.get("uses")):
-                W.add(("uses", act.grant_id))
+                W.add(("uses", covering))
         else:
             # No recorded covering grant (e.g. self-consent revoke,
             # member-side auto-accept): authority search outcome is
@@ -1091,15 +1099,28 @@ def acts_conflict(a, b, ctx=None):
                                  act_footprint(b, ctx))
 
 
-def canonical_order(history):
+def _derived_for(history):
+    """Derived records recomputed by replaying submitted acts.
+    Pure: derivation is a view, never authority (immutability
+    amendment)."""
+    k = Kernel()
+    for a in history:
+        k.apply(copy.deepcopy(a))
+    return k.derived
+
+
+def canonical_order(history, derived=None):
     """Lexicographically smallest topological order of the dependency
     DAG (edges earlier->later for conflicting pairs), tie-break
     (act_digest, canonical_bytes). Pure function of the recorded
     history; independent permutations yield the same order."""
     import heapq
     acts = list(history)
-    ctx = _canon_context(acts)
-    fps = [act_footprint(a, ctx) for a in acts]
+    if derived is None:
+        derived = _derived_for(acts)
+    ctx = _canon_context(acts, derived)
+    fps = [act_footprint(a, ctx, derived.get(act_digest(a)))
+           for a in acts]
     n = len(acts)
     succ = [[] for _ in range(n)]
     indeg = [0] * n
@@ -1127,10 +1148,10 @@ def canonical_order(history):
 EMPTY_HISTORY_DIGEST = _sha(b"stream:canonical-history:v1:empty")
 
 
-def canonical_history_digest(history):
+def canonical_history_digest(history, derived=None):
     """History digest over canonical order (spec 10.1a, CANON-01)."""
     h = EMPTY_HISTORY_DIGEST
-    for a in canonical_order(history):
+    for a in canonical_order(history, derived):
         h = _sha(bytes.fromhex(h) + canonical_bytes(a.canonical()))
     return h
 
@@ -1189,6 +1210,7 @@ class Kernel:
         self.boards: dict[str, Board] = {}
         self.grants: dict[str, Grant] = {}
         self.history: list[Act] = []
+        self.derived = {}  # canonical digest -> derived record (immutability amendment)
         self.verdicts: list[Verdict] = []
         self._seen: set = set()
         self._gid = 0
@@ -1198,12 +1220,12 @@ class Kernel:
     # -- digests -------------------------------------------------------
     def history_digest(self):
         if self._history_digest is None:
-            self._history_digest = canonical_history_digest(self.history)
+            self._history_digest = canonical_history_digest(self.history, self.derived)
         return self._history_digest
 
     def recompute_history_digest(self):
         """From-scratch canonical-order digest, verification/snapshot."""
-        return canonical_history_digest(self.history)
+        return canonical_history_digest(self.history, self.derived)
 
     def effect_state(self):
         out = {}
@@ -1254,6 +1276,7 @@ class Kernel:
                 "history": copy.deepcopy(self.history),
                 "verdicts": list(self.verdicts),
                 "seen": set(self._seen), "gid": self._gid,
+                "derived": copy.deepcopy(getattr(self, "derived", {})),
                 "history_digest": self.history_digest()}
 
     @classmethod
@@ -1265,6 +1288,7 @@ class Kernel:
         k.verdicts = list(snap["verdicts"])
         k._seen = set(snap["seen"])
         k._gid = snap["gid"]
+        k.derived = copy.deepcopy(snap.get("derived", {}))
         k._history_digest = snap["history_digest"]
         if k.recompute_history_digest() != k._history_digest:
             raise ValueError("snapshot history digest does not verify")
@@ -1390,6 +1414,7 @@ class Kernel:
                                type(act).__name__)
             self.verdicts.append(v)
             return v
+        submitted_act = copy.deepcopy(act)
         try:
             v = self._apply(act)
         except Exception as e:  # last-resort totality net; form checks
@@ -1397,20 +1422,41 @@ class Kernel:
             v = Verdict.refuse(711, "form: malformed claimed move refuses",
                                f"{type(e).__name__}: {e}")
         self.verdicts.append(v)
+        mutated = copy.deepcopy(act)
+        # Caller act restored: judging never mutates the submitted act.
+        act.__dict__.clear()
+        act.__dict__.update(copy.deepcopy(submitted_act.__dict__))
         if v.accepted and not v.noop:
-            self.history.append(copy.deepcopy(act))  # log immutable vs caller
-            # Duplicate identity is the act AS SUBMITTED (B2): handler
-            # mutation (grant_id filled, grant_created/pair/seal data)
-            # must not make an identical retry look distinct. The
-            # final recorded form is also seen, so resubmitting the
-            # same object or the recorded form refuses 611 too.
+            # Immutability amendment (owner-adopted 2026-12-19):
+            # history holds the act AS SUBMITTED; handler derivation
+            # (grant_id filled, grant_created/pair/seal data) lives in
+            # a derived record keyed by canonical digest, never in
+            # the act. Canonical digest is the one identity.
+            digest = act_digest(submitted_act)
+            derived = {}
+            if mutated.grant_id != submitted_act.grant_id:
+                derived["covering_grant"] = mutated.grant_id
+            for key, value in (mutated.data or {}).items():
+                if key not in (submitted_act.data or {}) or \
+                        (submitted_act.data or {}).get(key) != value:
+                    derived[key] = copy.deepcopy(value)
+            if derived:
+                self.derived[digest] = derived
+            submitted_act._submitted_digest = digest
+            self.history.append(submitted_act)
             submitted = getattr(act, "_submitted_digest", None)
             if submitted is not None:
                 self._seen.add(submitted)
-            self._seen.add(act_digest(act))
+            self._seen.add(digest)
             self._history_digest = None  # canonical cache dirty
             self._effect_digest = None
         return v
+
+    def derived_record(self, act_or_digest):
+        """Derived record for an act/digest (immutability amendment)."""
+        digest = act_or_digest if isinstance(act_or_digest, str) \
+            else act_digest(act_or_digest)
+        return self.derived.get(digest, {})
 
     def apply_batch(self, acts, mode="all_or_nothing"):
         """Phase1 batches (KB01/KB02). all_or_nothing: simulate the
@@ -1480,19 +1526,16 @@ class Kernel:
                     return Verdict.refuse(600, "unknown verb", act.verb)
             else:
                 return Verdict.refuse(600, "verb form")
-        # Derived-record hook (category layer): insert the derived
-        # record (pair / category) into act.data BEFORE the canonical
-        # digest, so duplicate detection, history and the digest chain
-        # all bind it. The hook never refuses -- a record it cannot
-        # derive, or a claim that mismatches, is left for the handler
-        # to refuse at its proper precedence stage.
-        self._derive_record(act)
+        # Immutability amendment: canonical digest over submitted act
+        # BEFORE derivation. Derived records (pair/category) live in
+        # derived[digest], never in act identity. Hook never refuses.
         try:
             digest = act_digest(act)
         except Exception as e:
             return Verdict.refuse(711, "canonical form refuses",
                                   f"{type(e).__name__}: {e}")
         act._submitted_digest = digest
+        self._derive_record(act)
         # Clause 2: duplicate. Identical retry flagged idempotent is
         # a no-op (never double-produces, s7.2); unflagged exact
         # duplicate refuses 611. Which duplicates are which is the
@@ -2645,7 +2688,7 @@ class Kernel:
                         and opened["index"] < len(self.history):
                     b.pending.pop(act_digest(self.history[opened["index"]]), None)
         if coord_of(c).m == 1 and coord_of(c).d == 0 and act.phase in (Phase.INSTANT, Phase.BEGIN):
-            b.pending[act_digest(act)] = {"c": c, "actor": act.actor,
+            b.pending[getattr(act, "_submitted_digest", act_digest(act))] = {"c": c, "actor": act.actor,
                                           "roles": copy.deepcopy(act.roles)}
             if RELATIONS[coord_of(c).r] == "is":
                 b.assertions[(act.roles.get("s"), act.roles.get("k"))] = copy.deepcopy(act.roles.get("m"))
@@ -2727,7 +2770,7 @@ class Kernel:
             b.placements[res] = where
         b.intervals[key] = {"actor": act.actor, "index": len(self.history)}
         if coord_of(c).m == 1 and coord_of(c).d == 0:
-            b.pending[act_digest(act)] = {"c": c, "actor": act.actor,
+            b.pending[getattr(act, "_submitted_digest", act_digest(act))] = {"c": c, "actor": act.actor,
                                           "roles": copy.deepcopy(act.roles)}
         self._consume_grant(grant)
         return Verdict.ok("begin")
