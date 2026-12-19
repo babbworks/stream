@@ -118,6 +118,7 @@ def _fold(writer, board):
                 "topic": n.get("topic"),
                 "service": n.get("service", "logger"),
                 "sensitivity": n.get("sensitivity", "private"),
+                "captured_sensitivity": n.get("sensitivity", "private"),
                 "principal": env.get("principal"),
                 "recorder": env.get("recorder"),
                 "operator_stance": env.get("operator_stance"),
@@ -127,10 +128,13 @@ def _fold(writer, board):
                 "facets": {}}
         fa = kernel.get("facet_assertion")
         if isinstance(fa, dict):
-            assertions.append(fa)
+            assertions.append({**fa, "assertor": env.get("principal"), "at": rec.get("position"),
+                               "auth": (rec.get("identity_verification") or {}).get("status", "unverified-import" if env.get("identity") else "label-only")})
     for fa in assertions:
         note = notes.get(fa.get("target_digest"))
         if note is not None:
+            note.setdefault("facet_history", {}).setdefault(fa.get("facet"), []).append(
+                {"value": fa.get("value"), "assertor": fa.get("assertor"), "position": fa.get("at"), "authentication": fa.get("auth")})
             note["facets"][fa.get("facet")] = fa.get("value")
             if fa.get("facet") in ("topic", "service", "sensitivity"):
                 note[fa["facet"]] = fa.get("value")
