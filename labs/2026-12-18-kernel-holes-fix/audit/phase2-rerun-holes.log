@@ -1,0 +1,56 @@
+matrix 9720 matches 9720 verdict_mm 0 prec_div 0
+omission 278 matches 278 divergences 0
+probes 27 divergences 0
+interleavings exhaustive 32768 {} seeded {}
+secondary matrix 768 matches 768 div 0
+mutants killed 16 / 16
+{
+ "phase": "2 only; local; no push; no adoption claim",
+ "spec": "spec/versions/gen-spec-2.md",
+ "spec_lines": 1596,
+ "kernel": "labs/2026-12-18-kernel-holes-fix",
+ "kernel_hashes_unchanged": true,
+ "kernel_hashes": {
+  "stream_kernel/__init__.py": "3fd4598d73e52aee8f535121cbbc1540b83b52d5a8befde7e78cfaaeb7c128b1",
+  "stream_kernel/category.py": "0fb93024d1b31165f6ac08fd4b8d37346831d6b96fb0f706ee7675e5e062a023",
+  "stream_kernel/category_kernel.py": "797ccbae89ed95d0e4d3f8473578c4f8a0e694545ab2b7489c40a159c15d7642",
+  "stream_kernel/kernel.py": "7070598899c3cc7c4bd035b9752abfa3e2c60736d89cccfca0d682272ff7a565"
+ },
+ "matrix": {
+  "cells": 9720,
+  "accepted": 164,
+  "refused": 9556,
+  "raised": 0,
+  "verdict_code_matches": 9720,
+  "verdict_mismatches": 0,
+  "code_only_mismatches": 0,
+  "precedence_divergent_cells": 0
+ },
+ "omission": {
+  "cases": 278,
+  "matches": 278,
+  "divergences": 0,
+  "raised": 0
+ },
+ "probes": {
+  "probes": 27,
+  "divergences": 0
+ },
+ "interleavings": {
+  "exhaustive_sequences": 32768,
+  "exhaustive_steps": 163840,
+  "exhaustive_violations": {},
+  "seeded_sequences": 2000,
+  "seeded_violations": {}
+ },
+ "mutants": {
+  "killed": 16,
+  "total": 16
+ },
+ "secondary_matrix": {
+  "cells": 768,
+  "matches": 768,
+  "divergences": 0
+ },
+ "elapsed_s": 45.16
+}
