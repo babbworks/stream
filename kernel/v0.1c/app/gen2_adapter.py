@@ -478,10 +478,12 @@ FACET_KIND = "facet-assertion"
 def facet_assertion_act(board, actor, target_digest, facet, value):
     """Facet assertion act: NOTE citing a recorded act by digest,
     kind facet-assertion (must be declared on the board first).
-    Assertion is a later act; the target act never changes."""
+    Assertion is a later act; the target act never changes.
+    Subject s is the capture digest itself, cited by this act
+    (facet/subject-citation binding; s=actor refuses 712)."""
     return {"kind": "act", "c": 74, "phase": "instant",
             "stratum": "reported", "actor": actor, "board": board,
-            "s": actor, "o": board, "k": FACET_KIND,
+            "s": target_digest, "o": board, "k": FACET_KIND,
             "m": {"type": "text", "value": f"{facet}={value}"},
             "src": "facet-assertion", "cites": [target_digest.removeprefix("sha256:")],
             "data": {"kernel": {"facet_assertion": {
