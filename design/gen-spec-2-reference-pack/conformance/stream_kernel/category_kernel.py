@@ -27,7 +27,7 @@ wrong-mode replay refuse rather than silently diverge.
 """
 import copy
 
-from .kernel import Kernel, Act, Verdict, OPEN
+from .kernel import Kernel, Act, Verdict, OPEN, fold_name, _fold_ascii, _NameRefusal
 from .category import (Axes, Kind, Ledger, Persistence, Sign, Claim,
                        Refusal, category_of, pair_class, pair_code)
 
@@ -51,9 +51,9 @@ def axes_from_dict(d):
     if not isinstance(d, dict):
         raise Refusal("category/axes-form", f"{d!r} is not an object")
     try:
-        return Axes(Persistence(d["persistence"]),
-                    {"debit": Sign.DEBIT, "credit": Sign.CREDIT}[d["sign"]],
-                    Claim(d["claim"]), d["operating"])
+        return Axes(Persistence(_fold_ascii(d["persistence"])),
+                    {"debit": Sign.DEBIT, "credit": Sign.CREDIT}[_fold_ascii(d["sign"])],
+                    Claim(_fold_ascii(d["claim"])), d["operating"])
     except (KeyError, ValueError) as e:
         raise Refusal("category/axes-form", f"{d!r}: {e}")
 
@@ -61,6 +61,7 @@ def axes_from_dict(d):
 class CategoryKernel(Kernel):
     def __init__(self, mode="enforced"):
         super().__init__()
+        mode = _fold_ascii(mode)
         assert mode in ("enforced", "reported", "absent")
         self.mode = mode
         self.kinds = {}      # (board, kind) -> Kind
@@ -200,7 +201,8 @@ class CategoryKernel(Kernel):
                      "derived from axes", f"claimed {d.get('category')!r} "
                      f"derived {category!r}")
         existing = self.kinds.get((act.board, d["name"]))
-        if existing is not None:
+        if existing is not None or d["name"] in (b.units or {}):
+            # opening-table declarations count (KIND-01 audit fix)
             return Verdict.refuse(
                 712, "category/kind-redefinition refuses: chart is "
                      "log-bound, redefine would orphan pair records",
@@ -219,6 +221,10 @@ class CategoryKernel(Kernel):
         (named here, not hidden); pass actor= for anyone else. A board
         that does not exist yet refuses -- kinds are declared on a
         board, after its opening act is in the log."""
+        try:
+            board = fold_name(board)
+        except _NameRefusal as e:
+            return Verdict.refuse(711, "canonical form: name grammar", str(e))
         if board not in self.boards:
             return Verdict.refuse(706, "unknown board", board)
         act = Act("define_kind", actor or self.boards[board].owner, board,
@@ -303,6 +309,7 @@ class CategoryKernel(Kernel):
                               grant_id=grant_id, data=data))
 
     def seal_equation(self, board, boundary):
+        board, boundary = _fold_ascii(board), _fold_ascii(boundary)
         led = self._ledger_view(board)
         try:
             ok, uncat = led.seal(boundary)

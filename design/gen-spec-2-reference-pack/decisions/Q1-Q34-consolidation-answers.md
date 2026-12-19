@@ -14,7 +14,7 @@ Q12 Reader: derived/disposable/labelled, fold wins, compose algebra parked.
 Q13 Consent: mechanics kernel, numeric parameters profile-level declared in opening, fail-closed defaults.
 Q14 Variant: homomorphism to base preserving composition/conservation/refusal/incomparability; no map = fork refuses at contact; profile adds legality never removes base refusal silently.
 Q15 Time: anchors-only clock, scoped revocable anchor grant, unsupported marking, freshness profile-level fail-closed, wall-clock never truth.
-Q16 Naming: Verb Table v1 verbatim, case-insensitive fold at parse except units, coordinate identity, d-039 closed by spec.
+Q16 Naming: Verb Table v1 verbatim, case-insensitive fold at parse except units, coordinate identity. (Citation corrected 2026-12-19: this line formerly read "d-039 closed by spec" in error — d-039 is the 2026-12-08 v0.1c scope decision; the case-folding decision is d-131, mechanism cards 2026-12-19, spec §2.4 amendment, declared break CASE-01.)
 Q17 Causality: explicit citation, co-cause set, retry idempotency vs 611, rival no-supremum.
 Q18 Axes: stipulated, generator evidence, minimality unproved, deletion probe gated.
 Q19 Migration: declared-break register rule-level, migration loss report, unmodelled != agreement.

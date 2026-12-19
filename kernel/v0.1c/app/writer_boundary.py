@@ -51,6 +51,13 @@ Semantics (Assemble Priority 0, Codex 9f78a19; Cards 1-12):
   `sha256:<hex>` tagged digest references only (Card 1).
 - `data` three-way split enforced at bridge census: kernel / bridge /
   provenance buckets; undeclared fields refuse before judging (Card 3).
+- Names fold at census for identity (§2.4, CASE-01): board directory,
+  caller, request key, facets, pin and bridge id are the folded
+  forms; the stored envelope is never mutated, because a Bonjour
+  signature binds the exact submitted bytes. Seam: Bonjour signing
+  the folded form is the bonjour-repo follow; until then a signed
+  mixed-case envelope verifies as submitted and folds here for
+  identity/receipt, and its case twin is the same submission.
 """
 from __future__ import annotations
 
@@ -59,7 +66,6 @@ import hashlib
 import json
 import os
 import pathlib
-import re
 import tempfile
 import threading
 import time
@@ -67,24 +73,22 @@ from dataclasses import dataclass, field
 
 try:
     import bonjour_identity
+    import namefold
 except ImportError:  # package-style import in tests
     from . import bonjour_identity  # type: ignore
+    from . import namefold  # type: ignore
 
 DATA_BUCKETS = ("kernel", "bridge", "provenance")
-FACET_VOCAB = {  # Card 7: declared vocabularies, extend by declaration
-    "topic": None,        # open vocabulary, declared per board later
-    "service": None,
-    "sensitivity": {"public", "internal", "private"},
-}
+FACET_VOCAB = namefold.FACET_VOCAB  # Card 7, single source: namefold
 ENVELOPE_FIELDS = {"request_key", "board", "principal", "recorder",
                    "operator_stance", "scope_pin", "bridge", "act",
                    "facets", "material", "identity"}
 ACT_FIELDS = {"c", "verb", "kind", "phase", "stratum", "s", "o", "k", "m",
               "for", "src", "grant", "cites", "data", "roles"}
-# Client-proposed request key format (Card 2). Subkeys are proposed
-# keys with a ":facet:<name>" style suffix, so ':' is allowed inside;
-# namespacing under the caller is what makes the canonical key safe.
-REQUEST_KEY_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$")
+# Client-proposed request key format (Card 2 + §2.4): core/hex
+# segments joined by - or :, <=64 chars, folded before idempotency.
+# Subkeys are proposed keys with a ":facet:<name>" suffix;
+# namespacing under the folded caller makes the canonical key safe.
 # Bridge object in an envelope cites a bridge record by id only.
 # Indivisibility lives in the record, never in the submission (Card 4).
 BRIDGE_FIELDS = {"id"}
@@ -95,16 +99,29 @@ BRIDGE_DECLARATIONS = (pathlib.Path(__file__).resolve().parent
 def caller_of(env: dict) -> str:
     """Authenticated caller for request-key namespacing: the Bonjour
     operator named in the signed claim when present (verification at
-    census binds it to a trusted key), else the principal label."""
+    census binds it to a trusted key), else the principal label.
+    Folded (§2.4): case twins are one caller."""
     claim = env.get("identity") or {}
     if isinstance(claim, dict) and claim.get("operator"):
-        return str(claim["operator"])
-    return str(env.get("principal") or "")
+        raw = str(claim["operator"])
+    else:
+        raw = str(env.get("principal") or "")
+    return namefold.try_fold(lambda v: namefold.fold_name(v, "caller"), raw)
 
 
 def canonical_request_key(env: dict) -> str:
-    """Writer-namespaced canonical form of the client-proposed key."""
-    return f"{caller_of(env)}:{env['request_key']}"
+    """Writer-namespaced canonical form of the client-proposed key,
+    both parts folded: a case-variant retry is the same key."""
+    key = namefold.try_fold(namefold.fold_request_key,
+                            str(env["request_key"]))
+    return f"{caller_of(env)}:{key}"
+
+
+def envelope_identity_digest(env: dict) -> str:
+    """Digest of the folded envelope: the identity/receipt form.
+    Name case twins share it; act internals fold in the adapter
+    funnel and bind through the canonical act digest."""
+    return tagged_digest(canonical(namefold.fold_envelope(env)))
 
 
 def declared_bridge_records(path=BRIDGE_DECLARATIONS) -> dict:
@@ -120,21 +137,23 @@ def declared_bridge_records(path=BRIDGE_DECLARATIONS) -> dict:
     for decl in data.get("declarations", []):
         for op in decl.get("operations", []):
             if op.get("bridge"):
-                records[op["bridge"]] = {
+                records[namefold.try_fold(
+                    lambda v: namefold.fold_path_id(v, "bridge id"),
+                    op["bridge"])] = {
                     "indivisible": bool(op.get("indivisible"))}
     return records
 
 
 def validate_board_name(name) -> str:
-    """Board names are single path components under the workspace.
-    Traversal, separators, empty, dot-names and control characters
-    refuse at census, before any directory is created."""
-    if not isinstance(name, str) or not name or name in (".", ".."):
-        raise EnvelopeError(f"invalid board name: {name!r}")
-    if any(c in name for c in "/\\") or any(ord(c) < 32 or ord(c) == 127
-                                            for c in name):
-        raise EnvelopeError(f"invalid board name: {name!r}")
-    return name
+    """Folded board name, or EnvelopeError. Boards are core-tier
+    names (§2.4) and single path components under the workspace:
+    the grammar itself refuses traversal, separators, dot-names,
+    control and non-ASCII characters before any directory exists,
+    and the directory is always the folded name."""
+    try:
+        return namefold.fold_name(name, "board")
+    except namefold.NameFoldError as exc:
+        raise EnvelopeError(str(exc)) from exc
 
 
 class EnvelopeError(ValueError):
@@ -173,22 +192,30 @@ def validate_envelope(env: dict, trusted_identity_keys: dict | None = None,
     for req in ("request_key", "board", "principal", "recorder", "act"):
         if not env.get(req):
             raise EnvelopeError(f"missing {req}")
-    if not isinstance(env["request_key"], str) or not REQUEST_KEY_RE.match(
-            env["request_key"]):
-        raise EnvelopeError(
-            "request_key must be 1-128 chars of [A-Za-z0-9._:/-] "
-            "starting alphanumeric")
-    for label in ("principal", "recorder"):
-        if not isinstance(env[label], str):
-            raise EnvelopeError(f"{label} must be a string label")
-    validate_board_name(env["board"])
-    # Scope pin grants nothing by itself; it only names intended scope.
-    pin = env.get("scope_pin") or {}
-    if pin and pin.get("board") not in (None, env["board"]):
-        raise EnvelopeError("scope_pin board does not match envelope board")
-    bridge = env.get("bridge") or {}
-    if bridge and not bridge.get("id"):
-        raise EnvelopeError("bridge record requires an id")
+    try:
+        namefold.fold_request_key(env["request_key"])
+        for label in ("principal", "recorder"):
+            namefold.fold_name(env[label], label)
+        if env.get("operator_stance") is not None:
+            namefold.fold_name(env["operator_stance"], "operator_stance")
+        board = validate_board_name(env["board"])
+        # Scope pin grants nothing by itself; it only names scope.
+        pin = env.get("scope_pin") or {}
+        if not isinstance(pin, dict):
+            raise EnvelopeError("scope_pin must be an object")
+        if pin.get("board") is not None and \
+                namefold.fold_name(pin["board"], "scope_pin board") != board:
+            raise EnvelopeError(
+                "scope_pin board does not match envelope board")
+        if pin.get("service") is not None:
+            namefold.fold_name(pin["service"], "scope_pin service")
+        bridge = env.get("bridge") or {}
+        if bridge and not bridge.get("id"):
+            raise EnvelopeError("bridge record requires an id")
+        if isinstance(bridge, dict) and bridge.get("id"):
+            namefold.fold_path_id(bridge["id"], "bridge id")
+    except namefold.NameFoldError as exc:
+        raise EnvelopeError(str(exc)) from exc
     if not isinstance(bridge, dict) or set(bridge) - BRIDGE_FIELDS:
         raise EnvelopeError(
             "bridge citation carries only an id; indivisibility is "
@@ -199,8 +226,13 @@ def validate_envelope(env: dict, trusted_identity_keys: dict | None = None,
     unknown = set(act) - ACT_FIELDS
     if unknown:
         raise EnvelopeError(f"undeclared act fields: {sorted(unknown)}")
-    if act.get("kind") == "genesis":
-        act.setdefault("c", 0)
+    if isinstance(act.get("kind"), str):
+        try:
+            kind = namefold.fold_name(act["kind"], "purpose kind")
+        except namefold.NameFoldError as exc:
+            raise EnvelopeError(str(exc)) from exc
+        if kind == "genesis":
+            act.setdefault("c", 0)
     if not isinstance(act.get("c"), int) or not 0 <= act["c"] <= 127:
         raise EnvelopeError("act.c must be a coordinate 0..127")
     data = act.get("data") or {}
@@ -209,10 +241,15 @@ def validate_envelope(env: dict, trusted_identity_keys: dict | None = None,
         raise EnvelopeError(
             f"data buckets must be {DATA_BUCKETS}; got {sorted(unknown)}")
     for name, value in (env.get("facets") or {}).items():
-        if name not in FACET_VOCAB:
+        try:
+            fname = namefold.fold_name(name, "facet name")
+            fvalue = namefold.fold_name(value, "facet value")
+        except namefold.NameFoldError as exc:
+            raise EnvelopeError(str(exc)) from exc
+        if fname not in FACET_VOCAB:
             raise EnvelopeError(f"undeclared facet {name!r}")
-        vocab = FACET_VOCAB[name]
-        if vocab is not None and value not in vocab:
+        vocab = FACET_VOCAB[fname]
+        if vocab is not None and fvalue not in vocab:
             raise EnvelopeError(f"facet {name}={value!r} not in vocabulary")
     for ref in env.get("material") or []:
         d = ref.get("digest", "")
@@ -387,13 +424,19 @@ class Writer:
         # Bridge records (Card 4): declared indivisibility, read from
         # registry declarations and extendable by the operator wiring
         # the Writer — never by a submitter.
-        self.bridge_records = {**declared_bridge_records(),
-                               **(bridge_records or {})}
+        self.bridge_records = {
+            **declared_bridge_records(),
+            **{namefold.try_fold(
+                lambda v: namefold.fold_path_id(v, "bridge id"), k): v
+               for k, v in (bridge_records or {}).items()}}
         self.workspace = workspace
         self.judge = judge
         # Bonjour identity: operator label -> trusted Ed25519 public
         # key hex. A signed claim from any other key refuses at census.
-        self.trusted_identity_keys = trusted_identity_keys or {}
+        self.trusted_identity_keys = {
+            namefold.try_fold(lambda v: namefold.fold_name(v, "operator"),
+                              k): v
+            for k, v in (trusted_identity_keys or {}).items()}
         self._now = now or (lambda: int(time.time()))
         # canonicalize(act_dict) -> (bytes, tagged digest); the kernel's
         # canonical form when wired. Without it, records stay legacy.
@@ -405,10 +448,10 @@ class Writer:
         self.after_append_hook = None
 
     def board(self, name: str) -> BoardLog:
-        validate_board_name(name)
-        if name not in self._boards:
-            self._boards[name] = BoardLog(self.workspace / name)
-        return self._boards[name]
+        folded = validate_board_name(name)
+        if folded not in self._boards:
+            self._boards[folded] = BoardLog(self.workspace / folded)
+        return self._boards[folded]
 
     # -- receipts -----------------------------------------------------
     def _receipt_index(self, board: BoardLog) -> dict[str, dict]:
@@ -421,14 +464,17 @@ class Writer:
             key = canonical_request_key(env)
             index[key] = {
                 "status": "accepted", "request_key": key,
-                "proposed_request_key": env["request_key"],
+                "proposed_request_key": namefold.try_fold(
+                    namefold.fold_request_key, env["request_key"]),
                 "caller": caller_of(env),
-                "board": env["board"], "position": rec["position"],
+                "board": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "board"), env["board"]),
+                "position": rec["position"],
                 "act_digest": rec.get("act_digest"),
                 "authentication": rec.get("identity_verification") or {
                     "status": "unverified-import" if env.get("identity")
                     else "label-only"},
-                "envelope_digest": tagged_digest(canonical(env))}
+                "envelope_digest": envelope_identity_digest(env)}
         for rec in board.refusals():
             # New records carry canonical + proposed + caller. Legacy
             # records predate namespacing and keep their bare key.
@@ -440,31 +486,47 @@ class Writer:
         resolves only when exactly one caller used it on this board;
         ambiguous proposed keys refuse rather than guess."""
         index = self._receipt_index(self.board(board_name))
-        if request_key in index:
-            return index[request_key]
+        try:
+            folded_key = namefold.fold_request_key(request_key)
+        except namefold.NameFoldError as exc:
+            raise EnvelopeError(str(exc)) from exc
+        if folded_key in index:
+            return index[folded_key]
         matches = [r for r in index.values()
-                   if r.get("proposed_request_key") == request_key]
+                   if r.get("proposed_request_key") == folded_key]
         if len(matches) > 1:
             raise EnvelopeError(
                 "proposed request_key is ambiguous across callers; "
                 "use the canonical namespaced key from the receipt")
         return matches[0] if matches else None
 
+    def _judge_input(self, env: dict) -> dict:
+        folded = namefold.fold_envelope(env)
+        return {**env["act"], "actor": folded["principal"],
+                "board": folded["board"]}
+
+    def _log_inputs(self, board: BoardLog) -> list:
+        return [self._judge_input(r["envelope"]) for r in board.acts()]
+
+    def _receipt_fields(self, env: dict) -> dict:
+        folded = namefold.fold_envelope(env)
+        return {"request_key": canonical_request_key(env),
+                "proposed_request_key": folded["request_key"],
+                "caller": caller_of(env), "board": folded["board"]}
+
     # -- preview / confirm ---------------------------------------------
     def preview(self, env: dict) -> dict:
         authentication = validate_envelope(
             env, self.trusted_identity_keys, now=self._now())
         board = self.board(env["board"])
-        verdict = self.judge({**env["act"], "actor": env["principal"], "board": env["board"]}, [{**r["envelope"]["act"],
-                                           "actor": r["envelope"]["principal"],
-                                           "board": r["envelope"]["board"]}
-                                          for r in board.acts()])
+        verdict = self.judge(self._judge_input(env),
+                             self._log_inputs(board))
         review_id = tagged_digest(canonical(
-            {"base": board.base_digest(), "envelope": env}))
+            {"base": board.base_digest(),
+             "envelope": namefold.fold_envelope(env)}))
         return {"review_id": review_id, "accepted": verdict.accepted,
-                "request_key": canonical_request_key(env),
-                "proposed_request_key": env["request_key"],
-                "caller": caller_of(env),
+                **{k: v for k, v in self._receipt_fields(env).items()
+                   if k != "board"},
                 "code": verdict.code, "reason": verdict.reason,
                 "effects": verdict.effects, "base": board.base_digest(),
                 "authentication": authentication}
@@ -479,7 +541,8 @@ class Writer:
                 canonical_request_key(env))
             if prior is not None:
                 if prior.get("envelope_digest") not in (
-                        None, tagged_digest(canonical(env))):
+                        None, envelope_identity_digest(env)) and not \
+                        self._same_act_identity(prior, env):
                     raise EnvelopeError(
                         "request_key reused with a different envelope")
                 if prior["status"] != "unknown":
@@ -489,23 +552,18 @@ class Writer:
             authentication = validate_envelope(
                 env, self.trusted_identity_keys, now=self._now())
             expected = tagged_digest(canonical(
-                {"base": board.base_digest(), "envelope": env}))
+                {"base": board.base_digest(),
+                 "envelope": namefold.fold_envelope(env)}))
             if review_id != expected:
-                return {"status": "stale",
-                        "request_key": canonical_request_key(env),
-                        "proposed_request_key": env["request_key"],
-                        "caller": caller_of(env),
-                        "board": env["board"],
+                return {"status": "stale", **self._receipt_fields(env),
                         "reason": "log moved since preview; re-preview"}
             for ref in env.get("material") or []:
                 if not self.cas.has(ref["digest"]):
                     return self._refuse(board, env, None,
                                         f"material {self.cas.status(ref['digest'])} in CAS",
                                         authentication)
-            verdict = self.judge({**env["act"], "actor": env["principal"], "board": env["board"]}, [{**r["envelope"]["act"],
-                                               "actor": r["envelope"]["principal"],
-                                               "board": r["envelope"]["board"]}
-                                              for r in board.acts()])
+            verdict = self.judge(self._judge_input(env),
+                                 self._log_inputs(board))
             if not verdict.accepted:
                 return self._refuse(board, env, verdict.code, verdict.reason,
                                     authentication)
@@ -513,9 +571,7 @@ class Writer:
             if authentication["status"] == "verified":
                 record["identity_verification"] = authentication
             if self.canonicalize is not None:
-                data, digest = self.canonicalize(
-                    {**env["act"], "actor": env["principal"],
-                     "board": env["board"]})
+                data, digest = self.canonicalize(self._judge_input(env))
                 acts = board.acts()
                 record.update({
                     "prev": acts[-1].get("act_digest") if acts else
@@ -528,41 +584,46 @@ class Writer:
                     self.after_append_hook()
             except Exception:
                 receipt = {"status": "unknown",
-                           "request_key": canonical_request_key(env),
-                           "proposed_request_key": env["request_key"],
-                           "caller": caller_of(env),
-                           "board": env["board"],
+                           **self._receipt_fields(env),
                            "authentication": authentication,
-                           "envelope_digest": tagged_digest(canonical(env)),
+                           "envelope_digest": envelope_identity_digest(env),
                            "reason": "write outcome uncertain; retry with "
                                      "same request_key to resolve"}
                 board.append_refusal(receipt)
                 return receipt
-            return {"status": "accepted",
-                    "request_key": canonical_request_key(env),
-                    "proposed_request_key": env["request_key"],
-                    "caller": caller_of(env),
-                    "board": env["board"], "position": position,
+            return {"status": "accepted", **self._receipt_fields(env),
+                    "position": position,
                     "act_digest": record.get("act_digest"),
                     "authentication": authentication,
-                    "envelope_digest": tagged_digest(canonical(env))}
+                    "envelope_digest": envelope_identity_digest(env)}
+
+    def _same_act_identity(self, prior: dict, env: dict) -> bool:
+        """Case-twin retry whose act internals differ only in name
+        case: envelope identity digest covers envelope names, the
+        canonical act digest covers act names. Both must match."""
+        if not prior.get("act_digest") or self.canonicalize is None:
+            return False
+        try:
+            _, digest = self.canonicalize(self._judge_input(env))
+        except Exception:
+            return False
+        return digest == prior["act_digest"]
 
     def _refuse(self, board, env, code, reason,
                 authentication=None, clause=None, atomic_bridge=None) -> dict:
         # Clause preserved verbatim when the judge names one; the
         # adapter's reason already carries "clause — detail", so the
         # journal never loses it either way (Card 1).
-        receipt = {"status": "refused",
-                   "request_key": canonical_request_key(env),
-                   "proposed_request_key": env["request_key"],
-                   "caller": caller_of(env),
-                   "board": env["board"], "code": code,
+        receipt = {"status": "refused", **self._receipt_fields(env),
+                   "code": code,
                    "clause": clause or (reason.split(" — ")[0]
                                         if code is not None else None),
                    "reason": reason,
-                   "bridge": (env.get("bridge") or {}).get("id"),
+                   "bridge": namefold.fold_envelope(env).get(
+                       "bridge", {}).get("id") if isinstance(
+                           env.get("bridge"), dict) else None,
                    "authentication": authentication or {"status": "label-only"},
-                   "envelope_digest": tagged_digest(canonical(env))}
+                   "envelope_digest": envelope_identity_digest(env)}
         if atomic_bridge:
             # Declaration bound in the journal, never a log act (Card 4).
             receipt["atomic_bridge"] = atomic_bridge
@@ -576,8 +637,12 @@ class Writer:
     def _indivisible_bridge(self, envelopes) -> str | None:
         """Atomic only when every envelope cites the same bridge and
         that bridge record declares the operation indivisible."""
-        bridges = {(e.get("bridge") or {}).get("id") for e in envelopes}
-        boards = {e.get("board") for e in envelopes}
+        bridges = {namefold.try_fold(
+            lambda v: namefold.fold_path_id(v, "bridge id"),
+            (e.get("bridge") or {}).get("id")) for e in envelopes}
+        boards = {namefold.try_fold(
+            lambda v: namefold.fold_name(v, "board"), e.get("board"))
+            for e in envelopes}
         if len(bridges) != 1 or len(boards) != 1:
             return None
         bridge = bridges.pop()
@@ -599,16 +664,12 @@ class Writer:
         bridge = self._indivisible_bridge(envelopes) if envelopes else None
         if bridge:
             board = self.board(envelopes[0]["board"])
-            acts = [{**r["envelope"]["act"],
-                     "actor": r["envelope"]["principal"],
-                     "board": r["envelope"]["board"]}
-                    for r in board.acts()]
+            acts = self._log_inputs(board)
             auths = [validate_envelope(e, self.trusted_identity_keys,
                                        now=self._now())
                      for e in envelopes]  # census the whole frame first
             for env in envelopes:  # then judge it as one operation
-                v = self.judge({**env["act"], "actor": env["principal"],
-                                "board": env["board"]}, acts)
+                v = self.judge(self._judge_input(env), acts)
                 if not v.accepted:
                     # None append; every member's refusal is journalled
                     # with the declaration bound in (Cards 1 + 4).
@@ -617,6 +678,5 @@ class Writer:
                         "atomic batch refused: " + v.reason,
                         auth, atomic_bridge=bridge)
                         for e, auth in zip(envelopes, auths)]
-                acts = acts + [{**env["act"], "actor": env["principal"],
-                                "board": env["board"]}]
+                acts = acts + [self._judge_input(env)]
         return [self.submit(env) for env in envelopes]

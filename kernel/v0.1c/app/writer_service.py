@@ -27,6 +27,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import gen2_adapter  # noqa: E402
+import namefold  # noqa: E402
 import writer_boundary  # noqa: E402
 
 OPS = ("preview", "confirm", "submit", "submit-batch", "receipt",
@@ -38,7 +39,9 @@ def trusted_keys() -> dict:
     for pair in os.environ.get("STREAM_BONJOUR_TRUSTED_KEYS", "").split(","):
         if "=" in pair:
             name, key = pair.split("=", 1)
-            trusted[name.strip()] = key.strip()
+            trusted[namefold.try_fold(
+                lambda v: namefold.fold_name(v, "operator"),
+                name.strip())] = key.strip()
     return trusted
 
 
@@ -78,7 +81,8 @@ def dispatch(writer: writer_boundary.Writer, path: str, body: dict) -> dict:
     if op in ("status", "verify"):
         board = writer.board(body.get("board", "babb-work"))
         result = board.verify()
-        return {"board": body.get("board", "babb-work"),
+        return {"board": namefold.fold_name(
+                    body.get("board", "babb-work"), "board"),
                 "acts": len(board.acts()),
                 "refusals": len(board.refusals()), **result}
     raise writer_boundary.EnvelopeError(f"unmapped writer op {op!r}")

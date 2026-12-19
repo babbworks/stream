@@ -190,6 +190,141 @@
       ],
       "status": "partial",
       "version": 1
+    },
+    {
+      "authority": "none",
+      "hash": "sha256:b3de119631ce8c96eba686cb7c8eb68987070ead79f8e8ced0bfc89714725493",
+      "id": "service/dispatch",
+      "notes": "Owner assigns a recorded capture to claude, codex or muse. ASSIGN c124 reported: records, confers no authority. Compiled by Assemble provider; log is authority.",
+      "operations": [
+        {
+          "bridge": "bridge/dispatch-assign/1",
+          "coordinate": "c124 reported",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "assign",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "list",
+          "notes": "fold of the Writer export; no stored status",
+          "status": "available"
+        },
+        {
+          "bridge": "bridge/assemble-facet/1",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "facet-assert",
+          "status": "available"
+        }
+      ],
+      "status": "available",
+      "version": 1
+    },
+    {
+      "authority": "none",
+      "hash": "sha256:a3b5af968a20ff335f13bc9a016ce99cf59b13620db2dbf0df8137a36121db93",
+      "id": "service/returns",
+      "notes": "Agent records a result against its own dispatch. NOTE c74 reported. Long text needs a CAS port; only a local workspace adapter exists (no HTTP CAS endpoint in Stream).",
+      "operations": [
+        {
+          "bridge": "bridge/returns-submit/1",
+          "coordinate": "c74 reported",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "material": "inline<=1024 bytes available; CAS digest long: local CAS port only",
+          "name": "submit",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "list",
+          "notes": "fold of the Writer export; latest return predominates",
+          "status": "available"
+        },
+        {
+          "bridge": "bridge/assemble-facet/1",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "facet-assert",
+          "status": "available"
+        }
+      ],
+      "status": "partial",
+      "version": 1
+    },
+    {
+      "authority": "none",
+      "hash": "sha256:5f1410389e53d6b10999665d1453cd49807d51b1b788541ff9543ccd3f7d689a",
+      "id": "service/review",
+      "notes": "Owner judges a return (GRADE c42 / DISPUTE c11 enacted) and promotes an accepted one (ATTEST c10, spec 6.2 promotion). Join covers a single return only.",
+      "operations": [
+        {
+          "bridge": "bridge/review-accept/1",
+          "coordinate": "c42 enacted",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "accept",
+          "status": "available"
+        },
+        {
+          "bridge": "bridge/review-refuse/1",
+          "coordinate": "c11 enacted",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "refuse",
+          "status": "available"
+        },
+        {
+          "bridge": "bridge/review-join/1",
+          "coordinate": "c10 enacted",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "join",
+          "notes": "single return; co-cause set over all returns and completeness predicate unmapped",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "list",
+          "notes": "review state is shown by returns.list and dispatch.list; no review.list built",
+          "status": "unmapped"
+        },
+        {
+          "bridge": "bridge/assemble-facet/1",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "facet-assert",
+          "status": "available"
+        }
+      ],
+      "status": "partial",
+      "version": 1
     }
   ],
   "discovery_grants": "nothing",
