@@ -98,7 +98,8 @@ def _ensure_facet_kind(writer, board, principal, recorder, stance):
 
 def capture(writer, *, board="babb-work", principal="root", recorder=None,
             operator_stance="operator", text, topic="stream",
-            sensitivity="private", request_key=None, identity=None):
+            sensitivity="private", request_key=None, identity=None,
+            identity_factory=None):
     if not isinstance(text, str) or not text.strip():
         raise QuestionsError("question text must be non-empty")
     raw = text.encode()
@@ -135,6 +136,8 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
                     request_key, BRIDGE_ID, facets, act, identity)
     if material:
         env["material"] = [material]
+    if identity_factory is not None:
+        env["identity"] = identity_factory(env)
     receipt = writer.submit(env)
     result = {"status": receipt["status"], "board": board,
               "request_key": request_key, "capture": receipt,

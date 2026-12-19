@@ -24,6 +24,7 @@ import frame_bridge
 import gen2_adapter  # noqa: E402
 import logger_service  # noqa: E402
 import questions_service  # noqa: E402
+import provision_service  # noqa: E402
 import registry_service  # noqa: E402
 import writer_boundary  # noqa: E402
 
@@ -33,7 +34,7 @@ class App:
         self.workspace = Path(workspace).expanduser().resolve(strict=True)
         if not self.workspace.is_dir():
             raise ValueError("workspace must be a directory")
-        self.token = secrets.token_urlsafe(32)
+        self.token = os.environ.get("STREAM_READER_TOKEN") or secrets.token_urlsafe(32)
         self.lock = threading.Lock()
         # Writer boundary: one serialized lane per board, law-blind,
         # judged by gen-spec-2. Storage under workspace/.writer,
@@ -195,6 +196,14 @@ def handler(app):
                     raise ValueError("request must be an object")
                 path = urlsplit(self.path).path
                 with app.lock:
+                    if path == "/api/writer/provision":
+                        try:
+                            return self.send_data(200, provision_service.provision(
+                                app.writer,
+                                board=body.get("board", "babb-work"),
+                                owner=body.get("owner", "morgen")))
+                        except provision_service.ProvisionError as exc:
+                            return self.send_data(409, {"error": str(exc)})
                     if path in ("/api/registry/list",
                                 "/api/registry/describe",
                                 "/api/registry/verify"):

@@ -126,7 +126,7 @@
     },
     {
       "authority": "none",
-      "hash": "sha256:b94e805c523575e28fd875ef2e7061f610fd128dad4da1b0fedac2aafe935fbb",
+      "hash": "sha256:7452cabf351226fe66128d5139b45db74034e5477fd6a016f8c529ce663f21d6",
       "id": "service/writer",
       "notes": "One writer per board; census refusals are not kernel verdicts; process boundary undecided.",
       "operations": [
@@ -146,9 +146,9 @@
           "status": "available"
         },
         {
-          "bridge": null,
+          "bridge": "bridge/board-provision/1",
           "name": "provision-board",
-          "status": "unmapped"
+          "status": "available"
         }
       ],
       "status": "partial",
