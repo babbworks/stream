@@ -40,3 +40,10 @@ console.log('Index is an include/exclude filter with live counts');
  const broken=ctx.boardLineText({...st,verify:{ok:false,head:null}},null);assert(broken.includes('chain BROKEN')&&broken.includes('owner —'));
  const names=ctx.boardFields(st,nat).map(x=>x[0]);for(const n of ['Chain','Owner','Members','Declared kinds','Authentication'])assert(names.includes(n),n);
  console.log('Board header folds every field and flags a broken chain');}
+
+/* A registry declaration is not an app provider connection. */
+{const missing=ctx.serviceStatus('publishing');assert.match(missing,/unmapped/);
+ vm.runInContext(`serviceDeclarations={'service/dispatch':{status:'available',operations:[{name:'assign',status:'available',bridge:'bridge/dispatch-assign/1'}],notes:'reported'}}`,ctx);
+ const declared=ctx.serviceStatus('dispatch');assert.match(declared,/App connection: unmapped/);assert.match(declared,/provider declaration: available/);assert.match(declared,/bridge\/dispatch-assign\/1/);
+ const seam=new Element();ctx.renderServiceSeam(seam,'dispatch');assert.match(seam.children[0].textContent,/not connected/);assert.match(seam.children[1].textContent,/request keys/);
+ console.log('Declared service does not imply a connected app');}
