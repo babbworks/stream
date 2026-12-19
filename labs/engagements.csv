@@ -2045,3 +2045,8 @@ lab,ref,how
 2026-12-16-reader-semantic-topology-codex,file:experiments/reader-semantic-topology/render.py,changes
 2026-12-16-reader-semantic-topology-codex,file:experiments/reader-semantic-topology/test_topology.py,changes
 2026-12-16-reader-semantic-topology-codex,file:experiments/reader-semantic-topology/topology.py,changes
+2026-12-18-gen-spec-2-reference-conformance-findings-codex,file:design/gen-spec-2-reference-pack/kernel/kernel.py,changes
+2026-12-18-gen-spec-2-reference-conformance-findings-codex,file:spec/versions/gen-spec-2.md,tests
+2026-12-18-gen-spec-2-reference-conformance-findings-codex,file:design/registers/findings.csv,changes
+2026-12-18-gen-spec-2-reference-conformance-findings-codex,file:experiments/gen2-record-only-probe/run_reference_subset.py,changes
+2026-12-18-gen-spec-2-reference-conformance-findings-codex,file:experiments/gen2-record-only-probe/test_record_only.py,changes

@@ -10,7 +10,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "fd41424bd6d5a6c3183ccf0a9120849f858502df5eea6f3d11e1a6eab2bbe7b2",
+      "sha256": "a83807a20de2c089eac4f5627d71c1a4ee997a03421cd5f853e584c8cf6bd0cf",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -38,7 +38,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "fee4533fae4e45e8defbd0e2b51b4f600097127cfe064c2955e6efb24a3b04a7",
+      "sha256": "0682b6f2037aa66da0c5c35df9dbb72154b51c708f49ffb4622b36b327deac0a",
       "status": "published-source-changed",
       "posts": [
         {
@@ -1212,13 +1212,8 @@
     {
       "path": "docs/lenses/bundy/technical-overview.md",
       "sha256": "4092b2d9800616b9f842ff291b01dde7d12e24829a6d2c00d549c6cad2b72959",
-      "status": "published",
-      "posts": [
-        {
-          "id": "bn-d8f3cda34261",
-          "url": "https://telegra.ph/Bundy-Lens-Technical-Overview-12-08"
-        }
-      ],
+      "status": "classified-not-published",
+      "posts": [],
       "disposition": {
         "action": "publish-verbatim",
         "reason": "Reader-facing technical synthesis for Bundy; intended for verbatim Telegraph publication while retaining its exploratory status."
@@ -13503,14 +13498,14 @@
     },
     {
       "path": "spec/decisions/decisions.csv",
-      "sha256": "299a835e88d454272cd40dc470f3e5bfdb970081ac129bc4fa4be2c2b8b6eb41",
+      "sha256": "21a0f3ae491505c2e66704e947de5e54642d8ea7bbb834b185372d123d7b3f87",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
     },
     {
       "path": "spec/decisions/options.csv",
-      "sha256": "a08da6fb6ad2db0303bbe70c15e81601718d7be9cd5ae8352476b11bee2a9d44",
+      "sha256": "82e19211d349643f60428a947fbf5c04faee6f81065c762006bb32a23ace9918",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -13593,7 +13588,7 @@
     },
     {
       "path": "spec/versions/gen-spec-1.md",
-      "sha256": "f9d2d44754b4141bf773355025ac630d43166b7620a8a54889779473a1101f25",
+      "sha256": "c95917599660b317fc697b62114ac814f1ba7ccb4422178ffadb27eb57dc720c",
       "status": "unreviewed",
       "posts": [],
       "disposition": null
@@ -13607,7 +13602,7 @@
     },
     {
       "path": "spec/versions/index.json",
-      "sha256": "7eff1826822951d3307d0e00a954373bee3744d88276bef88e871152ddc775a7",
+      "sha256": "10fcd0e69ae3e018a891fb1e4814ef42f38eecff41cf69e318f17fc7e5727d7f",
       "status": "unreviewed",
       "posts": [],
       "disposition": null

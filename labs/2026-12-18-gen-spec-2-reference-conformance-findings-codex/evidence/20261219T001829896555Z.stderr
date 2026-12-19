@@ -1,0 +1,10 @@
+test_enacted_instant_still_refuses_expired_horizon (test_record_only.RecordOnlyExit.test_enacted_instant_still_refuses_expired_horizon) ... ok
+test_enacted_sample_skips_expired_horizon (test_record_only.RecordOnlyExit.test_enacted_sample_skips_expired_horizon) ... ok
+test_reported_end_still_requires_begin_before_exit (test_record_only.RecordOnlyExit.test_reported_end_still_requires_begin_before_exit) ... ok
+test_reported_instant_skips_expired_horizon (test_record_only.RecordOnlyExit.test_reported_instant_skips_expired_horizon) ... ok
+test_reported_record_still_requires_valid_source (test_record_only.RecordOnlyExit.test_reported_record_still_requires_valid_source) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK

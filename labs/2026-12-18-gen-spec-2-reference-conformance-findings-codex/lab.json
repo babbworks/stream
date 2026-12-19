@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-18-gen-spec-2-reference-conformance-findings-codex",
+  "title": "Gen spec 2 reference conformance findings",
+  "question": "Which reference kernel behaviors and packaged fixtures diverge from adopted gen-spec-2, and what evidence supports follow-up?",
+  "author": "codex",
+  "created": "2026-12-18",
+  "kind": "changes",
+  "base": {
+    "commit": "ddc065509a083446414c2e104a5d0e4613fac172",
+    "from": null
+  },
+  "removed": [],
+  "engages": [
+    {
+      "ref": "file:design/gen-spec-2-reference-pack/kernel/kernel.py",
+      "how": "changes"
+    },
+    {
+      "ref": "file:spec/versions/gen-spec-2.md",
+      "how": "tests"
+    },
+    {
+      "ref": "file:design/registers/findings.csv",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen2-record-only-probe/run_reference_subset.py",
+      "how": "changes",
+      "auto": true
+    },
+    {
+      "ref": "file:experiments/gen2-record-only-probe/test_record_only.py",
+      "how": "changes",
+      "auto": true
+    }
+  ]
+}

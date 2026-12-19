@@ -1,0 +1,26 @@
+test_enacted_instant_still_refuses_expired_horizon (test_record_only.RecordOnlyExit.test_enacted_instant_still_refuses_expired_horizon) ... ok
+test_enacted_sample_skips_expired_horizon (test_record_only.RecordOnlyExit.test_enacted_sample_skips_expired_horizon) ... FAIL
+test_reported_end_still_requires_begin_before_exit (test_record_only.RecordOnlyExit.test_reported_end_still_requires_begin_before_exit) ... ok
+test_reported_instant_skips_expired_horizon (test_record_only.RecordOnlyExit.test_reported_instant_skips_expired_horizon) ... FAIL
+test_reported_record_still_requires_valid_source (test_record_only.RecordOnlyExit.test_reported_record_still_requires_valid_source) ... ok
+
+======================================================================
+FAIL: test_enacted_sample_skips_expired_horizon (test_record_only.RecordOnlyExit.test_enacted_sample_skips_expired_horizon)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/gen2-record-only-probe/test_record_only.py", line 55, in test_enacted_sample_skips_expired_horizon
+    self.assertTrue(v.accepted, v)
+AssertionError: False is not true : Verdict(accepted=False, code=705, clause='horizon deadline expired', detail='deadline 5 clock 10', noop=False)
+
+======================================================================
+FAIL: test_reported_instant_skips_expired_horizon (test_record_only.RecordOnlyExit.test_reported_instant_skips_expired_horizon)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<work>/experiments/gen2-record-only-probe/test_record_only.py", line 46, in test_reported_instant_skips_expired_horizon
+    self.assertTrue(v.accepted, v)
+AssertionError: False is not true : Verdict(accepted=False, code=705, clause='horizon deadline expired', detail='deadline 5 clock 10', noop=False)
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+FAILED (failures=2)
