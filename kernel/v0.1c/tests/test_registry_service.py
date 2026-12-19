@@ -20,7 +20,14 @@ class RegistryService(unittest.TestCase):
         ids = [d["id"] for d in listed["declarations"]]
         self.assertEqual(ids, ["service/questions", "service/logger",
                                "service/registry", "service/writer",
-                               "service/reader"])
+                               "service/reader", "service/dispatch",
+                               "service/returns", "service/review"])
+        for ident, status in (("service/dispatch", "available"),
+                              ("service/returns", "partial"),
+                              ("service/review", "partial")):
+            decl = rs.describe(ident)
+            self.assertEqual(decl["status"], status)
+            self.assertTrue(decl["hash_verified"])
         q = rs.describe("service/questions")
         self.assertTrue(q["hash_verified"])
         ops = {op["name"]: op["status"] for op in q["operations"]}
