@@ -3,7 +3,7 @@
   "declarations": [
     {
       "authority": "none",
-      "hash": "sha256:3c3060934fd74fa3f5c22ceb1901ed79e5ff8217ebbe217593eb457fad360306",
+      "hash": "sha256:f20fcee23e700d59daf9d87189dc9cdafc1d5823c2405e812106d547535cddc1",
       "id": "service/questions",
       "notes": "QUESTION c83 secondary-only, never captures.",
       "operations": [
@@ -14,12 +14,14 @@
             "service",
             "sensitivity"
           ],
-          "material": "inline<=1024 else CAS digest",
+          "indivisible": false,
+          "material": "private always CAS; internal/public inline<=1024 bytes else CAS digest",
           "name": "capture",
           "status": "available"
         },
         {
           "bridge": "bridge/questions-facet/1",
+          "indivisible": false,
           "name": "facet-assert",
           "status": "available"
         },
@@ -59,7 +61,7 @@
     },
     {
       "authority": "none",
-      "hash": "sha256:44aa90f6e8890d07c7b9849a405594a2ddb2c164a9d25a181a636288e0fbd342",
+      "hash": "sha256:2f9ed7995652b08db7f0f914aeb3c13025ecde78181bc83b646fc282d478ebfa",
       "id": "service/logger",
       "notes": "Retention policy unmapped.",
       "operations": [
@@ -70,12 +72,14 @@
             "service",
             "sensitivity"
           ],
-          "material": "inline<=1024 else CAS digest",
+          "indivisible": false,
+          "material": "private always CAS; internal/public inline<=1024 bytes else CAS digest",
           "name": "capture",
           "status": "available"
         },
         {
           "bridge": "bridge/logger-facet/1",
+          "indivisible": false,
           "name": "facet-assert",
           "status": "available"
         },
@@ -126,17 +130,19 @@
     },
     {
       "authority": "none",
-      "hash": "sha256:7452cabf351226fe66128d5139b45db74034e5477fd6a016f8c529ce663f21d6",
+      "hash": "sha256:16001e6af370e04542d503668c20ff2a7d2fc0f1e7d95bd7327e6f523eee5926",
       "id": "service/writer",
       "notes": "One writer per board; census refusals are not kernel verdicts; process boundary undecided.",
       "operations": [
         {
           "bridge": "bridge/reader-compose/1",
+          "indivisible": false,
           "name": "preview",
           "status": "available"
         },
         {
           "bridge": "bridge/reader-compose/1",
+          "indivisible": false,
           "name": "confirm",
           "status": "available"
         },
@@ -147,6 +153,7 @@
         },
         {
           "bridge": "bridge/board-provision/1",
+          "indivisible": false,
           "name": "provision-board",
           "status": "available"
         }

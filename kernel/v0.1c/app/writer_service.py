@@ -60,8 +60,13 @@ def dispatch(writer: writer_boundary.Writer, path: str, body: dict) -> dict:
     if op == "submit":
         return writer.submit(body["envelope"])
     if op == "submit-batch":
-        receipts = writer.submit_batch(body["envelopes"],
-                                       atomic=bool(body.get("atomic")))
+        if "atomic" in body:
+            # Card 4: indivisibility is declared in the bridge
+            # record; a submitter flag refuses at census.
+            raise writer_boundary.EnvelopeError(
+                "submitter cannot declare atomicity; indivisibility "
+                "is declared in the bridge record")
+        receipts = writer.submit_batch(body["envelopes"])
         statuses = [r["status"] for r in receipts]
         overall = ("accepted" if all(s == "accepted" for s in statuses)
                    else "partial" if "accepted" in statuses else

@@ -39,10 +39,16 @@ multi-host boards need a different lane owner, out of scope here.
   never stored as truth.
 - **refused** — kernel verdict or material/CAS refusal; durable in
   `refusals.jsonl`, binds the request key across restarts. A refusal
-  is a receipt (HTTP 200), never a transport error.
+  is a receipt (HTTP 200), never a transport error. The journal is
+  operator-only and kept forever (hardening Card 1): code/clause/
+  reason preserved, file mode 0600, status exposes only a count,
+  never board-visible, no expiry or digest-only reduction.
 - **partial** — batch frames only: members expand to separate acts,
   per-act receipts returned, overall `partial` when some accepted and
-  some did not. Atomic only when declared.
+  some did not. Atomic all-or-nothing only when the bridge record
+  declares the operation indivisible (Card 4); a submitter `atomic`
+  flag in envelope, bridge object, or batch body refuses at census,
+  and the declaration is never a log act.
 - **unknown** — append outcome uncertain, or transport failure after
   submit. Never auto-retried by the service; caller reconciles with
   `receipt` / exact retry under the same request key. Same key +
@@ -52,6 +58,18 @@ multi-host boards need a different lane owner, out of scope here.
   kernel verdict.
 - **stale** — confirm whose review_id no longer matches the log head:
   nothing written, re-preview.
+
+## Request keys and material (hardening Cards 2-3)
+
+The client proposes the request key before submit (Bonjour intent
+persisted first, exact envelope incl. key signed); the Writer
+validates its format and namespaces it under the authenticated
+caller. Receipts return the canonical namespaced key
+(`caller:proposed`) plus the proposed key; the stored envelope is
+never mutated. Receipt lookup accepts the canonical key, or a bare
+proposed key only when one caller used it on that board. Text
+material is sensitivity-dependent: private always CAS regardless of
+length, internal/public inline up to 1024 bytes, CAS beyond.
 
 ## Authentication: two distinct checks, fixed points
 

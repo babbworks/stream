@@ -36,13 +36,17 @@ class QuestionsService(unittest.TestCase):
         listed = qs.list_questions(self.writer)
         self.assertEqual(listed["count"], 1)
         q = listed["questions"][0]
-        self.assertEqual(q["text"], "What settles clause identity?")
+        # Private text is always CAS (hardening Card 3): list does
+        # not inline it, read returns the exact bytes.
+        self.assertIsNone(q["text"])
+        self.assertEqual(q["material_state"], "present-verified")
         self.assertEqual(q["facets"], {"topic": "stream",
                                        "service": "questions",
                                        "sensitivity": "private"})
         self.assertEqual(q["authentication"]["status"], "label-only")
         read = qs.read_question(self.writer, "babb-work", q["digest"])
         self.assertEqual(read["digest"], q["digest"])
+        self.assertEqual(read["text"], "What settles clause identity?")
         status = qs.writer_status(self.writer)
         self.assertTrue(status["verify"]["ok"])
         self.assertEqual(status["questions"], 1)

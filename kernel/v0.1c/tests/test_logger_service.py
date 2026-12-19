@@ -23,7 +23,8 @@ class LoggerService(unittest.TestCase):
 
     def test_capture_list_read_search_and_cas(self):
         result = ls.capture(self.writer, text="Kernel immutability noted.",
-                            topic="stream", request_key="log-1")
+                            topic="stream", sensitivity="internal",
+                            request_key="log-1")
         self.assertEqual(result["status"], "accepted", result)
         self.assertEqual(result["note"]["facets"]["service"], "logger")
         long_text = "Long log note. " * 200
@@ -37,7 +38,8 @@ class LoggerService(unittest.TestCase):
         self.assertEqual(ls.list_notes(self.writer)["count"], 2)
         self.assertEqual(qs.writer_status(self.writer)["notes"], 2)
         again = ls.capture(self.writer, text="Kernel immutability noted.",
-                           topic="stream", request_key="log-1")
+                           topic="stream", sensitivity="internal",
+                           request_key="log-1")
         self.assertEqual(again["capture"]["position"],
                          result["capture"]["position"])
         with self.assertRaises(ls.LoggerError):

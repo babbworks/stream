@@ -1,9 +1,11 @@
 """Logger service on the Writer boundary.
 
 One log note is one capture act: JOURNAL c66 when the principal
-owns the board, NOTE c74 otherwise, reported stratum, exact text
-inline under the provisional 1,024-byte rule; longer text goes to
-CAS first and the act references its digest. Topic, service=logger
+owns the board, NOTE c74 otherwise, reported stratum. Inline
+threshold is sensitivity-dependent (Writer hardening Card 3):
+private text always CAS regardless of length, internal/public
+inline up to 1,024 bytes (bytes, not characters), CAS beyond; the
+act references the digest whenever material is in CAS. Topic, service=logger
 and sensitivity are later facet-assertion acts citing the capture
 by canonical digest. List/read/search are Reader folds over the
 board log; no stored state, no second authority.
@@ -42,7 +44,7 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
               "sensitivity": sensitivity}
     raw = text.encode()
     material = None
-    if len(raw) > qs.MAX_INLINE_BYTES:
+    if sensitivity == "private" or len(raw) > qs.MAX_INLINE_BYTES:
         material = {"digest": writer.cas.put(raw),
                     "media_type": "text/plain;charset=utf-8",
                     "bytes": len(raw)}
@@ -71,7 +73,8 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
         env["identity"] = identity_factory(env)
     receipt = writer.submit(env)
     result = {"status": receipt["status"], "board": board,
-              "request_key": request_key, "capture": receipt,
+              "request_key": receipt["request_key"],
+              "proposed_request_key": request_key, "capture": receipt,
               "declare_facet_kind": declare_receipt, "facets": []}
     if receipt["status"] != "accepted":
         return result
