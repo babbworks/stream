@@ -1,0 +1,54 @@
+{
+  "C016_genesis_honesty": {
+    "honest_markers": {
+      "stipulations_named": true,
+      "nothing_presented_as_derived_where_stipulated": true,
+      "root_trust_taken_as_given": true,
+      "kernel_derives_nothing_before_genesis": true,
+      "kind_trees_authored_not_derived": true,
+      "purpose_not_in_the_mark": true,
+      "genesis_no_default_fields": true,
+      "axis_minimality_unproved_stated": true
+    },
+    "all_honest_markers_present": true,
+    "spontaneity_language_hits": {},
+    "bottom_lines_total": 15,
+    "bottom_attached_to_genesis_without_grant": [],
+    "residual_risks": [
+      "'self-authorising' GENESIS (\u00a70.1) could be misread as spontaneous authority; text immediately bounds it: taken as given, authenticated outside kernel",
+      "'generative unfolding' / 'draw a distinction' name no drawer; \u00a70.2 grades mark STIPULATED, which is the honest answer",
+      "'born-empty bottom' is permission-order language (\u00a75.2); audit confirms bottom never attaches to GENESIS itself"
+    ]
+  },
+  "C024_estimate_fence": {
+    "estimate_word_in_spec": 2,
+    "probability_word_in_spec": 0,
+    "approximants_labelled": true,
+    "reader_labelling_required": true,
+    "leak_paths": {
+      "projected->promote": "refuse: projected never promotes/crosses (\u00a76.2)",
+      "projected->fresh_enacted_act": "accept path: fresh act checked in full, citation is provenance not authority (\u00a76.2)",
+      "reported->promote": "accept path only: enacted act, authority, same relation/class, adjust+reason, once (\u00a76.2)",
+      "estimate->enacted_measure": "GAP: estimate entered as measure m is indistinguishable from measured value; no source/method/horizon label required by spec",
+      "estimate->reader_sum_with_enacted": "GAP at view layer: \u00a712 requires stratum/approximant labelling, but no rule forbids summing estimate into enacted total if labelled",
+      "sample->effect": "refuse: sample posts/settles nothing, consumes no grant use (\u00a72.2/\u00a76.3)"
+    },
+    "cadence_time_test_STMT092": "estimate/sample cadence must never move authority clock (\u00a79 anchors only); no vector yet"
+  },
+  "C029_global_questions": {
+    "named_global_questions": {
+      "GQ-A_candidate_set": "How large is the signifier candidate set, per board/family/depth/kind, in a stated corpus? (\u00a713.1: missing input to any two-byte claim)",
+      "GQ-B_canonical_reorder_cost": "What does canonical ordering of independent acts cost as log length grows, given appending is no longer O(1) (\u00a710.1a)?",
+      "GQ-C_closure_completeness": "Enumerating every (boundary,kind) book at closure (\u00a74.4): completeness check is whole-board, priced at closure not per act"
+    },
+    "candidate_scan_microseconds_toy": {
+      "10": 2.5,
+      "100": 2.3,
+      "1000": 17.7,
+      "10000": 199.0
+    },
+    "hardness_claim": "No easy-to-state, hard-to-decide, locally-invisible question exhibited; STMT-390 stands. Park hardness remainder, keep priced-global-costs discipline (\u00a713/\u00a713.1 already law).",
+    "state_explosion_STMT219": "exhaustive exploration only for small fixed kernel, not log state; permanent, priced by bounds"
+  }
+}
+ALL BATCH3 PROBE ASSERTIONS PASS

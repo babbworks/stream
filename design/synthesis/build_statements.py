@@ -45,6 +45,15 @@ GROUP_TITLES = OrderedDict([
     ("naming-profiles", "Naming and profiles"),
     ("guardrails", "Guardrails"),
     ("method-adoption", "Method and adoption"),
+    ("secondary-reachable", "Secondary-reachable positions"),
+    ("kernel-holes-fix", "Kernel holes fix"),
+    ("authority-order", "Authority order"),
+    ("canonical-history", "Canonical history"),
+    ("typed-values", "Typed values"),
+    ("vocabulary", "Vocabulary"),
+    ("bridge-data", "Bridge data"),
+    ("facets", "Facets"),
+    ("outcomes", "Outcomes"),
 ])
 
 

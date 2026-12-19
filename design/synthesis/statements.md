@@ -10,7 +10,7 @@ come from one source. Markers record standing for later reference —
 Concepts remain canonical in `concept-register.csv`, findings in
 `design/registers/findings.csv`, fuse decisions in `fuse-tracking.csv`.
 
-322 statements: 4 adopted, 103 adopted-in-part, 87 candidate, 47 not-adopted, 44 parked, 37 rejected.
+356 statements: 16 adopted, 111 adopted-in-part, 101 candidate, 47 not-adopted, 44 parked, 37 rejected.
 
 Hierarchy: `primary` quintessential law, `secondary` supporting rule,
 `tertiary` detail/variant. Type: `mechanics` how it operates,
@@ -71,10 +71,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Unfolding is one move at two levels: a compact beginning unfolded into the space of what can happen.** `[candidate; primary; commentary]` (STMT-231)
   - Formal: `seed -> 128/moves/768; net -> configurations`
-  - Source: winskel §2 C1,§3.7 (read_in_full; shared language not definition); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030
+  - Source: winskel §2 C1,§3.7 (read_in_full; shared language not definition); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **The entity set is monotonic: births consume indices and nothing is deleted.** `[adopted-in-part; secondary; mechanics]` (STMT-254)
   - Formal: `Entities_t subset Entities_t+1`
   - Source: adaptive C15 (existing Register/births); spec: outside comparison; see fuse-tracking for gen-spec section
@@ -83,28 +83,28 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Genesis is authored policy, roots and seed, not emergent rule discovery; law does not amend itself.** `[adopted-in-part; primary; admittance]` (STMT-255)
   - Formal: `genesis = authored; no self-amending law`
-  - Source: adaptive §3.6 (existing genesis honesty); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: adaptive §3.6 (existing genesis honesty); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Genesis is not bottom: genesis is an authored first act with content, not an automatic empty least element.** `[adopted-in-part; primary; mechanics]` (STMT-270)
   - Formal: `genesis != bottom`
-  - Source: domain §2 (existing authored genesis); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: domain §2 (existing authored genesis); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Genesis and each birth have the shape of a first distinction: one prior state, a choice, and alternatives unequal thereafter.** `[not-adopted; primary; mechanics]` (STMT-292)
   - Formal: `undifferentiated -> choice -> constrained continuations`
-  - Source: ball §2 C1 (EXT-SRC-022 ch.1 read_in_full; synthesis not primary physics); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: ball §2 C1 (EXT-SRC-022 ch.1 read_in_full; synthesis not primary physics); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Genesis is authored or forced breaking, not spontaneous fluctuation-driven breaking.** `[not-adopted; primary; admittance]` (STMT-293)
   - Formal: `GENESIS = authored act, not spontaneous transition`
-  - Source: ball §2 C2 §3.1 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: ball §2 C2 §3.1 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Relabelling identities preserves kernel result; labels wash out, kind and Register index remain.** `[not-adopted; primary; mechanics]` (STMT-295)
   - Formal: `identity = (kind, Register index), labels excluded`
   - Source: ball §2 C5 §4 R2 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C003
@@ -119,16 +119,16 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Order for free contrasts with a distinction paid for by entry, position, authority and digest.** `[not-adopted; secondary; mechanics]` (STMT-310)
   - Formal: `distinction cost > 0`
-  - Source: ball glossary §1.4 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: ball glossary §1.4 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Genesis prose is audited for wording that falsely implies spontaneity.** `[parked; secondary; commentary]` (STMT-312)
   - Formal: `forced != spontaneous in prose`
-  - Source: ball §4 Q2 §5.4 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: ball §4 Q2 §5.4 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **At first everything was together, unlimited in number and smallness, with seeds of all things.** `[not-adopted; tertiary; commentary]` (STMT-314)
   - Formal: `initial: all together; seeds of all things in mixture`
   - Source: cleve §1 (fragment layer; EXT-SRC-021 OCR); spec: outside comparison; see fuse-tracking for gen-spec section
@@ -137,10 +137,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Nous is unmixed, alone by itself, knowing and arranging all.** `[not-adopted; primary; mechanics]` (STMT-316)
   - Formal: `Nous intersect mixture = empty; Nous orders all`
-  - Source: cleve §1 §1.2 (fragment layer); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: cleve §1 §1.2 (fragment layer); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Cleve reconstructs ultimate elements as absolute qualities themselves: the warm is warmth.** `[not-adopted; secondary; mechanics]` (STMT-318)
   - Formal: `element = quality itself`
   - Source: cleve §1 §1.1 (Cleve reconstruction, idiosyncratic); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C043
@@ -155,16 +155,16 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **The original condition is homogeneous, compensated and at a standstill before differentiation.** `[not-adopted; secondary; mechanics]` (STMT-324)
   - Formal: `pantahomou: homogeneous, compensated, still`
-  - Source: cleve §1.3 (fragment + Cleve cosmogony); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: cleve §1.3 (fragment + Cleve cosmogony); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Genesis as differentiation is a structural contact, but genesis here is a juridical policy act, not a pre-existing mixture.** `[not-adopted; primary; admittance]` (STMT-327)
   - Formal: `GENESIS = entry 1 + policy`
-  - Source: cleve §2 C1 §3.6 (comparison; language only); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: cleve §2 C1 §3.6 (comparison; language only); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Identity is birth path and Register index, not predominance or appearance.** `[rejected; primary; mechanics]` (STMT-330)
   - Formal: `identity = birth path; labels excluded`
   - Source: cleve §2 C4 §3.2 (predominance identity rejected for kernel); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C018
@@ -173,16 +173,16 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Unfolding here is generative, first distinction to new vocabulary; origami unfolding is inverse, finished thing to plan.** `[candidate; primary; mechanics]` (STMT-383)
   - Formal: `unfold: mark->512 forms; origami: model->pattern`
-  - Source: origami §2 M3 (inspiration; sharp difference); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030
+  - Source: origami §2 M3 (inspiration; sharp difference); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **The design lives in the seed and first distinction, not in derived tables, which are computed not typed.** `[candidate; primary; mechanics]` (STMT-391)
   - Formal: `seed -> tables; design in seed`
-  - Source: origami §1.5 §2 M6 (inspiration; strongest structural parallel); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: origami §1.5 §2 M6 (inspiration; strongest structural parallel); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 
 ## Laws and legality
 
@@ -296,10 +296,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **In the source formalism the adaptation rule is fixed while state evolves; meta-adaptivity modulates a still-specified rule.** `[candidate; primary; mechanics]` (STMT-239)
   - Formal: `h fixed; x,A evolve`
-  - Source: adaptive §1.4, C9 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014
+  - Source: adaptive §1.4, C9 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **No hidden verdict-relevant variables: relevant state is in entry, pack or genesis policy, and unresolved bits are marked.** `[adopted-in-part; primary; admittance]` (STMT-252)
   - Formal: `verdict = F(entry,pack,genesis,marked gaps)`
   - Source: adaptive C15 (existing policy/no defaults); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C005
@@ -326,10 +326,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Batch all-or-nothing is an atomicity rule, not a join.** `[adopted-in-part; secondary; admittance]` (STMT-271)
   - Formal: `batch atomicity != supremum`
-  - Source: domain D3 (existing batches); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C006
+  - Source: domain D3 (existing batches); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C006; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Monotonicity is catalogued per derived function: log growth is monotone, derived state under correction and revocation is not.** `[parked; primary; derived]` (STMT-273)
   - Formal: `log grows; state may fall or become incomparable`
   - Source: domain C2 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C004
@@ -368,10 +368,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **A record may carry distinctions guards ignore, and guards may enforce distinctions not visible as record meaning.** `[parked; secondary; mechanics]` (STMT-298)
   - Formal: `recorded distinction does not imply guard-relevant`
-  - Source: ball §2 C9 (ch.1 read_in_full; inventory proposed); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C040
+  - Source: ball §2 C9 (ch.1 read_in_full; inventory proposed); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C040; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **The 128 positions, monoid and 768 continuations are finite and stipulated; there is no critical point or exponent.** `[rejected; primary; mechanics]` (STMT-304)
   - Formal: `|positions|=128; no thermodynamic limit`
   - Source: ball §3.3 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C042
@@ -380,10 +380,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **The ordering principle operates through mechanism rather than suspending law.** `[not-adopted; secondary; mechanics]` (STMT-323)
   - Formal: `Nous -> lawful mechanism`
-  - Source: cleve §1.2 (Cleve reconstruction/argument); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: cleve §1.2 (Cleve reconstruction/argument); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Primitives are finite and enumerable, inverting infinite inexhaustibility.** `[rejected; primary; mechanics]` (STMT-328)
   - Formal: `128 positions vs infinite moirai`
   - Source: cleve §2 C2 §3.1 (inversion/divergence); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C042
@@ -392,10 +392,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **The ordering principle must not be governed by what it governs: kernel rules are not entries and policy has no defaults.** `[not-adopted; primary; admittance]` (STMT-329)
   - Formal: `kernel not in entries; defaults = empty`
-  - Source: cleve §2 C3 §4 R1 (confirmed resonance, language only); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: cleve §2 C3 §4 R1 (confirmed resonance, language only); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Combination is typed, guarded continuation, not qualitative aggregation by ratio.** `[not-adopted; primary; admittance]` (STMT-332)
   - Formal: `continuation = typed move + guards + codes`
   - Source: cleve §2 C6 §3.4 (comparison); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C028
@@ -404,10 +404,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Graded states surround acceptance: thresholds, warnings, limits and unsupported marking.** `[not-adopted; secondary; admittance]` (STMT-334)
   - Formal: `accept / warn / refuse / unsupported`
-  - Source: cleve §2 C8 (comparison); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C037
+  - Source: cleve §2 C8 (comparison); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C037; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Observational equivalence is relative to the available experiment set.** `[not-adopted; secondary; mechanics]` (STMT-341)
   - Formal: `theta equivalent theta' iff all experiments agree`
   - Source: recursive-value §1 §3 C5 (unverified source; standard shape); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C003
@@ -476,10 +476,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Whether there is a global question easy to state, hard to decide and invisible to local checks is open and may not have been asked.** `[parked; primary; mechanics]` (STMT-390)
   - Formal: `exists global Q local-invisible?`
-  - Source: origami §2 M5 (hypothesis until probe); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C029
+  - Source: origami §2 M5 (hypothesis until probe); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C029; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Forcing each move into brings-X-to-Y, requires-Z, fails-with-code is a teaching form whose finding is the moves that resist it.** `[parked; secondary; commentary]` (STMT-398)
   - Formal: `move -> (brings, requires, fails); resisters are finding`
   - Source: origami §3 E5 §5.5 (sketch, not a claim); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C028
@@ -662,22 +662,22 @@ could remove the need for a new element.
   - History: 2026-12-12 backfill
   - **Composition happens only by legal move; no join is invented.** `[candidate; secondary; admittance]` (STMT-035)
     - Formal: `join(a,b) defined ⇔ legal move or declared lawful join`
-    - Source: fuse dialogue C006 2026-12-12 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C006; FND-122;FND-123
+    - Source: fuse dialogue C006 2026-12-12 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C006; FND-122;FND-123;FND-174
     - Earlier principle: Legal-moves-only + typed absence positions + authored contact. Adjustment: Explicit composition clause/test; no new annotation mechanism needed. Cost: author 0/act; local composition check; Reader annotation.
     - Test/falsifier: Incomparable gaps/boards/strata refuse invented join; profile joins lawful; homomorphism preserves incomparability
-    - History: 2026-12-12 C006 looks good to owner; candidate not adopted; 2026-12-13 C006 candidate owner looks-good, not adopted; implementation/test pending
+    - History: 2026-12-12 C006 looks good to owner; candidate not adopted; 2026-12-13 C006 candidate owner looks-good, not adopted; implementation/test pending; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
     - **Two partial pictures may have no smallest completion containing both.** `[candidate; tertiary; admittance]` (STMT-036)
       - Formal: `¬∃ sup(a,b) ⇒ annotate no-supremum(a,b)`
-      - Source: fuse dialogue C006 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C006
+      - Source: fuse dialogue C006 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C006; FND-174
       - Earlier principle: No-supremum annotation derived from topology. Adjustment: Reader displays incomparability and possible relating act. Cost: Reader cost only.
       - Test/falsifier: Reader shows both branches, provenance, relating act
-      - History: 2026-12-12 backfill; annotation-only form is patch risk
+      - History: 2026-12-12 backfill; annotation-only form is patch risk; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
   - **Identifiability is a stratum of its own.** `[not-adopted; secondary; admittance]` (STMT-037)
     - Formal: `known / inferred / forbidden kept distinct`
-    - Source: re-mine fuse C040; verbal-analogy risk (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §4; joins: SYN-C040; FND-122;FND-123
+    - Source: re-mine fuse C040; verbal-analogy risk (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §4; joins: SYN-C040; FND-122;FND-123;FND-174
     - Earlier principle: Approximant labelling may already cover this. Adjustment: Restate structurally beside enacted/reported/projected before any adoption. Cost: unknown until restated.
     - Test/falsifier: Structural restatement with settling test required
-    - History: 2026-12-12 backfill; FND-122 flags conflict; 2026-12-13 C040 parked verbal-analogy/necessity unproven; alternatives provenance/typed gap/contact-promotion/Reader label
+    - History: 2026-12-12 backfill; FND-122 flags conflict; 2026-12-13 C040 parked verbal-analogy/necessity unproven; alternatives provenance/typed gap/contact-promotion/Reader label; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Feedback is deliberately broken: sensing and reporting do not move authoritative state; an actor must enact under authority.** `[adopted-in-part; primary; admittance]` (STMT-250)
   - Formal: `sense/report does not imply delta-authoritative`
   - Source: adaptive C13 (existing fence); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C036
@@ -692,16 +692,16 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Incomparable elements exist: neither below nor above the other, and no least combination is a normal mathematical situation.** `[candidate; primary; mechanics]` (STMT-262)
   - Formal: `a not<=b and b not<=a`
-  - Source: domain §1.1, C1 (EXT-SRC-005 read_in_full; unsigned lecture page); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C006
+  - Source: domain §1.1, C1 (EXT-SRC-005 read_in_full; unsigned lecture page); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C006; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **A complete lattice has suprema and infima for arbitrary subsets, hence automatic unique bottom and top.** `[candidate; primary; mechanics]` (STMT-263)
   - Formal: `for all S exists sup S, inf S; bottom = sup empty`
-  - Source: domain §1.2 (read_in_full; minimal lecture scope); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C006
+  - Source: domain §1.2 (read_in_full; minimal lecture scope); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C006; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Bottom is automatic, unique and untyped; typed absence is its deliberate opposite.** `[adopted-in-part; primary; mechanics]` (STMT-264)
   - Formal: `unique untyped bottom != many recorded gap kinds`
   - Source: domain §1.2, D2 (existing typed absence); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C005
@@ -710,10 +710,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **In a complete lattice combining never conflicts; STREAM combination may conflict, refuse, or have no least result.** `[rejected; primary; derived]` (STMT-265)
   - Formal: `lattice join exists; STREAM join may not`
-  - Source: domain §1.2 D3 (read_in_full; import rejected); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C006
+  - Source: domain §1.2 D3 (read_in_full; import rejected); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C006; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Approximants are labelled and never presented or promoted as the fixed point; reported content never silently becomes owned fact.** `[adopted-in-part; primary; derived]` (STMT-275)
   - Formal: `approximant != limit; reported != owned`
   - Source: domain C4 §5 (existing approximant labelling); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C036
@@ -722,22 +722,22 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **There is a portion of everything in everything.** `[not-adopted; primary; mechanics]` (STMT-315)
   - Formal: `for all x,y: portion(y) in x`
-  - Source: cleve §1 §1.1 (fragment layer); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C040
+  - Source: cleve §1 §1.1 (fragment layer); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C040; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Separation is never complete; predominance shifts while everything remains in everything.** `[not-adopted; secondary; mechanics]` (STMT-325)
   - Formal: `separation < complete always`
-  - Source: cleve §1.3 (fragment-level core); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C040
+  - Source: cleve §1.3 (fragment-level core); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C040; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Invariant, identifiable and expressible classes asserted without definitions are unsupported as a result.** `[rejected; secondary; commentary]` (STMT-342)
   - Formal: `K subset I subset F, definitions absent`
-  - Source: recursive-value §1 §2.10 (unverified; dangling apparatus); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C040
+  - Source: recursive-value §1 §2.10 (unverified; dangling apparatus); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C040; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 
 ## Phase and lifecycle
 
@@ -749,10 +749,10 @@ could remove the need for a new element.
   - History: 2026-12-12 backfill
   - **A sample observes and changes nothing.** `[adopted-in-part; secondary; mechanics]` (STMT-041)
     - Formal: `sample: effect = ∅, transition = ∅, reserve = ∅`
-    - Source: alpha phase pairing (spec/dialogue backfill 2026-12-12; marker records standing); spec: alpha §8; gen-spec-1 §5; joins: SYN-C024; FND-092;FND-093
+    - Source: alpha phase pairing (spec/dialogue backfill 2026-12-12; marker records standing); spec: alpha §8; gen-spec-1 §5; joins: SYN-C024; FND-092;FND-093;FND-174
     - Earlier principle: Estimate/sample discipline. Adjustment: Sample citation is reading, even of terminal items. Cost: 0 state change.
     - Test/falsifier: Sample citing begin/pending/terminal leaves item and reserve unchanged
-    - History: 2026-12-12 backfill
+    - History: 2026-12-12 backfill; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
   - **Begin opens; end closes with identity and applies the effect.** `[adopted-in-part; secondary; mechanics]` (STMT-042)
     - Formal: `end(begin) same c,s/o/k ⇒ effect once`
     - Source: alpha phase pairing (spec/dialogue backfill 2026-12-12; marker records standing); spec: alpha §8.3; joins: FND-092;FND-094
@@ -860,10 +860,10 @@ could remove the need for a new element.
   - History: 2026-12-12 backfill; alpha partial
 - **Standing is staged and owner-set; admissibility is not inferred.** `[candidate; primary; admittance]` (STMT-056)
   - Formal: `standing stages declared; thresholds authored`
-  - Source: re-mine fuse C037/C044 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §3; §8; joins: SYN-C037;SYN-C044; FND-122;FND-123
+  - Source: re-mine fuse C037/C044 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §3; §8; joins: SYN-C037;SYN-C044; FND-122;FND-123;FND-174
   - Earlier principle: Authored thresholds, no silent defaults. Adjustment: Declare stages/bands in profile or grant once. Cost: setup declaration; local band check.
   - Test/falsifier: Act below standing/threshold refuses with named stage
-  - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C037 fuse standing stages owner admissibility; C044 fuse authored thresholds profile law; implementation/test pending, not spec-adopted
+  - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C037 fuse standing stages owner admissibility; C044 fuse authored thresholds profile law; implementation/test pending, not spec-adopted; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **An anchor is one shape only; other shapes move no clock.** `[adopted-in-part; primary; admittance]` (STMT-122)
   - Formal: `anchor = c34 instant enacted, s=log, k=time`
   - Source: alpha §6.8 (alpha proposal); spec: alpha §6.8; joins: FND-086;FND-088
@@ -920,10 +920,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Approval attestation records who approved and in what words; it confers no probability of correctness.** `[not-adopted; primary; admittance]` (STMT-354)
   - Formal: `attestation != posterior; confidence != truth`
-  - Source: recursive-value §3 C7 (unverified source; STREAM contact); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C037
+  - Source: recursive-value §3 C7 (unverified source; STREAM contact); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C037; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Where policy admits multiple outcomes, a claim is askable as holding for all admitted policies, not merely some; mixed outcomes may be named neither.** `[candidate; primary; admittance]` (STMT-367)
   - Formal: `for-all policies vs exists policy; mixed -> neither`
   - Source: aaronson-watrous §2 C4 §4 R2/Q2 (open question; owner framing needed); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C026
@@ -971,10 +971,10 @@ could remove the need for a new element.
   - History: 2026-12-12 backfill; guardrail
 - **Local arithmetic is exact; global hardness is priced, not hidden.** `[candidate; primary; mechanics]` (STMT-065)
   - Formal: `local check O(1)-ish; global fold/addressing priced separately`
-  - Source: re-mine fuse C029; wire-cost PR97/99 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §9; joins: SYN-C029; FND-122;FND-123
+  - Source: re-mine fuse C029; wire-cost PR97/99 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §9; joins: SYN-C029; FND-122;FND-123;FND-174
   - Earlier principle: Two-byte local, fold global. Adjustment: Price shared fold, target selection, timing, board path. Cost: shared context setup; local signifier small.
   - Test/falsifier: W02 four bytes with time; two-byte only uniquely selected shared target
-  - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C029 fuse local/global transmission; global costs priced separately; implementation/test pending, not spec-adopted
+  - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C029 fuse local/global transmission; global costs priced separately; implementation/test pending, not spec-adopted; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **A resource is in one enacted place; a reported place is a claim against that fact.** `[adopted-in-part; primary; mechanics]` (STMT-125)
   - Formal: `one enacted place; obs place labelled`
   - Source: alpha §5.4 (alpha proposal); spec: alpha §5.4; joins: FND-046;FND-062
@@ -1001,10 +1001,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Thresholds are exact and authored; they do not emerge from a continuous gradient.** `[not-adopted; secondary; admittance]` (STMT-296)
   - Formal: `quantity below step refuses; thresholds stipulated`
-  - Source: ball §2 C7 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C044
+  - Source: ball §2 C7 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C044; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Conservation is stipulated and guard-enforced, not derived from a symmetry of dynamics.** `[rejected; primary; mechanics]` (STMT-306)
   - Formal: `to legs sum zero by law/guard; no Noether derivation`
   - Source: ball §3.5 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C047
@@ -1019,10 +1019,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Perception follows effective surplus of opposed portions after compensation, relative to organ size; below threshold none, harmonious delight, excess pain.** `[not-adopted; secondary; derived]` (STMT-326)
   - Formal: `sensation = f(surplus/organ); regimes none/weak/delight/pain`
-  - Source: cleve §1.4 (Cleve reconstruction); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C044
+  - Source: cleve §1.4 (Cleve reconstruction); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C044; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Quantities are exact whole steps, with accounted births, refusals, settlement and non-reused indices.** `[not-adopted; primary; mechanics]` (STMT-331)
   - Formal: `quantities in integer steps; indices not reused`
   - Source: cleve §2 C5 §4 R2 (conservation-shape resonance); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C047
@@ -1065,51 +1065,105 @@ could remove the need for a new element.
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+- **Classical accounting is kernel; factory math is profile.** `[candidate; primary; mechanics]` (STMT-429)
+  - Formal: `cross/books kernel; recipes profile`
+  - Source: Beta dialogue 2026-12-17 19:30-19:51 EST; premier notes accounting (owner dialogue 2026-12-17; marker records standing); spec: gen-spec-2 §8 (books); §11 profiles
+  - Earlier principle: Unfoldment: derive from mark, import nothing. Adjustment: Category algebra lab 2026-12-17 (12 tests, 6/6 mutants). Cost: axes declared once per kind; 0/act beyond checks.
+  - Test/falsifier: Category lab tests; crosswalk 28/28 codes reproduced
+  - History: 2026-12-17 premier notes; candidate, not adopted
+- **Cross is double-entry: directed legs summing to zero, unfolded not imported.** `[candidate; primary; mechanics]` (STMT-430)
+  - Formal: `sum(legs)=0 per kind/unit`
+  - Source: Beta dialogue 2026-12-17 19:30-19:51 EST; premier notes accounting (owner dialogue 2026-12-17; marker records standing); spec: gen-spec-2 §8 (books); §11 profiles
+  - Earlier principle: Unfoldment: derive from mark, import nothing. Adjustment: Category algebra lab 2026-12-17 (12 tests, 6/6 mutants). Cost: axes declared once per kind; 0/act beyond checks.
+  - Test/falsifier: Category lab tests; crosswalk 28/28 codes reproduced
+  - History: 2026-12-17 premier notes; candidate, not adopted
+- **A book is not a thing in the log; the log holds acts only.** `[candidate; primary; mechanics]` (STMT-431)
+  - Formal: `book = fold key (boundary,kind)`
+  - Source: Beta dialogue 2026-12-17 19:30-19:51 EST; premier notes accounting (owner dialogue 2026-12-17; marker records standing); spec: gen-spec-2 §8 (books); §11 profiles
+  - Earlier principle: Unfoldment: derive from mark, import nothing. Adjustment: Category algebra lab 2026-12-17 (12 tests, 6/6 mutants). Cost: axes declared once per kind; 0/act beyond checks.
+  - Test/falsifier: Category lab tests; crosswalk 28/28 codes reproduced
+  - History: 2026-12-17 premier notes; candidate, not adopted
+- **First to leg naming (boundary, kind) births the book; there is no create-book act.** `[candidate; primary; mechanics]` (STMT-432)
+  - Formal: `birth(book) at first committed to leg`
+  - Source: Beta dialogue 2026-12-17 19:30-19:51 EST; premier notes accounting (owner dialogue 2026-12-17; marker records standing); spec: gen-spec-2 §8 (books); §11 profiles
+  - Earlier principle: Unfoldment: derive from mark, import nothing. Adjustment: Category algebra lab 2026-12-17 (12 tests, 6/6 mutants). Cost: axes declared once per kind; 0/act beyond checks.
+  - Test/falsifier: Category lab tests; crosswalk 28/28 codes reproduced
+  - History: 2026-12-17 premier notes; candidate, not adopted
+- **Guard the act that would birth it; replay re-proves under grants in force at that position.** `[candidate; secondary; mechanics]` (STMT-433)
+  - Formal: `admission check before commit; replay same pipeline`
+  - Source: Beta dialogue 2026-12-17 19:30-19:51 EST; premier notes accounting (owner dialogue 2026-12-17; marker records standing); spec: gen-spec-2 §8 (books); §11 profiles
+  - Earlier principle: Unfoldment: derive from mark, import nothing. Adjustment: Category algebra lab 2026-12-17 (12 tests, 6/6 mutants). Cost: axes declared once per kind; 0/act beyond checks.
+  - Test/falsifier: Category lab tests; crosswalk 28/28 codes reproduced
+  - History: 2026-12-17 premier notes; candidate, not adopted
+- **Counting never needs a board; board is purpose, horizon, authority.** `[candidate; primary; mechanics]` (STMT-434)
+  - Formal: `count = kind + book`
+  - Source: Beta dialogue 2026-12-17 19:30-19:51 EST; premier notes accounting (owner dialogue 2026-12-17; marker records standing); spec: gen-spec-2 §8 (books); §11 profiles
+  - Earlier principle: Unfoldment: derive from mark, import nothing. Adjustment: Category algebra lab 2026-12-17 (12 tests, 6/6 mutants). Cost: axes declared once per kind; 0/act beyond checks.
+  - Test/falsifier: Category lab tests; crosswalk 28/28 codes reproduced
+  - History: 2026-12-17 premier notes; candidate, not adopted
+- **Category axes are opt-in per kind; uncategorized kinds are conservation only.** `[candidate; secondary; mechanics]` (STMT-435)
+  - Formal: `axes in {stock/flow, sign, claim} or absent`
+  - Source: Beta dialogue 2026-12-17 19:30-19:51 EST; premier notes accounting (owner dialogue 2026-12-17; marker records standing); spec: gen-spec-2 §8 (books); §11 profiles
+  - Earlier principle: Unfoldment: derive from mark, import nothing. Adjustment: Category algebra lab 2026-12-17 (12 tests, 6/6 mutants). Cost: axes declared once per kind; 0/act beyond checks.
+  - Test/falsifier: Category lab tests; crosswalk 28/28 codes reproduced
+  - History: 2026-12-17 premier notes; candidate, not adopted
+- **Pair code is computed from endpoint categories, never stored as a verb.** `[candidate; secondary; mechanics]` (STMT-436)
+  - Formal: `code = f(cat1,cat2); closing codeless; flow-flow 1110`
+  - Source: Beta dialogue 2026-12-17 19:30-19:51 EST; premier notes accounting (owner dialogue 2026-12-17; marker records standing); spec: gen-spec-2 §8 (books); §11 profiles
+  - Earlier principle: Unfoldment: derive from mark, import nothing. Adjustment: Category algebra lab 2026-12-17 (12 tests, 6/6 mutants). Cost: axes declared once per kind; 0/act beyond checks.
+  - Test/falsifier: Category lab tests; crosswalk 28/28 codes reproduced
+  - History: 2026-12-17 premier notes; candidate, not adopted
+- **Petri nets supply what double-entry lacks: whether work can proceed.** `[candidate; secondary; commentary]` (STMT-437)
+  - Formal: `enabledness/deadlock beside conservation`
+  - Source: Beta dialogue 2026-12-17 19:30-19:51 EST; premier notes accounting (owner dialogue 2026-12-17; marker records standing); spec: gen-spec-2 §8 (books); §11 profiles
+  - Earlier principle: Unfoldment: derive from mark, import nothing. Adjustment: Category algebra lab 2026-12-17 (12 tests, 6/6 mutants). Cost: axes declared once per kind; 0/act beyond checks.
+  - Test/falsifier: Category lab tests; crosswalk 28/28 codes reproduced
+  - History: 2026-12-17 premier notes; candidate, not adopted
 
 ## Causality and contact
 
 - **Order exists only where causality is recorded.** `[candidate; primary; mechanics]` (STMT-070)
   - Formal: `a<b ⇔ recorded causal/contact path a→b`
-  - Source: fuse dialogue C007 owner-approved (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C007; FND-015;FND-029;FND-122;FND-123
+  - Source: fuse dialogue C007 owner-approved (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C007; FND-015;FND-029;FND-122;FND-123;FND-174
   - Earlier principle: Append-only chain + cites/contacts derive order. Adjustment: Partial order derived; no new ordering object. Cost: author links already in acts; Reader closure cost.
   - Test/falsifier: Disconnected swaps preserve verdicts/end state; connected swaps declared
-  - History: 2026-12-12 C007 fuse derived causality law; implementation pending; 2026-12-13 C007 fuse derived causality law; implementation/test pending, not spec-adopted
+  - History: 2026-12-12 C007 fuse derived causality law; implementation pending; 2026-12-13 C007 fuse derived causality law; implementation/test pending, not spec-adopted; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
   - **Unrelated acts are concurrent; no total sequence is invented.** `[candidate; secondary; mechanics]` (STMT-071)
     - Formal: `¬(a<b) ∧ ¬(b<a) ⇒ concurrent`
-    - Source: Winskel/polycursion via synthesis (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C007;SYN-C010
+    - Source: Winskel/polycursion via synthesis (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C007;SYN-C010; FND-174
     - Earlier principle: Concurrency as incomparability. Adjustment: Timestamps/subjects never infer order. Cost: Reader graph cost.
     - Test/falsifier: Incomparable pair shown concurrent, not sequenced by arrival
-    - History: 2026-12-12 backfill
+    - History: 2026-12-12 backfill; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Two causes jointly produce one effect.** `[candidate; primary; mechanics]` (STMT-072)
   - Formal: `cause₁ ∧ cause₂ → effect; neither alone suffices`
-  - Source: fuse dialogue C010 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010; FND-122;FND-123
+  - Source: fuse dialogue C010 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010; FND-122;FND-123;FND-174
   - Earlier principle: Parallel causes vs identical retry. Adjustment: Co-caused contact set declared. Cost: contact setup; local completeness check.
   - Test/falsifier: Effect refuses until both causes present
-  - History: 2026-12-12 backfill; C010 decision pending; 2026-12-13 C010 fuse parallel causes/retry legality, Petri/manufacturing joint production; implementation/test pending, not spec-adopted
+  - History: 2026-12-12 backfill; C010 decision pending; 2026-12-13 C010 fuse parallel causes/retry legality, Petri/manufacturing joint production; implementation/test pending, not spec-adopted; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
   - **An identical retry is one act, not two effects.** `[candidate; tertiary; mechanics]` (STMT-073)
     - Formal: `retry(key) idempotent: effect once`
-    - Source: fuse dialogue C010 X1 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010; FND-122;FND-123
+    - Source: fuse dialogue C010 X1 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010; FND-122;FND-123;FND-174
     - Earlier principle: Effect identity / idempotency scope. Adjustment: Key scope declared; rival claims distinguished. Cost: key state retention; local duplicate check.
     - Test/falsifier: Identical retry posts once; second returns recorded verdict
-    - History: 2026-12-12 backfill; 2026-12-13 C010 fuse identical-retry distinction into legality; implementation/test pending
+    - History: 2026-12-12 backfill; 2026-12-13 C010 fuse identical-retry distinction into legality; implementation/test pending; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
   - **Rival acts claiming one effect are both recorded; neither silently wins.** `[candidate; tertiary; mechanics]` (STMT-074)
     - Formal: `rival(a,b,effect) ⇒ both recorded, conflict typed`
-    - Source: fuse dialogue C010 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010;SYN-C031; FND-122;FND-123
+    - Source: fuse dialogue C010 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C010;SYN-C031; FND-122;FND-123;FND-174
     - Earlier principle: Conflict at board contacts. Adjustment: Promotion/decision act resolves; no last-writer-wins. Cost: conflict state until resolved.
     - Test/falsifier: Rivals visible; effect not double-posted
-    - History: 2026-12-12 backfill; 2026-12-13 C010 fuse rival claims recorded, neither silently wins; implementation/test pending
+    - History: 2026-12-12 backfill; 2026-12-13 C010 fuse rival claims recorded, neither silently wins; implementation/test pending; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Contact history is first-class history.** `[candidate; primary; mechanics]` (STMT-075)
   - Formal: `contacts born/changed only by recorded acts`
-  - Source: re-mine fuse C011/C014 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C011;SYN-C014; FND-122;FND-123
+  - Source: re-mine fuse C011/C014 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §2; joins: SYN-C011;SYN-C014; FND-122;FND-123;FND-174
   - Earlier principle: Authored co-evolution: rewiring only by declared moves. Adjustment: Contact graph derived from acts; no inferred edges. Cost: contact declaration at boundary; Reader fold.
   - Test/falsifier: Inferred succession labelled inferred or absent
-  - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C011 fuse contact-history derived board history; C014 fuse authored co-evolution declared rewiring; implementation/test pending
+  - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C011 fuse contact-history derived board history; C014 fuse authored co-evolution declared rewiring; implementation/test pending; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Current state does not contain its own history; the fold does.** `[adopted-in-part; primary; mechanics]` (STMT-076)
   - Formal: `state = fold(log); snapshot ⊉ path`
-  - Source: re-mine fuse C012; replay-as-fold (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C012;SYN-C051; FND-122;FND-123
+  - Source: re-mine fuse C012; replay-as-fold (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C012;SYN-C051; FND-122;FND-123;FND-174
   - Earlier principle: Path dependence justifies fold over snapshot. Adjustment: End-state serialisation canonical before conformance. Cost: replay compute.
   - Test/falsifier: Same end state, different path, distinguishable by log
-  - History: 2026-12-12 backfill; 2026-12-13 C012 fuse path dependence replay-fold law; implementation/test pending, not spec-adopted
+  - History: 2026-12-12 backfill; 2026-12-13 C012 fuse path dependence replay-fold law; implementation/test pending, not spec-adopted; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Citations form a matching in workshop shape; fan-in is bounded there, not by law.** `[adopted-in-part; secondary; derived]` (STMT-128)
   - Formal: `cite indegree = 1 in workshop tiers`
   - Source: atlas contact graph (measured baseline, synthetic dataset); spec: alpha Block F; joins: FND-010
@@ -1118,22 +1172,22 @@ could remove the need for a new element.
   - History: 2026-12-12 variant backfill; measured
 - **History is a partial order; a sequential log is one linearisation of it, and log position does not imply causation.** `[candidate; primary; mechanics]` (STMT-200)
   - Formal: `concurrent iff neither depends on the other`
-  - Source: winskel §1,§2 C2; petri §2 C4 (EXT-SRC-001/004 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C007
+  - Source: winskel §1,§2 C2; petri §2 C4 (EXT-SRC-001/004 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C007; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **A valid partial history is consistent and down-closed: if an event is present, all its causes are present.** `[candidate; secondary; admittance]` (STMT-201)
   - Formal: `x consistent and e in x, e'<=e implies e' in x`
-  - Source: winskel §1 event structures (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C007
+  - Source: winskel §1 event structures (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C007; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Causality is read from links as a derived partial-order view, not stored as log order.** `[parked; secondary; derived]` (STMT-202)
   - Formal: `cites/under/continuation links -> derived order`
-  - Source: winskel §4 Q1,§5.3 (read_in_full; d-085 territory); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C007
+  - Source: winskel §4 Q1,§5.3 (read_in_full; d-085 territory); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C007; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Swapping causally independent entries must not change verdicts or end state — a testable claim, not yet a result.** `[parked; primary; mechanics]` (STMT-203)
   - Formal: `incomparable a,b: replay ab = replay ba verdicts+hash`
   - Source: winskel §4 Q4; macauley §2 C1 (read_in_full; EXT-WORK-001); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C001
@@ -1160,64 +1214,64 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **One act may have several sufficient causes: either cause suffices, and that benign race should be expressible.** `[parked; primary; admittance]` (STMT-220)
   - Formal: `disjunctive enabling: cause1 OR cause2 -> effect`
-  - Source: winskel §1,§2 C6,§4 Q3; gap X1 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C010
+  - Source: winskel §1,§2 C6,§4 Q3; gap X1 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C010; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Single-enabling structures cannot express parallel causes; identifying prime causes as one disjunctive event restores deterministic duplication and hiding.** `[parked; tertiary; mechanics]` (STMT-221)
   - Formal: `edc structure with equivalence classes of causes`
-  - Source: winskel §1,§2 C6 (read_in_full; mechanism only if benign race wanted); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C010
+  - Source: winskel §1,§2 C6 (read_in_full; mechanism only if benign race wanted); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C010; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Strongly deterministic parts compose into a weakly deterministic whole; that weakness is the price of real concurrency.** `[candidate; tertiary; mechanics]` (STMT-229)
   - Formal: `weak determinism typical in concurrent whole`
-  - Source: petri §1.5,§2 C4 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C010
+  - Source: petri §1.5,§2 C4 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C010; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **In an adaptive network, node states and connectivity co-evolve: link evolution depends on node state and feeds back on dynamics.** `[candidate; primary; mechanics]` (STMT-235)
   - Formal: `dx=f(x,A); dA=h(x,A)`
-  - Source: adaptive §1.1 (arXiv v1 read_in_full; published identity unverified); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011
+  - Source: adaptive §1.1 (arXiv v1 read_in_full; published identity unverified); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Adaptive is not merely time-varying: prescribed temporal structure without node-state feedback is excluded.** `[candidate; secondary; mechanics]` (STMT-236)
   - Formal: `time-varying(A) does not imply adaptive(A)`
-  - Source: adaptive §1.1 glossary (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011
+  - Source: adaptive §1.1 glossary (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Event-based adaptation: structure is constant between jumps triggered at a threshold.** `[candidate; secondary; mechanics]` (STMT-237)
   - Formal: `A constant until g(x,t)=0 then jump`
-  - Source: adaptive §1.1 C2 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014
+  - Source: adaptive §1.1 C2 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **STREAM link change is authored under authority, not a function of node state.** `[adopted-in-part; primary; admittance]` (STMT-240)
   - Formal: `delta-link by authorised act, not h(state)`
-  - Source: adaptive glossary C1 §3.1 (existing authored rewiring); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014
+  - Source: adaptive glossary C1 §3.1 (existing authored rewiring); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **The same current graph with different histories can yield different verdicts on the next entry.** `[parked; secondary; derived]` (STMT-243)
   - Formal: `G(H1)=G(H2) and verdict(H1,e) != verdict(H2,e) constructible`
-  - Source: adaptive C4 (read_in_full; vector-pair test); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C012
+  - Source: adaptive C4 (read_in_full; vector-pair test); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C012; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Current state is insufficient; route and path matter.** `[candidate; primary; derived]` (STMT-244)
   - Formal: `admissible(e)=F(history), not F(state) alone`
-  - Source: adaptive C5 R2 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C012
+  - Source: adaptive C5 R2 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C012; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Link change alters later possibilities, already STREAM law in stronger recorded, guard-checked form.** `[adopted-in-part; primary; mechanics]` (STMT-258)
   - Formal: `delta-link at t implies Possible_t+1 differs`
-  - Source: adaptive C1 R1; polycursion T4 (existing d-067 amend/revoke); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014
+  - Source: adaptive C1 R1; polycursion T4 (existing d-067 amend/revoke); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Lecture order is strength or information order, not log order; later is not more.** `[rejected; primary; mechanics]` (STMT-269)
   - Formal: `later(e) does not imply greater information`
   - Source: domain §2 (read_in_full; non-identity); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C039
@@ -1226,28 +1280,28 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Polycursion synthesis: event paths with causal order, an interaction graph that may change, and local state-update rules.** `[candidate; primary; mechanics]` (STMT-281)
   - Formal: `CausalPaths + deltaGraph + LocalRules`
-  - Source: polycursion sources §(c); note synthesis (originally note-mapped; sources later read in full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011
+  - Source: polycursion sources §(c); note synthesis (originally note-mapped; sources later read in full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Polycursion is likely not one lattice but a family of interacting paths needing different tools for causal structure, state ordering and update rules.** `[candidate; primary; mechanics]` (STMT-282)
   - Formal: `no single lattice for all paths`
-  - Source: polycursion §(c) closing (note-mapped origin); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C006
+  - Source: polycursion §(c) closing (note-mapped origin); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C006; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **The stored log is sequential total order; causal order is derived from links, not stored.** `[adopted-in-part; primary; mechanics]` (STMT-285)
   - Formal: `stored = total order; causal = derive(links)`
-  - Source: polycursion component 1 (existing links); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C007
+  - Source: polycursion component 1 (existing links); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C007; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Every graph change is itself a log entry; nothing changes off-log.** `[adopted-in-part; primary; admittance]` (STMT-286)
   - Formal: `deltaG implies entry(deltaG) exists`
-  - Source: polycursion component 2 (existing append-only); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014
+  - Source: polycursion component 2 (existing append-only); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Conflict is refusal at a guard; synchronisation is batches, continuations, under-links and seals; no general conflict theory yet.** `[parked; secondary; admittance]` (STMT-288)
   - Formal: `conflict = refuse(code); sync = named mechanisms`
   - Source: polycursion T2 (note-mapped origin); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C031
@@ -1325,10 +1379,10 @@ could remove the need for a new element.
     - History: 2026-12-12 backfill; narrow 20/20 not overclaimed
 - **Unfolding and folding are one pair: genesis unfolds, replay folds.** `[candidate; primary; mechanics]` (STMT-085)
   - Formal: `unfold(genesis) ⇄ fold(log)`
-  - Source: re-mine fuse C030 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §1; §10; joins: SYN-C030; FND-122;FND-123
+  - Source: re-mine fuse C030 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §1; §10; joins: SYN-C030; FND-122;FND-123;FND-174
   - Earlier principle: Fold discipline / origami contact. Adjustment: View pair derived; fold distance parked until priced. Cost: Reader computation.
   - Test/falsifier: Genesis-to-state and log-to-state views agree
-  - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C030 fuse unfolding/folding genesis/replay view pair; implementation/test pending
+  - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C030 fuse unfolding/folding genesis/replay view pair; implementation/test pending; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Canonical-or-refused: one logical log, one byte identity.** `[candidate; primary; mechanics]` (STMT-121)
   - Formal: `canonical encoding; compression is transport`
   - Source: beta-two §15 (beta-two proposal; alpha adopted-in-part weaker form); spec: beta-two §15; alpha §3.4; joins: FND-085
@@ -1349,10 +1403,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **State explosion is permanent: exhaustive exploration works only for the small fixed kernel, not for log state.** `[candidate; primary; derived]` (STMT-219)
   - Formal: `128/768 exhaustible; log state not; exact counting NP-hard in source`
-  - Source: petri §1.4,§2 C6; macauley §3.4 (read_in_full; criterion transfers, counting does not); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C029
+  - Source: petri §1.4,§2 C6; macauley §3.4 (read_in_full; criterion transfers, counting does not); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C029; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Fixed point is not end state: replay lands exactly or refuses, with no existence theorem transferred.** `[rejected; primary; mechanics]` (STMT-272)
   - Formal: `replay(log)=state or refuse; not fix(f)`
   - Source: domain D4 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C051
@@ -1367,10 +1421,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Kernel laws are timeless while a log is contingent path-dependent history; replay joins them.** `[not-adopted; primary; mechanics]` (STMT-297)
   - Formal: `law level != history level; replay(log)=state`
-  - Source: ball §2 C8 §4 R3 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C012
+  - Source: ball §2 C8 §4 R3 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C012; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Entries encode history completely enough for exact replay; there is no component-inversion claim.** `[not-adopted; secondary; mechanics]` (STMT-301)
   - Formal: `replay exact`
   - Source: ball §2 C12 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C051
@@ -1415,16 +1469,16 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **A complete description needs all its parts: locations, assignment and stacking order; here position, facts and place in sequence.** `[candidate; secondary; mechanics]` (STMT-381)
   - Formal: `complete = locations + assignment + order`
-  - Source: origami §1.2 §2 M2 (inspiration; confirmed resonance); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030
+  - Source: origami §1.2 §2 M2 (inspiration; confirmed resonance); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **The log is a record of foldings already performed, not a plan for a future folding.** `[adopted-in-part; primary; mechanics]` (STMT-382)
   - Formal: `log = record(past), not plan(future)`
-  - Source: origami §2 M2 (inspiration; direction reversed vs crease pattern); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030
+  - Source: origami §2 M2 (inspiration; direction reversed vs crease pattern); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Unfolding does not undo: a fold leaves a crease; refusals are journaled and reversed anchors leave unsupported marks while verdicts stand.** `[adopted-in-part; secondary; mechanics]` (STMT-384)
   - Formal: `reverse does not restore prior state; trace remains`
   - Source: origami §1.2 §2 M3 (inspiration; existing d-092); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C052
@@ -1433,10 +1487,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Local checks are cheap and global consistency is where the work lives; replay folds the whole file rather than trusting stored state.** `[adopted-in-part; primary; mechanics]` (STMT-388)
   - Formal: `local guard cheap; global = fold(whole log)`
-  - Source: origami §1.4 §2 M5 (inspiration; confirmed resonance); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C029
+  - Source: origami §1.4 §2 M5 (inspiration; confirmed resonance); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C029; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **The sheet is conserved while a log only grows; reversal is a recorded act, not an unfolding, and replay does not return to the genesis mark.** `[adopted-in-part; primary; mechanics]` (STMT-402)
   - Formal: `log monotonic; reversal = entry`
   - Source: origami §4 break 4 (divergence); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C052
@@ -1454,16 +1508,16 @@ could remove the need for a new element.
   - History: 2026-12-12 backfill
   - **Differentiation is a view: boards and strata are shown becoming distinct.** `[candidate; secondary; derived]` (STMT-091)
     - Formal: `differentiation view over boards/strata`
-    - Source: re-mine fuse C017 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C017; FND-122;FND-123
+    - Source: re-mine fuse C017 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C017; FND-122;FND-123;FND-174
     - Earlier principle: Ball differentiation counts as view. Adjustment: Wait for Reader views; no kernel dynamics imported. Cost: Reader cost.
     - Test/falsifier: View shows split without changing verdicts
-    - History: 2026-12-12 backfill; fuse queue, view family; 2026-12-13 C017 fuse differentiation Reader view, zero-shared allowed; implementation/test pending
+    - History: 2026-12-12 backfill; fuse queue, view family; 2026-12-13 C017 fuse differentiation Reader view, zero-shared allowed; implementation/test pending; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
   - **An estimate is labelled an estimate; a sample is not a settlement.** `[candidate; secondary; derived]` (STMT-092)
     - Formal: `estimate/sample labelled; authority time separate`
-    - Source: re-mine fuse C024 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; alpha §11; joins: SYN-C024; FND-122;FND-123
+    - Source: re-mine fuse C024 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; alpha §11; joins: SYN-C024; FND-122;FND-123;FND-174
     - Earlier principle: Approximant labelling. Adjustment: Cumulative time from cadence labelled estimate only. Cost: Reader labelling.
     - Test/falsifier: Cadence-derived time never moves authority clock
-    - History: 2026-12-12 backfill; 2026-12-13 C024 fuse estimate discipline sample/view law; implementation/test pending
+    - History: 2026-12-12 backfill; 2026-12-13 C024 fuse estimate discipline sample/view law; implementation/test pending; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
   - **Receptivity, predominance, stability and continuity wait for views to exist.** `[parked; secondary; derived]` (STMT-093)
     - Formal: `view-family concepts parked until views compose`
     - Source: re-mine park family (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §10; joins: SYN-C009;SYN-C018;SYN-C033;SYN-C034
@@ -1508,16 +1562,16 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Topology-as-memory is inverted in STREAM: the log is memory and the current graph is a derived view.** `[adopted-in-part; primary; derived]` (STMT-242)
   - Formal: `graph_t = View(log up to t); memory = log`
-  - Source: adaptive C4 §3.7 (existing replay fold); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011
+  - Source: adaptive C4 §3.7 (existing replay fold); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Aggregation fails where fragmentation makes correlation span the system; smooth aggregate views can mislead exactly where structure matters.** `[candidate; primary; derived]` (STMT-246)
   - Formal: `fragmented implies aggregate may misstate partitions`
-  - Source: adaptive C7 R3 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C017
+  - Source: adaptive C7 R3 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C017; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **STREAM aggregation can be exact computed view; approximation is a view choice, not a necessity.** `[adopted-in-part; secondary; derived]` (STMT-247)
   - Formal: `view = exact(log) possible`
   - Source: adaptive glossary §3.2 (existing computed views); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C036
@@ -1526,16 +1580,16 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Observed dynamics do not identify topology or rule; inferred contacts and authority stay labelled inference, never record.** `[candidate; primary; derived]` (STMT-249)
   - Formal: `infer(edge) does not imply record(edge)`
-  - Source: adaptive C10 R4 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011
+  - Source: adaptive C10 R4 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **A contact-history view shows graph changes per entry, route to current graph, refusals and partition state, computed and never written back.** `[parked; secondary; derived]` (STMT-259)
   - Formal: `View(log) = graph_t, delta per entry, refusals`
-  - Source: adaptive §4 DC1 (proposal only); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011
+  - Source: adaptive §4 DC1 (proposal only); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **View continuity is a probe, not a citation: whether views commute with log growth is empirical.** `[parked; secondary; derived]` (STMT-279)
   - Formal: `view(log growth) commutes? empirical`
   - Source: domain D6 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C034
@@ -1544,22 +1598,22 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Scale separation is authored layer discipline, with views computed and never written back.** `[not-adopted; primary; derived]` (STMT-299)
   - Formal: `view=f(log); view not in log`
-  - Source: ball §2 C10 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C017
+  - Source: ball §2 C10 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C017; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Pattern in a log does not by itself establish intended structure.** `[not-adopted; secondary; commentary]` (STMT-308)
   - Formal: `observed pattern does not imply purpose`
-  - Source: ball §3.7 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011
+  - Source: ball §3.7 (ch.1 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C011; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **A differentiation view shows births, boundaries, live grants and refusals by log position, without interpolation or smoothing.** `[candidate; secondary; derived]` (STMT-311)
   - Formal: `differentiation view = discrete counts by position`
-  - Source: ball §4 Q3/DC1 §5.2 (ch.1 read_in_full; Posture B proposal); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C017
+  - Source: ball §4 Q3/DC1 §5.2 (ch.1 read_in_full; Posture B proposal); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C017; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **What a thing appears as is what predominates in its mixture, while minority portions of everything remain.** `[not-adopted; primary; derived]` (STMT-320)
   - Formal: `appearance = argmax portion; minorities persist`
   - Source: cleve §1.1 (fragment core + Cleve reconstruction); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C018
@@ -1586,16 +1640,16 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **A trace diagram is kept only if it reveals a contact log order hides; arbitrary layout inventing contacts is dropped.** `[parked; secondary; derived]` (STMT-396)
   - Formal: `diagram reveals or invents; invents implies drop`
-  - Source: origami §3 E2 §5.2 (sketch, falsifiable visualisation); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030
+  - Source: origami §3 E2 §5.2 (sketch, falsifiable visualisation); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Paired unfolded and folded views are both computed and neither writes anything; if they rename existing views, only naming was added.** `[parked; secondary; derived]` (STMT-397)
   - Formal: `unfolded <-> folded; both computed, not in log`
-  - Source: origami §3 E3 §5.4 (paper sketch); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030
+  - Source: origami §3 E3 §5.4 (paper sketch); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C030; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 
 ## Naming and profiles
 
@@ -1652,10 +1706,10 @@ could remove the need for a new element.
   - History: 2026-12-12 backfill; guardrail
 - **Genesis distinction is authored, not spontaneous.** `[candidate; primary; commentary]` (STMT-105)
   - Formal: `first distinction: forced vs authored stated honestly`
-  - Source: re-mine fuse C016 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §1; joins: SYN-C016; FND-122;FND-123
+  - Source: re-mine fuse C016 (spec/dialogue backfill 2026-12-12; marker records standing); spec: gen-spec-1 §1; joins: SYN-C016; FND-122;FND-123;FND-174
   - Earlier principle: Genesis honesty. Adjustment: Record authored choice; no symmetry-breaking dynamics claimed. Cost: genesis declaration once.
   - Test/falsifier: Genesis replay shows authored parameters explicitly
-  - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C016 fuse genesis honesty supplied-logic law; implementation/test pending, not spec-adopted
+  - History: 2026-12-12 backfill; fuse queue; 2026-12-13 C016 fuse genesis honesty supplied-logic law; implementation/test pending, not spec-adopted; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Probability, payoff and polarity do not enter kernel acceptance.** `[rejected; primary; admittance]` (STMT-224)
   - Formal: `no valuation/drop-function in kernel`
   - Source: winskel §2 C8/C11; petri §3.5; macauley §3.5 (read_in_full; boundary statement); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C023
@@ -1727,10 +1781,10 @@ could remove the need for a new element.
 
 - **Classical analysis assumes stable structure; STREAM analysis must state whether grants, memberships and packs are frozen.** `[candidate; secondary; commentary]` (STMT-230)
   - Formal: `structure changes by entries; freeze assumption explicit`
-  - Source: petri §1.5-1.6,§2 C8; macauley §3.2 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014
+  - Source: petri §1.5-1.6,§2 C8; macauley §3.2 (read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C014; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Registration is not adoption; comparison changes no spec, kernel, or Reader.** `[candidate; primary; commentary]` (STMT-234)
   - Formal: `registered(x) does not imply adopted(x)`
   - Source: adaptive header §6; domain standing; polycursion standing (EXT-SRC-002/005 read_in_full); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C043
@@ -1799,22 +1853,22 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **A candidate improvement is accepted only when a valid lower bound on net improvement is positive and the candidate is admissible; alpha spending bounds ever accepting a non-improvement.** `[not-adopted; secondary; admittance]` (STMT-348)
   - Formal: `accept iff bound>0 and admissible; Pr(ever false accept)<=alpha`
-  - Source: recursive-value §2.6 (shape holds, conditions unstated); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C044
+  - Source: recursive-value §2.6 (shape holds, conditions unstated); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C044; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Recognition, realization and verification are distinct standings, unformalised in the sheet.** `[not-adopted; secondary; commentary]` (STMT-352)
   - Formal: `recognition != realization != verification`
-  - Source: recursive-value §2.10 §3 C2 (slogan/mnemonic); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C037
+  - Source: recursive-value §2.10 §3 C2 (slogan/mnemonic); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C037; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Admission gates are decided before seeing the candidate; the budget here is owner attention, not alpha, and the admissible set is owner-gated, not loss-derived.** `[not-adopted; secondary; admittance]` (STMT-355)
   - Formal: `precommitted gate; admissible set = owner-gated`
-  - Source: recursive-value §3 C9-C10 (unverified source; STREAM contact); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C044
+  - Source: recursive-value §3 C9-C10 (unverified source; STREAM contact); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C044; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Joint probes may settle together what each appears unable to settle alone.** `[parked; secondary; derived]` (STMT-357)
   - Formal: `joint probe value may exceed separate values`
   - Source: recursive-value §3 C12 (folded into existing probe origin); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C001
@@ -1943,10 +1997,10 @@ could remove the need for a new element.
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
 - **Stipulations are named as stipulations where the source leaves the point qualitative.** `[adopted-in-part; secondary; commentary]` (STMT-420)
   - Formal: `stipulation named as stipulation`
-  - Source: philosophical guidance §4 (adopted process); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016
+  - Source: philosophical guidance §4 (adopted process); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C016; FND-174
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
-  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+  - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts; 2026-12-19 fuse sweep evidence accumulated design/synthesis/fuse-studies-2026-12-19 (FND-174); marker unchanged, adoption only in owner batch
 - **Kernel-formation questions run in order: elements, initial condition, ordering principle, combination and inverse, identity, conservation and refusal.** `[adopted-in-part; secondary; mechanics]` (STMT-421)
   - Formal: `Q1-Q6 in mandated order`
   - Source: philosophical guidance §5 (adopted process); spec: outside comparison; see fuse-tracking for gen-spec section; joins: SYN-C043
@@ -1995,3 +2049,180 @@ could remove the need for a new element.
   - Earlier principle: Legal-moves-only, typed absence, authority narrowing, replay-as-fold; outside concept must strengthen a law or supply its test. Adjustment: Prefer adjusting existing law/clause over adding an element; necessity unproven until settling test. Cost: see fuse-tracking row for concept recurring costs; outside statement alone adds no per-act cost.
   - Test/falsifier: Settling test/falsifier in fuse-tracking concept row; analogy alone never settles
   - History: 2026-12-12 outside-source comb backfill; marker is standing, outside source alone never adopts
+
+## Secondary-reachable positions
+
+- **M=1 D=1 is secondary-reachable never initiable; direct initiation refuses 600** `[adopted-in-part; primary; mechanics]` (STMT-438)
+  - Formal: `secondary(c) only citing antecedent c-1`
+  - Source: gen-spec-2 amendment 2026-12-18 (PR #145) (adopted spec amendment 2026-12-18); spec: gen-spec-2 §2.8
+  - Earlier principle: 128 geometry; continuation-only positions named in Appendix B. Adjustment: Secondary-reachable amendment in place, declared break SEC-01. Cost: citation digest per secondary act; single-use state.
+  - Test/falsifier: 96 secondary vectors executed; secondary matrix 768/768; Phase 3 secondary-emitting rerun 55,000/55,000
+  - History: 2026-12-18 amendment; statement row assigned at holes-fix landing
+- **A secondary act is generic only and cites a live pending antecedent at c-1 by digest in cites** `[adopted-in-part; primary; mechanics]` (STMT-439)
+  - Formal: `secondary_cite in cites; live pending`
+  - Source: gen-spec-2 amendment 2026-12-18 (PR #145) (adopted spec amendment 2026-12-18); spec: gen-spec-2 §2.8
+  - Earlier principle: 128 geometry; continuation-only positions named in Appendix B. Adjustment: Secondary-reachable amendment in place, declared break SEC-01. Cost: citation digest per secondary act; single-use state.
+  - Test/falsifier: 96 secondary vectors executed; secondary matrix 768/768; Phase 3 secondary-emitting rerun 55,000/55,000
+  - History: 2026-12-18 amendment; statement row assigned at holes-fix landing
+- **Antecedent and secondary share F S O R board stratum frame and s o k; m is bounded by relation against the antecedent** `[adopted-in-part; primary; mechanics]` (STMT-440)
+  - Formal: `pair identity exact; m bounded`
+  - Source: gen-spec-2 amendment 2026-12-18 (PR #145) (adopted spec amendment 2026-12-18); spec: gen-spec-2 §2.8
+  - Earlier principle: 128 geometry; continuation-only positions named in Appendix B. Adjustment: Secondary-reachable amendment in place, declared break SEC-01. Cost: citation digest per secondary act; single-use state.
+  - Test/falsifier: 96 secondary vectors executed; secondary matrix 768/768; Phase 3 secondary-emitting rerun 55,000/55,000
+  - History: 2026-12-18 amendment; statement row assigned at holes-fix landing
+- **Secondary instant closes and consumes; begin claims and opens a secondary interval; end completes that same use; sample records and consumes nothing** `[adopted-in-part; primary; mechanics]` (STMT-441)
+  - Formal: `phase determines consumption`
+  - Source: gen-spec-2 amendment 2026-12-18 (PR #145) (adopted spec amendment 2026-12-18); spec: gen-spec-2 §2.8
+  - Earlier principle: 128 geometry; continuation-only positions named in Appendix B. Adjustment: Secondary-reachable amendment in place, declared break SEC-01. Cost: citation digest per secondary act; single-use state.
+  - Test/falsifier: 96 secondary vectors executed; secondary matrix 768/768; Phase 3 secondary-emitting rerun 55,000/55,000
+  - History: 2026-12-18 amendment; statement row assigned at holes-fix landing
+- **Enacted secondary citation is single-use: distinct reuse refuses 602, unresolved 603, wrong pair 601, identical retry 611** `[adopted-in-part; primary; mechanics]` (STMT-442)
+  - Formal: `single-use citation`
+  - Source: gen-spec-2 amendment 2026-12-18 (PR #145) (adopted spec amendment 2026-12-18); spec: gen-spec-2 §2.8
+  - Earlier principle: 128 geometry; continuation-only positions named in Appendix B. Adjustment: Secondary-reachable amendment in place, declared break SEC-01. Cost: citation digest per secondary act; single-use state.
+  - Test/falsifier: 96 secondary vectors executed; secondary matrix 768/768; Phase 3 secondary-emitting rerun 55,000/55,000
+  - History: 2026-12-18 amendment; statement row assigned at holes-fix landing
+- **Only enacted F=0 secondary effects; reported and projected secondary are record-only and never consume** `[adopted-in-part; primary; mechanics]` (STMT-443)
+  - Formal: `record-only outside enacted`
+  - Source: gen-spec-2 amendment 2026-12-18 (PR #145) (adopted spec amendment 2026-12-18); spec: gen-spec-2 §2.8; §1.6 clause 7
+  - Earlier principle: 128 geometry; continuation-only positions named in Appendix B. Adjustment: Secondary-reachable amendment in place, declared break SEC-01. Cost: citation digest per secondary act; single-use state.
+  - Test/falsifier: 96 secondary vectors executed; secondary matrix 768/768; Phase 3 secondary-emitting rerun 55,000/55,000
+  - History: 2026-12-18 amendment; statement row assigned at holes-fix landing
+- **Secondary authority is a verb-or-OPEN grant at clause 10 plus standing; standing is never a bypass** `[adopted-in-part; primary; mechanics]` (STMT-444)
+  - Formal: `verb/OPEN grant + standing`
+  - Source: gen-spec-2 amendment 2026-12-18 (PR #145) (adopted spec amendment 2026-12-18); spec: gen-spec-2 §2.8; §1.6 clause 10
+  - Earlier principle: 128 geometry; continuation-only positions named in Appendix B. Adjustment: Secondary-reachable amendment in place, declared break SEC-01. Cost: citation digest per secondary act; single-use state.
+  - Test/falsifier: 96 secondary vectors executed; secondary matrix 768/768; Phase 3 secondary-emitting rerun 55,000/55,000
+  - History: 2026-12-18 amendment; statement row assigned at holes-fix landing
+- **Secondary effect closes the pending situation by relation and posts no book leg; to releases recorded pending quantity with remainder explicit, may revokes only a named target grant under revoke law** `[adopted-in-part; primary; mechanics]` (STMT-445)
+  - Formal: `close pending; no book leg`
+  - Source: gen-spec-2 amendment 2026-12-18 (PR #145) (adopted spec amendment 2026-12-18); spec: gen-spec-2 §2.8
+  - Earlier principle: 128 geometry; continuation-only positions named in Appendix B. Adjustment: Secondary-reachable amendment in place, declared break SEC-01. Cost: citation digest per secondary act; single-use state.
+  - Test/falsifier: 96 secondary vectors executed; secondary matrix 768/768; Phase 3 secondary-emitting rerun 55,000/55,000
+  - History: 2026-12-18 amendment; statement row assigned at holes-fix landing
+
+## Kernel holes fix
+
+- **data.action is record data, never authority; the verb or OPEN authorises** `[candidate; primary; mechanics]` (STMT-446)
+  - Formal: `authority = verb/OPEN`
+  - Source: holes-fix 2026-12-18 (HOLE-01..06) (owner-directed fix 2026-12-18; marker records standing); spec: gen-spec-2 §1.6 clause 10; §2.8
+  - Earlier principle: Adopted spec text; kernel fixed to spec, no new law. Adjustment: Kernel-to-spec bug fix with attack+legal tests. Cost: checks already in clause pipeline; no new author steps.
+  - Test/falsifier: tests/test_holes_fix.py; mutants M13-M16 killed; Phase 2/3 reruns
+  - History: 2026-12-18 holes fix; candidate, not adopted
+- **A child profile that omits a parent bound is wider, not narrower** `[candidate; primary; mechanics]` (STMT-447)
+  - Formal: `omitted bound = widening`
+  - Source: holes-fix 2026-12-18 (HOLE-01..06) (owner-directed fix 2026-12-18; marker records standing); spec: gen-spec-2 §11 (Q37)
+  - Earlier principle: Adopted spec text; kernel fixed to spec, no new law. Adjustment: Kernel-to-spec bug fix with attack+legal tests. Cost: checks already in clause pipeline; no new author steps.
+  - Test/falsifier: tests/test_holes_fix.py; mutants M13-M16 killed; Phase 2/3 reruns
+  - History: 2026-12-18 holes fix; candidate, not adopted
+- **Record-only acts exit at clause 7; clauses 8-13 are not evaluated and must not be claimed** `[candidate; primary; mechanics]` (STMT-448)
+  - Formal: `record-only exit clause 7`
+  - Source: holes-fix 2026-12-18 (HOLE-01..06) (owner-directed fix 2026-12-18; marker records standing); spec: gen-spec-2 §1.6 clause 7
+  - Earlier principle: Adopted spec text; kernel fixed to spec, no new law. Adjustment: Kernel-to-spec bug fix with attack+legal tests. Cost: checks already in clause pipeline; no new author steps.
+  - Test/falsifier: tests/test_holes_fix.py; mutants M13-M16 killed; Phase 2/3 reruns
+  - History: 2026-12-18 holes fix; candidate, not adopted
+- **Secondary continuation cites a live pending antecedent or refuses; consumed antecedents are not live for record-only forms** `[candidate; primary; mechanics]` (STMT-449)
+  - Formal: `live pending or refuse`
+  - Source: holes-fix 2026-12-18 (HOLE-01..06) (owner-directed fix 2026-12-18; marker records standing); spec: gen-spec-2 §2.8
+  - Earlier principle: Adopted spec text; kernel fixed to spec, no new law. Adjustment: Kernel-to-spec bug fix with attack+legal tests. Cost: checks already in clause pipeline; no new author steps.
+  - Test/falsifier: tests/test_holes_fix.py; mutants M13-M16 killed; Phase 2/3 reruns
+  - History: 2026-12-18 holes fix; candidate, not adopted
+- **Closure dispositions enumerate books and pending situations alike** `[candidate; primary; mechanics]` (STMT-450)
+  - Formal: `disposition books + pending`
+  - Source: holes-fix 2026-12-18 (HOLE-01..06) (owner-directed fix 2026-12-18; marker records standing); spec: gen-spec-2 §4.4
+  - Earlier principle: Adopted spec text; kernel fixed to spec, no new law. Adjustment: Kernel-to-spec bug fix with attack+legal tests. Cost: checks already in clause pipeline; no new author steps.
+  - Test/falsifier: tests/test_holes_fix.py; mutants M13-M16 killed; Phase 2/3 reruns
+  - History: 2026-12-18 holes fix; candidate, not adopted
+
+## Authority order
+
+- **Grant comparison is pinned to the board; boundary neither narrows nor widens authority** `[adopted; primary; mechanics]` (STMT-451)
+  - Formal: `narrower compares actions/scope-kind/uses/expiry/amount/placement; boundary excluded`
+  - Source: owner card 1A 2026-12-18; EXT-WORK-022 (owner decision 2026-12-18); spec: gen-spec-2 §5.2
+  - Earlier principle: Authority only narrows; chained narrowing must be transitive. Adjustment: Spec amendment 2026-12-18 in place; kernel/second comparison aligned. Cost: one comparison dimension removed; no new checks/bytes/author steps; join presentation is list of grants.
+  - Test/falsifier: tests/test_boundary_pin.py transitivity property + chained widening 702
+  - History: 2026-12-18 amendment; adopted by Morgen card 1A
+- **No operation combines grants by syntactic join; each act is authorised by one named grant alone** `[adopted; primary; mechanics]` (STMT-452)
+  - Formal: `join(g1,g2) forbidden; cross-term act refuses unless one grant covers it`
+  - Source: owner card 1A 2026-12-18; EXT-WORK-022 (owner decision 2026-12-18); spec: gen-spec-2 §5.2
+  - Earlier principle: Authority is issued, never minted by combination; absence never wildcard. Adjustment: Spec amendment 2026-12-18 in place; kernel/second comparison aligned. Cost: one comparison dimension removed; no new checks/bytes/author steps; join presentation is list of grants.
+  - Test/falsifier: tests/test_boundary_pin.py cross-term 702, single-grant legal
+  - History: 2026-12-18 amendment; adopted by Morgen card 1A
+- **A born-empty grant (empty actions and/or uses=0) is the recorded bottom of the permission order, narrower than every grant** `[adopted; primary; mechanics]` (STMT-453)
+  - Formal: `bottom <= g for all grants g; mint(empty|uses=0) accepts`
+  - Source: owner sub-card 1B 2026-12-18; EXT-WORK-022 (owner decision 2026-12-18); spec: gen-spec-2 §5.2
+  - Earlier principle: Authority only narrows; absence never wildcard; granted nothing must be sayable on the record. Adjustment: Spec amendment 2026-12-18 in place; kernel/second mint + authority aligned. Cost: two mint refusals become acceptances; attack tests re-prove absence-never-wildcard; no new bytes/fields.
+  - Test/falsifier: tests/test_born_empty.py mint + attenuation + order
+  - History: 2026-12-18 amendment; adopted by Morgen sub-card 1B
+- **The born-empty grant authorises nothing; every act standing on it refuses, and omission is never empty** `[adopted; primary; mechanics]` (STMT-454)
+  - Formal: `act under bottom refuses 702; omission/null actions 704; negative uses 710`
+  - Source: owner sub-card 1B 2026-12-18; EXT-WORK-022 (owner decision 2026-12-18); spec: gen-spec-2 §5.2
+  - Earlier principle: Authority only narrows; absence never wildcard; granted nothing must be sayable on the record. Adjustment: Spec amendment 2026-12-18 in place; kernel/second mint + authority aligned. Cost: two mint refusals become acceptances; attack tests re-prove absence-never-wildcard; no new bytes/fields.
+  - Test/falsifier: tests/test_born_empty.py bottom authorises nothing, second agrees
+  - History: 2026-12-18 amendment; adopted by Morgen sub-card 1B
+
+## Canonical history
+
+- **Histories differing only by permutation of independent acts are the same history, digest-equal** `[adopted; primary; mechanics]` (STMT-455)
+  - Formal: `permute independent acts => history_digest equal; canonical order = lexicographically smallest topological order of dependency DAG`
+  - Source: owner card 2 2026-12-18; EXT-WORK-001+027+014 (owner decision 2026-12-18); spec: gen-spec-2 §10.1a; joins: FND-170
+  - Earlier principle: Equivalence verdict+clause+split digests (Q32); independence proved sufficient 3143 swaps 0 violations. Adjustment: Spec amendment 2026-12-18 in place; kernel/second canonical digest aligned. Cost: digest recompute O(n^2) footprint pairs reference kernel, cached; snapshot carries canonical prefix except seal barrier; arrival order of independent acts not attested.
+  - Test/falsifier: tests/test_canonical_reorder.py independent permutations 24/24 digest-equal; mutant M18 arrival-order killed
+  - History: 2026-12-18 amendment; adopted by Morgen card 2
+- **Dependent acts are never reordered; conflict is footprint write vs read/write, sufficient not necessary** `[adopted; primary; mechanics]` (STMT-456)
+  - Formal: `conflict(a,b) => arrival relative order preserved in canonical order; commuting-but-conflicting pairs stay ordered`
+  - Source: owner card 2 2026-12-18; EXT-WORK-001 footprint (owner decision 2026-12-18); spec: gen-spec-2 §10.1a; joins: FND-170
+  - Earlier principle: Fail-closed: unknown context degrades conservative, never optimistic. Adjustment: Footprint derived only from recorded history (opening/mint context); unknown sentinel conflicts with everything. Cost: footprint table becomes normative construction version; gap in footprint is digest-identity bug class.
+  - Test/falsifier: tests/test_canonical_reorder.py dependent same-book order preserved + digest differs; mints/finite-uses conflict
+  - History: 2026-12-18 amendment; adopted by Morgen card 2
+- **A seal binds the canonical digest of its prefix and is a barrier in canonical order** `[adopted; primary; mechanics]` (STMT-457)
+  - Formal: `seal_digest = canonical_history_digest(prefix); seal conflicts with every other act`
+  - Source: owner card 2 2026-12-18; d-093 seals (owner decision 2026-12-18); spec: gen-spec-2 §10.1a/§10.2; joins: FND-170
+  - Earlier principle: Seals irreversible (d-093); sealed prefix is a canonical lower set. Adjustment: Seal handler records canonical prefix digest; snapshot continuation across seal barrier needs digest+context only. Cost: seal_digest values change vs pre-amendment logs (CANON-01); no new author steps.
+  - Test/falsifier: tests/test_canonical_reorder.py seal prefix digest order-invariant
+  - History: 2026-12-18 amendment; adopted by Morgen card 2
+
+## Typed values
+
+- **A typed digest value is algorithm-tagged sha256:<64 lowercase hex>; bare hex refuses, never normalised** `[adopted; primary; mechanics]` (STMT-458)
+  - Formal: `digest_value =~ ^sha256:[0-9a-f]{64}$ else refuse 710`
+  - Source: Cards 1-12 2026-12-18/19 (owner decision Cards 1-12); spec: gen-spec-2 §8.4; joins: FND-172
+  - Earlier principle: Spec 8.4 algorithm-tagged (Q53). Adjustment: Kernel adjusted to spec, DIGEST-01. Cost: 7 bytes/value; conversion explicit migration.
+  - Test/falsifier: tests/test_cards1_12.py tagged accepts bare/upper/wrong-algo refuse
+  - History: 2026-12-19 cards application staged
+
+## Vocabulary
+
+- **Changing it changes verdict/authority/truth => separate senses; schema terms qualified, bare banned terms refuse lint** `[adopted; primary; mechanics]` (STMT-459)
+  - Formal: `standing test + qualified vocabulary (Card 2)`
+  - Source: Cards 1-12 2026-12-18/19 (owner decision Cards 1-12); spec: design vocabulary; joins: FND-171
+  - Earlier principle: Conflation audit 2026-12-18. Adjustment: Glossary/lint standing rule. Cost: lint at schema commit.
+  - Test/falsifier: glossary lint tests 34
+  - History: 2026-12-19 cards application staged
+
+## Bridge data
+
+- **Every data field belongs to exactly one declared bucket; undeclared field refuses at bridge census** `[adopted; primary; mechanics]` (STMT-460)
+  - Formal: `data = kernel_checked + bridge_envelope + provenance_policy; undeclared => refuse`
+  - Source: Cards 1-12 2026-12-18/19 (owner decision Cards 1-12); spec: bridge census; joins: FND-171
+  - Earlier principle: data.action spoof HOLE-01. Adjustment: Three-bucket split enforced. Cost: bridge declaration per operation.
+  - Test/falsifier: data-bridge probes 21
+  - History: 2026-12-19 cards application staged
+
+## Facets
+
+- **Facets are assertion acts citing capture, never many-valued kernel kind; tagging grants nothing** `[adopted; primary; mechanics]` (STMT-461)
+  - Formal: `singular k; facet act cites D0; authority never reads topic/service`
+  - Source: Cards 1-12 2026-12-18/19 (owner decision Cards 1-12); spec: bridge facets; joins: FND-171
+  - Earlier principle: Kind dilemma 2026-12-18. Adjustment: Facet v1 topic/service/sensitivity declared vocab. Cost: one act per facet, frame factors context.
+  - Test/falsifier: kind-facet-frame tests 18
+  - History: 2026-12-19 cards application staged
+
+## Outcomes
+
+- **Routine outcomes are per-act honest by default; atomicity only where declared indivisible** `[adopted; primary; mechanics]` (STMT-462)
+  - Formal: `partial receipt lists recorded/refused per act`
+  - Source: Cards 1-12 2026-12-18/19 (owner decision Cards 1-12); spec: service outcomes; joins: FND-171
+  - Earlier principle: Partial failure manufacturing case. Adjustment: Atomic declared per operation. Cost: receipt complexity.
+  - Test/falsifier: frame partial-outcome tests
+  - History: 2026-12-19 cards application staged

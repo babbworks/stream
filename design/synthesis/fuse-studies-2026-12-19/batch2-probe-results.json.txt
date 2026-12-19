@@ -1,0 +1,114 @@
+{
+  "C010_parallel_causes": {
+    "joint_co_cause_both_cited": "accept once",
+    "joint_co_cause_one_missing": "refuse: co-cause set incomplete",
+    "identical_retry_flagged": "accepted no-op: records nothing, no grant use, no double-produce (\u00a77.2)",
+    "identical_retry_unflagged": "refuse 611 (\u00a77.2)",
+    "rival_acts": {
+      "recorded": [
+        "X claims effect E",
+        "Y claims effect E"
+      ],
+      "winner": null,
+      "effect_posted": false,
+      "reader": "shows rivalry, no-supremum (\u00a77.2)"
+    },
+    "benign_race_either_suffices": {
+      "as_co_cause_set": "wrong: would refuse until both arrive, but either alone should produce",
+      "as_rivals": "wrong: would block both, but neither is illegitimate",
+      "as_retry": "wrong: causes are distinct acts, not identical content",
+      "verdict": "GAP: no spec form; STMT-220 correctly parked; owner framing owed"
+    }
+  },
+  "C014_authored_rewiring": {
+    "grant": {
+      "guard": "covering grant + scope",
+      "anchor": "\u00a75 grant law",
+      "guarded": "accept",
+      "unguarded": "refuse: guard failed (covering grant + scope)"
+    },
+    "revoke": {
+      "guard": "granter or root standing",
+      "anchor": "\u00a75.2 / 702",
+      "guarded": "accept",
+      "unguarded": "refuse: guard failed (granter or root standing)"
+    },
+    "amend": {
+      "guard": "never widens",
+      "anchor": "\u00a715 amend-never-widens; centre vocab unchangeable by amend",
+      "guarded": "accept",
+      "unguarded": "refuse: guard failed (never widens)"
+    },
+    "defer": {
+      "guard": "NO direct act shape found",
+      "anchor": "horizon/pace are annotation \u00a73.2; profile may promote \u00a711.6",
+      "guarded": "GAP: defer maps to annotation/promotion, not a rewiring act",
+      "unguarded": "GAP: defer maps to annotation/promotion, not a rewiring act"
+    },
+    "reach": {
+      "guard": "contact homomorphism-or-refuse + receiver admission",
+      "anchor": "\u00a711.7 / 708",
+      "guarded": "accept",
+      "unguarded": "refuse: guard failed (contact homomorphism-or-refuse + receiver admission)"
+    },
+    "continuous_weight_flow": "refuse: no act shape; rejected in fuse dialogue",
+    "off_log_change": "refuse: off-log graph change has no act shape; fold would not reproduce it"
+  },
+  "C044_authored_thresholds": {
+    "pilot_declaration": {
+      "profile": "fuse-batch2-threshold-pilot",
+      "version": 1,
+      "parameters": [
+        {
+          "name": "max_posting_kg",
+          "type": "quantity",
+          "unit": "kg",
+          "range": [
+            0,
+            100
+          ],
+          "default": null
+        }
+      ],
+      "promotion": {
+        "field": "max_posting_kg",
+        "bridge": "posting quantity compared to declared bound at profile legality",
+        "declared_loss": "quantities above bound inexpressible in this profile; base kernel unaffected",
+        "cost": "1 local comparison per posting in profile; 0 bytes ordinary acts; declaration bytes once"
+      }
+    },
+    "at_bound_promoted_100kg": "accept",
+    "over_bound_promoted_101kg": "refuse 707 clause 12: profile parameter bound (\u00a711.6 discriminating vector)",
+    "over_bound_unpromoted_101kg": "accept at base: declaration alone promotes nothing (\u00a711.6); bound is annotation",
+    "bound_omitted": "refuse: parameter omission, no default enters legality (\u00a711.5)",
+    "discriminating_pair": "101kg legal without promotion, refused 707/12 with it: \u00a711.6 vector form satisfied in model"
+  },
+  "C037_standing_stages": {
+    "high_score_no_tap": "refuse: admissibility is owner-set; score 0.99 does not admit",
+    "owner_tap": "accept: recognition -> realisation on owner tap, recorded",
+    "skip_stage": "refuse: stages are sequential, no skipping",
+    "stage_assignment_14": {
+      "recognition": [
+        "C017 usefulness unproven",
+        "C029 global question unnamed",
+        "C030 naming-only evidence",
+        "C040 parked (below recognition, verbal)"
+      ],
+      "realisation": [
+        "C007",
+        "C011",
+        "C012",
+        "C014",
+        "C016",
+        "C024",
+        "C037",
+        "C044",
+        "C006 candidate census"
+      ],
+      "verification": [
+        "C010 partly: duplicate classes in conformance; co-cause/benign-race not yet"
+      ]
+    }
+  }
+}
+ALL BATCH2 PROBE ASSERTIONS PASS
