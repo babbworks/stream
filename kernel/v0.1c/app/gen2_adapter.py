@@ -703,17 +703,26 @@ def facet_assertion_act(board, actor, target_digest, facet, value):
     Assertion is a later act; the target act never changes.
     Subject s is the capture digest itself, cited by this act
     (facet/subject-citation binding; s=actor refuses 712)."""
-    board = namefold.fold_name(board, "board")
-    actor = namefold.fold_name(actor, "actor")
-    facet = namefold.fold_name(facet, "facet name")
-    value = namefold.fold_name(value, "facet value")
     return {"kind": "act", "c": 74, "phase": "instant",
             "stratum": "reported", "actor": actor, "board": board,
-            "s": target_digest, "o": board,
-            "k": FACET_KIND,
+            "s": target_digest, "o": board, "k": FACET_KIND,
             "m": {"type": "text", "value": f"{facet}={value}"},
             "src": "facet-assertion", "cites": [target_digest.removeprefix("sha256:")],
             "data": {"kernel": {"facet_assertion": {
                 "target_digest": target_digest, "facet": facet,
                 "value": value}},
                      "bridge": {}, "provenance": {"source": "facet"}}}
+
+
+_facet_assertion_act_unfolded = facet_assertion_act
+
+
+def facet_assertion_act(board, actor, target_digest, facet, value):
+    """Case-folding wrapper (§2.4): names fold before the act is
+    built; target_digest is exact tier, never folded."""
+    return _facet_assertion_act_unfolded(
+        namefold.fold_name(board, "board"),
+        namefold.fold_name(actor, "actor"),
+        target_digest,
+        namefold.fold_name(facet, "facet name"),
+        namefold.fold_name(value, "facet value"))
