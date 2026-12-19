@@ -194,4 +194,6 @@ antecedent digest, pair identity, and expected 600/601/602/603/
   define_kind c18 under grant, board-scoped; undeclared kind
   reference refuses 712 every phase/stratum incl. reported/sample;
   redefinition refuses. Adapter enforcement PR #160 main 9b48f18;
-  kernel-native enforcement still owed.
+  kernel-native enforcement landed 2026-12-19 (check before
+  clause-7 record-only exit; board with zero declarations
+  unpoliced, named softness).
