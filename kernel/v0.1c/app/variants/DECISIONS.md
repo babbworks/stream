@@ -59,3 +59,14 @@ decision. Owner questions remain open until the owner decides them.
 - Chosen: browser-local preferences keyed by genesis digest, explicitly labelled local and non-authoritative; names and selected digest lists only. This is a provisional UI convenience, not a decision on Views storage.
 - Why: it enables local demo review without inventing an act or cross-provider store. Interpretive code: local selection controls replace repeated manual board selection; they never alter replay or grant authority.
 - Cost: browser-bound, clearable and not portable; named sets do not yet persist filter definitions. Revisit on the owner's Views-storage and portability decision.
+
+## APP-005 — Awaiting-me, snapshot freshness and fact drill-through (provisional)
+
+- Date: 2026-12-19. Context: D1 finish; viewer boundary from APP-003; dispatch/return/review/join kinds are declared at provisioning (`service/dispatch`, `service/returns`, `service/review`).
+- Options for awaiting-me: show assignee-side work too; treat an unverified viewer as an empty list; evaluate only what a verified viewer can be.
+- Chosen: `board_index.awaiting` folds the declared seam over a board's log: a return no review/join cites is owed a review; the latest return per dispatch predominates (`service/returns`). Only a verified board-read owner claim evaluates a board, because the Writer verifies owners only. Unverified, refused and error boards are reported as not evaluated (unknown), never as an empty list. Slug and assignee appear only when both acts are visible without reveal; a private return shows its position only. Assignee-side "work owed to me" is not evaluated and the UI says so.
+- Freshness: `board_index.freshness` re-verifies each log's chain and compares the head digest with the one the snapshot displayed: current, stale (shows the new head), missing, or unknown (log changed while reading, chain failed). It checks head digest only: it does not detect new or newly visible boards, and it does not replay. Checked on load, on tab focus, and on request. Names are matched against listed directories, so no path traversal.
+- Drill-through: every derived fact in the board summary (owner, purpose, horizon, pace, suspension mode, state, parent, members, live grants, head, act count) carries buttons that open the visible acts it was derived from; a derived fact with none says "no visible source act". Facts that are not derived (label, chain status, replay status, children) carry none.
+- Interpretive code: the review-owed rule and latest-return-wins rule, isolated in `awaiting_review`. Nothing is stored; the log stays authority.
+- Cost: each awaiting request lists boards (a full discover) and re-reads the evaluated logs; freshness re-hashes each chain. Not measured beyond the demo (3 boards, 139 acts).
+- Revisit: owner decision on identity beyond owners (assignee viewers), directory/bridge scope, and measured scale.

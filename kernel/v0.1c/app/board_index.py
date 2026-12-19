@@ -211,3 +211,103 @@ def discover(workspace: Path):
     for item in result['boards']:
         item['children'] = [b['name'] for b in result['boards'] if b.get('parent') == item['name']]
     return result
+
+
+# --- D1 awaiting-me (derived, owner-verified) and snapshot freshness -----------
+
+def _cited(act):
+    return {'sha256:' + str(c).removeprefix('sha256:') for c in act.get('cites') or []}
+
+
+def awaiting_review(records, visible_digests):
+    """Returns recorded on a board that no review/join cites yet.
+
+    Fold over the declared dispatch -> return -> review/join seam; nothing is
+    stored. A dispatch's latest return predominates (service/returns), so an
+    older return is not owed a review once a newer one exists. Slug and
+    assignee are shown only when both acts are visible without reveal.
+    """
+    by_digest = {r.get('act_digest'): r for r in records}
+    decided, latest = set(), {}
+    for rec in records:
+        act = rec['envelope']['act']
+        if act.get('k') in ('review', 'join'):
+            decided |= _cited(act)
+        elif act.get('k') == 'return':
+            dispatch = next((d for d in _cited(act) if (by_digest.get(d) or {}).get('envelope', {})
+                             .get('act', {}).get('k') == 'dispatch'), None)
+            latest[dispatch or rec['act_digest']] = rec
+    items = []
+    for rec in sorted(latest.values(), key=lambda r: r['position']):
+        if rec['act_digest'] in decided:
+            continue
+        dispatch = next((by_digest[d] for d in _cited(rec['envelope']['act']) if d in by_digest
+                         and by_digest[d]['envelope']['act'].get('k') == 'dispatch'), None)
+        shown = rec['act_digest'] in visible_digests
+        both = shown and dispatch is not None and dispatch['act_digest'] in visible_digests
+        info = ((dispatch['envelope']['act'].get('data') or {}).get('bridge') or {}).get('dispatch') or {} if both else {}
+        items.append({'return_position': rec['position'], 'return_visible': shown,
+                      'dispatch_position': dispatch['position'] if dispatch else None,
+                      'slug': info.get('slug'), 'assignee': info.get('assignee')})
+    return items
+
+
+def awaiting(writer, workspace, claims):
+    """Awaiting-me per listed board. Only a verified board-read owner claim evaluates a board.
+
+    The Writer's viewer boundary verifies board owners only, so the viewer's
+    identity here is always the verified owner; work owed by other principals
+    (assignee side) is not evaluated, and that is stated in the result.
+    """
+    claims = claims if isinstance(claims, dict) else {}
+    out = {'derived': True, 'seam': 'dispatch/return/review/join',
+           'evaluates': 'returns awaiting review by the verified board owner', 'boards': []}
+    for board in discover(workspace)['boards']:
+        name = board['name']
+        row = {'name': name, 'genesis_digest': board['genesis_digest'], 'status': 'unverified',
+               'reason': 'viewer-unauthenticated', 'items': []}
+        out['boards'].append(row)
+        if not isinstance(claims.get(name), dict):
+            continue
+        try:
+            records = writer.board(name).acts()
+            verified = viewer_auth.authorize_private(
+                writer, {'viewer_envelope': claims[name]}, {viewer_auth.board_owner(records)},
+                'board-read', {'board': namefold.fold_name(name, 'board')})
+        except viewer_auth.ViewerRefusal as exc:
+            row.update(status='refused', reason=exc.reason)
+            continue
+        except (OSError, ValueError, KeyError, TypeError):
+            row.update(status='error', reason='board unreadable')
+            continue
+        visible = {r.get('act_digest') for r in _visible_records(records)}
+        row.update(status='verified', reason=None, operator=verified.get('operator'),
+                   items=awaiting_review(records, visible), withheld_acts=len(records) - len(visible))
+    return out
+
+
+def freshness(workspace, heads):
+    """Compare each snapshot head digest with the log's head now (chain re-verified, no replay)."""
+    root = Path(workspace) / '.writer'
+    dirs = {p.name: p for p in root.iterdir() if p.is_dir() and not p.is_symlink()} if root.is_dir() else {}
+    out = {}
+    for name, head in list((heads or {}).items())[:500]:
+        if not isinstance(name, str) or not isinstance(head, str):
+            continue
+        path = dirs[name] / 'log.jsonl' if name in dirs else None
+        if path is None or path.is_symlink() or not path.is_file():
+            out[name] = {'status': 'missing', 'snapshot_head': head}
+            continue
+        try:
+            _, chain, raced = _snapshot(path)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
+            out[name] = {'status': 'unknown', 'reason': 'log unreadable', 'snapshot_head': head}
+            continue
+        if raced or chain['status'] != 'verified':
+            out[name] = {'status': 'unknown', 'snapshot_head': head,
+                         'reason': 'log changed while reading' if raced else chain['reason']}
+        elif chain['head'] == head:
+            out[name] = {'status': 'current', 'head': head}
+        else:
+            out[name] = {'status': 'stale', 'snapshot_head': head, 'head': chain['head']}
+    return {'derived': True, 'checked': 'chain head digest only', 'boards': out}

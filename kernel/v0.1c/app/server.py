@@ -503,6 +503,12 @@ def handler(app):
                             "operator": verified.get("operator"), "note": "Claim is checked again on each read."})
                     if path == "/api/writer/boards":
                         return self.send_data(200, board_index.discover(app.workspace))
+                    if path == "/api/writer/boards/awaiting":
+                        return self.send_data(200, board_index.awaiting(
+                            app.writer, app.workspace, body.get("claims")))
+                    if path == "/api/writer/boards/freshness":
+                        return self.send_data(200, board_index.freshness(
+                            app.workspace, body.get("heads")))
                     if path == "/api/writer/act":
                         board_name = body.get("board", "babb-work")
                         position = int(body.get("position", 0))
