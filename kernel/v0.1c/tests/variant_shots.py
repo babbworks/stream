@@ -45,6 +45,8 @@ SHOTS = [
     ("logger", "document.querySelector('[data-writer-tab=logger]').click(), true"),
     ("act-panel", "document.querySelector('#entries .position.piece').click(), true"),
     ("registry", "document.querySelector('[data-writer-tab=registry]').click(), true"),
+    *[(name, f"document.querySelector('[data-writer-tab={name}]').click(), true")
+      for name in ("dispatch", "returns", "review", "publishing", "filing")],
 ]
 
 
@@ -113,6 +115,8 @@ def main():
             if args.theme:
                 evaluate(f"showTheme({args.theme!r}), true")
             for name, action in SHOTS:
+                if name not in ("log-panel", "act-panel"):
+                    evaluate("closePanel(), true")
                 evaluate(action)
                 time.sleep(.8)
                 data = call("Page.captureScreenshot", {"format": "png"})["data"]
