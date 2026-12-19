@@ -23,9 +23,30 @@ def board_owner(records):
     return None
 
 
+RANK = {"public": 0, "internal": 1, "private": 2}
+
+
+def effective_sensitivity(item, owner):
+    """Most restrictive of the captured value and every assertion, so a later assertion
+    cannot lower it. A lowering counts only when the board owner or the capturing
+    principal made it AND it was verified."""
+    level = item.get("captured_sensitivity") or item.get("sensitivity") or "private"
+    for a in (item.get("facet_history") or {}).get("sensitivity", []):
+        v = a.get("value")
+        if v not in RANK:
+            continue
+        trusted = a.get("authentication") == "verified" and a.get("assertor") in (owner, item.get("principal"))
+        if RANK[v] > RANK[level] or (trusted and RANK[v] < RANK[level]):
+            level = v
+    return level
+
+
 def reveal_decision(item, owner):
-    """Private text is revealed only for a verified entry by the board owner."""
-    if item.get("sensitivity") != "private":
+    """Private text is revealed only for a verified entry by the board owner.
+
+    This judges the entry's author, not the viewer: the app has one loopback session
+    and no per-viewer identity yet. Viewer authentication is an open owner decision."""
+    if effective_sensitivity(item, owner) != "private":
         return {"allowed": True, "reason": "not private"}
     status = (item.get("authentication") or {}).get("status")
     if status != "verified":
@@ -35,11 +56,16 @@ def reveal_decision(item, owner):
     return {"allowed": True, "reason": "verified owner"}
 
 
-def redact_private(item):
-    """Sensitivity governs all facet text: private rows carry no topic or service."""
-    if item.get("sensitivity") != "private":
+def redact_private(item, owner=None):
+    """Sensitivity governs all facet text: a private row carries no topic, service,
+    facet history, text or material digest. Byte count and type stay."""
+    if effective_sensitivity(item, owner) != "private":
         return item
-    out = {k: v for k, v in item.items() if k not in HIDDEN_WHEN_PRIVATE}
+    out = {k: v for k, v in item.items() if k not in HIDDEN_WHEN_PRIVATE and k != "captured_sensitivity"}
+    out["sensitivity"] = "private"
+    out["text"] = None
+    if out.get("material"):
+        out["material"] = {k: v for k, v in out["material"].items() if k in ("bytes", "media_type")}
     out["facets_hidden"] = True
     return out
 
@@ -52,9 +78,7 @@ def gate_read(item, owner):
     item = {**item, "reveal": decision}
     if decision["allowed"]:
         return item
-    item = redact_private(item)
-    item["text"] = None
-    return item
+    return {**redact_private(item, owner), "reveal": decision}
 
 
 def _acts(records):
@@ -87,14 +111,40 @@ def act_detail(writer, board_name, position):
         if isinstance(fa, dict) and fa.get("target_digest") == rec.get("act_digest"):
             citing.append({"position": other.get("position"), "facet": fa.get("facet"), "value": fa.get("value"),
                            "assertor": other["envelope"].get("principal")})
-    sensitivity = ((((act.get("data") or {}).get("bridge") or {}).get("question")
-                    or ((act.get("data") or {}).get("bridge") or {}).get("note") or {}).get("sensitivity"))
+    owner = board_owner(records)
+    bridge = (act.get("data") or {}).get("bridge") or {}
+    held = bridge.get("question") or bridge.get("note") or {}
+    target = rec
+    fa_self = ((act.get("data") or {}).get("kernel") or {}).get("facet_assertion")
+    if isinstance(fa_self, dict):  # a facet act is as private as the act it cites
+        target = next((r for r in records if r.get("act_digest") == fa_self.get("target_digest")), rec)
+        t_bridge = (target["envelope"]["act"].get("data") or {}).get("bridge") or {}
+        held = t_bridge.get("question") or t_bridge.get("note") or held
+    sens_item = {"captured_sensitivity": held.get("sensitivity"), "sensitivity": held.get("sensitivity"),
+                 "principal": target["envelope"].get("principal"),
+                 "authentication": target.get("identity_verification")
+                 or {"status": "unverified-import" if target["envelope"].get("identity") else "label-only"},
+                 "facet_history": {"sensitivity": [
+                     {"value": (((o["envelope"]["act"].get("data") or {}).get("kernel") or {}).get("facet_assertion") or {}).get("value"),
+                      "assertor": o["envelope"].get("principal"),
+                      "authentication": (o.get("identity_verification") or {}).get("status",
+                          "unverified-import" if o["envelope"].get("identity") else "label-only")}
+                     for o in records
+                     if (((o["envelope"]["act"].get("data") or {}).get("kernel") or {}).get("facet_assertion") or {}).get("target_digest") == target.get("act_digest")
+                     and (((o["envelope"]["act"].get("data") or {}).get("kernel") or {}).get("facet_assertion") or {}).get("facet") == "sensitivity"]}}
+    sensitivity = effective_sensitivity(sens_item, owner) if held else None
+    decision = reveal_decision(sens_item, owner) if held else {"allowed": True, "reason": "not private"}
+    hidden = not decision["allowed"]
     if sensitivity == "private":  # sensitivity governs all facet text
         citing = [{"position": c["position"], "hidden": True} for c in citing]
-    return {"board": board_name, "position": position, "derived": True,
-            "act_digest": rec.get("act_digest"), "prev": rec.get("prev"), "canonical": rec.get("canonical"),
-            "envelope": {k: env.get(k) for k in ("request_key", "principal", "recorder", "operator_stance",
-                                                 "scope_pin", "bridge", "facets")},
+    envelope = {k: env.get(k) for k in ("request_key", "principal", "recorder", "operator_stance",
+                                        "scope_pin", "bridge", "facets")}
+    if hidden:
+        envelope["facets"] = None
+    return {"withheld": hidden, "withheld_reason": decision["reason"] if hidden else None, "board": board_name, "position": position, "derived": True,
+            "act_digest": rec.get("act_digest"), "prev": rec.get("prev"),
+            "canonical": None if hidden else rec.get("canonical"),
+            "envelope": envelope,
             "identity_claim": {"claimed": sorted((env.get("identity") or {}).keys()),
                                "verification": rec.get("identity_verification")
                                or {"status": "unverified-import" if env.get("identity") else "label-only"}},

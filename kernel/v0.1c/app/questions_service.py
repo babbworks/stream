@@ -187,6 +187,7 @@ def _fold(writer, board):
                 "topic": q.get("topic"),
                 "service": q.get("service", "questions"),
                 "sensitivity": q.get("sensitivity", "private"),
+                "captured_sensitivity": q.get("sensitivity", "private"),
                 "principal": env.get("principal"),
                 "recorder": env.get("recorder"),
                 "operator_stance": env.get("operator_stance"),
@@ -196,12 +197,13 @@ def _fold(writer, board):
                 "status": "open", "facets": {}}
         fa = kernel.get("facet_assertion")
         if isinstance(fa, dict):
-            assertions.append({**fa, "assertor": env.get("principal"), "at": rec.get("position")})
+            assertions.append({**fa, "assertor": env.get("principal"), "at": rec.get("position"),
+                               "auth": (rec.get("identity_verification") or {}).get("status", "unverified-import" if env.get("identity") else "label-only")})
     for fa in assertions:  # latest assertion predominates in the fold
         q = questions.get(fa.get("target_digest"))
         if q is not None:
             q.setdefault("facet_history", {}).setdefault(fa.get("facet"), []).append(
-                {"value": fa.get("value"), "assertor": fa.get("assertor"), "position": fa.get("at")})
+                {"value": fa.get("value"), "assertor": fa.get("assertor"), "position": fa.get("at"), "authentication": fa.get("auth")})
             q["facets"][fa.get("facet")] = fa.get("value")
             if fa.get("facet") in ("topic", "service", "sensitivity"):
                 q[fa["facet"]] = fa.get("value")

@@ -337,7 +337,8 @@ def handler(app):
                                     topic=body.get("topic"),
                                     sensitivity=body.get("sensitivity"),
                                     search=body.get("search"))
-                                d["notes"] = [act_views.redact_private(n) for n in d["notes"]]
+                                owner = act_views.board_owner(app.writer.board(body.get("board", "babb-work")).acts())
+                                d["notes"] = [act_views.redact_private(n, owner) for n in d["notes"]]
                                 return self.send_data(200, d)
                             note = logger_service.read_note(
                                 app.writer, body.get("board", "babb-work"),
@@ -375,7 +376,8 @@ def handler(app):
                                     app.writer, body.get("board", "babb-work"),
                                     topic=body.get("topic"),
                                     sensitivity=body.get("sensitivity"))
-                                d["questions"] = [act_views.redact_private(q) for q in d["questions"]]
+                                owner = act_views.board_owner(app.writer.board(body.get("board", "babb-work")).acts())
+                                d["questions"] = [act_views.redact_private(q, owner) for q in d["questions"]]
                                 return self.send_data(200, d)
                             if path.endswith("/read"):
                                 q = questions_service.read_question(
