@@ -9,7 +9,7 @@ from stream_kernel.kernel import Kernel, Act, Scope, OPEN, act_digest
 def opening(board="plant", **over):
     d = {"horizon": "standing-with-review", "reason_relation": "serves",
          "purpose": "p", "pace": "per-shift", "suspension_mode": "holding",
-         "owner": "root", "horizon_deadline": OPEN, "units": {"cash": "usd"},
+         "owner": "root", "horizon_deadline": OPEN, "units": {"cash": "usd", "work": "text", "seed:item": "item"},
          "owner_grant": {"actions": {OPEN},
                          "scope": Scope(OPEN, OPEN, board, OPEN, OPEN),
                          "placement": OPEN}}

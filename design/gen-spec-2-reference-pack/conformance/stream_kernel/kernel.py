@@ -1601,6 +1601,30 @@ class Kernel:
         bad = self._interval_citation_checks(act, board)
         if bad:
             return bad
+        # Kind declaration (spec 8.5a, KIND-01): undeclared kind
+        # reference refuses 712 every phase/stratum, before the
+        # record-only exit. Declared = opening units + define_kind.
+        if board is not None and act.kind not in (
+                "genesis", "initiate", "define_kind"):
+            declared = set(board.units or {})
+            for h in self.history:
+                if h.kind == "define_kind" and h.board == act.board:
+                    declared.add((h.data or {}).get("name"))
+            refs = []
+            if isinstance(act.roles, dict) and act.roles.get("k"):
+                refs.append(act.roles["k"])
+            if isinstance(act.data, dict):
+                if act.data.get("kind"):
+                    refs.append(act.data["kind"])
+                for leg in act.data.get("legs") or []:
+                    if isinstance(leg, (list, tuple)) and leg:
+                        refs.append(leg[0])
+            for ref in refs:
+                if isinstance(ref, str) and declared and \
+                        ref not in declared:
+                    return Verdict.refuse(
+                        712, "kind/undeclared unknown-kind: declare via opening "
+                        "units or define_kind (spec 8.5a)", ref)
         # Clause-7 record-only exit (spec 1.6): sample / non-enacted
         # generic acts passing clauses 1-7 accept here; clauses 8-13
         # (bridge effect, board time/horizon, authority, books,
