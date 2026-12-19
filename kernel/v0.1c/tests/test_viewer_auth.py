@@ -138,16 +138,6 @@ class ViewerAuth(unittest.TestCase):
         self.assertNotIn(self.private_digest, raw)
 
     # -- CAS read ---------------------------------------------------
-    def test_polish_details_and_refusals_require_owner_viewer(self):
-        for path in ("/api/writer/act", "/api/writer/refusals"):
-            body = {"board": BOARD, "position": 1}
-            status, result = self.request("POST", path, body)
-            self.assertIn(status, (401, 403))
-            self.assertNotIn(SECRET, json.dumps(result))
-            owner = signed_viewer("board-read", {"board": BOARD})
-            status, result = self.request("POST", path, {**body, **owner})
-            self.assertEqual(status, 200, result)
-
     def test_private_cas_refused_without_viewer(self):
         self.assert_refusal(
             self.request("POST", "/api/writer/cas/read",

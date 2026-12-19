@@ -795,6 +795,24 @@ ENACTED_ONLY = frozenset(BRIDGE) - {"act"}
 CANONICAL_UNITS = {"material": "kg", "hours": "h", "credit": "unit",
                    "delivery": "unit", "work": "unit"}
 
+# Kernel built-in kinds (owner decision 2026-12-19, KIND-02):
+# synthesized by bridge compilation at const:k sites -- revoke/
+# amend_grant (grant), auto_accept (admit), post_pair
+# (category-pair), close_offer/accept/carry_out/force (close),
+# anchor (clock). Auto-declared in every genesis/initiate opening
+# unit table: no board-creation friction, no hidden exemption --
+# they are declared kinds, listed in board units, and redefining
+# one refuses like any declared kind. Service kinds are NOT
+# built-ins; they are opt-in per board template/profile.
+# Census of other synthesized k sources, not kind references:
+# grant/delegate k=data.actions is the action vocabulary (set-
+# valued), initiate k=data.parent is a board identity. Neither
+# is checked against declared kinds; grant scope.kind IS a kind
+# reference and must be declared (712 otherwise).
+BUILTIN_KINDS = {"grant": "unit", "admit": "unit",
+                 "category-pair": "unit", "close": "unit",
+                 "clock": "unit"}
+
 # -- case-folding law (owner cards, 2026-12-19; issue #185) -----------
 # (1) Names fold A-Z before canonicalisation/digest: case twins are
 #     the same act (611 / flagged-retry no-op). Declared break for
@@ -1312,6 +1330,8 @@ def act_footprint(act, ctx=None, derived_record=None):
         if isinstance(units, dict):
             for _kn in units:
                 W.add(("kind", b, _kn))
+        for _kn in BUILTIN_KINDS:
+            W.add(("kind", b, _kn))
     else:
         R |= {("board-state", b), ("profile", b)}
     # KIND-01 audit fix: any explicit kind reference reads the
@@ -1325,6 +1345,11 @@ def act_footprint(act, ctx=None, derived_record=None):
     for _leg in d.get("legs") or []:
         if isinstance(_leg, (list, tuple)) and _leg:
             _refs.append(_leg[0])
+    _scope = d.get("scope")
+    if isinstance(_scope, Scope):
+        for _v in (_scope.kind, _scope.amount_kind):
+            if isinstance(_v, str):
+                _refs.append(_v)
     for _ref in _refs:
         if act.kind == "define_kind" and _ref == d.get("name"):
             continue
@@ -2029,24 +2054,49 @@ class Kernel:
         bad = self._interval_citation_checks(act, board)
         if bad:
             return bad
-        # Kind declaration (spec 8.5a, KIND-01): undeclared kind
-        # reference refuses 712 every phase/stratum, before the
-        # record-only exit. Declared = opening units + define_kind.
-        if board is not None and act.kind not in (
-                "genesis", "initiate"):
-            declared = set(board.units or {})
-            for h in self.history:
-                if h.kind == "define_kind" and h.board == act.board:
-                    declared.add((h.data or {}).get("name"))
+        # Kind declaration (spec 8.5a, KIND-01/KIND-02): undeclared
+        # kind reference refuses 712 every phase/stratum, before
+        # the record-only exit. Declared = opening units (kernel
+        # built-ins auto-declared there) + define_kind. References
+        # include roles.k, kind data, posting legs, grant
+        # scope.kind/amount_kind (owner decision: prospective
+        # grant scope naming an undeclared kind refuses), opening
+        # owner/initial grant scopes, and synthesized const:k
+        # bridge labels. Not kind references (census): grant/
+        # delegate k=data.actions (action vocabulary), initiate
+        # k=data.parent (board identity).
+        if board is not None or act.kind in ("genesis", "initiate"):
+            if act.kind in ("genesis", "initiate"):
+                declared = set(BUILTIN_KINDS) | set(
+                    (act.data or {}).get("units") or {})
+            else:
+                declared = set(board.units or {})
+                for h in self.history:
+                    if h.kind == "define_kind" and h.board == act.board:
+                        declared.add((h.data or {}).get("name"))
             refs = []
             if isinstance(act.roles, dict) and act.roles.get("k"):
                 refs.append(act.roles["k"])
+            if bridge is not None:
+                for _role, _source in bridge.roles:
+                    if _role == "k" and _source.startswith("const:"):
+                        refs.append(_source[6:])
             if isinstance(act.data, dict):
                 if act.data.get("kind"):
                     refs.append(act.data["kind"])
                 for leg in act.data.get("legs") or []:
                     if isinstance(leg, (list, tuple)) and leg:
                         refs.append(leg[0])
+                _scopes = [act.data.get("scope")]
+                for _spec in [act.data.get("owner_grant")] + list(
+                        act.data.get("initial_grants") or []):
+                    if isinstance(_spec, dict):
+                        _scopes.append(_spec.get("scope"))
+                for _scope in _scopes:
+                    if isinstance(_scope, Scope):
+                        for _v in (_scope.kind, _scope.amount_kind):
+                            if isinstance(_v, str):
+                                refs.append(_v)
             for ref in refs:
                 if act.kind == "define_kind" and isinstance(act.data, dict) \
                         and ref == act.data.get("name"):
@@ -2832,7 +2882,7 @@ class Kernel:
                   profile_hash=frozen.hash if frozen else None,
                   params=copy.deepcopy(params),
                   placement=dict(d.get("placement", {})),
-                  units=dict(d.get("units", {})),
+                  units={**BUILTIN_KINDS, **dict(d.get("units", {}))},
                   horizon_deadline=d["horizon_deadline"],
                   genealogy=tuple(d.get("genealogy", ())))
         b.members.add(owner)

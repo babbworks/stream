@@ -28,6 +28,17 @@ BRIDGE_ID = "bridge/board-provision/1"
 GRANT_ACTIONS = ["note", "journal", "declare", "post", "issue"]
 DECLARED_KINDS = ("capture", "facet-assertion", "dispatch",
                   "return", "review", "join")
+# Board templates (owner decision 2026-12-19): kernel built-in
+# kinds (grant/admit/category-pair/close/clock) auto-declare in
+# genesis by kernel law; service kinds are opt-in by template so
+# simple boards are not populated with unused services.
+TEMPLATES = {
+    "plain": (),
+    "work": DECLARED_KINDS,
+    "factory": DECLARED_KINDS + ("route", "acceptance",
+                                 "external-event", "publication",
+                                 "filing"),
+}
 
 
 class ProvisionError(ValueError):
@@ -52,7 +63,13 @@ def _act(kind, c, kernel, bridge=None, **kw):
             **kw}
 
 
-def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS):
+def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS,
+              template="work"):
+    if template not in TEMPLATES:
+        raise ProvisionError(
+            f"unknown board template {template!r}; "
+            f"choose one of {sorted(TEMPLATES)}")
+    declared_kinds = TEMPLATES[template]
     try:
         board = namefold.fold_name(board, "board")
         owner = namefold.fold_name(owner, "owner")
@@ -80,7 +97,7 @@ def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS):
         "purpose": "work", "pace": "daily",
         "suspension_mode": "holding", "owner": owner,
         "horizon_deadline": "OPEN",
-        "units": {k: "assertion" for k in DECLARED_KINDS},
+        "units": {k: "assertion" for k in declared_kinds},
         "owner_grant": {"actions": ["OPEN"], "placement": "OPEN",
                         "scope": {"counterparty": "OPEN",
                                   "kind": "OPEN", "boundary": board,
@@ -102,7 +119,7 @@ def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS):
                             "boundary": board, "uses": "OPEN",
                             "expiry": "OPEN"}},
                  roles={"for": agent}))))
-    for kind in DECLARED_KINDS:
+    for kind in declared_kinds:
         if kind not in qs._declared_kinds(writer, board):
             receipts.append(writer.submit(_env(
                 board, owner, f"provision-{board}-define-{kind}",
@@ -115,6 +132,8 @@ def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS):
     status = ("accepted" if all(r["status"] == "accepted"
                                 for r in receipts) else "partial")
     return {"status": status, "board": board, "owner": owner,
+            "template": template,
+            "declared_kinds": list(declared_kinds),
             "agents": list(agents), "grant_actions": GRANT_ACTIONS,
             "sector_profile": sector_profile, "receipts": receipts,
             "nature": gen2_adapter.board_nature(
