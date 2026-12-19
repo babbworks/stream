@@ -223,6 +223,14 @@ def _cited(act):
     return {'sha256:' + str(c).removeprefix('sha256:') for c in act.get('cites') or []}
 
 
+def _dispatch_info(rec):
+    """bridge.dispatch of a dispatch act; {} unless every level is a dict."""
+    node = rec['envelope']['act']
+    for key in ('data', 'bridge', 'dispatch'):
+        node = node.get(key) if isinstance(node, dict) else None
+    return node if isinstance(node, dict) else {}
+
+
 def _fold(value, what):
     return namefold.try_fold(lambda v: namefold.fold_name(v, what), value)
 
@@ -257,9 +265,13 @@ def awaiting_review(records, visible_digests):
         d = dispatch_of(rec)
         key = rec['act_digest']
         if d is not None:
-            info = ((d['envelope']['act'].get('data') or {}).get('bridge') or {}).get('dispatch') or {}
+            assignee = _fold(_dispatch_info(d).get('assignee'), 'principal')
             earlier = latest.get(d['act_digest'])
-            if earlier is None or principal(rec) in (_fold(info.get('assignee'), 'principal'), principal(earlier)):
+            if assignee:
+                bound = principal(rec) == assignee
+            else:
+                bound = earlier is None or principal(rec) == principal(earlier)
+            if bound:
                 key = d['act_digest']
         latest[key] = rec
     authors = {r['act_digest']: principal(r) for r in latest.values()}
@@ -274,10 +286,11 @@ def awaiting_review(records, visible_digests):
         dispatch = dispatch_of(rec)
         shown = rec['act_digest'] in visible_digests
         both = shown and dispatch is not None and dispatch['act_digest'] in visible_digests
-        info = ((dispatch['envelope']['act'].get('data') or {}).get('bridge') or {}).get('dispatch') or {} if both else {}
+        info = _dispatch_info(dispatch) if both else {}
         items.append({'return_position': rec['position'], 'return_visible': shown,
                       'dispatch_position': dispatch['position'] if dispatch else None,
-                      'slug': info.get('slug'), 'assignee': info.get('assignee')})
+                      'slug': info.get('slug'), 'assignee': info.get('assignee'),
+                      'returned_by': principal(rec) if shown else None})
     return items
 
 
@@ -309,9 +322,14 @@ def awaiting(writer, workspace, claims):
         except (OSError, ValueError, KeyError, TypeError):
             row.update(status='error', reason='board unreadable')
             continue
-        visible = {r.get('act_digest') for r in _visible_records(records)}
+        try:
+            visible = {r.get('act_digest') for r in _visible_records(records)}
+            items = awaiting_review(records, visible)
+        except (ValueError, KeyError, TypeError, AttributeError):
+            row.update(status='error', reason='board unreadable')
+            continue
         row.update(status='verified', reason=None, operator=verified.get('operator'),
-                   items=awaiting_review(records, visible), withheld_acts=len(records) - len(visible))
+                   items=items, withheld_acts=len(records) - len(visible))
     return out
 
 

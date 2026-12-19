@@ -154,3 +154,15 @@ class ReviewAuthority(unittest.TestCase):
         multi = self.rec(7, 'return', 'codex', [d['act_digest'], d2['act_digest']])
         got = board_index.awaiting_review([g, d, d2, multi], vis | {d2['act_digest'], multi['act_digest']})
         self.assertEqual([i['return_position'] for i in got], [7])
+
+    def test_lone_stranger_return_is_not_bound_and_malformed_dispatch_data_is_tolerated(self):
+        g = self.rec(1, 'genesis', 'morgen')
+        d = self.rec(2, 'dispatch', 'morgen'); d['envelope']['act']['data'] = {'bridge': {'dispatch': {'assignee': 'codex', 'slug': 's'}}}
+        fake = self.rec(3, 'return', 'ada', [d['act_digest']])
+        vis = {x['act_digest'] for x in (g, d, fake)}
+        got = board_index.awaiting_review([g, d, fake], vis)
+        self.assertEqual((got[0]['return_position'], got[0]['returned_by']), (3, 'ada'))
+        bad = self.rec(4, 'dispatch', 'morgen'); bad['envelope']['act']['data'] = {'bridge': 'x'}
+        ret = self.rec(5, 'return', 'codex', [bad['act_digest']])
+        got = board_index.awaiting_review([g, bad, ret], {g['act_digest'], bad['act_digest'], ret['act_digest']})
+        self.assertEqual(len(got), 1)
