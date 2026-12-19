@@ -39,7 +39,13 @@ import json
 import os
 import pathlib
 import threading
+import time
 from dataclasses import dataclass, field
+
+try:
+    import bonjour_identity
+except ImportError:  # package-style import in tests
+    from . import bonjour_identity  # type: ignore
 
 DATA_BUCKETS = ("kernel", "bridge", "provenance")
 FACET_VOCAB = {  # Card 7: declared vocabularies, extend by declaration
@@ -49,7 +55,7 @@ FACET_VOCAB = {  # Card 7: declared vocabularies, extend by declaration
 }
 ENVELOPE_FIELDS = {"request_key", "board", "principal", "recorder",
                    "operator_stance", "scope_pin", "bridge", "act",
-                   "facets", "material"}
+                   "facets", "material", "identity"}
 ACT_FIELDS = {"c", "verb", "kind", "phase", "stratum", "s", "o", "k", "m",
               "for", "src", "grant", "cites", "data", "roles"}
 
@@ -75,8 +81,13 @@ def tagged_digest(data: bytes) -> str:
     return "sha256:" + hashlib.sha256(data).hexdigest()
 
 
-def validate_envelope(env: dict) -> None:
-    """Bridge census: shape, buckets, facets, digest form. No law here."""
+def validate_envelope(env: dict, trusted_identity_keys: dict | None = None,
+                      now: int | None = None,
+                      verify_identity: bool = True) -> dict:
+    """Bridge census: shape, buckets, facets, digest form, and Bonjour
+    identity binding. No Stream law here. Returns the authentication
+    record: verified for a signed Bonjour claim checked against a
+    trusted operator key, label-only when no claim is present."""
     if not isinstance(env, dict):
         raise EnvelopeError("envelope must be an object")
     unknown = set(env) - ENVELOPE_FIELDS
@@ -117,6 +128,14 @@ def validate_envelope(env: dict) -> None:
         d = ref.get("digest", "")
         if not (d.startswith("sha256:") and len(d) == 71):
             raise EnvelopeError("material digest must be sha256:<64 hex>")
+    if not verify_identity:
+        return {"status": "unchecked"}
+    try:
+        return bonjour_identity.verify_claim(
+            env, trusted_identity_keys or {},
+            int(time.time()) if now is None else now)
+    except bonjour_identity.IdentityError as exc:
+        raise EnvelopeError(str(exc)) from exc
 
 
 class CasStore:
@@ -224,9 +243,14 @@ class BoardLog:
 
 class Writer:
     def __init__(self, workspace: pathlib.Path, judge, cas=None,
-                 canonicalize=None):
+                 canonicalize=None, trusted_identity_keys=None,
+                 now=None):
         self.workspace = workspace
         self.judge = judge
+        # Bonjour identity: operator label -> trusted Ed25519 public
+        # key hex. A signed claim from any other key refuses at census.
+        self.trusted_identity_keys = trusted_identity_keys or {}
+        self._now = now or (lambda: int(time.time()))
         # canonicalize(act_dict) -> (bytes, tagged digest); the kernel's
         # canonical form when wired. Without it, records stay legacy.
         self.canonicalize = canonicalize
@@ -251,6 +275,9 @@ class Writer:
                 "status": "accepted", "request_key": env["request_key"],
                 "board": env["board"], "position": rec["position"],
                 "act_digest": rec.get("act_digest"),
+                "authentication": rec.get("identity_verification") or {
+                    "status": "unverified-import" if env.get("identity")
+                    else "label-only"},
                 "envelope_digest": tagged_digest(canonical(env))}
         for rec in board.refusals():
             index.setdefault(rec["request_key"], rec)
@@ -261,7 +288,8 @@ class Writer:
 
     # -- preview / confirm ---------------------------------------------
     def preview(self, env: dict) -> dict:
-        validate_envelope(env)
+        authentication = validate_envelope(
+            env, self.trusted_identity_keys, now=self._now())
         board = self.board(env["board"])
         verdict = self.judge({**env["act"], "actor": env["principal"], "board": env["board"]}, [{**r["envelope"]["act"],
                                            "actor": r["envelope"]["principal"],
@@ -271,10 +299,13 @@ class Writer:
             {"base": board.base_digest(), "envelope": env}))
         return {"review_id": review_id, "accepted": verdict.accepted,
                 "code": verdict.code, "reason": verdict.reason,
-                "effects": verdict.effects, "base": board.base_digest()}
+                "effects": verdict.effects, "base": board.base_digest(),
+                "authentication": authentication}
 
     def confirm(self, env: dict, review_id: str) -> dict:
-        validate_envelope(env)
+        # Shape first; identity expiry must not block receipt recovery
+        # on an exact retry of an already-recorded envelope.
+        validate_envelope(env, verify_identity=False)
         board = self.board(env["board"])
         with board.lock():
             prior = self._receipt_index(board).get(env["request_key"])
@@ -287,6 +318,8 @@ class Writer:
                     return prior  # retry returns the same answer
                 # unknown: resolve against the log (index already did);
                 # not in log => it never landed, fall through to retry.
+            authentication = validate_envelope(
+                env, self.trusted_identity_keys, now=self._now())
             expected = tagged_digest(canonical(
                 {"base": board.base_digest(), "envelope": env}))
             if review_id != expected:
@@ -296,14 +329,18 @@ class Writer:
             for ref in env.get("material") or []:
                 if not self.cas.has(ref["digest"]):
                     return self._refuse(board, env, None,
-                                        "material digest not in CAS")
+                                        "material digest not in CAS",
+                                        authentication)
             verdict = self.judge({**env["act"], "actor": env["principal"], "board": env["board"]}, [{**r["envelope"]["act"],
                                                "actor": r["envelope"]["principal"],
                                                "board": r["envelope"]["board"]}
                                               for r in board.acts()])
             if not verdict.accepted:
-                return self._refuse(board, env, verdict.code, verdict.reason)
+                return self._refuse(board, env, verdict.code, verdict.reason,
+                                    authentication)
             record = {"envelope": env}
+            if authentication["status"] == "verified":
+                record["identity_verification"] = authentication
             if self.canonicalize is not None:
                 data, digest = self.canonicalize(
                     {**env["act"], "actor": env["principal"],
@@ -322,6 +359,7 @@ class Writer:
                 receipt = {"status": "unknown",
                            "request_key": env["request_key"],
                            "board": env["board"],
+                           "authentication": authentication,
                            "envelope_digest": tagged_digest(canonical(env)),
                            "reason": "write outcome uncertain; retry with "
                                      "same request_key to resolve"}
@@ -330,11 +368,14 @@ class Writer:
             return {"status": "accepted", "request_key": env["request_key"],
                     "board": env["board"], "position": position,
                     "act_digest": record.get("act_digest"),
+                    "authentication": authentication,
                     "envelope_digest": tagged_digest(canonical(env))}
 
-    def _refuse(self, board, env, code, reason) -> dict:
+    def _refuse(self, board, env, code, reason,
+                authentication=None) -> dict:
         receipt = {"status": "refused", "request_key": env["request_key"],
                    "board": env["board"], "code": code, "reason": reason,
+                   "authentication": authentication or {"status": "label-only"},
                    "envelope_digest": tagged_digest(canonical(env))}
         board.append_refusal(receipt)
         return receipt
@@ -351,7 +392,8 @@ class Writer:
             board = self.board(envelopes[0]["board"]) if envelopes else None
             acts = [r["envelope"]["act"] for r in board.acts()] if board else []
             for env in envelopes:  # judge the whole frame first
-                validate_envelope(env)
+                validate_envelope(env, self.trusted_identity_keys,
+                                  now=self._now())
                 v = self.judge(env["act"], acts)
                 if not v.accepted:
                     return [{"status": "refused",
