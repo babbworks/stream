@@ -1,0 +1,157 @@
+"""Logger service on the Writer boundary.
+
+One log note is one capture act: JOURNAL c66 when the principal
+owns the board, NOTE c74 otherwise, reported stratum, exact text
+inline under the provisional 1,024-byte rule; longer text goes to
+CAS first and the act references its digest. Topic, service=logger
+and sensitivity are later facet-assertion acts citing the capture
+by canonical digest. List/read/search are Reader folds over the
+board log; no stored state, no second authority.
+"""
+from __future__ import annotations
+
+import uuid
+
+try:
+    import gen2_adapter
+    import questions_service as qs
+except ImportError:  # package-style import in tests
+    from . import gen2_adapter  # type: ignore
+    from . import questions_service as qs  # type: ignore
+
+BRIDGE_ID = "bridge/logger-capture/1"
+FACET_BRIDGE_ID = "bridge/logger-facet/1"
+
+
+class LoggerError(ValueError):
+    pass
+
+
+def capture(writer, *, board="babb-work", principal="root", recorder=None,
+            operator_stance="operator", text, topic="stream",
+            sensitivity="private", request_key=None, identity=None):
+    if not isinstance(text, str) or not text.strip():
+        raise LoggerError("log note text must be non-empty")
+    if topic not in qs.TOPICS:
+        raise LoggerError(f"undeclared topic {topic!r}")
+    if sensitivity not in qs.SENSITIVITIES:
+        raise LoggerError(f"undeclared sensitivity {sensitivity!r}")
+    request_key = request_key or f"log-note-{uuid.uuid4().hex}"
+    facets = {"topic": topic, "service": "logger",
+              "sensitivity": sensitivity}
+    raw = text.encode()
+    material = None
+    if len(raw) > qs.MAX_INLINE_BYTES:
+        material = {"digest": writer.cas.put(raw),
+                    "media_type": "text/plain;charset=utf-8",
+                    "bytes": len(raw)}
+    declare_receipt = qs._ensure_facet_kind(
+        writer, board, principal, recorder, operator_stance)
+    owner = qs._board_owner(writer, board)
+    act = {"kind": "act", "c": 66 if principal == owner else 74,
+           "phase": "instant", "stratum": "reported",
+           "s": principal, "o": board,
+           "m": {"type": "text",
+                 "value": material["digest"] if material else text},
+           "src": "logger-capture",
+           "data": {"kernel": {},
+                    "bridge": {"note": {
+                        "text": None if material else text,
+                        "material": material, "topic": topic,
+                        "service": "logger",
+                        "sensitivity": sensitivity}},
+                    "provenance": {"source": "logger"}}}
+    env = qs._envelope(board, principal, recorder, operator_stance,
+                       request_key, BRIDGE_ID, facets, act, identity)
+    env["scope_pin"] = {"board": board, "service": "logger"}
+    if material:
+        env["material"] = [material]
+    receipt = writer.submit(env)
+    result = {"status": receipt["status"], "board": board,
+              "request_key": request_key, "capture": receipt,
+              "declare_facet_kind": declare_receipt, "facets": []}
+    if receipt["status"] != "accepted":
+        return result
+    digest = receipt.get("act_digest")
+    for facet, value in facets.items():
+        fact = gen2_adapter.facet_assertion_act(
+            board, principal, digest, facet, value)
+        fact.pop("actor", None)
+        fact.pop("board", None)
+        fenv = qs._envelope(board, principal, recorder, operator_stance,
+                            f"{request_key}:facet:{facet}",
+                            FACET_BRIDGE_ID, facets, fact)
+        fenv["scope_pin"] = {"board": board, "service": "logger"}
+        result["facets"].append(
+            {"facet": facet, "value": value,
+             "receipt": writer.submit(fenv)})
+    if any(f["receipt"]["status"] != "accepted"
+           for f in result["facets"]):
+        result["status"] = "partial"
+    result["note"] = read_note(writer, board, digest)
+    return result
+
+
+def _fold(writer, board):
+    notes, assertions = {}, []
+    for rec in writer.board(board).acts():
+        env, act = rec["envelope"], rec["envelope"]["act"]
+        bridge = (act.get("data") or {}).get("bridge") or {}
+        kernel = (act.get("data") or {}).get("kernel") or {}
+        if isinstance(bridge.get("note"), dict):
+            n = bridge["note"]
+            notes[rec.get("act_digest")] = {
+                "digest": rec.get("act_digest"),
+                "position": rec.get("position"), "board": board,
+                "text": n.get("text"), "material": n.get("material"),
+                "material_state": (
+                    writer.cas.status(n["material"]["digest"])
+                    if n.get("material") else "inline"),
+                "topic": n.get("topic"),
+                "service": n.get("service", "logger"),
+                "sensitivity": n.get("sensitivity", "private"),
+                "principal": env.get("principal"),
+                "recorder": env.get("recorder"),
+                "operator_stance": env.get("operator_stance"),
+                "authentication": rec.get("identity_verification") or {
+                    "status": "unverified-import" if env.get("identity")
+                    else "label-only"},
+                "facets": {}}
+        fa = kernel.get("facet_assertion")
+        if isinstance(fa, dict):
+            assertions.append(fa)
+    for fa in assertions:
+        note = notes.get(fa.get("target_digest"))
+        if note is not None:
+            note["facets"][fa.get("facet")] = fa.get("value")
+            if fa.get("facet") in ("topic", "service", "sensitivity"):
+                note[fa["facet"]] = fa.get("value")
+    return sorted(notes.values(), key=lambda n: n["position"] or 0)
+
+
+def list_notes(writer, board="babb-work", topic=None, sensitivity=None,
+               search=None):
+    rows = _fold(writer, board)
+    if topic:
+        rows = [n for n in rows if n["topic"] == topic]
+    if sensitivity:
+        rows = [n for n in rows if n["sensitivity"] == sensitivity]
+    if search:
+        needle = search.lower()
+        rows = [n for n in rows
+                if needle in (n["text"] or "").lower()
+                or needle in (n["topic"] or "")]
+    return {"board": board, "notes": rows, "count": len(rows)}
+
+
+def read_note(writer, board, digest):
+    for note in _fold(writer, board):
+        if note["digest"] == digest:
+            if note.get("material"):
+                if note["material_state"] == "present-verified":
+                    note = {**note, "text": writer.cas.get(
+                        note["material"]["digest"]).decode()}
+                else:
+                    note = {**note, "text": None}
+            return note
+    return None

@@ -237,4 +237,7 @@ def writer_status(writer, board="babb-work"):
             "cas_orphans": writer.cas.orphans({
                 ref["digest"] for rec in records
                 for ref in rec["envelope"].get("material") or []}),
-            "questions": len(_fold(writer, board))}
+            "questions": len(_fold(writer, board)),
+            "notes": sum(1 for rec in records if isinstance(
+                ((rec["envelope"]["act"].get("data") or {})
+                 .get("bridge") or {}).get("note"), dict))}
