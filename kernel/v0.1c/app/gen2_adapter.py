@@ -31,6 +31,23 @@ sys.path.insert(0, str(KERNEL_PATH))
 
 import kernel as K  # noqa: E402  (reference-pack kernel.py)
 
+# Category layer: define_kind/post_pair compile via bridge and commit
+# under grant instead of refusing 712 in the plain kernel. Loaded as a
+# synthetic package so its relative imports resolve against kernel.py.
+import importlib.util as _ilu  # noqa: E402
+import types as _types  # noqa: E402
+_pkg = _types.ModuleType("stream_kernel_pkg")
+_pkg.__path__ = [str(KERNEL_PATH)]
+sys.modules.setdefault("stream_kernel_pkg", _pkg)
+sys.modules["stream_kernel_pkg.kernel"] = K
+for _name in ("category", "category_kernel"):
+    _spec = _ilu.spec_from_file_location(
+        f"stream_kernel_pkg.{_name}", KERNEL_PATH / f"{_name}.py")
+    _mod = _ilu.module_from_spec(_spec)
+    sys.modules[f"stream_kernel_pkg.{_name}"] = _mod
+    _spec.loader.exec_module(_mod)
+CategoryKernel = sys.modules["stream_kernel_pkg.category_kernel"].CategoryKernel
+
 LAW = {"law": "gen-spec-2", "kernel_path": str(KERNEL_PATH),
        "kernel_file": "kernel.py"}
 
@@ -129,14 +146,60 @@ def act_from_dict(d: dict) -> K.Act:
 
 def _replay(log_acts):
     acts = [a if isinstance(a, K.Act) else act_from_dict(a) for a in log_acts]
-    return K.Kernel.replay(acts)
+    return CategoryKernel.replay(acts, mode="enforced")
+
+
+def _declared_kinds(log_acts, board):
+    """Kinds declared on a board: genesis units + define_kind acts.
+    Declaration is log-bound; nothing is declared by implication."""
+    declared = set()
+    for raw in log_acts:
+        a = raw if isinstance(raw, K.Act) else act_from_dict(raw)
+        if a.board != board:
+            continue
+        if a.kind == "genesis" and isinstance(a.data, dict):
+            declared |= set((a.data.get("units") or {}).keys())
+        if a.kind == "define_kind" and isinstance(a.data, dict):
+            if a.data.get("name"):
+                declared.add(a.data["name"])
+    return declared
+
+
+def _kind_references(act):
+    """Kind names an act references: roles.k, post/reserve data.kind,
+    post_pair legs. define_kind declares, it does not reference."""
+    refs = []
+    if act.kind == "define_kind":
+        return refs
+    k = (act.roles or {}).get("k")
+    if isinstance(k, str) and k:
+        refs.append(k)
+    if isinstance(act.data, dict):
+        if isinstance(act.data.get("kind"), str) and act.data["kind"]:
+            refs.append(act.data["kind"])
+        for leg in act.data.get("legs") or []:
+            if isinstance(leg, (list, tuple)) and leg:
+                refs.append(leg[0])
+    return refs
 
 
 def judge(act: dict, log_acts: list) -> WriterVerdict:
     """Writer contract: pure, deterministic, called at preview and confirm.
     Replays the log, then judges the candidate on the folded state."""
+    candidate = act_from_dict(act)
+    # Kind-declaration law (staged proposal): referencing an undeclared
+    # kind refuses 712 in every phase and stratum, reported included.
+    # Absence of declaration is not a wildcard.
+    declared = _declared_kinds(log_acts, candidate.board)
+    for ref in _kind_references(candidate):
+        if ref not in declared:
+            return WriterVerdict(
+                False, 712,
+                f"category law: undeclared kind {ref!r} on board "
+                f"{candidate.board!r}; declare it at genesis units or "
+                f"by define_kind under grant", (), False)
     k = _replay(log_acts)
-    v = k.apply(act_from_dict(act))
+    v = k.apply(candidate)
     effects = ()
     if v.accepted and not v.noop:
         effects = (f"history {len(k.history)} acts",
@@ -365,6 +428,7 @@ def board_nature(log_acts: list, board_name: str) -> dict:
         "pace": genesis.get("pace"),
         "suspension_mode": genesis.get("suspension_mode"),
         "units": genesis.get("units", {}),
+        "declared_kinds": sorted(_declared_kinds(log_acts, board_name)),
         "owner": board.get("owner"), "state": board.get("state"),
         "members": board.get("members", []),
         "books": board.get("books", {}),

@@ -16,7 +16,8 @@ format assemble-lab-framed-log-v1):
 The canonical bytes and act digest are identical in both; only the
 framing differs. Conversion is lossless for act identity. Envelope
 submission context (request_key, board, principal, recorder,
-operator_stance, scope_pin, bridge, facets, material) travels in
+operator_stance, scope_pin, bridge, facets, material, identity)
+travels in
 the frame as "envelope" without duplicating the act, bound to act
 identity by envelope_digest over context+act_digest. Assemble
 history_digest has no Reader home and is recomputed by replay.
