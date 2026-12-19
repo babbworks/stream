@@ -51,6 +51,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--app", default=None, help="frozen variant name; default is the working file")
     ap.add_argument("--out", default=None)
+    ap.add_argument("--theme", default="", help="black-on-green or green-on-black; default black on white")
     args = ap.parse_args()
     out = Path(args.out or Path.home() / "work" / "stream-shots" / (args.app or "working")).expanduser()
     out.mkdir(parents=True, exist_ok=True)
@@ -73,7 +74,7 @@ def main():
                 time.sleep(.1)
         else:
             server.terminate()
-            raise SystemExit("server did not start: " + server.stderr.read().decode())
+            raise SystemExit("server did not start: " + (server.stderr.read().decode() if server.stderr else ""))
         chrome = subprocess.Popen([browser, "--headless", "--no-sandbox", "--disable-gpu", "--no-first-run",
                                    "--remote-debugging-port=0", "--remote-allow-origins=*",
                                    f"--window-size={WIDTH},{HEIGHT}", "--user-data-dir=" + profile,
@@ -108,6 +109,8 @@ def main():
                     break
                 time.sleep(.1)
             evaluate(SEED)
+            if args.theme:
+                evaluate(f"showTheme({args.theme!r}), true")
             for name, action in SHOTS:
                 evaluate(action)
                 time.sleep(.8)
