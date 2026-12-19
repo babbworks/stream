@@ -12,7 +12,7 @@ it is not a separate version. Landed: PR #144 merged main bd009cd (adoption);
 PR #145 merged main c0ea5e2 (secondary-reachable amendment);
 PR #146 merged main ddc0655 (support-docs consistency).
 
-Adopted spec as amended: `spec/gen-spec-2.md`, **1770 lines**,
+Adopted spec as amended: `spec/gen-spec-2.md`, **1785 lines**,
 SHA-256 `e1e5531a5dbb10b68623958faaa9998921537c0b9a1b2bb5879ccf2123758ef7` (1730 lines / 30bb829c… before Cards 1-12 amendment).
 Pre-amendment adopted spec: `spec/gen-spec-2-frozen-candidate.md`,
 1,340 lines, SHA-256
@@ -188,3 +188,10 @@ antecedent digest, pair identity, and expected 600/601/602/603/
   History digests change where mutation entered identity; canonical
   act identity unchanged. Wrong-mode category replay diverges in
   derived records, not refusal.
+
+- Kind declaration amendment 2026-12-19 (spec §8.5a, declared
+  break KIND-01): declaration only via opening unit table or
+  define_kind c18 under grant, board-scoped; undeclared kind
+  reference refuses 712 every phase/stratum incl. reported/sample;
+  redefinition refuses. Adapter enforcement PR #160 main 9b48f18;
+  kernel-native enforcement still owed.
