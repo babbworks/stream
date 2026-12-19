@@ -243,6 +243,18 @@ ASSEMBLE_ROUTES = frozenset({
     "/api/review/join", "/api/publishing/publish", "/api/publishing/retract",
     "/api/publishing/list", "/api/filing/file", "/api/filing/move",
     "/api/filing/list",
+    # Tracking: decision act only (app tab). list/item/awaiting/export
+    # trust a caller-asserted viewer_is_owner with no signed owner
+    # viewer session to verify it yet, so they are forwarded for seam
+    # completeness but the app never calls them.
+    "/api/tracking/decide", "/api/tracking/list", "/api/tracking/item",
+    "/api/tracking/awaiting", "/api/tracking/export",
+    # Genero: reachable through this seam and verified by test; no app
+    # tab. The Genero app tab and Bonjour commands remain paused under
+    # Assemble issue #5 — do not unpause from here.
+    "/api/genero/route", "/api/genero/list", "/api/genero/accept",
+    "/api/genero/github_event", "/api/genero/return", "/api/genero/review",
+    "/api/genero/join", "/api/genero/reconcile",
 })
 
 

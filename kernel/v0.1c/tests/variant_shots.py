@@ -46,7 +46,7 @@ SHOTS = [
     ("act-panel", "document.querySelector('#entries .position.piece').click(), true"),
     ("registry", "document.querySelector('[data-writer-tab=registry]').click(), true"),
     *[(name, f"document.querySelector('[data-writer-tab={name}]').click(), true")
-      for name in ("dispatch", "returns", "review", "publishing", "filing")],
+      for name in ("dispatch", "returns", "review", "publishing", "filing", "tracking")],
 ]
 
 
@@ -55,7 +55,14 @@ def main():
     ap.add_argument("--app", default=None, help="frozen variant name; default is the working file")
     ap.add_argument("--out", default=None)
     ap.add_argument("--theme", default="", help="black-on-green or green-on-black; default black on white")
+    ap.add_argument("--only", default=None,
+                    help="comma-separated shot names to capture (default: all); "
+                         "use to limit output to the tabs that actually changed")
     args = ap.parse_args()
+    shots = SHOTS
+    if args.only:
+        wanted = set(args.only.split(","))
+        shots = [s for s in SHOTS if s[0] in wanted]
     out = Path(args.out or Path.home() / "work" / "stream-shots" / (args.app or "working")).expanduser()
     out.mkdir(parents=True, exist_ok=True)
     browser = shutil.which("chromium") or shutil.which("chromium-browser")
@@ -114,7 +121,7 @@ def main():
             evaluate(SEED)
             if args.theme:
                 evaluate(f"showTheme({args.theme!r}), true")
-            for name, action in SHOTS:
+            for name, action in shots:
                 if name not in ("log-panel", "act-panel"):
                     evaluate("closePanel(), true")
                 evaluate(action)
