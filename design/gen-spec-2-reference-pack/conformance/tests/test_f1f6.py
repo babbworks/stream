@@ -6,7 +6,8 @@ F1 verb table + signature census normative (128 names/coords/shapes,
 F3 duplicate 611, flagged idempotent retry no-op; F4 posting requires
 admitted boundary + grant; F5 closed centre vocabularies, deadline
 rule, genesis field list; F6 self-consent scoped, anchor grant-scoped,
-uses=0 refuses, revoke granter/root.
+uses=0 born-empty bottom (amendment 2026-12-18 1B, supersedes
+F6 uses=0 refusal), revoke granter/root.
 Run: python3 -m unittest tests.test_f1f6
 """
 import copy
@@ -23,8 +24,10 @@ from stream_kernel.kernel import (  # noqa: E402
 from stream_kernel.category import Axes, Persistence as P, Sign as S, Claim as C  # noqa: E402
 from stream_kernel.category_kernel import CategoryKernel  # noqa: E402
 
-CENSUS = Path("/home/hatch/workspace/your_files/"
-              "signature-census-pairs-lab/data/signature-census-128.csv")
+_CANDIDATES = [Path(__file__).resolve().parents[1] / "staged/design/gen-spec-2-reference-pack/reference/signature-census-128.csv",
+               Path(__file__).resolve().parents[3] / "design/gen-spec-2-reference-pack/reference/signature-census-128.csv",
+               Path(__file__).resolve().parents[2] / "reference/signature-census-128.csv"]
+CENSUS = next((p for p in _CANDIDATES if p.exists()), _CANDIDATES[0])
 VOID = {"type": "void"}
 
 
@@ -88,20 +91,21 @@ class F1VerbTableSignature(unittest.TestCase):
                              (int(r["F"]), int(r["S"]), int(r["M"]),
                               int(r["O"]), int(r["D"])), c)
             self.assertEqual(RELATIONS[co.r], r["R"], c)
-            self.assertEqual(co.reachable, r["reachable"] == "yes", c)
+            self.assertEqual(co.initiable, r["reachable"] == "yes", c)
+            self.assertEqual(co.secondary, r["reachable"].startswith("secondary"), c)
             # census shapes are relation-level: s/o always required,
             # k required iff may/to, m shape by relation
             self.assertEqual((r["s"], r["o"]), ("required", "required"))
             self.assertEqual(r["k"], "required" if r["R"] in ("may", "to")
                              else "optional", c)
         self.assertEqual(len(set(VERBS)), 128)
-        self.assertEqual(sum(coord_of(c).reachable for c in range(128)), 96)
+        self.assertEqual(sum(coord_of(c).initiable for c in range(128)), 96)
 
     def test_every_reachable_verb_legal_shape_accepts(self):
         k = genesis()
         for c in range(128):
             co = coord_of(c)
-            if not co.reachable:
+            if not co.initiable:
                 continue
             rel = RELATIONS[co.r]
             roles = {"s": "a", "o": "b"}
@@ -175,8 +179,8 @@ class F1VerbTableSignature(unittest.TestCase):
                 roles={"s": "a", "o": "b", "k": "credit",
                        "m": {"type": "quantity", "value": 0}}),
             Act("act", "root", "plant", verb="grant",  # case-insensitive
-                roles={"s": "a", "o": "b", "k": "x", "for": "root",
-                       "m": OPEN}),
+                roles={"s": "a", "o": "b", "k": "x", "for": "bob",
+                       "m": OPEN}),  # GRANT O=1
         ]
         for a in legal:
             self.assertTrue(k.apply(a).accepted, a)
@@ -410,18 +414,21 @@ class F6AuthorityScope(unittest.TestCase):
                                      data={"jump": -1})).code, 705)
         self.assertEqual(k.boards["plant"].clock, 3)
 
-    def test_uses_zero_refuses_everywhere(self):
+    def test_uses_zero_born_empty_bottom(self):
+        # Amendment 2026-12-18 sub-card 1B supersedes F6 uses=0
+        # refusal: uses=0 mints recorded bottom, authorises nothing
+        # (full attack suite tests/test_born_empty.py, EMPTY-01).
         k = genesis()
-        self.assertEqual(grant(k, "x", {"post"},
-                               scope=scope(uses=0)).code, 710)
-        self.assertEqual(k.apply(Act("auto_accept", "y", "plant", data={
+        self.assertTrue(grant(k, "x", {"post"},
+                              scope=scope(uses=0)).accepted)
+        self.assertEqual(k.apply(post("x")).code, 702)
+        self.assertTrue(k.apply(Act("auto_accept", "y", "plant", data={
             "member": "y", "scope": scope(counterparty="y",
-                                          uses=0)})).code, 710)
+                                          uses=0)})).accepted)
         og = {"actions": {OPEN}, "placement": OPEN,
               "scope": Scope(OPEN, OPEN, "plant", 0, OPEN)}
-        self.assertEqual(Kernel().apply(Act(
-            "genesis", "root", "plant", data=opening(owner_grant=og))).code,
-            710)
+        self.assertTrue(Kernel().apply(Act(
+            "genesis", "root", "plant", data=opening(owner_grant=og))).accepted)
         self.assertTrue(grant(k, "x", {"post"},
                               scope=scope(uses=1)).accepted)  # legal
 

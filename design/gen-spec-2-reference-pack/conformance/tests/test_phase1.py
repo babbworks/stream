@@ -48,12 +48,12 @@ class AmountLimit(unittest.TestCase):
         k = genesis(); fund(k)
         # KU02 attack: limit naming no unit refuses at grant form
         v = grant(k, "lead", {"post"}, scope=scope(
-            counterparty="plant", kind="cash", amount_limit=50,
+            counterparty="till", kind="cash", amount_limit=50,
             amount_unit=None, amount_kind="cash"))
         self.assertEqual(v.code, 704)
         # legal grant, KU01: within limit accepts, beyond refuses 702
         self.assertTrue(grant(k, "lead", {"post"}, scope=scope(
-            counterparty="plant", kind="cash", amount_limit=50,
+            counterparty="till", kind="cash", amount_limit=50,
             amount_unit="usd", amount_kind="cash")).accepted)
         self.assertTrue(post(k, "lead", 40).accepted)
         v = post(k, "lead", 60)
@@ -68,16 +68,16 @@ class GrantNesting(unittest.TestCase):
     def test_subgrant_nests_or_refuses(self):
         k = genesis(); fund(k)
         grant(k, "lead", {"post", "grant"}, scope=scope(
-            counterparty="plant", kind="cash", amount_limit=100,
+            counterparty="till", kind="cash", amount_limit=100,
             amount_unit="usd", amount_kind="cash"))
         # KG pos6 legal: sub-grant inside the held limit
         self.assertTrue(grant(k, "op", {"post"}, actor="lead", scope=scope(
-            counterparty="plant", kind="cash", amount_limit=50,
+            counterparty="till", kind="cash", amount_limit=50,
             amount_unit="usd", amount_kind="cash")).accepted)
         self.assertTrue(post(k, "op", 50).accepted)
         # P03 attack: larger than granter holds
         v = grant(k, "op2", {"post"}, actor="lead", scope=scope(
-            counterparty="plant", kind="cash", amount_limit=101,
+            counterparty="till", kind="cash", amount_limit=101,
             amount_unit="usd", amount_kind="cash"))
         self.assertEqual(v.code, 702); self.assertIn("narrows", v.clause)
         # attack: bounded holder mints OPEN authority
@@ -85,7 +85,7 @@ class GrantNesting(unittest.TestCase):
         self.assertEqual(v.code, 702)
         # attack: post-only holder (no grant action) mints a grant
         v = grant(k, "op4", {"post"}, actor="op", scope=scope(
-            counterparty="plant", kind="cash", amount_limit=10,
+            counterparty="till", kind="cash", amount_limit=10,
             amount_unit="usd", amount_kind="cash"))
         self.assertEqual(v.code, 702)
 
@@ -93,11 +93,11 @@ class AmendStandingClip(unittest.TestCase):
     def setup_grants(self):
         k = genesis(); fund(k)
         grant(k, "lead", {"post", "grant"}, scope=scope(
-            counterparty="plant", kind="cash", amount_limit=100,
+            counterparty="till", kind="cash", amount_limit=100,
             amount_unit="usd", amount_kind="cash"))
         gid = list(k.grants)[-1]
         grant(k, "op", {"post"}, actor="lead", scope=scope(
-            counterparty="plant", kind="cash", amount_limit=80,
+            counterparty="till", kind="cash", amount_limit=80,
             amount_unit="usd", amount_kind="cash"))
         return k, gid
     def amend(self, k, actor, gid, amount):
@@ -152,7 +152,7 @@ class RequestRecord(unittest.TestCase):
                         roles={"m": {"type": "quantity", "value": 50}},
                         data={"holder": "lead", "actions": {"post"},
                               "placement": OPEN, "scope": scope(
-                                  counterparty="plant", kind="cash",
+                                  counterparty="till", kind="cash",
                                   amount_limit=50, amount_unit="usd",
                                   amount_kind="cash"),
                               "settles": dg}))
@@ -213,7 +213,7 @@ class Batch(unittest.TestCase):
         self.assertEqual(k.balance("plant", "till", "cash"), 100)
     def test_batch_rollback_restores_grant_uses(self):
         k = genesis(); fund(k, 500)
-        grant(k, "lead", {"post"}, scope=scope(counterparty="plant",
+        grant(k, "lead", {"post"}, scope=scope(counterparty="till",
                                                kind="cash", uses=1))
         acts = [Act("post", "lead", "plant", data={
                     "from_boundary": "plant", "to_boundary": "till",

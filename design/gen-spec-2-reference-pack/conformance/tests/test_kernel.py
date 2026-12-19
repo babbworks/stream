@@ -66,7 +66,8 @@ class Geometry(unittest.TestCase):
         self.assertEqual(verb_at(12), "GRANT")
         self.assertEqual(verb_at(117), "UNPETITION")
         self.assertEqual(verb_at(125), "UNASSIGN")
-        self.assertEqual(sum(1 for c in range(128) if coord_of(c).reachable), 96)
+        self.assertEqual(sum(1 for c in range(128) if coord_of(c).initiable), 96)
+        self.assertEqual(sum(1 for c in range(128) if coord_of(c).secondary), 32)
 
     def test_unreachable_refuses(self):
         k = genesis()
