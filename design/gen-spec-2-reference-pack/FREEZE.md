@@ -178,3 +178,13 @@ antecedent digest, pair identity, and expected 600/601/602/603/
   Consistency checker audit/check_consistency.py — run at every
   landing. Staged local, NOT pushed; landing vs main ddc0655
   only while Morgen watching.
+
+- Act immutability amendment 2026-12-19 (owner decisions canonical
+  digest wins + adopt immutability; spec §10.1b, clause 1;
+  declared break IMMUT-01): acts immutable, derivation in derived
+  records keyed by canonical digest, pending/citations keyed
+  canonical, footprint readers threaded with derived recomputed by
+  replay. Kernel PR #167 merged main c308638; conformance 214/214.
+  History digests change where mutation entered identity; canonical
+  act identity unchanged. Wrong-mode category replay diverges in
+  derived records, not refusal.
