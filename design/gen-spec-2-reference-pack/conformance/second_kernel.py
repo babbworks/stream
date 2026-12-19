@@ -21,6 +21,8 @@ HORIZONS={'instant','bounded','standing-with-review','generational','parked'}
 PHASES={'sample','end','begin','instant'}
 STRATA={'enacted','reported','projected'}
 CODE={2:611,5:500,6:706,9:705,10:702,11:703,12:712}
+
+BUILTIN_KINDS=("grant","admit","category-pair","close","clock")  # KIND-02 auto-declared genesis
 # Appendix B (F1) verb->(c,F,M,R,D), generated from amended spec text only
 VERBS={'OPEN': [0, 0, 0, 'in', 0], 'SEAL': [1, 0, 0, 'in', 1], 'CREATE': [2, 0, 0, 'is', 0], 'SUPERSEDE': [3, 0, 0, 'is', 1], 'AUTHORISE': [4, 0, 0, 'may', 0], 'SURRENDER': [5, 0, 0, 'may', 1], 'ACCEPT': [6, 0, 0, 'to', 0], 'SPEND': [7, 0, 0, 'to', 1], 'ADMIT': [8, 0, 0, 'in', 0], 'RELEASE': [9, 0, 0, 'in', 1], 'ATTEST': [10, 0, 0, 'is', 0], 'DISPUTE': [11, 0, 0, 'is', 1], 'GRANT': [12, 0, 0, 'may', 0], 'REVOKE': [13, 0, 0, 'may', 1], 'CREDIT': [14, 0, 0, 'to', 0], 'DISBURSE': [15, 0, 0, 'to', 1], 'NEST': [16, 0, 1, 'in', 0], 'UNNEST': [17, 0, 1, 'in', 1], 'DECLARE': [18, 0, 1, 'is', 0], 'RETRACT': [19, 0, 1, 'is', 1], 'REQUEST': [20, 0, 1, 'may', 0], 'EXPIRE': [21, 0, 1, 'may', 1], 'RESERVE': [22, 0, 1, 'to', 0], 'BUDGET': [23, 0, 1, 'to', 1], 'INVITE': [24, 0, 1, 'in', 0], 'SPLIT': [25, 0, 1, 'in', 1], 'ALLEGE': [26, 0, 1, 'is', 0], 'DISAVOW': [27, 0, 1, 'is', 1], 'DELEGATE': [28, 0, 1, 'may', 0], 'RECALL': [29, 0, 1, 'may', 1], 'PLEDGE': [30, 0, 1, 'to', 0], 'ALLOT': [31, 0, 1, 'to', 1], 'RESUME': [32, 0, 0, 'in', 0], 'SUSPEND': [33, 0, 0, 'in', 1], 'CONFIGURE': [34, 0, 0, 'is', 0], 'UNSET': [35, 0, 0, 'is', 1], 'REINSTATE': [36, 0, 0, 'may', 0], 'LOCK': [37, 0, 0, 'may', 1], 'CHARGE': [38, 0, 0, 'to', 0], 'DISCHARGE': [39, 0, 0, 'to', 1], 'INTAKE': [40, 0, 0, 'in', 0], 'RETURN': [41, 0, 0, 'in', 1], 'GRADE': [42, 0, 0, 'is', 0], 'DEGRADE': [43, 0, 0, 'is', 1], 'LICENCE': [44, 0, 0, 'may', 0], 'FORBID': [45, 0, 0, 'may', 1], 'DRAW': [46, 0, 0, 'to', 0], 'TAP': [47, 0, 0, 'to', 1], 'REHEARSE': [48, 0, 1, 'in', 0], 'MOTHBALL': [49, 0, 1, 'in', 1], 'AUTOMATE': [50, 0, 1, 'is', 0], 'DEPRECATE': [51, 0, 1, 'is', 1], 'APPLY': [52, 0, 1, 'may', 0], 'LAPSE': [53, 0, 1, 'may', 1], 'ORDER': [54, 0, 1, 'to', 0], 'PROJECT': [55, 0, 1, 'to', 1], 'TRIAL': [56, 0, 1, 'in', 0], 'RECLAIM': [57, 0, 1, 'in', 1], 'SPECIFY': [58, 0, 1, 'is', 0], 'WAIVE': [59, 0, 1, 'is', 1], 'OFFER': [60, 0, 1, 'may', 0], 'WARN': [61, 0, 1, 'may', 1], 'TENDER': [62, 0, 1, 'to', 0], 'BILL': [63, 0, 1, 'to', 1], 'CAPTURE': [64, 1, 0, 'in', 0], 'DISCARD': [65, 1, 0, 'in', 1], 'JOURNAL': [66, 1, 0, 'is', 0], 'STRIKE': [67, 1, 0, 'is', 1], 'SHARE': [68, 1, 0, 'may', 0], 'RESTRICT': [69, 1, 0, 'may', 1], 'LEARN': [70, 1, 0, 'to', 0], 'GIVE': [71, 1, 0, 'to', 1], 'JOIN': [72, 1, 0, 'in', 0], 'LEAVE': [73, 1, 0, 'in', 1], 'NOTE': [74, 1, 0, 'is', 0], 'WITHDRAW': [75, 1, 0, 'is', 1], 'ALLOW': [76, 1, 0, 'may', 0], 'BAR': [77, 1, 0, 'may', 1], 'RECEIVE': [78, 1, 0, 'to', 0], 'SEND': [79, 1, 0, 'to', 1], 'STAGE': [80, 1, 1, 'in', 0], 'PACK': [81, 1, 1, 'in', 1], 'ESTIMATE': [82, 1, 1, 'is', 0], 'QUESTION': [83, 1, 1, 'is', 1], 'ASK': [84, 1, 1, 'may', 0], 'VOID': [85, 1, 1, 'may', 1], 'EARMARK': [86, 1, 1, 'to', 0], 'SAVE': [87, 1, 1, 'to', 1], 'SCHEDULE': [88, 1, 1, 'in', 0], 'CANCEL': [89, 1, 1, 'in', 1], 'RECOMMEND': [90, 1, 1, 'is', 0], 'RESCHEDULE': [91, 1, 1, 'is', 1], 'DEPUTISE': [92, 1, 1, 'may', 0], 'DEFER': [93, 1, 1, 'may', 1], 'QUERY': [94, 1, 1, 'to', 0], 'REMIND': [95, 1, 1, 'to', 1], 'ACT': [96, 1, 0, 'in', 0], 'PAUSE': [97, 1, 0, 'in', 1], 'START': [98, 1, 0, 'is', 0], 'FINISH': [99, 1, 0, 'is', 1], 'UNLOCK': [100, 1, 0, 'may', 0], 'TRIP': [101, 1, 0, 'may', 1], 'LOAD': [102, 1, 0, 'to', 0], 'EXPENSE': [103, 1, 0, 'to', 1], 'ATTEND': [104, 1, 0, 'in', 0], 'DEPART': [105, 1, 0, 'in', 1], 'INSPECT': [106, 1, 0, 'is', 0], 'REJECT': [107, 1, 0, 'is', 1], 'CLEAR': [108, 1, 0, 'may', 0], 'DENY': [109, 1, 0, 'may', 1], 'DELIVER': [110, 1, 0, 'to', 0], 'PAY': [111, 1, 0, 'to', 1], 'TRY': [112, 1, 1, 'in', 0], 'PARK': [113, 1, 1, 'in', 1], 'AIM': [114, 1, 1, 'is', 0], 'CONDEMN': [115, 1, 1, 'is', 1], 'PETITION': [116, 1, 1, 'may', 0], 'UNPETITION': [117, 1, 1, 'may', 1], 'FETCH': [118, 1, 1, 'to', 0], 'FORECAST': [119, 1, 1, 'to', 1], 'BOOK': [120, 1, 1, 'in', 0], 'RELINQUISH': [121, 1, 1, 'in', 1], 'AGREE': [122, 1, 1, 'is', 0], 'COMPLETE': [123, 1, 1, 'is', 1], 'ASSIGN': [124, 1, 1, 'may', 0], 'UNASSIGN': [125, 1, 1, 'may', 1], 'INVOICE': [126, 1, 1, 'to', 0], 'QUOTE': [127, 1, 1, 'to', 1]}
 
@@ -515,6 +517,12 @@ class K:
             self.boundaries.add(self.owner); self.boundaries.add('root')
             _u=data.get('units') or {}
             for _kn in (_u.keys() if isinstance(_u,dict) else _u): self.declared_kinds.add(('root',_kn))
+            for _kn in BUILTIN_KINDS: self.declared_kinds.add(('root',_kn))
+            for _g in data.get('grants',[]):
+                _sc=_g.get('scope') if isinstance(_g,dict) else None
+                if isinstance(_sc,dict):
+                    for _ref in list(_sc.get('kinds') or [])+([_sc['kind']] if isinstance(_sc.get('kind'),str) else []):
+                        if ('root',_ref) not in self.declared_kinds: return self.ref(11,'kind/undeclared grant scope kind (8.5a KIND-02)',712)
             for g in data.get('grants',[{'holder':self.owner,'actions':['explicit_open'],'scope':'explicit_open'}]):
                 self._add_grant(g,'root')
             if cite: self.cites[cite]=canon({k:v for k,v in act.items() if k!='idempotent_retry'})
@@ -587,16 +595,24 @@ class K:
             if rel=='to':
                 if not isinstance(_v(am),int) or _v(am)<1: return self.ref(7,'secondary to quantity>=1',601)
                 if isinstance(_v(tm),int) and _v(am)>_v(tm): return self.ref(7,'secondary to exceeds pending',601)
-        # KIND-01 (8.5a): undeclared kind reference refuses 712 clause
-        # 11 every phase/stratum, before record-only exit. define_kind
-        # exempt only for the kind it declares. Grant scope kinds and
-        # synthesized labels: owner question, preserved not checked.
+        # KIND-01/KIND-02 (8.5a): undeclared kind reference refuses
+        # 712 clause 11 every phase/stratum, before record-only
+        # exit. define_kind exempt only for the kind it declares.
+        # Grant scope kinds must be declared; synthesized const
+        # labels are kernel built-ins auto-declared at genesis.
         if kind not in ('genesis','initiate'):
             _refs=[]
             if act.get('k'): _refs.append(act['k'])
             if data.get('kind'): _refs.append(data['kind'])
             for _leg in data.get('legs') or []:
                 if isinstance(_leg,dict) and _leg.get('kind'): _refs.append(_leg['kind'])
+            _sc=data.get('scope')
+            if isinstance(_sc,dict):
+                _refs+=list(_sc.get('kinds') or [])
+                if isinstance(_sc.get('kind'),str): _refs.append(_sc['kind'])
+                if isinstance(_sc.get('amount_kind'),str): _refs.append(_sc['amount_kind'])
+            _synth={'revoke':'grant','auto_accept':'admit','post_pair':'category-pair','close_offer':'close','close':'close','tick':'clock'}
+            if kind in _synth: _refs.append(_synth[kind])
             for _ref in _refs:
                 if kind=='define_kind' and _ref in (data.get('kind'),data.get('name')): continue
                 if isinstance(_ref,str) and (board,_ref) not in self.declared_kinds:
