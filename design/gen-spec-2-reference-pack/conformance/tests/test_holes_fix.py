@@ -10,7 +10,7 @@ def genesis(owner_actions={OPEN}, scope=None, **over):
     d = {"horizon": "standing-with-review", "reason_relation": "serves",
          "purpose": "p", "pace": "slow", "suspension_mode": "holding",
          "owner": "root", "horizon_deadline": OPEN,
-         "units": {"cash": "usd", "work": "text", "seed:item": "item"},
+         "units": {"cash": "usd", "work": "text", "seed-item": "item"},
          "owner_grant": {"actions": owner_actions,
                          "scope": scope or Scope(OPEN, OPEN, "plant", OPEN, OPEN),
                          "placement": OPEN},

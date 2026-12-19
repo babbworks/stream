@@ -31,7 +31,7 @@ class Audit(unittest.TestCase):
     def test4_second_kernel_generic_712(self):
         for phase,stratum in [("instant","enacted"),("sample","enacted")]:
             k=second_kernel.K()
-            assert k.apply({"kind":"genesis","actor":"alice","board":"root","data":{"owner":"alice","units":{},"grants":[{"holder":"alice","actions":["*"],"scope":"explicit_open"}]}})[0]
+            assert k.apply({"kind":"genesis","actor":"alice","board":"root","data":{"owner":"alice","units":{},"grants":[{"holder":"alice","actions":["explicit_open"],"scope":"explicit_open"}]}})[0]
             v=k.apply({"kind":"act","actor":"alice","board":"root","phase":phase,"stratum":stratum,"k":"ghost","s":"alice","o":"root","m":{"type":"text","value":"0"},"data":{"verb":"DECLARE","owner":"alice"}})
             self.assertEqual(v[2],712,(phase,v))
     def test5_facet_binding(self):

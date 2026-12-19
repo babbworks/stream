@@ -23,6 +23,7 @@ import catalog  # noqa: E402
 import frame_bridge
 import gen2_adapter  # noqa: E402
 import logger_service  # noqa: E402
+import namefold  # noqa: E402
 import questions_service  # noqa: E402
 import provision_service  # noqa: E402
 import registry_service  # noqa: E402
@@ -53,7 +54,9 @@ class App:
                     "STREAM_BONJOUR_TRUSTED_KEYS", "").split(","):
                 if "=" in pair:
                     name, key = pair.split("=", 1)
-                    trusted[name.strip()] = key.strip()
+                    trusted[namefold.try_fold(
+                        lambda v: namefold.fold_name(v, "operator"),
+                        name.strip())] = key.strip()
             self._writer = writer_boundary.Writer(
                 self.workspace / ".writer", gen2_adapter.judge,
                 canonicalize=gen2_adapter.canonical_act,

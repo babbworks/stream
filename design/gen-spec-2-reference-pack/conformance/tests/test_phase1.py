@@ -9,7 +9,7 @@ from stream_kernel.kernel import Kernel, Act, Scope, OPEN, act_digest
 def opening(board="plant", **over):
     d = {"horizon": "standing-with-review", "reason_relation": "serves",
          "purpose": "p", "pace": "per-shift", "suspension_mode": "holding",
-         "owner": "root", "horizon_deadline": OPEN, "units": {"cash": "usd", "work": "text", "seed:item": "item"},
+         "owner": "root", "horizon_deadline": OPEN, "units": {"cash": "usd", "work": "text", "seed-item": "item"},
          "owner_grant": {"actions": {OPEN},
                          "scope": Scope(OPEN, OPEN, board, OPEN, OPEN),
                          "placement": OPEN}}
@@ -180,7 +180,7 @@ class MultiRoot(unittest.TestCase):
 class OnePlace(unittest.TestCase):
     def place(self, k, res, where, actor="root", n=0):
         return k.apply(Act("act", actor, "plant", verb=32, roles={
-            "s": res, "o": where, "k": "seed:item",
+            "s": res, "o": where, "k": "seed-item",
             "m": {"type": "text", "value": "m1"}}, data={"n": n}))
     def test_second_place_refuses_same_place_ok(self):  # R01
         k = genesis()

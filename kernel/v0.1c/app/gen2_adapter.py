@@ -17,6 +17,7 @@ stored state). Refusals are first-class rows.
 from __future__ import annotations
 
 import copy
+import re
 import hashlib
 import dataclasses
 import os
@@ -48,6 +49,11 @@ for _name in ("category", "category_kernel"):
     _spec.loader.exec_module(_mod)
 CategoryKernel = sys.modules["stream_kernel_pkg.category_kernel"].CategoryKernel
 
+try:
+    import namefold
+except ImportError:  # package-style import in tests
+    from . import namefold  # type: ignore
+
 LAW = {"law": "gen-spec-2", "kernel_path": str(KERNEL_PATH),
        "kernel_file": "kernel.py"}
 
@@ -66,7 +72,9 @@ def _phase(v):
         return v
     if isinstance(v, int):
         return K.Phase(v)
-    return K.Phase[str(v).upper()]
+    # Closed vocabulary folds (§2.4); non-ASCII refuses 711, an
+    # unknown word keeps the existing KeyError form refusal.
+    return K.Phase[namefold.ascii_fold(str(v), "phase").upper()]
 
 
 def _stratum(v):
@@ -74,7 +82,216 @@ def _stratum(v):
         return v
     if isinstance(v, int):
         return K.Stratum(v)
-    return K.Stratum[str(v).upper()]
+    return K.Stratum[namefold.ascii_fold(str(v), "stratum").upper()]
+
+
+def _fold(value, what, folder=namefold.fold_name):
+    """Fold a name-position string; empty/non-string values pass
+    through untouched so the kernel's own form refusals (missing
+    actor/board, wrong types) keep their codes."""
+    if isinstance(value, str) and value:
+        return folder(value, what)
+    return value
+
+
+def _open_or_fold(value, what, folder=namefold.fold_name):
+    """Explicit-open position: typed OPEN, or its exact JSON spelling
+    "OPEN", stays typed; "open" in any other case is the reserved
+    name and refuses 711 rather than folding into a name."""
+    if value is K.OPEN or value == "OPEN":
+        return K.OPEN
+    if isinstance(value, str) and namefold.ascii_fold(value, what) == "open":
+        raise namefold.NameFoldError(
+            f"{what} {value!r}: explicit-open is typed OPEN, "
+            "never the name 'open'")
+    return _fold(value, what, folder)
+
+
+def _fold_scope(sc):
+    if isinstance(sc, K.Scope):
+        sc = {k: getattr(sc, k) for k in
+              ("counterparty", "kind", "boundary", "uses", "expiry",
+               "amount_limit", "amount_unit", "amount_kind")}
+    if not isinstance(sc, dict):
+        return sc
+    out = dict(sc)
+    if "counterparty" in out:
+        out["counterparty"] = _open_or_fold(
+            out["counterparty"], "scope counterparty",
+            namefold.fold_boundary)
+    if "kind" in out:
+        out["kind"] = _open_or_fold(out["kind"], "scope kind")
+    if "boundary" in out:
+        out["boundary"] = _open_or_fold(
+            out["boundary"], "scope boundary", namefold.fold_boundary)
+    if "amount_kind" in out:
+        out["amount_kind"] = _open_or_fold(out["amount_kind"],
+                                           "scope amount kind")
+    for field in ("uses", "expiry", "amount_limit"):
+        if out.get(field) == "OPEN":
+            out[field] = K.OPEN
+        elif isinstance(out.get(field), str):
+            _open_or_fold(out[field], f"scope {field}")
+    # amount_unit is a unit value: exact, never folded.
+    keys = ("counterparty", "kind", "boundary", "uses", "expiry")
+    extra = {k: out[k] for k in ("amount_limit", "amount_unit",
+                                 "amount_kind") if k in out}
+    return K.Scope(*[out.get(k) for k in keys], **extra)
+
+
+def _fold_grant_spec(spec):
+    """Grant/owner-grant/initial-grant declaration dict: holder,
+    actions and scope fold; placement levels fold; OPEN stays typed."""
+    if not isinstance(spec, dict):
+        return spec
+    out = dict(spec)
+    if "holder" in out:
+        out["holder"] = _fold(out["holder"], "grant holder")
+    if isinstance(out.get("actions"), (list, tuple, set, frozenset)):
+        out["actions"] = {_open_or_fold(a, "grant action")
+                          for a in out["actions"]}
+    if "scope" in out:
+        out["scope"] = _fold_scope(out["scope"])
+    placement = out.get("placement")
+    if placement is not None:
+        if placement is K.OPEN or placement == "OPEN":
+            out["placement"] = K.OPEN
+        elif isinstance(placement, (list, tuple, set, frozenset)):
+            out["placement"] = {_open_or_fold(x, "placement level")
+                                for x in placement}
+        elif isinstance(placement, str):
+            out["placement"] = _open_or_fold(placement, "placement level")
+    return out
+
+
+# Kernel-bucket data fields by name position. Anything not listed
+# (purpose/note text, quantities, digests, grant ids, units) is
+# exact or text and passes through untouched.
+_DATA_CORE = ("owner", "holder", "member", "auto_accept_member",
+              "kind", "name", "parent", "successor", "sender_board",
+              "horizon", "reason_relation", "suspension_mode", "pace",
+              "offer_id", "key")
+_DATA_BOUNDARY = ("boundary", "from_boundary", "to_boundary")
+
+
+def _fold_data(data):
+    if not isinstance(data, dict):
+        return data
+    out = dict(data)
+    for field in _DATA_CORE:
+        if field in out:
+            out[field] = _fold(out[field], f"data {field}")
+    for field in _DATA_BOUNDARY:
+        if field in out:
+            out[field] = _fold(out[field], f"data {field}",
+                               namefold.fold_boundary)
+    if isinstance(out.get("units"), dict):
+        # Kind names fold; unit values are exact (kg is not KG).
+        out["units"] = {_fold(k, "declared kind"): v
+                        for k, v in out["units"].items()}
+    if isinstance(out.get("placement"), dict):
+        out["placement"] = {_fold(k, "placement kind"):
+                            _fold(v, "placement level")
+                            for k, v in out["placement"].items()}
+    if isinstance(out.get("genealogy"), (list, tuple)):
+        out["genealogy"] = [_fold(g, "genealogy name")
+                            for g in out["genealogy"]]
+    if isinstance(out.get("legs"), (list, tuple)):
+        legs = []
+        for leg in out["legs"]:
+            if isinstance(leg, (list, tuple)) and leg:
+                legs.append([_fold(leg[0], "leg kind"), *leg[1:]])
+            else:
+                legs.append(leg)
+        out["legs"] = legs
+    for field in ("disposition", "pending_disposition"):
+        if isinstance(out.get(field), dict):
+            # Keys are digests (exact); the how is closed vocabulary.
+            out[field] = {k: _fold(v, "disposition")
+                          for k, v in out[field].items()}
+    if isinstance(out.get("axes"), dict):
+        out["axes"] = {_fold(k, "axis name"):
+                       _fold(v, "axis value") if isinstance(v, str) else v
+                       for k, v in out["axes"].items()}
+    if isinstance(out.get("category"), str):
+        # Derived category code (op_/contra_ forms): fold A-Z only,
+        # the category layer judges the value itself.
+        out["category"] = namefold.ascii_fold(out["category"], "category")
+    if isinstance(out.get("params"), dict):
+        params = {}
+        for k, v in out["params"].items():
+            if isinstance(v, dict):
+                v = {kk: (_fold(vv, "param type") if kk == "type"
+                          else vv)  # param unit stays exact
+                     for kk, vv in v.items()}
+            params[_fold(k, "param name")] = v
+        out["params"] = params
+    fa = out.get("facet_assertion")
+    if isinstance(fa, dict):
+        fa = dict(fa)
+        if "facet" in fa:
+            fa["facet"] = _fold(fa["facet"], "facet name")
+        if "value" in fa:
+            fa["value"] = _fold(fa["value"], "facet value")
+        out["facet_assertion"] = fa  # target_digest exact
+    for field in ("claimed_pair", "pair"):
+        if isinstance(out.get(field), dict):
+            out[field] = {k: (namefold.ascii_fold(v, f"{field} {k}")
+                              if k in ("class", "mode")
+                              and isinstance(v, str) else v)
+                          for k, v in out[field].items()}
+    if isinstance(out.get("mode"), str):
+        out["mode"] = _fold(out["mode"], "data mode")
+    if "scope" in out or "actions" in out or "placement" in out:
+        out = _fold_grant_spec(out)
+    if "owner_grant" in out:
+        out["owner_grant"] = _fold_grant_spec(out["owner_grant"])
+    if isinstance(out.get("initial_grants"), (list, tuple)):
+        out["initial_grants"] = [_fold_grant_spec(g)
+                                 for g in out["initial_grants"]]
+    if out.get("horizon_deadline") == "OPEN":
+        out["horizon_deadline"] = K.OPEN
+    elif isinstance(out.get("horizon_deadline"), str):
+        _open_or_fold(out["horizon_deadline"], "horizon_deadline")
+    return out
+
+
+_ROLE_BOUNDARY = ("s", "o")
+_ROLE_CORE = ("k", "src", "for", "holder", "member", "beneficiary",
+              "noted_owner", "destination_owner", "to_owner", "owner",
+              "boundary_owner")
+
+
+def _fold_roles(roles):
+    out = dict(roles)
+    for field in _ROLE_BOUNDARY:
+        if field in out:
+            # Digest subject (facet-assertion s) is exact tier.
+            if not (isinstance(out[field], str) and re.fullmatch(
+                    r"(sha256:)?[0-9a-f]{64}", out[field])):
+                out[field] = _fold(out[field], f"role {field}",
+                                   namefold.fold_boundary)
+    for field in _ROLE_CORE:
+        if field in out:
+            value = out[field]
+            if isinstance(value, (list, tuple, set, frozenset)):
+                out[field] = [_fold(v, f"role {field}") for v in value]
+            else:
+                out[field] = _fold(value, f"role {field}")
+    m = out.get("m")
+    if isinstance(m, dict) and "type" in m:
+        m = dict(m)
+        m["type"] = _fold(m["type"], "typed value type")
+        if m["type"] == "enum":
+            # Enum values are vocabulary names; text/digest/quantity
+            # values stay exact.
+            if "value" in m:
+                m["value"] = _fold(m["value"], "enum value")
+            if isinstance(m.get("values"), (list, tuple)):
+                m["values"] = [_fold(v, "enum value")
+                               for v in m["values"]]
+        out["m"] = m
+    return out
 
 
 def _raise(obj):
@@ -94,48 +311,38 @@ def _raise(obj):
 
 def act_from_dict(d: dict) -> K.Act:
     """Envelope act dict -> kernel Act. data buckets: only the kernel
-    bucket reaches the kernel; bridge/provenance stay in the envelope."""
+    bucket reaches the kernel; bridge/provenance stay in the envelope.
+
+    The one parse funnel (§2.4): every name position folds A-Z and
+    grammar-checks here, before judging and before canonical_act
+    digests, so case twins are the same act. Outside-grammar names
+    raise namefold.NameFoldError (711 clause 1); judge turns that
+    into a refusal verdict. Units, digests, grant ids and text are
+    exact and pass through untouched."""
     data = _raise(d.get("data") or {})
     if isinstance(data, dict) and set(data) <= {"kernel", "bridge", "provenance"}:
         data = dict(data.get("kernel") or {})
-    if isinstance(data, dict) and isinstance(data.get("scope"), dict):
-        data = dict(data)
-        sc = data["scope"]
-        data["scope"] = K.Scope(*[K.OPEN if sc.get(k) in ("OPEN", K.OPEN) else sc.get(k)
-                                  for k in ("counterparty", "kind", "boundary",
-                                            "uses", "expiry")])
-        if isinstance(data.get("actions"), list):
-            data["actions"] = set(data["actions"])
-        if data.get("placement") in ("OPEN", K.OPEN):
-            data["placement"] = K.OPEN
-    if d.get("kind") == "genesis" and isinstance(data, dict):
-        data = dict(data)
-        if data.get("horizon_deadline") in ("OPEN", K.OPEN):
-            data["horizon_deadline"] = K.OPEN
-        og = data.get("owner_grant")
-        if isinstance(og, dict):
-            og = dict(og)
-            og["actions"] = {K.OPEN if a in ("OPEN", K.OPEN) else a
-                             for a in og.get("actions", [])}
-            sc = og.get("scope")
-            if isinstance(sc, dict):
-                og["scope"] = K.Scope(*[K.OPEN if sc.get(k) in ("OPEN", K.OPEN)
-                                        else sc.get(k) for k in
-                                        ("counterparty", "kind", "boundary",
-                                         "uses", "expiry")])
-            if og.get("placement") in ("OPEN", K.OPEN):
-                og["placement"] = K.OPEN
-            data["owner_grant"] = og
+    data = _fold_data(data)
+    verb = d.get("verb", d.get("coordinate", d.get("c")))
+    if isinstance(verb, str) and verb:
+        # Verb names fold; canonical form is the uppercase table name
+        # (coordinate is identity, the name never reaches the digest).
+        folded = namefold.ascii_fold(verb, "verb")
+        if not namefold.CORE_RE.match(folded):
+            raise namefold.NameFoldError(
+                f"verb {verb!r} outside name grammar")
+        verb = folded.upper()  # OPEN the verb is not 'open' the name
+    roles = dict(d.get("roles") or
+                 {r: d[r] for r in ("s", "o", "k", "m", "for", "src")
+                  if r in d})
     return K.Act(
-        kind=d.get("kind", "act"),
-        actor=d.get("actor") or d.get("principal") or "",
-        board=d.get("board", ""),
-        verb=d.get("verb", d.get("coordinate", d.get("c"))),
+        kind=_fold(d.get("kind", "act"), "purpose kind"),
+        actor=_fold(d.get("actor") or d.get("principal") or "", "actor"),
+        board=_fold(d.get("board", ""), "board"),
+        verb=verb,
         phase=_phase(d.get("phase", "instant")),
         stratum=_stratum(d.get("stratum", "enacted")),
-        roles=dict(d.get("roles") or
-                   {r: d[r] for r in ("s", "o", "k", "m", "for", "src")
-                    if r in d}),
+        roles=_fold_roles(roles),
         grant_id=d.get("grant_id", d.get("grant")),
         cites=tuple(d.get("cites") or ()),
         declared_o=d.get("declared_o"),
@@ -186,11 +393,15 @@ def _kind_references(act):
 def judge(act: dict, log_acts: list) -> WriterVerdict:
     """Writer contract: pure, deterministic, called at preview and confirm.
     Replays the log, then judges the candidate on the folded state."""
-    candidate = act_from_dict(act)
+    try:
+        candidate = act_from_dict(act)
+        declared = _declared_kinds(log_acts, candidate.board)
+    except namefold.NameFoldError as exc:
+        return WriterVerdict(False, 711,
+                             f"clause 1 — name law: {exc}", (), False)
     # Kind-declaration law (staged proposal): referencing an undeclared
     # kind refuses 712 in every phase and stratum, reported included.
     # Absence of declaration is not a wildcard.
-    declared = _declared_kinds(log_acts, candidate.board)
     for ref in _kind_references(candidate):
         if ref not in declared:
             return WriterVerdict(
@@ -263,7 +474,18 @@ def row_model(log_acts: list) -> list[dict]:
     k = K.Kernel()
     rows = []
     for i, raw in enumerate(log_acts):
-        a = raw if isinstance(raw, K.Act) else act_from_dict(raw)
+        try:
+            a = raw if isinstance(raw, K.Act) else act_from_dict(raw)
+        except namefold.NameFoldError as exc:
+            rows.append({
+                "position": i + 1, "coordinate": None, "verb": "REFUSED",
+                "phase": "instant", "stratum": "enacted",
+                "actor": "", "board": "", "slot_line": str(exc),
+                "roles": {}, "grant": None, "verdict": "REFUSED 711",
+                "accepted": False, "code": 711,
+                "clause": "clause 1 — name law", "detail": str(exc),
+                "digest": None, "law": LAW["law"]})
+            continue
         v = k.apply(copy.deepcopy(a))
         c = K.compiled_coordinate(a)
         rows.append({
@@ -338,6 +560,8 @@ def acts_from_view(records, board="plant", owner="root"):
     become numbers, F bit becomes reported stratum, genesis becomes a
     gen-spec-2 opening. The point is divergence made visible, not a
     claim the legacy log was written under gen-spec-2."""
+    board = namefold.fold_name(board, "board")
+    owner = namefold.fold_name(owner, "owner")
     acts, legacy = [], []
     for r in records:
         if r.get("control"):
@@ -386,6 +610,7 @@ def grant_demo_envelopes(board="babb-work"):
     declared), admit ada, grant post+issue, post 24 kg, post 30 kg.
     Books fold to +54 / -54. Idempotent request keys: reseeding returns
     the same receipts."""
+    board = namefold.fold_name(board, "board")
     def env(key, act, principal="root"):
         return {"request_key": key, "board": board, "principal": principal,
                 "recorder": principal, "operator_stance": "operator",
@@ -441,6 +666,7 @@ def board_nature(log_acts: list, board_name: str) -> dict:
     """Board nature/scope card, derived by replay: purpose, horizon,
     pace and units declared at genesis; owner, members, grants and
     books folded from the log. Disposable view, labelled derived."""
+    board_name = namefold.fold_name(board_name, "board")
     state = derived_state(log_acts)
     genesis = {}
     for raw in log_acts:
@@ -467,11 +693,7 @@ def board_nature(log_acts: list, board_name: str) -> dict:
     }
 
 
-FACET_VOCAB = {
-    "topic": None,      # open, declared per board later
-    "service": None,
-    "sensitivity": {"public", "internal", "private"},
-}
+FACET_VOCAB = namefold.FACET_VOCAB  # single source, see namefold
 FACET_KIND = "facet-assertion"
 
 
@@ -479,9 +701,14 @@ def facet_assertion_act(board, actor, target_digest, facet, value):
     """Facet assertion act: NOTE citing a recorded act by digest,
     kind facet-assertion (must be declared on the board first).
     Assertion is a later act; the target act never changes."""
+    board = namefold.fold_name(board, "board")
+    actor = namefold.fold_name(actor, "actor")
+    facet = namefold.fold_name(facet, "facet name")
+    value = namefold.fold_name(value, "facet value")
     return {"kind": "act", "c": 74, "phase": "instant",
             "stratum": "reported", "actor": actor, "board": board,
-            "s": actor, "o": board, "k": FACET_KIND,
+            "s": target_digest.removeprefix("sha256:"), "o": board,
+            "k": FACET_KIND,
             "m": {"type": "text", "value": f"{facet}={value}"},
             "src": "facet-assertion", "cites": [target_digest.removeprefix("sha256:")],
             "data": {"kernel": {"facet_assertion": {

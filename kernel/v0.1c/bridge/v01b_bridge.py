@@ -46,6 +46,7 @@ OUT = HERE.parent / "vectors" / "kernel-v0.1b-in-v0.1c.jsonl"
 REL = ["in", "is", "may", "to"]
 LIMIT_STEP = 2                      # grant limits: two decimal places (v0.1b vectors use 50.00)
 DIVERGENCES = {
+    # CASE-01: N01 source expectation updated to accept (declared break), no divergence.
     # source#vector id (ids repeat across files): (line, v0.1c verdict, basis, why). Lines differ on purpose; every other line must match.
     "core-v0.1b#T07": (4, {"accept": False, "code": 412}, "d-057",
             "v0.1b widens a unit's scale on use; v0.1c fixes the step at birth, so 0.001 EUR (step 0.01) cannot be written"),
@@ -53,6 +54,7 @@ DIVERGENCES = {
             "the line cites itself; a v0.1c link can only point back, so the wire refuses it before the kernel's 603"),
 }
 KERNEL_DIVERGENCES = {
+    # CASE-01: N01 source expectation updated to accept (declared break), no divergence.
     # where the v0.1c kernel (stream01c) decides differently from v0.1b, on purpose
     "core-v0.1b#X01": (2, {"accept": True}, "d-061",
                        "a time delta of 16384 is ordinary in v0.1c; v0.1b's 14-bit header refused it (302)"),
@@ -86,13 +88,15 @@ class Writer:
         self.unit_at = {}         # v0.1b line -> the unit of its transfer, for move records that carry an amount
 
     def ref(self, name, role, fi, pending, default):
-        """An identity ref for a name: a Register index if known, else a birth that states its kind (P11)."""
-        if name in KERNEL_REFS:
-            return {"reg": KERNEL_REFS[name]}
+        """An identity ref for a name: a Register index if known, else a birth that states its kind (P11).
+        Names fold in names.canonical (CASE-01), so case twins birth
+        one identity; kernel refs match folded too."""
         try:
             canon = names.canonical(name, default)
         except names.NameError_ as e:
             raise Unencodable(400, str(e))
+        if canon in KERNEL_REFS:
+            return {"reg": KERNEL_REFS[canon]}
         if canon in self.paths:
             return {"reg": self.register.index(self.paths[canon])}
         if canon in pending:
@@ -136,12 +140,19 @@ class Writer:
         self.next_reg, self.pending_index = len(self.register), {}
         if "genesis" in f:
             g = f["genesis"]
-            self.log_name = g["log"]
+            self.log_name = names.canonical(g["log"], "boundary")
             fact = {"c": 0, "phase": "instant", "est": False, "roles": "s",
                     "carry": {"s": self.ref(g["log"], "s", 0, pending, "boundary")},
                     "extras": {"rec": self.ref(g["roots"][0] if g["roots"] else "actor:none", "rec", 0, pending, "principal"),
-                               "genesis": {"clock": g["clock"], "log": g["log"], "policy": self.policy_hex(g["policy"]),
-                                           "seed": self.kernel_hex, "roots": g["roots"], "time-unit": g["time-unit"],
+                               # log/root labels are names: folded, so
+                               # replay names the same identities.
+                               # clock/tz/time-unit are exact code.
+                               "genesis": {"clock": g["clock"],
+                                           "log": names.canonical(g["log"], "boundary"),
+                                           "policy": self.policy_hex(g["policy"]),
+                                           "seed": self.kernel_hex,
+                                           "roots": [names.canonical(r, "principal") for r in g["roots"]],
+                                           "time-unit": g["time-unit"],
                                            "tz": g["tz"]}}}
             facts = [fact]
             for i, root in enumerate(g["roots"][1:], 1):     # each further root is born into the log (d-091)
@@ -197,7 +208,12 @@ class Writer:
                 carry[r] = self.ref(body[r], r, 0, pending, dflt[r])
         if "k" in body:
             if rel == "may":
-                carry["k"] = [a for a in body["k"]]
+                # Grant action words fold (closed vocabulary).
+                carry["k"] = [a.translate(str.maketrans(
+                    "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+                    "abcdefghijklmnopqrstuvwxyz"))
+                    if isinstance(a, str) and a.isascii() else a
+                    for a in body["k"]]
                 if any(isinstance(a, str) and a not in w.ACTION_WORDS for a in carry["k"]):
                     raise Unencodable(122, "unknown action word")
             elif rel == "to":
@@ -271,8 +287,11 @@ class Writer:
 
     def add(self, f, v1pos):
         if "batch" in f:                              # {"batch": "open", "mode": 0|1} or {"batch": "close"}
-            self.items.append({"control": "batch", "mode": f.get("mode", 0)} if f["batch"] == "open" else {"control": "close"})
-            self.open_batch = f["batch"] == "open"
+            _batch = f["batch"].translate(str.maketrans(
+                "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+                "abcdefghijklmnopqrstuvwxyz")) if isinstance(f["batch"], str) else f["batch"]
+            self.items.append({"control": "batch", "mode": f.get("mode", 0)} if _batch == "open" else {"control": "close"})
+            self.open_batch = _batch == "open"
             return None
         try:
             self.line_unit = None
@@ -451,10 +470,44 @@ def compare(vec, verdicts, reader, key, kernel="v0.1b", tokens=None):
             (diverged if ok else problems).append(f"line {i}: v0.1b {exp}, v0.1c {got} ({div[2]}: {div[3]})")
         elif not same:
             problems.append(f"line {i}: expected {exp}, got {got}")
-    if "state" in vec and not div and reader is not None:
-        state = translate(vec["state"], tokens) if tokens else vec["state"]
+    if "state" in vec and reader is not None and \
+            (not div or div[2] == "CASE-01"):
+        state = _fold_state(vec["state"])
+        state = translate(state, tokens) if tokens else state
         problems += v1._check_state(vec["id"], "end", state, reader)
     return problems, diverged
+
+
+def _fold_state(state):
+    """Expected end state was written pre-CASE-01 with exact-case
+    names (outside:EUR); fold name positions, keep units exact."""
+    def canon(name, default):
+        try:
+            return names.canonical(name, default)
+        except Exception:
+            return name
+    out = dict(state)
+    for part in ("books", "observed", "reserved"):
+        if part in out:
+            folded = {}
+            for k, v in out[part].items():
+                book, _, unit = k.rpartition("/")
+                folded[f"{canon(book, 'book')}/{unit}"] = v
+            out[part] = folded
+    if "members" in out:
+        out["members"] = {canon(b, "boundary"):
+                          [canon(m, "thing") for m in members]
+                          for b, members in out["members"].items()}
+    if "owners" in out:
+        out["owners"] = {canon(k, "thing"):
+                         ([canon(x, "thing") for x in v]
+                          if isinstance(v, list) else canon(v, "thing"))
+                         for k, v in out["owners"].items()}
+    if "grants" in out:
+        out["grants"] = [dict(g, holder=canon(g["holder"], "principal"),
+                              over=canon(g["over"], "boundary"))
+                         for g in out["grants"]]
+    return out
 
 
 def translate(state, tok):

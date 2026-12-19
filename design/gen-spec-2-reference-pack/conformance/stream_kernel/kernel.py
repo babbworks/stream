@@ -59,7 +59,7 @@ __all__ = [
     "parse_canonical", "derive_o", "CODES", "BRIDGE", "UNMAPPABLE",
     "PRECEDENCE", "compiled_coordinate", "act_digest",
     "validate_typed_value", "compose_address", "ADDRESS_IDENTITY",
-    "EMPTY_HISTORY_DIGEST", "act_footprint", "acts_conflict",
+    "EMPTY_HISTORY_DIGEST", "act_footprint", "acts_conflict", "fold_name",
     "canonical_order", "canonical_history_digest",
 ]
 
@@ -105,9 +105,23 @@ def verb_at(c: int) -> str:
     return VERBS[c]
 
 
+def _fold_ascii(value):
+    """Fold A-Z only (owner law 2026-12-19): no Unicode casefold,
+    so non-ASCII names refuse rather than silently merging."""
+    if not isinstance(value, str):
+        return value
+    return value.translate(_ASCII_FOLD)
+
+
+_ASCII_FOLD = str.maketrans(
+    "ABCDEFGHIJKLMNOPQRSTUVWXYZ", "abcdefghijklmnopqrstuvwxyz")
+
+
 def lookup_verb(name: str) -> int:
-    """Case-insensitive name lookup (Q16); coordinate is identity."""
-    return _NAME_TO_C[name.casefold()]
+    """Case-insensitive name lookup (Q16); coordinate is identity.
+    ASCII A-Z fold only; verb names are the header/table vocabulary,
+    so the OPEN verb name itself is not a reserved-name refusal."""
+    return _NAME_TO_C[_fold_ascii(name)]
 
 
 class Phase(Enum):
@@ -158,7 +172,7 @@ CODES = {
     707: "profile legality",
     708: "contact homomorphism absent",
     710: "quantity/unit/typed-value form",
-    711: "canonical form",
+    711: "canonical form (incl. name grammar, case-folding law)",
     712: "category law: axes/pair/equation (category layer)",
 }
 
@@ -394,7 +408,7 @@ class Scope:
                           (self.kind, kind), (self.boundary, boundary)):
             if isinstance(want, ExplicitOpen):
                 continue
-            if want != got:
+            if _fold_ascii(want) != _fold_ascii(got):
                 return False
         return True
 
@@ -429,7 +443,8 @@ class Grant:
             return False
         if clock is not None and not ignore_expiry and self.scope.expired_at(clock):
             return False
-        if OPEN not in self.actions and action not in self.actions:
+        if OPEN not in self.actions and _fold_ascii(action) not in \
+                {_fold_ascii(a) for a in self.actions}:
             return False
         return self.scope.matches(counterparty, kind, boundary)
 
@@ -453,10 +468,28 @@ class Profile:
     vectors: tuple = ()
 
     def document(self):
-        return {"name": self.name, "version": self.version, "author": self.author,
-                "schema": self.schema, "parents": list(self.parents),
-                "promotions": [dict(p) for p in self.promotions],
-                "added_refusals": list(self.added_refusals),
+        # Case-folding law: profile/sector name, author, schema keys
+        # and added-refusal names fold before hashing; version,
+        # parent hashes, supersedes and vector ids are exact, and a
+        # schema unit value is exact (units exception).
+        schema = {}
+        for key, spec in (self.schema or {}).items():
+            if isinstance(spec, dict):
+                spec = {k: (_fold_ascii(v) if k == "type" else v)
+                        for k, v in spec.items()}
+            schema[_fold_ascii(key)] = spec
+        promotions = []
+        for promo in self.promotions:
+            promo = dict(promo)
+            if isinstance(promo.get("field"), str):
+                promo["field"] = _fold_ascii(promo["field"])
+            promotions.append(promo)
+        return {"name": _fold_ascii(self.name), "version": self.version,
+                "author": _fold_ascii(self.author),
+                "schema": schema, "parents": list(self.parents),
+                "promotions": promotions,
+                "added_refusals": [_fold_ascii(x)
+                                   for x in self.added_refusals],
                 "supersedes": self.supersedes, "vectors": list(self.vectors)}
 
     @property
@@ -469,23 +502,26 @@ class Profile:
                 if not p.get(req):
                     return Verdict.refuse(707, "Q39 promotion discipline",
                                           f"promotion missing {req}")
-            if p.get("field") == "pace" and not _is_int(p.get("bound")) and \
+            if _fold_ascii(p.get("field")) == "pace" and not _is_int(p.get("bound")) and \
                     not isinstance(p.get("bound"), float):
                 return Verdict.refuse(707, "Q39 pace promotion needs numeric bound")
         if (self.added_refusals or self.promotions) and not self.vectors:
             return Verdict.refuse(707, "Q41 conformance vectors required")
         # Added refusals are evaluated, never decorative: unknown names
         # refuse; "pace" requires a pace promotion bound to evaluate.
-        for name in self.added_refusals:
+        for raw_name in self.added_refusals:
+            name = _fold_ascii(raw_name)
             if name not in KNOWN_ADDED_REFUSALS:
                 return Verdict.refuse(707, "added refusal unmappable in kernel", name)
-            if name == "pace" and not any(p.get("field") == "pace"
+            if name == "pace" and not any(_fold_ascii(p.get("field")) == "pace"
                                           for p in self.promotions):
                 return Verdict.refuse(707, "added refusal pace without bound")
         return None
 
     def check_params(self, params: dict) -> Optional[Verdict]:
-        for name, spec in self.schema.items():
+        params = {_fold_ascii(k): v for k, v in (params or {}).items()}
+        schema = {_fold_ascii(k): v for k, v in self.schema.items()}
+        for name, spec in schema.items():
             if name not in params or params[name] is None:
                 return Verdict.refuse(704, "Q38 explicit parameters, no defaults", name)
             v = params[name]
@@ -503,7 +539,7 @@ class Profile:
             if "max" in spec and v > spec["max"]:
                 return Verdict.refuse(707, "Q38 parameter above range", name)
         for name in params:
-            if name not in self.schema:
+            if name not in schema:
                 return Verdict.refuse(707, "Q38 undeclared parameter", name)
         return None
 
@@ -517,15 +553,19 @@ class Profile:
         every parent promotion retained with bound no wider (pace)."""
         if parent.hash not in self.parents:
             return False
-        if not set(parent.added_refusals) <= set(self.added_refusals):
+        if not {_fold_ascii(x) for x in parent.added_refusals} <= \
+                {_fold_ascii(x) for x in self.added_refusals}:
             return False
-        if set(self.schema) != set(parent.schema):
+        child_schema = {_fold_ascii(k): v for k, v in self.schema.items()}
+        parent_schema = {_fold_ascii(k): v for k, v in parent.schema.items()}
+        if set(child_schema) != set(parent_schema):
             return False
-        for name, ps in parent.schema.items():
-            cs = self.schema.get(name)
+        for name, ps in parent_schema.items():
+            cs = child_schema.get(name)
             if not isinstance(cs, dict) or not isinstance(ps, dict):
                 return False
-            if cs.get("type", "int") != ps.get("type", "int"):
+            if _fold_ascii(cs.get("type", "int")) != \
+                    _fold_ascii(ps.get("type", "int")):
                 return False
             if cs.get("unit") != ps.get("unit"):
                 return False
@@ -544,7 +584,8 @@ class Profile:
                     return False
         for pp in parent.promotions:
             match = [cp for cp in self.promotions
-                     if cp.get("field") == pp.get("field")]
+                     if _fold_ascii(cp.get("field")) ==
+                     _fold_ascii(pp.get("field"))]
             if not match:
                 return False
             pb, cb = pp.get("bound"), match[0].get("bound")
@@ -561,7 +602,7 @@ class Profile:
         if pace is None:
             return None
         for p in self.promotions:
-            if p.get("field") == "pace" and pace > p.get("bound", float("inf")):
+            if _fold_ascii(p.get("field")) == "pace" and pace > p.get("bound", float("inf")):
                 return Verdict.refuse(707, "Q39 profile pace promotion",
                                       p.get("clause", "pace bound"))
         return None
@@ -592,17 +633,32 @@ class Act:
         return lookup_verb(self.verb)
 
     def canonical(self):
+        # Case-folding law (owner, 2026-12-19): names fold A-Z
+        # BEFORE canonicalisation/digest, so case twins are the
+        # same act. Folding is canonicalisation, not mutation: the
+        # submitted Act object is never changed in place; a folded
+        # copy is canonicalised. Units, digests/citations, grant
+        # ids and text (purpose/note/reason) stay exact.
         # idempotent_retry is submission metadata, not act identity:
         # a flagged retry of an unflagged original is the same act.
-        data = self.data
+        try:
+            folded = _fold_act(self, validate=False)
+        except Exception:
+            folded = self
+        data = folded.data
         if isinstance(data, dict) and "idempotent_retry" in data:
             data = {k: v for k, v in data.items()
                     if k != "idempotent_retry"}
-        return {"kind": self.kind, "actor": self.actor, "board": self.board,
-                "c": compiled_coordinate(self), "phase": self.phase.value,
-                "stratum": self.stratum.value, "roles": self.roles,
-                "grant": self.grant_id, "cites": list(self.cites),
-                "declared_o": self.declared_o, "reason": self.reason,
+        phase = folded.phase.value if isinstance(folded.phase, Phase) \
+            else folded.phase
+        stratum = folded.stratum.value \
+            if isinstance(folded.stratum, Stratum) else folded.stratum
+        return {"kind": folded.kind, "actor": folded.actor,
+                "board": folded.board,
+                "c": compiled_coordinate(folded), "phase": phase,
+                "stratum": stratum, "roles": folded.roles,
+                "grant": folded.grant_id, "cites": list(folded.cites),
+                "declared_o": folded.declared_o, "reason": folded.reason,
                 "data": data}
 
 
@@ -739,10 +795,344 @@ ENACTED_ONLY = frozenset(BRIDGE) - {"act"}
 CANONICAL_UNITS = {"material": "kg", "hours": "h", "credit": "unit",
                    "delivery": "unit", "work": "unit"}
 
+# -- case-folding law (owner cards, 2026-12-19; issue #185) -----------
+# (1) Names fold A-Z before canonicalisation/digest: case twins are
+#     the same act (611 / flagged-retry no-op). Declared break for
+#     mixed-case logs. (2) Closed lowercase ASCII grammar: fold A-Z,
+#     refuse non-ASCII / outside-grammar in name positions; units and
+#     header alphabet exact. (3) Two tiers: core segment
+#     [a-z][a-z0-9]*([-_][a-z0-9]+)*, 1-32 chars; colon/slash only as
+#     composition (outside:<name> boundary prefix, path-id segments).
+# Refusal code 711 (canonical form, clause 1): the grammar is a
+# canonical-form law judged before duplicate/coordinate, exactly
+# where PRECEDENCE already puts 711; 710 stays quantity/unit/typed
+# value (so unit KG still refuses 710, not 711), 704 stays omission.
+# The typed OPEN sentinel is not a name: "open" is reserved in core
+# name positions (any case), so case never decides legality. The
+# wildcard "*" is outside the grammar and refuses 711 as a grant
+# action (absence-as-wildcard is already refused law).
+_NAME_CORE_RE = re.compile(r"^[a-z][a-z0-9]*([-_][a-z0-9]+)*$")
+_NAME_VERSION_RE = re.compile(r"^v?[0-9]+$")
+
+
+class _NameRefusal(Exception):
+    pass
+
+
+def fold_name(value, form="core"):
+    """Fold one name A-Z and check the closed grammar. Raises
+    _NameRefusal on non-ASCII / outside-grammar / reserved OPEN.
+    form: core | boundary (core or outside:<core>) | path
+    (segment(/segment-or-version)+, <=64) | vocab (fold only;
+    the closed-vocabulary check that owns the field refuses)."""
+    if not isinstance(value, str) or not value:
+        raise _NameRefusal(f"name is a non-empty string: {value!r}")
+    folded = _fold_ascii(value)
+    if folded == "open" and form in ("core", "boundary"):
+        raise _NameRefusal("open is reserved; explicit-open is typed")
+    if form == "vocab":
+        return folded
+    if form == "boundary" and folded.startswith("outside:"):
+        rest = folded[len("outside:"):]
+        if len(rest) > 32 or not _NAME_CORE_RE.match(rest):
+            raise _NameRefusal(f"boundary outside grammar: {value!r}")
+        return folded
+    if form == "path":
+        parts = folded.split("/")
+        if len(folded) > 64 or not parts or any(
+                len(part) > 32 or not (_NAME_CORE_RE.match(part)
+                                       or _NAME_VERSION_RE.match(part))
+                for part in parts):
+            raise _NameRefusal(f"path-id outside grammar: {value!r}")
+        return folded
+    if len(folded) > 32 or not _NAME_CORE_RE.match(folded):
+        raise _NameRefusal(f"name outside grammar "
+                           f"[a-z][a-z0-9]*([-_][a-z0-9]+)* 1-32: {value!r}")
+    return folded
+
+
+def _fold_value(value, form="core", validate=True):
+    if not isinstance(value, str) or not value:
+        return value  # OPEN sentinel / None / numbers: form checks own it
+    if not validate:
+        return value if value == "OPEN" else _fold_ascii(value)
+    return fold_name(value, form)
+
+
+def _fold_actions(actions, validate=True):
+    if isinstance(actions, (set, frozenset, list, tuple)):
+        folded = [_fold_value(a, "core", validate) for a in actions]
+        return type(actions)(folded)
+    return actions
+
+
+def _fold_placement(placement, validate=True):
+    if isinstance(placement, (set, frozenset, list, tuple)):
+        folded = [_fold_value(p, "vocab", validate) for p in placement]
+        return type(placement)(folded)
+    return placement
+
+
+def _fold_scope(scope, validate=True):
+    if isinstance(scope, Scope):
+        scope.counterparty = _fold_value(scope.counterparty,
+                                         "boundary", validate)
+        scope.kind = _fold_value(scope.kind, "core", validate)
+        scope.boundary = _fold_value(scope.boundary, "boundary", validate)
+        scope.amount_kind = _fold_value(scope.amount_kind, "core", validate)
+        # amount_unit exact: units exception.
+    return scope
+
+
+def _fold_profile(profile, validate=True):
+    if isinstance(profile, Profile):
+        profile.name = _fold_value(profile.name, "path", validate)
+        profile.author = _fold_value(profile.author, "core", validate)
+        if isinstance(profile.schema, dict):
+            schema = {}
+            for key, spec in profile.schema.items():
+                folded_key = _fold_value(key, "core", validate)
+                if validate and folded_key in schema:
+                    raise _NameRefusal(
+                        f"duplicate schema name after fold: {key!r}")
+                if isinstance(spec, dict) and "type" in spec:
+                    spec = dict(spec)
+                    spec["type"] = _fold_value(spec["type"], "vocab",
+                                               validate)
+                    # spec["unit"] exact: units exception.
+                schema[folded_key] = spec
+            profile.schema = schema
+        profile.added_refusals = tuple(
+            _fold_value(x, "core", validate)
+            for x in profile.added_refusals)
+        promotions = []
+        for promo in profile.promotions:
+            if isinstance(promo, dict) and "field" in promo:
+                promo = dict(promo)
+                promo["field"] = _fold_value(promo["field"], "core",
+                                             validate)
+            promotions.append(promo)
+        profile.promotions = tuple(promotions)
+        # version / parents (hashes) / supersedes / vectors exact.
+    return profile
+
+
+def _fold_grant_spec(spec, validate=True):
+    if isinstance(spec, dict):
+        if "holder" in spec:
+            spec["holder"] = _fold_value(spec["holder"], "core", validate)
+        if "actions" in spec:
+            spec["actions"] = _fold_actions(spec["actions"], validate)
+        if "scope" in spec:
+            spec["scope"] = _fold_scope(spec["scope"], validate)
+        if "placement" in spec:
+            spec["placement"] = _fold_placement(spec["placement"],
+                                                validate)
+    return spec
+
+
+def _fold_name_keyed(mapping, value_form=None, validate=True):
+    """Dict keyed by names (units kind->unit, placement kind->level,
+    params): keys fold+validate, duplicate-after-fold refuses;
+    values fold only when value_form is given (units stay exact)."""
+    if not isinstance(mapping, dict):
+        return mapping
+    out = {}
+    for key, value in mapping.items():
+        folded_key = _fold_value(key, "core", validate) \
+            if isinstance(key, str) else key
+        if validate and folded_key in out:
+            raise _NameRefusal(f"duplicate name after fold: {key!r}")
+        out[folded_key] = _fold_value(value, value_form, validate) \
+            if value_form else value
+    return out
+
+
+# Data fields by name form. Anything not listed (purpose, note,
+# reason, unit, amount_unit, target_grant, citations, digests,
+# profile_hash, convention, gap_filler, target) is text / exact id
+# and is never folded.
+_DATA_CORE = frozenset({
+    "holder", "member", "owner", "parent", "successor", "sender_board",
+    "kind", "name", "action", "key", "offer_id", "auto_accept_member",
+    "amount_kind", "category", "pace", "facet", "topic", "sensitivity",
+    "sector", "profile_name", "src"})
+_DATA_BOUNDARY = frozenset({"from_boundary", "to_boundary", "boundary",
+                            "counterparty"})
+_DATA_VOCAB = frozenset({"horizon", "reason_relation",
+                         "suspension_mode", "disposition"})
+_DATA_PATH = frozenset({"service"})
+
+
+def _fold_data(data, validate=True):
+    if not isinstance(data, dict):
+        return data
+    for field in list(data):
+        value = data[field]
+        if field in _DATA_CORE:
+            data[field] = _fold_value(value, "core", validate)
+        elif field in _DATA_BOUNDARY:
+            data[field] = _fold_value(value, "boundary", validate)
+        elif field in _DATA_PATH:
+            data[field] = _fold_value(value, "path", validate)
+        elif field == "horizon" or field in _DATA_VOCAB - {"disposition"}:
+            data[field] = _fold_value(value, "vocab", validate)
+        elif field == "actions":
+            data[field] = _fold_actions(value, validate)
+        elif field == "placement":
+            # Opening placement is kind->level; grant placement is a
+            # set of levels or OPEN. Both fold, by shape.
+            data[field] = _fold_name_keyed(value, "vocab", validate) \
+                if isinstance(value, dict) else \
+                _fold_placement(value, validate)
+        elif field == "scope":
+            data[field] = _fold_scope(value, validate)
+        elif field == "units":
+            data[field] = _fold_name_keyed(value, None, validate)
+        elif field == "params":
+            data[field] = _fold_name_keyed(value, None, validate)
+        elif field == "owner_grant":
+            data[field] = _fold_grant_spec(value, validate)
+        elif field == "initial_grants" and isinstance(value, (list, tuple)):
+            data[field] = [_fold_grant_spec(ig, validate) for ig in value]
+        elif field == "profile":
+            data[field] = _fold_profile(value, validate)
+        elif field == "profiles" and isinstance(value, (list, tuple)):
+            data[field] = [_fold_profile(p, validate) for p in value]
+        elif field == "genealogy":
+            if isinstance(value, str):
+                data[field] = _fold_value(value, "core", validate)
+            elif isinstance(value, (list, tuple)):
+                data[field] = type(value)(
+                    _fold_value(x, "core", validate) for x in value)
+        elif field == "legs" and isinstance(value, (list, tuple)):
+            legs = []
+            for leg in value:
+                if isinstance(leg, (list, tuple)) and leg:
+                    leg = [_fold_value(leg[0], "core", validate)] + \
+                        list(leg[1:])
+                legs.append(leg)
+            data[field] = legs
+        elif field == "axes" and isinstance(value, dict):
+            data[field] = {k: _fold_value(v, "vocab", validate)
+                           if k in ("persistence", "sign", "claim") else v
+                           for k, v in value.items()}
+        elif field == "disposition":
+            if isinstance(value, str):
+                data[field] = _fold_value(value, "vocab", validate)
+            elif isinstance(value, dict):
+                # Keys are composite book keys "boundary|kind"; a
+                # reserve book key carries the derived ":reserve"
+                # suffix, which is composition, not a submitted name.
+                out = {}
+                for key, how in value.items():
+                    if isinstance(key, str) and "|" in key:
+                        boundary, kind = key.rsplit("|", 1)
+                        reserve = boundary.endswith(":reserve")
+                        if reserve:
+                            boundary = boundary[:-len(":reserve")]
+                        boundary = _fold_value(boundary, "boundary",
+                                               validate)
+                        kind = _fold_value(kind, "core", validate)
+                        key = boundary + (":reserve" if reserve else "") \
+                            + "|" + kind
+                    if validate and key in out:
+                        raise _NameRefusal(
+                            f"duplicate disposition book after fold: {key!r}")
+                    out[key] = _fold_value(how, "vocab", validate)
+                data[field] = out
+        elif field == "pending_disposition" and isinstance(value, dict):
+            # Keys are antecedent digests: exact. Values are how-vocab.
+            data[field] = {k: _fold_value(v, "vocab", validate)
+                           for k, v in value.items()}
+        elif field in ("claimed_pair", "pair") and isinstance(value, dict):
+            pair = dict(value)
+            for sub, form in (("board", "core"), ("boundary", "boundary"),
+                              ("class", "core"), ("mode", "vocab"),
+                              ("reason", "core")):
+                if sub in pair:
+                    pair[sub] = _fold_value(pair[sub], form, validate)
+            if isinstance(pair.get("legs"), (list, tuple)):
+                pair["legs"] = [
+                    [_fold_value(leg[0], "core", validate)] + list(leg[1:])
+                    if isinstance(leg, (list, tuple)) and leg else leg
+                    for leg in pair["legs"]]
+            if isinstance(pair.get("categories"), (list, tuple)):
+                pair["categories"] = [
+                    _fold_value(c, "core", validate)
+                    for c in pair["categories"]]
+            # pair["code"] / pair["convention"] exact.
+            data[field] = pair
+        elif field == "facets" and isinstance(value, dict):
+            data[field] = _fold_name_keyed(value, "core", validate)
+    return data
+
+
+_ROLE_BOUNDARY = frozenset({"s", "o"})
+_ROLE_CORE = frozenset({
+    "k", "src", "member", "for", "holder", "owner", "boundary_owner",
+    "destination_owner", "to_owner", "noted_owner", "beneficiary",
+    "facet", "topic", "service", "sensitivity"})
+
+
+def _fold_roles(roles, validate=True):
+    if not isinstance(roles, dict):
+        return roles
+    out = {}
+    for key, value in roles.items():
+        folded_key = _fold_value(key, "core", validate) \
+            if isinstance(key, str) else key
+        if validate and folded_key in out:
+            raise _NameRefusal(f"duplicate role after fold: {key!r}")
+        if folded_key in _ROLE_BOUNDARY:
+            # A digest subject (facet-assertion s = capture digest)
+            # is exact tier, not a name: never folded/grammar-judged.
+            if not (isinstance(value, str) and re.fullmatch(
+                    r"(sha256:)?[0-9a-f]{64}", value)):
+                value = _fold_value(value, "boundary", validate)
+        elif folded_key in _ROLE_CORE:
+            value = _fold_value(value, "core", validate)
+        elif folded_key == "m" and isinstance(value, dict) \
+                and "type" in value:
+            # Typed-value type is closed vocabulary and folds; the
+            # value itself (text/enum/digest) is exact content.
+            value = dict(value)
+            value["type"] = _fold_value(value["type"], "vocab", validate)
+        out[folded_key] = value
+    return out
+
+
+def _fold_act(act, validate=True):
+    """Folded copy of an act; the submitted object is never mutated
+    (immutability amendment: folding is canonicalisation). With
+    validate=True a grammar refusal raises _NameRefusal; with
+    validate=False folding is best-effort for canonical/digest of
+    an act that apply() would refuse anyway."""
+    folded = copy.deepcopy(act)
+    folded.kind = _fold_value(folded.kind, "core", validate)
+    folded.actor = _fold_value(folded.actor, "core", validate)
+    folded.board = _fold_value(folded.board, "core", validate)
+    if isinstance(folded.verb, str):
+        # Verb table spelling is uppercase; coordinate is identity,
+        # so this only normalises the recorded spelling.
+        folded.verb = _fold_ascii(folded.verb).upper()
+    if isinstance(folded.phase, str):
+        folded.phase = {p.name.lower(): p for p in Phase}.get(
+            _fold_ascii(folded.phase), folded.phase)
+    if isinstance(folded.stratum, str):
+        folded.stratum = {s.value: s for s in Stratum}.get(
+            _fold_ascii(folded.stratum), folded.stratum)
+    folded.roles = _fold_roles(folded.roles, validate)
+    folded.data = _fold_data(folded.data, validate)
+    # grant_id / cites / declared_o / reason exact (ids, digests, text).
+    return folded
+
+
+
 
 def compiled_coordinate(act: Act) -> Optional[int]:
     """Bridge-compiled coordinate (Q46). None if unmappable/verb absent."""
-    bridge = BRIDGE.get(act.kind)
+    bridge = BRIDGE.get(_fold_ascii(act.kind))
     if bridge is None:
         return act.coordinate if act.verb is not None else None
     if bridge.verb is not None:
@@ -753,16 +1143,16 @@ def compiled_coordinate(act: Act) -> Optional[int]:
 def derive_o(act: Act, owner_boundary: str) -> Optional[int]:
     """d-113 effect-location O. None for GENESIS (O=bottom) or
     unresolvable principal (caller refuses when O was declared)."""
-    if act.kind == "genesis":
+    if _fold_ascii(act.kind) == "genesis":
         return None
     r = act.roles
     c = compiled_coordinate(act)
     rel = RELATIONS[coord_of(c).r] if c is not None else None
     principal = None
-    if act.kind in ("grant", "delegate", "auto_accept") or rel == "may":
+    if _fold_ascii(act.kind) in ("grant", "delegate", "auto_accept") or rel == "may":
         principal = r.get("for") or r.get("beneficiary") or r.get("holder") \
             or act.data.get("holder")
-    elif act.verb and isinstance(act.verb, str) and act.verb.casefold() == "note":
+    elif act.verb and isinstance(act.verb, str) and _fold_ascii(act.verb) == "note":
         principal = r.get("noted_owner")
     elif rel == "to":
         principal = r.get("destination_owner") or r.get("to_owner") \
@@ -778,7 +1168,7 @@ def derive_o(act: Act, owner_boundary: str) -> Optional[int]:
     # guessed from actor or a generic principal field.
     if principal is None:
         return None
-    return 0 if principal == owner_boundary else 1
+    return 0 if _fold_ascii(principal) == _fold_ascii(owner_boundary) else 1
 
 
 # -- canonical reorder / history digest (amendment 2026-12-18, card 2) --
@@ -828,7 +1218,7 @@ def _canon_context(history, derived=None):
     (a gid/board is minted/opened by exactly one recorded act)."""
     boards, grants = {}, {}
     derived = derived or {}
-    for a in history:
+    for a in [_fold_act(x, validate=False) for x in history]:
         d = dict(a.data) if isinstance(a.data, dict) else {}
         rec = derived.get(act_digest(a), {})
         d.update({k: v for k, v in rec.items() if k != "covering_grant"})
@@ -872,6 +1262,7 @@ def act_footprint(act, ctx=None, derived_record=None):
     `ctx` from _canon_context(history); without it, conservative."""
     if ctx is None:
         ctx = {"boards": {}, "grants": {}}
+    act = _fold_act(act, validate=False)
     R, W = set(), set()
     b = act.board
     d = dict(act.data) if isinstance(act.data, dict) else {}
@@ -1427,7 +1818,14 @@ class Kernel:
     # -- main entry: spec s1.6 clauses 1-9 generic, handler 10-13 ----
     def apply(self, act: Act) -> Verdict:
         """Refusal totality (B3): a malformed claimed move refuses
-        with a verdict, never raises out of the fold."""
+        with a verdict, never raises out of the fold.
+
+        Case-folding law: names fold A-Z before canonicalisation /
+        digest and are grammar-checked (711) at this entry, on a
+        folded COPY. The caller's Act is never mutated; history
+        holds the folded act (the canonical form), so a case twin
+        is the same act (611 / flagged-retry no-op) and folded
+        state is what every handler sees."""
         if not isinstance(act, Act):
             v = Verdict.refuse(711, "form: claimed move is an Act",
                                type(act).__name__)
@@ -1435,37 +1833,48 @@ class Kernel:
             return v
         submitted_act = copy.deepcopy(act)
         try:
-            v = self._apply(act)
+            folded = _fold_act(act, validate=True)
+        except _NameRefusal as e:
+            v = Verdict.refuse(711, "canonical form: name grammar "
+                               "(case-folding law)", str(e))
+            self.verdicts.append(v)
+            return v
+        except Exception as e:
+            v = Verdict.refuse(711, "form: malformed claimed move refuses",
+                               f"{type(e).__name__}: {e}")
+            self.verdicts.append(v)
+            return v
+        folded_submitted = copy.deepcopy(folded)
+        try:
+            v = self._apply(folded)
         except Exception as e:  # last-resort totality net; form checks
             # are expected to refuse every malformed shape before here
             v = Verdict.refuse(711, "form: malformed claimed move refuses",
                                f"{type(e).__name__}: {e}")
         self.verdicts.append(v)
-        mutated = copy.deepcopy(act)
+        mutated = copy.deepcopy(folded)
         # Caller act restored: judging never mutates the submitted act.
         act.__dict__.clear()
         act.__dict__.update(copy.deepcopy(submitted_act.__dict__))
         if v.accepted and not v.noop:
             # Immutability amendment (owner-adopted 2026-12-19):
-            # history holds the act AS SUBMITTED; handler derivation
-            # (grant_id filled, grant_created/pair/seal data) lives in
-            # a derived record keyed by canonical digest, never in
-            # the act. Canonical digest is the one identity.
-            digest = act_digest(submitted_act)
+            # history holds the act as submitted in canonical
+            # (folded) form; handler derivation (grant_id filled,
+            # grant_created/pair/seal data) lives in a derived
+            # record keyed by canonical digest, never in the act.
+            # Canonical digest is the one identity.
+            digest = act_digest(folded_submitted)
             derived = {}
-            if mutated.grant_id != submitted_act.grant_id:
+            if mutated.grant_id != folded_submitted.grant_id:
                 derived["covering_grant"] = mutated.grant_id
             for key, value in (mutated.data or {}).items():
-                if key not in (submitted_act.data or {}) or \
-                        (submitted_act.data or {}).get(key) != value:
+                if key not in (folded_submitted.data or {}) or \
+                        (folded_submitted.data or {}).get(key) != value:
                     derived[key] = copy.deepcopy(value)
             if derived:
                 self.derived[digest] = derived
-            submitted_act._submitted_digest = digest
-            self.history.append(submitted_act)
-            submitted = getattr(act, "_submitted_digest", None)
-            if submitted is not None:
-                self._seen.add(submitted)
+            folded_submitted._submitted_digest = digest
+            self.history.append(folded_submitted)
             self._seen.add(digest)
             self._history_digest = None  # canonical cache dirty
             self._effect_digest = None
@@ -3123,7 +3532,8 @@ class Kernel:
 
     def balance(self, board, boundary, kind):
         """Derived Reader view, never kernel truth."""
-        return self.boards[board].books.get((boundary, kind), 0)
+        return self.boards[_fold_ascii(board)].books.get(
+            (_fold_ascii(boundary), _fold_ascii(kind)), 0)
 
     # -- lifecycle ---------------------------------------------------------
     def _simple_authorised(self, act, b, action, commit, clause):

@@ -15,9 +15,11 @@ import pathlib
 
 try:
     import logger_service
+    import namefold
     import questions_service
 except ImportError:  # package-style import in tests
     from . import logger_service  # type: ignore
+    from . import namefold  # type: ignore
     from . import questions_service  # type: ignore
 
 DECLARATIONS = pathlib.Path(__file__).resolve().parent / "registry" / "declarations.json"
@@ -42,7 +44,8 @@ def load(path=DECLARATIONS) -> dict:
         data = json.loads(pathlib.Path(path).read_text())
     except (OSError, ValueError) as exc:
         raise RegistryError(f"registry declarations unreadable: {exc}")
-    if data.get("schema") != "registry/declarations/v1":
+    if namefold.try_fold(lambda v: namefold.fold_path_id(v, "schema"),
+                         data.get("schema")) != "registry/declarations/v1":
         raise RegistryError("registry declarations schema mismatch")
     return data
 
@@ -53,36 +56,49 @@ def verify(path=DECLARATIONS) -> dict:
     seen = set()
     for decl in data.get("declarations", []):
         ident = decl.get("id")
-        if ident in seen:
+        folded = namefold.try_fold(
+            lambda v: namefold.fold_path_id(v, "registry id"), ident)
+        if folded in seen:
             problems.append(f"duplicate id {ident}")
-        seen.add(ident)
+        seen.add(folded)
         if decl.get("hash") != declaration_hash(decl):
             problems.append(f"hash mismatch {ident}")
-        if decl.get("authority") != "none":
+        if namefold.try_fold(lambda v: namefold.fold_name(v, "authority"),
+                             decl.get("authority")) != "none":
             problems.append(f"authority not none {ident}")
         for op in decl.get("operations", []):
-            if op.get("status") not in ("available", "partial",
-                                        "unmapped"):
+            if namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "status"),
+                    op.get("status")) not in ("available", "partial",
+                                              "unmapped"):
                 problems.append(f"bad status {ident}.{op.get('name')}")
     # Staleness: declarations must name the bridges/vocabularies the
     # services actually run, or describe would lie.
-    by_id = {d["id"]: d for d in data.get("declarations", [])}
+    by_id = {namefold.try_fold(
+        lambda v: namefold.fold_path_id(v, "registry id"), d["id"]): d
+        for d in data.get("declarations", [])}
     checks = {
         "service/questions": questions_service.BRIDGE_ID,
         "service/logger": logger_service.BRIDGE_ID,
     }
     for ident, bridge in checks.items():
         decl = by_id.get(ident)
-        bridges = [op.get("bridge") for op in
-                   (decl or {}).get("operations", [])]
+        bridges = [namefold.try_fold(
+            lambda v: namefold.fold_path_id(v, "bridge id"),
+            op.get("bridge")) for op in
+            (decl or {}).get("operations", [])]
         if bridge not in bridges:
             problems.append(f"stale bridge {ident}: {bridge} undeclared")
-    facets = data.get("facet_vocabularies", {})
-    if sorted(facets.get("topic", {}).get("values", [])) != \
-            sorted(questions_service.TOPICS):
+    facets = {namefold.try_fold(
+        lambda v: namefold.fold_name(v, "facet name"), k): v
+        for k, v in data.get("facet_vocabularies", {}).items()}
+    def _values(facet):
+        return sorted(namefold.try_fold(
+            lambda v: namefold.fold_name(v, "facet value"), x)
+            for x in facets.get(facet, {}).get("values", []))
+    if _values("topic") != sorted(questions_service.TOPICS):
         problems.append("stale topic vocabulary")
-    if sorted(facets.get("sensitivity", {}).get("values", [])) != \
-            sorted(questions_service.SENSITIVITIES):
+    if _values("sensitivity") != sorted(questions_service.SENSITIVITIES):
         problems.append("stale sensitivity vocabulary")
     return {"ok": not problems, "problems": problems,
             "declarations": len(data.get("declarations", [])),
@@ -103,9 +119,15 @@ def list_declarations(path=DECLARATIONS) -> dict:
 
 
 def describe(ident: str, path=DECLARATIONS) -> dict:
+    try:
+        folded = namefold.fold_path_id(ident, "registry id")
+    except namefold.NameFoldError as exc:
+        raise RegistryError(str(exc)) from exc
     data = load(path)
     for decl in data["declarations"]:
-        if decl["id"] == ident:
+        if namefold.try_fold(
+                lambda v: namefold.fold_path_id(v, "registry id"),
+                decl["id"]) == folded:
             return {**decl, "authority": "none",
                     "discovery_grants": "nothing",
                     "hash_verified": decl.get("hash") ==
