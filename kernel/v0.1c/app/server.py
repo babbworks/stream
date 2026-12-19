@@ -22,6 +22,7 @@ import table_view  # noqa: E402
 import catalog  # noqa: E402
 import frame_bridge
 import gen2_adapter  # noqa: E402
+import questions_service  # noqa: E402
 import writer_boundary  # noqa: E402
 
 
@@ -192,6 +193,43 @@ def handler(app):
                     raise ValueError("request must be an object")
                 path = urlsplit(self.path).path
                 with app.lock:
+                    if path in ("/api/questions/capture",
+                                "/api/questions/list",
+                                "/api/questions/read",
+                                "/api/writer/status"):
+                        try:
+                            if path.endswith("/capture"):
+                                return self.send_data(200, questions_service.capture(
+                                    app.writer,
+                                    board=body.get("board", "babb-work"),
+                                    principal=body.get("principal", "root"),
+                                    recorder=body.get("recorder"),
+                                    operator_stance=body.get(
+                                        "operator_stance", "operator"),
+                                    text=body.get("text", ""),
+                                    topic=body.get("topic", "stream"),
+                                    sensitivity=body.get(
+                                        "sensitivity", "private"),
+                                    request_key=body.get("request_key"),
+                                    identity=body.get("identity")))
+                            if path.endswith("/list"):
+                                return self.send_data(200, questions_service.list_questions(
+                                    app.writer, body.get("board", "babb-work"),
+                                    topic=body.get("topic"),
+                                    sensitivity=body.get("sensitivity")))
+                            if path.endswith("/read"):
+                                q = questions_service.read_question(
+                                    app.writer, body.get("board", "babb-work"),
+                                    body.get("digest", ""))
+                                return self.send_data(
+                                    200 if q else 404,
+                                    q or {"error": "question not found"})
+                            return self.send_data(200, questions_service.writer_status(
+                                app.writer, body.get("board", "babb-work")))
+                        except (questions_service.QuestionsError,
+                                writer_boundary.EnvelopeError) as exc:
+                            return self.send_data(400, {"error": str(exc),
+                                "census": True})
                     if path == "/api/writer/board-nature":
                         board = app.writer.board(body.get("board", "babb-work"))
                         acts = [{**r["envelope"]["act"],
