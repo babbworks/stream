@@ -1,0 +1,286 @@
+{
+  "authority": "none",
+  "declarations": [
+    {
+      "authority": "none",
+      "hash": "sha256:3c3060934fd74fa3f5c22ceb1901ed79e5ff8217ebbe217593eb457fad360306",
+      "id": "service/questions",
+      "notes": "QUESTION c83 secondary-only, never captures.",
+      "operations": [
+        {
+          "bridge": "bridge/questions-capture/1",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "material": "inline<=1024 else CAS digest",
+          "name": "capture",
+          "status": "available"
+        },
+        {
+          "bridge": "bridge/questions-facet/1",
+          "name": "facet-assert",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "list",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "read",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "relate",
+          "status": "unmapped"
+        },
+        {
+          "bridge": null,
+          "name": "develop",
+          "status": "unmapped"
+        },
+        {
+          "bridge": null,
+          "name": "review",
+          "status": "unmapped"
+        },
+        {
+          "bridge": null,
+          "name": "spawn",
+          "status": "unmapped"
+        }
+      ],
+      "status": "available",
+      "version": 1
+    },
+    {
+      "authority": "none",
+      "hash": "sha256:44aa90f6e8890d07c7b9849a405594a2ddb2c164a9d25a181a636288e0fbd342",
+      "id": "service/logger",
+      "notes": "Retention policy unmapped.",
+      "operations": [
+        {
+          "bridge": "bridge/logger-capture/1",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "material": "inline<=1024 else CAS digest",
+          "name": "capture",
+          "status": "available"
+        },
+        {
+          "bridge": "bridge/logger-facet/1",
+          "name": "facet-assert",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "list",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "read",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "search",
+          "notes": "fold search over inline text/topic; CAS text not indexed",
+          "status": "partial"
+        }
+      ],
+      "status": "available",
+      "version": 1
+    },
+    {
+      "authority": "none",
+      "hash": "sha256:4d00e5a27ae475e9a0e798e56f67f6af7a703f56fa68fb4c8455545dba217b96",
+      "id": "service/registry",
+      "notes": "Hybrid files first; discovery grants nothing; Stream registry later only on adopted bridge surface.",
+      "operations": [
+        {
+          "bridge": null,
+          "name": "list",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "describe",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "verify",
+          "status": "available"
+        }
+      ],
+      "status": "available",
+      "version": 1
+    },
+    {
+      "authority": "none",
+      "hash": "sha256:b94e805c523575e28fd875ef2e7061f610fd128dad4da1b0fedac2aafe935fbb",
+      "id": "service/writer",
+      "notes": "One writer per board; census refusals are not kernel verdicts; process boundary undecided.",
+      "operations": [
+        {
+          "bridge": "bridge/reader-compose/1",
+          "name": "preview",
+          "status": "available"
+        },
+        {
+          "bridge": "bridge/reader-compose/1",
+          "name": "confirm",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "submit",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "provision-board",
+          "status": "unmapped"
+        }
+      ],
+      "status": "partial",
+      "version": 1
+    },
+    {
+      "authority": "none",
+      "hash": "sha256:49bc8eedb5995e9700d0da528f58f20f1f6e0d4859a951cfeb756c687cb5eb73",
+      "id": "service/reader",
+      "notes": "Derived folds only; cache disposable, never authority.",
+      "operations": [
+        {
+          "bridge": null,
+          "name": "board-nature",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "fold-questions",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "fold-logger",
+          "status": "available"
+        },
+        {
+          "bridge": null,
+          "name": "cache-index",
+          "status": "unmapped"
+        }
+      ],
+      "status": "partial",
+      "version": 1
+    }
+  ],
+  "discovery_grants": "nothing",
+  "facet_vocabularies": {
+    "sensitivity": {
+      "assertors": [
+        "operator"
+      ],
+      "cardinality": "single",
+      "values": [
+        "internal",
+        "private",
+        "public"
+      ],
+      "version": 1
+    },
+    "service": {
+      "assertors": [
+        "operator"
+      ],
+      "cardinality": "single",
+      "values": [
+        "questions",
+        "logger",
+        "registry",
+        "reader",
+        "writer",
+        "genero",
+        "dispatch",
+        "returns",
+        "review",
+        "publishing",
+        "filing",
+        "tracking",
+        "accounting",
+        "heavymap",
+        "make"
+      ],
+      "version": 1
+    },
+    "topic": {
+      "assertors": [
+        "operator"
+      ],
+      "cardinality": "single",
+      "values": [
+        "accounting",
+        "agents",
+        "assemble",
+        "authority",
+        "babb-home",
+        "bonjour",
+        "claude",
+        "codex",
+        "design",
+        "digests",
+        "dispatch",
+        "factory-math",
+        "filing",
+        "finance",
+        "genero",
+        "heavymap",
+        "identity",
+        "industrial-art",
+        "infrastructure",
+        "join",
+        "legal",
+        "logger",
+        "machine-shop",
+        "make",
+        "manufacturing",
+        "muse",
+        "new-york",
+        "niagara",
+        "ontario",
+        "operations",
+        "outstack",
+        "peer-education",
+        "privacy",
+        "product",
+        "publishing",
+        "questions",
+        "reader",
+        "registry",
+        "research",
+        "returns",
+        "review",
+        "security",
+        "site",
+        "stream",
+        "telecomms",
+        "telux",
+        "tracking",
+        "training",
+        "writer"
+      ],
+      "version": 1
+    }
+  },
+  "schema": "registry/declarations/v1"
+}
