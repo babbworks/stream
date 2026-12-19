@@ -938,6 +938,21 @@ boundaries including outside: issuance moves quantity from the
 outside boundary under grant, it does not create it from nothing
 inside the fold.
 
+8.5a **Kind declaration route (amendment 2026-12-19, declared
+break KIND-01).** A kind is declared for a board exactly two ways:
+in the board opening's unit table, or by a `define_kind` act
+(c18 DECLARE) naming kind, canonical unit, and axes or explicit
+no-axes, under grant. Declaration is board-scoped; a kind declared
+on one board is undeclared on another. Any act referencing an
+undeclared kind — in `k`, in kind data, or in a posting leg —
+refuses 712 at clause 11, in every phase and stratum, reported and
+sample included: record-only form does not license invented
+vocabulary. The `define_kind` act itself is exempt for the kind it
+declares. Redefining a declared kind refuses; the chart is
+log-bound. Facet assertions (§10.1b derived records aside) ride
+this route: `facet-assertion` is an ordinary declared kind, and an
+assertion on an undeclared facet kind refuses 712 like any other.
+
 8.6 **The `m` shape per relation (Q57).** Each census row (§2.7)
 states the `m` shape for its relation, and the shape is checked at
 clause 4 (§1.6):
