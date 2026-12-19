@@ -121,3 +121,22 @@ def awaiting_for(records, visible):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ReviewAuthority(unittest.TestCase):
+    def rec(self, pos, k, principal, cites=(), digest=None):
+        return {'position': pos, 'act_digest': digest or f'sha256:{pos:064d}',
+                'envelope': {'principal': principal, 'act': {**({'kind': 'genesis'} if k == 'genesis' else {}), 'k': k, 'cites': [c.removeprefix('sha256:') for c in cites],
+                             'data': {'kernel': {'owner': 'morgen'}} if k == 'genesis' else {}}}}
+
+    def test_only_owner_review_by_non_author_decides_and_kind_is_folded(self):
+        g = self.rec(1, 'genesis', 'morgen'); d = self.rec(2, 'dispatch', 'morgen')
+        r = self.rec(3, 'Return', 'codex', [d['act_digest']])
+        vis = {x['act_digest'] for x in (g, d, r)}
+        stranger = self.rec(4, 'review', 'ada', [r['act_digest']])
+        self.assertEqual(len(board_index.awaiting_review([g, d, r, stranger], vis)), 1)
+        owner = self.rec(5, 'review', 'morgen', [r['act_digest']])
+        self.assertEqual(board_index.awaiting_review([g, d, r, stranger, owner], vis), [])
+        self_return = self.rec(6, 'return', 'morgen', [d['act_digest']])
+        selfrev = self.rec(7, 'review', 'morgen', [self_return['act_digest']])
+        self.assertEqual(len(board_index.awaiting_review([g, d, self_return, selfrev], vis)), 1)

@@ -219,30 +219,45 @@ def _cited(act):
     return {'sha256:' + str(c).removeprefix('sha256:') for c in act.get('cites') or []}
 
 
+def _fold(value, what):
+    return namefold.try_fold(lambda v: namefold.fold_name(v, what), value)
+
+
+def _kind(rec):
+    return _fold(rec['envelope']['act'].get('k'), 'kind')
+
+
 def awaiting_review(records, visible_digests):
-    """Returns recorded on a board that no review/join cites yet.
+    """Returns recorded on a board that no authorised review/join cites yet.
 
     Fold over the declared dispatch -> return -> review/join seam; nothing is
-    stored. A dispatch's latest return predominates (service/returns), so an
-    older return is not owed a review once a newer one exists. Slug and
-    assignee are shown only when both acts are visible without reveal.
+    stored. A review or join decides a return only when the folded board owner
+    made it and the return's author did not (self-review never decides). Identity
+    verification of that review is not required here: demo logs are label-only,
+    so a label-only owner review still decides. A dispatch's latest return
+    predominates (service/returns). Slug and assignee are shown only when both
+    acts are visible without reveal.
     """
     by_digest = {r.get('act_digest'): r for r in records}
-    decided, latest = set(), {}
+    owner = _fold(viewer_auth.board_owner(records), 'principal')
+    principal = lambda rec: _fold(rec['envelope'].get('principal'), 'principal')
+    dispatch_of = lambda rec: next((by_digest[d] for d in _cited(rec['envelope']['act'])
+                                    if d in by_digest and _kind(by_digest[d]) == 'dispatch'), None)
+    latest = {}
     for rec in records:
-        act = rec['envelope']['act']
-        if act.get('k') in ('review', 'join'):
-            decided |= _cited(act)
-        elif act.get('k') == 'return':
-            dispatch = next((d for d in _cited(act) if (by_digest.get(d) or {}).get('envelope', {})
-                             .get('act', {}).get('k') == 'dispatch'), None)
-            latest[dispatch or rec['act_digest']] = rec
+        if _kind(rec) == 'return':
+            d = dispatch_of(rec)
+            latest[d['act_digest'] if d else rec['act_digest']] = rec
+    authors = {r['act_digest']: principal(r) for r in latest.values()}
+    decided = set()
+    for rec in records:
+        if _kind(rec) in ('review', 'join') and owner and principal(rec) == owner:
+            decided |= {d for d in _cited(rec['envelope']['act']) if authors.get(d) != owner}
     items = []
     for rec in sorted(latest.values(), key=lambda r: r['position']):
         if rec['act_digest'] in decided:
             continue
-        dispatch = next((by_digest[d] for d in _cited(rec['envelope']['act']) if d in by_digest
-                         and by_digest[d]['envelope']['act'].get('k') == 'dispatch'), None)
+        dispatch = dispatch_of(rec)
         shown = rec['act_digest'] in visible_digests
         both = shown and dispatch is not None and dispatch['act_digest'] in visible_digests
         info = ((dispatch['envelope']['act'].get('data') or {}).get('bridge') or {}).get('dispatch') or {} if both else {}
