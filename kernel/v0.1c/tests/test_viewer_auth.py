@@ -347,6 +347,47 @@ class ViewerAuth(unittest.TestCase):
         self.assertEqual(body["text"], SECRET)
         self.assertEqual(body["topic"], "privacy")
 
+    def test_discovery_never_indexes_private_facets_even_for_owner(self):
+        for claim in ({}, signed_viewer('board-read', {'board': BOARD})):
+            status, body = self.request('POST', '/api/writer/boards', claim)
+            self.assertEqual(status, 200, body)
+            raw = json.dumps(body)
+            self.assertNotIn(SECRET, raw)
+            self.assertNotIn('privacy', raw)
+            self.assertNotIn(self.private_digest, raw)
+            self.assertNotIn(self.private_act, raw)
+
+    def test_act_detail_and_nature_require_owner_for_private_fold(self):
+        records = self.app.writer.board(BOARD).acts()
+        private = next(r for r in records if r.get('act_digest') == self.private_act)
+        target = {'board': BOARD, 'position': private['position']}
+        self.assert_refusal(self.request('POST', '/api/writer/act', target),
+                            401, 'viewer-unauthenticated')
+        self.assert_refusal(self.request('POST', '/api/writer/act',
+            {**target, **signed_viewer('board-read', {'board': BOARD}, principal='ada', seed=ADA_SEED)}),
+            403, 'viewer-not-owner')
+        status, detail = self.request('POST', '/api/writer/act',
+            {**target, **signed_viewer('board-read', {'board': BOARD})})
+        self.assertEqual(status, 200, detail)
+        self.assertFalse(detail['withheld'])
+        self.assertIsNotNone(detail['canonical'])
+        status, nature = self.request('POST', '/api/writer/board-nature', {'board': BOARD})
+        self.assertEqual(status, 200, nature)
+        self.assertTrue(nature['partial'])
+        self.assertNotIn('members', nature)
+        status, nature = self.request('POST', '/api/writer/board-nature',
+            {'board': BOARD, **signed_viewer('board-read', {'board': BOARD})})
+        self.assertEqual(status, 200, nature)
+        self.assertEqual(nature['owner'], 'morgen')
+
+    def test_refusal_journal_requires_authenticated_owner(self):
+        self.assert_refusal(self.request('POST', '/api/writer/refusals', {'board': BOARD}),
+                            401, 'viewer-unauthenticated')
+        status, body = self.request('POST', '/api/writer/refusals',
+            {'board': BOARD, **signed_viewer('board-read', {'board': BOARD})})
+        self.assertEqual(status, 200, body)
+        self.assertTrue(body['operator_only'])
+
     def test_search_is_not_a_private_oracle(self):
         status, body = self.request(
             "POST", "/api/logger/list",

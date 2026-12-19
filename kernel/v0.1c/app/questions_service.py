@@ -218,6 +218,9 @@ def _fold(writer, board):
                 "sensitivity": namefold.try_fold(
                     lambda v: namefold.fold_name(v, "sensitivity"),
                     q.get("sensitivity", "private")),
+                "captured_sensitivity": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "sensitivity"),
+                    q.get("sensitivity", "private")),
                 "principal": namefold.try_fold(
                     lambda v: namefold.fold_name(v, "principal"),
                     env.get("principal")),
@@ -233,7 +236,8 @@ def _fold(writer, board):
                 "status": "open", "facets": {}}
         fa = kernel.get("facet_assertion")
         if isinstance(fa, dict):
-            assertions.append(fa)
+            assertions.append({**fa, "assertor": env.get("principal"), "at": rec.get("position"),
+                               "auth": (rec.get("identity_verification") or {}).get("status", "unverified-import" if env.get("identity") else "label-only")})
     for fa in assertions:  # latest assertion predominates in the fold
         q = questions.get(fa.get("target_digest"))
         facet = namefold.try_fold(
@@ -241,6 +245,8 @@ def _fold(writer, board):
         value = namefold.try_fold(
             lambda v: namefold.fold_name(v, "facet value"), fa.get("value"))
         if q is not None:
+            q.setdefault("facet_history", {}).setdefault(facet, []).append(
+                {"value": value, "assertor": fa.get("assertor"), "position": fa.get("at"), "authentication": fa.get("auth")})
             q["facets"][facet] = value
             if facet in ("topic", "service", "sensitivity"):
                 q[facet] = value

@@ -87,11 +87,11 @@ def inspect(key):
     if key in ("pk01", "pk05", "pk06", "pk07"):
         content = reference_document(key)
         return {"content": content, "sha256": hashlib.sha256(canonical(content)).hexdigest(),
-                "status": "local reference; not an adopted pack" if key != "PK07" else "GENESIS starter policy"}
+                "status": "local reference; not an adopted pack" if key != "pk07" else "GENESIS starter policy"}
     if key == "pk02":
         return {"content": labels.PACK, "sha256": labels.HASH, "status": "available for local preview"}
     if key in ("pk03", "pk04"):
-        filename = "accounting-pairs.json" if key == "PK03" else "flow-archetypes.json"
+        filename = "accounting-pairs.json" if key == "pk03" else "flow-archetypes.json"
         raw = (Path(__file__).resolve().parent / "data" / filename).read_bytes()
         return {"content": json.loads(raw), "sha256": hashlib.sha256(raw).hexdigest(),
                 "status": "proposed reference; no domain profile or log inference"}

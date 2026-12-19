@@ -813,7 +813,12 @@ def serve_command(a):
     spec = importlib.util.spec_from_file_location("stream_reader_server", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module.serve(a.directory, a.port)
+    try:
+        page = module.resolve_app(a.app)
+    except ValueError as exc:
+        print(f"stream serve: {exc}", file=sys.stderr)
+        return 2
+    module.serve(a.directory, a.port, page)
     return 0
 
 
@@ -885,6 +890,7 @@ def main(argv=None):
     sv = sub.add_parser("serve", help="start the local Reader app")
     sv.add_argument("directory", nargs="?", default=".", help="workspace directory")
     sv.add_argument("--port", type=int, default=8765)
+    sv.add_argument("--app", metavar="VARIANT", default=None, help="serve a frozen design variant from app/variants/")
     g = sub.add_parser("genesis", help="inspect GENESIS and its policy")
     g.add_argument("dir")
     g.add_argument("field", nargs="?", choices=INSPECT_FIELDS)

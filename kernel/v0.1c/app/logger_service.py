@@ -138,6 +138,9 @@ def _fold(writer, board):
                 "sensitivity": namefold.try_fold(
                     lambda v: namefold.fold_name(v, "sensitivity"),
                     n.get("sensitivity", "private")),
+                "captured_sensitivity": namefold.try_fold(
+                    lambda v: namefold.fold_name(v, "sensitivity"),
+                    n.get("sensitivity", "private")),
                 "principal": namefold.try_fold(
                     lambda v: namefold.fold_name(v, "principal"),
                     env.get("principal")),
@@ -153,7 +156,8 @@ def _fold(writer, board):
                 "facets": {}}
         fa = kernel.get("facet_assertion")
         if isinstance(fa, dict):
-            assertions.append(fa)
+            assertions.append({**fa, "assertor": env.get("principal"), "at": rec.get("position"),
+                               "auth": (rec.get("identity_verification") or {}).get("status", "unverified-import" if env.get("identity") else "label-only")})
     for fa in assertions:
         note = notes.get(fa.get("target_digest"))
         facet = namefold.try_fold(
@@ -161,6 +165,8 @@ def _fold(writer, board):
         value = namefold.try_fold(
             lambda v: namefold.fold_name(v, "facet value"), fa.get("value"))
         if note is not None:
+            note.setdefault("facet_history", {}).setdefault(facet, []).append(
+                {"value": value, "assertor": fa.get("assertor"), "position": fa.get("at"), "authentication": fa.get("auth")})
             note["facets"][facet] = value
             if facet in ("topic", "service", "sensitivity"):
                 note[facet] = value
