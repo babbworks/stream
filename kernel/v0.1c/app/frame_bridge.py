@@ -15,8 +15,10 @@ format assemble-lab-framed-log-v1):
 
 The canonical bytes and act digest are identical in both; only the
 framing differs. Conversion is lossless for act identity. Envelope
-fields (request_key, facets, bridge, scope pin) have no Assemble
-frame home yet and travel in the Reader record only; Assemble
+submission context (request_key, board, principal, recorder,
+operator_stance, scope_pin, bridge, facets, material) travels in
+the frame as "envelope" without duplicating the act, bound to act
+identity by envelope_digest over context+act_digest. Assemble
 history_digest has no Reader home and is recomputed by replay.
 """
 from __future__ import annotations
@@ -55,6 +57,15 @@ def reader_record_to_assemble_frame(record: dict, prior_frames: list[dict],
     }
     if history_digest is not None:
         frame["history_digest"] = history_digest
+    envelope = record.get("envelope")
+    if envelope is not None:
+        # Submission context travels in the frame; the act itself is
+        # not duplicated (act_base64 already carries canonical bytes).
+        context = {k: v for k, v in envelope.items() if k != "act"}
+        frame["envelope"] = context
+        # Binds submission context to this act identity.
+        frame["envelope_digest"] = "sha256:" + hashlib.sha256(
+            _encode({"context": context, "act_digest": digest})).hexdigest()
     return frame
 
 
@@ -83,6 +94,14 @@ def assemble_frame_to_reader_record(frame: dict, prior_records: list[dict],
     digest = "sha256:" + hashlib.sha256(canonical).hexdigest()
     if digest.removeprefix("sha256:") != frame["act_digest"]:
         raise ValueError("frame act_digest does not match canonical bytes")
+    if envelope is None and "envelope" in frame:
+        context = frame["envelope"]
+        expected = frame.get("envelope_digest")
+        actual = "sha256:" + hashlib.sha256(
+            _encode({"context": context, "act_digest": digest})).hexdigest()
+        if expected is not None and actual != expected:
+            raise ValueError("envelope digest does not bind context to act")
+        envelope = {**context, "act_canonical_digest": digest}
     return {
         "position": frame["sequence"] + 1,
         "prev": prior_records[-1]["act_digest"] if prior_records else ZERO_TAGGED,
