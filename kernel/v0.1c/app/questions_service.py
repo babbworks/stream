@@ -2,8 +2,12 @@
 
 One short question is one capture act in the board log: JOURNAL c66
 when the principal owns the board, NOTE c74 otherwise, reported
-stratum, exact text inline under the provisional 1,024-byte rule; longer
-text goes to CAS first and the capture act references its digest.
+stratum. Inline threshold is sensitivity-dependent (Writer hardening
+Card 3): private text always goes to CAS first regardless of length,
+internal/public text is inline up to 1,024 bytes (bytes, not
+characters) and CAS beyond that; the capture act references the
+digest whenever material is in CAS. Existing inline private text is
+not retroactively migrated.
 QUESTION c83 is secondary-only and never captures. Topic, service
 and sensitivity are later facet-assertion acts citing the capture
 by its canonical digest; the capture act never changes. Partial
@@ -102,17 +106,17 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
             identity_factory=None):
     if not isinstance(text, str) or not text.strip():
         raise QuestionsError("question text must be non-empty")
-    raw = text.encode()
-    material = None
-    if len(raw) > MAX_INLINE_BYTES:
-        digest = writer.cas.put(raw)  # exact bytes before the act
-        material = {"digest": digest,
-                    "media_type": "text/plain;charset=utf-8",
-                    "bytes": len(raw)}
     if topic not in TOPICS:
         raise QuestionsError(f"undeclared topic {topic!r}")
     if sensitivity not in SENSITIVITIES:
         raise QuestionsError(f"undeclared sensitivity {sensitivity!r}")
+    raw = text.encode()
+    material = None
+    if sensitivity == "private" or len(raw) > MAX_INLINE_BYTES:
+        digest = writer.cas.put(raw)  # exact bytes before the act
+        material = {"digest": digest,
+                    "media_type": "text/plain;charset=utf-8",
+                    "bytes": len(raw)}
     request_key = request_key or f"question-{uuid.uuid4().hex}"
     facets = {"topic": topic, "service": "questions",
               "sensitivity": sensitivity}
@@ -140,7 +144,8 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
         env["identity"] = identity_factory(env)
     receipt = writer.submit(env)
     result = {"status": receipt["status"], "board": board,
-              "request_key": request_key, "capture": receipt,
+              "request_key": receipt["request_key"],
+              "proposed_request_key": request_key, "capture": receipt,
               "declare_facet_kind": declare_receipt, "facets": []}
     if receipt["status"] != "accepted":
         return result

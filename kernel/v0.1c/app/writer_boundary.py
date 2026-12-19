@@ -18,14 +18,35 @@ Semantics (Assemble Priority 0, Codex 9f78a19; Cards 1-12):
 - Log is authority. Receipts index and refusal journal are rebuildable
   projections, except refusals/unknowns which are durable records of
   their own (a refused act never enters the log).
-- Request key idempotency: retry with same key returns same receipt,
-  never a second act. Same key + different envelope is an error.
+- Refusal journal (Writer hardening Card 1, 2026-12-19): durable
+  forever, operator-only. Records bind the canonical request key and
+  preserve code/clause/reason; no expiry, no digest-only reduction,
+  never board-visible. Status surfaces expose only a count; the
+  journal file is mode 0600 and receipt lookup sits behind the
+  operator token gate in every transport.
+- Request keys (Card 2): the client proposes the key before submit
+  (Bonjour intent persisted first, exact envelope incl. key signed);
+  the Writer validates its format and namespaces it under the
+  authenticated caller (verified Bonjour operator, else the envelope
+  principal label). Receipts return the canonical namespaced key;
+  the stored envelope is never mutated. Idempotency is
+  (caller, key, subkey) fingerprint-bound: retry with same key +
+  same envelope returns same receipt, never a second act; same key +
+  different envelope is an error. A proposed key that merely looks
+  like another caller's canonical key namespaces under its own
+  caller and cannot collide with or impersonate theirs.
 - Uncertain write (append may or may not have landed) => receipt
   `unknown`, durable; retry resolves by scanning the log for the
   request key embedded in the committed act envelope.
 - One writer per board: threading lock + advisory file lock.
 - Batch frame expands to separate acts; partial outcomes honest by
-  default, atomic only when declared.
+  default (Card 9). Atomic all-or-nothing only when the operation is
+  declared indivisible in its bridge record (Card 4): the submitter
+  cannot self-declare atomicity — an `atomic` flag in the envelope,
+  bridge object, or batch body refuses at census. The declaration is
+  not a log act; it is bound in the envelope's bridge citation, the
+  receipt, and the refusal journal. Board grants still govern
+  board/bridge use.
 - Material bytes live in a content-addressed store; acts carry
   `sha256:<hex>` tagged digest references only (Card 1).
 - `data` three-way split enforced at bridge census: kernel / bridge /
@@ -38,6 +59,7 @@ import hashlib
 import json
 import os
 import pathlib
+import re
 import tempfile
 import threading
 import time
@@ -59,6 +81,48 @@ ENVELOPE_FIELDS = {"request_key", "board", "principal", "recorder",
                    "facets", "material", "identity"}
 ACT_FIELDS = {"c", "verb", "kind", "phase", "stratum", "s", "o", "k", "m",
               "for", "src", "grant", "cites", "data", "roles"}
+# Client-proposed request key format (Card 2). Subkeys are proposed
+# keys with a ":facet:<name>" style suffix, so ':' is allowed inside;
+# namespacing under the caller is what makes the canonical key safe.
+REQUEST_KEY_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$")
+# Bridge object in an envelope cites a bridge record by id only.
+# Indivisibility lives in the record, never in the submission (Card 4).
+BRIDGE_FIELDS = {"id"}
+BRIDGE_DECLARATIONS = (pathlib.Path(__file__).resolve().parent
+                       / "registry" / "declarations.json")
+
+
+def caller_of(env: dict) -> str:
+    """Authenticated caller for request-key namespacing: the Bonjour
+    operator named in the signed claim when present (verification at
+    census binds it to a trusted key), else the principal label."""
+    claim = env.get("identity") or {}
+    if isinstance(claim, dict) and claim.get("operator"):
+        return str(claim["operator"])
+    return str(env.get("principal") or "")
+
+
+def canonical_request_key(env: dict) -> str:
+    """Writer-namespaced canonical form of the client-proposed key."""
+    return f"{caller_of(env)}:{env['request_key']}"
+
+
+def declared_bridge_records(path=BRIDGE_DECLARATIONS) -> dict:
+    """Bridge records declared in registry/declarations.json:
+    bridge id -> {"indivisible": bool}. Discovery grants nothing;
+    this only reads the operation declarations the Writer enforces
+    at census. Missing/unreadable file = no indivisible bridges."""
+    try:
+        data = json.loads(pathlib.Path(path).read_text())
+    except (OSError, ValueError):
+        return {}
+    records = {}
+    for decl in data.get("declarations", []):
+        for op in decl.get("operations", []):
+            if op.get("bridge"):
+                records[op["bridge"]] = {
+                    "indivisible": bool(op.get("indivisible"))}
+    return records
 
 
 def validate_board_name(name) -> str:
@@ -109,6 +173,14 @@ def validate_envelope(env: dict, trusted_identity_keys: dict | None = None,
     for req in ("request_key", "board", "principal", "recorder", "act"):
         if not env.get(req):
             raise EnvelopeError(f"missing {req}")
+    if not isinstance(env["request_key"], str) or not REQUEST_KEY_RE.match(
+            env["request_key"]):
+        raise EnvelopeError(
+            "request_key must be 1-128 chars of [A-Za-z0-9._:/-] "
+            "starting alphanumeric")
+    for label in ("principal", "recorder"):
+        if not isinstance(env[label], str):
+            raise EnvelopeError(f"{label} must be a string label")
     validate_board_name(env["board"])
     # Scope pin grants nothing by itself; it only names intended scope.
     pin = env.get("scope_pin") or {}
@@ -117,6 +189,10 @@ def validate_envelope(env: dict, trusted_identity_keys: dict | None = None,
     bridge = env.get("bridge") or {}
     if bridge and not bridge.get("id"):
         raise EnvelopeError("bridge record requires an id")
+    if not isinstance(bridge, dict) or set(bridge) - BRIDGE_FIELDS:
+        raise EnvelopeError(
+            "bridge citation carries only an id; indivisibility is "
+            "declared in the bridge record, never by the submitter")
     act = env["act"]
     if not isinstance(act, dict):
         raise EnvelopeError("act must be an object")
@@ -280,7 +356,11 @@ class BoardLog:
                 "head": prev}
 
     def append_refusal(self, record: dict) -> None:
+        """Operator-only journal (Card 1): append-only, fsynced, kept
+        forever, file mode 0600. Nothing here expires or reduces to a
+        digest; nothing here is board-visible."""
         self._append(self.refusal_path, record)
+        os.chmod(self.refusal_path, 0o600)
 
     def lock(self):
         """Context manager: one writer per board, thread + process."""
@@ -303,7 +383,12 @@ class BoardLog:
 class Writer:
     def __init__(self, workspace: pathlib.Path, judge, cas=None,
                  canonicalize=None, trusted_identity_keys=None,
-                 now=None):
+                 now=None, bridge_records=None):
+        # Bridge records (Card 4): declared indivisibility, read from
+        # registry declarations and extendable by the operator wiring
+        # the Writer — never by a submitter.
+        self.bridge_records = {**declared_bridge_records(),
+                               **(bridge_records or {})}
         self.workspace = workspace
         self.judge = judge
         # Bonjour identity: operator label -> trusted Ed25519 public
@@ -327,12 +412,17 @@ class Writer:
 
     # -- receipts -----------------------------------------------------
     def _receipt_index(self, board: BoardLog) -> dict[str, dict]:
-        """Rebuilt from log + refusal journal; never stored as truth."""
+        """Rebuilt from log + refusal journal; never stored as truth.
+        Keyed by canonical namespaced request key (Card 2); the stored
+        envelope keeps the client-proposed key exactly as signed."""
         index = {}
         for rec in board.acts():
             env = rec["envelope"]
-            index[env["request_key"]] = {
-                "status": "accepted", "request_key": env["request_key"],
+            key = canonical_request_key(env)
+            index[key] = {
+                "status": "accepted", "request_key": key,
+                "proposed_request_key": env["request_key"],
+                "caller": caller_of(env),
                 "board": env["board"], "position": rec["position"],
                 "act_digest": rec.get("act_digest"),
                 "authentication": rec.get("identity_verification") or {
@@ -340,11 +430,25 @@ class Writer:
                     else "label-only"},
                 "envelope_digest": tagged_digest(canonical(env))}
         for rec in board.refusals():
+            # New records carry canonical + proposed + caller. Legacy
+            # records predate namespacing and keep their bare key.
             index.setdefault(rec["request_key"], rec)
         return index
 
     def receipt(self, board_name: str, request_key: str) -> dict | None:
-        return self._receipt_index(self.board(board_name)).get(request_key)
+        """Lookup by canonical namespaced key. A bare proposed key
+        resolves only when exactly one caller used it on this board;
+        ambiguous proposed keys refuse rather than guess."""
+        index = self._receipt_index(self.board(board_name))
+        if request_key in index:
+            return index[request_key]
+        matches = [r for r in index.values()
+                   if r.get("proposed_request_key") == request_key]
+        if len(matches) > 1:
+            raise EnvelopeError(
+                "proposed request_key is ambiguous across callers; "
+                "use the canonical namespaced key from the receipt")
+        return matches[0] if matches else None
 
     # -- preview / confirm ---------------------------------------------
     def preview(self, env: dict) -> dict:
@@ -358,6 +462,9 @@ class Writer:
         review_id = tagged_digest(canonical(
             {"base": board.base_digest(), "envelope": env}))
         return {"review_id": review_id, "accepted": verdict.accepted,
+                "request_key": canonical_request_key(env),
+                "proposed_request_key": env["request_key"],
+                "caller": caller_of(env),
                 "code": verdict.code, "reason": verdict.reason,
                 "effects": verdict.effects, "base": board.base_digest(),
                 "authentication": authentication}
@@ -368,7 +475,8 @@ class Writer:
         validate_envelope(env, verify_identity=False)
         board = self.board(env["board"])
         with board.lock():
-            prior = self._receipt_index(board).get(env["request_key"])
+            prior = self._receipt_index(board).get(
+                canonical_request_key(env))
             if prior is not None:
                 if prior.get("envelope_digest") not in (
                         None, tagged_digest(canonical(env))):
@@ -383,7 +491,10 @@ class Writer:
             expected = tagged_digest(canonical(
                 {"base": board.base_digest(), "envelope": env}))
             if review_id != expected:
-                return {"status": "stale", "request_key": env["request_key"],
+                return {"status": "stale",
+                        "request_key": canonical_request_key(env),
+                        "proposed_request_key": env["request_key"],
+                        "caller": caller_of(env),
                         "board": env["board"],
                         "reason": "log moved since preview; re-preview"}
             for ref in env.get("material") or []:
@@ -417,7 +528,9 @@ class Writer:
                     self.after_append_hook()
             except Exception:
                 receipt = {"status": "unknown",
-                           "request_key": env["request_key"],
+                           "request_key": canonical_request_key(env),
+                           "proposed_request_key": env["request_key"],
+                           "caller": caller_of(env),
                            "board": env["board"],
                            "authentication": authentication,
                            "envelope_digest": tagged_digest(canonical(env)),
@@ -425,18 +538,34 @@ class Writer:
                                      "same request_key to resolve"}
                 board.append_refusal(receipt)
                 return receipt
-            return {"status": "accepted", "request_key": env["request_key"],
+            return {"status": "accepted",
+                    "request_key": canonical_request_key(env),
+                    "proposed_request_key": env["request_key"],
+                    "caller": caller_of(env),
                     "board": env["board"], "position": position,
                     "act_digest": record.get("act_digest"),
                     "authentication": authentication,
                     "envelope_digest": tagged_digest(canonical(env))}
 
     def _refuse(self, board, env, code, reason,
-                authentication=None) -> dict:
-        receipt = {"status": "refused", "request_key": env["request_key"],
-                   "board": env["board"], "code": code, "reason": reason,
+                authentication=None, clause=None, atomic_bridge=None) -> dict:
+        # Clause preserved verbatim when the judge names one; the
+        # adapter's reason already carries "clause — detail", so the
+        # journal never loses it either way (Card 1).
+        receipt = {"status": "refused",
+                   "request_key": canonical_request_key(env),
+                   "proposed_request_key": env["request_key"],
+                   "caller": caller_of(env),
+                   "board": env["board"], "code": code,
+                   "clause": clause or (reason.split(" — ")[0]
+                                        if code is not None else None),
+                   "reason": reason,
+                   "bridge": (env.get("bridge") or {}).get("id"),
                    "authentication": authentication or {"status": "label-only"},
                    "envelope_digest": tagged_digest(canonical(env))}
+        if atomic_bridge:
+            # Declaration bound in the journal, never a log act (Card 4).
+            receipt["atomic_bridge"] = atomic_bridge
         board.append_refusal(receipt)
         return receipt
 
@@ -444,22 +573,50 @@ class Writer:
         """Preview+confirm in one call (Assemble services path)."""
         return self.confirm(env, self.preview(env)["review_id"])
 
+    def _indivisible_bridge(self, envelopes) -> str | None:
+        """Atomic only when every envelope cites the same bridge and
+        that bridge record declares the operation indivisible."""
+        bridges = {(e.get("bridge") or {}).get("id") for e in envelopes}
+        boards = {e.get("board") for e in envelopes}
+        if len(bridges) != 1 or len(boards) != 1:
+            return None
+        bridge = bridges.pop()
+        if bridge and self.bridge_records.get(
+                bridge, {}).get("indivisible"):
+            return bridge
+        return None
+
     def submit_batch(self, envelopes: list[dict],
-                     atomic: bool = False) -> list[dict]:
+                     atomic: bool | None = None) -> list[dict]:
         """JSON batch frame expands to separate acts. Partial outcomes
-        honest by default; atomic only when declared (Card 9)."""
-        if atomic:
-            board = self.board(envelopes[0]["board"]) if envelopes else None
-            acts = [r["envelope"]["act"] for r in board.acts()] if board else []
-            for env in envelopes:  # judge the whole frame first
-                validate_envelope(env, self.trusted_identity_keys,
-                                  now=self._now())
-                v = self.judge(env["act"], acts)
+        honest by default (Card 9); atomic all-or-nothing only when
+        the bridge record declares the operation indivisible (Card 4).
+        A submitter-supplied atomic flag refuses at census."""
+        if atomic is not None:
+            raise EnvelopeError(
+                "submitter cannot declare atomicity; indivisibility "
+                "is declared in the bridge record")
+        bridge = self._indivisible_bridge(envelopes) if envelopes else None
+        if bridge:
+            board = self.board(envelopes[0]["board"])
+            acts = [{**r["envelope"]["act"],
+                     "actor": r["envelope"]["principal"],
+                     "board": r["envelope"]["board"]}
+                    for r in board.acts()]
+            auths = [validate_envelope(e, self.trusted_identity_keys,
+                                       now=self._now())
+                     for e in envelopes]  # census the whole frame first
+            for env in envelopes:  # then judge it as one operation
+                v = self.judge({**env["act"], "actor": env["principal"],
+                                "board": env["board"]}, acts)
                 if not v.accepted:
-                    return [{"status": "refused",
-                             "request_key": e["request_key"],
-                             "board": e["board"], "code": v.code,
-                             "reason": "atomic batch refused: " + v.reason}
-                            for e in envelopes]
-                acts = acts + [env["act"]]
+                    # None append; every member's refusal is journalled
+                    # with the declaration bound in (Cards 1 + 4).
+                    return [self._refuse(
+                        board, e, v.code,
+                        "atomic batch refused: " + v.reason,
+                        auth, atomic_bridge=bridge)
+                        for e, auth in zip(envelopes, auths)]
+                acts = acts + [{**env["act"], "actor": env["principal"],
+                                "board": env["board"]}]
         return [self.submit(env) for env in envelopes]
