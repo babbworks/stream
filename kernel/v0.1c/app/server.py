@@ -3,6 +3,7 @@ import argparse
 import hmac
 import hashlib
 import json
+import os
 import secrets
 import subprocess
 import sys
@@ -39,9 +40,20 @@ class App:
     @property
     def writer(self):
         if self._writer is None:
+            # Trusted Bonjour operator keys, operator=public-key-hex
+            # pairs separated by commas. No key configured means a
+            # signed identity claim refuses at census; label-only
+            # local compose still works and says so on the receipt.
+            trusted = {}
+            for pair in os.environ.get(
+                    "STREAM_BONJOUR_TRUSTED_KEYS", "").split(","):
+                if "=" in pair:
+                    name, key = pair.split("=", 1)
+                    trusted[name.strip()] = key.strip()
             self._writer = writer_boundary.Writer(
                 self.workspace / ".writer", gen2_adapter.judge,
-                canonicalize=gen2_adapter.canonical_act)
+                canonicalize=gen2_adapter.canonical_act,
+                trusted_identity_keys=trusted)
         return self._writer
         self.port = None
 
