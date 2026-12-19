@@ -198,6 +198,30 @@ def judge(act: dict, log_acts: list) -> WriterVerdict:
                 f"category law: undeclared kind {ref!r} on board "
                 f"{candidate.board!r}; declare it at genesis units or "
                 f"by define_kind under grant", (), False)
+    # Facet assertion law (staged): declared facet vocabulary, target
+    # digest must name a recorded act in this log.
+    fa = (candidate.data or {}).get("facet_assertion")         if isinstance(candidate.data, dict) else None
+    if fa is not None:
+        facet, value = fa.get("facet"), fa.get("value")
+        if facet not in FACET_VOCAB:
+            return WriterVerdict(False, 712,
+                f"facet law: undeclared facet {facet!r}", (), False)
+        vocab = FACET_VOCAB[facet]
+        if vocab is not None and value not in vocab:
+            return WriterVerdict(False, 712,
+                f"facet law: {facet}={value!r} not in vocabulary", (), False)
+        # Receipt identity is canonical digest; kernel citation
+        # identity is history act_digest. Map between them by replay.
+        replayed = _replay(log_acts)
+        mapping = {}
+        for raw, hist in zip(log_acts, replayed.history):
+            a = raw if isinstance(raw, K.Act) else act_from_dict(raw)
+            mapping["sha256:" + K.act_digest(a)] = K.act_digest(hist)
+            mapping["sha256:" + K.act_digest(hist)] = K.act_digest(hist)
+        if fa.get("target_digest") not in mapping:
+            return WriterVerdict(False, 603,
+                "facet law: target digest names no recorded act", (), False)
+        candidate.cites = (mapping[fa["target_digest"]],)
     k = _replay(log_acts)
     v = k.apply(candidate)
     effects = ()
@@ -436,3 +460,26 @@ def board_nature(log_acts: list, board_name: str) -> dict:
         "history_acts": state["history_acts"],
         "history_digest": state["history_digest"],
     }
+
+
+FACET_VOCAB = {
+    "topic": None,      # open, declared per board later
+    "service": None,
+    "sensitivity": {"public", "internal", "private"},
+}
+FACET_KIND = "facet-assertion"
+
+
+def facet_assertion_act(board, actor, target_digest, facet, value):
+    """Facet assertion act: NOTE citing a recorded act by digest,
+    kind facet-assertion (must be declared on the board first).
+    Assertion is a later act; the target act never changes."""
+    return {"kind": "act", "c": 74, "phase": "instant",
+            "stratum": "reported", "actor": actor, "board": board,
+            "s": actor, "o": board, "k": FACET_KIND,
+            "m": {"type": "text", "value": f"{facet}={value}"},
+            "src": "facet-assertion", "cites": [target_digest.removeprefix("sha256:")],
+            "data": {"kernel": {"facet_assertion": {
+                "target_digest": target_digest, "facet": facet,
+                "value": value}},
+                     "bridge": {}, "provenance": {"source": "facet"}}}
