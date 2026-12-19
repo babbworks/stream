@@ -3,6 +3,24 @@
   "current": "gen-spec-2",
   "versions": [
     {
+      "id": "gen-spec-2",
+      "label": "gen-spec-2",
+      "documents": [
+        {
+          "path": "spec/versions/gen-spec-2.md",
+          "role": "critical"
+        },
+        {
+          "path": "design/gen-spec-2-reference-pack/FREEZE.md",
+          "role": "critical"
+        },
+        {
+          "path": "design/gen-spec-2-reference-pack/README.md",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
       "id": "v0a",
       "label": "v0a",
       "documents": [
@@ -37,20 +55,6 @@
         {
           "path": "docs/creation/analysis/",
           "role": "supporting"
-        }
-      ]
-    },
-    {
-      "id": "gen-spec-2",
-      "label": "gen-spec-2",
-      "documents": [
-        {
-          "path": "spec/versions/gen-spec-2.md",
-          "role": "critical"
-        },
-        {
-          "path": "design/gen-spec-2-reference-pack/FREEZE.md",
-          "role": "critical"
         }
       ]
     }
