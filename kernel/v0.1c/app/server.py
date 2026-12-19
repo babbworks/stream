@@ -4,6 +4,7 @@ import hmac
 import hashlib
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -29,7 +30,26 @@ import registry_service  # noqa: E402
 import writer_boundary  # noqa: E402
 
 
+def resolve_app(name):
+    """Return the index.html to serve: the working file, or a frozen variant by name.
+
+    A variant is named, never pathed: only a single directory name under
+    variants/ is accepted, and the resolved file must stay inside variants/.
+    """
+    if name in (None, ""):
+        return HERE / "index.html"
+    root = (HERE / "variants").resolve()
+    if not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z._-]*", name) or ".." in name:
+        raise ValueError(f"app variant must be a plain directory name under variants/, not {name!r}")
+    page = (root / name / "index.html").resolve()
+    if root not in page.parents or not page.is_file():
+        raise ValueError(f"no frozen app variant {name!r} (looked for variants/{name}/index.html)")
+    return page
+
+
 class App:
+    page = None  # set by serve(); None serves the working index.html
+
     def __init__(self, workspace):
         self.workspace = Path(workspace).expanduser().resolve(strict=True)
         if not self.workspace.is_dir():
@@ -169,7 +189,7 @@ def handler(app):
             if not self.allowed(path.startswith("/api/")):
                 return self.send_data(403, {"error": "forbidden"})
             if path == "/":
-                page = (HERE / "index.html").read_text(encoding="utf-8").replace("__STREAM_TOKEN__", app.token)
+                page = (app.page or HERE / "index.html").read_text(encoding="utf-8").replace("__STREAM_TOKEN__", app.token)
                 return self.send_data(200, page.encode(), "text/html; charset=utf-8")
             if path == "/api/start":
                 with app.lock:
@@ -564,8 +584,9 @@ def handler(app):
     return Handler
 
 
-def serve(workspace, port=8765):
+def serve(workspace, port=8765, page=None):
     app = App(workspace)
+    app.page = page
     server = ThreadingHTTPServer(("127.0.0.1", port), handler(app))
     app.port = server.server_address[1]
     print(f"Stream: http://127.0.0.1:{app.port}/  workspace: {app.workspace}  head: {head()}", flush=True)
@@ -605,12 +626,18 @@ def main():
     parser.add_argument("workspace", nargs="?", default="~/stream-workspace",
                         help="directory whose immediate children hold logs (default ~/stream-workspace, created if missing)")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--app", metavar="VARIANT", default=None,
+                        help="serve a frozen design variant by name from app/variants/ (default: the working index.html)")
     parser.add_argument("--doctor", action="store_true", help="print workspace/board/provider checks and exit")
     args = parser.parse_args()
     if args.doctor:
         return doctor(args.workspace)
+    try:
+        page = resolve_app(args.app)
+    except ValueError as exc:
+        parser.error(str(exc))
     Path(args.workspace).expanduser().mkdir(parents=True, exist_ok=True)
-    serve(args.workspace, args.port)
+    serve(args.workspace, args.port, page)
 
 
 if __name__ == "__main__":
