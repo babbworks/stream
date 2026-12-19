@@ -210,32 +210,20 @@ def judge(act: dict, log_acts: list) -> WriterVerdict:
         if vocab is not None and value not in vocab:
             return WriterVerdict(False, 712,
                 f"facet law: {facet}={value!r} not in vocabulary", (), False)
-        # Receipt identity is canonical digest; kernel citation
-        # identity is history act_digest. Map between them by replay.
-        replayed = _replay(log_acts)
-        mapping = {}
-        for raw, hist in zip(log_acts, replayed.history):
-            a = raw if isinstance(raw, K.Act) else act_from_dict(raw)
-            mapping["sha256:" + K.act_digest(a)] = K.act_digest(hist)
-            mapping["sha256:" + K.act_digest(hist)] = K.act_digest(hist)
-        if fa.get("target_digest") not in mapping:
+        # Canonical digest is the one identity (spec 10.1b): target
+        # must name a recorded act by canonical digest, tagged.
+        known = {"sha256:" + K.act_digest(
+            raw if isinstance(raw, K.Act) else act_from_dict(raw))
+            for raw in log_acts}
+        if fa.get("target_digest") not in known:
             return WriterVerdict(False, 603,
                 "facet law: target digest names no recorded act", (), False)
-        candidate.cites = (mapping[fa["target_digest"]],)
-    # Canonical digest wins (owner decision 2026-12-19): citations may
-    # name acts by canonical/receipt digest, tagged or bare; translate
-    # to kernel history identity for resolution only. Identity outside
-    # the kernel is canonical everywhere.
+        candidate.cites = (fa["target_digest"].removeprefix("sha256:"),)
+    # Citations name canonical digest, tagged or bare (spec 10.1b);
+    # no translation: kernel history identity is canonical.
     if candidate.cites:
-        replayed = _replay(log_acts)
-        mapping = {}
-        for raw, hist in zip(log_acts, replayed.history):
-            a = raw if isinstance(raw, K.Act) else act_from_dict(raw)
-            mapping[K.act_digest(a)] = K.act_digest(hist)
-            mapping[K.act_digest(hist)] = K.act_digest(hist)
-        candidate.cites = tuple(
-            mapping.get(c.removeprefix("sha256:"), c)
-            for c in candidate.cites)
+        candidate.cites = tuple(c.removeprefix("sha256:")
+                                for c in candidate.cites)
     k = _replay(log_acts)
     v = k.apply(candidate)
     effects = ()
