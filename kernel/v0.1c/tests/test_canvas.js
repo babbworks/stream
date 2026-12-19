@@ -27,3 +27,13 @@ console.log('Human, stamp, plain, slots, portrait and interlaced treatments reta
  assert.equal(bad.length,0,'innerHTML template interpolates a value');
  assert(!/innerHTML\s*=\s*[^`\s]/.test(src),'innerHTML assigned from a non-literal');
  console.log('No interpolated innerHTML');}
+
+/* Board header line: one derived line, every field available in the expansion. */
+{const st={board:'babb-work',acts:5,refusals:1,questions:2,notes:1,verify:{ok:true,head:'sha256:abcdef0123456789abcdef'},authentication:{'label-only':4,'unverified-import':1},declared_kinds:['facet-assertion','note'],cas_orphans:[]};
+ const nat={owner:'morgen',members:['morgen','ada'],purpose:'work',horizon:'2027',pace:'weekly'};
+ const line=ctx.boardLineText(st,nat);
+ for(const part of ['babb-work','chain ok','5 acts','1 refusals','2 questions','1 notes','owner morgen','2 members','purpose work','horizon 2027','pace weekly','2 kinds'])assert(line.includes(part),part);
+ assert(line.startsWith('derived · '),'the derived label must survive truncation');assert(!line.includes('\n'));
+ const broken=ctx.boardLineText({...st,verify:{ok:false,head:null}},null);assert(broken.includes('chain BROKEN')&&broken.includes('owner —'));
+ const names=ctx.boardFields(st,nat).map(x=>x[0]);for(const n of ['Chain','Owner','Members','Declared kinds','Authentication'])assert(names.includes(n),n);
+ console.log('Board header folds every field and flags a broken chain');}
