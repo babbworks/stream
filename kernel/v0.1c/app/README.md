@@ -1,6 +1,9 @@
-# STREAM Reader lab app
+# Stream
 
-This is an experimental v0.1c Reader built in the Reader foundations lab. It
+Stream is the main interface for loading Views and interacting with
+bridged services (Free Form, Questions, Logger, Registry). Reader is
+the component term for its fold/View layer; Writer is the submission
+boundary. Built on the experimental v0.1c Reader foundations lab app. It
 uses the v0.1c wire codec and reference kernel. It does not declare a new
 standard version or adopt the proposed pack formats.
 
