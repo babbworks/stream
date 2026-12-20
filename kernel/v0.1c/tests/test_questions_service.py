@@ -92,6 +92,48 @@ class QuestionsService(unittest.TestCase):
         self.assertEqual(qs.writer_status(self.writer)["cas_orphans"],
                          [orphan])
 
+    def test_stranger_facet_assert_cannot_lower_private_to_public(self):
+        # Board owner is "root" (grant_demo_envelopes); "ada" is an
+        # admitted member, neither owner nor capturer.
+        result = qs.capture(
+            self.writer, principal="root", text="private matter",
+            topic="stream", sensitivity="private",
+            request_key="q-stranger-target")
+        self.assertEqual(result["status"], "accepted", result)
+        digest = result["capture"]["act_digest"]
+        fact = gen2_adapter.facet_assertion_act(
+            "babb-work", "ada", digest, "sensitivity", "public")
+        fact.pop("actor", None)
+        fact.pop("board", None)
+        fenv = qs._envelope(
+            "babb-work", "ada", None, "operator", "stranger-downgrade",
+            qs.FACET_BRIDGE_ID,
+            {"topic": "stream", "service": "questions", "sensitivity": "public"},
+            fact)
+        receipt = self.writer.submit(fenv)
+        self.assertEqual(receipt["status"], "accepted", receipt)
+        listed = qs.list_questions(self.writer)
+        q = next(x for x in listed["questions"] if x["digest"] == digest)
+        # The write itself is allowed (kernel only checks facet
+        # vocabulary and a real target), but an unverified, non-
+        # owner, non-capturer assertion is recorded and never
+        # trusted: the fold stays at the captured value.
+        self.assertEqual(q["sensitivity"], "private")
+        self.assertEqual(q["captured_sensitivity"], "private")
+        # capture() itself submits a self facet-assertion right after
+        # capturing, so this is root's own "private" plus ada's claim.
+        history = q["facet_history"]["sensitivity"]
+        self.assertEqual(len(history), 2)
+        self.assertEqual(history[-1]["value"], "public")
+        self.assertEqual(history[-1]["assertor"], "ada")
+        self.assertEqual(history[-1]["authentication"], "label-only")
+        # No signed claim at all here, so no verified operator either.
+        self.assertIsNone(history[-1]["operator"])
+        # The positive case (a verified board-owner/capturer assertion
+        # does lower it) is covered where that algorithm is defined
+        # and tested: viewer_auth.record_sensitivity, which this fold
+        # now calls directly instead of re-deciding authority itself.
+
     def test_reader_views_wired(self):
         html = (APP / "index.html").read_text()
         for marker in ('id="writer-menu"', 'data-writer-tab="writer">Free Form',

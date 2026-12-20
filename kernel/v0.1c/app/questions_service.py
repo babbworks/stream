@@ -24,9 +24,11 @@ import uuid
 try:
     import gen2_adapter
     import namefold
+    import viewer_auth
 except ImportError:  # package-style import in tests
     from . import gen2_adapter  # type: ignore
     from . import namefold  # type: ignore
+    from . import viewer_auth  # type: ignore
 
 BRIDGE_ID = "bridge/questions-capture/1"
 FACET_BRIDGE_ID = "bridge/questions-facet/1"
@@ -193,17 +195,50 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
     return result
 
 
+def _facet_history(records, digest, facet):
+    """Every assertion of one facet citing this digest, in log order,
+    as {value, assertor, operator, authentication} -- the shape
+    viewer_auth.record_sensitivity and act_views.effective_sensitivity
+    both read to decide whether a lowering assertion is trusted.
+    assertor is the claimed envelope principal; operator is the
+    verified Bonjour signer (None unless authentication is
+    "verified") -- displayed separately because a claim can be
+    verified without the two matching, and only a match is trusted."""
+    out = []
+    for other in records:
+        fa = ((other["envelope"]["act"].get("data") or {})
+              .get("kernel") or {}).get("facet_assertion")
+        if not isinstance(fa, dict) or fa.get("target_digest") != digest \
+                or fa.get("facet") != facet:
+            continue
+        auth = other.get("identity_verification") or {
+            "status": "unverified-import"
+            if other["envelope"].get("identity") else "label-only"}
+        out.append({
+            "value": fa.get("value"),
+            "assertor": other["envelope"].get("principal"),
+            "operator": auth.get("operator"),
+            "authentication": auth.get("status")})
+    return out
+
+
 def _fold(writer, board):
     board = _name(board, "board")
+    records = _records(writer, board)
+    owner = _board_owner(writer, board)
     questions, assertions = {}, []
-    for rec in _records(writer, board):
+    for rec in records:
         env, act = rec["envelope"], rec["envelope"]["act"]
         bridge = (act.get("data") or {}).get("bridge") or {}
         kernel = (act.get("data") or {}).get("kernel") or {}
         if isinstance(bridge.get("question"), dict):
             q = bridge["question"]
-            questions[rec.get("act_digest")] = {
-                "digest": rec.get("act_digest"),
+            digest = rec.get("act_digest")
+            captured = namefold.try_fold(
+                lambda v: namefold.fold_name(v, "sensitivity"),
+                q.get("sensitivity", "private"))
+            questions[digest] = {
+                "digest": digest,
                 "position": rec.get("position"), "board": board,
                 "text": q.get("text"),
                 "material": q.get("material"),
@@ -215,9 +250,18 @@ def _fold(writer, board):
                 "service": namefold.try_fold(
                     lambda v: namefold.fold_name(v, "service"),
                     q.get("service", "questions")),
-                "sensitivity": namefold.try_fold(
-                    lambda v: namefold.fold_name(v, "sensitivity"),
-                    q.get("sensitivity", "private")),
+                # Fail-closed fold (branch act_views/viewer_auth
+                # semantics, reused directly rather than redefined
+                # here): the captured value is the baseline; a later
+                # facet-assertion act may always raise it, but may
+                # lower it only when the assertion is identity-
+                # verified and made by the board owner or the
+                # capturing principal. An unauthenticated or
+                # unauthorized assertion cannot declassify private
+                # material -- it is recorded (facet_history) but
+                # never trusted.
+                "captured_sensitivity": captured,
+                "sensitivity": captured,
                 "principal": namefold.try_fold(
                     lambda v: namefold.fold_name(v, "principal"),
                     env.get("principal")),
@@ -230,11 +274,13 @@ def _fold(writer, board):
                 "authentication": rec.get("identity_verification") or {
                     "status": "unverified-import" if env.get("identity")
                     else "label-only"},
-                "status": "open", "facets": {}}
+                "status": "open", "facets": {},
+                "facet_history": {"sensitivity":
+                    _facet_history(records, digest, "sensitivity")}}
         fa = kernel.get("facet_assertion")
         if isinstance(fa, dict):
             assertions.append(fa)
-    for fa in assertions:  # latest assertion predominates in the fold
+    for fa in assertions:  # latest non-sensitivity assertion predominates
         q = questions.get(fa.get("target_digest"))
         facet = namefold.try_fold(
             lambda v: namefold.fold_name(v, "facet name"), fa.get("facet"))
@@ -242,8 +288,20 @@ def _fold(writer, board):
             lambda v: namefold.fold_name(v, "facet value"), fa.get("value"))
         if q is not None:
             q["facets"][facet] = value
-            if facet in ("topic", "service", "sensitivity"):
+            if facet in ("topic", "service"):
                 q[facet] = value
+    for q in questions.values():
+        # Recomputed once per item from the full record set: raises
+        # freely, lowers only for a verified owner/capturer assertion.
+        q["sensitivity"] = viewer_auth.record_sensitivity(
+            records, next(r for r in records
+                         if r.get("act_digest") == q["digest"]), owner)
+        # facets["sensitivity"] stays the latest claimed value
+        # (informational, same as topic/service): the most recent
+        # assertion whether or not it was trusted into q["sensitivity"].
+        history = q["facet_history"]["sensitivity"]
+        q["facets"]["sensitivity"] = history[-1]["value"] if history \
+            else q["captured_sensitivity"]
     return sorted(questions.values(), key=lambda q: q["position"] or 0)
 
 

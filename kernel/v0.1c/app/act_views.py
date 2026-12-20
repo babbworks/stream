@@ -29,7 +29,9 @@ RANK = {"public": 0, "internal": 1, "private": 2}
 def effective_sensitivity(item, owner):
     """Most restrictive of the captured value and every assertion, so a later assertion
     cannot lower it. A lowering counts only when the board owner or the capturing
-    principal made it AND it was verified."""
+    principal made it AND it was verified -- and the verified operator must match
+    the claimed assertor too, or any trusted key could declassify by simply
+    naming the owner as the claimed principal."""
     level = item.get("captured_sensitivity") or item.get("sensitivity") or "private"
     if level not in RANK:
         level = "private"
@@ -37,7 +39,9 @@ def effective_sensitivity(item, owner):
         v = a.get("value")
         if v not in RANK:
             continue
-        trusted = a.get("authentication") == "verified" and a.get("assertor") in (owner, item.get("principal"))
+        trusted = a.get("authentication") == "verified" \
+            and a.get("operator") == a.get("assertor") \
+            and a.get("assertor") in (owner, item.get("principal"))
         if RANK[v] > RANK[level] or (trusted and RANK[v] < RANK[level]):
             level = v
     return level

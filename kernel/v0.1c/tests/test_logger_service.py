@@ -45,6 +45,38 @@ class LoggerService(unittest.TestCase):
         with self.assertRaises(ls.LoggerError):
             ls.capture(self.writer, text="Bad", topic="nope")
 
+    def test_stranger_facet_assert_cannot_lower_private_to_public(self):
+        # Board owner is "root" (grant_demo_envelopes); "ada" is an
+        # admitted member, neither owner nor capturer.
+        result = ls.capture(
+            self.writer, principal="root", text="private matter",
+            topic="stream", sensitivity="private",
+            request_key="log-stranger-target")
+        self.assertEqual(result["status"], "accepted", result)
+        digest = result["capture"]["act_digest"]
+        fact = gen2_adapter.facet_assertion_act(
+            "babb-work", "ada", digest, "sensitivity", "public")
+        fact.pop("actor", None)
+        fact.pop("board", None)
+        fenv = qs._envelope(
+            "babb-work", "ada", None, "operator", "stranger-downgrade",
+            ls.FACET_BRIDGE_ID,
+            {"topic": "stream", "service": "logger", "sensitivity": "public"},
+            fact)
+        fenv["scope_pin"] = {"board": "babb-work", "service": "logger"}
+        receipt = self.writer.submit(fenv)
+        self.assertEqual(receipt["status"], "accepted", receipt)
+        listed = ls.list_notes(self.writer)
+        note = next(x for x in listed["notes"] if x["digest"] == digest)
+        self.assertEqual(note["sensitivity"], "private")
+        self.assertEqual(note["captured_sensitivity"], "private")
+        history = note["facet_history"]["sensitivity"]
+        self.assertEqual(len(history), 2)  # root's own + ada's claim
+        self.assertEqual(history[-1]["value"], "public")
+        self.assertEqual(history[-1]["assertor"], "ada")
+        self.assertEqual(history[-1]["authentication"], "label-only")
+        self.assertIsNone(history[-1]["operator"])
+
     def test_third_writer_tab_wired(self):
         html = (APP / "index.html").read_text()
         for marker in ('data-writer-tab="writer">Free Form',

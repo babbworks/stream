@@ -23,6 +23,7 @@ HERE = pathlib.Path(__file__).resolve().parents[1]
 APP = HERE / "app"
 sys.path.insert(0, str(APP))
 
+import act_views  # noqa: E402
 import bonjour_identity as bi  # noqa: E402
 import viewer_auth  # noqa: E402
 import writer_service  # noqa: E402
@@ -362,7 +363,7 @@ class ViewerAuth(unittest.TestCase):
 
 class SensitivityRules(unittest.TestCase):
     def records(self, assertion_auth=None, assertor="ada",
-                captured="private"):
+                captured="private", operator=None):
         capture = {
             "position": 2, "act_digest": "sha256:" + "a" * 64,
             "envelope": {
@@ -391,7 +392,10 @@ class SensitivityRules(unittest.TestCase):
                             "facet": "sensitivity",
                             "value": "public"}}}}}}
             if assertion_auth == "verified":
-                rec["identity_verification"] = {"status": "verified"}
+                rec["identity_verification"] = {
+                    "status": "verified",
+                    "operator": operator if operator is not None
+                    else assertor}
             elif assertion_auth == "unverified-import":
                 rec["envelope"]["identity"] = {"operator": assertor}
             records.append(rec)
@@ -414,6 +418,42 @@ class SensitivityRules(unittest.TestCase):
                                         assertor="morgen")
         self.assertEqual(
             viewer_auth.record_sensitivity(records, capture), "public")
+
+    def test_verified_claim_with_mismatched_operator_cannot_declassify(self):
+        # The assertion's envelope claims principal "morgen" (the
+        # owner), but the Bonjour claim that made it "verified" was
+        # actually signed by a different trusted operator, "ada".
+        # Trusting the claimed principal alone would let anyone
+        # holding any trusted key declassify by simply naming the
+        # owner as the envelope's principal; the verified operator
+        # must match too.
+        records, capture = self.records(assertion_auth="verified",
+                                        assertor="morgen", operator="ada")
+        self.assertEqual(
+            viewer_auth.record_sensitivity(records, capture), "private")
+
+
+class EffectiveSensitivity(unittest.TestCase):
+    """act_views.effective_sensitivity: branch semantics shared with
+    viewer_auth.record_sensitivity, including the operator check."""
+
+    def item(self, assertor="morgen", operator="morgen", value="public"):
+        return {"principal": "morgen", "captured_sensitivity": "private",
+                "facet_history": {"sensitivity": [
+                    {"value": value, "assertor": assertor,
+                     "operator": operator, "authentication": "verified"}]}}
+
+    def test_verified_owner_lowering_counts(self):
+        self.assertEqual(
+            act_views.effective_sensitivity(self.item(), "morgen"),
+            "public")
+
+    def test_verified_claim_with_mismatched_operator_cannot_declassify(self):
+        # Claimed principal is the owner ("morgen"), but the verified
+        # operator is a different trusted key ("ada").
+        item = self.item(assertor="morgen", operator="ada")
+        self.assertEqual(
+            act_views.effective_sensitivity(item, "morgen"), "private")
 
 
 if __name__ == "__main__":

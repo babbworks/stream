@@ -18,10 +18,12 @@ try:
     import gen2_adapter
     import namefold
     import questions_service as qs
+    import viewer_auth
 except ImportError:  # package-style import in tests
     from . import gen2_adapter  # type: ignore
     from . import namefold  # type: ignore
     from . import questions_service as qs  # type: ignore
+    from . import viewer_auth  # type: ignore
 
 BRIDGE_ID = "bridge/logger-capture/1"
 FACET_BRIDGE_ID = "bridge/logger-facet/1"
@@ -116,15 +118,21 @@ def capture(writer, *, board="babb-work", principal="root", recorder=None,
 
 def _fold(writer, board):
     board = namefold.fold_name(board, "board")
+    records = writer.board(board).acts()
+    owner = qs._board_owner(writer, board)
     notes, assertions = {}, []
-    for rec in writer.board(board).acts():
+    for rec in records:
         env, act = rec["envelope"], rec["envelope"]["act"]
         bridge = (act.get("data") or {}).get("bridge") or {}
         kernel = (act.get("data") or {}).get("kernel") or {}
         if isinstance(bridge.get("note"), dict):
             n = bridge["note"]
-            notes[rec.get("act_digest")] = {
-                "digest": rec.get("act_digest"),
+            digest = rec.get("act_digest")
+            captured = namefold.try_fold(
+                lambda v: namefold.fold_name(v, "sensitivity"),
+                n.get("sensitivity", "private"))
+            notes[digest] = {
+                "digest": digest,
                 "position": rec.get("position"), "board": board,
                 "text": n.get("text"), "material": n.get("material"),
                 "material_state": (
@@ -135,9 +143,13 @@ def _fold(writer, board):
                 "service": namefold.try_fold(
                     lambda v: namefold.fold_name(v, "service"),
                     n.get("service", "logger")),
-                "sensitivity": namefold.try_fold(
-                    lambda v: namefold.fold_name(v, "sensitivity"),
-                    n.get("sensitivity", "private")),
+                # Fail-closed fold (branch act_views/viewer_auth
+                # semantics, reused directly): captured value is the
+                # baseline, raised freely, lowered only by a verified
+                # board-owner or capturing-principal assertion. See
+                # questions_service._fold for the full rationale.
+                "captured_sensitivity": captured,
+                "sensitivity": captured,
                 "principal": namefold.try_fold(
                     lambda v: namefold.fold_name(v, "principal"),
                     env.get("principal")),
@@ -150,11 +162,13 @@ def _fold(writer, board):
                 "authentication": rec.get("identity_verification") or {
                     "status": "unverified-import" if env.get("identity")
                     else "label-only"},
-                "facets": {}}
+                "facets": {},
+                "facet_history": {"sensitivity":
+                    qs._facet_history(records, digest, "sensitivity")}}
         fa = kernel.get("facet_assertion")
         if isinstance(fa, dict):
             assertions.append(fa)
-    for fa in assertions:
+    for fa in assertions:  # latest non-sensitivity assertion predominates
         note = notes.get(fa.get("target_digest"))
         facet = namefold.try_fold(
             lambda v: namefold.fold_name(v, "facet name"), fa.get("facet"))
@@ -162,8 +176,15 @@ def _fold(writer, board):
             lambda v: namefold.fold_name(v, "facet value"), fa.get("value"))
         if note is not None:
             note["facets"][facet] = value
-            if facet in ("topic", "service", "sensitivity"):
+            if facet in ("topic", "service"):
                 note[facet] = value
+    for note in notes.values():
+        note["sensitivity"] = viewer_auth.record_sensitivity(
+            records, next(r for r in records
+                         if r.get("act_digest") == note["digest"]), owner)
+        history = note["facet_history"]["sensitivity"]
+        note["facets"]["sensitivity"] = history[-1]["value"] if history \
+            else note["captured_sensitivity"]
     return sorted(notes.values(), key=lambda n: n["position"] or 0)
 
 
