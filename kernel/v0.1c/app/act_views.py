@@ -8,8 +8,10 @@ from __future__ import annotations
 
 try:
     import gen2_adapter
+    import viewer_auth
 except ImportError:  # package-style import in tests
     from . import gen2_adapter  # type: ignore
+    from . import viewer_auth  # type: ignore
 
 HIDDEN_WHEN_PRIVATE = ("topic", "service", "facets", "facet_history")
 
@@ -88,66 +90,52 @@ def _books(acts, board):
     return gen2_adapter.derived_state(acts)["boards"].get(board, {}).get("books", {}) if acts else {}
 
 
-def act_detail(writer, board_name, position):
-    log = writer.board(board_name)
-    records = log.acts()
-    rec = next((r for r in records if r.get("position") == position), None)
+def act_detail(writer, board_name, position, *, reveal_private=False, visible_digests=()):
+    """Act expansion; reveal_private is supplied only after route authentication."""
+    records = writer.board(board_name).acts()
+    rec = next((r for r in records if r.get('position') == position), None)
     if rec is None:
         return None
-    env, act = rec["envelope"], rec["envelope"]["act"]
-    digests = {r.get("act_digest"): r.get("position") for r in records}
+    visible = set(visible_digests)
+    if not reveal_private and rec.get('act_digest') not in visible:
+        return {'board': board_name, 'position': position, 'derived': True,
+                'withheld': True, 'withheld_reason': 'authenticated owner required'}
+    env, act = rec['envelope'], rec['envelope']['act']
+    digests = {r.get('act_digest'): r.get('position') for r in records}
     index = records.index(rec)
-    before, after = _books(_acts(records[:index]), board_name), _books(_acts(records[:index + 1]), board_name)
-    effect = {k: {"before": before.get(k, 0), "after": after.get(k, 0)}
-              for k in sorted(set(before) | set(after)) if before.get(k, 0) != after.get(k, 0)}
-    cites = [{"digest": "sha256:" + c.removeprefix("sha256:"),
-              "position": digests.get("sha256:" + c.removeprefix("sha256:")) or digests.get(c)}
-             for c in (act.get("cites") or [])]
+    effect = None
+    if reveal_private or len(visible) == len(records):
+        before = _books(_acts(records[:index]), board_name)
+        after = _books(_acts(records[:index + 1]), board_name)
+        effect = {k: {'before': before.get(k, 0), 'after': after.get(k, 0)}
+                  for k in sorted(set(before) | set(after)) if before.get(k, 0) != after.get(k, 0)}
+    cites = []
+    for citation in act.get('cites') or []:
+        digest = 'sha256:' + citation.removeprefix('sha256:')
+        if not reveal_private and digest in digests and digest not in visible:
+            cites.append({'hidden': True})
+        else:
+            cites.append({'digest': digest, 'position': digests.get(digest) or digests.get(citation)})
     citing = []
     for other in records:
-        fa = (((other["envelope"]["act"].get("data") or {}).get("kernel") or {}).get("facet_assertion"))
-        if isinstance(fa, dict) and fa.get("target_digest") == rec.get("act_digest"):
-            citing.append({"position": other.get("position"), "facet": fa.get("facet"), "value": fa.get("value"),
-                           "assertor": other["envelope"].get("principal")})
-    owner = board_owner(records)
-    bridge = (act.get("data") or {}).get("bridge") or {}
-    held = bridge.get("question") or bridge.get("note") or {}
-    target = rec
-    fa_self = ((act.get("data") or {}).get("kernel") or {}).get("facet_assertion")
-    if isinstance(fa_self, dict):  # a facet act is as private as the act it cites
-        target = next((r for r in records if r.get("act_digest") == fa_self.get("target_digest")), rec)
-        t_bridge = (target["envelope"]["act"].get("data") or {}).get("bridge") or {}
-        held = t_bridge.get("question") or t_bridge.get("note") or held
-    sens_item = {"captured_sensitivity": held.get("sensitivity"), "sensitivity": held.get("sensitivity"),
-                 "principal": target["envelope"].get("principal"),
-                 "authentication": target.get("identity_verification")
-                 or {"status": "unverified-import" if target["envelope"].get("identity") else "label-only"},
-                 "facet_history": {"sensitivity": [
-                     {"value": (((o["envelope"]["act"].get("data") or {}).get("kernel") or {}).get("facet_assertion") or {}).get("value"),
-                      "assertor": o["envelope"].get("principal"),
-                      "authentication": (o.get("identity_verification") or {}).get("status",
-                          "unverified-import" if o["envelope"].get("identity") else "label-only")}
-                     for o in records
-                     if (((o["envelope"]["act"].get("data") or {}).get("kernel") or {}).get("facet_assertion") or {}).get("target_digest") == target.get("act_digest")
-                     and (((o["envelope"]["act"].get("data") or {}).get("kernel") or {}).get("facet_assertion") or {}).get("facet") == "sensitivity"]}}
-    sensitivity = effective_sensitivity(sens_item, owner) if held else None
-    decision = reveal_decision(sens_item, owner) if held else {"allowed": True, "reason": "not private"}
-    hidden = not decision["allowed"]
-    if sensitivity == "private":  # sensitivity governs all facet text
-        citing = [{"position": c["position"], "hidden": True} for c in citing]
-    envelope = {k: env.get(k) for k in ("request_key", "principal", "recorder", "operator_stance",
-                                        "scope_pin", "bridge", "facets")}
-    if hidden:
-        envelope["facets"] = None
-    return {"withheld": hidden, "withheld_reason": decision["reason"] if hidden else None, "board": board_name, "position": position, "derived": True,
-            "act_digest": rec.get("act_digest"), "prev": rec.get("prev"),
-            "canonical": None if hidden else rec.get("canonical"),
-            "envelope": envelope,
-            "identity_claim": {"claimed": sorted((env.get("identity") or {}).keys()),
-                               "verification": rec.get("identity_verification")
-                               or {"status": "unverified-import" if env.get("identity") else "label-only"}},
-            "grant": act.get("grant"), "citations": cites, "cited_by_facets": citing,
-            "books_effect": effect, "sensitivity": sensitivity}
+        fa = (((other['envelope']['act'].get('data') or {}).get('kernel') or {}).get('facet_assertion'))
+        if isinstance(fa, dict) and fa.get('target_digest') == rec.get('act_digest'):
+            if not reveal_private and other.get('act_digest') not in visible:
+                continue
+            citing.append({'position': other.get('position'), 'facet': fa.get('facet'),
+                           'value': fa.get('value'), 'assertor': other['envelope'].get('principal')})
+    envelope = {k: env.get(k) for k in ('request_key', 'principal', 'recorder', 'operator_stance',
+                                        'scope_pin', 'bridge', 'facets')}
+    return {'withheld': False, 'board': board_name, 'position': position, 'derived': True,
+            'act_digest': rec.get('act_digest'), 'prev': rec.get('prev'),
+            'canonical': rec.get('canonical'), 'envelope': envelope,
+            'identity_claim': {'claimed': sorted((env.get('identity') or {}).keys()),
+                'verification': rec.get('identity_verification') or
+                    {'status': 'unverified-import' if env.get('identity') else 'label-only'}},
+            'grant': act.get('grant'), 'citations': cites, 'cited_by_facets': citing,
+            'books_effect': effect, 'books_effect_withheld': effect is None,
+            'sensitivity': 'private' if rec.get('act_digest') not in visible else
+                viewer_auth.record_sensitivity(records, rec)}
 
 
 def refusal_rows(writer, board_name):

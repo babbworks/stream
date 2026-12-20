@@ -24,6 +24,7 @@ import catalog  # noqa: E402
 import frame_bridge
 import gen2_adapter  # noqa: E402
 import act_views  # noqa: E402
+import board_index  # noqa: E402
 import logger_service  # noqa: E402
 import namefold  # noqa: E402
 import questions_service  # noqa: E402
@@ -544,6 +545,24 @@ def handler(app):
                                 writer_boundary.EnvelopeError) as exc:
                             return self.send_data(400, {"error": str(exc),
                                 "census": True})
+                    if path == "/api/writer/viewer/verify":
+                        board_name = namefold.fold_name(body.get("board", "babb-work"), "board")
+                        records = app.writer.board(board_name).acts()
+                        try:
+                            verified = viewer_auth.authorize_private(app.writer, body,
+                                {viewer_auth.board_owner(records)}, "board-read", {"board": board_name})
+                        except viewer_auth.ViewerRefusal as exc:
+                            return self.send_data(exc.status, exc.body())
+                        return self.send_data(200, {"board": board_name, "status": "verified",
+                            "operator": verified.get("operator"), "note": "Claim is checked again on each read."})
+                    if path == "/api/writer/boards":
+                        return self.send_data(200, board_index.discover(app.workspace))
+                    if path == "/api/writer/boards/awaiting":
+                        return self.send_data(200, board_index.awaiting(
+                            app.writer, app.workspace, body.get("claims")))
+                    if path == "/api/writer/boards/freshness":
+                        return self.send_data(200, board_index.freshness(
+                            app.workspace, body.get("heads")))
                     if path in ("/api/writer/act", "/api/writer/refusals"):
                         board_name = body.get("board", "babb-work")
                         records = app.writer.board(board_name).acts()
@@ -558,19 +577,24 @@ def handler(app):
                         except viewer_auth.ViewerRefusal as exc:
                             return self.send_data(exc.status, exc.body())
                         if path.endswith("/act"):
-                            detail = act_views.act_detail(app.writer, board_name, int(body.get("position", 0)))
+                            detail = act_views.act_detail(app.writer, board_name, int(body.get("position", 0)), reveal_private=True)
                             return self.send_data(200 if detail else 404, detail or {"error": "no act at that position"})
                         return self.send_data(200, act_views.refusal_rows(app.writer, board_name))
                     if path == "/api/writer/board-nature":
-                        board = app.writer.board(body.get("board", "babb-work"))
-                        acts = [{**r["envelope"]["act"],
-                                 "actor": r["envelope"].get("principal"),
-                                 "board": r["envelope"].get("board")}
-                                for r in board.acts()]
-                        # imported acts are canonical-shaped already
-                        acts = [a if "kind" in a else a for a in acts]
-                        return self.send_data(200, gen2_adapter.board_nature(
-                            acts, body.get("board", "babb-work")))
+                        board_name = body.get("board", "babb-work")
+                        records = app.writer.board(board_name).acts()
+                        visible = board_index._visible_records(records)
+                        if len(visible) != len(records):
+                            try:
+                                viewer_auth.authorize_private(app.writer, body, {viewer_auth.board_owner(records)},
+                                    "board-read", {"board": namefold.fold_name(board_name, "board")})
+                            except viewer_auth.ViewerRefusal as exc:
+                                return self.send_data(200, {"derived": True, "board": board_name,
+                                    "partial": True, "reason": exc.reason,
+                                    "note": "Nature may depend on withheld acts; authenticate owner to expand."})
+                        acts = [{**r["envelope"]["act"], "actor": r["envelope"].get("principal"),
+                                 "board": r["envelope"].get("board")} for r in records]
+                        return self.send_data(200, gen2_adapter.board_nature(acts, board_name))
                     if path == "/api/writer/import-assemble":
                         import json as _json
                         board_name = body.get("board", "babb-work")
