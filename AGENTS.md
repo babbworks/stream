@@ -241,3 +241,22 @@ python3 design/tools/record.py lab check
 python3 design/tools/concordance.py check
 cargo test
 ```
+
+## kernel/v0.1c Python tests
+
+- Run one test file at a time, the way its own docstring says:
+  `python3 -m unittest discover -s kernel/v0.1c/tests -p '<file>.py'`.
+  Never run `-p 'test_*.py'` across the whole `tests/` directory in a
+  single process — several files `sys.path.insert` different
+  directories that both define a same-named helper module (e.g.
+  `support`); whichever one a prior file imported first wins for the
+  rest of that process, so later files see the wrong module and fail
+  with a misleading `AttributeError` that has nothing to do with the
+  code under test.
+- For a real full-suite run, loop over `tests/test_*.py` and invoke
+  each file in its own subprocess (one `unittest discover -p`
+  invocation per file). It takes a few minutes, one canvas/UI test
+  dominating; run it in the background and check back once rather
+  than polling.
+- While iterating, run only the test files that exercise the code
+  you changed; save the full per-file loop for before a commit/push.
