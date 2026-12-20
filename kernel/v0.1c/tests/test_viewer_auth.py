@@ -348,6 +348,15 @@ class ViewerAuth(unittest.TestCase):
         self.assertEqual(body["text"], SECRET)
         self.assertEqual(body["topic"], "privacy")
 
+    def test_provision_route_exposes_filing_template_opt_in(self):
+        status, body = self.request("POST", "/api/writer/provision",
+                                    {"board": "filing-template", "owner": "morgen",
+                                     "template": "factory"})
+        self.assertEqual(status, 200, body)
+        self.assertEqual(body["status"], "accepted")
+        self.assertEqual(body["template"], "factory")
+        self.assertIn("filing", body["declared_kinds"])
+
     def test_discovery_never_indexes_private_facets_even_for_owner(self):
         for claim in ({}, signed_viewer('board-read', {'board': BOARD})):
             status, body = self.request('POST', '/api/writer/boards', claim)

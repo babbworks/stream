@@ -420,7 +420,8 @@ def handler(app):
                             return self.send_data(200, provision_service.provision(
                                 app.writer,
                                 board=body.get("board", "babb-work"),
-                                owner=body.get("owner", "morgen")))
+                                owner=body.get("owner", "morgen"),
+                                template=body.get("template", "work")))
                         except writer_boundary.EnvelopeError as exc:
                             return self.send_data(400, {"error": str(exc),
                                 "census": True})
