@@ -161,9 +161,12 @@ def record_sensitivity(records, rec, owner=None, _depth=0) -> str:
     freely, but a lowering counts only from a verified assertion by
     the board owner or the capturing principal (branch act_views
     semantics), so an unverified-import or label-only assertion
-    cannot declassify private material. Missing sensitivity on a
-    material/text-bearing record is private; a facet act inherits
-    its target's privacy.
+    cannot declassify private material. The claimed envelope
+    principal is not enough on its own: the verified Bonjour
+    *operator* must match it too, or anyone holding any trusted key
+    could declassify by simply naming the owner as the envelope's
+    principal. Missing sensitivity on a material/text-bearing record
+    is private; a facet act inherits its target's privacy.
     """
     if owner is None:
         owner = board_owner(records)
@@ -183,7 +186,9 @@ def record_sensitivity(records, rec, owner=None, _depth=0) -> str:
             continue
         assertor = _fold((other.get("envelope") or {}).get("principal"),
                          "principal")
-        trusted = _authentication(other).get("status") == "verified" \
+        auth = _authentication(other)
+        trusted = auth.get("status") == "verified" \
+            and auth.get("operator") == assertor \
             and assertor in (owner, capturer)
         if RANK[value] > RANK[level] or (trusted
                                          and RANK[value] < RANK[level]):

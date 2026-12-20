@@ -21,10 +21,13 @@ class RegistryService(unittest.TestCase):
         self.assertEqual(ids, ["service/questions", "service/logger",
                                "service/registry", "service/writer",
                                "service/reader", "service/dispatch",
-                               "service/returns", "service/review"])
+                               "service/returns", "service/review",
+                               "service/tracking", "service/genero"])
         for ident, status in (("service/dispatch", "available"),
                               ("service/returns", "partial"),
-                              ("service/review", "partial")):
+                              ("service/review", "partial"),
+                              ("service/tracking", "partial"),
+                              ("service/genero", "partial")):
             decl = rs.describe(ident)
             self.assertEqual(decl["status"], status)
             self.assertTrue(decl["hash_verified"])
@@ -33,6 +36,14 @@ class RegistryService(unittest.TestCase):
         ops = {op["name"]: op["status"] for op in q["operations"]}
         self.assertEqual(ops["capture"], "available")
         self.assertEqual(ops["relate"], "unmapped")
+        # Tracking is wired in the app for the decision act only; list/
+        # item/awaiting/export trust a caller-asserted viewer flag with
+        # no signed owner viewer session to verify it yet.
+        t_ops = {op["name"]: op["status"]
+                 for op in rs.describe("service/tracking")["operations"]}
+        self.assertEqual(t_ops["decide"], "partial")
+        for name in ("list", "item", "awaiting", "export"):
+            self.assertEqual(t_ops[name], "unmapped")
         with self.assertRaises(rs.RegistryError):
             rs.describe("service/nope")
 

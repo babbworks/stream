@@ -4,6 +4,7 @@ import hmac
 import hashlib
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -22,6 +23,7 @@ import table_view  # noqa: E402
 import catalog  # noqa: E402
 import frame_bridge
 import gen2_adapter  # noqa: E402
+import act_views  # noqa: E402
 import logger_service  # noqa: E402
 import namefold  # noqa: E402
 import questions_service  # noqa: E402
@@ -31,7 +33,62 @@ import viewer_auth  # noqa: E402
 import writer_boundary  # noqa: E402
 
 
+def resolve_app(name):
+    """Return the index.html to serve: the working file, or a frozen variant by name.
+
+    A variant is named, never pathed: only a single directory name under
+    variants/ is accepted, and the resolved file must stay inside variants/.
+    """
+    if name in (None, ""):
+        return HERE / "index.html"
+    root = (HERE / "variants").resolve()
+    if not re.fullmatch(r"[0-9A-Za-z][0-9A-Za-z._-]*", name) or ".." in name:
+        raise ValueError(f"app variant must be a plain directory name under variants/, not {name!r}")
+    page = (root / name / "index.html").resolve()
+    if root not in page.parents or not page.is_file():
+        raise ValueError(f"no frozen app variant {name!r} (looked for variants/{name}/index.html)")
+    return page
+
+
+VARIANT_NAME = re.compile(r"(\d{3})([a-z]?)-([0-9A-Za-z._-]+)")
+
+# Injected into every served page, so frozen variants stay byte-identical on disk
+# yet can still navigate. Colours fall back so it works on any variant's palette.
+VARIANT_MENU = """<style>#variant-menu{position:fixed;left:clamp(1rem,3.5vw,3rem);top:.9rem;z-index:30;font:13px/1.5 ui-monospace,SFMono-Regular,Consolas,'Liberation Mono',monospace;color:var(--ink,#182d42)}#variant-menu summary{cursor:pointer;list-style:none;opacity:.7}#variant-menu summary::-webkit-details-marker{display:none}#variant-menu[open] summary,#variant-menu summary:hover,#variant-menu summary:focus-visible{opacity:1}#variant-menu summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}#variant-menu .vm-body{margin-top:.4rem;min-width:16rem;max-height:70vh;overflow:auto;padding:.4rem 0;background:var(--paper,var(--bg,#fafbf9));border:1px solid var(--rule,#b6c5ca)}#variant-menu a{display:block;padding:.25rem .9rem;color:inherit;text-decoration:none;white-space:nowrap}#variant-menu a:hover,#variant-menu a:focus-visible{background:var(--wash,#edf2f3);text-decoration:underline}#variant-menu a.sub{padding-left:1.9rem}#variant-menu a[aria-current=page]{font-weight:700}#variant-menu a[aria-current=page]::before{content:'\\25cf ';}#variant-menu .vm-note{padding:.2rem .9rem;opacity:.65}</style>
+<details id="variant-menu" data-current="__CURRENT__"><summary aria-label="Design variants" title="Design variants">variants</summary><div class="vm-body" role="navigation" aria-label="Design variants"><span class="vm-note">loading…</span></div></details>
+<script>(async()=>{const m=document.getElementById('variant-menu'),body=m.querySelector('.vm-body'),cur=m.dataset.current;try{const r=await fetch('/api/variants',{headers:{'X-Stream-Token':'__STREAM_TOKEN__'}}),d=await r.json();body.replaceChildren();const add=(href,text,title,sub)=>{const a=document.createElement('a');a.href=href;a.textContent=text;if(title)a.title=title;if(sub)a.className='sub';if((cur===''&&href==='/')||href==='/v/'+cur+'/')a.setAttribute('aria-current','page');body.append(a)};add('/','working copy','The file being edited now');for(const v of d.variants)add('/v/'+v.name+'/',(v.sub?v.sub+' ':v.number+' ')+v.slug,v.what,v.sub)}catch(e){body.textContent='variants unavailable: '+e.message}document.addEventListener('keydown',e=>{if(e.key==='Escape')m.open=false})})()</script>"""
+
+
+def list_variants():
+    """Frozen variants found on disk, with 'what changed' read from variants/INDEX.md."""
+    root = HERE / "variants"
+    notes = {}
+    try:
+        for line in (root / "INDEX.md").read_text(encoding="utf-8").splitlines():
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) >= 5 and re.fullmatch(r"\d{3}[a-z]?", cells[0]):
+                notes[f"{cells[0]}-{cells[1]}"] = cells[4]
+    except OSError:
+        pass
+    out = []
+    if root.is_dir():
+        for d in sorted(root.iterdir()):
+            m = VARIANT_NAME.fullmatch(d.name)
+            if m and (d / "index.html").is_file():
+                out.append({"name": d.name, "number": m[1], "sub": m[2], "slug": m[3], "what": notes.get(d.name, "")})
+    return out
+
+
+def render_page(path, token, current=""):
+    html = path.read_text(encoding="utf-8")
+    menu = VARIANT_MENU.replace("__CURRENT__", current)
+    html = html.replace("</body>", menu + "</body>", 1) if "</body>" in html else html + menu
+    return html.replace("__STREAM_TOKEN__", token)
+
+
 class App:
+    page = None  # set by serve(); None serves the working index.html
+
     def __init__(self, workspace):
         self.workspace = Path(workspace).expanduser().resolve(strict=True)
         if not self.workspace.is_dir():
@@ -179,6 +236,54 @@ def _gate_items(app, body, board_name, items, filter_active=False):
     return out, {"allowed": allowed, "reason": reason}
 
 
+
+ASSEMBLE_ROUTES = frozenset({
+    "/api/dispatch/assign", "/api/dispatch/list", "/api/returns/submit",
+    "/api/returns/list", "/api/review/accept", "/api/review/refuse",
+    "/api/review/join", "/api/publishing/publish", "/api/publishing/retract",
+    "/api/publishing/list", "/api/filing/file", "/api/filing/move",
+    "/api/filing/list",
+    # Tracking: decision act only (app tab). list/item/awaiting/export
+    # trust a caller-asserted viewer_is_owner with no signed owner
+    # viewer session to verify it yet, so they are forwarded for seam
+    # completeness but the app never calls them.
+    "/api/tracking/decide", "/api/tracking/list", "/api/tracking/item",
+    "/api/tracking/awaiting", "/api/tracking/export",
+    # Genero: reachable through this seam and verified by test; no app
+    # tab. The Genero app tab and Bonjour commands remain paused under
+    # Assemble issue #5 — do not unpause from here.
+    "/api/genero/route", "/api/genero/list", "/api/genero/accept",
+    "/api/genero/github_event", "/api/genero/return", "/api/genero/review",
+    "/api/genero/join", "/api/genero/reconcile",
+})
+
+
+def assemble_provider(request, app):
+    """One-shot provider contract. Never hold the app lock: its HTTP
+    backend must be able to call this Writer while the provider runs."""
+    path, body = request.get("path"), request.get("body")
+    if path not in ASSEMBLE_ROUTES or not isinstance(body, dict):
+        return {"status": "refused", "layer": "app", "reason": "unmapped provider route or invalid body"}
+    provider = os.environ.get("STREAM_ASSEMBLE_PROVIDER", "")
+    if not provider or not Path(provider).is_file():
+        return {"status": "unmapped", "layer": "app", "reason": "Assemble provider is not configured"}
+    env = {**os.environ, "ASSEMBLE_BACKEND_URL": f"http://127.0.0.1:{app.port}",
+           "ASSEMBLE_BACKEND_TOKEN": app.token,
+           "ASSEMBLE_WRITER_WORKSPACE": str(app.workspace)}
+    try:
+        result = subprocess.run([sys.executable, "-I", provider],
+            input=json.dumps({"path": path, "body": body}), text=True,
+            capture_output=True, timeout=60, env=env, check=False)
+        if result.returncode:
+            return {"status": "unknown", "layer": "transport", "reason": "provider failed; reconcile with the same request key"}
+        response = json.loads(result.stdout)
+        if not isinstance(response, (dict, list)):
+            raise ValueError("invalid provider response")
+        return response
+    except (OSError, subprocess.TimeoutExpired, ValueError):
+        return {"status": "unknown", "layer": "transport", "reason": "provider response unavailable; reconcile with the same request key"}
+
+
 def handler(app):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):
@@ -219,8 +324,18 @@ def handler(app):
                     "error": "unauthenticated",
                     "reason": "missing-or-invalid-stream-token"})
             if path == "/":
-                page = (HERE / "index.html").read_text(encoding="utf-8").replace("__STREAM_TOKEN__", app.token)
-                return self.send_data(200, page.encode(), "text/html; charset=utf-8")
+                return self.send_data(200, render_page(app.page or HERE / "index.html", app.token).encode(), "text/html; charset=utf-8")
+            if path.startswith("/v/"):
+                name = path[3:].rstrip("/")
+                try:
+                    page = resolve_app(name)
+                except ValueError:
+                    return self.send_data(404, {"error": "not found"})
+                if path == f"/v/{name}":  # keep relative URLs stable
+                    return self.send_data(404, {"error": "not found"})
+                return self.send_data(200, render_page(page, app.token, name).encode(), "text/html; charset=utf-8")
+            if path == "/api/variants":
+                return self.send_data(200, {"variants": list_variants()})
             if path == "/api/start":
                 with app.lock:
                     return self.send_data(200, {"law": gen2_adapter.LAW,
@@ -251,6 +366,12 @@ def handler(app):
                 if not isinstance(body, dict):
                     raise ValueError("request must be an object")
                 path = urlsplit(self.path).path
+                if path == "/api/assemble/status":
+                    provider = os.environ.get("STREAM_ASSEMBLE_PROVIDER", "")
+                    return self.send_data(200, {"configured": bool(provider and Path(provider).is_file()),
+                        "standing": "partial", "discovery_grants": "nothing"})
+                if path == "/api/assemble/call":
+                    return self.send_data(200, assemble_provider(body, app))
                 with app.lock:
                     if path in ("/api/writer/cas/put",
                                 "/api/writer/cas/read"):
@@ -423,6 +544,23 @@ def handler(app):
                                 writer_boundary.EnvelopeError) as exc:
                             return self.send_data(400, {"error": str(exc),
                                 "census": True})
+                    if path in ("/api/writer/act", "/api/writer/refusals"):
+                        board_name = body.get("board", "babb-work")
+                        records = app.writer.board(board_name).acts()
+                        # These polish-branch routes expose canonical acts and
+                        # an operator-only journal. Require the same bound,
+                        # authenticated owner used for raw board reads.
+                        try:
+                            viewer_auth.authorize_private(
+                                app.writer, body,
+                                {viewer_auth.board_owner(records)}, "board-read",
+                                {"board": namefold.fold_name(board_name, "board")})
+                        except viewer_auth.ViewerRefusal as exc:
+                            return self.send_data(exc.status, exc.body())
+                        if path.endswith("/act"):
+                            detail = act_views.act_detail(app.writer, board_name, int(body.get("position", 0)))
+                            return self.send_data(200 if detail else 404, detail or {"error": "no act at that position"})
+                        return self.send_data(200, act_views.refusal_rows(app.writer, board_name))
                     if path == "/api/writer/board-nature":
                         board = app.writer.board(body.get("board", "babb-work"))
                         acts = [{**r["envelope"]["act"],
@@ -713,8 +851,9 @@ def handler(app):
     return Handler
 
 
-def serve(workspace, port=8765):
+def serve(workspace, port=8765, page=None):
     app = App(workspace)
+    app.page = page
     server = ThreadingHTTPServer(("127.0.0.1", port), handler(app))
     app.port = server.server_address[1]
     print(f"Stream: http://127.0.0.1:{app.port}/  workspace: {app.workspace}  head: {head()}", flush=True)
@@ -754,12 +893,18 @@ def main():
     parser.add_argument("workspace", nargs="?", default="~/stream-workspace",
                         help="directory whose immediate children hold logs (default ~/stream-workspace, created if missing)")
     parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--app", metavar="VARIANT", default=None,
+                        help="serve a frozen design variant by name from app/variants/ (default: the working index.html)")
     parser.add_argument("--doctor", action="store_true", help="print workspace/board/provider checks and exit")
     args = parser.parse_args()
     if args.doctor:
         return doctor(args.workspace)
+    try:
+        page = resolve_app(args.app)
+    except ValueError as exc:
+        parser.error(str(exc))
     Path(args.workspace).expanduser().mkdir(parents=True, exist_ok=True)
-    serve(args.workspace, args.port)
+    serve(args.workspace, args.port, page)
 
 
 if __name__ == "__main__":

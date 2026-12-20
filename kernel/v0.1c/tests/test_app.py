@@ -14,6 +14,32 @@ app_module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(app_module)
 
 
+class AppVariantResolution(unittest.TestCase):
+    def test_default_is_working_file(self):
+        self.assertEqual(app_module.resolve_app(None), app_module.HERE / "index.html")
+
+    def test_frozen_variant_by_name(self):
+        page = app_module.resolve_app("000-baseline")
+        self.assertEqual(page, (app_module.HERE / "variants/000-baseline/index.html").resolve())
+
+    def test_traversal_and_paths_refused(self):
+        for bad in ("..", "../app", "000-baseline/..", "/etc", "variants/000-baseline", "..\\x", ".hidden", "000-baseline/index.html", "nope"):
+            with self.assertRaises(ValueError, msg=bad):
+                app_module.resolve_app(bad)
+
+    def test_symlink_out_of_variants_refused(self):
+        link = app_module.HERE / "variants" / "999-escape"
+        try:
+            link.symlink_to(app_module.HERE.parent, target_is_directory=True)
+        except OSError:
+            self.skipTest("symlinks unavailable")
+        try:
+            with self.assertRaises(ValueError):
+                app_module.resolve_app("999-escape")
+        finally:
+            link.unlink()
+
+
 class ReaderApp(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

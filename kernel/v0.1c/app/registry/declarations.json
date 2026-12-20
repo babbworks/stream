@@ -325,6 +325,110 @@
       ],
       "status": "partial",
       "version": 1
+    },
+    {
+      "authority": "none",
+      "hash": "sha256:e4b4ee749b3b6c6075a33e2af38fee0683d6a190d3a1a25808505772e7b20ade",
+      "id": "service/tracking",
+      "notes": "Derived work/decision state over dispatch, Genero, Publishing and Filing acts; tracking stores nothing except its own decision act. Only tracking.decide writes (ATTEST c10 enacted, kind decision). list/item/awaiting/export trust a caller-asserted viewer_is_owner flag with no signed verification yet, so the app wires decide only.",
+      "operations": [
+        {
+          "bridge": null,
+          "coordinate": "c10 enacted",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "decide",
+          "notes": "Compiled by Assemble provider from a request/submit review, not a plan/sign contract; no Bonjour claim is required or produced.",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "list",
+          "notes": "Derived fold exists in the provider; not wired here because viewer_is_owner is caller-asserted, with no signed owner viewer session to verify it.",
+          "status": "unmapped"
+        },
+        {
+          "bridge": null,
+          "name": "item",
+          "notes": "Same unverified-viewer gap as list.",
+          "status": "unmapped"
+        },
+        {
+          "bridge": null,
+          "name": "awaiting",
+          "notes": "Same unverified-viewer gap as list.",
+          "status": "unmapped"
+        },
+        {
+          "bridge": null,
+          "name": "export",
+          "notes": "Refuses anything not public before leaving; not wired here pending the same owner viewer verification.",
+          "status": "unmapped"
+        }
+      ],
+      "status": "partial",
+      "version": 1
+    },
+    {
+      "authority": "none",
+      "hash": "sha256:5270b62ce6736c9999a226b4d6151bdfdfe0b640091bdb81121225c6d81ade44",
+      "id": "service/genero",
+      "notes": "Lane acceptance, facet acts and a recorded dry-run GitHub lane adapter over the Writer, with verified-assertor sensitivity folding and a declared join completeness predicate. Reachable through the app's Assemble provider seam (/api/assemble/call) and verified there; no app tab. The Genero app tab and Bonjour commands remain paused under Assemble issue #5.",
+      "operations": [
+        {
+          "bridge": null,
+          "name": "route",
+          "notes": "Seam-verified only; no app tab.",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "list",
+          "notes": "Seam-verified only; no app tab.",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "accept",
+          "notes": "Seam-verified only; no app tab.",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "github_event",
+          "notes": "Recorded dry-run GitHub lane adapter; no real external writes. Seam-verified only; no app tab.",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "return",
+          "notes": "Seam-verified only; no app tab.",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "review",
+          "notes": "Seam-verified only; no app tab.",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "join",
+          "notes": "Declared completeness predicate (all/any/n-of-m/roles); seam-verified only; no app tab.",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "reconcile",
+          "notes": "Seam-verified only; no app tab.",
+          "status": "partial"
+        }
+      ],
+      "status": "partial",
+      "version": 1
     }
   ],
   "discovery_grants": "nothing",
