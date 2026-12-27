@@ -429,6 +429,86 @@
       ],
       "status": "partial",
       "version": 1
+    },
+    {
+      "authority": "none",
+      "hash": "sha256:a06f9a7756b93d87f7aefeb8356a6402353fb2c693888ee9b423bfbd945343ea",
+      "id": "service/publishing",
+      "notes": "Owner publishes reviewed, non-private material to a destination. ATTEST c10 enacted (publish) / DISPUTE c11 enacted (retract), kind `publication`, citing source/publication digest. The log's sensitivity fold is authoritative and fail-closed: private material never publishes. The provider has no plan/sign contract for either operation; the app uses an explicit request review instead of plan-then-sign.",
+      "operations": [
+        {
+          "bridge": "bridge/publishing-publish/1",
+          "coordinate": "c10 enacted",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "publish",
+          "notes": "Compiled by Assemble provider from an explicit request review, not a plan/sign contract.",
+          "status": "partial"
+        },
+        {
+          "bridge": "bridge/publishing-retract/1",
+          "coordinate": "c11 enacted",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "retract",
+          "notes": "Compiled by Assemble provider from an explicit request review, not a plan/sign contract.",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "list",
+          "notes": "fold of the Writer export; no stored status",
+          "status": "available"
+        }
+      ],
+      "status": "partial",
+      "version": 1
+    },
+    {
+      "authority": "none",
+      "hash": "sha256:47f8ae9e38992defd92acf19dc476a9b5402c3c5542ea19d8595cabde45ff7e6",
+      "id": "service/filing",
+      "notes": "Owner files or moves material into a named collection. NOTE c74 reported, kind `filing`, citing source digest / prior filing. Every caller through this seam refuses today: a freshly provisioned board has no `filing` kind declared, and nothing reachable through the app seam calls ensure_kinds for it (writer code 712, undeclared kind). The provider also has no plan/sign contract for either operation.",
+      "operations": [
+        {
+          "bridge": "bridge/filing-file/1",
+          "coordinate": "c74 reported",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "file",
+          "notes": "Refuses with writer code 712 (undeclared kind 'filing') until a board's kinds are provisioned to include it; no provider plan/sign contract either.",
+          "status": "partial"
+        },
+        {
+          "bridge": "bridge/filing-move/1",
+          "coordinate": "c74 reported",
+          "facets": [
+            "topic",
+            "service",
+            "sensitivity"
+          ],
+          "name": "move",
+          "notes": "Same undeclared-kind blocker as file; no provider plan/sign contract.",
+          "status": "partial"
+        },
+        {
+          "bridge": null,
+          "name": "list",
+          "notes": "fold of the Writer export; no stored status",
+          "status": "available"
+        }
+      ],
+      "status": "partial",
+      "version": 1
     }
   ],
   "discovery_grants": "nothing",

@@ -151,9 +151,10 @@ async function loadServiceMenu(){try{let [list,verification,provider]=await Prom
       // Genero is declared and verified (registry partial, honest) but
       // reachable only through /api/assemble/call, never a tab: the
       // Genero app tab and Bonjour commands remain paused under
-      // Assemble issue #5.
-      ids=ids.filter(id=>id!=='genero');
-      let ordered=['writer','questions','logger','registry','dispatch','returns','review','publishing','filing','tracking'];ids=[...ordered.filter(id=>ids.includes(id)||id==='publishing'||id==='filing'),...ids.filter(id=>!ordered.includes(id))];let menu=$('service-menu');menu.replaceChildren();for(const id of ids){let b=el('button',SERVICE_LABELS[id]||id);b.dataset.writerTab=id;b.onclick=()=>setTab(id);menu.append(b)}readHash();renderEntries()}catch(e){let note=el('p','Service discovery unavailable: '+e.message);note.className='hint';$('service-menu').append(note)}}
+      // Assemble issue #5. Reader is declared for the core Reader's own
+      // fold/cache ops, not a service tab: it has no RENDER entry.
+      ids=ids.filter(id=>id!=='genero'&&id!=='reader');
+      let ordered=['writer','questions','logger','registry','dispatch','returns','review','publishing','filing','tracking'];ids=[...ordered.filter(id=>ids.includes(id)),...ids.filter(id=>!ordered.includes(id))];let menu=$('service-menu');menu.replaceChildren();for(const id of ids){let b=el('button',SERVICE_LABELS[id]||id);b.dataset.writerTab=id;b.onclick=()=>setTab(id);menu.append(b)}readHash();renderEntries()}catch(e){let note=el('p','Service discovery unavailable: '+e.message);note.className='hint';$('service-menu').append(note)}}
 const TABS=()=>[...document.querySelectorAll('[data-writer-tab]')].map(b=>({id:b.dataset.writerTab,label:b.textContent.trim()})),tabOf=id=>TABS().find(t=>t.id===id);
 function setTab(id){let t=tabOf(id);if(!t)return false;mode=id;$('writer-tab-label').textContent='Writer · '+t.label;$('writer-menu').open=false;renderEntries();writeHash();return true}
 const fstate={},scopeOf=()=>tabOf(mode)?mode:'log';
