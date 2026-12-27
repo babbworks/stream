@@ -22,12 +22,15 @@ class RegistryService(unittest.TestCase):
                                "service/registry", "service/writer",
                                "service/reader", "service/dispatch",
                                "service/returns", "service/review",
-                               "service/tracking", "service/genero"])
+                               "service/tracking", "service/genero",
+                               "service/publishing", "service/filing"])
         for ident, status in (("service/dispatch", "available"),
                               ("service/returns", "partial"),
                               ("service/review", "partial"),
                               ("service/tracking", "partial"),
-                              ("service/genero", "partial")):
+                              ("service/genero", "partial"),
+                              ("service/publishing", "partial"),
+                              ("service/filing", "partial")):
             decl = rs.describe(ident)
             self.assertEqual(decl["status"], status)
             self.assertTrue(decl["hash_verified"])
