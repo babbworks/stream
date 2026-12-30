@@ -639,10 +639,16 @@ def handler(app):
                             except viewer_auth.ViewerRefusal as exc:
                                 return self.send_data(
                                     exc.status, exc.body())
+                        start = body.get("from_sequence", 0)
+                        if type(start) is not int or start < 0:
+                            return self.send_data(400, {
+                                "error": "from_sequence must be a whole "
+                                         "number, 0 or more"})
                         journal = frame_bridge.reader_log_to_assemble_journal(
-                            records)
+                            records, start)
                         return self.send_data(200, {
                             "format": frame_bridge.FORMAT,
+                            "from_sequence": start,
                             "acts_log": journal.decode()})
                     if path == "/api/writer/verify":
                         board = app.writer.board(body.get("board", "babb-work"))
