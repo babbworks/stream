@@ -252,6 +252,33 @@ class ViewerAuth(unittest.TestCase):
         self.assertIn("acts_log", body)
         self.assertNotIn(SECRET, body["acts_log"])
 
+    def export(self, **extra):
+        return self.request(
+            "POST", "/api/writer/export-assemble",
+            {"board": BOARD, **extra,
+             **signed_viewer("export-assemble", {"board": BOARD})})
+
+    def test_export_from_sequence_is_the_tail_of_the_full_journal(self):
+        full = self.export()[1]["acts_log"].splitlines(True)
+        self.assertGreater(len(full), 2)
+        status, body = self.export(from_sequence=2)
+        self.assertEqual(status, 200, body)
+        self.assertEqual(body["from_sequence"], 2)
+        self.assertEqual(body["acts_log"], "".join(full[2:]))
+        status, body = self.export(from_sequence=len(full))
+        self.assertEqual((status, body["acts_log"]), (200, ""))
+
+    def test_export_from_sequence_is_still_gated(self):
+        self.assert_refusal(
+            self.request("POST", "/api/writer/export-assemble",
+                         {"board": BOARD, "from_sequence": 2}),
+            401, "viewer-unauthenticated")
+
+    def test_export_from_sequence_must_be_a_count(self):
+        for bad in (-1, "2", 1.5, True):
+            status, body = self.export(from_sequence=bad)
+            self.assertEqual(status, 400, (bad, body))
+
     # -- Receipt ------------------------------------------------------
     def test_receipt_private_gated_public_preserved(self):
         target = {"board": BOARD, "request_key": "q-private-1"}

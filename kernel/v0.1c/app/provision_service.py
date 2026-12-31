@@ -64,7 +64,9 @@ def _act(kind, c, kernel, bridge=None, **kw):
 
 
 def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS,
-              template="work"):
+              template="work", parent=None, own_log=False):
+    """Create a board. With a parent it is a child board: opened by the
+    parent's owner, in the parent's log unless own_log is asked."""
     if template not in TEMPLATES:
         raise ProvisionError(
             f"unknown board template {template!r}; "
@@ -76,6 +78,15 @@ def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS,
         agents = tuple(namefold.fold_name(a, "agent") for a in agents)
     except namefold.NameFoldError as exc:
         raise ProvisionError(str(exc)) from exc
+    above = None
+    if parent is not None:
+        try:
+            parent = namefold.fold_name(parent, "parent")
+        except namefold.NameFoldError as exc:
+            raise ProvisionError(str(exc)) from exc
+        above = writer.openings().get(parent)
+        if above is None:
+            raise ProvisionError(f"no board {parent} to open a child under")
     existing = writer.board(board).acts()
     if existing:
         nature_owner = qs._board_owner(writer, board)
@@ -83,6 +94,12 @@ def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS,
             raise ProvisionError(
                 f"board {board} already exists owned by "
                 f"{nature_owner!r}; refusing to reprovision")
+        opened = writer.openings().get(board) or {}
+        if parent is not None and (
+                opened.get("parent") != parent
+                or (opened.get("log") == board) != bool(own_log)):
+            raise ProvisionError(
+                f"board {board} already exists elsewhere in the tree")
     receipts = []
     sector_profile = {
         "id": f"sector_profile/{board}/1",
@@ -92,7 +109,9 @@ def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS,
         "authority": "board law adds refusals only",
     }
     sector_profile["hash"] = rs.declaration_hash(sector_profile)
-    genesis = _act("genesis", 0, {
+    opening = ("genesis", 0) if parent is None else ("initiate", 16)
+    genesis = _act(*opening, {
+        **({} if parent is None else {"parent": parent}),
         "horizon": "standing-review", "reason_relation": "serves",
         "purpose": "work", "pace": "daily",
         "suspension_mode": "holding", "owner": owner,
@@ -103,8 +122,32 @@ def provision(writer, board=BOARD, owner=OWNER, agents=AGENTS,
                                   "kind": "OPEN", "boundary": board,
                                   "uses": "OPEN", "expiry": "OPEN"}}},
         bridge={"sector_profile": sector_profile})
-    receipts.append(writer.submit(
-        _env(board, owner, f"provision-{board}-genesis", genesis)))
+    opened = writer.openings().get(board) or {}
+    opener = owner if above is None else above["owner"]
+    first = _env(board, opener, f"provision-{board}-genesis", genesis)
+    if parent is not None and own_log:
+        first["log"] = board
+    if parent is not None or not opened.get("parent"):
+        receipts.append(writer.submit(first))
+        if receipts[0]["status"] != "accepted":
+            return {"status": receipts[0]["status"], "board": board,
+                    "owner": owner, "template": template,
+                    "receipts": receipts}
+    if above is not None and above["owner"] != owner:
+        # the parent's owner keeps control through an ordinary grant
+        receipts.append(writer.submit(_env(
+            board, owner, f"provision-{board}-admit-parent",
+            _act("admit", 8, {"member": above["owner"],
+                              "member_consent": True}))))
+        receipts.append(writer.submit(_env(
+            board, owner, f"provision-{board}-grant-parent",
+            _act("grant", 12,
+                 {"holder": above["owner"], "actions": ["OPEN"],
+                  "placement": "OPEN",
+                  "scope": {"counterparty": "OPEN", "kind": "OPEN",
+                            "boundary": board, "uses": "OPEN",
+                            "expiry": "OPEN"}},
+                 roles={"for": above["owner"]}))))
     for agent in agents:
         receipts.append(writer.submit(_env(
             board, owner, f"provision-{board}-admit-{agent}",

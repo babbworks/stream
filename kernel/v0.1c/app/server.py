@@ -426,7 +426,9 @@ def handler(app):
                                 app.writer,
                                 board=body.get("board", "babb-work"),
                                 owner=body.get("owner", "morgen"),
-                                template=body.get("template", "work")))
+                                template=body.get("template", "work"),
+                                parent=body.get("parent"),
+                                own_log=body.get("own_log") is True))
                         except writer_boundary.EnvelopeError as exc:
                             return self.send_data(400, {"error": str(exc),
                                 "census": True})
@@ -586,6 +588,9 @@ def handler(app):
                             detail = act_views.act_detail(app.writer, board_name, int(body.get("position", 0)), reveal_private=True)
                             return self.send_data(200 if detail else 404, detail or {"error": "no act at that position"})
                         return self.send_data(200, act_views.refusal_rows(app.writer, board_name))
+                    if path == "/api/writer/boards":
+                        return self.send_data(200, {
+                            "boards": app.writer.boards()})
                     if path == "/api/writer/board-nature":
                         board_name = body.get("board", "babb-work")
                         records = app.writer.board(board_name).acts()
@@ -621,6 +626,13 @@ def handler(app):
                             return self.send_data(200, {
                                 "status": "already-imported",
                                 "verify": board.verify()})
+                        stray = writer_boundary.foreign_record(
+                            board.name, records)
+                        if stray is not None:
+                            return self.send_data(422, {
+                                "error": "the journal holds records for "
+                                         "another board; nothing written",
+                                "position": stray})
                         acts = []
                         for rec in records:
                             act = _json.loads(rec["canonical"])
@@ -632,7 +644,14 @@ def handler(app):
                                     "code": verdict.code,
                                     "reason": verdict.reason})
                             acts.append(act)
-                        with board.lock():
+                        with app.writer._naming({"act": {"kind": "genesis"}}), \
+                                board.lock():
+                            if app.writer._name_taken({
+                                    "board": board.name,
+                                    "act": {"kind": "genesis"}}):
+                                return self.send_data(409, {
+                                    "error": "the board was made meanwhile; "
+                                             "nothing written"})
                             for rec, act in zip(records, acts):
                                 env = dict(rec["envelope"] or {})
                                 env.pop("act_canonical_digest", None)
@@ -669,10 +688,16 @@ def handler(app):
                             except viewer_auth.ViewerRefusal as exc:
                                 return self.send_data(
                                     exc.status, exc.body())
+                        start = body.get("from_sequence", 0)
+                        if type(start) is not int or start < 0:
+                            return self.send_data(400, {
+                                "error": "from_sequence must be a whole "
+                                         "number, 0 or more"})
                         journal = frame_bridge.reader_log_to_assemble_journal(
-                            records)
+                            records, start)
                         return self.send_data(200, {
                             "format": frame_bridge.FORMAT,
+                            "from_sequence": start,
                             "acts_log": journal.decode()})
                     if path == "/api/writer/verify":
                         board = app.writer.board(body.get("board", "babb-work"))

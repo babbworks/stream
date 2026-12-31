@@ -19,7 +19,7 @@ HIDDEN_WHEN_PRIVATE = ("topic", "service", "facets", "facet_history")
 def board_owner(records):
     for rec in records:
         act = rec["envelope"]["act"]
-        if act.get("kind") == "genesis":
+        if act.get("kind") in ("genesis", "initiate"):
             kernel = (act.get("data") or {}).get("kernel") or {}
             return kernel.get("owner") or rec["envelope"].get("principal")
     return None

@@ -86,14 +86,20 @@ def assemble_frame_line(frame: dict) -> bytes:
     return body + b"\tCOMMIT\t" + hashlib.sha256(body).hexdigest().encode() + b"\n"
 
 
-def reader_log_to_assemble_journal(records: list[dict]) -> bytes:
+def reader_log_to_assemble_journal(records: list[dict],
+                                   from_sequence: int = 0) -> bytes:
+    """The journal, or its tail from a sequence. Earlier frames are still
+    built, because each frame names the hash of the one before it."""
     frames: list[dict] = []
     lines = []
-    for record in records:
-        frame = reader_record_to_assemble_frame(record, frames)
+    # one board of a shared log has gaps in its positions; its journal
+    # is numbered in its own order
+    for position, record in enumerate(records, 1):
+        frame = reader_record_to_assemble_frame(
+            {**record, "position": position}, frames)
         frames.append(frame)
         lines.append(assemble_frame_line(frame))
-    return b"".join(lines)
+    return b"".join(lines[from_sequence:])
 
 
 def assemble_frame_to_reader_record(frame: dict, prior_records: list[dict],
