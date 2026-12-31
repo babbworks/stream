@@ -22,6 +22,7 @@ import labels as seed_labels  # noqa: E402
 import table_view  # noqa: E402
 import catalog  # noqa: E402
 import frame_bridge
+import subapps
 import gen2_adapter  # noqa: E402
 import act_views  # noqa: E402
 import board_index  # noqa: E402
@@ -83,12 +84,14 @@ def list_variants():
 def render_page(path, token, current=""):
     html = path.read_text(encoding="utf-8")
     menu = VARIANT_MENU.replace("__CURRENT__", current)
+    menu += subapps.SNIPPET
     html = html.replace("</body>", menu + "</body>", 1) if "</body>" in html else html + menu
     return html.replace("__STREAM_TOKEN__", token)
 
 
 class App:
     page = None  # set by serve(); None serves the working index.html
+    subapps = ()  # set by serve()
 
     def __init__(self, workspace):
         self.workspace = Path(workspace).expanduser().resolve(strict=True)
@@ -297,7 +300,7 @@ def handler(app):
             self.send_header("Content-Length", str(len(raw)))
             self.send_header("Cache-Control", "no-store")
             self.send_header("X-Content-Type-Options", "nosniff")
-            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
+            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'" + subapps.frame_policy(app.subapps))
             self.end_headers()
             self.wfile.write(raw)
 
@@ -335,6 +338,8 @@ def handler(app):
                 if path == f"/v/{name}":  # keep relative URLs stable
                     return self.send_data(404, {"error": "not found"})
                 return self.send_data(200, render_page(page, app.token, name).encode(), "text/html; charset=utf-8")
+            if path == "/api/subapps":
+                return self.send_data(200, {"subapps": list(app.subapps)})
             if path == "/api/variants":
                 return self.send_data(200, {"variants": list_variants()})
             if path == "/api/start":
@@ -876,9 +881,10 @@ def handler(app):
     return Handler
 
 
-def serve(workspace, port=8765, page=None):
+def serve(workspace, port=8765, page=None, apps=()):
     app = App(workspace)
     app.page = page
+    app.subapps = tuple(apps)
     server = ThreadingHTTPServer(("127.0.0.1", port), handler(app))
     app.port = server.server_address[1]
     print(f"Stream: http://127.0.0.1:{app.port}/  workspace: {app.workspace}  head: {head()}", flush=True)
@@ -920,16 +926,19 @@ def main():
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--app", metavar="VARIANT", default=None,
                         help="serve a frozen design variant by name from app/variants/ (default: the working index.html)")
+    parser.add_argument("--subapp", action="append", default=[], metavar="TITLE=URL",
+                        help="show a local program below the top bar and list it in the main menu")
     parser.add_argument("--doctor", action="store_true", help="print workspace/board/provider checks and exit")
     args = parser.parse_args()
     if args.doctor:
         return doctor(args.workspace)
     try:
         page = resolve_app(args.app)
+        apps = [subapps.parse(spec) for spec in args.subapp]
     except ValueError as exc:
         parser.error(str(exc))
     Path(args.workspace).expanduser().mkdir(parents=True, exist_ok=True)
-    serve(args.workspace, args.port, page)
+    serve(args.workspace, args.port, page, apps)
 
 
 if __name__ == "__main__":
