@@ -596,6 +596,13 @@ def handler(app):
                             return self.send_data(200, {
                                 "status": "already-imported",
                                 "verify": board.verify()})
+                        stray = writer_boundary.foreign_record(
+                            board.name, records)
+                        if stray is not None:
+                            return self.send_data(422, {
+                                "error": "the journal holds records for "
+                                         "another board; nothing written",
+                                "position": stray})
                         acts = []
                         for rec in records:
                             act = _json.loads(rec["canonical"])
@@ -607,7 +614,12 @@ def handler(app):
                                     "code": verdict.code,
                                     "reason": verdict.reason})
                             acts.append(act)
-                        with board.lock():
+                        with app.writer._naming({"act": {"kind": "genesis"}}), \
+                                board.lock():
+                            if board.acts():
+                                return self.send_data(409, {
+                                    "error": "the board was made meanwhile; "
+                                             "nothing written"})
                             for rec, act in zip(records, acts):
                                 env = dict(rec["envelope"] or {})
                                 env.pop("act_canonical_digest", None)

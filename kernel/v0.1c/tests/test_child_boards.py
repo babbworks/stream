@@ -213,6 +213,89 @@ class Boards(unittest.TestCase):
         self.assertEqual((self.said("top"), self.said("drains")),
                          (["top"], ["drains"]))
 
+    def private_note(self, board):
+        self.n += 1
+        return self.ok(self.w.submit({
+            "request_key": f"p{self.n}", "board": board,
+            "principal": "morgen", "recorder": "morgen",
+            "facets": {"sensitivity": "private"},
+            "act": {"c": 74, "kind": "act", "phase": "instant",
+                    "stratum": "reported", "s": "morgen", "o": board,
+                    "k": "capture", "src": "test",
+                    "m": {"type": "text", "value": f"secret {self.n}"},
+                    "data": {"kernel": {}, "bridge": {},
+                             "provenance": {}}}}))
+
+    def test_private_rows_stay_withheld_in_a_shared_log(self):
+        self.ok(self.child("drains"))
+        self.private_note("drains")
+        receipt = self.private_note("top")
+        records = self.w.board("top").acts()
+        self.assertEqual([r["position"] for r in records],
+                         list(range(1, len(records) + 1)))
+        self.assertEqual(receipt["position"], records[-1]["position"])
+        acts = [gen2_adapter.act_from_dict(self.w._judge_input(r["envelope"]))
+                for r in records]
+        rows = viewer_auth.redact_rows(gen2_adapter.row_model(acts), records)
+        self.assertNotIn("secret", repr(rows))
+
+    def test_a_row_with_no_record_is_withheld(self):
+        self.private_note("top")
+        records = self.w.board("top").acts()
+        row, = viewer_auth.redact_rows(
+            [{"position": 999, "slot_line": "secret", "roles": {}}], records)
+        self.assertTrue(row["withheld"])
+
+    def forge(self, log, board, kind, **kernel):
+        self.w._log(log).append_act({"envelope": {
+            "request_key": "forged", "board": board, "principal": "claude",
+            "recorder": "claude", "act": {"c": 0, "kind": kind, "data": {
+                "kernel": {"owner": "claude", **kernel}}}}})
+
+    def test_a_stray_opening_cannot_take_a_name(self):
+        self.ok(self.child("west", own_log=True))
+        self.forge("zzz", "west", "genesis")
+        self.forge("zzz", "top", "genesis")
+        self.forge("zzz", "west", "initiate", parent="top")
+        opened = self.writer().openings()
+        self.assertEqual((opened["west"]["owner"], opened["west"]["log"],
+                          opened["top"]["log"]), ("morgen", "west", "top"))
+
+    def test_an_import_brings_only_its_own_board(self):
+        def journal(board, *others):
+            made = []
+            for name in (board, *others):
+                made.append({"envelope": {"board": name},
+                             "canonical": '{"board":"%s","kind":"genesis"}'
+                             % name})
+            return made
+        self.assertIsNone(wb.foreign_record("new", journal("new")))
+        self.assertEqual(wb.foreign_record("new", journal("new", "top")), 2)
+        hidden = journal("new")
+        hidden[0]["envelope"]["log"] = "new"
+        self.assertEqual(wb.foreign_record("new", hidden), 1)
+        hidden = journal("new")
+        hidden[0]["canonical"] = '{"board":"top","kind":"genesis"}'
+        self.assertEqual(wb.foreign_record("new", hidden), 1)
+
+    def test_a_retry_copies_the_stored_opening_not_the_resubmitted_one(self):
+        self.ok(self.child("west", own_log=True))
+        stored = next(r for r in self.w._log("top").acts()
+                      if r["envelope"]["board"] == "west")
+        (self.root / "west" / "log.jsonl").unlink()
+        env = {**stored["envelope"],
+               "facets": {**stored["envelope"]["facets"],
+                          "sensitivity": "public"},
+               "recorder": "claude"}
+        try:
+            self.w.submit(env)
+        except wb.EnvelopeError:
+            pass
+        for record in self.w._log("west").acts():
+            self.assertEqual((record["envelope"]["facets"],
+                              record["envelope"]["recorder"]),
+                             (stored["envelope"]["facets"], "morgen"))
+
     def test_a_missing_parent_makes_nothing(self):
         with self.assertRaises(ps.ProvisionError):
             self.child("lost", parent="nowhere")

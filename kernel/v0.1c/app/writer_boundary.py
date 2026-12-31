@@ -433,6 +433,24 @@ def _board_of(env) -> str:
                              env.get("board"))
 
 
+def foreign_record(board: str, records: list) -> int | None:
+    """The number of the first imported record that is not this board's
+    own, or None. An import must not write into, or open, another board."""
+    for number, record in enumerate(records, 1):
+        env = record.get("envelope") or {}
+        try:
+            act = json.loads(record["canonical"])
+            names = {namefold.fold_name(v, "board")
+                     for v in (env.get("board"), act.get("board"))}
+        except (namefold.NameFoldError, ValueError, KeyError, TypeError,
+                AttributeError):
+            return number
+        if names != {board} or env.get("log") is not None \
+                or str(act.get("kind")).lower() == "initiate":
+            return number
+    return None
+
+
 def _opening_parent(env) -> str | None:
     """The parent an initiate act names, or None."""
     act = env.get("act") or {}
@@ -460,8 +478,12 @@ class Board:
         return self.writer.log_of(self.name)
 
     def acts(self) -> list[dict]:
-        return [r for r in self.log.acts()
+        """Numbered in the board's own order: screen rows, entry lookups,
+        privacy and export all count this way. In a log with one board
+        these are the log's own numbers."""
+        mine = [r for r in self.log.acts()
                 if _board_of(r["envelope"]) == self.name]
+        return [{**r, "position": n} for n, r in enumerate(mine, 1)]
 
     def refusals(self) -> list[dict]:
         log = self.log
@@ -534,6 +556,11 @@ class Writer:
                         continue
                     parent = _opening_parent(env)
                     board = _board_of(env)
+                    # a first opening belongs only in its own log
+                    if kind == "genesis" and board != path.parent.name:
+                        continue
+                    if kind == "initiate" and parent is None:
+                        continue
                     kernel = ((env["act"].get("data") or {})
                               .get("kernel") or {})
                     rows.append((board, {
@@ -545,8 +572,28 @@ class Writer:
                         "opened_in": path.parent.name,
                         "position": rec["position"]}))
                 self._scanned[path] = cached = (key, rows)
-            found.update(cached[1])
-        return found
+            for board, row in cached[1]:
+                found.setdefault(board, []).append(row)
+        return self._settle(found)
+
+    @staticmethod
+    def _settle(claims: dict) -> dict:
+        """One opening per name: a board's own first opening wins; a child
+        must sit in the log that holds its parent. Anything else is stray."""
+        settled = {name: row for name, rows in claims.items()
+                   for row in rows if row["parent"] is None}
+        waiting = True
+        while waiting:
+            waiting = False
+            for name, rows in claims.items():
+                if name in settled:
+                    continue
+                for row in rows:
+                    above = settled.get(row["parent"])
+                    if above and above["log"] == row["opened_in"]:
+                        settled[name], waiting = row, True
+                        break
+        return settled
 
     def boards(self) -> list:
         return [{k: row[k] for k in ("board", "parent", "owner", "log")}
@@ -612,18 +659,26 @@ class Writer:
                 "canonical": data.decode()})
         return record
 
-    def _mirror_opening(self, env, position, parent_log, authentication):
-        """A separate child log starts with a copy of its opening. The
-        parent's record stays the authority; a retry completes the copy."""
-        child = self._log(_board_of(env))
+    def _mirror_opening(self, name: str, parent_log: BoardLog):
+        """A separate child log starts with a copy of its opening, taken
+        from the parent's record and never from what a caller resends.
+        The parent's record stays the authority; a retry completes it."""
+        stored = next((r for r in parent_log.acts()
+                       if _board_of(r["envelope"]) == name
+                       and r["envelope"].get("log") is not None
+                       and _opening_parent(r["envelope"])), None)
+        if stored is None:
+            return
+        child = self._log(name)
         with child.lock():
             if not child.acts():
-                child.append_act(self._record(
-                    env, child, authentication,
-                    {"opening_of": {"log": parent_log,
-                                    "position": position}}))
+                copy = {k: v for k, v in stored.items() if k != "position"}
+                if "prev" in copy:
+                    copy["prev"] = "sha256:" + "0" * 64
+                child.append_act({**copy, "opening_of": {
+                    "log": parent_log.dir.name,
+                    "position": stored["position"]}})
 
-    # -- receipts -----------------------------------------------------
     def _receipt_index(self, board: BoardLog,
                        name: str | None = None) -> dict[str, dict]:
         """Rebuilt from log + refusal journal; never stored as truth.
@@ -631,10 +686,9 @@ class Writer:
         envelope keeps the client-proposed key exactly as signed."""
         index = {}
         name = name or board.dir.name  # keys belong to a board, not a log
-        for rec in board.acts():
+        mine = [r for r in board.acts() if _board_of(r["envelope"]) == name]
+        for position, rec in enumerate(mine, 1):
             env = rec["envelope"]
-            if _board_of(env) != name:
-                continue
             key = canonical_request_key(env)
             index[key] = {
                 "status": "accepted", "request_key": key,
@@ -643,7 +697,7 @@ class Writer:
                 "caller": caller_of(env),
                 "board": namefold.try_fold(
                     lambda v: namefold.fold_name(v, "board"), env["board"]),
-                "position": rec["position"],
+                "position": position,
                 "act_digest": rec.get("act_digest"),
                 "authentication": rec.get("identity_verification") or {
                     "status": "unverified-import" if env.get("identity")
@@ -726,9 +780,7 @@ class Writer:
                 if prior["status"] == "accepted" \
                         and env.get("log") is not None:
                     # complete the child's copy if an earlier try did not
-                    self._mirror_opening(env, prior["position"],
-                                         board.dir.name, validate_envelope(
-                                             env, verify_identity=False))
+                    self._mirror_opening(_board_of(env), board)
                 if prior["status"] != "unknown":
                     return prior  # retry returns the same answer
                 # unknown: resolve against the log (index already did);
@@ -756,7 +808,7 @@ class Writer:
                                     authentication)
             record = self._record(env, board, authentication)
             try:
-                position = board.append_act(record)
+                board.append_act(record)
                 if self.after_append_hook:
                     self.after_append_hook()
             except Exception:
@@ -769,10 +821,10 @@ class Writer:
                 board.append_refusal(receipt)
                 return receipt
             if env.get("log") is not None:
-                self._mirror_opening(env, position, board.dir.name,
-                                     authentication)
+                self._mirror_opening(_board_of(env), board)
             return {"status": "accepted", **self._receipt_fields(env),
-                    "position": position,
+                    "position": sum(_board_of(r["envelope"]) == _board_of(env)
+                                    for r in board.acts()),
                     "act_digest": record.get("act_digest"),
                     "authentication": authentication,
                     "envelope_digest": envelope_identity_digest(env)}

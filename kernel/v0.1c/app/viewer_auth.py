@@ -246,7 +246,7 @@ def redact_rows(rows, records, owner=None) -> list:
     out = []
     for row in rows:
         rec = by_position.get(row.get("position"))
-        if rec is not None and record_sensitivity(
+        if rec is None or record_sensitivity(
                 records, rec, owner) == "private":
             row = {**row, "slot_line": "private · withheld",
                    "roles": {}, "grant": None, "withheld": True}

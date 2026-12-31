@@ -21,7 +21,9 @@ board per log and treated every act as being about that log's board.
 | Names | One name is one board across a workspace. |
 | Reading | A board shows only its own records, so owner and privacy are per board. |
 | Retry keys | Belong to a board, not to a log. |
-| Journal export | Numbered in the board's own order. |
+| Positions | Each board numbers its own records; export, rows and receipts use them. |
+| Openings | A first opening counts only in its own log; a child only in the log holding its parent. |
+| Import | Takes records of the target board only. |
 | Parent owner | When a child has another owner, an ordinary grant lets the parent owner act on it. |
 
 HTTP: `/api/writer/provision` takes `parent` and `own_log`;
