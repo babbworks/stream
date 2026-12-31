@@ -616,7 +616,9 @@ def handler(app):
                             acts.append(act)
                         with app.writer._naming({"act": {"kind": "genesis"}}), \
                                 board.lock():
-                            if board.acts():
+                            if app.writer._name_taken({
+                                    "board": board.name,
+                                    "act": {"kind": "genesis"}}):
                                 return self.send_data(409, {
                                     "error": "the board was made meanwhile; "
                                              "nothing written"})

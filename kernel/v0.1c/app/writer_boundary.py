@@ -580,8 +580,14 @@ class Writer:
     def _settle(claims: dict) -> dict:
         """One opening per name: a board's own first opening wins; a child
         must sit in the log that holds its parent. Anything else is stray."""
+        # a child with its own log, as its parent recorded it, stands over
+        # any first opening later written into that child's log
+        apart = {name for name, rows in claims.items()
+                 if any(r["parent"] and r["log"] == name
+                        and r["opened_in"] != name for r in rows)}
         settled = {name: row for name, rows in claims.items()
-                   for row in rows if row["parent"] is None}
+                   for row in rows
+                   if row["parent"] is None and name not in apart}
         waiting = True
         while waiting:
             waiting = False

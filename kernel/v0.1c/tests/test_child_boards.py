@@ -261,6 +261,15 @@ class Boards(unittest.TestCase):
         self.assertEqual((opened["west"]["owner"], opened["west"]["log"],
                           opened["top"]["log"]), ("morgen", "west", "top"))
 
+    def test_a_half_made_childs_name_cannot_be_taken(self):
+        self.ok(self.child("west", own_log=True))
+        (self.root / "west" / "log.jsonl").unlink()
+        self.assertTrue(self.writer()._name_taken(
+            {"board": "west", "act": {"kind": "genesis"}}))
+        self.forge("west", "west", "genesis")  # as an import would leave it
+        row = self.writer().openings()["west"]
+        self.assertEqual((row["owner"], row["parent"]), ("morgen", "top"))
+
     def test_an_import_brings_only_its_own_board(self):
         def journal(board, *others):
             made = []
