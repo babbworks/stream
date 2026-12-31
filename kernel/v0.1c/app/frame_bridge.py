@@ -92,8 +92,11 @@ def reader_log_to_assemble_journal(records: list[dict],
     built, because each frame names the hash of the one before it."""
     frames: list[dict] = []
     lines = []
-    for record in records:
-        frame = reader_record_to_assemble_frame(record, frames)
+    # one board of a shared log has gaps in its positions; its journal
+    # is numbered in its own order
+    for position, record in enumerate(records, 1):
+        frame = reader_record_to_assemble_frame(
+            {**record, "position": position}, frames)
         frames.append(frame)
         lines.append(assemble_frame_line(frame))
     return b"".join(lines[from_sequence:])

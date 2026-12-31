@@ -56,7 +56,7 @@ def _board_owner(writer, board):
     for rec in _records(writer, board):
         act = rec["envelope"]["act"]
         if namefold.try_fold(lambda v: namefold.fold_name(v, "kind"),
-                             act.get("kind")) == "genesis":
+                             act.get("kind")) in ("genesis", "initiate"):
             kernel = (act.get("data") or {}).get("kernel") or {}
             owner = kernel.get("owner") or rec["envelope"].get("principal")
             return namefold.try_fold(
@@ -71,7 +71,7 @@ def _declared_kinds(writer, board):
         kernel = (act.get("data") or {}).get("kernel") or {}
         kind = namefold.try_fold(lambda v: namefold.fold_name(v, "kind"),
                                  act.get("kind"))
-        if kind == "genesis":
+        if kind in ("genesis", "initiate"):
             kinds |= {namefold.try_fold(
                 lambda v: namefold.fold_name(v, "kind"), k)
                 for k in (kernel.get("units") or {})}

@@ -98,7 +98,7 @@ def board_owner(records) -> str | None:
     for rec in records:
         env = rec.get("envelope") or {}
         act = env.get("act") or {}
-        if _fold(act.get("kind"), "kind") == "genesis":
+        if _fold(act.get("kind"), "kind") in ("genesis", "initiate"):
             kernel = (act.get("data") or {}).get("kernel") or {}
             owner = kernel.get("owner") or env.get("principal")
             folded = _fold(owner, "owner")
@@ -368,14 +368,19 @@ def cas_private_owners(writer, digest) -> set | None:
                 continue
             if not (child / "log.jsonl").is_file():
                 continue
-            records = writer_boundary.BoardLog(child).acts()
-            owner = board_owner(records)
-            for rec in records:
-                if _references_digest(rec, digest):
-                    referenced = True
-                    if record_sensitivity(records, rec,
-                                          owner) == "private":
-                        owners.add(owner)
+            # one log may hold several boards, each with its own owner
+            boards = {}
+            for rec in writer_boundary.BoardLog(child).acts():
+                boards.setdefault(
+                    writer_boundary._board_of(rec["envelope"]), []).append(rec)
+            for records in boards.values():
+                owner = board_owner(records)
+                for rec in records:
+                    if _references_digest(rec, digest):
+                        referenced = True
+                        if record_sensitivity(records, rec,
+                                              owner) == "private":
+                            owners.add(owner)
     if owners:
         return owners
     return None if referenced else {None}

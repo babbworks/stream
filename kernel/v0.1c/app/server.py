@@ -419,7 +419,9 @@ def handler(app):
                             return self.send_data(200, provision_service.provision(
                                 app.writer,
                                 board=body.get("board", "babb-work"),
-                                owner=body.get("owner", "morgen")))
+                                owner=body.get("owner", "morgen"),
+                                parent=body.get("parent"),
+                                own_log=body.get("own_log") is True))
                         except writer_boundary.EnvelopeError as exc:
                             return self.send_data(400, {"error": str(exc),
                                 "census": True})
@@ -561,6 +563,9 @@ def handler(app):
                             detail = act_views.act_detail(app.writer, board_name, int(body.get("position", 0)))
                             return self.send_data(200 if detail else 404, detail or {"error": "no act at that position"})
                         return self.send_data(200, act_views.refusal_rows(app.writer, board_name))
+                    if path == "/api/writer/boards":
+                        return self.send_data(200, {
+                            "boards": app.writer.boards()})
                     if path == "/api/writer/board-nature":
                         board = app.writer.board(body.get("board", "babb-work"))
                         acts = [{**r["envelope"]["act"],

@@ -364,7 +364,7 @@ def _declared_kinds(log_acts, board):
         a = raw if isinstance(raw, K.Act) else act_from_dict(raw)
         if a.board != board:
             continue
-        if a.kind == "genesis" and isinstance(a.data, dict):
+        if a.kind in ("genesis", "initiate") and isinstance(a.data, dict):
             declared |= set((a.data.get("units") or {}).keys())
         if a.kind == "define_kind" and isinstance(a.data, dict):
             if a.data.get("name"):
@@ -671,7 +671,7 @@ def board_nature(log_acts: list, board_name: str) -> dict:
     genesis = {}
     for raw in log_acts:
         a = raw if isinstance(raw, K.Act) else act_from_dict(raw)
-        if a.kind == "genesis" and a.board == board_name:
+        if a.kind in ("genesis", "initiate") and a.board == board_name:
             genesis = a.data if isinstance(a.data, dict) else {}
             break
     board = state["boards"].get(board_name, {})
