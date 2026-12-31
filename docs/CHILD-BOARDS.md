@@ -27,7 +27,8 @@ board per log and treated every act as being about that log's board.
 | Parent owner | When a child has another owner, an ordinary grant lets the parent owner act on it. |
 
 HTTP: `/api/writer/provision` takes `parent` and `own_log`;
-`/api/writer/boards` lists board, parent, owner and log.
+`/api/writer/boards/tree` lists board, parent, owner and log
+(`/api/writer/boards` is the Boards screen's discovery).
 
 ## Limits
 

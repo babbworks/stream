@@ -329,3 +329,12 @@ class Boards(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BoardAddresses(unittest.TestCase):
+    """Two lists of boards, each at its own address."""
+
+    def test_no_address_is_handled_twice(self):
+        source = (pathlib.Path(__file__).resolve().parents[1] / "app/server.py").read_text()
+        for path in ("/api/writer/boards", "/api/writer/boards/tree"):
+            self.assertEqual(source.count(f'if path == "{path}":'), 1, path)

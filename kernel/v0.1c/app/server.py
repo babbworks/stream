@@ -588,7 +588,7 @@ def handler(app):
                             detail = act_views.act_detail(app.writer, board_name, int(body.get("position", 0)), reveal_private=True)
                             return self.send_data(200 if detail else 404, detail or {"error": "no act at that position"})
                         return self.send_data(200, act_views.refusal_rows(app.writer, board_name))
-                    if path == "/api/writer/boards":
+                    if path == "/api/writer/boards/tree":
                         return self.send_data(200, {
                             "boards": app.writer.boards()})
                     if path == "/api/writer/board-nature":
