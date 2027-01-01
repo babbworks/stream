@@ -22,7 +22,8 @@ const stamp=ctx.stampParts(refused,{...fact,c:98,relation:'is'});assert.deepEqua
 const index=new Element();ctx.$=id=>id==='feature-index'?index:null;ctx.currentData={entries:[{position:2,verdict:{accepted:true}},{position:8,verdict:{accepted:false,code:500}}],view:[{...fact,pos:2},{...fact,pos:8,c:98,relation:'is',phase:'sample'}]};ctx.renderIndex();
 const chips=index.children.flatMap(row=>row.children.map(x=>x.textContent));assert(chips.includes('◇ pending 1'));assert(chips.includes('× refused 1'));assert(chips.includes('∎ resource bit 1'));assert(chips.includes('refused 500 1'),'verdict chips');
 /* include and exclude change the rows and the counts */
-const dims=vm.runInContext('logDims()',ctx),entries=ctx.currentData.entries,fstate=vm.runInContext('fstate',ctx);fstate.log={verdict:{'refused 500':'in'}};assert.deepEqual(entries.filter(e=>ctx.passes(e,dims,'log')).map(e=>e.position),[8]);fstate.log={verdict:{'refused 500':'out'}};assert.deepEqual(entries.filter(e=>ctx.passes(e,dims,'log')).map(e=>e.position),[2]);fstate.log={};assert.equal(entries.filter(e=>ctx.passes(e,dims,'log')).length,2);
+vm.runInContext('this.testLogDims = logDims; this.testFstate = fstate',ctx);
+const dims=ctx.testLogDims(),entries=ctx.currentData.entries;ctx.testFstate.log={verdict:{'refused 500':'in'}};assert.deepEqual(entries.filter(e=>ctx.passes(e,dims,'log')).map(e=>e.position),[8]);ctx.testFstate.log={verdict:{'refused 500':'out'}};assert.deepEqual(entries.filter(e=>ctx.passes(e,dims,'log')).map(e=>e.position),[2]);ctx.testFstate.log={};assert.equal(entries.filter(e=>ctx.passes(e,dims,'log')).length,2);
 console.log('Index is an include/exclude filter with live counts');
 /* Replay-derived values must reach the page as text, never through innerHTML. */
 {const src=fs.readFileSync('kernel/v0.1c/app/index.html','utf8');

@@ -56,7 +56,7 @@ def _board_owner(writer, board):
     for rec in _records(writer, board):
         act = rec["envelope"]["act"]
         if namefold.try_fold(lambda v: namefold.fold_name(v, "kind"),
-                             act.get("kind")) == "genesis":
+                             act.get("kind")) in ("genesis", "initiate"):
             kernel = (act.get("data") or {}).get("kernel") or {}
             owner = kernel.get("owner") or rec["envelope"].get("principal")
             return namefold.try_fold(
@@ -71,7 +71,7 @@ def _declared_kinds(writer, board):
         kernel = (act.get("data") or {}).get("kernel") or {}
         kind = namefold.try_fold(lambda v: namefold.fold_name(v, "kind"),
                                  act.get("kind"))
-        if kind == "genesis":
+        if kind in ("genesis", "initiate"):
             kinds |= {namefold.try_fold(
                 lambda v: namefold.fold_name(v, "kind"), k)
                 for k in (kernel.get("units") or {})}
@@ -279,14 +279,18 @@ def _fold(writer, board):
                     _facet_history(records, digest, "sensitivity")}}
         fa = kernel.get("facet_assertion")
         if isinstance(fa, dict):
-            assertions.append(fa)
-    for fa in assertions:  # latest non-sensitivity assertion predominates
+            assertions.append({**fa, "assertor": env.get("principal"), "at": rec.get("position"),
+                               "auth": (rec.get("identity_verification") or {}).get("status", "unverified-import" if env.get("identity") else "label-only")})
+    for fa in assertions:  # latest assertion predominates in the fold
         q = questions.get(fa.get("target_digest"))
         facet = namefold.try_fold(
             lambda v: namefold.fold_name(v, "facet name"), fa.get("facet"))
         value = namefold.try_fold(
             lambda v: namefold.fold_name(v, "facet value"), fa.get("value"))
         if q is not None:
+            if facet != "sensitivity":
+                q.setdefault("facet_history", {}).setdefault(facet, []).append(
+                    {"value": value, "assertor": fa.get("assertor"), "position": fa.get("at"), "authentication": fa.get("auth")})
             q["facets"][facet] = value
             if facet in ("topic", "service"):
                 q[facet] = value
